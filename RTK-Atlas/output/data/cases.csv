@@ -1,0 +1,108 @@
+﻿id,name,disease,gene,genes,question,trialIds,observations,interpretation,limitation,refs,locators,urls
+c-case-egfr,An average that hides opposite effects,Non-small cell lung cancer,EGFR,EGFR,A reviewer proposes using the overall IPASS result for every participant who met the clinical entry criteria. What would a tissue result change?,"c-ipass
+c-ipass-os","Gefitinib versus carboplatin and paclitaxel produced a progression or death hazard ratio of 0.74 overall. Among 437 people with an evaluable EGFR test, the ratios were 0.48 in 261 mutation-positive and 2.85 in 176 mutation-negative participants.",The subgroup estimates point in opposite directions. A population average blends people with different treatment effects. Final overall survival asked a separate question and subsequent EGFR therapy was common in the chemotherapy arm.,"Tissue was evaluable for just 437 of 1,217 participants. Their mutation prevalence cannot be assumed for every person who entered the study.","p19692680
+p21670455","IPASS abstract, Methods and Results, overall and mutation-specific progression-free survival, treatment-related context and common adverse events.
+IPASS abstract, Patients and Methods and Results, assay-specific denominators, 954 deaths and subsequent treatment in mutation-positive controls.","https://pubmed.ncbi.nlm.nih.gov/19692680/
+https://pubmed.ncbi.nlm.nih.gov/21670455/"
+c-case-met,Three meanings of elevated MET,Non-small cell lung cancer,MET,"MET
+EGFR","A report says high MET after progression. Can it be matched to a trial before identifying the previous drug, test and threshold?","c-metlung
+c-luminosity
+c-sachi
+c-saffron","METLung selected by protein staining after platinum therapy. LUMINOSITY evaluated a conjugate in non-squamous disease with wild-type EGFR. SACHI required MET amplification in EGFR-mutated disease. SAFFRON selected after osimertinib by intense staining in at least 90% of cells, at least ten MET copies or both.","In SAFFRON, 338 of 1,746 screened were randomized. Its progression hazard ratio of 0.55 describes the combination versus chemotherapy within the eligible population. The assay, disease history and drug mechanism all contribute to that definition.",Neither the staining threshold used for a conjugate nor the activity of one regimen establishes a universal MET cutoff. The combined SAFFRON estimate does not isolate the protein-only subgroup.,"p27937096
+p42368479
+p41544643
+p42929693","METLung abstract, Patients and Methods and Results. Intent-to-treat survival, deaths, progression and serious adverse events. Published online in 2016, journal issue in 2017.
+LUMINOSITY update. Methods and Table 2, response rates and response duration denominators. Results, February 2024 cutoff and safety analysis.
+SACHI abstract, Methods and Findings. Test hierarchy, 30 August 2024 interim cutoff, assigned and treated patients.
+SAFFRON abstract, Background, Methods and Results. Central assessment, MET assay thresholds, screened and randomized groups, progression, overall survival and safety.","https://pubmed.ncbi.nlm.nih.gov/27937096/
+https://pubmed.ncbi.nlm.nih.gov/42368479/
+https://pubmed.ncbi.nlm.nih.gov/41544643/
+https://pubmed.ncbi.nlm.nih.gov/42929693/"
+c-case-breast,A membrane stain at the boundary,Breast cancer,ERBB2,ERBB2,A hormone receptor-positive metastatic tumor scores IHC 0 with membrane staining. Which DESTINY-Breast06 estimate addresses that exact category?,"c-db04
+c-db06
+c-db06-ultra","Of 866 randomized patients after endocrine therapy, 713 had HER2-low tumors and 153 had ultralow tumors. Central progression hazard ratios were 0.62 (95% CI 0.52–0.75) in the primary low group and 0.76 (0.49–1.17) in the exploratory ultralow group.",IHC 0 with membrane staining belonged to the ultralow analysis. The January 2025 US indication includes that group after specified endocrine therapy. A label criterion and the statistical precision of a subgroup estimate answer different questions.,The interval for ultralow expression includes one. DESTINY-Breast04 enrolled a previously chemotherapy-treated population with HER2-low tumors. It supplies no additional IHC 0 comparison.,"p35665782
+p39282896
+c-fda-tdxd-low","DESTINY-Breast04, Patients, Results and Tables 1–3. Use the stratification groups for the primary analysis, rather than antibody retesting subgroups. See Safety for adjudicated lung disease.
+DESTINY-Breast06 abstract, Methods and Results. Primary low-expression population, exploratory ultralow group and lung toxicity.
+27 January action, definitions of low and ultralow expression, companion assay and DESTINY-Breast06 primary and exploratory analyses.","https://pubmed.ncbi.nlm.nih.gov/35665782/
+https://pubmed.ncbi.nlm.nih.gov/39282896/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-fam-trastuzumab-deruxtecan-nxki-unresectable-or-metastatic-hr-positive-her2-low-or-her2"
+c-case-gastric,One comparator counted twice,"Gastric, gastroesophageal junction or esophageal adenocarcinoma",ERBB2,ERBB2,A summary adds 610 and 612 participants from two HERIZON-GEA-01 comparisons. How many unique people did the trial randomize?,"c-herizon-c
+c-herizon-b","Both comparisons used 308 participants assigned trastuzumab with chemotherapy. The experimental arms assigned 302 to zanidatamab, tislelizumab and chemotherapy and 304 to zanidatamab with chemotherapy.","The trial randomized 914 people. A shared comparator makes the two relative effects statistically dependent. The first contrast changes both the antibody and checkpoint therapy, while the second substitutes the antibody on a common chemotherapy background.",The two US indications differ by testing criteria. Only the regimen including tislelizumab extends to IHC 2+ disease with positive in situ hybridization.,"p42202319
+c-fda-zanidatamab","HERIZON-GEA-01 abstract, Methods and Results, dual primary outcomes, two comparisons against the same control, reported interim survival and grade 3 or higher events.
+25 August indications, distinct test requirements with and without tislelizumab, companion diagnostics and HERIZON-GEA-01 efficacy by population.","https://pubmed.ncbi.nlm.nih.gov/42202319/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-zanidatamab-hrii-and-tislelizumab-jsgr-her2-positive-gastric-gastroesophageal-junction"
+c-case-ros1,Two previously treated groups,Non-small cell lung cancer,ROS1,ROS1,Can 38% and 44% response rates rank repotrectinib and zidesamtinib for ROS1-positive disease after a kinase inhibitor?,"c-trident-naive
+c-trident-prior
+c-arros","TRIDENT-1 reported 21 responses in 56 patients after one ROS1 inhibitor and no chemotherapy. ARROS-1 included 117 previously treated patients, 59 after one ROS1 inhibitor and 58 after at least two. The overall response estimate in the FDA analysis was 44%.","The treatment histories differ. Even restricting both analyses to one prior inhibitor would leave separate enrollment, surveillance and selection processes. The 56/71 responses in the inhibitor-naive TRIDENT-1 cohort answer a third question.",Both drug estimates come from uncontrolled cohorts. A difference between two response percentages is insufficient to estimate a comparative effect.,"p38197815
+c-fda-zidesamtinib","TRIDENT-1, Methods, efficacy populations and data cut. Table 2 for confirmed responses by prior inhibitor exposure. Safety at the phase 2 dose.
+22 July action, ARROS-1 prior inhibitor groups, central response and duration, safety warnings.","https://pubmed.ncbi.nlm.nih.gov/38197815/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-zidesamtinib-ros1-positive-non-small-cell-lung-cancer"
+c-case-urothelial,A change in the control arm,Urothelial carcinoma,FGFR3,"FGFR3
+FGFR2",How can erdafitinib improve survival in one THOR cohort while a higher response rate fails to establish survival superiority in another?,"c-thor1
+c-thor1-full
+c-thor2","Cohort 1 compared erdafitinib with chemotherapy after prior checkpoint inhibition. Its initial survival hazard ratio was 0.64 in 266 participants. Cohort 2 compared erdafitinib with pembrolizumab before checkpoint inhibition in 351. Responses were 40.0% versus 21.6%, with median durations of 4.3 versus 14.4 months.","The second cohort’s survival hazard ratio was 1.18. Response probability, response duration among responders and survival among all assigned participants use different populations or clocks. The comparator changed along with the treatment history.","The 278-person update to cohort 1 includes the earlier patients. Protocol eligibility allowed certain FGFR2 fusions, while the 2024 US action specifies susceptible FGFR3 alterations.","p37870920
+p42815410
+p37871702
+c-fda-erdafitinib","THOR cohort 1 abstract, Methods and Results. Randomization, survival after checkpoint therapy and grade 3–4 treatment-related adverse events.
+Introduction, 15 January 2023 primary cutoff. Methods, eligible variants and nominal statistical tests. Results, late enrollment, overall survival and Table 2 safety.
+THOR cohort 2 abstract, Background, Methods and Results. Prior therapy, overall survival, response, response duration and safety. Published online in 2023, journal issue in 2024.
+19 January action, companion test, prior checkpoint therapy caveat and amendment of previous FGFR2 or FGFR3 scope. BLC3001 cohort 1 primary analysis.","https://pubmed.ncbi.nlm.nih.gov/37870920/
+https://pubmed.ncbi.nlm.nih.gov/42815410/
+https://pubmed.ncbi.nlm.nih.gov/37871702/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-erdafitinib-locally-advanced-or-metastatic-urothelial-carcinoma"
+c-case-transplant,When does maintenance begin?,Acute myeloid leukemia,FLT3,FLT3,A group wants to use a survival estimate measured from diagnosis as the effect of maintenance after transplantation. Which comparison starts at the relevant decision?,"c-ratify
+c-quantum
+c-admiral
+c-morpho",RATIFY and QuANTUM-First randomized entire treatment sequences. ADMIRAL enrolled relapsed or refractory disease. MORPHO randomized 356 people after allogeneic transplantation in first remission to gilteritinib maintenance or placebo.,"MORPHO’s overall relapse-free survival hazard ratio was 0.679 (95% CI 0.459–1.005). Of the 356, 180 had detectable FLT3 internal tandem duplication around transplantation. Their prespecified subgroup estimate was 0.515 (0.316–0.838).",The overall primary test missed significance. The subgroup analysis lacked multiplicity adjustment. Surviving to transplant and reaching randomization also select a different population from newly diagnosed disease.,"p28644114
+p37116523
+p31665578
+p38471061","RATIFY Methods and Results, stratification, data lock, Figure 2A–B for survival and subgroups. Grade 3–5 adverse events table.
+QuANTUM-First abstract, Methods and Findings, age range, follow-up, intention-to-treat survival and treatment-emergent safety sets.
+ADMIRAL abstract, Methods and Results. Co-primary survival and full or partial hematologic recovery, complete remission and exposure-adjusted safety.
+MORPHO Methods, transplant timing, residual disease assay, stratification and statistical considerations. Results, Participants, 180/356 detectable around transplant (50.6%, abstract 50.5%). Figures 2–3 and Table 2. No multiplicity adjustment for subgroups.","https://pubmed.ncbi.nlm.nih.gov/28644114/
+https://pubmed.ncbi.nlm.nih.gov/37116523/
+https://pubmed.ncbi.nlm.nih.gov/31665578/
+https://pubmed.ncbi.nlm.nih.gov/38471061/"
+c-case-gist,A variant and a treatment history,Gastrointestinal stromal tumor,PDGFRA,"PDGFRA
+KIT",Two abstracts describe advanced gastrointestinal stromal tumor. One reports 91% response and the other a progression hazard ratio of 0.50. Can they form a single efficacy ranking?,"c-navigator
+c-peak
+c-s0033",NAVIGATOR recorded 51 responses among 56 avapritinib recipients with PDGFRA D842V across starting doses. PEAK randomized 413 people after imatinib to bezuclastinib with sunitinib or sunitinib. KIT exon 9 status stratified that randomization.,NAVIGATOR estimates the fraction with a radiographic response in a variant-defined cohort. PEAK estimates the relative hazard of progression or death under two regimens. An observed genotype difference on imatinib in S0033 offers context for studying heterogeneity.,No common control connects these effects. The US indication for the PEAK combination requires previous imatinib and imposes no KIT mutation requirement.,"p33465704
+p18955451
+c-fda-bezuclastinib
+c-fda-bezuclastinib-label","NAVIGATOR, Methods and Results, cutoff and efficacy requirements. Table 3 all starting doses and Figure 4 duration. See also Safety, cognitive effects.
+Abstract, Patients and Methods and Results. Genotyped subset, size of KIT subgroups, time to progression and treatment doses.
+24 November indication, PEAK study population, central review, crossover and boxed liver warning.
+Section 12.1 on page 8 for KIT inhibition. Section 14 on page 10 for PEAK treatment groups, randomization strata and crossover.","https://pubmed.ncbi.nlm.nih.gov/33465704/
+https://pubmed.ncbi.nlm.nih.gov/18955451/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221283s000lbl.pdf"
+c-case-serum,A blood marker and a vascular target,Hepatocellular carcinoma,KDR,KDR,A chart calls alpha-fetoprotein the molecular target of ramucirumab. What does REACH-2 actually test?,"c-reach
+c-reach2","The antibody targets vascular endothelial growth factor receptor 2, encoded by KDR. REACH randomized 565 participants after sorafenib and missed its overall survival endpoint. REACH-2 randomized 292 after sorafenib with serum alpha-fetoprotein of at least 400 ng/mL.","In the enriched trial, median survival was 8.5 versus 7.3 months with a hazard ratio of 0.710 (95% CI 0.531–0.949). The serum protein defined enrollment. Receptor blockade describes the intervention.",A trial confined to high concentrations cannot determine how treatment effects differ above and below the cutoff. Separate studies also differ in case mix.,"p26095784
+p30665869
+c-fda-ramucirumab
+c-fda-ramucirumab-label
+c-fda-lenvatinib-label","REACH abstract, Methods and Findings. Child-Pugh A eligibility, intention-to-treat survival and grade 3 or higher toxicity in treated patients.
+REACH-2 abstract, Methods and Findings. Alpha-fetoprotein threshold, trial-specific survival, response, symptom deterioration and safety.
+Page 1, hepatocellular carcinoma indication with alpha-fetoprotein threshold and prior sorafenib. Electronic signature on page 4, 10 May.
+Highlights and section 12.1 for vascular endothelial growth factor receptor 2 antagonism. Clinical Studies, REACH-2.
+Section 12.1 on page 38 for receptor names, including KDR, and kinase inhibition. LITESPARK-011 Table 8 for adverse reactions in treated patients and Table 20 for efficacy in randomized patients.","https://pubmed.ncbi.nlm.nih.gov/26095784/
+https://pubmed.ncbi.nlm.nih.gov/30665869/
+https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/125477Orig1s029ltr.pdf
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125477s048lbl.pdf
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206947s037lbl.pdf"
+c-case-renal,When an experimental drug becomes the control,Renal cell carcinoma,KDR,"KDR
+MET
+AXL
+FLT1
+FLT4",Can two trials that both include cabozantinib measure the effect of adding belzutifan to lenvatinib?,"c-meteor
+c-litespark11",METEOR assigned cabozantinib or everolimus after prior vascular receptor inhibition. LITESPARK-011 assigned lenvatinib with belzutifan or cabozantinib after checkpoint therapy. Both kinase inhibitors act on vascular receptors. Cabozantinib also inhibits MET and AXL.,The second study found a progression-free survival hazard ratio of 0.74 (95% CI 0.61–0.89) and a final overall survival hazard ratio of 0.85 (0.70–1.03). The first estimate supports a difference in progression-free survival between the full regimens.,Neither trial included lenvatinib alone. Prior exposures and comparators prevent attributing the result to belzutifan alone or to blockade of any particular receptor.,"p27279544
+c-fda-cabozantinib-label
+c-fda-belzutifan
+c-fda-lenvatinib-label","METEOR abstract, Background and Methods on the unplanned second interim analysis, secondary survival endpoint and earlier progression cohort. Findings on survival and adverse events.
+Section 12.1 on page 37 for in vitro kinase targets. Section 14.1, METEOR eligibility and independent review of the initial progression population.
+24 September indication, LITESPARK-011 eligibility, randomized comparator, progression and survival results and safety warnings.
+Section 12.1 on page 38 for receptor names, including KDR, and kinase inhibition. LITESPARK-011 Table 8 for adverse reactions in treated patients and Table 20 for efficacy in randomized patients.","https://pubmed.ncbi.nlm.nih.gov/27279544/
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/208692s019lbl.pdf
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-belzutifan-combination-lenvatinib-advanced-renal-cell-carcinoma-clear-cell-component
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206947s037lbl.pdf"

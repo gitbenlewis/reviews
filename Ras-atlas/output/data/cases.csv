@@ -1,0 +1,118 @@
+﻿id,name,gene,allele,disease,question,trialIds,observations,interpretation,limitation,refs,locators,urls
+c-case-lung,A measurable baseline changes the denominator,KRAS,G12C,Non-small cell lung cancer,Why divide by 124 when 126 people entered the lung cohort?,"c-lung
+c-colorectal
+c-cb200
+c-k12
+c-adeppt-a
+c-adeppt-b
+c-plasma","In the phase 2 lung cohort of CodeBreaK 100, central reviewers could measure baseline disease in 124 of 126 patients. Four complete and 42 partial responses give 46/124 (37.1%, 95% CI 28.6–46.2%). The safety analysis retained 126. Another cohort of the same trial studied colorectal cancer with different prior therapy requirements.","CodeBreaK 200 asked a different question by randomizing 345 patients between sotorasib and docetaxel. Median progression-free survival was 5.6 versus 4.5 months, with a hazard ratio of 0.66 (95% CI 0.51–0.86). KRYSTAL-12 used docetaxel in another trial of adagrasib. Each comparison belongs to its randomized population.",FDA review of CodeBreaK 200 identified unequal withdrawal and treatment initiation. Common comparators do not turn separate trials into a head-to-head drug comparison. ADEPPT illustrates how age and performance status further restrict extrapolation.,"p34096690
+p34919824
+p36764316
+c-fda-cb200
+p40783289
+p43186728","CodeBreaK 100, phase 2 lung cohort. Results, Patients, Efficacy and Safety. Table 2 and Figure 1 for measurable disease and response.
+First published 2021-12-15. Abstract, Methods, Findings and Interpretation. Phase 2 colorectal cohort, baseline measurability and 1 March 2021 cutoff.
+Abstract, Methods and Findings. Randomized efficacy and treated safety populations, central progression review.
+CodeBreaK 200 discussion, p. 37, imbalance in untreated patients and withdrawals immediately after randomization.
+Abstract, Methods and Findings. Intention-to-treat progression-free survival and treated safety groups.
+Abstract, Methods and Results. Cohorts A and B, confirmed responses by week 12, decision boundary, adverse events and quality-of-life sample sizes.","https://pmc.ncbi.nlm.nih.gov/articles/PMC9116274/
+https://pubmed.ncbi.nlm.nih.gov/34919824/
+https://pubmed.ncbi.nlm.nih.gov/36764316/
+https://www.fda.gov/media/172696/download
+https://pubmed.ncbi.nlm.nih.gov/40783289/
+https://pubmed.ncbi.nlm.nih.gov/43186728/"
+c-case-colorectal,"Response, progression and regulation",KRAS,G12C,Colorectal cancer,Can a higher response rate coexist with a negative survival trial?,"c-colorectal
+c-lung
+c-cb300
+c-cb300-os
+c-k1-crc-pooled
+c-k10-primary
+c-k10-response","In the phase 2 colorectal cohort of CodeBreaK 100, 6/62 patients had partial responses to sotorasib alone (9.7%, 95% CI 3.6–19.9%). Colorectal models suggested a role for EGFR feedback. In CodeBreaK 300, sotorasib 960 mg with panitumumab prolonged median progression-free survival relative to investigator choice in the primary publication, 5.6 versus 2.2 months. The later overall survival comparison was inconclusive.","KRYSTAL-10 tested a different pair in second line. More patients responded to adagrasib with cetuximab than to chemotherapy, 108/231 versus 36/230. Neither progression-free nor overall survival met its prespecified test. The earlier US accelerated approval for this colorectal combination was withdrawn on 1 September 2026.",The KRYSTAL-10 report is a conference abstract. Its treatment line differs from the historical indication. The withdrawal did not apply to adagrasib alone in lung cancer. Neither trial isolates the independent effect of the antibody.,"p34919824
+p34096690
+p32430388
+p37870968
+p40215429
+c-krystal10
+c-fda-adagrasib-crc
+c-fda-adagrasib-withdrawal
+c-fda-adagrasib-letter","First published 2021-12-15. Abstract, Methods, Findings and Interpretation. Phase 2 colorectal cohort, baseline measurability and 1 March 2021 cutoff.
+CodeBreaK 100, phase 2 lung cohort. Results, Patients, Efficacy and Safety. Table 2 and Figure 1 for measurable disease and response.
+Figures 1–4 and Supplementary Figure 1, colorectal and lung cancer cell lines, ERK rebound, EGFR blockade and patient-derived models
+Abstract, Methods and Results. Primary analysis by randomized dose, central progression assessment and grade 3 or higher treatment-related events.
+Results, Final OS Analysis and Table 2. Methods and discussion on crossover, prespecified timing and statistical power.
+ESMO Gastrointestinal Cancers Congress, LBA1. Methods, Results and table with footnotes a–d, including different database locks for progression and survival.
+21 June action paragraph and KRYSTAL-1 efficacy evaluation, eligibility and blinded response analysis.
+Krazati plus cetuximab row. The withdrawal date is 1 September 2026. The approval column reads 1 June 2024, in conflict with the original FDA notice of 21 June 2024.
+Pages 1–2 and signature p. 5. The opening paragraph abbreviates the variant as G12. The FDA ledger and original approval specify G12C.","https://pubmed.ncbi.nlm.nih.gov/34919824/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9116274/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7416460/
+https://pubmed.ncbi.nlm.nih.gov/37870968/
+https://pubmed.ncbi.nlm.nih.gov/40215429/
+https://doi.org/10.1016/j.annonc.2026.06.005
+https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-adagrasib-cetuximab-kras-g12c-mutated-colorectal-cancer
+https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals
+https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/216340Orig1s011ltr.pdf"
+c-case-pancreas,Read the population before the median,RAS,G12 and broader enrollment,Pancreatic ductal adenocarcinoma,Why are there two control survival medians for the same trial?,"c-dar-early
+c-rasolute-g12
+c-rasolute-all
+c-setidegrasib-pancreas
+c-sot-pancreas","RASolute 302 enrolled 500 people after one prior line. The dual primary tests concerned 459 people with RAS G12 variants. Median overall survival was 13.2 months with daraxonrasib versus 6.6 with chemotherapy. In all 500 participants the corresponding medians were 13.2 and 6.7 months. Both analyses gave a hazard ratio of 0.40, with respective 95% intervals of 0.30–0.54 and 0.30–0.53.",The study includes the G12 subset inside the overall group. The US FDA approved daraxonrasib on 26 August 2026 for adults with metastatic pancreatic adenocarcinoma after at least one systemic therapy or when multiagent systemic therapy is unsuitable. The indication imposes no RAS mutation requirement.,The trial enrolled patients with ECOG performance status 0 or 1. It does not separately establish benefit for untreated people unable to receive multiagent therapy. G12C and G12D early studies use narrower molecular populations.,"p42223072
+c-rasolute-report
+c-fda-daraxonrasib-label
+c-fda-daraxonrasib
+p41879829
+p36546651","Abstract, Methods and Results. Dual primary endpoints in RAS G12, key secondary endpoints in all randomized patients and overall safety.
+ASCO LBA5. Methods, Results and table for the 10 February 2026 cutoff, arm sizes, overall survival and progression-free survival by population.
+Sections 1, 5, 6.1, 12.1 and 12.3 for indication, safety, mechanism and pharmacokinetics. Section 14, Table 6 and following paragraph for RASolute 302 eligibility and outcomes in all patients and the G12 group.
+26 August indication and RASolute 302 trial population, overall efficacy results and warnings.
+Abstract, Methods and Results. All 203 enrolled, 76 at 600 mg, lung and second- or third-line pancreatic subgroups with distinct efficacy denominators.
+First published 2022-12-21. Abstract, Methods and Results. Patient disposition and efficacy results in the pooled phase 1 and 2 pancreatic population, 1 November 2021 cutoff.","https://pubmed.ncbi.nlm.nih.gov/42223072/
+https://doi.org/10.1200/JCO.2026.44.17_suppl.LBA5
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220910Orig1s000lbl.pdf
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma
+https://pubmed.ncbi.nlm.nih.gov/41879829/
+https://pubmed.ncbi.nlm.nih.gov/36546651/"
+c-case-leukemia,One patient can carry several RAS clones,NRAS and KRAS,Diagnostic and serial variants,Acute myeloid leukemia,Does a higher mutation frequency indicate selection during treatment?,"c-leukemia
+c-aml-profile
+c-aml-clones
+c-tram-1","A diagnostic NRAS hotspot screen identified 257/2,502 patients (10.3%). A separate centralized analysis found 1,775/8,553 patients with NRAS or KRAS alterations. Of these, 1,103 had only NRAS, 445 only KRAS and 227 both. The broader question changes the numerator before any treatment comparison begins.","To study selection, investigators profiled 35 serial samples from 12 patients receiving venetoclax and gilteritinib for relapsed or refractory FLT3-mutated disease. Five had detectable NRAS- or KRAS-mutant populations at baseline. Nine pre-existing clones expanded across four people. Single-cell and bulk assays differed in what they could detect.","Different cohorts do not measure change within a person. Even in paired specimens, cell mixture, assay sensitivity and expression-state changes affect interpretation. Preclinical results with RMC-7977 cannot establish clinical efficacy.","p16434492
+p42886676
+p42224378
+p41144772","Abstract, opening sentences and cytogenetic subgroup analysis. Diagnostic NRAS hotspot screen and patient denominator.
+Abstract, centralized profiling, mutually exclusive gene categories, co-occurrence and multivariable associations by genotype and treatment.
+Methods, Patient samples. Results, Figures 1–3 for patient sampling and clonal trajectories, Figures 5–7 for transcriptional states and resistant cell models.
+Abstract, RMC-7977 experiments in leukemia cell lines with acquired resistance and patient-derived mouse xenografts.","https://pubmed.ncbi.nlm.nih.gov/16434492/
+https://pubmed.ncbi.nlm.nih.gov/42886676/
+https://pubmed.ncbi.nlm.nih.gov/42224378/
+https://pubmed.ncbi.nlm.nih.gov/41144772/"
+c-case-melanoma,An immune mechanism needs its own test,NRAS,Q61 and other qualifying variants,Melanoma,Which part of the evidence actually tests T-cell involvement?,"c-nemo
+c-pima
+c-ribo
+c-ribo-marker
+c-drup","NEMO randomized 402 patients with NRAS Q61-mutated melanoma. Blinded central review found median progression-free survival of 2.8 months with binimetinib and 1.5 months with dacarbazine, hazard ratio 0.62 (95% CI 0.47–0.80). A separate binimetinib–ribociclib expansion recorded 8/41 responses. The studies used different comparators and endpoints.","In melanoma models, depletion of CD4 and CD8 T cells limited regression and durability during RMC-7977 treatment. The experiment tested an immune contribution to sustained tumor control. The same report described responses in two people with NRAS Q61R melanoma given the related clinical compound daraxonrasib.",Neither a mouse depletion experiment nor two selected clinical observations estimate the population response rate to daraxonrasib. Dacarbazine in NEMO supplies no direct comparison with checkpoint blockade.,"p28284557
+nct01763164
+p35294522
+p41186497","Abstract, Methods and Findings. NEMO randomized population, blinded progression review and grade 3–4 adverse events.
+Study Identification, Lead Sponsor and Overall Status. Record verified 2021-03, update posted 2021-03-22. Study-wide status. Eligibility Criteria, centrally confirmed NRAS Q61 mutation in tumor tissue. Excludes uveal and mucosal melanoma.
+Methods and Results. Dose expansion, baseline characteristics, response and safety. Figure 3, exploratory cell-cycle gene co-alterations in pretreatment specimens.
+Figures 4 and 5, Supplementary Figure S4, and clinical trial methods and case descriptions. T-cell depletion, combination in mice and two patients with NRAS Q61R melanoma.","https://pubmed.ncbi.nlm.nih.gov/28284557/
+https://clinicaltrials.gov/study/NCT01763164
+https://pubmed.ncbi.nlm.nih.gov/35294522/
+https://pubmed.ncbi.nlm.nih.gov/41186497/"
+c-case-head-neck,"Change the reviewer, change the estimate",HRAS,High tumor variant allele frequency,Head and neck squamous cell carcinoma,"How did 31 treated patients become 20 evaluable patients, and how should a later study be read?","c-head-neck
+c-aim-independent
+c-aim-investigator
+c-thyroid
+c-salivary","KO-TIP-001 selected 22 of 31 treated patients after revising eligibility. Tumor HRAS variant allele frequency had to be at least 20%. From 20% to below 35%, serum albumin also had to be at least 3.5 g/dL. Investigators recorded 11/20 responses among evaluable patients (55%, 95% CI 31.5–76.9%). Excluding the expanded-access patient gives 10/19.","AIM-HN included all 50 treated patients meeting its high-frequency threshold out of 59 treated overall. The independent facility counted 10/50 responses (20%, 95% CI 10–34%). Investigators counted 15/50 (30%, 95% CI 18–45%) in those same 50 people.",The independent assessment was primary. The studies differ in selection and response denominators. Neither supplies a randomized test of the frequency threshold. An HRAS alteration in thyroid or salivary gland cancer does not make those diseases interchangeable.,"p33750196
+c-aim-hn
+nct03719690
+nct02383927
+p32557577","Methods, eligibility amendment and albumin exception. Results, response with and without expanded access, Figure 1 and Tables 2–3. The analysis uses a variant allele frequency of at least 20%.
+ESMO Congress 2023, LBA47. Methods, Results and table, high variant allele frequency group by independent and investigator assessment.
+Study Identification, Lead Sponsor and Overall Status. Record verified 2024-05, update posted 2024-06-21. Study-wide status. Results, Primary Outcome Measure, objective response in the high variant allele frequency population.
+Study Identification, Lead Sponsor and Overall Status. Record verified 2024-07, update posted 2024-07-11. Study-wide status. Results, Participant Flow and Primary Outcome Measures by cohort. Cohort 1 thyroid count and interval use the response analysis set. Adverse Events, Cohort 1 serious events. For head and neck cancer the registry displays a strict greater-than threshold, while the published analysis uses at least 20%.
+Methods, protocol cohort and expanded access. Results, Study Population, central imaging assessment, follow-up and 6 January 2020 analysis.","https://pubmed.ncbi.nlm.nih.gov/33750196/
+https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2023_abstracts/LBA47.html.pdf
+https://clinicaltrials.gov/study/NCT03719690
+https://clinicaltrials.gov/study/NCT02383927
+https://pubmed.ncbi.nlm.nih.gov/32557577/"

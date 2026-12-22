@@ -1,0 +1,10 @@
+# Preserve embedded HTML, evidence tables and example archive inputs across checkouts.
+/index.html text eol=lf
+/REFERENCES.md text eol=lf
+data/examples/*.csv text eol=lf
+examples/*.md text eol=lf
+examples/*.py text eol=lf
+examples/*.R text eol=lf
+output/data/*.csv -text whitespace=cr-at-eol
+output/data/*.zip binary
+output/pdf/*.pdf binary

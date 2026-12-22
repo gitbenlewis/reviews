@@ -1,0 +1,77 @@
+﻿id,name,stimulus,steps,model,evidence,limitation,refs,locators,urls
+b-path-mapk,The RAF–MEK–ERK relay,Switching KRAS into its GTP-bound state,"KRAS·GTP
+RAF
+MEK
+ERK",Signal relay supported by RAS biochemistry and a phosphorylation survey of pancreatic cancer models.,Active RAS can recruit RAF. The kinase relay activates MEK and then ERK. Thousands of phosphorylation sites depended on ERK activity in the survey.,Dependence on ERK does not demonstrate that each substrate physically contacted ERK.,"b-p28666118
+b-p38843329","Cell. Sections on RAS structure and the GTPase cycle, nucleotide exchange, hydrolysis and association with effectors at membranes.
+Science. Abstract. KRAS-regulated signaling and ERK-dependent phosphorylation sites in pancreatic models.","https://pubmed.ncbi.nlm.nih.gov/28666118/
+https://pubmed.ncbi.nlm.nih.gov/38843329/"
+b-path-pi3k,A compensating route for uptake,An altered KRAS effector interaction,"KRAS G12R
+Weak p110α binding
+PI3Kγ bypass
+Protein uptake",Biochemical measurements and pancreatic cancer cells. The steps describe a compensating route without a direct link between the two PI3K enzymes.,"G12R had impaired binding to p110α. PI3Kγ contributed to macropinocytosis, allowing cells to take up extracellular material despite that defect.",The compensating activity was independent of mutant KRAS in this setting. Other mutant backgrounds also used PI3Kγ.,"b-p31649109
+b-p25644265","Cancer Discov. Abstract and Figures 1 and 6. G12R interaction with p110α, PI3Kγ compensation and macropinocytosis in pancreatic cancer models.
+Cancer Res. Abstract. Human tumor versus adjacent tissue metabolite levels, macropinocytosis and extracellular protein use in culture.","https://pubmed.ncbi.nlm.nih.gov/31649109/
+https://pubmed.ncbi.nlm.nih.gov/25644265/"
+b-path-feedback,ERBB receptor feedback,Experimental inhibition of KRAS G12D,"G12D inhibition
+EGFR and HER2 rise
+Dual blockade tested
+Greater suppression","Intervention sequence in pancreatic cancer cells, organoids and mice.","After MRTX1133, the receptors showed greater expression and phosphorylation. Combined KRAS and ERBB blockade enhanced suppression in these models.",This comparison tested a feedback hypothesis. Receptor activation alone does not establish a safe or effective clinical combination.,"b-p37378556
+b-p42095550","Cancer Res. Abstract. Receptor activity after MRTX1133, concurrent ERBB inhibition and separate cell and mouse endpoints.
+Cancer Res. Abstract and Significance. GAB1 recruitment, wild-type RAS signaling and response to mutant KRAS inhibitors in PDAC cells.","https://pubmed.ncbi.nlm.nih.gov/37378556/
+https://pubmed.ncbi.nlm.nih.gov/42095550/"
+b-path-tgf,A change in SOX4 partners,TGF-β in a responsive epithelial cell,"TGF-β
+SMAD4-dependent shift
+KLF5 falls
+SOX4-linked death",Regulatory relationships in pancreatic cancer models.,A change in epithelial state lowered KLF5. SOX4 could then favor cell death. TGF-β could still induce SOX4 without SMAD4.,The state change and SOX4 induction use distinguishable routes. TGF-β can have different effects on surrounding cells.,"b-p26898331
+b-p26980767","Cell. Abstract. SMAD4-dependent epithelial state change, KLF5 repression, SOX4 induction and cell death.
+Cancer Res. Abstract. Epithelial versus systemic TGF-β receptor deficiency, fibrosis, immune effects and human correlations.","https://pubmed.ncbi.nlm.nih.gov/26898331/
+https://pubmed.ncbi.nlm.nih.gov/26980767/"
+b-path-wnt,Dependence on secreted WNT,Loss of a regulator of surface receptors,"RNF43 loss
+Frizzled retained
+WNT signal
+β-catenin response",Regulatory sequence in pancreatic cancer cells and xenografts.,Loss of RNF43 left more receptor at the surface. Growth of susceptible lines depended on WNT secretion and β-catenin.,"This is a ligand-dependent model. A reported RNF43 variant may retain activity, and responses in cell lines cannot establish clinical benefit.","b-p23847203
+b-p33067269","Proc Natl Acad Sci U S A. Abstract. Surface Frizzled, the 39-line pancreatic panel and interventions targeting ligand secretion, β-catenin and RNF43.
+Cancer Res. Abstract. Reporter and endogenous RNF43 results, common germline alleles, domain effects and C-terminal truncations.","https://pubmed.ncbi.nlm.nih.gov/23847203/
+https://pubmed.ncbi.nlm.nih.gov/33067269/"
+b-path-hippo,YAP1 and escape from KRAS dependence,Recurrence after withdrawal of mutant Kras expression,"Kras switched off
+YAP1 gain in relapses
+TEAD2 and E2F
+Cell cycle genes","Sequence of observations in a mouse model, followed by functional testing.",Some recurrent tumors had extra Yap1 copies and more YAP1. Cooperation with TEAD2 and E2F supported expression of genes for replication and division.,The experiment does not show that switching off Kras directly causes amplification. Other tumors and clinical drug exposures can follow different routes.,"b-p24954535
+b-p30142336","Cell. Abstract. Relapse after loss of mutant Kras expression, Yap1 amplification, Tead2 and E2F cooperation.
+Gastroenterology. Abstract, Results. Mutant Gnas with oncogenic Kras, pancreatic cysts, PDAC development and YAP1 localization.","https://pubmed.ncbi.nlm.nih.gov/24954535/
+https://pubmed.ncbi.nlm.nih.gov/30142336/"
+b-path-autophagy,Recycling under metabolic stress,ERK inhibition in a KRAS-driven model,"ERK inhibition
+Metabolic stress
+Recycling increases
+Autophagy dependence",Parallel metabolic observations and a combined perturbation in pancreatic cancer models.,Glycolytic and mitochondrial activity declined while more material passed through autophagy. Inhibiting this recycling increased the effect of ERK blockade.,The measurements support a compensatory response. A clinical trial with chemotherapy and hydroxychloroquine used a different partner.,"b-p30833752
+b-p31120501","Nat Med. Abstract. Autophagic flux, glycolytic and mitochondrial function after KRAS or ERK suppression, and dual inhibition.
+JAMA Oncol. Abstract, Design, Results and Conclusions. Previously untreated advanced disease, response and primary survival endpoint at 12 months.","https://pubmed.ncbi.nlm.nih.gov/30833752/
+https://pubmed.ncbi.nlm.nih.gov/31120501/"
+b-path-stroma,Inflammatory fibroblasts,Interleukin 1 released by cancer cells,"Tumor IL-1
+Fibroblast LIF
+JAK and STAT
+Inflammatory state",Intercellular signaling in organoid and mouse studies.,"Interleukin 1 induced leukemia inhibitory factor in fibroblasts, activating the JAK/STAT pathway. TGF-β opposed this response by reducing IL1R1 expression.",Cells at different distances receive different inputs. A state marker alone cannot establish lineage or the concentration of a nearby signal.,"b-p28232471
+b-p30366930","J Exp Med. Abstract. Myofibroblasts near neoplastic cells in human and mouse tissue, and inflammatory fibroblasts in coculture.
+Cancer Discov. Abstract. Tumor ligands, the IL-1 to LIF and JAK/STAT route, and opposition by TGF-β through IL1R1.","https://pubmed.ncbi.nlm.nih.gov/28232471/
+https://pubmed.ncbi.nlm.nih.gov/30366930/"
+b-path-immune,Loss of antigen display,Autophagy-dependent handling of antigen-presenting proteins,"MHC class I
+NBR1 recognition
+Lysosomal loss
+Less surface display",Protein trafficking in pancreatic cancer cells and immune effects in mice.,NBR1 helped route MHC class I molecules to lysosomes. Lower surface display affected the capacity of CD8 T cells to recognize cancer cells.,This mechanism can occur without a new mutation. MHC class II expression on fibroblasts represents a different interaction.,"b-p32376951
+b-p31197017","Nature. Abstract. NBR1-dependent delivery of MHC class I to lysosomes, surface expression and CD8 T-cell dependence.
+Cancer Discov. Abstract. Fibroblast expression of MHC class II and CD74, costimulation and antigen-specific activation of CD4 T cells.","https://pubmed.ncbi.nlm.nih.gov/32376951/
+https://pubmed.ncbi.nlm.nih.gov/31197017/"
+b-path-nrg1,A rearranged ligand activates a receptor pair,An expressed neuregulin fusion retaining its receptor-binding region,"NRG1 fusion ligand
+HER3 binding
+HER2 pairing
+PI3K signaling","Binding and signaling in fusion models across tumor types, with NRG1 fusions documented in pancreatic cancers.",The EGF-like region of neuregulin can bind HER3. Its partnership with HER2 engages pathways including PI3K. A fusion ligand can therefore support growth without encoding its own kinase.,Binding evidence depends on the retained region. Clinical behavior cannot be inferred from a rearrangement name alone.,"b-p33824166
+b-p35135829
+b-p31068372
+b-p41390931","Clin Cancer Res. Introduction on the retained EGF-like region, experimental results on HER3 and downstream signaling in fusion models.
+Cancer Discov. Abstract and Significance. NRG1 chimeric ligands, HER2 and HER3 targeting and evidence in fusion models.
+Clin Cancer Res. Abstract, Experimental Design and Results. Paired genome and transcriptome analysis, 47 patients and three KRAS wild-type cases.
+J Natl Cancer Inst. Abstract, Methods and Results. Institutional series of 48 fusion-positive patients across cancers, testing modality, partners and PDAC findings. Methods, Fusion detection. Figures 1, 2A and 4A and pancreatic cohort text. Paired assays, fusion domains and partners. Abstract and Results. RNA and DNA ascertainment in NRG1-positive tumors.","https://pubmed.ncbi.nlm.nih.gov/33824166/
+https://pubmed.ncbi.nlm.nih.gov/35135829/
+https://pubmed.ncbi.nlm.nih.gov/31068372/
+https://pubmed.ncbi.nlm.nih.gov/41390931/"

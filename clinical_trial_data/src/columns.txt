@@ -1,0 +1,397 @@
+# In a column code, dots mark a way to read the parts. They are not in the CSV.
+# Shared fields and demographics
+STUDY.ID|Study identifier|Identifies the trial. Pair it with the full subject identifier when joining tables.
+DOMAIN|Domain abbreviation|Names the SDTM table that contains this record.
+U.SUBJ.ID|Unique subject identifier|Follow this person across datasets and studies. Keep the full string, including leading zeros.
+SUBJ.ID|Subject identifier within the study|The local participant code. Another study could also have a participant 001.
+SITE.ID|Study site identifier|The center that enrolled the participant.
+RF.IC.DTC|Informed consent date/time|When the participant agreed to take part.
+RF.ST.DTC|Subject reference start date/time|Day 1 for SDTM study days. Here the reference is the first dose.
+RF.EN.DTC|Subject reference end date/time|End of the defined reference period, here the last dose. Follow-up can continue.
+RF.X.ST.DTC|First treatment date/time|When the participant first received any study treatment.
+RF.X.EN.DTC|Last treatment date/time|End of the last actual treatment interval across products.
+RF.P.EN.DTC|End of participation date/time|Last participation or follow-up date under the study rules.
+DTH.DTC|Death date/time|Recorded death date as text. Compare with the numeric DTHDT in ADSL.
+DTH.FL|Death flag|Y means death was recorded. A blank by itself does not establish survival.
+AGE|Age|Age in years at the reference point used by this study.
+AGE.U|Age unit|Unit used to express AGE.
+SEX|Sex|Standardized value from the enrollment form. M means male in this record.
+ARM.CD|Planned arm code|Short code for the randomized group. E means experimental.
+ARM|Planned arm description|The treatment group assigned at randomization, even if dosing later differs.
+ACT.ARM.CD|Actual arm code|Short code for the path the participant actually followed.
+ACT.ARM|Actual arm description|The study group the person actually followed. ARM records the planned assignment.
+ARM.NRS|Reason arm is missing|Explains a missing planned or actual arm. Both are populated here.
+COUNTRY|Study site country|Three-letter country code. USA denotes the United States.
+VISIT.NUM|Visit number|Scheduled collection visit. Its number can differ from the analysis visit or the actual study day.
+# Disposition
+DS.SEQ|Disposition sequence number|Identifies one milestone or outcome for this person in DS.
+DS.TERM|Reported disposition term|What the site recorded as the milestone, outcome or reason.
+DS.DECOD|Standardized disposition term|Coded event or reason used to group reports. This row identifies randomization.
+DS.CAT|Disposition category|Distinguishes a protocol milestone from a treatment or study disposition.
+DS.S.CAT|Disposition subcategory|Optional further grouping, such as treatment versus study follow-up.
+DS.ST.DTC|Disposition event date/time|When the milestone or outcome occurred.
+DS.ST.DY|Disposition start study day|Day relative to the reference start. Here randomization was one day before dosing.
+# Collected and standardized exposure
+EC.SEQ|Collected exposure sequence|Identifies this administration report within the participant's EC records.
+EC.LNK.ID|Collected exposure link identifier|Matches EXLNKID in the derived dose interval and ROWID in the original dose log.
+EC.TRT|Collected treatment name|The product as recorded by the site, here identified by its kit.
+EC.MOOD|Record intent|PERFORMED describes an actual administration record. Check occurrence separately.
+EC.PRESP|Prespecified treatment indicator|Y means the form asked about this treatment in advance.
+EC.OCCUR|Treatment occurrence|Y means administration took place. A missed interval can also have an EC record.
+EC.DOSE|Collected dose|Amount reported per administration in the unit given by ECDOSU.
+EC.DOS.U|Collected dose unit|Unit for the amount reported in ECDOSE.
+EC.DOS.FRQ|Collected dosing frequency|QD means once daily in the administration log.
+EC.ST.DTC|Collected start date/time|Beginning of the interval reported on the treatment form.
+EC.EN.DTC|Collected end date/time|End of the reported administration interval.
+EC.ST.DY|Collected start study day|First day of this interval relative to the subject reference start.
+EC.EN.DY|Collected end study day|Last day of this interval on the same clock.
+EX.SEQ|Exposure sequence number|Identifies one exposure interval for this participant. Use it with the subject key.
+EX.LNK.ID|Exposure link identifier|Matches ECLNKID in EC and ROWID in the dose log for this interval.
+EX.TRT|Name of treatment|The treatment administered during this interval. ACTARM describes the participant's overall arm.
+EX.DOSE|Dose per administration|Amount taken each time. Use EXDOSU and EXDOSFRQ to interpret it.
+EX.DOS.U|Dose unit|Unit for EXDOSE. Here the dose is expressed as a tablet count.
+EX.DOS.FRQ|Dosing frequency|QD means once daily. The amount per dose is in EXDOSE.
+EX.ROUTE|Route of administration|ORAL means the participant took the treatment by mouth.
+EX.ST.DTC|Treatment start date/time|First administration in this interval. The text gives a date with no clock time.
+EX.EN.DTC|Treatment end date/time|Last administration in this interval. The participant can have later intervals.
+EX.ST.DY|Treatment start study day|First day of this interval relative to the subject reference start.
+EX.EN.DY|Treatment end study day|Final day of this interval relative to the same reference.
+# Adverse events
+AE.SEQ|Adverse event sequence number|Identifies a specific AE row within this person. ADAE carries the same number.
+AE.GRP.ID|Adverse event group identifier|Links segments of one episode. The earlier, milder segment also belongs to group A.
+AE.TERM|Reported adverse event term|Original symptom or diagnosis as reported by the investigator.
+AE.DECOD|Coded adverse event term|Groups equivalent descriptions. This exercise uses a fictional coding list.
+AE.BOD.SYS|Body system or organ class|Broad grouping of symptoms for summaries. This example uses local categories.
+AE.SEV|Adverse event severity|How intense the event was. Check AESER separately for seriousness.
+AE.TOX.GR|Adverse event toxicity grade|Graded intensity from the event form. This study uses teaching grades.
+AE.SER|Serious event indicator|Whether any seriousness criterion was met. N means no.
+AE.S.HOSP|Hospitalization criterion|Whether the event required or prolonged inpatient hospitalization.
+AE.REL|Causality assessment|Investigator's assessment of the relationship to study treatment.
+AE.ST.DTC|Adverse event start date/time|Reported onset of the event or this segment, retained at its original precision.
+AE.EN.DTC|Adverse event end date/time|Reported end of this episode or segment.
+AE.ST.DY|Adverse event start study day|Onset relative to the subject reference date, here the first dose.
+AE.EN.DY|Adverse event end study day|Day the segment ended on the same clock.
+# Concomitant and prior medications
+CM.SEQ|Medication sequence number|Identifies one medication course for this person.
+CM.TRT|Reported medication name|Drug or regimen recorded in the medication history.
+CM.CAT|Medication category|Study grouping by purpose, such as supportive care or later anticancer therapy.
+CM.ST.DTC|Medication start date/time|When this medication course began.
+CM.EN.DTC|Medication end date/time|Last reported date of use for this course.
+CM.ST.DY|Medication start study day|Negative values precede the reference date. There is no study day zero.
+CM.EN.DY|Medication end study day|End of the course relative to the reference date.
+# Laboratory results
+LB.SEQ|Laboratory sequence number|Identifies this result within the participant. Match to SRCSEQ when SRCDOM is LB.
+LB.REF.ID|Laboratory reference identifier|Accession linking an observation to the specimen in the vendor file.
+LB.TEST.CD|Laboratory test code|NEUT identifies the neutrophil count. Pair with LBTEST for the full name.
+LB.TEST|Laboratory test name|Human-readable name of the measured analyte.
+LB.OR.RES|Original laboratory result|What the laboratory reported as text, before conversion or standardization.
+LB.OR.RES.U|Original result unit|Unit supplied by the vendor for LBORRES.
+LB.ST.RES.C|Standardized result as text|Character representation in the standard unit. It can also retain text results.
+LB.ST.RES.N|Numeric standardized result|The number used for analysis after harmonizing units. Check LBSTRESU.
+LB.ST.RES.U|Standardized result unit|Here 10^9/L means billions of cells per liter.
+LB.STAT|Laboratory completion status|Used for an unperformed test. This test returned a result, so status is blank.
+LB.REAS.ND|Reason test was not done|Reason for nonperformance, if documented. This test was done.
+LB.DTC|Specimen collection date/time|When the specimen was obtained, independent of the report date.
+LB.DY|Specimen collection study day|Day of collection relative to the participant's reference start.
+LB.TPT|Planned sampling time point|Within-visit timing such as pre-dose. No timing label is supplied for this draw.
+# Vital signs
+VS.SEQ|Vital sign sequence number|Identifies a single vital sign result for this participant.
+VS.TEST.CD|Vital sign test code|Short code for the measurement, here body weight.
+VS.TEST|Vital sign test name|Readable name paired with VSTESTCD.
+VS.OR.RES|Original vital sign result|Measurement as reported, retaining its text representation.
+VS.OR.RES.U|Original vital sign unit|Unit of the reported value. kg means kilograms.
+VS.ST.RES.C|Standardized result as text|Text form of the harmonized measurement.
+VS.ST.RES.N|Numeric standardized result|Numeric value available for calculations in ADVS.
+VS.ST.RES.U|Standardized result unit|Unit for VSSTRESN after conversion, if needed.
+VS.DTC|Measurement date/time|When staff obtained the vital sign.
+VS.DY|Measurement study day|Day relative to the reference start, here first dose.
+VS.TPT|Planned measurement time point|Label for within-visit timing, if supplied.
+# Genomics and subject characteristics
+GF.SEQ|Genomics sequence number|Identifies a molecular finding for this participant.
+GF.REF.ID|Genomics reference identifier|Links the finding to the laboratory's specimen identifier.
+GF.TEST.CD|Genomics test code|DUPLCN denotes a duplication. The source report narrows this to an internal tandem duplication.
+GF.TEST|Genomics test name|Type of alteration assessed for the named gene.
+GF.TST.DTL|Genomics test detail|DETECTION asks whether the alteration is present.
+GF.SYM|Gene or other feature symbol|FLT3 is the gene tested for this result.
+GF.SPEC|Specimen type|Here the tested material is DNA extracted from bone marrow.
+GF.METHOD|Genomics test method|Laboratory technique used to examine the specified target.
+GF.GEN.REF|Genome reference|GRCh38 identifies the reference assembly used by the assay.
+GF.OR.RES|Original genomic result|Laboratory interpretation before mapping to a common category.
+GF.ST.RES.C|Standardized genomic result|Categorical finding in text form. POSITIVE applies to the specific target tested.
+GF.STAT|Genomics completion status|Used when a test was not performed. This assay has a result.
+GF.REAS.ND|Reason assay was not done|Explanation when the assay could not be run. Blank for this completed test.
+GF.DTC|Genomics collection date/time|Collection of the source specimen, before the lab released its report.
+GF.DY|Genomics collection study day|Day of specimen collection relative to the subject reference date.
+SC.SEQ|Characteristic sequence number|Identifies one characteristic recorded for this participant.
+SC.TEST.CD|Characteristic code|CYTORISK identifies the study's cytogenetic stratum.
+SC.TEST|Characteristic name|Name of the characteristic assessed at baseline.
+SC.OR.RES|Original characteristic result|Category supplied on the enrollment form.
+SC.ST.RES.C|Standardized characteristic|Analysis-ready spelling of the category. It describes cytogenetics only.
+SC.DTC|Characteristic assessment date/time|When the site assigned the cytogenetic category.
+SC.DY|Characteristic assessment day|Day of assessment relative to the reference date.
+# Response, procedures and vital status
+RS.SEQ|Response sequence number|Identifies this assessment result within the participant.
+RS.TEST.CD|Response test code|OVRLRESP denotes the overall response assessment.
+RS.TEST|Response test name|Full name of the evaluation identified by RSTESTCD.
+RS.CAT|Response category or criteria|Here ELN 2022 identifies the European LeukemiaNet criteria used in the exercise.
+RS.EVAL|Response evaluator|Who judged the response, here an independent assessor.
+RS.OR.RES|Original response result|Committee's description before coding.
+RS.ST.RES.C|Standardized response as text|CRh means complete remission with partial hematologic recovery.
+RS.DTC|Response assessment date/time|When the response was assessed.
+RS.DY|Response assessment study day|Day relative to first dose. The response landmark uses randomization instead.
+PR.SEQ|Procedure sequence number|Identifies one procedure within this participant.
+PR.TRT|Reported procedure name|The procedure performed. TRT in PR refers to a procedure.
+PR.DECOD|Coded procedure term|Standardized study term, here an allogeneic transplant using donor cells.
+PR.ST.DTC|Procedure start date/time|When the procedure began.
+PR.EN.DTC|Procedure end date/time|When it ended. The transplant is recorded on one date.
+PR.ST.DY|Procedure start study day|First day of the procedure relative to the reference start.
+PR.EN.DY|Procedure end study day|Last day of the procedure on the same clock.
+SS.SEQ|Status sequence number|Identifies this vital-status observation for the participant.
+SS.TEST.CD|Status test code|SURVSTAT identifies a check of survival status.
+SS.TEST|Status test name|The question asked at follow-up, here whether the participant is alive.
+SS.OR.RES|Original status result|Vital status as reported at this contact.
+SS.ST.RES.C|Standardized status as text|Harmonized status for the observation date.
+SS.DTC|Status observation date/time|When the status was documented at follow-up.
+SS.DY|Status observation study day|Day counted from the study reference start. The survival clock starts a day earlier.
+# Analysis fields
+RAND.DT|Randomization date|When the participant was assigned to a group. This anchors overall survival.
+TRT.01.P|Planned treatment in period 1|Assigned treatment for the first period. Use it for the randomized comparison.
+TRT.01.A|Actual treatment in period 1|First product received in this study. Use actual exposure for the safety summaries.
+TRT.S.DT|First treatment date|Date of the first positive dose, carried from the treatment history.
+TRT.E.DT|Last treatment date|End of the last positive-dose interval. Follow-up can continue after this date.
+ITT.FL|Intent-to-treat population flag|Y includes this participant in the randomized analysis population.
+SAF.FL|Safety population flag|Y means the participant received at least one positive dose.
+DTH.DT|Death date|Numeric analysis date from the reconciled death information.
+FLT3|Fms related receptor tyrosine kinase 3|Study field for the FLT3 internal tandem duplication assay. POSITIVE means detected.
+NPM1|Nucleophosmin 1|Study field for the NPM1 assay. NEGATIVE applies only to the tested alterations.
+CYTO.RISK|Cytogenetic risk category|Study-defined chromosome risk group. This alone does not assign integrated genetic risk.
+PARAM.CD|Analysis parameter code|Short identifier for what this row measures. Read it with PARAM before using AVAL.
+PARAM|Analysis parameter|Full name and, when relevant, the unit of the outcome being analyzed.
+A.VAL|Numeric analysis value|The result for this parameter. Its meaning and unit depend on PARAM.
+A.VAL.C|Character analysis value|Text result. Here CRh is complete remission with partial hematologic recovery.
+A.DT|Analysis date|Date of the measurement, assessment or outcome represented by this row.
+A.DY|Analysis relative day|Day relative to the first dose here. The day before day 1 is day -1.
+A.VISIT|Analysis visit|Window chosen for reporting. Day 28 falls in the Day 29 window.
+A.VISIT.N|Analysis visit number|Numeric ordering of the analysis visit. Here it equals the target day.
+A.BL.FL|Analysis baseline flag|Y marks the row selected as baseline. This follow-up row instead carries BASE.
+BASE|Baseline value|Value from the selected pre-dose record for this person and parameter.
+CHG|Change from baseline|Subtract BASE from AVAL. The change retains the measurement unit.
+P.CHG|Percent change from baseline|100 times CHG divided by BASE for a suitable scale and nonzero baseline.
+ANL.01.FL|Analysis flag 01|Y marks a record selected by the first analysis rule for this dataset.
+A.TOX.GR|Analysis toxicity grade|Grade assigned to this count using illustrative study bands.
+B.TOX.GR|Baseline toxicity grade|Grade of the baseline count under the same illustrative rules.
+WORST.FL|Worst result flag|Y selects the worst post-dose grade per person and test under the study rule.
+SRC.DOM|Source domain|The SDTM table that supplied the traced observation.
+SRC.VAR|Source variable|The field in SRCDOM that supplied this value or date.
+SRC.SEQ|Source sequence number|Match the sequence in SRCDOM for the same participant. DM has no sequence field.
+A.ST.DT|Analysis start date|Start of the event segment or medication course under the analysis rules.
+A.ST.DT.F|Start date imputation flag|A blank here means the start date was complete. D would mark a filled-in day.
+A.EN.DT|Analysis end date|Last date in the event segment or treatment interval.
+A.ST.DY|Analysis start day|First day of this occurrence relative to first dose. A negative day precedes dosing.
+TRT.EM.FL|Treatment-emergent flag|Y means the event began or worsened within the study's safety window.
+PRE.FL|Pre-treatment start flag|Y means this medication started before the first study dose.
+ON.TRT.FL|On-treatment flag|Y means some of this medication course overlapped study treatment.
+START.DT|Time origin date|Date the endpoint clock starts. For overall survival this is randomization.
+CNSR|Censoring indicator|For this study, 0 means an event occurred and 1 means follow-up was right-censored.
+EVNT.DESC|Event or censoring description|Why this endpoint clock stopped. Death is the event for overall survival.
+# Source-only fields
+ID|Participant identifier|Key in the original study transfer. It becomes USUBJID in the trial datasets.
+ROW.ID|Source row identifier|Record locator for this original form or vendor result, even after reordering.
+SITE|Study site|Site code submitted by the enrolling center.
+AGE_YRS|Age in years|Age supplied as text on the form. DM stores the number and unit separately.
+SEX_AT_ENTRY|Sex at enrollment|Reported sex before conversion to the study's code list.
+PLAN|Planned study arm|Randomized group. E denotes the experimental assignment.
+CONSENT|Informed consent date|Date the participant agreed to enter the study.
+DIAGNOSIS|Diagnosis at enrollment|De novo AML means newly arising acute myeloid leukemia.
+MARROW_PCT|Bone marrow blast percentage|Percentage of marrow cells classified as blasts at this assessment.
+RISK.DATE|Risk assignment date|Date of the baseline cytogenetic classification.
+EVENT|Disposition event|The site-recorded milestone or outcome.
+REASON|Reported reason|Form-specific explanation. Its meaning depends on the type of record.
+YEAR|Calendar year|Year of the disposition event. Combine with MONTH and DAY.
+MONTH|Calendar month|Month number. Use two digits for the month in an ISO date.
+DAY|Calendar day of month|Day within the month, independent of day counting in the trial.
+KIT|Treatment kit code|Study product actually dispensed. E identifies the experimental kit.
+START|Interval start|First reported day in this dose interval or medication course.
+END|Interval end|Last reported day in the interval.
+TABLETS|Tablets per administration|Tablet count per dose, supplied as text by the site.
+ACCESSION|Specimen accession|Laboratory identifier. Pair it with the analyte and participant to resolve revisions.
+REV|Report revision number|Use the latest valid revision for this specimen and test.
+ANALYTE|Laboratory analyte|ANC stands for absolute neutrophil count, mapped to NEUT in LB.
+RESULT|Reported result|Original value as text. Read it with the reporting unit.
+UNIT|Reported result unit|Here 10^9/L means billions of cells per liter.
+DRAW|Specimen draw date|When the site collected the sample.
+VISIT|Source visit number|Visit identifier on the source form. Here visit 6 maps to VISITNUM 6.
+TIMING|Timing within the visit|Pre-dose or post-dose when specified. This record has no such label.
+OBSERVED|Vital sign collection date|Date of the weight and temperature measurements.
+WEIGHT_KG|Weight in kilograms|Body weight as text. The VS table separates the measurement and its unit.
+TEMP_C|Temperature in degrees Celsius|Body temperature on the same form. It becomes its own VS row.
+TERM|Reported adverse event term|Symptom as described on the event form.
+LOCAL_CODE|Local symptom code|Study-specific coding key for similar descriptions. TIRED maps to Reduced energy.
+EPISODE|Episode identifier|Connects related segments, including a worsening of an existing symptom.
+ONSET|Onset date|Date this event segment began.
+RESOLVED|Resolution date|Date this event segment ended, if known.
+GRADE|Reported severity grade|Numerical grade for the segment, separate from seriousness.
+INTENSITY|Severity description|Verbal description of symptom intensity.
+SERIOUS|Seriousness indicator|Whether the event met any seriousness criterion.
+ADMISSION|Inpatient admission indicator|Whether the event led to an inpatient admission.
+RELATED|Relationship to treatment|Investigator's assessment of whether treatment contributed.
+SPECIMEN|Specimen identifier|The molecular laboratory's sample key. In GF it becomes GFREFID.
+TISSUE|Tissue of origin|Biological source of the tested material.
+COLLECTED|Specimen collection date|When the specimen was taken.
+REPORT|Molecular report date|When the lab issued the interpretation, after specimen collection.
+GENE|Gene symbol|FLT3 stands for Fms related receptor tyrosine kinase 3.
+TARGET|Alteration tested|The specific class of genetic alteration covered by this test.
+CALL|Reported assay interpretation|The laboratory's decision for this alteration.
+QC|Quality control status|Pass means the specimen met the assay quality requirements.
+METHOD|Assay method|NGS stands for next-generation sequencing.
+BUILD|Reference genome assembly|GRCh38 is Genome Reference Consortium human build 38.
+ASSAY|Assay and version|Identifies the panel that defined the test scope.
+PIPELINE|Analysis pipeline version|Version of the software workflow that generated the call.
+ASSESSED|Response assessment date|Date of the committee's assessment.
+READOUT|Adjudicated response|Response category returned by the independent review.
+ADEQUATE|Assessment adequacy flag|Y indicates enough evidence was available to assess response.
+ANC|Absolute neutrophil count|Neutrophils in billions per liter. This assessment uses the same count as the example in LB.
+PLT|Platelet count|Platelets in billions per liter at this assessment.
+CIRC_BLAST|Circulating blast indicator|Whether leukemic blasts were seen in peripheral blood. N means no.
+EXTRA.MED|Extramedullary disease indicator|Evidence of leukemia outside blood and marrow. N means no.
+SUPPORT.7|Support in the previous 7 days|Records growth factor support or platelet transfusion in this exercise.
+PRODUCT|Medication name|Product or regimen recorded in the medication history.
+PURPOSE|Reason for medication|Support denotes supportive care in this study.
+PROCEDURE|Procedure performed|Treatment procedure reported by the site, here a transplant from a donor.
+DATE|Procedure date|Calendar date of the procedure.
+CONTACT|Vital status contact date|Date of follow-up evidence about survival.
+STATE|Vital status|Whether the participant was alive or dead at this contact.
+# Additional domain atlas columns have their own example records and explanations.
+AE.ACN|Action taken with study treatment
+AE.S.MIE|Other medically important event criterion
+AE.SP.ID|Sponsor-defined adverse event identifier
+CM.DECOD|Standardized medication name
+CM.DOSE|Medication dose per administration
+CM.DOS.U|Medication dose unit
+CM.INDC|Reason for medication use
+CM.ROUTE|Medication route of administration
+DD.DTC|Death detail collection date/time
+DD.EVAL|Death detail evaluator
+DD.OR.RES|Originally reported death detail
+DD.SEQ|Death detail sequence number
+DD.ST.RES.C|Standardized death detail as text
+DD.TEST|Death detail assessment name
+DD.TEST.CD|Death detail assessment code
+DS.DTC|Disposition information collection date/time
+EC.LNK.GRP|Collected exposure link group
+EC.P.STRG|Pharmaceutical strength per unit
+EC.P.STRG.U|Unit of pharmaceutical strength
+EC.REAS.OC|Reason for treatment occurrence response
+EG.DTC|Electrocardiogram date/time
+EG.OR.RES|Original electrocardiogram result
+EG.OR.RES.U|Original electrocardiogram result unit
+EG.REP.NUM|Electrocardiogram replicate number
+EG.SEQ|Electrocardiogram sequence number
+EG.ST.RES.C|Standardized electrocardiogram result as text
+EG.ST.RES.N|Numeric standardized electrocardiogram result
+EG.ST.RES.U|Standardized electrocardiogram result unit
+EG.TEST|Electrocardiogram test name
+EG.TEST.CD|Electrocardiogram test code
+EG.TPT|Planned electrocardiogram time point
+ELEMENT|Study element description
+EPOCH|Study stage
+ET.CD|Study element code
+EX.DOS.FRM|Dosage form of the treatment
+FA.DTC|Finding assessment date/time
+FA.OBJ|Object of the observation
+FA.OR.RES|Original finding
+FA.SEQ|Finding sequence number
+FA.ST.RES.C|Standardized finding as text
+FA.TEST|Finding assessment name
+FA.TEST.CD|Finding assessment code
+GF.SYM.TYP|Genomic symbol type
+ID.VAR|Identifying variable name
+ID.VAR.VAL|Identifying variable value
+IE.CAT|Inclusion or exclusion category
+IE.TEST|Eligibility criterion
+IE.TEST.CD|Eligibility criterion code
+LB.CAT|Laboratory category
+LB.L.OBX.FL|Last observation before exposure flag
+LB.SPEC|Laboratory specimen type
+MH.CAT|Medical history category
+MH.DECOD|Standardized medical history term
+MH.DTC|History collection date/time
+MH.EN.DTC|History event end date/time
+MH.OCCUR|History event occurrence
+MH.PRESP|Prespecified history item indicator
+MH.SEQ|Medical history sequence number
+MH.ST.DTC|History event start date/time
+MH.TERM|Reported medical history term
+PE.DTC|Physical examination date/time
+PE.EVAL|Physical examination evaluator
+PE.OR.RES|Original physical examination result
+PE.SEQ|Physical examination sequence number
+PE.ST.RES.C|Standardized examination result as text
+PE.TEST|Physical examination name
+PE.TEST.CD|Physical examination code
+PR.CAT|Procedure category
+PR.INDC|Reason for the procedure
+PR.OCCUR|Procedure occurrence
+PR.PRESP|Prespecified procedure indicator
+Q.EVAL|Supplemental qualifier evaluator
+Q.LABEL|Supplemental qualifier label
+Q.NAM|Supplemental qualifier name
+Q.ORIG|Supplemental qualifier origin
+Q.VAL|Supplemental qualifier value
+RACE|Reported race
+R.DOMAIN|Related domain abbreviation
+REL.ID|Relationship identifier
+REL.TYPE|Relationship type
+RS.LNK.ID|Response link identifier
+SE.EN.DTC|Subject element end date/time
+SE.SEQ|Subject element sequence number
+SE.ST.DTC|Subject element start date/time
+SV.CNT.MOD|Visit contact method
+SV.EN.DTC|Visit end date/time
+SV.OCCUR|Visit occurrence
+SV.PRESP|Prespecified visit indicator
+SV.REAS.OC|Reason for visit occurrence response
+SV.ST.DTC|Visit start date/time
+SV.ST.DY|Visit start study day
+SV.UP.DES|Unplanned visit description
+TA.BRANCH|Trial arm branching condition
+TA.ET.ORD|Planned element order in arm
+TA.TRANS|Trial arm transition rule
+TE.EN.RL|Trial element end rule
+TE.ST.RL|Trial element start rule
+TI.RL|Eligibility criterion rule
+TI.VERS|Eligibility criteria version
+TR.DTC|Lesion assessment date/time
+TR.EVAL|Lesion measurement evaluator
+TR.LNK.GRP|Lesion measurement link group
+TR.LNK.ID|Lesion measurement link identifier
+TR.METHOD|Lesion measurement method
+TR.OR.RES|Original lesion result
+TR.OR.RES.U|Original lesion result unit
+TR.SEQ|Lesion measurement sequence number
+TR.ST.RES.C|Standardized lesion result as text
+TR.ST.RES.N|Numeric standardized lesion result
+TR.ST.RES.U|Standardized lesion result unit
+TR.TEST|Lesion measurement name
+TR.TEST.CD|Lesion measurement code
+TS.PARM|Trial summary parameter
+TS.PARM.CD|Trial summary parameter code
+TS.SEQ|Trial summary sequence number
+TS.VAL|Trial parameter value
+TS.VAL.CD|Trial parameter value code
+TS.V.CD.REF|Source of the value code
+TS.V.CD.VER|Version of the value code system
+TU.DTC|Lesion identification date/time
+TU.EVAL|Lesion identification evaluator
+TU.LNK.ID|Lesion link identifier
+TU.LOC|Lesion location
+TU.METHOD|Lesion identification method
+TU.OR.RES|Originally reported lesion classification
+TU.SEQ|Lesion identification sequence number
+TU.ST.RES.C|Standardized lesion classification as text
+TU.TEST|Lesion identification test name
+TU.TEST.CD|Lesion identification test code
+TV.EN.RL|Trial visit end rule
+TV.ST.RL|Trial visit start rule
+VISIT.DY|Planned study day of visit
+VS.POS|Position during vital sign measurement

@@ -1,0 +1,84 @@
+﻿id,name,gene,finding,mechanism,context,assay,limitation,refs,locators,urls
+b-kras,KRAS-mutant disease,KRAS,"A tumor carries an activating KRAS alteration, often at codon 12.",Altered nucleotide cycling can sustain effector signaling. Allele identity and mutant dosage influence the signal.,Genomic group. Either classical or basal-like expression can accompany a KRAS driver.,Tumor DNA sequencing with attention to the exact allele and local copy number.,One allele name cannot define the entire signaling network or predict an individual outcome.,"b-p28810144
+b-p41712870
+b-p26037647
+b-p39753968","Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.
+JCO Precis Oncol. Abstract, Methods and Results. GENIE Biopharma Consortium Pancreas v1.2, KRAS allele counts and survival comparisons by stage at diagnosis.
+Mol Cancer Res. Abstract. Comparison of KRAS mutants by intrinsic and stimulated GTP hydrolysis, nucleotide kinetics, RAF interaction and GDP-bound structures. Structural data and associated coordinates. See the primary paper linked from the PDB record for inhibitor or nucleotide context.
+Nat Med. Abstract. All-stage cohort, KRAS-mutant diploid subset, mutant dosage gain and prognosis. Table 1, Figs. 1, 3 and 4 and Methods. Stage at diagnosis, genomic groups, integer copy fits, genome doubling and paper-specific survival analysis. Online in 2024, journal issue 2025. Table 1, Figs. 1, 3 and 4 and Extended Data Table 3. Distinguish genomic labels, usable copy fits and survival-model eligibility.","https://pubmed.ncbi.nlm.nih.gov/28810144/
+https://pubmed.ncbi.nlm.nih.gov/41712870/
+https://pubmed.ncbi.nlm.nih.gov/26037647/
+https://pubmed.ncbi.nlm.nih.gov/39753968/"
+b-wild,No detected KRAS driver,KRAS,A profiled tumor lacks a detected activating KRAS alteration.,"Another event may stimulate a growth pathway through a receptor, a fusion ligand or a RAF enzyme.","Genomic category defined by test scope. A 2,483-case series classified 266 tumors this way.",Review neoplastic content and coverage. DNA and RNA can reveal complementary drivers.,A poorly sampled cancer can mimic this category. Even an adequate negative result does not specify a common mechanism.,"b-p35302596
+b-p28810144
+b-p34583947","Clin Cancer Res. Abstract, Methods and Results. Profiled tumors, KRAS wild-type subset and alternative BRAF, FGFR2, ALK, RET and NRG1 events.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.
+J Clin Pathol. Abstract, Methods and Results. Genome and RNA data from 400 patients, KRAS status of three NTRK3 fusions and false DNA predictions.","https://pubmed.ncbi.nlm.nih.gov/35302596/
+https://pubmed.ncbi.nlm.nih.gov/28810144/
+https://pubmed.ncbi.nlm.nih.gov/34583947/"
+b-raf,RAF-altered cancers,"BRAF, RAF1","V600 substitutions, short deletions and fusions represent distinct classes.",These alterations can activate MAPK signaling through different changes to kinase regulation or pairing.,Genomic group enriched among cancers without a detected KRAS mutation. Other drivers may coexist.,"DNA sequence and copy context, plus RNA when an expressed fusion is in question.",Group membership alone does not make kinase inhibitors interchangeable across alterations.,"b-p35302596
+b-p34476331
+b-p37656784","Clin Cancer Res. Abstract, Methods and Results. Profiled tumors, KRAS wild-type subset and alternative BRAF, FGFR2, ALK, RET and NRG1 events.
+JCO Precis Oncol. Results, prevalence cohort and case series. Distinct V600, ΔNVTAP and fusion groups and the paper’s exon terminology.
+Sci Adv. Abstract and discussion of the β3–αC loop deletions. Exon 12, junction differences, dimerization and experimental inhibitor effects.","https://pubmed.ncbi.nlm.nih.gov/35302596/
+https://pubmed.ncbi.nlm.nih.gov/34476331/
+https://pubmed.ncbi.nlm.nih.gov/37656784/"
+b-nrg1,NRG1 fusion,NRG1,An expressed rearrangement can preserve the EGF-like region of neuregulin 1.,"The altered ligand can engage HER3 and promote pairing with HER2, leading to PI3K signaling.",A ligand-driven genomic subgroup reported in KRAS wild-type pancreatic cancers.,"RNA fusion analysis with partner and retained domain review, supported by genomic findings when available.",The set of detected partners depends on the platform. A small selected cohort cannot establish population prevalence.,"b-p31068372
+b-p41390931
+b-p33824166
+b-p35135829","Clin Cancer Res. Abstract, Experimental Design and Results. Paired genome and transcriptome analysis, 47 patients and three KRAS wild-type cases.
+J Natl Cancer Inst. Abstract, Methods and Results. Institutional series of 48 fusion-positive patients across cancers, testing modality, partners and PDAC findings. Methods, Fusion detection. Figures 1, 2A and 4A and pancreatic cohort text. Paired assays, fusion domains and partners. Abstract and Results. RNA and DNA ascertainment in NRG1-positive tumors.
+Clin Cancer Res. Introduction on the retained EGF-like region, experimental results on HER3 and downstream signaling in fusion models.
+Cancer Discov. Abstract and Significance. NRG1 chimeric ligands, HER2 and HER3 targeting and evidence in fusion models.","https://pubmed.ncbi.nlm.nih.gov/31068372/
+https://pubmed.ncbi.nlm.nih.gov/41390931/
+https://pubmed.ncbi.nlm.nih.gov/33824166/
+https://pubmed.ncbi.nlm.nih.gov/35135829/"
+b-ntrk,NTRK3 fusion,NTRK3,Examples include EML4–NTRK3 and KANK1–NTRK3 in pancreatic ductal adenocarcinoma.,An in-frame rearrangement can preserve a signaling kinase within a fusion protein.,A rare genomic subgroup. One reported tumor also carried a subclonal KRAS mutation.,An expressed in-frame RNA junction helps clarify a predicted DNA rearrangement.,One fusion case had a negative protein stain. DNA predictions alone also produced false positives in this study.,b-p34583947,"J Clin Pathol. Abstract, Methods and Results. Genome and RNA data from 400 patients, KRAS status of three NTRK3 fusions and false DNA predictions.",https://pubmed.ncbi.nlm.nih.gov/34583947/
+b-hrd,Homologous recombination deficiency,"BRCA1, BRCA2, PALB2",Loss of both working copies of a repair gene or a characteristic pattern of genome damage can support a defect.,Tumor cells may struggle to repair double-strand DNA damage accurately using a matching template.,A repair phenotype can overlap a KRAS driver and can arise with or without an inherited variant.,"Constitutional testing, tumor assessment of the second allele and genome-wide signatures answer related questions.","A variant of uncertain effect, one inherited alteration and a tumor-wide repair signature carry different evidentiary weight.","b-p33524400
+b-p23658460
+b-p28810144","Gastroenterology. Abstract, Methods and Results. Whole-genome series, biallelic inactivation in germline carriers and genomic classifiers of repair deficiency.
+Clin Cancer Res. Abstract, Results. Founder alterations in BRCA1 and BRCA2 in an ancestry-selected surgical series.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/33524400/
+https://pubmed.ncbi.nlm.nih.gov/23658460/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+b-msi,Mismatch repair deficiency and high instability,"MLH1, MSH2, MSH6, PMS2",Loss of mismatch repair proteins and instability of repeated DNA sequences are related findings.,Failure to correct copying errors can lead to changes in microsatellite lengths.,Tumor phenotype with several possible inherited or acquired causes. Seven of 833 PDACs were repair deficient in one series.,"Protein staining, instability testing and analysis of constitutional and tumor DNA.",A Lynch syndrome diagnosis does not establish high instability in a given pancreatic tumor. Low cellularity can obscure the result.,"b-p29367431
+b-p39235819","Clin Cancer Res. Methods, immunohistochemistry, and Results. Tumor and matched normal material, protein controls, sequencing and microsatellite tests in 833 cases. Abstract, Experimental Design and Results. Matched DNA, staining, microsatellite scores and Lynch syndrome.
+JAMA Oncol. Abstract, Results. Lynch syndrome and somatic mismatch repair cohorts, composite microsatellite classification and indeterminate results. Abstract, Results. Composite microsatellite status among Lynch syndrome and somatic mismatch repair groups.","https://pubmed.ncbi.nlm.nih.gov/29367431/
+https://pubmed.ncbi.nlm.nih.gov/39235819/"
+b-chromatin,Changes in chromatin control,"ARID1A, KDM6A",Tumor alterations can affect proteins that regulate the accessibility and use of DNA.,Experimental loss of chromatin regulators can alter cellular identity and differentiation.,A mechanistic grouping that cuts across expression classes. Effects depend on the altered gene and genetic background.,Sequence and copy analysis identify alterations. Expression studies ask which programs are active.,A single variant cannot assign a human tumor to the squamous-like state observed in some models.,"b-p30228219
+b-p29533787
+b-p28810144","Gut. Abstract, Results. Acinar regeneration, precursor phenotype and tumor differentiation in different Arid1a genetic contexts.
+Cancer Cell. Abstract. KDM6A and UTY context, enhancer activation, ΔNp63, MYC and RUNX3 in squamous-like tumors.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/30228219/
+https://pubmed.ncbi.nlm.nih.gov/29533787/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+b-classical,Classical expression,"GATA6, TFF1, CLDN18",Tumor cells retain features of a differentiated pancreatic epithelial program.,A group of co-expressed genes marks a lineage state that can vary with local conditions.,Expression class. The same lesion may contain cells with basal markers.,"Bulk classifiers such as PurIST, in situ GATA6 RNA and multiplex protein panels measure different facets.",GATA6 is an imperfect surrogate. An association with prognosis does not select a treatment between regimens.,"b-p26343385
+b-p31754050
+b-p32156747
+b-p36459568
+b-p40929627","Nat Genet. Abstract. Computational separation of cancer, stroma and normal tissue, tumor subtypes and prognosis. Results on separating epithelial and stromal signals in bulk expression profiles.
+Clin Cancer Res. Results, Figure 4A and Supplementary Table 5. Within-sample gene rankings, eight pair comparisons and subtype score.
+Clin Cancer Res. Abstract, Experimental Design and Results. COMPASS tissue and response subsets, objective response and GATA6 in situ hybridization. COMPASS. Abstract and Results, GATA6 expression and two transcriptional classes in advanced disease.
+Cancer Res. Results, Figures 1A–F and 2A–D. Marker sets, informative cells, 289 resected tumors, co-expression and heterogeneity. Abstract and Results. Co-expression of basal and classical markers and variation within tumors.
+J Clin Oncol. Abstract, Patients and Methods and Results. PASS-01 eligibility, sample availability and exploratory outcomes by RNA class. Abstract, Methods, Results and Conclusion. 160 assigned versus 140 treated, sequencing yield, subtype analyses and later treatment. Abstract, Patients and Methods and Results. Denominators for assignment, treatment, assay availability and receipt of subsequent therapy. RNA comparisons are exploratory. Abstract. Assigned and treated populations, RNA yield, exploratory subtype comparisons and second-line therapy.","https://pubmed.ncbi.nlm.nih.gov/26343385/
+https://pubmed.ncbi.nlm.nih.gov/31754050/
+https://pubmed.ncbi.nlm.nih.gov/32156747/
+https://pubmed.ncbi.nlm.nih.gov/36459568/
+https://pubmed.ncbi.nlm.nih.gov/40929627/"
+b-basal,Basal-like expression,"KRT5, KRT17, S100A2","The sample is enriched in a basal keratin program, often with reduced classical markers.",Regulatory state and local environment can shift the fraction of cells showing this pattern.,Expression class associated with worse outcomes in some cohorts. It can vary across regions of one lesion.,RNA classifier or a spatial panel mapping basal and classical proteins.,"A basal-like call cannot establish a ductal cell of origin, permanent resistance or uniformity across sites.","b-p32156747
+b-p36459568
+b-p34009137
+b-p42632864","Clin Cancer Res. Abstract, Experimental Design and Results. COMPASS tissue and response subsets, objective response and GATA6 in situ hybridization. COMPASS. Abstract and Results, GATA6 expression and two transcriptional classes in advanced disease.
+Cancer Res. Results, Figures 1A–F and 2A–D. Marker sets, informative cells, 289 resected tumors, co-expression and heterogeneity. Abstract and Results. Co-expression of basal and classical markers and variation within tumors.
+Cancer Discov. Abstract and Significance. Different Trp53 backgrounds, pancreatic cell of origin in mice and enrichment of signatures in human tumors.
+Br J Cancer. Results, Figure 1 and Supplementary Figure S1. Twenty-four source cases, paired culture yield, spatial gradients and oxygen-associated differences.","https://pubmed.ncbi.nlm.nih.gov/32156747/
+https://pubmed.ncbi.nlm.nih.gov/36459568/
+https://pubmed.ncbi.nlm.nih.gov/34009137/
+https://pubmed.ncbi.nlm.nih.gov/42632864/"
+b-mixed,Mixed and intermediate states,"GATA6, KRT17, TFF1",A single tumor may contain separate basal and classical cells as well as cells with both marker types.,Bulk averaging combines mixtures of populations with true co-expression within individual cells.,Cell-level observation that can sit underneath either bulk label. A reference panel detected mixed cells in 266 of 289 resected tumors.,Multiplex staining maps markers in individual cells. Single-cell RNA measurements test related programs.,A cell showing two programs at one time has no observed direction of change. A derived organoid can preserve only part of the mixture.,"b-p36459568
+b-p34890551
+b-p42632864","Cancer Res. Results, Figures 1A–F and 2A–D. Marker sets, informative cells, 289 resected tumors, co-expression and heterogeneity. Abstract and Results. Co-expression of basal and classical markers and variation within tumors.
+Cell. Abstract. Human metastatic biopsies, intermediate states, matched organoids and microenvironment-related culture biases.
+Br J Cancer. Results, Figure 1 and Supplementary Figure S1. Twenty-four source cases, paired culture yield, spatial gradients and oxygen-associated differences.","https://pubmed.ncbi.nlm.nih.gov/36459568/
+https://pubmed.ncbi.nlm.nih.gov/34890551/
+https://pubmed.ncbi.nlm.nih.gov/42632864/"

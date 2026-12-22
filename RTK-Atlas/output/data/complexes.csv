@@ -1,0 +1,183 @@
+﻿id,pdb,label,species,resolution,gene,accession,chain,variant,state,ligand,drugId,construct,mapping,gaps,teaching,limitation,file,refs,locators,urls
+t-pdb-1m17,1M17,EGFR with erlotinib,Homo sapiens,2.6,EGFR,P00533,A,Reference kinase,Active-like loop,AQ4,t-drug-erlotinib,Unphosphorylated kinase domain with part of the C-terminal tail. AQ4 represents erlotinib.,Author chain A maps to P00533 positions 695–1022. Add 24 to each receptor author number for the full precursor position.,"No modeled receptor Cα within the listed segments at 695, 749, 989–1000, 1020–1022.","Find the hinge at author Met769, corresponding to Met793 in the precursor. The closest Lys745 NZ to Glu762 carboxyl oxygen distance is 3.05 Å. Compare the same pair in 1XKK.",The loop resembles an active kinase while a drug occupies the nucleotide pocket. Geometry and catalytic turnover are separate observations.,1M17.json,"pdb1M17
+p12196540
+r-uni-P00533
+p15374980","X-ray coordinates, chain A, AQ4. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, 2.6 Å kinase structures and activation loop. See 1M17.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.
+Abstract, comparison with OSI-774 and ZD-1839, purified domains and phosphorylation recovery. See 1XKK.","https://www.rcsb.org/structure/1M17
+https://pubmed.ncbi.nlm.nih.gov/12196540/
+https://www.uniprot.org/uniprotkb/P00533/entry
+https://pubmed.ncbi.nlm.nih.gov/15374980/"
+t-pdb-1xkk,1XKK,EGFR with lapatinib,Homo sapiens,2.4,EGFR,P00533,A,Reference kinase,Inactive-like · αC displaced,FMM,t-drug-lapatinib,"Intracellular kinase fragment with the quinazoline GW572016, deposited as FMM.",Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments.,"No modeled receptor Cα within the listed segments at 695–701, 734–737, 750–753, 868–875, 988–994, 1005–1009, 1019–1022.",Lapatinib occupies the hinge region and extends into a pocket exposed by movement of the αC helix. The closest Lys745 NZ to Glu762 carboxyl oxygen distance is 13.50 Å.,The structure motivates a question about residence time. Wood and colleagues separately measured dissociation and recovery of receptor phosphorylation.,1XKK.json,"pdb1XKK
+p15374980
+r-uni-P00533
+p12196540","X-ray coordinates, chain A, FMM. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, comparison with OSI-774 and ZD-1839, purified domains and phosphorylation recovery. See 1XKK.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.
+Abstract, 2.6 Å kinase structures and activation loop. See 1M17.","https://www.rcsb.org/structure/1XKK
+https://pubmed.ncbi.nlm.nih.gov/15374980/
+https://www.uniprot.org/uniprotkb/P00533/entry
+https://pubmed.ncbi.nlm.nih.gov/12196540/"
+t-pdb-6jxt,6JXT,EGFR with covalent osimertinib,Homo sapiens,2.307,EGFR,P00533,A,Thr790 and Cys797,Covalent ATP-site complex,YY3,t-drug-osimertinib,"The deposit title refers to wild-type EGFR. The engineered kinase has E865A, E866A and K867A. Position 865 is unresolved.","Author chain A maps to P00533 positions 696–1022. Receptor author and reference numbers agree within these segments. Modeled differences from P00533 are E866A, K867A.","No modeled receptor Cα within the listed segments at 696, 750–751, 865, 873–874, 985–1022.",The deposit links sulfur SG of Cys797 directly to C9 of YY3. Their centers are 1.80 Å apart. Compare this annotated bond with the noncovalent model in 6LUD.,This construct retains the target cysteine and the reference gatekeeper. The coordinates cannot give a rate of target modification.,6JXT.json,"pdb6JXT
+p32672461
+r-uni-P00533
+p24893891","X-ray coordinates, chain A, YY3. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. See struct_conn for the covalent link. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, alternative poses with Thr790 and Met790. Reference-like construct in 6JXT.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.
+Abstract and Significance, EGFR mutant selectivity and irreversible activity.","https://www.rcsb.org/structure/6JXT
+https://pubmed.ncbi.nlm.nih.gov/32672461/
+https://www.uniprot.org/uniprotkb/P00533/entry
+https://pubmed.ncbi.nlm.nih.gov/24893891/"
+t-pdb-6lud,6LUD,Triple-mutant EGFR with osimertinib,Homo sapiens,2.05,EGFR,P00533,A,"L858R, T790M, C797S",ATP site occupied · no Cys797,YY3,t-drug-osimertinib,"The kinase carries three disease-related substitutions and engineered E865A, E866A and K867A.","Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments. Modeled differences from P00533 are T790M, C797S, L858R, E865A, E866A, K867A.","No modeled receptor Cα within the listed segments at 695, 748–751, 991–999, 1019–1022.","The bound component is still YY3. Residue 797 is serine. Its backbone nitrogen is about 3.13 Å from a ligand oxygen, but there is no cysteine sulfur to form the bond in 6JXT.","Ligand density can persist even when covalent anchoring is lost. The paper also studies CH7233163, a different compound. Do not transfer its activity to this complex.",6LUD.json,"pdb6LUD
+p32943545
+r-uni-P00533
+p25939061","X-ray coordinates, chain A, YY3. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, comparison compound CH7233163. Associated deposit 6LUD contains osimertinib.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.
+Abstract, initial screen, subsequent 15-person serial analysis and C797S cell model.","https://www.rcsb.org/structure/6LUD
+https://pubmed.ncbi.nlm.nih.gov/32943545/
+https://www.uniprot.org/uniprotkb/P00533/entry
+https://pubmed.ncbi.nlm.nih.gov/25939061/"
+t-pdb-5d41,5D41,EGFR with EAI001 and a nucleotide analogue,Homo sapiens,2.31,EGFR,P00533,A,"T790M, V948R",Allosteric site · αC displaced,57N,t-drug-eai001,"The engineered EGFR kinase in chain A has EAI001 (57N), adenylyl imidodiphosphate (ANP) and magnesium. Chain B is omitted.","Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments. Modeled differences from P00533 are T790M, V948R.","No modeled receptor Cα within the listed segments at 695–697, 859–875, 1015–1022. The N-terminal expression tag at author positions 692–694 is excluded.",Two ligands fit at once. Look for 57N near Met790 and ANP near Lys745. The site beside the displaced αC helix differs from the nucleotide site.,This structure contains EAI001. The related agent in the cetuximab combination study was EAI045. The engineered dimer interface limits conclusions about a normal receptor pair.,5D41.json,"pdb5D41
+p27251290
+r-uni-P00533","X-ray coordinates, chain A, 57N. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Figure 1 and Extended Data Figure 1, EAI001 and EAI045. Abstract and combination experiments, cetuximab. See 5D41.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.","https://www.rcsb.org/structure/5D41
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4929832/
+https://www.uniprot.org/uniprotkb/P00533/entry"
+t-pdb-9pwi,9PWI,EGFR with a probe of Cys775,Homo sapiens,2.6,EGFR,P00533,A,Reference kinase,Covalent probe · Cys775,A1CMF,t-drug-znl1,"Human kinase fragment with ZNL-1, deposited as A1CMF. Released on 28 October 2026.",Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments.,"No modeled receptor Cα within the listed segments at 695–696, 862–875, 985–1022.","The annotated link joins Cys775 SG to ligand atom C34, about 1.77 Å apart. Locate Cys797 separately to see why the two attachment sites cannot be interchanged.",The crystal contains ZNL-1. The article describes additional molecules and mouse studies. This deposit cannot establish clinical benefit or simultaneous capture of two residues.,9PWI.json,"pdb9PWI
+p42964983
+r-uni-P00533","X-ray coordinates, chain A, A1CMF. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. See struct_conn for the covalent link. Selected coordinates from wwPDB, CC0 1.0.
+Figure 1, ZNL-1 measurements and Cys775 complex. See 9PWI. The deposit cites the earlier preprint, while this reference uses the peer-reviewed report.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.","https://www.rcsb.org/structure/9PWI
+https://pmc.ncbi.nlm.nih.gov/articles/PMC13720926/
+https://www.uniprot.org/uniprotkb/P00533/entry"
+t-pdb-1t46,1T46,KIT with imatinib,Homo sapiens,1.6,KIT,P10721,A,Reference kinase,Inactive · switch region displaced,STI,t-drug-imatinib,Kinase construct with the kinase insert shortened and the inhibitor STI-571. The two linker residues that substitute for the insert are excluded.,"Author chain A maps to P10721 positions 565–693, 754–935. Receptor author and reference numbers agree within these segments. The second segment is annotated against NP_000213 in the deposit. Each observed position agrees with P10721.","The mapped segments exclude 694–753. No modeled receptor Cα within the listed segments at 690–693, 754–761, 934–935.",Thr670 lies at the gate to the deeper pocket. Its side-chain oxygen is about 2.95 Å from ligand N13. Locate Val654 and Asp816 separately.,The authors describe different juxtamembrane positions in unbound and inhibitor-bound KIT. This complex alone cannot explain the behavior of every activating mutation.,1T46.json,"pdb1T46
+p15123710
+r-uni-P10721
+p19164557","X-ray coordinates, chain A, STI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, unbound and STI-571-bound KIT and the juxtamembrane segment. See 1T46.
+UniProtKB 2026_04, entry 268, canonical sequence 1. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, KIT autoinhibition and D816H activation equilibrium. See 3G0E.","https://www.rcsb.org/structure/1T46
+https://pubmed.ncbi.nlm.nih.gov/15123710/
+https://www.uniprot.org/uniprotkb/P10721/entry
+https://pubmed.ncbi.nlm.nih.gov/19164557/"
+t-pdb-3g0e,3G0E,KIT with sunitinib,Homo sapiens,1.6,KIT,P10721,A,Reference kinase,Autoinhibited conformation,B49,t-drug-sunitinib,KIT fragment with the juxtamembrane region and a shortened kinase insert. B49 represents sunitinib.,"Author chain A maps to P10721 positions 544–693, 754–935. Receptor author and reference numbers agree within these segments.",The mapped segments exclude 694–753. No modeled receptor Cα within the listed segments at 932–935.,Compare the space occupied by B49 with STI in 1T46. Both ligands approach Val654 and Thr670. The regulatory segment helps distinguish these conformations.,The model has Asp816. A shift toward a more active population with D816H comes from complementary enzymology and biophysics.,3G0E.json,"pdb3G0E
+p19164557
+r-uni-P10721
+p15123710","X-ray coordinates, chain A, B49. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, KIT autoinhibition and D816H activation equilibrium. See 3G0E.
+UniProtKB 2026_04, entry 268, canonical sequence 1. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, unbound and STI-571-bound KIT and the juxtamembrane segment. See 1T46.","https://www.rcsb.org/structure/3G0E
+https://pubmed.ncbi.nlm.nih.gov/19164557/
+https://www.uniprot.org/uniprotkb/P10721/entry
+https://pubmed.ncbi.nlm.nih.gov/15123710/"
+t-pdb-4xuf,4XUF,FLT3 with quizartinib,Homo sapiens,3.2,FLT3,P36888,A,Reference kinase,Type II binding · DFG-out,P30,t-drug-quizartinib,"Chain A of two kinase copies, each with quizartinib (P30). The kinase insert is shortened. This crystal lacks an internal tandem duplication.","Author chain A maps to P36888 positions 600–710, 762–947. Receptor author and reference numbers agree within these segments.","The mapped segments exclude 711–761. No modeled receptor Cα within the listed segments at 649–651, 708–710, 762–782.","Locate Phe691, Asp829 and Phe830. The inhibitor extends into the pocket made accessible by displacement of the DFG segment. Asp835 is modeled farther along the activation loop.",The nominal resolution is 3.2 Å. Some very short fitted distances deserve particular caution. A close approach does not establish favorable binding energy.,4XUF.json,"pdb4XUF
+p25837374
+r-uni-P36888","X-ray coordinates, chain A, P30. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Results, FLT3 complex, activation loop and interpretation of substitutions. See 4XUF.
+UniProtKB 2026_04, entry 227, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues.","https://www.rcsb.org/structure/4XUF
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4383440/
+https://www.uniprot.org/uniprotkb/P36888/entry"
+t-pdb-6jqr,6JQR,FLT3 with gilteritinib,Homo sapiens,2.2,FLT3,P36888,A,Reference kinase,ATP pocket · partial DFG-out snapshot,C6F,t-drug-gilteritinib,Juxtamembrane and kinase regions with the kinase insert shortened. The construct lacks an internal tandem duplication.,"Author chain A maps to P36888 positions 571–710, 762–951. Receptor author and reference numbers agree within these segments.","The mapped segments exclude 711–761. No modeled receptor Cα within the listed segments at 634–636, 649–650, 763–780, 831–836.",Notice the backbone contacts near Glu692 and Cys694. The authors found Asp829 and Phe830 oriented out. Density for Gly831 and Asp835 was insufficient for modeling.,The type I pharmacological classification is compatible with binding to active FLT3. A single partially resolved conformation cannot show that the inhibitor requires DFG-out.,6JQR.json,"pdb6JQR
+p31692922
+r-uni-P36888
+p28516360","X-ray coordinates, chain A, C6F. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Figures 1A and 1D, MOLM-13 with and without FLT3 ligand. Figure 5 and Discussion, binding mode, activation-loop disorder and superposition. See 6JQR.
+UniProtKB 2026_04, entry 227, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Table 1 and kinase panel, FLT3, AXL and KIT. Figure 1 and mutant cell assays. Abstract, type I designation.","https://www.rcsb.org/structure/6JQR
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6817455/
+https://www.uniprot.org/uniprotkb/P36888/entry
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5613053/"
+t-pdb-4cli,4CLI,ALK with lorlatinib,Homo sapiens,2.05,ALK,Q9UM73,A,Reference kinase,Macrocycle in the ATP pocket,5P8,t-drug-lorlatinib,Human ALK kinase fragment with PF-06463922. The oncogenic fusion partner is absent.,Author chain A maps to Q9UM73 positions 1093–1411. Receptor author and reference numbers agree within these segments.,"No modeled receptor Cα within the listed segments at 1136–1143, 1280–1285, 1401–1411.","Locate the Leu1196 gatekeeper, Met1199 at the hinge and Gly1202 near the solvent front. The ligand folds back into a ring.",The kinase fragment contains no blood–brain barrier. Tissue exposure and activity in a brain model require separate experiments.,4CLI.json,"pdb4CLI
+p24819116
+r-uni-Q9UM73
+p26144315","X-ray coordinates, chain A, 5P8. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, macrocycles and compound 8k (PF-06463922). See 4CLI.
+UniProtKB 2026_04, entry 236, canonical sequence 3. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, ALK variant panel and brain metastasis models.","https://www.rcsb.org/structure/4CLI
+https://pubmed.ncbi.nlm.nih.gov/24819116/
+https://www.uniprot.org/uniprotkb/Q9UM73/entry
+https://pubmed.ncbi.nlm.nih.gov/26144315/"
+t-pdb-9gbe,9GBE,Compound-mutant ALK with neladalkib,Homo sapiens,1.58,ALK,Q9UM73,A,"L1196M, G1202R",ATP site · two changes on one chain,A1IJ8,t-drug-neladalkib,"Engineered ALK kinase domain bound to NVL-655. Where alternate side chains are present, the displayed coordinates use conformer A.","Author chain A maps to Q9UM73 positions 1069–1411. Receptor author and reference numbers agree within these segments. Modeled differences from Q9UM73 are L1196M, G1202R.","No modeled receptor Cα within the listed segments at 1069–1085, 1137–1142, 1281–1286, 1402–1411.",Locate both substitutions on the same modeled protein. Arg1202 CG is about 3.53 Å from ligand N31. Contrast the small glycine in 4CLI.,A construct fixes the two substitutions on one protein. Two variants detected in plasma can instead come from different alleles or lesions.,9GBE.json,"pdb9GBE
+p39269178
+r-uni-Q9UM73
+p29650534","X-ray coordinates, chain A, A1IJ8. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract and Figure 1, NVL-655, compound-mutant ALK and selectivity relative to TRK. See 9GBE.
+UniProtKB 2026_04, entry 236, canonical sequence 3. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, 20 repeat samples, resistant models and three sequential exome analyses.","https://www.rcsb.org/structure/9GBE
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11609626/
+https://www.uniprot.org/uniprotkb/Q9UM73/entry
+https://pubmed.ncbi.nlm.nih.gov/29650534/"
+t-pdb-7ju6,7JU6,RET with selpercatinib,Homo sapiens,2.06,RET,P07949,A,Reference kinase,ATP pocket and back cleft,Q6G,t-drug-selpercatinib,Chain A of two RET kinase copies bound to component Q6G.,Author chain A maps to P07949 positions 705–1013. Receptor author and reference numbers agree within these segments.,"No modeled receptor Cα within the listed segments at 705–712, 829–840, 1013.",Trace the ligand past the hinge around Tyr806. The Gly810 Cα sits about 3.47 Å from Q6G OAF. The inhibitor skirts the gate controlled by Val804.,This is a reference kinase. The effects of a glycine substitution need mutant assays and progression specimens.,7JU6.json,"pdb7JU6
+p33161056
+r-uni-P07949
+p31988000","X-ray coordinates, chain A, Q6G. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, hinge and solvent-front variants, inhibition assays and the back cleft. See 7JU6.
+UniProtKB 2026_04, entry 287, canonical sequence 3. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Figure 1 and accompanying text, KIF5B–RET case and the emergence of G810 variants across samples.","https://www.rcsb.org/structure/7JU6
+https://pubmed.ncbi.nlm.nih.gov/33161056/
+https://www.uniprot.org/uniprotkb/P07949/entry
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7430178/"
+t-pdb-7wcl,7WCL,FGFR1 with pemigatinib,Homo sapiens,2.495,FGFR1,P11362,A,C584S construct,ATP site · reference gatekeeper,8ZF,t-drug-pemigatinib,Chain A of a kinase-domain crystal. The deposited FGFR1 construct has C584S. The ligand is 8ZF.,Author chain A maps to P11362 positions 458–765. Receptor author and reference numbers agree within these segments. Modeled differences from P11362 are C584S.,"No modeled receptor Cα within the listed segments at 458, 765.",Compare gatekeeper Val561 and hinge Ala564. The latter contributes a backbone oxygen about 2.84 Å from ligand atom NAZ.,The structure is FGFR1. Numbering and inhibitor sensitivity cannot be transferred to FGFR2 fusion proteins without an isoform-aware alignment and direct assays.,7WCL.json,"pdb7WCL
+p36698015
+r-uni-P11362","X-ray coordinates, chain A, 8ZF. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, FGFR1 complex, receptor selectivity and gatekeeper interpretation. See 7WCL.
+UniProtKB 2026_04, entry 290, canonical sequence 3. Function, names, topology, processing, domains, active and binding sites, modified residues.","https://www.rcsb.org/structure/7WCL
+https://pubmed.ncbi.nlm.nih.gov/36698015/
+https://www.uniprot.org/uniprotkb/P11362/entry"
+t-pdb-4ag8,4AG8,VEGFR2 with axitinib,Homo sapiens,1.95,KDR,P35968,A,Reference contact region,Intracellular kinase pocket,AXI,t-drug-axitinib,The human KDR construct includes the juxtamembrane segment and a shortened kinase insert. Engineered E990V is unmodeled.,"Author chain A maps to P35968 positions 806–939, 990–1171. Receptor author and reference numbers agree within these segments.","The mapped segments exclude 940–989. No modeled receptor Cα within the listed segments at 806–815, 939, 990–995, 1169–1171.",Inspect the Cys919 backbone nitrogen near AXI N14 and compare the intracellular site with an extracellular VEGF interface in 1FLT.,"Axitinib inhibits a receptor kinase. The extracellular comparison is a different receptor, FLT1, and contains no axitinib.",4AG8.json,"pdb4AG8
+p22988103
+r-uni-P35968
+p19010843","X-ray coordinates, chain A, AXI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, juxtamembrane context in VEGFR2 inhibitor comparisons. See 4AG8.
+UniProtKB 2026_04, entry 254, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, Results on receptor autophosphorylation, counterscreens and angiogenesis.","https://www.rcsb.org/structure/4AG8
+https://pubmed.ncbi.nlm.nih.gov/22988103/
+https://www.uniprot.org/uniprotkb/P35968/entry
+https://pubmed.ncbi.nlm.nih.gov/19010843/"
+t-pdb-1n8z,1N8Z,HER2 with trastuzumab Fab,Human HER2 with trastuzumab Fab,2.52,ERBB2,P04626,C,Reference ectodomain,Extracellular domain IV,Trastuzumab Fab,t-drug-trastuzumab,Soluble human HER2 chain C with the antibody light chain A and heavy chain B. Fc and membrane are absent.,Author chain C maps to P04626 positions 23–629. Add 22 to each receptor author number for the full precursor position. Partner labels use deposit numbering only.,"No modeled receptor Cα within the listed segments at 124–132, 325–327, 383–386, 603–612.",The Fab binds near the membrane end of the ectodomain. Author Asp560 is precursor Asp582. Its OD2 atom is about 2.82 Å from light-chain Thr94 OG1.,"This is an antibody fragment. A shared binding domain does not establish the delivery, cleavage or activity of a linked cytotoxic payload.",1N8Z.json,"pdb1N8Z
+p12610629
+r-uni-P04626","X-ray coordinates, chain C and A, B, Trastuzumab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, human HER2–Herceptin Fab interface. See 1N8Z.
+UniProtKB 2026_04, entry 284, canonical sequence 1. Function, names, topology, processing, domains, active and binding sites, modified residues.","https://www.rcsb.org/structure/1N8Z
+https://pubmed.ncbi.nlm.nih.gov/12610629/
+https://www.uniprot.org/uniprotkb/P04626/entry"
+t-pdb-1s78,1S78,HER2 with pertuzumab Fab,Human HER2 with pertuzumab Fab,3.25,ERBB2,P04626,A,Reference ectodomain,Extracellular domain II,Pertuzumab Fab,t-drug-pertuzumab,HER2 chain A with pertuzumab light and heavy chains C and D. A second copy and glycan coordinates are omitted.,Author chain A maps to P04626 positions 23–646. Add 22 to each receptor author number for the full precursor position. Partner labels use deposit numbering only.,"No modeled receptor Cα within the listed segments at 124–132, 587–646. Author insertion codes on Fab chain D are retained, including Tyr99B.","The binding site approaches the dimerization surface. Author His296 is precursor His318. One close partner is heavy-chain Tyr99B, where B is an insertion code.",Separate HER2 complexes show spatially distinct epitopes. Neither model alone demonstrates simultaneous occupancy or the clinical effect of a combination.,1S78.json,"pdb1S78
+p15093539
+r-uni-P04626
+p12610629","X-ray coordinates, chain A and C, D, Pertuzumab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, Fab epitope and HER2–HER3 pairing. See 1S78.
+UniProtKB 2026_04, entry 284, canonical sequence 1. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, human HER2–Herceptin Fab interface. See 1N8Z.","https://www.rcsb.org/structure/1S78
+https://pubmed.ncbi.nlm.nih.gov/15093539/
+https://www.uniprot.org/uniprotkb/P04626/entry
+https://pubmed.ncbi.nlm.nih.gov/12610629/"
+t-pdb-1yy9,1YY9,EGFR with cetuximab Fab,Human EGFR with cetuximab Fab,2.605,EGFR,P00533,A,Ser492 reference epitope,Extracellular domain III,Cetuximab Fab,t-drug-cetuximab,EGFR chain A with antibody chains C and D. Ser468 in the deposit corresponds to Ser492 when the signal peptide is counted.,"Author chain A maps to P00533 positions 25–642. Add 24 to each receptor author number for the full precursor position. Partner labels use deposit numbering only. Modeled differences from P00533 are S498K, N540K, E634R.","No modeled receptor Cα within the listed segments at 25, 639–642.",Locate Ser492 at the interface. Its backbone nitrogen is about 2.60 Å from light-chain Asn91 O. The fragment occupies part of the region used for ligand binding.,The model predates the S492R resistance observation and contains serine. A backbone distance alone cannot measure the effect of substitution.,1YY9.json,"pdb1YY9
+p15837620
+r-uni-P00533
+p22270724","X-ray coordinates, chain A and C, D, Cetuximab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, tethered conformation and antibody contacts on domain III. See 1YY9.
+UniProtKB 2026_04, entry 302, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues. Signal peptide 1–24 and phosphotyrosines 1069, 1092, 1110 and 1172.
+Abstract, ten progression cases and S492R antibody comparisons.","https://www.rcsb.org/structure/1YY9
+https://pubmed.ncbi.nlm.nih.gov/15837620/
+https://www.uniprot.org/uniprotkb/P00533/entry
+https://pubmed.ncbi.nlm.nih.gov/22270724/"
+t-pdb-1flt,1FLT,VEGFR1 domain 2 with VEGF-A,Homo sapiens,1.7,FLT1,P17948,X,Reference receptor segment,Extracellular ligand recognition,VEGF-A dimer,,One human FLT1 domain 2 (chain X) bound to the VEGF-A dimer (chains V and W). A second FLT1 fragment is omitted.,Author chain X maps to P17948 positions 132–226. Receptor author and reference numbers agree within these segments. Partner labels use deposit numbering only.,All listed receptor positions have a modeled Cα.,The same receptor fragment approaches both ligand chains. Select Gln225 near His86 on V and Arg224 near Asp63 on W.,This is a native recognition interface. Aflibercept also contains VEGFR2 material and an Fc region. Those components and a complete receptor are absent.,1FLT.json,"pdb1FLT
+p9393862
+r-uni-P17948
+p12177445","X-ray coordinates, chain X and V, W, VEGF-A dimer. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, VEGF recognition by domain 2 of FLT1. See 1FLT.
+UniProtKB 2026_04, entry 263, canonical sequence 2. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Abstract, VEGF Trap receptor-domain engineering and experimental activity.","https://www.rcsb.org/structure/1FLT
+https://pubmed.ncbi.nlm.nih.gov/9393862/
+https://www.uniprot.org/uniprotkb/P17948/entry
+https://pubmed.ncbi.nlm.nih.gov/12177445/"
+t-pdb-2e9w,2E9W,KIT ectodomains bound to stem cell factor,Homo sapiens,3.5,KIT,P10721,A,"N130S, N145S in both KIT chains",Extracellular ligand-bound pair,Stem cell factor dimer,,The stem cell factor dimer (chains C and D) engages two human KIT ectodomains (A and B). Author assembly 1 uses the deposited chains without symmetry expansion. Both KIT copies contain engineered N130S and N145S. The construct includes all five immunoglobulin-like domains but lacks the membrane spans and intracellular kinases.,"KIT A and B use P10721 numbers 26–514. The position selector maps chain A. Partner chains keep author numbering. For stem cell factor chains C and D, add 25 to convert author 1–141 to P21583 positions 26–166.","Missing Cα positions in author numbering are A 26–32, 446–449, 466–468 and 508–514, B 26–32, 318–319, 446–449 and 508–514, C 1, 96–99, 132–134 and 141, and D 1–2 and 131–141. The remaining KIT ectodomain segment 515–524 lies beyond this construct.",Choose Whole complex to see the ligand dimer between two receptors. KIT domains 1–3 approach the ligand. Compare Arg122 on A near Asp54 on C with Arg381 on A near Glu386 on B. The latter pair lies at the domain 4 receptor interface. The study also tested receptor activation after substitutions at that interface.,"At 3.5 Å resolution these distances describe a fitted model. The two Asn505 side chains approach one another in domain 5, but the displayed proximity cannot establish a bond. The crystal cannot show how the intracellular kinases respond.",2E9W.json,"pdb2E9W
+p17662946
+r-uni-P10721","Human KIT A/B and ligand C/D. mmCIF assembly 1, identity operation, atom_site, struct_ref_seq and struct_ref_seq_dif. Ligand alignment to UniProt P21583. Selected coordinates from wwPDB, CC0 1.0.
+Cell · Abstract, KIT extracellular structures before and after stem cell factor binding, D4 and D5 contacts, and cultured-cell tests of the D4 interface.
+UniProtKB 2026_04, entry 268, canonical sequence 1. Function, names, topology, processing, domains, active and binding sites, modified residues.","https://www.rcsb.org/structure/2E9W
+https://pubmed.ncbi.nlm.nih.gov/17662946/
+https://www.uniprot.org/uniprotkb/P10721/entry"

@@ -1,0 +1,226 @@
+﻿number,quiz,question,choices,correct,explanation,refs,locators,urls
+1,1,A probe from each of two tumor viruses recognizes a different set of related sequences in healthy vertebrate DNA. Which inference is supported?,"Each positive band must be a transforming mutation.
+The viral sequences have distinct cellular relatives.
+Both proteins must hydrolyze GTP at the same rate.",1,The hybridization patterns support a family of related cellular genes. A functional test is needed to establish transformation or catalytic activity.,p6265801,"Abstract, divergent viral p21 genes and distinct hybridization patterns in vertebrate DNA",https://pubmed.ncbi.nlm.nih.gov/6265801/
+1,2,Which result most directly connected the T24 protein alteration to a change in the nucleotide cycle?,"Reduced hydrolysis by the purified T24 protein compared with its normal counterpart
+A point mutation in T24 DNA
+A related gene in neuroblastoma cells",0,The substitution identified a candidate cause. Measuring the release of phosphate established a biochemical consequence that could prolong occupancy of the GTP state.,"p6148703
+p7133135","Abstract, intrinsic GTPase activity of normal and T24 Ras and the reported tenfold reduction
+Abstract, T24 bladder carcinoma point mutation and replacement of glycine by valine at residue 12","https://pubmed.ncbi.nlm.nih.gov/6148703/
+https://pubmed.ncbi.nlm.nih.gov/7133135/"
+2,1,A researcher maps an isolated human KRAS structure to P01116. What should they check before assigning KRAS4B?,"Whether the sample came from a lung tumor
+Whether the structure contains glycine at position 12
+Whether the modeled sequence includes distinguishing residues such as 151 and matches P01116-2",2,The parent entry displays 4A. Gly12 is shared. A short fragment might leave the isoform unresolved even when the gene assignment is secure.,b-uniprot-kras,"Sequence and RefSeq cross-references, P01116-1 (4A), P01116-2 (4B), NP_203524.1 and NP_004976.2. Entry version 271, parent sequence version 1. Unmodified sequences under CC BY 4.0, checked 22 December 2026.",https://www.uniprot.org/uniprotkb/P01116/entry
+2,2,A DNA assay finds KRAS G12D in a common coding exon. What would directly address whether both splice forms are expressed?,"Transcript measurements that distinguish the alternative terminal coding regions
+A second assay restricted to KRAS codon 12
+A pooled measurement of ERK phosphorylation",0,"A common hotspot can be transcribed into both splice forms. Form-specific RNA measurements address expression, although the abundance of each altered protein would require further evidence.","p6308466
+p25561545","Abstract, duplicated terminal coding exons and processed pseudogene
+Figure 1, transcripts and protein. Figures 2A–5, tail sequences and modifications, membrane targeting, PDE6δ extraction and signaling","https://pubmed.ncbi.nlm.nih.gov/6308466/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4311840/"
+3,1,A solution experiment detects two interconverting populations in a sample containing Ras bound to GTP. Must one population have released phosphate?,"Yes, each nucleotide has exactly one conformation.
+No, GTP-bound Ras itself can populate states with different effector affinities.
+Yes, the lower-affinity state is always nucleotide-free.",1,NMR with the physiological nucleotide detected more than one conformation within the GTP-bound population. A separate measurement is needed to identify phosphate release.,p20937837,"Abstract, natural GTP, conformational populations and effector-dependent stabilization of state 2",https://pmc.ncbi.nlm.nih.gov/articles/PMC3000958/
+3,2,A variant preserves most of the measured KRAS–RAF1 binding but sharply reduces kinase activation. Which experiment gives a precedent?,"Perturbing the KRAS interface with the RAF1 cysteine-rich domain
+Counting KRAS transcripts in a tumor
+Measuring the mass of a free nucleotide",0,Changes at this interface had a larger impact on activation than on measured binding. A binding-only screen could miss an important functional defect.,p33608534,"Figures 1 and 4–5, KRAS interactions with the RAF1 RBD and CRD and consequences for RAF activation",https://pmc.ncbi.nlm.nih.gov/articles/PMC7895934/
+4,1,Two samples have the same RAS-GTP fraction at one time point. How could you test whether their cycles run at different rates?,"Measure total RAS in the same samples only.
+Assume equal occupancy implies equal hydrolysis.
+Follow nucleotide exchange and phosphate release separately over time.",2,A snapshot gives a fraction. Independent time courses can separate rates that balance one another at that fraction.,"p9690470
+p28630043","Abstract, 2.8 Å structure of H-Ras with the SOS exchange region and disruption of the nucleotide pocket
+Figure 1 and Introduction, switch conformations and nucleotide contacts. Figure 2 and Table 1, wild-type fits and 68% limits. Experimental procedures, residues 1–166 and matched single-turnover assays with and without Raf-RBD","https://pubmed.ncbi.nlm.nih.gov/9690470/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5546037/"
+4,2,"In the Johnson experiment, which statement describes K-Ras4B with the RAF binding domain?","The fitted hydrolysis rate was 0.011 min⁻¹, with reported 68% limits of 0.010–0.013 min⁻¹.
+RAF phosphorylated 11% of cellular MEK each minute.
+The whole-cell hydrolysis rate was 11 min⁻¹ with 95% limits.",0,Apply the 10⁻³ scale to the estimate and both limits. The measurement concerns an isolated G-domain under single-turnover conditions.,p28630043,"Figure 1 and Introduction, switch conformations and nucleotide contacts. Figure 2 and Table 1, wild-type fits and 68% limits. Experimental procedures, residues 1–166 and matched single-turnover assays with and without Raf-RBD",https://pmc.ncbi.nlm.nih.gov/articles/PMC5546037/
+5,1,A farnesyltransferase inhibitor leaves K-Ras in a membrane fraction. What is the most informative next comparison?,"Conclude that the drug missed its enzyme target.
+Identify the attached lipid and assess clustering and signaling separately.
+Assume H-Ras remained in the same compartment.",1,Alternative lipid attachment can preserve a membrane fraction while changing the finer organization that supports signaling.,"p9162087
+p12527752","Abstract, labeling in DLD-1 cells and individual H-Ras, N-Ras, K-Ras4A and K-Ras4B transfectants in COS cells
+Abstract, nonoverlapping membrane domains and comparison of farnesylated and geranylgeranylated K-Ras","https://pubmed.ncbi.nlm.nih.gov/9162087/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2172642/"
+5,2,A K-Ras4A construct loses its palmitoylation site but retains some surface localization. Which observation helps explain this?,"It has two basic regions that can contribute to membrane delivery.
+It carries exactly the same C-terminal sequence as K-Ras4B.
+RCE1 converts any nearby lysine into a palmitoyl group.",0,The 4A tail integrates palmitoylation with a bipartite basic signal. Experiments perturbing each signal separately resolved their contributions.,p25561545,"Figure 1, transcripts and protein. Figures 2A–5, tail sequences and modifications, membrane targeting, PDE6δ extraction and signaling",https://pmc.ncbi.nlm.nih.gov/articles/PMC4311840/
+6,1,"After G12C inhibition, ERK phosphorylation recovers at 48 hours. Which measurement would distinguish feedback through other RAS proteins from recovery of K-Ras activity?","Quantify total ERK in the starting cells.
+Resolve GTP loading of K-Ras, H-Ras and N-Ras at early and late time points.
+Repeat the late ERK measurement with a second antibody only.",1,Separate measurements can reveal a rise in active wild-type H-Ras or N-Ras even while the K-Ras signal remains low. The identity of the upstream receptor still needs separate evidence.,"p31776128
+p32430388","Figures 1–4, wild-type RAS reactivation with ARS-1620, SHP099 combination, 4-hour and 48-hour signaling and xenograft response. Supplementary Figures S1 and S5, AMG 510 and RMC-4550 comparisons
+Figures 1–4 and Supplementary Figure 1, colorectal and lung cancer cell lines, ERK rebound, EGFR blockade and patient-derived models","https://pmc.ncbi.nlm.nih.gov/articles/PMC7124991/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7416460/"
+6,2,Which finding gives the clearest evidence that KRAS binding alone can leave BRAF inactive?,"A structure captured KRAS on an inhibited BRAF complex, and biochemical activation still required membrane recruitment.
+RAC1 loss impaired lung tumor formation in mice.
+Some pancreatic tumors acquired extra copies of Yap1.",0,The structural and functional measurements address recruitment and kinase activation in the same system. Genetic dependencies elsewhere cannot resolve that physical step.,"p37516774
+p17804720
+p24954535","Figures 2–3, autoinhibited KRAS–BRAF–MEK1–14-3-3 complexes and separate tests of membrane-dependent activation
+Abstract, conditional Rac1 loss in a Kras-driven lung tumor model and effects in primary epithelial cells
+Abstract, pancreatic tumor recurrences after Kras withdrawal, Yap1 amplification, Tead2 and E2F","https://pmc.ncbi.nlm.nih.gov/articles/PMC10387098/
+https://pubmed.ncbi.nlm.nih.gov/17804720/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4109295/"
+7,1,A G13D sample gives a lower total RAS-GTP signal after a receptor inhibitor. Which result would support a contribution from other RAS proteins?,"Only the total cellular protein concentration changed.
+The same sample contained a G13D DNA variant before treatment.
+N-Ras-GTP and H-Ras-GTP fell while K-Ras-GTP was unchanged.",2,The last result separates changes in different RAS proteins. Resolving the K-Ras mutant from any wild-type K-Ras in the same sample may need an additional measurement.,"p33153459
+p31611389","Figures 1–2 and Results, NF1-dependent changes in individual RAS proteins and measured NF1–333 rates on KRAS4B
+Figures 1–3 and Table 1, KRAS interaction with NF1 and hydrolysis with NF1 or RASA1. Table 1 reports rates in 10⁻⁵ s⁻¹","https://pmc.ncbi.nlm.nih.gov/articles/PMC7643456/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6825300/"
+7,2,What distinguishes the evidence for KRAS A146T from the cellular K117N comparisons?,"Both studies directly measured the same twelvefold rise in intrinsic hydrolysis.
+A146T was tested in a GDP-release assay that isolated an exchange step.
+A146T eliminated the need to measure GAP activity.",1,The direct release experiment and GAP comparison support enhanced exchange for A146T. A cell-based pull-down integrates several influences on the GTP-loaded pool.,"p30952657
+p20570890
+p25705018","Figure 1A–E, A146T nucleotide exchange, SOS1 binding and hydrolysis. Supplementary Figure S1, RAF binding
+Results before Figure 3 and Figure 3A, expression of K117N and A146T in HEK-293FT cells, RAS-GTP and phospho-ERK
+Figure 2A and accompanying Results, low-expression MCF10A clones, RAF1-RBD pull-down after EGF, including K117N","https://pmc.ncbi.nlm.nih.gov/articles/PMC6548671/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2943514/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4336936/"
+8,1,What is the fraction of sequenced lung adenocarcinoma specimens carrying KRAS G12C in the displayed TCGA study?,"70/164, using all KRAS hotspot-positive specimens
+70/566, using the sequenced sample list
+70/167, using the sum of all KRAS substitution counts",1,"The question includes everyone on the sequenced specimen list. The 164 specimens form a selected subgroup and 167 counts substitutions, which can overlap.",r-tcga-luad-source,"luad_tcga_pan_can_atlas_2018_sequenced and luad_tcga_pan_can_atlas_2018_mutations, cBioPortal import 2026-12-07. Count distinct sample IDs per gene and substitution. See the atlas methods for partner classes.",https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018
+8,2,"In acute myeloid leukemia, five specimens have both an NRAS hotspot and a qualifying NPM1 call. Which claim follows?","Five specimens meet both call definitions
+NPM1 arose before NRAS in those five specimens
+Both calls are present in the same cells",0,The intersection is measured in bulk specimens. Establishing cellular overlap or mutation order requires other evidence.,"r-tcga-laml-source
+p33398189","laml_tcga_pan_can_atlas_2018_sequenced and laml_tcga_pan_can_atlas_2018_mutations, cBioPortal import 2026-10-30. Count distinct sample IDs per gene and substitution. See the atlas methods for partner classes.
+Subclonal reconstruction workflow, cell fraction estimates and constraints on phylogenies. Atlas overlap bounds follow from inclusion and exclusion of sets.","https://www.cbioportal.org/study/summary?id=laml_tcga_pan_can_atlas_2018
+https://pubmed.ncbi.nlm.nih.gov/33398189/"
+9,1,Which observation most directly supports a KRAS dependency in a particular model?,"Frequent co-occurrence of KRAS and another variant
+Loss of viability after selective KRAS depletion, reversed by restoring KRAS
+High baseline KRAS transcript abundance",1,A controlled perturbation and rescue connect viability to KRAS function in that model. Mutation frequency and abundance can help select models for testing.,p19477428,"Figures 1–2, differential KRAS dependency in lung and pancreatic cell lines. Figures 4–6, differentiation and gene expression signature.",https://pubmed.ncbi.nlm.nih.gov/19477428/
+9,2,A marker correlates with rapid progression during a single treatment. What would test whether it predicts the relative benefit of that treatment?,"Test the marker-by-treatment interaction in a randomized comparison
+Pool patients with every tumor type to increase sample size
+Compare marker frequency before and after excluding nonresponders",0,A treatment interaction addresses whether effects differ by marker status. The clinicogenomic and randomized analyses of KEAP1 illustrate the distinction.,"p37068173
+p40437272","Abstract and Results, Figures 1–3. Clinicogenomic cohort, covariate-adjusted associations with progression and survival during G12C inhibitor monotherapy.
+Figures 2–4 and Results, treatment interactions in CodeBreaK 200, KEAP1, STK11 and transcriptional subtypes. Figure 6, plasma results by day and arm.","https://pubmed.ncbi.nlm.nih.gov/37068173/
+https://pubmed.ncbi.nlm.nih.gov/40437272/"
+10,1,"In the longitudinal venetoclax–gilteritinib analysis, what does the number nine describe?","Nine independent trials
+Nine patients with recurrent disease
+Nine pre-existing RAS-mutated clones that expanded across four patients",2,Patients can carry multiple clones and provide multiple samples. The longitudinal analysis included 35 specimens from 12 patients.,p42224378,"Methods, Patient samples. Results, Figures 1–3 for patient sampling and clonal trajectories, Figures 5–7 for transcriptional states and resistant cell models.",https://pubmed.ncbi.nlm.nih.gov/42224378/
+10,2,A child has a clinical response while the initial pathway variant fraction remains high. Which conclusion fits the evidence?,"Clinical improvement can occur without measurable depletion of that variant
+The laboratory must have switched specimens
+The clinical endpoint proves eradication of the clone",0,The juvenile myelomonocytic leukemia study measured clinical response separately from serial variant fraction. A persistent molecular signal remains compatible with improvement in the clinical criteria.,p38867349,"Results, Table 1 and Figure 1, serial variant fractions and Adverse Events. Methods, response criteria and statistical analyses.",https://pubmed.ncbi.nlm.nih.gov/38867349/
+11,1,A tracer study finds little glutamine carbon in the tricarboxylic acid cycle of a mouse lung tumor. What can it establish?,"Glutamine contributed little carbon to that measured pool under the study conditions.
+Pancreatic cancers cannot use glutamine to maintain redox balance.
+All glutamine-dependent processes in all cells of the lung tumor were absent.",0,A tracer follows a defined molecule into a defined product. The pancreatic study examined a different tissue and a pathway that supports reducing capacity.,"p23535601
+p26853747","Abstract, glutamine-derived aspartate, GOT1, oxaloacetate, malate and redox homeostasis in pancreatic ductal adenocarcinoma
+Abstract, comparison of glucose and glutamine contributions to lung tumors and cultured cells, glucose oxidation genetics","https://pmc.ncbi.nlm.nih.gov/articles/PMC3656466/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4785096/"
+11,2,Why does rejection of a related G12D tumor after clearance of a G12C tumor require an immune interpretation?,"The G12D protein necessarily carries a second cysteine at residue 12.
+The result proves that the small molecule inhibits every RAS allele.
+The related tumors share antigens, while G12D lacks the cysteine used for drug attachment.",2,The challenge experiment supports immunity to a shared feature of the tumors. A direct drug effect on G12D would require independent evidence of binding and activity.,"p31666701
+p24256730","Abstract, immune-competent mouse models and rejection of related G12D tumors after response to AMG 510
+Abstract, G12C-dependent covalent binding, switch II pocket, nucleotide preference and Raf interaction","https://pubmed.ncbi.nlm.nih.gov/31666701/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4274051/"
+12,1,A ligand competes with millimolar guanine nucleotides in a purified assay. Which issue remains open?,"Whether guanine nucleotides can bind RAS at all
+Whether the compound can reach and engage RAS in a tumor at tolerable exposure
+Whether direct competition occurred in the assay",1,The competition experiment addressed a biochemical constraint. It had no tissue distribution or tolerability endpoint.,p24889603,"Abstract, nucleotide competition and proteomic selectivity of SML-8-73-1.",https://pubmed.ncbi.nlm.nih.gov/24889603/
+12,2,A second mutation speeds GDP release while leaving a GDP-selective inhibitor’s binding surface intact. What is the most direct prediction?,"Capture will increase because activation is faster.
+The inhibitor will switch to binding GTP-loaded RAS.
+Shorter GDP visits can reduce capture by the inhibitor.",2,The protein has less time to encounter the drug in the compatible state. Exchange-promoting perturbations reduced trapping experimentally.,p26841430,"Abstract, dependence on residual GTPase activity, inhibition of nucleotide exchange and effects of upstream kinases.",https://pubmed.ncbi.nlm.nih.gov/26841430/
+13,1,What additional evidence would distinguish wild-type RAS feedback from newly synthesized active KRAS G12C?,"Isoform-resolved RAS-GTP plus a mutant-specific occupancy time course
+A second bulk measurement of phosphorylated ERK at the same time
+A single plasma concentration of inhibitor",0,Both routes can restore downstream signaling. Mutation- and isoform-resolved measurements distinguish the sources of input.,"p31776128
+p31915379","Figures 1–4, wild-type RAS reactivation with ARS-1620, SHP099 combination, 4-hour and 48-hour signaling and xenograft response. Supplementary Figures S1 and S5, AMG 510 and RMC-4550 comparisons
+Figures 1–4. Single-cell adaptation, EGFR and aurora kinase A signaling, and newly synthesized KRAS G12C.","https://pmc.ncbi.nlm.nih.gov/articles/PMC7124991/
+https://pubmed.ncbi.nlm.nih.gov/31915379/"
+13,2,What can the pair 8V3A and 8V39 establish?,"Equal inactivation rates in both states
+Accommodation of the covalent inhibitor with GDP and with a GTP analogue
+Absence of adaptive signaling in treated tumors",1,"The structures show two compatible complexes. Matched biochemical assays found different efficiencies, and the later model study still detected MAPK feedback.","pdb8V3A
+pdb8V39
+p39642212
+p43131093","RCSB PDB · CC0 1.0. Deposited mmCIF, chain A, KRAS 1–169, Y8N A203. See atom_site, struct_ref_seq, struct_ref_seq_dif, missing coordinates and component bond tables, plus covalent link in struct_conn.
+RCSB PDB · CC0 1.0. Deposited mmCIF, chain A, KRAS 1–169, Y8N A203. See atom_site, struct_ref_seq, struct_ref_seq_dif, missing coordinates and component bond tables, plus covalent link in struct_conn.
+Fig. 1A–C, mass spectrometry inactivation kinetics and RAF1 binding assays. Compare PDB 8V3A with 8V39.
+Abstract, Results and Conclusions, 3 December 2026. BBO-8520 versus sotorasib, wild-type RAS feedback and PI3Kα perturbation.","https://www.rcsb.org/structure/8V3A
+https://www.rcsb.org/structure/8V39
+https://pubmed.ncbi.nlm.nih.gov/39642212/
+https://pubmed.ncbi.nlm.nih.gov/43131093/"
+14,1,A basic ligand nitrogen lies 2.7 Å from a carboxylate oxygen in a crystal. What follows from this observation alone?,"A polar contact is plausible.
+A permanent covalent bond must have formed.
+The drug must be more potent than another inhibitor with a longer contact.",0,"The distance is a geometric observation. The published chemistry of MRTX1133 supports reversible recognition, while a different structure and reaction studies document the zoldonrasib adduct.","pdb7RPZ
+p34889605
+pdb9CTB
+p40705880","RCSB PDB · CC0 1.0. Deposited mmCIF, chain A, KRAS 1–169, 6IC A202. See atom_site, struct_ref_seq, struct_ref_seq_dif, missing coordinates and component bond tables.
+Abstract, structure-guided identification and noncovalent recognition of KRAS G12D. See PDB 7RPZ.
+RCSB PDB · CC0 1.0. Deposited mmCIF, chain A, KRAS 1–169, A1AZZ A204. See atom_site, struct_ref_seq, struct_ref_seq_dif, missing coordinates and component bond tables, plus covalent link in struct_conn.
+Abstract, cyclophilin-dependent covalent reaction with Asp12 and identification of zoldonrasib. See PDB 9CTB.","https://www.rcsb.org/structure/7RPZ
+https://pubmed.ncbi.nlm.nih.gov/34889605/
+https://www.rcsb.org/structure/9CTB
+https://pubmed.ncbi.nlm.nih.gov/40705880/"
+14,2,Which entry would directly establish the pose of RMC-5127 on KRAS G12V?,"9BG6 because its RAS chain has G12V
+9CTB because it contains cyclophilin
+Neither entry. An experimental structure containing RMC-5127 would be needed.",2,The ligands are daraxonrasib and zoldonrasib. Sharing a mutation or a recruited protein does not establish an identical binding pose.,"pdb9BG6
+pdb9CTB
+t-5127","RCSB PDB · CC0 1.0. Deposited mmCIF, chain A, KRAS 1–169, A1AHB D201. See atom_site, struct_ref_seq, struct_ref_seq_dif, missing coordinates and component bond tables.
+RCSB PDB · CC0 1.0. Deposited mmCIF, chain A, KRAS 1–169, A1AZZ A204. See atom_site, struct_ref_seq, struct_ref_seq_dif, missing coordinates and component bond tables, plus covalent link in struct_conn.
+ENA poster, sponsor-hosted. Cellular NanoBRET comparison of G12V and wild-type KRAS–RAF binding. Proposed cyclophilin limit.","https://www.rcsb.org/structure/9BG6
+https://www.rcsb.org/structure/9CTB
+https://www.revmed.com/wp-content/uploads/2023/10/ENA_2023_RMC-5127.pdf"
+15,1,An inhibitor suppresses KRAS4A and KRAS4B at nanomolar concentrations but requires micromolar concentrations for HRAS and NRAS in the same activation assay. Which distinction matters?,"It distinguishes only mutant from wild-type RAS.
+It shows a preference for the KRAS paralogue in this assay.
+It proves equally effective treatment of all KRAS tumors.",1,"Both KRAS forms responded at substantially lower concentrations. Patient selection would require separate evidence for allele, exposure and dependency.",p37258666,"Figs. 1 and 2a, state preference, interaction thermodynamics and KRAS4A/4B versus NRAS/HRAS activation. See also PDB 8AZV.",https://pubmed.ncbi.nlm.nih.gov/37258666/
+15,2,Which population supplied both primary survival endpoints of RASolute 302?,"Patients in the RAS G12 subgroup
+Only patients with KRAS G12V
+All patients included by the later US label, including previously untreated people",0,The trial prespecified the RAS G12 population for the dual primary endpoints. The all-randomized analyses and the US indication answer separate questions.,"p42223072
+c-fda-daraxonrasib","Abstract, Methods and Results. Dual primary endpoints in RAS G12, key secondary endpoints in all randomized patients and overall safety.
+26 August indication and RASolute 302 trial population, overall efficacy results and warnings.","https://pubmed.ncbi.nlm.nih.gov/42223072/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma"
+16,1,"A peptide-based FTase assay shows potent activity, while full-length KRAS keeps its membrane-associated processing in cells. Which test best addresses the discrepancy?","Compare peptide activity against a different batch of the same peptide only.
+Measure the lipid attached to KRAS under FTase inhibition and test dependence on geranylgeranyltransferase.
+Infer that intact KRAS must be less abundant.",1,KRAS can receive a different prenyl group. The source of the attached lipid addresses this bypass directly.,"p9162087
+p11196150","Abstract, labeling in DLD-1 cells and individual H-Ras, N-Ras, K-Ras4A and K-Ras4B transfectants in COS cells
+Abstract, substrate-specific enzyme IC₅₀ measurements and comparison of processing in tumor cells.","https://pubmed.ncbi.nlm.nih.gov/9162087/
+https://pubmed.ncbi.nlm.nih.gov/11196150/"
+16,2,A screen finds that SHOC2 loss impairs growth in the presence of a MEK inhibitor. What is needed to establish a drug-dependent interaction?,"Only the growth of untreated SHOC2-deficient cells
+The proportion of tumors with KRAS mutations
+Matched growth with and without SHOC2 loss in both drug and control conditions",2,The comparison needs both individual effects and the combined effect. Orthogonal loss-of-function results and the RAF dimer mechanism strengthen the interpretation.,"p31577942
+p31182717","Abstract, genetic screen under MEK inhibition and independent modes of SHOC2 depletion.
+Abstract, SHOC2 deletion, RAF dimerization and BIM-dependent apoptosis in lung cancer models.","https://pubmed.ncbi.nlm.nih.gov/31577942/
+https://pubmed.ncbi.nlm.nih.gov/31182717/"
+17,1,Which measurement most directly tests whether a degrader actually removes KRAS?,"The amount of KRAS protein after treatment compared with matched controls
+A low dissociation constant for the ternary complex alone
+A decrease in phosphorylated ERK alone",0,Proteomic or target-specific protein measurements assess loss of the intended substrate. Binding and downstream effects can occur without degradation.,p40849515,"Fig. 1b and supplementary Fig. 2a–b, binary and ternary affinity by surface plasmon resonance. Results, proteomics and degradation.",https://pubmed.ncbi.nlm.nih.gov/40849515/
+17,2,Why can a G12D-positive tumor escape a receptor restricted to HLA-C*08:02?,"G12D peptides must always be secreted.
+A tumor clone may lose the allele needed to display the peptide.
+An unchanged RAS sequence proves continued antigen display.",1,The escaping colorectal metastasis had lost the haplotype encoding HLA-C*08:02. Mutation status alone cannot guarantee presentation.,p27959684,"Abstract, mutation-specific lymphocyte transfer, seven lung lesions and HLA haplotype loss in the escaping lesion.",https://pubmed.ncbi.nlm.nih.gov/27959684/
+18,1,Why does the adagrasib report use nine as the denominator for squamous transformation?,"Nine patients received a second drug
+Nine patients with lung adenocarcinoma had paired tissue for histology
+Nine patients had plasma sequencing at exactly 12 weeks",1,Only the paired tissue subset could support this comparison. Two of those nine patients showed squamous histology at progression.,p34161704,"Methods, acquired resistance definition. Figures 1–3, progression specimens, mechanisms and histology. Figure 4, engineered double mutants.",https://pubmed.ncbi.nlm.nih.gov/34161704/
+18,2,Which observation most directly supports rapid adaptive signaling?,"A newly detected mutation on a single progression scan
+A low baseline tumor variant fraction
+A time course showing ERK rebound that is attenuated by blocking an upstream pathway",2,A controlled time course and a pathway perturbation support feedback in that model. Newly detected DNA changes can reflect emerging or previously undetected clones.,"p32430388
+p31776128","Figures 1–4 and Supplementary Figure 1, colorectal and lung cancer cell lines, ERK rebound, EGFR blockade and patient-derived models
+Figures 1–4, wild-type RAS reactivation with ARS-1620, SHP099 combination, 4-hour and 48-hour signaling and xenograft response. Supplementary Figures S1 and S5, AMG 510 and RMC-4550 comparisons","https://pmc.ncbi.nlm.nih.gov/articles/PMC7416460/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7124991/"
+19,1,Which design most directly estimates the incremental effect of panitumumab on a fixed sotorasib regimen?,"Compare two studies that used different eligibility criteria.
+Randomize the same eligible population between that regimen alone and the same regimen plus panitumumab.
+Compare two combination doses with an unrelated standard treatment.",1,Keeping the sotorasib regimen and population fixed separates the contribution of the antibody. CodeBreaK 300 instead addressed the clinically relevant comparison with standard treatment.,"p37870968
+p40215429","Abstract, Methods and Results. Primary analysis by randomized dose, central progression assessment and grade 3 or higher treatment-related events.
+Results, Final OS Analysis and Table 2. Methods and discussion on crossover, prespecified timing and statistical power.","https://pubmed.ncbi.nlm.nih.gov/37870968/
+https://pubmed.ncbi.nlm.nih.gov/40215429/"
+19,2,Why can a larger objective response rate coexist with an inconclusive survival comparison?,"Tumor shrinkage fixes the subsequent risk of progression.
+A response rate counts all deaths as responses.
+Response measures shrinkage, while survival endpoints depend on event timing, durability and later events.",2,The KRYSTAL-10 report distinguishes a response difference from the failure to demonstrate superiority on its time-to-event endpoints.,c-krystal10,"ESMO Gastrointestinal Cancers Congress, LBA1. Methods, Results and table with footnotes a–d, including different database locks for progression and survival.",https://doi.org/10.1016/j.annonc.2026.06.005
+20,1,Which finding describes KRYSTAL-10 as reported at the 2026 meeting?,"A higher response proportion with both primary survival tests missed
+Proven survival benefit solely because more patients responded
+A first-line comparison against sotorasib and panitumumab",0,The second-line trial used a chemotherapy comparator. Its response finding did not establish a difference in either progression-free or overall survival.,c-krystal10,"ESMO Gastrointestinal Cancers Congress, LBA1. Methods, Results and table with footnotes a–d, including different database locks for progression and survival.",https://doi.org/10.1016/j.annonc.2026.06.005
+20,2,Which population was actually randomized in RASolute 302?,"Only people with KRAS G12C pancreatic cancer
+Only previously untreated patients unable to receive combination chemotherapy
+500 patients after one line of therapy, including a prespecified RAS G12 group",2,The US indication also addresses people unable to receive multiagent therapy. The randomized estimates describe the previously treated trial population.,"p42223072
+c-fda-daraxonrasib-label","Abstract, Methods and Results. Dual primary endpoints in RAS G12, key secondary endpoints in all randomized patients and overall safety.
+Sections 1, 5, 6.1, 12.1 and 12.3 for indication, safety, mechanism and pharmacokinetics. Section 14, Table 6 and following paragraph for RASolute 302 eligibility and outcomes in all patients and the G12 group.","https://pubmed.ncbi.nlm.nih.gov/42223072/
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220910Orig1s000lbl.pdf"
+21,1,Which denominator gives plasma positive percent agreement when tissue is the comparator?,"All 189 paired specimens
+The 116 tissue-positive pairs
+The 107 plasma-negative pairs",1,Positive agreement conditions on the 116 positive tissue results. Plasma detected 82. Conditioning on negative plasma results answers a different question.,p34838325,"First published 2021-10-19. Methods, study population, Figure 1 and Table 2, assay agreement analysis set. The abstract prints NCT03600833. Methods and the primary lung report identify CodeBreaK 100 as NCT03600883.",https://pubmed.ncbi.nlm.nih.gov/34838325/
+21,2,Which observation supports calling an undetectable plasma result clearance?,"The patient is enrolled in a randomized study
+A previous scan showed a measurable lesion
+The variant was detectable at baseline and no longer detected using a comparable assay at a defined visit",2,"A baseline signal and a comparable follow-up measurement are needed. Even then, assay-level clearance cannot establish eradication of every tumor cell.","p40437272
+p34838325","Figures 2–4 and Results, treatment interactions in CodeBreaK 200, KEAP1, STK11 and transcriptional subtypes. Figure 6, plasma results by day and arm.
+First published 2021-10-19. Methods, study population, Figure 1 and Table 2, assay agreement analysis set. The abstract prints NCT03600833. Methods and the primary lung report identify CodeBreaK 100 as NCT03600883.","https://pubmed.ncbi.nlm.nih.gov/40437272/
+https://pubmed.ncbi.nlm.nih.gov/34838325/"
+22,1,"A KRAS variant has 24 supporting reads among 100. With 60% tumor purity, two total copies and one mutant copy per carrier, what CCF does the simple model estimate?","24%
+48%
+80%",2,The estimate is 0.24 × 2 / 0.60 = 0.80. The uncertainty in copy state and sampling remains.,"p22544022
+p40629455","Abstract, interpreting somatic alterations using purity, ploidy and copy number.
+Discussion of copy number, tumor content and interpreting variant allele fractions.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/"
+22,2,Two donors contribute very different numbers of epithelial cells. How can you keep the donors visible in the analysis?,"Pool every epithelial cell before looking at the donors
+Sum counts within each donor and epithelial population, retaining separate donor labels
+Treat every cell as an independent individual",1,Donor-level pseudobulk counts preserve the biological unit. Pooling can give one donor disproportionate influence. This two-donor demonstration cannot support population inference.,p34584091,"Abstract, false discoveries introduced by ignoring between-replicate variation in single-cell comparisons.",https://pubmed.ncbi.nlm.nih.gov/34584091/

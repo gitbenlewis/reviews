@@ -1,0 +1,904 @@
+{
+  "plan": [
+    [
+      "Read the trial before the data",
+      1,
+      "35 min. Read the study design for LUMEN-301, a fictional Phase III acute myeloid leukemia trial. Sketch the path from consent to follow-up. Mark the evidence for participant 001.",
+      "Draw five dated milestones. Distinguish consent on 22 December 2024, randomization on 1 January 2025 and first dose on 2 January 2025.",
+      "course/1"
+    ],
+    [
+      "Map the standards to one result",
+      2,
+      "35 min. Follow participant 001’s neutrophil count from a vendor report to a change score. Expand CDISC, CDASH, SDTM and ADaM. Explain where each fits.",
+      "Label the source, tabulation, analysis and reported result. Identify where the original unit, standard unit and chosen baseline belong.",
+      "course/2"
+    ],
+    [
+      "Define the grain of a domain",
+      3,
+      "30 min. Compare Demographics (DM), Laboratory Test Results (LB) and Adverse Events (AE). Write one sentence describing a row in each. Open three LB variable definitions.",
+      "Name the subject key and two different sequence fields. Explain why a visit alone cannot identify a single lab observation.",
+      "atlas/LB"
+    ],
+    [
+      "Count days without a day zero",
+      3,
+      "35 min. Use participant 001’s dates to calculate days relative to first dose. Compare participant 009’s month-only event onset. Review the study-day rule before checking your answer.",
+      "Map 1, 2 and 3 January 2025 to −1, 1 and 2. Explain why 2025-01 alone cannot support a precise onset day.",
+      "datasets/AE"
+    ],
+    [
+      "Compare the planned and actual paths",
+      4,
+      "35 min. Read the entries for Trial Arms, Trial Elements and Trial Visits. Compare Subject Elements and Subject Visits. Apply the distinction to participant 003’s assignment and treatment.",
+      "Write five code-to-name pairs. Identify the source of assigned treatment and the separate evidence showing what 003 received.",
+      "atlas/TA"
+    ],
+    [
+      "Account for held doses",
+      4,
+      "40 min. Use Exposure as Collected (EC) and Exposure (EX) for 001. Trace each treatment interval and find the explicit hold. Rebuild the exposure-day calculation.",
+      "Show 9 + 16 + 28 = 53 treated days within a 56-day span. Locate the three-day interruption and explain why the hold has no positive EX record.",
+      "mapping/EC"
+    ],
+    [
+      "Check your clinical vocabulary",
+      4,
+      "30 min. Review 15 flashcards on collection and tabulation. Explain each answer aloud before revealing it. Revisit the first four lessons for any missed concepts.",
+      "Mark every card known or for review. Write a short example for each of three easily confused pairs, including EC versus EX.",
+      "cards"
+    ],
+    [
+      "Choose an analysis structure",
+      5,
+      "35 min. Sort the eight analysis datasets into subject-level, Basic Data Structure and Occurrence Data Structure examples. Explain the meaning of the AD prefix in each dataset name.",
+      "Give one row definition for each of the eight datasets. Explain why ADTTE uses the time-to-event form of the Basic Data Structure.",
+      "course/5"
+    ],
+    [
+      "Reconcile the two populations",
+      6,
+      "40 min. Start from the Subject-Level Analysis Dataset (ADSL). Tabulate planned and actual treatment separately. Inspect 002, 003, 010 and 079 before checking your totals.",
+      "Reconcile 60 versus 60 randomized and 60 experimental versus 57 control treated. Account for three nonstarters and one wrong-arm start.",
+      "derive/ADSL"
+    ],
+    [
+      "Audit a baseline and a change score",
+      6,
+      "35 min. Trace 001’s selected day 29 neutrophil change through the laboratory analysis dataset (ADLB) to the baseline and follow-up results. Inspect the experimental arm’s contributing records.",
+      "Identify LB sequences 5 and 11. Show 0.80 − 1.32 = −0.52 in 10⁹/L and −39.39% change. Verify that 55 changes give an arm mean of 0.0478 in 10⁹/L.",
+      "lineage/lab"
+    ],
+    [
+      "Check vital signs and medication overlap",
+      6,
+      "35 min. Reconstruct the baseline and day 8 weight for 001 in the vital signs analysis (ADVS). Open the medication analysis (ADCM) and compare the supportive medication interval with the first and last treatment dates.",
+      "Report a weight change of −1.7 kg. Use the dates to explain why one medication can be both prior and concurrent.",
+      "derive/ADVS"
+    ],
+    [
+      "Read the leukemia history",
+      7,
+      "45 min. Select participant 001. Reconstruct randomization, exposure, remission, transplantation, relapse, subsequent therapy and death. Compare the first two disease assessments with the source evidence.",
+      "Place complete remission with partial hematologic recovery on 29 January and strict complete remission on 26 February 2025. Identify the count differences and the 10 September relapse.",
+      "patient"
+    ],
+    [
+      "Resolve a laboratory correction",
+      8,
+      "35 min. Inspect accession S001-03 in the raw laboratory transfer and its LB record. Identify which result changed, how the revision was selected and what an equal-revision conflict would require.",
+      "Record both source row IDs. Convert the final 1,320 cells/µL to 1.32 × 10⁹/L and explain why averaging the two revisions would be wrong.",
+      "mapping/LB"
+    ],
+    [
+      "Reshape a collected form",
+      8,
+      "40 min. Inspect a vital-sign form for 001. Sketch a pandas melt that keeps the participant, source row, date and visit while separating weight and temperature. Compare the two output rows.",
+      "Produce a two-row mapping with the right test names and units. Explain how both rows trace back to one input form without a date-only join.",
+      "mapping/VS"
+    ],
+    [
+      "Change one analysis rule at a time",
+      9,
+      "45 min. Reset the scenario. For 001 compare the two day 29 candidates. Switch the tie break, restore it, then exclude same-day baseline draws. Inspect 004 and 006 before resetting.",
+      "Reconcile 0.80 versus 0.94 for the visit and 1.32 versus 1.06 for baseline. Show which changes can still be computed with a zero baseline and which require a measured baseline.",
+      "derive/ADLB"
+    ],
+    [
+      "Derive treatment-emergent events",
+      9,
+      "40 min. Inspect the linked grade increase and late onsets for 001. Compare the partial-onset rules for 009. Record changes to the treatment-emergent adverse event flag, then reset.",
+      "Explain inclusion on 28 March and exclusion on 29 March 2025 for 001. Identify why 009 receives an imputed onset of 12 January while the source retains the month only.",
+      "derive/ADAE"
+    ],
+    [
+      "Vary the remission definition",
+      9,
+      "35 min. Compare broad remission and strict complete remission by trial day 60. Follow 011 from trial day 57 to day 85. Reconcile these visits with dose-relative days and restore the broad rule.",
+      "Reconcile 85 broad responses and 75 strict complete remissions among 120 randomized participants. Explain how a late remission can still start a duration analysis.",
+      "derive/ADRS"
+    ],
+    [
+      "Compute four survival durations",
+      10,
+      "40 min. At default settings, write the origin, end, event and censor code for each time-to-event record of 001. Work from calendar dates before checking the analysis values.",
+      "Reconstruct 401, 253, 225 and 197 inclusive days for overall survival, event-free survival, relapse-free survival and duration of response respectively.",
+      "datasets/ADTTE"
+    ],
+    [
+      "Rebuild a tied Kaplan–Meier step",
+      10,
+      "40 min. Use overall survival with randomized treatment and all markers. Inspect day 236 in the experimental arm. Rebuild the risk set and check the survival multiplier and median display.",
+      "Show 51 at risk and two deaths. Calculate 0.89582 × 49/51 ≈ 0.86069. Explain why the experimental median is unreached at the default cutoff.",
+      "survival"
+    ],
+    [
+      "Test the cutoff and transplant policy",
+      10,
+      "40 min. For 001, move the overall survival cutoff to 31 December 2025. Restore the default, then censor before transplant. Change one assumption at a time and reset when done.",
+      "Record censor dates of 3 December and 23 April 2025, respectively. Identify the evidence of life before each boundary.",
+      "survival"
+    ],
+    [
+      "Interpret treatment contrasts",
+      10,
+      "45 min. Under default overall survival, inspect the Cox and log-rank calculations. Then open competing risks and distinguish relapse from death before relapse. Reset afterward.",
+      "Report the experimental-to-control hazard ratio near 0.752 and log-rank p near 0.294. Explain why treating competing deaths as censored can overstate relapse incidence.",
+      "survival"
+    ],
+    [
+      "Use a separate solid-tumor case",
+      10,
+      "30 min. Open the solid-tumor simulator. Compare a 50 mm baseline, 35 mm nadir and 42 mm current sum under RECIST 1.1. Inspect lesion identification (TU), lesion results (TR) and disease response (RS).",
+      "Calculate 30% shrinkage and then a 20% increase of 7 mm. State which reference applies each time and why these rules do not classify leukemia remission.",
+      "survival"
+    ],
+    [
+      "Count people and inspect safety shifts",
+      11,
+      "45 min. With defaults restored, open Upper digestive symptoms for the experimental arm. Check the distinct people, event rows and person-time. Inspect 001’s neutrophil shift.",
+      "Explain 18 rows, 17 people and a denominator of 60. Identify 001’s move from teaching grade 2 to 4 and why a tied worst grade contributes once.",
+      "safety"
+    ],
+    [
+      "Walk a reviewer through the files",
+      12,
+      "35 min. Open the simulated submission. Find the metadata, annotated case report form and two reviewer guides. Choose one analysis variable and specify the supporting documentation.",
+      "Name four deliverables and their jobs. Explain which source establishes FDA version applicability and which document supplies study-specific analysis rules.",
+      "submission"
+    ],
+    [
+      "Diagnose data defects",
+      12,
+      "45 min. Work through the nine short validation cases. Correct each from the supplied evidence. Choose one incorrect date or flag and describe a downstream result it could change.",
+      "Verify the nine corrections. Write one disposition that includes the affected key, cause, consequence, fix and rerun check.",
+      "validate"
+    ],
+    [
+      "Reproduce a result in Python",
+      13,
+      "45 min. Use a Python example from the project root or trace it against the CSV rows. Compare the shorter R example and identify the equivalent SAS operation. Check which language defaults matter.",
+      "Produce one output with its keys, population and unit. Note one possible join mismatch and one date-conversion mistake. Mark whether you executed or hand-traced the code.",
+      "code"
+    ],
+    [
+      "Connect a molecular assay to ADSL",
+      14,
+      "35 min. Follow specimen BM-001 through Genomics Findings (GF) to the baseline FLT3 result. Compare 005. Inspect collection date, assay scope, pipeline version and quality. Open Biomarkers to count each subgroup.",
+      "Separate FLT3 internal tandem duplication detection from generic mutation status. Reconcile 39 positive, 77 negative and four unknown results.",
+      "lineage/marker"
+    ],
+    [
+      "Audit a biomarker subgroup",
+      14,
+      "45 min. Select 001 and open the FLT3-positive subgroup. In Survival analysis, use overall survival and randomized treatment. Inspect how 001 contributes on day 401, then reset.",
+      "Verify 23 experimental and 16 control participants. Rebuild the experimental arm’s step, 0.62133 × 11/12 ≈ 0.5696. Explain why an interaction test is needed to assess effect modification.",
+      "markers"
+    ],
+    [
+      "Rehearse a technical interview",
+      15,
+      "40 min. Answer one question from each difficulty tier, one scenario and one programming exercise. Support an answer with a LUMEN-301 record, then compare with the model answers.",
+      "Give a two-minute trace from source to statistic. Name one direct accomplishment you can substantiate and one production skill you still need to practice.",
+      "interview"
+    ],
+    [
+      "Assess and plan the next review",
+      15,
+      "45 min. Take the cumulative assessment. Revisit missed items or the two least certain answers. Return to one underlying dataset and reproduce the supporting result without a model answer.",
+      "Record the score, two corrected explanations and one independently reconstructed result. Select three review cards and export your learning progress.",
+      "quiz/0"
+    ]
+  ],
+  "sheets": [
+    {
+      "title": "SDTM domains",
+      "lead": "The Study Data Tabulation Model (SDTM) organizes observations by topic. These names follow version 3.4 of its Implementation Guide (SDTMIG). Identify what one row represents before linking records.",
+      "headers": [
+        "Code",
+        "Domain name",
+        "Question to check"
+      ],
+      "rows": [
+        [
+          "DM · SC",
+          "Demographics · Subject Characteristics",
+          "Who enrolled? Which other characteristics were measured?"
+        ],
+        [
+          "TS · TI",
+          "Trial Summary · Trial Inclusion/Exclusion Criteria",
+          "Which study parameters and eligibility rules were specified?"
+        ],
+        [
+          "TA · TE",
+          "Trial Arms · Trial Elements",
+          "Which planned sequence uses each defined treatment or observation period?"
+        ],
+        [
+          "TV · SV · SE",
+          "Trial Visits · Subject Visits · Subject Elements",
+          "How did actual encounters and periods compare with the visit plan?"
+        ],
+        [
+          "EC · EX",
+          "Exposure as Collected · Exposure",
+          "How did reported doses and holds become treatment intervals?"
+        ],
+        [
+          "CM · PR",
+          "Concomitant and Prior Medications · Procedures",
+          "Did another drug or procedure overlap treatment?"
+        ],
+        [
+          "AE · MH",
+          "Adverse Events · Medical History",
+          "What happened during observation? What history was reported?"
+        ],
+        [
+          "DS · SS · DD",
+          "Disposition · Subject Status · Death Details",
+          "Which milestone occurred? When was life confirmed? What death details exist?"
+        ],
+        [
+          "LB · VS",
+          "Laboratory Test Results · Vital Signs",
+          "Do the specimen, method, unit and time match the measurement?"
+        ],
+        [
+          "EG · PE",
+          "ECG Test Results · Physical Examination",
+          "Was this an electrocardiogram result or an examination finding?"
+        ],
+        [
+          "TU · TR",
+          "Tumor/Lesion Identification · Tumor/Lesion Results",
+          "Does each measurement link to the intended lesion?"
+        ],
+        [
+          "RS · GF",
+          "Disease Response and Clinical Classification · Genomics Findings",
+          "What was the disease assessment? Which gene and assay support a marker?"
+        ],
+        [
+          "FA",
+          "Findings About Events or Interventions",
+          "Which parent event or intervention does this finding describe?"
+        ],
+        [
+          "RELREC · SUPP--",
+          "Related Records · Supplemental Qualifiers",
+          "Which records are related? Does each extra qualifier resolve to its parent?"
+        ]
+      ],
+      "notes": [
+        "In SDTMIG 3.4, Required means present and populated. Expected means include the column even with missing values. Include a Permissible column if the study included that item, even if all values are missing."
+      ],
+      "refs": [
+        "sModel",
+        "sGuide"
+      ]
+    },
+    {
+      "title": "ADaM structures",
+      "lead": "The Analysis Data Model (ADaM) organizes records for a specified analysis. AD introduces an analysis dataset name. Read the rest as a clue to the topic, then verify the row definition.",
+      "headers": [
+        "Name and meaning",
+        "Structure",
+        "One LUMEN-301 row"
+      ],
+      "rows": [
+        [
+          "ADSL · Subject-Level Analysis Dataset",
+          "Subject level",
+          "One participant, including randomization, first dose, population flags and baseline markers."
+        ],
+        [
+          "ADAE · Adverse Events",
+          "Occurrence Data Structure (OCCDS)",
+          "One reported event record. A linked grade increase can contribute a second row."
+        ],
+        [
+          "ADCM · Concomitant and Prior Medications",
+          "OCCDS",
+          "One medication interval. An interval crossing first dose can be prior and concurrent."
+        ],
+        [
+          "ADLB · Laboratory Test Results",
+          "Basic Data Structure (BDS)",
+          "One analyte result at one collection. Visit selection and baseline flags serve different purposes."
+        ],
+        [
+          "ADVS · Vital Signs",
+          "BDS",
+          "One measure at one time. A form with weight and temperature contributes two rows."
+        ],
+        [
+          "ADEX · Exposure",
+          "BDS",
+          "One exposure interval for parameter EXDAYS. The value counts treated calendar days in that interval."
+        ],
+        [
+          "ADRS · Disease Response",
+          "BDS",
+          "One assessment or one derived response indicator. Select the intended parameter before counting."
+        ],
+        [
+          "ADTTE · Time to Event",
+          "Time-to-event BDS",
+          "One record per eligible participant and endpoint. Duration, origin, endpoint date and censor code travel together."
+        ]
+      ],
+      "notes": [
+        "ADSL supplies denominators, including participants with no events. Join repeated records to one ADSL row per participant. Check the subject key before and after joining.",
+        "BDS organizes parameter values. OCCDS preserves occurrences. Topic names and these particular dataset designs reflect study choices. Consult metadata for other studies."
+      ],
+      "refs": [
+        "sADGuide",
+        "sOCCDS",
+        "sTTE"
+      ]
+    },
+    {
+      "title": "Common variable names",
+      "lead": "Read a variable in its dataset. In LBTESTCD, LB means laboratory, TEST names the measurement and CD means code. In analysis data, FL usually marks a flag.",
+      "headers": [
+        "Field",
+        "Meaning",
+        "How to read it"
+      ],
+      "rows": [
+        [
+          "STUDYID · USUBJID",
+          "Study identifier · Unique subject identifier",
+          "Match the study and person before resolving record links."
+        ],
+        [
+          "LBTESTCD · LBSEQ",
+          "Laboratory test code · Laboratory sequence number",
+          "NEUT identifies neutrophils. Sequence distinguishes observations within the participant."
+        ],
+        [
+          "TRT01P · TRT01A",
+          "Period 01 treatment, planned or actual",
+          "Use assignment for efficacy and actual exposure for safety here."
+        ],
+        [
+          "RANDDT · TRTSDT · TRTEDT",
+          "Randomization · First dose · Last dose dates",
+          "Check which clock starts the calculation."
+        ],
+        [
+          "ITTFL · SAFFL",
+          "Intention-to-treat · Safety population flags",
+          "Y indicates membership. Select before counting."
+        ],
+        [
+          "PARAM · PARAMCD",
+          "Analysis parameter · Short code",
+          "Check the definition and unit before pooling values."
+        ],
+        [
+          "AVAL · AVALC",
+          "Numeric · Character analysis value",
+          "Read a neutrophil count in ADLB or a response category in ADRS."
+        ],
+        [
+          "BASE · CHG · PCHG",
+          "Baseline · Change · Percent change",
+          "Subtract BASE from AVAL. Divide change by nonzero BASE and multiply by 100."
+        ],
+        [
+          "ADT · ADY",
+          "Analysis date · Analysis relative day",
+          "A treatment-relative day can differ from a randomization-relative day."
+        ],
+        [
+          "AVISIT · AVISITN",
+          "Analysis visit label · Numeric visit",
+          "Order windows numerically. Check the assigned visit against the actual day."
+        ],
+        [
+          "ABLFL · ANL01FL · TRTEMFL",
+          "Baseline flag · Analysis flag 01 · Treatment-emergent flag",
+          "Identify the reference row, selected record or qualifying occurrence."
+        ],
+        [
+          "STARTDT · CNSR · EVNTDESC",
+          "Start date · Censor code · Event description",
+          "In ADTTE, CNSR = 0 marks an event. Inspect the reason for every censor."
+        ],
+        [
+          "SRCDOM · SRCVAR · SRCSEQ",
+          "Source domain · Variable · Sequence",
+          "Trace back to one contributor. Baseline and visit selection can require others."
+        ]
+      ],
+      "notes": [
+        "Example for 001 in ADLB. PARAMCD is NEUT. SRCSEQ 7 supplies AVAL 0.37, and LBSEQ 5 supplies BASE 1.32, both in 10⁹/L."
+      ],
+      "refs": [
+        "sGuide",
+        "sADGuide",
+        "cTrace"
+      ]
+    },
+    {
+      "title": "Clinical trial terminology",
+      "lead": "A clinical trial tests an intervention under a protocol. Follow the question from design to reporting. Each document or system answers a different question about the evidence.",
+      "headers": [
+        "Term",
+        "Meaning",
+        "What to look for"
+      ],
+      "rows": [
+        [
+          "Protocol",
+          "Study design and conduct plan",
+          "Which participants, interventions, assessments and objectives were specified?"
+        ],
+        [
+          "Randomization · Masking",
+          "Chance assignment · Concealment of treatment identity",
+          "How were groups assigned? Who knew the assignment, and when?"
+        ],
+        [
+          "Endpoint · Estimand",
+          "Measured outcome · Treatment effect of interest",
+          "Specify population, treatments, outcome, handling of events such as transplant, and summary measure."
+        ],
+        [
+          "SAP",
+          "Statistical Analysis Plan",
+          "Which populations, time windows, missing-data rules and methods implement the objective?"
+        ],
+        [
+          "CRF · EDC",
+          "Case Report Form · Electronic Data Capture",
+          "Which questions did sites answer? Which measurements came from vendors?"
+        ],
+        [
+          "CDISC",
+          "Clinical Data Interchange Standards Consortium",
+          "Which standards and editions did the study use?"
+        ],
+        [
+          "CDASH",
+          "Clinical Data Acquisition Standards Harmonization",
+          "How do consistently collected items map to tabulations?"
+        ],
+        [
+          "SDTM · ADaM",
+          "Study Data Tabulation Model · Analysis Data Model",
+          "Which observations were recorded? How did they become analysis variables?"
+        ],
+        [
+          "Cutoff · Database lock",
+          "Evidence boundary · Controlled freeze of data",
+          "Which events count? Which data release was analyzed?"
+        ],
+        [
+          "AE · SAE",
+          "Adverse event · Serious adverse event",
+          "Assess seriousness using outcomes such as hospitalization. Grade describes intensity."
+        ],
+        [
+          "TLF · CSR",
+          "Tables, listings and figures · Clinical Study Report",
+          "Can the report’s conclusions be traced through outputs to the contributing observations?"
+        ]
+      ],
+      "notes": [
+        "For LUMEN-301, transplant is an intercurrent event. It occurs after treatment starts and can affect interpretation. Overall survival retains subsequent follow-up under the default treatment policy."
+      ],
+      "refs": [
+        "cEstim",
+        "cE3",
+        "cCdash",
+        "cSAE"
+      ]
+    },
+    {
+      "title": "Analysis populations",
+      "lead": "Choose who qualifies and how treatment is grouped before counting events. LUMEN-301 uses 120 randomized adults with acute myeloid leukemia. Each participant has one ADSL record.",
+      "headers": [
+        "Population",
+        "Who enters",
+        "Grouping and interpretation"
+      ],
+      "rows": [
+        [
+          "Intention-to-treat (ITT)",
+          "All randomized participants, ITTFL = Y",
+          "Use planned TRT01P. There are 60 experimental and 60 control participants."
+        ],
+        [
+          "Safety",
+          "At least one positive dose, SAFFL = Y",
+          "Use actual TRT01A. There are 60 experimental and 57 control participants."
+        ],
+        [
+          "Full analysis set",
+          "Keep as close to all randomized as possible",
+          "List any prespecified, justified exclusions. Check their effect by assigned group."
+        ],
+        [
+          "Per protocol",
+          "Meet prespecified adherence and deviation criteria",
+          "Exclusions after randomization can introduce bias. The teaching trial supplies no such flag."
+        ],
+        [
+          "Response rate",
+          "Use all 120 randomized participants here",
+          "Count 85 qualifying remissions by day 60. Missing evidence contributes no response."
+        ],
+        [
+          "Evaluable subset",
+          "Meet specified assessment criteria",
+          "Report missing assessments by arm. A restricted denominator answers a different question."
+        ],
+        [
+          "Responder cohort",
+          "Start at the first eligible remission",
+          "85 enter relapse-free survival. 79 reach strict complete remission during follow-up and enter duration of response."
+        ],
+        [
+          "Biomarker subgroup",
+          "Use baseline FLT3 internal tandem duplication status",
+          "39 positive, 77 negative and 4 unknown. A failed assay stays unknown."
+        ]
+      ],
+      "notes": [
+        "Reconcile the safety counts. Control loses nonstarters 002 and 079 plus 003, who received experimental treatment. Experimental loses nonstarter 010 and gains 003.",
+        "Count unique participants in the population first. For 17 people with 18 upper digestive symptom records among 60 treated experimentally, incidence is 17/60 = 28.3%."
+      ],
+      "refs": [
+        "cE9",
+        "cEstim",
+        "cSub"
+      ]
+    },
+    {
+      "title": "Date and study-day calculations",
+      "lead": "Choose an origin before doing arithmetic. LUMEN-301 uses randomization for the response deadline and first dose for lab analysis days. Participant 001 illustrates the difference.",
+      "headers": [
+        "Task",
+        "Rule",
+        "Check"
+      ],
+      "rows": [
+        [
+          "Preserve precision",
+          "Keep collected dates as ISO 8601 text in SDTM.",
+          "For 009, AESTDTC = 2025-01 means any compatible day in January."
+        ],
+        [
+          "Interpret analysis dates",
+          "Numeric dates in the supplied ADaM files count days since 1 January 1960.",
+          "23743 is 2 January 2025. Specify the date origin and day unit in Python or R."
+        ],
+        [
+          "Compute a relative day",
+          "Let d = observation date − reference date. Use d before the reference and d + 1 thereafter.",
+          "Around first dose on 2 January 2025, 1, 2 and 3 January map to −1, 1 and 2."
+        ],
+        [
+          "Compute duration",
+          "Subtract calendar dates and add one for inclusive counting.",
+          "1–3 January spans three inclusive days. Relative days skip zero."
+        ],
+        [
+          "Identify the baseline",
+          "Select the latest nonmissing predose result per person, test and unit. Same-day draws require PREDOSE.",
+          "For 001, use 1.32 × 10⁹/L on dose day. The previous day’s value was 1.06."
+        ],
+        [
+          "Assign visits",
+          "Match to day 8, 15, 29, 57 or 85 within ±3 days. Select the nearest nonmissing observation, earlier on ties.",
+          "ADY 28 and 30 compete for day 29. Select 0.80 on day 28. Change is −0.52 × 10⁹/L."
+        ],
+        [
+          "Set the response deadline",
+          "Randomization day is trial day 1. Day 60 is randomization plus 59 days.",
+          "For 001, 29 January is trial day 29 and dose-relative day 28."
+        ],
+        [
+          "Document imputation",
+          "Apply the analysis rule and flag the missing component.",
+          "For 009, possible on-treatment onset starts 12 January 2025. ASTDTF = D flags an imputed day."
+        ]
+      ],
+      "notes": [
+        "Leave relative days missing when their origin is absent. For zero baseline, absolute change remains defined and percent change is missing. With no baseline, both changes are missing."
+      ],
+      "refs": [
+        "cTime",
+        "sGuide",
+        "sADGuide"
+      ]
+    },
+    {
+      "title": "Survival endpoint derivations",
+      "lead": "Choose the population, time origin and first qualifying event before calculating duration. These acute myeloid leukemia examples use LUMEN-301 and selected European LeukemiaNet (ELN) 2022 definitions.",
+      "headers": [
+        "Endpoint",
+        "Origin and event",
+        "Participant 001"
+      ],
+      "rows": [
+        [
+          "OS · Overall survival",
+          "Randomization to death from any cause.",
+          "1 January 2025 to 5 February 2026 gives 401 days."
+        ],
+        [
+          "EFS · Event-free survival",
+          "Randomization to induction failure, relapse after qualifying remission, or death. Use the special induction rules below.",
+          "After remission, relapse on 10 September 2025 ends follow-up at 253 days."
+        ],
+        [
+          "RFS · Relapse-free survival",
+          "First CR, CRh or CRi to subsequent relapse or death, whichever occurs first.",
+          "Start at CRh on 29 January 2025. Relapse ends follow-up at 225 days."
+        ],
+        [
+          "DoR · Duration of response",
+          "First strict CR during follow-up to subsequent relapse or death. This study uses a narrower starting criterion than RFS.",
+          "Start at CR on 26 February 2025. The same relapse gives 197 days."
+        ],
+        [
+          "PFS · Progression-free survival",
+          "Often randomization to objective progression or death in a solid-tumor study.",
+          "Separate example. Specify the evaluator, imaging rules and missing visits."
+        ],
+        [
+          "DFS · Disease-free survival",
+          "Often from randomization after definitive therapy to recurrence or death. This simulator starts at the end of treatment.",
+          "Separate example. State which recurrences and second cancers count."
+        ]
+      ],
+      "notes": [
+        "CR means complete remission. CRh and CRi denote CR with partial or incomplete hematologic recovery. By day 60, 85 of 120 reach CR, CRh or CRi. Strict CR accounts for 75 of 120 by then.",
+        "EFS assigns evaluable failure by trial day 60 and pre-remission death by then to day 1. For each eligible time-to-event record use AVAL = ADT − STARTDT + 1 days. The four observed events for 001 all have CNSR = 0."
+      ],
+      "refs": [
+        "cELN",
+        "cCancer",
+        "sTTE"
+      ]
+    },
+    {
+      "title": "Censoring conventions",
+      "lead": "Right censoring records the end of observable follow-up without an observed endpoint event. In LUMEN-301, CNSR = 0 indicates an event and CNSR = 1 indicates censoring. The cutoff is 30 June 2026.",
+      "headers": [
+        "Situation",
+        "Default rule",
+        "Decision check"
+      ],
+      "rows": [
+        [
+          "Overall survival (OS)",
+          "Count death through cutoff. Otherwise censor at the last confirmed date alive.",
+          "A last dose, contact or assessment can supply evidence. The cutoff alone cannot."
+        ],
+        [
+          "Event-free survival (EFS) before remission",
+          "At day 60, evaluable induction failure is an event assigned to day 1. Death before remission by day 60 also counts on day 1.",
+          "If alive through the landmark with no evaluable induction result, censor on day 1. Avoid inferring failure before the landmark."
+        ],
+        [
+          "EFS after remission",
+          "Count relapse or death. Otherwise censor at the last adequate assessment.",
+          "An unevaluable disease visit cannot demonstrate ongoing remission."
+        ],
+        [
+          "Relapse-free survival",
+          "After qualifying remission, count relapse or death. Otherwise use last known alive.",
+          "Omit those with no eligible remission. They never enter the risk set."
+        ],
+        [
+          "Duration of response",
+          "After complete remission, count relapse or death. Otherwise use the last adequate assessment.",
+          "A later phone call can establish life without assessing disease."
+        ],
+        [
+          "Transplant or new therapy",
+          "Keep observing participants. A sensitivity analysis stops before the intervention.",
+          "Use eligible earlier evidence. For 001, stopping before transplant censors OS on 23 April 2025."
+        ],
+        [
+          "Tied events and censors",
+          "Use the risk set immediately before the time. Count events before removing same-time censors.",
+          "With 51 at risk and two deaths, multiply survival by 49/51."
+        ]
+      ],
+      "notes": [
+        "Ask whether censoring depends on future risk. For relapse incidence, death before relapse prevents a later relapse. Use a competing-risk cumulative incidence estimate such as Aalen–Johansen. Counting those deaths as events gives a composite endpoint."
+      ],
+      "refs": [
+        "cELN",
+        "cEstim",
+        "cComp"
+      ]
+    },
+    {
+      "title": "Regulatory submission deliverables",
+      "lead": "For a US clinical submission, check the Food and Drug Administration (FDA) scope, center, application, study type and study start date. Record the applicable versions and decision rationale.",
+      "headers": [
+        "Deliverable or resource",
+        "What it provides",
+        "One review check"
+      ],
+      "rows": [
+        [
+          "Data Standards Catalog",
+          "Supported versions and requirement periods",
+          "Distinguish support from a requirement. Check each date against the applicable study context."
+        ],
+        [
+          "Technical Conformance Guide",
+          "FDA technical recommendations",
+          "Check transport, filenames, metadata, reviewer aids and applicable programs."
+        ],
+        [
+          "eCTD · Electronic Common Technical Document",
+          "Dossier organization and lifecycle",
+          "In Module 5, locate the clinical study report, tabulations and analysis evidence."
+        ],
+        [
+          "SDTM and ADaM datasets",
+          "Tabulated observations and analysis-ready records",
+          "For SAS XPORT v5, use one dataset per uncompressed .xpt file. Read back identifiers, labels and dates."
+        ],
+        [
+          "Define-XML · define.xml",
+          "Machine-readable metadata for each data package",
+          "Confirm variable types, units, origins, value-level definitions, methods and document links."
+        ],
+        [
+          "aCRF · acrf.pdf",
+          "Annotated blank case report form",
+          "Follow a collected item to its tabulation. Identify vendor data separately."
+        ],
+        [
+          "cSDRG · csdrg.pdf",
+          "Clinical Study Data Reviewer’s Guide",
+          "Explain collection, mappings, terminology and tabulation findings."
+        ],
+        [
+          "ADRG · adrg.pdf",
+          "Analysis Data Reviewer’s Guide",
+          "Explain populations, derivations, analysis programs and remaining analysis findings."
+        ],
+        [
+          "Programs and outputs",
+          "Reproducible evidence for key results",
+          "Rebuild a reported count from source records using the Statistical Analysis Plan."
+        ],
+        [
+          "Validation record",
+          "Rules, versions, findings and dispositions",
+          "Separate receipt checks, data conformance and scientific review. Document the impact and retest."
+        ]
+      ],
+      "notes": [
+        "Course snapshot uses the December 2026 Catalog v11.1 and October 2026 technical guide. Recheck applicability for each submission. PHUSE templates and software such as Pinnacle 21 support review. The teaching CSV files are practice material."
+      ],
+      "refs": [
+        "cCatalog",
+        "cTCG",
+        "cDefine",
+        "cPHUSE"
+      ]
+    },
+    {
+      "title": "Common Python, R and SAS operations",
+      "lead": "Use these function names and statement fragments to translate a workflow. Begin with identical source keys, types, missing-value rules and sort order. Python examples use pandas unless otherwise named.",
+      "headers": [
+        "Task",
+        "Python",
+        "R",
+        "SAS"
+      ],
+      "rows": [
+        [
+          "Preserve text identifiers",
+          "read_csv with dtype",
+          "readr read_csv with col_types",
+          "DATA step with character INPUT"
+        ],
+        [
+          "Read transport data",
+          "read_sas with format='xport'",
+          "haven read_xpt",
+          "LIBNAME XPORT"
+        ],
+        [
+          "Read a complete ISO date",
+          "to_datetime with format='%Y-%m-%d'",
+          "as.Date with format='%Y-%m-%d'",
+          "INPUT with YYMMDD10."
+        ],
+        [
+          "Filter safety records",
+          "df.loc[df.SAFFL == 'Y']",
+          "dplyr filter on SAFFL == 'Y'",
+          "WHERE SAFFL = 'Y'"
+        ],
+        [
+          "Join lab rows to subjects",
+          "merge with how='left' and validate='many_to_one'",
+          "dplyr left_join with relationship='many-to-one'",
+          "PROC SQL LEFT JOIN after key checks"
+        ],
+        [
+          "Reshape wide forms",
+          "melt with id_vars",
+          "tidyr pivot_longer",
+          "PROC TRANSPOSE with BY"
+        ],
+        [
+          "Rank whole records",
+          "sort_values then groupby(keys).head(1)",
+          "arrange then group_by and slice_head(n = 1)",
+          "PROC SORT then BY and FIRST. for the last group key"
+        ],
+        [
+          "Count people per arm",
+          "groupby('TRT01A') then USUBJID.nunique()",
+          "group_by then summarise with n_distinct",
+          "PROC SQL COUNT(DISTINCT USUBJID) with GROUP BY"
+        ],
+        [
+          "Kaplan–Meier survival",
+          "SciPy ecdf on CensoredData",
+          "survival survfit with Surv",
+          "PROC LIFETEST"
+        ],
+        [
+          "Compare survival curves",
+          "SciPy logrank",
+          "survival survdiff with rho = 0",
+          "PROC LIFETEST with STRATA and TEST=LOGRANK"
+        ],
+        [
+          "Cox regression",
+          "statsmodels PHReg",
+          "survival coxph",
+          "PROC PHREG"
+        ]
+      ],
+      "notes": [
+        "Reject missing keys before joins. Verify one ADSL row per person and inspect unmatched lab keys. Count people separately from repeated events.",
+        "For binary CNSR, pass CNSR == 0 as an event indicator in Python or R. SAS TIME AVAL*CNSR(1) names the censor code. Match LUMEN-301’s control reference, days and Breslow tie method when comparing hazard ratios."
+      ],
+      "refs": [
+        "cPandas",
+        "cDplyr",
+        "cSAS",
+        "cPyKM"
+      ]
+    }
+  ]
+}

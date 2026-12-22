@@ -1,0 +1,43 @@
+﻿id,name,tumorPct,totalCopies,mutantCopies,carrierPct,explanation,refs,locators,urls
+e-sparse,Stroma-rich core,12,2,1,100,"At one mutant copy in each diploid cancer cell, the expected DNA fraction is half the cancer cell percentage.","e-absolute
+e-vaf
+b-p28810144","Main model and Methods. Purity, relative copy profiles and somatic mutation multiplicity.
+Sections on allele fractions in mixtures and local copy-number changes in bulk samples.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+e-cellular,Cellular core,60,2,1,100,This changes the mixture without changing the assumed mutation in any cancer cell.,"e-absolute
+e-vaf
+b-p28810144","Main model and Methods. Purity, relative copy profiles and somatic mutation multiplicity.
+Sections on allele fractions in mixtures and local copy-number changes in bulk samples.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+e-branch,Small subclone,60,2,1,20,This can give the same fraction as a fully clonal alteration in a more dilute core.,"e-absolute
+e-vaf
+b-p28810144","Main model and Methods. Purity, relative copy profiles and somatic mutation multiplicity.
+Sections on allele fractions in mixtures and local copy-number changes in bulk samples.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+e-gain,Gain of a mutant copy,60,3,2,100,Two of three copies in each cancer cell are mutant. Both the mutant count and total DNA at this locus change.,"e-absolute
+e-vaf
+b-p28810144","Main model and Methods. Purity, relative copy profiles and somatic mutation multiplicity.
+Sections on allele fractions in mixtures and local copy-number changes in bulk samples.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+e-retained,Loss of the other allele,60,1,1,100,The remaining copy is mutant in every cancer cell. Normal cells still contribute two reference copies each.,"e-absolute
+e-vaf
+b-p28810144","Main model and Methods. Purity, relative copy profiles and somatic mutation multiplicity.
+Sections on allele fractions in mixtures and local copy-number changes in bulk samples.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"
+e-balanced,Two mutant copies of four,60,4,2,100,A ratio of two to four inside the cancer cell is not enough to specify the fraction in bulk DNA. Cancer cells now contribute more copies per cell.,"e-absolute
+e-vaf
+b-p28810144","Main model and Methods. Purity, relative copy profiles and somatic mutation multiplicity.
+Sections on allele fractions in mixtures and local copy-number changes in bulk samples.
+Cancer Cell. Summary and Results. Integrated analysis of 150 pancreatic ductal adenocarcinomas, neoplastic cellularity, recurrent drivers and expression subtypes. Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata. Table S1, purity and integrated analysis sections. KRAS and CDKN2A results with the study-specific 33% split.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/28810144/"

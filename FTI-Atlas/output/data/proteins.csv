@@ -1,0 +1,141 @@
+﻿id,symbol,name,pathway,role,alternate,modification,bypass,inhibited,effect,model,evidence,limitation,refs,locators,urls
+b-protein-hras,HRAS,H-Ras,RAS signaling,substrate,not-observed,Farnesylation plus palmitoylation for plasma membrane targeting.,No effective geranylgeranylation was detected in the isoform comparison.,New H-Ras loses its main prenyl anchor.,Loss of membrane association can weaken signaling dependent on the modified protein.,COS cells expressing individual isoforms and human head and neck squamous cell carcinoma models.,"Lipid analysis, fractionation and inhibition of HRAS processing.",ERK or AKT activity can rebound independently of a lipid switch.,"b-ras
+b-anchor
+b-head
+b-feedback","Abstract, DLD-1 cells and individual Ras isoforms expressed in COS cells
+Abstract, second membrane-targeting signals in Ras
+Figures 2–3, membrane displacement and growth in head and neck cancer models
+Figures 1–2, HRAS dependence. Figures 3–6, ERK and AKT responses, genetic screen, combinations and mTOR/S6 signaling","https://pubmed.ncbi.nlm.nih.gov/9162087/
+https://pubmed.ncbi.nlm.nih.gov/2208277/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7484242/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9081222/"
+b-protein-kras,KRAS,K-Ras4A and K-Ras4B,RAS signaling,substrate,demonstrated,Both splice forms can be farnesylated. K-Ras4A has a hybrid second targeting signal.,GGTase-I can attach a geranylgeranyl group to either splice form during FTase inhibition.,New K-Ras can retain a lipid through GGTase-I.,Both isoforms retained membrane association in the original cellular model.,"DLD-1 colon cancer cells, COS transfectants and EA.hy926 cells.",Direct isoform comparison and reciprocal changes in lipid-probe signals.,A pooled KRAS measurement cannot separate the splice forms or establish complete signaling rescue.,"b-ras
+b-splice
+b-probes","Abstract, DLD-1 cells and individual Ras isoforms expressed in COS cells
+Abstract, palmitoylation and basic motifs of K-Ras4A
+Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching","https://pubmed.ncbi.nlm.nih.gov/9162087/
+https://pubmed.ncbi.nlm.nih.gov/25561545/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/"
+b-protein-nras,NRAS,N-Ras,RAS signaling,substrate,demonstrated,Farnesylation and additional palmitoylation support membrane targeting.,GGTase-I can use the available acceptor when FTase is blocked.,Geranylgeranylation can preserve membrane association in some models.,The original assay retained membrane-associated N-Ras. A later lung cancer study found redistribution in NCI-H1975 cells.,"COS transfectants, EA.hy926 cells and four human lung cancer lines.","Lipid identity, paired probes and subcellular fractionation.",The capacity to switch does not establish how much protein is rescued in another cell type.,"b-ras
+b-probes
+b-lung
+b-anchor","Abstract, DLD-1 cells and individual Ras isoforms expressed in COS cells
+Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching
+Figures 1C–D, 2C–G, 5 and 6, supplementary Figures S3–S4 and S11, labeling, localization and stress responses
+Abstract, second membrane-targeting signals in Ras","https://pubmed.ncbi.nlm.nih.gov/9162087/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11848503/
+https://pubmed.ncbi.nlm.nih.gov/2208277/"
+b-protein-rras2,RRAS2,R-Ras2,RAS signaling,substrate,demonstrated,Both lipid probes labeled this Ras-family protein at baseline.,Tipifarnib shifted incorporation toward the geranylgeranyl probe.,The relative contribution of geranylgeranylation increases.,The protein illustrates a shift between two available routes.,EA.hy926 human cells.,Paired-label quantitative proteomics and response to GGTase-I inhibition.,Probe ratios do not establish native site occupancy or downstream rescue.,b-probes,"Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching",https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+b-protein-rce1,RCE1,Ras-converting enzyme 1,CaaX processing,processing-enzyme,not-applicable,Endoplasmic reticulum protease that removes aaX from a prenylated Ras tail.,It acts on prenylated substrates downstream of either donor route.,Unprenylated Ras lacks the normal substrate state for RCE1.,Proteolysis exposes the terminal prenylcysteine for methylation.,Rce1-deficient mouse embryonic fibroblasts.,Imaging of fluorescent Ras and Rho reporters and prenyl-swap constructs.,Blocking initial transfer differs from removing the protease. These experiments tested selected proteins.,b-caax,"Introduction and Figures 1, 3, 8–9, protease and methyltransferase loss and prenyl swaps",https://pmc.ncbi.nlm.nih.gov/articles/PMC1073645/
+b-protein-icmt,ICMT,Isoprenylcysteine carboxyl methyltransferase,CaaX processing,processing-enzyme,not-applicable,Methylates the carboxyl group exposed after aaX removal.,The enzyme can process a tail that has already received a prenyl group.,Availability of processed substrate can fall without loss of ICMT activity.,Methylation changes the terminal charge and contributes to normal localization of tested Ras proteins.,Icmt-deficient mouse embryonic fibroblasts.,Genetic loss and imaging of prenylated reporters.,A localization defect cannot identify which upstream processing step failed.,b-caax,"Introduction and Figures 1, 3, 8–9, protease and methyltransferase loss and prenyl swaps",https://pmc.ncbi.nlm.nih.gov/articles/PMC1073645/
+b-protein-rhoa,RHOA,RhoA,CaaX processing,control,not-applicable,Normally geranylgeranylated by GGTase-I in these models.,"This is a basal geranylgeranylation route, independent of an FTI-induced switch.",The usual lipid donor route remains available.,RhoA provides a comparator for proteins that initially use FTase.,EA.hy926 cells and mouse fibroblast reporters.,Preferential geranylgeranyl-probe labeling and localization experiments.,Retention of the lipid does not exclude indirect changes in cell shape or signaling.,"b-probes
+b-caax","Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching
+Introduction and Figures 1, 3, 8–9, protease and methyltransferase loss and prenyl swaps","https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1073645/"
+b-protein-rab8a,RAB8A,Rab8A,CaaX processing,control,not-applicable,Rab8A is a geranylgeranylated trafficking protein with a CVLL tail.,"In cell-free assays, GGTase-I or GGTase-II with Rab escort protein (REP) can modify Rab8. These routes supply the same lipid.",A selective FTase inhibitor does not directly block the normal Rab pathway.,"Rab8 labeling persisted during GGTase-I inhibition in 293 cells. Impaired REP binding reduced labeling, favoring the REP/GGTase-II route in those cells.","Cell-free enzyme assays, human embryonic kidney 293 cells and a separate probe study in EA.hy926 cells.","GGTase-I inhibition, a mutant deficient in REP binding and selective probe enrichment with immunoblot validation.",Geranylgeranyl labeling alone cannot exclude GGTase-I. The preferred route in 293 cells may differ in other cells.,"b-probes
+b-rab8
+b-ggt","Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching
+Abstract, cell-free CVLL assays and comparison of GGTI-298 treatment with the Y78D mutant in 293 cells
+Figures 2–6, shared α subunit and isoprenoid specificity. Figure 8, release model","https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1219609/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC275430/"
+b-protein-ulk3,ULK3,Unc-51-like kinase 3,Substrate discovery,substrate,uncertain,Directly mapped prenylated tail with preferential farnesyl-probe labeling.,The study provides no positive evidence of a robust compensatory switch for this protein.,Farnesyl-probe incorporation falls with tipifarnib.,The substrate is established more firmly than any consequence for kinase signaling.,EA.hy926 cells and acceptor-site mutants.,"Modified peptide detection, cysteine dependence and inhibitor response.",Labeling does not identify a kinase-dependent disease phenotype.,b-probes,"Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching",https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+b-protein-dcaf8,DCAF8,DDB1- and CUL4-associated factor 8,Substrate discovery,substrate,uncertain,Farnesylation supported by a mapped modified tail.,No functional alternative route was established.,The farnesyl-probe signal decreases with tipifarnib.,A cellular example linking a modified site to inhibitor sensitivity.,EA.hy926 cells.,C-terminal peptide mass spectrometry and orthogonal immunoblot validation.,An effect on ubiquitin-dependent turnover was not established by the lipid measurements.,b-probes,"Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching",https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+b-protein-nap1l4,NAP1L4,Nucleosome assembly protein 1-like 4,Substrate discovery,substrate,uncertain,Farnesyl-probe labeling with direct modified-peptide evidence.,A compensatory route remains unresolved.,New farnesyl labeling is sensitive to FTase inhibition.,Extends the substrate set beyond membrane-associated GTPases.,EA.hy926 cells.,"Competition, modified peptide and inhibitor response.",Neither chromatin function nor therapeutic dependence follows from the labeling assay.,b-probes,"Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching",https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+b-protein-cep85,CEP85,Centrosomal protein 85,Substrate discovery,substrate,uncertain,Farnesyl-probe incorporation depended on the C-terminal acceptor cysteine.,The study did not establish a compensatory route for CEP85.,FTase inhibition reduces farnesyl labeling.,An acceptor-site comparison supports modification of the protein itself.,Human cell labeling and cysteine-substitution constructs.,"Probe competition, cysteine dependence and inhibitor response.",The site dependence does not establish a role in the mitotic drug response.,b-probes,"Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching",https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+b-protein-uchl1,UCHL1,Ubiquitin C-terminal hydrolase L1,Substrate discovery,control,not-applicable,A potential motif was present but neither lipid probe detected a substrate in the tested cells.,No switch can be inferred without evidence of the initial modification.,The study established no FTase-dependent lipid signal to suppress.,A sequence motif alone can overestimate the substrate set.,EA.hy926 cells and a C-terminal test peptide.,Negative dual-probe and biochemical assays.,A negative result in one model cannot exclude modification in every biological context.,b-probes,"Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching",https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+b-protein-rheb,RHEB,Ras homolog enriched in brain,Growth and membrane signaling,substrate,not-observed,The C-terminal CSVM motif is farnesylated. Weak membrane contacts support canonical mTORC1 activation.,Native Rheb showed no alternative lipid in the lonafarnib study. Rescue used a deliberately altered tail.,Cytosolic mTORC1 activity can fall while a nuclear response persists.,GTP-bound RHEB allosterically activates mTOR. The strength of the effect depends on the compartment.,"Cultured cancer cells, human cell reconstitution and NIH3T3 fibroblast reporters.","Enzyme specificity, rescue constructs, activity reporters and structural evidence.",Persistence of a nuclear signal supplies no evidence of RHEB geranylgeranylation.,"b-rheb
+b-transient
+b-nuclear
+b-allostery","Abstract, native prenylation, engineered Rheb-CSVL, S6 phosphorylation and combination effects in MCF-7 and ES-2
+Figures 1, 3 and 5, endogenous localization and membrane-targeting comparisons
+Figures 3–4, nuclear and cytosolic activity reporters and Rheb rescue
+Figures 4–5, RHEB binding and mTOR kinase activation, particularly panel 5g","https://pubmed.ncbi.nlm.nih.gov/16006564/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6789162/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9667991/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5750076/"
+b-protein-mtor,MTOR,mTOR in mTOR complex 1,Growth and membrane signaling,downstream,not-applicable,The kinase responds to RHEB binding. It is included here as a downstream effector.,An alternative lipid on mTOR is not the proposed mechanism.,RHEB-dependent phosphorylation outputs can decline.,RHEB rearranges the kinase active site. Nutrient signals and membrane contacts also affect activity.,"Purified mTORC1, membrane reconstitution and cellular reporters.","Cryo-electron microscopy, enzyme kinetics and compartment-specific reporters.",A phospho-S6 measurement integrates several steps and cannot establish FTase occupancy.,"b-allostery
+b-membrane
+b-nuclear
+b-rheb","Figures 4–5, RHEB binding and mTOR kinase activation, particularly panel 5g
+Figures 1–2 and 5, reconstitution on liposomes and model of lysosomal activation
+Figures 3–4, nuclear and cytosolic activity reporters and Rheb rescue
+Abstract, native prenylation, engineered Rheb-CSVL, S6 phosphorylation and combination effects in MCF-7 and ES-2","https://pmc.ncbi.nlm.nih.gov/articles/PMC5750076/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12448111/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9667991/
+https://pubmed.ncbi.nlm.nih.gov/16006564/"
+b-protein-inpp5a,INPP5A,Inositol polyphosphate-5-phosphatase A,Growth and membrane signaling,substrate,uncertain,The C-terminal CVVQ sequence supports farnesylation. Cys409 contributed to membrane association.,No effective rescue route was established in the cited experiments.,Tipifarnib shifted the protein toward the cytosol in four lung cancer lines.,Localization may change access to signaling molecules involved in calcium regulation.,"Recombinant human protein, COS-7 cells and human lung cancer lines.","Purified FTase assay, acceptor-site substitution and fractionation proteomics.",Localization alone cannot establish that INPP5A mediates cell death under treatment.,"b-inpp
+b-lung","Abstract, human enzyme with purified FTase and C409S distribution in COS-7 cells
+Figures 1C–D, 2C–G, 5 and 6, supplementary Figures S3–S4 and S11, labeling, localization and stress responses","https://pubmed.ncbi.nlm.nih.gov/8626616/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11848503/"
+b-protein-ptp4a1,PTP4A1,Phosphatase of regenerating liver 1 (PRL-1),Growth and membrane signaling,substrate,uncertain,C-terminal farnesylation supports interphase association with the endoplasmic reticulum.,Mitotic spindle recruitment can persist without farnesylation. That finding does not identify a second lipid.,Interphase localization and baseline interferon signaling may change in the tested models.,PTP4A1 silencing and tipifarnib lowered overlapping interferon-related protein signals.,HeLa and NCI-H1944 cell lines in separate studies.,Cell-cycle imaging and proteomics after protein depletion or inhibitor exposure.,Feedback and additional FTI substrates complicate assignment of the signaling effect.,"b-prl
+b-lung","Abstract, interphase and mitotic distributions of PRL-1 in HeLa cells
+Figures 1C–D, 2C–G, 5 and 6, supplementary Figures S3–S4 and S11, labeling, localization and stress responses","https://pubmed.ncbi.nlm.nih.gov/12235145/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11848503/"
+b-protein-prelamin,LMNA,Prelamin A,Nuclear lamina,substrate,uncertain,The CSIM tail is temporarily farnesylated. ZMPSTE24 normally removes the lipid-bearing segment.,"Alternative prenylation has been reported, but some GGTase inhibitors also affect the processing protease.",New unmodified precursor can accumulate as maturation slows.,Mature lamin A lacks the lipid-bearing tail. The precursor and mature product have different biochemical states.,Human fibroblasts and studies of ZMPSTE24 processing.,"Protein mobility, lipid analog labeling and genetic comparisons.",Precursor accumulation alone cannot distinguish failure to acquire a lipid from failure to remove the modified tail.,"b-lamin
+b-fibro
+b-lamalt
+b-zmp","Figure 1A–D and Introduction, prelamin A maturation and the humanized yeast model
+Figures 1–3 and 6, precursor distribution and nuclear shape in human fibroblasts
+Abstract, reported alternative prenylation of prelamin A and progerin under FTase inhibition
+Figures 1–5 and Discussion, ZMPSTE24 inhibition, Pggt1b loss and prelamin A processing","https://pmc.ncbi.nlm.nih.gov/articles/PMC7735620/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1193538/
+https://pubmed.ncbi.nlm.nih.gov/18587406/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3351824/"
+b-protein-progerin,LMNA,Progerin (lamin A Δ50),Nuclear lamina,substrate,uncertain,Aberrant splicing preserves the farnesyl acceptor but deletes the final ZMPSTE24 cleavage site.,Alternative modification was reported. Its extent and functional contribution in human tissues remain unsettled.,New farnesylated progerin accumulates more slowly. Existing modified protein can persist.,"In cultured fibroblasts, FTase inhibition improved nuclear morphology or slowed accumulation, depending on the assay.",Hutchinson–Gilford progeria syndrome fibroblasts and inducible human dermal fibroblasts.,Patient-derived cell imaging and separate accumulation and clearance experiments.,This is a protein variant of LMNA. Cellular timing results cannot define a patient treatment window.,"b-foo
+b-fibro
+b-lamalt
+b-zmp","Introduction and Figures 4–6, induced progerin clearance, accumulation and timing in dermal fibroblasts
+Figures 1–3 and 6, precursor distribution and nuclear shape in human fibroblasts
+Abstract, reported alternative prenylation of prelamin A and progerin under FTase inhibition
+Figures 1–5 and Discussion, ZMPSTE24 inhibition, Pggt1b loss and prelamin A processing","https://pmc.ncbi.nlm.nih.gov/articles/PMC11113360/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1193538/
+https://pubmed.ncbi.nlm.nih.gov/18587406/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3351824/"
+b-protein-zmpste24,ZMPSTE24,Zinc metalloprotease STE24,Nuclear lamina,processing-enzyme,not-applicable,"Removes a 15-residue segment from processed, farnesylated prelamin A.",The missing cleavage site in progerin cannot be restored by changing the lipid.,The enzyme receives less correctly modified prelamin A substrate.,Defective cleavage leaves a lipid-bearing precursor that would normally be processed.,Human fibroblasts and a humanized yeast substrate model.,Protease activity and substrate processing assays.,Some peptidomimetic GGTase inhibitors directly interfere with this protease.,"b-lamin
+b-zmp
+b-foo","Figure 1A–D and Introduction, prelamin A maturation and the humanized yeast model
+Figures 1–5 and Discussion, ZMPSTE24 inhibition, Pggt1b loss and prelamin A processing
+Introduction and Figures 4–6, induced progerin clearance, accumulation and timing in dermal fibroblasts","https://pmc.ncbi.nlm.nih.gov/articles/PMC7735620/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3351824/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11113360/"
+b-protein-lmnb1,LMNB1,Lamin B1,Nuclear lamina,substrate,uncertain,A B-type lamin with a retained farnesyl group.,The cited genetic study does not establish alternative prenylation during drug treatment.,New lamin B1 would lose its normal farnesyl anchor if modification is suppressed.,A nonfarnesylated lamin B1 allele impaired chromatin retention during neuronal migration in mice.,Knock-in mice and developing neurons.,Separate genetic alteration of lamin B1 and lamin B2.,Lifelong loss of a modification site cannot estimate the effect of a partial inhibitor exposure.,"b-lamin
+b-laminb","Figure 1A–D and Introduction, prelamin A maturation and the humanized yeast model
+Abstract, separate lamin B1 and B2 knock-in mouse models","https://pmc.ncbi.nlm.nih.gov/articles/PMC7735620/
+https://pubmed.ncbi.nlm.nih.gov/23650370/"
+b-protein-spdl1,SPDL1,Spindly,Mitotic kinetochore,substrate,uncertain,Human Spindly requires Cys602 for farnesyl-probe labeling.,No effective alternate route restored normal recruitment in the tested conditions.,Spindly accumulation at unattached kinetochores falls.,Reduced dynein and dynactin recruitment accompanies delayed chromosome alignment.,Human HeLa and DLD-1 cells.,"Cysteine-dependent labeling, localization and genetic replacement.",A delay produced by an acceptor mutant explains only part of the whole-drug response.,b-spindly,"Figures 1–5 and Supplementary Figures S2–S4, Spindly labeling, kinetochore recruitment and timing",https://pmc.ncbi.nlm.nih.gov/articles/PMC4436830/
+b-protein-cenpe,CENPE,Centromere protein E,Mitotic kinetochore,substrate,not-observed,A C-terminal farnesyl group supports a structural role separate from kinesin motor activity.,The tested tail was an FTase substrate. GGTase-I did not modify that peptide in the comparison assay.,Loss of farnesylation impairs full expansion of the fibrous corona.,Tail-dependent assembly contributes to microtubule capture and chromosome alignment.,DLD-1 biochemical studies and HeLa and RPE1 rescue experiments.,"Peptide specificity, cellular labeling and domain rescue.",Persistence of kinetochore staining in some assays does not imply normal corona structure.,"b-cenp
+b-spindly
+b-corona","Abstract, enzyme assays, DLD-1 prenylation and A549 kinetochore staining
+Figures 1–5 and Supplementary Figures S2–S4, Spindly labeling, kinetochore recruitment and timing
+Figures 1–3 and Supplementary Figure S1, CENP-E tail and corona expansion","https://pubmed.ncbi.nlm.nih.gov/10852915/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4436830/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10630089/"
+b-protein-cenpf,CENPF,Centromere protein F,Mitotic kinetochore,substrate,not-observed,"The C-terminal peptide was farnesylated, and inhibitor exposure blocked cellular prenylation.",The comparison assay did not detect GGTase-I modification of the tail.,Reduced recruitment was observed in some cell and attachment conditions.,A kinetochore-associated protein with less pronounced redistribution than Spindly in the Holland study.,"A549, DLD-1 and HeLa cell experiments.","Peptide assays, cellular prenylation and immunofluorescence.",The studies used different cell lines and attachment states. They cannot assign the entire mitotic delay to CENP-F.,"b-cenp
+b-spindly","Abstract, enzyme assays, DLD-1 prenylation and A549 kinetochore staining
+Figures 1–5 and Supplementary Figures S2–S4, Spindly labeling, kinetochore recruitment and timing","https://pubmed.ncbi.nlm.nih.gov/10852915/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4436830/"
+b-protein-dnaja1,DNAJA1,DnaJ co-chaperone A1 (HDJ-2),Chaperones and p53,substrate,uncertain,Farnesylation at the C-terminal acceptor changes electrophoretic mobility and can affect client stabilization.,Donor rescue after a statin does not identify a second covalent lipid on DNAJA1.,The slower unprocessed form increases. Some models lose mutant p53 stabilization.,Wild-type DNAJA1 restored p53 R175H abundance in a replacement assay. C394S did not.,"Cultured cancer cells, a pancreatic cancer reconstitution model and clinical blood or marrow samples.","Electrophoretic mobility, loss and rescue, pharmacodynamic sampling.",HDJ-2 and DNAJA1 describe a single protein. A band shift alone cannot predict clinical response.,"b-hdj
+b-shift
+b-chaperone
+b-peripheral","Table 2, DNAJA1 row and historical names HDJ2 and hDJ-2
+Abstract, gel migration of HDJ-2, lamin A and Ras after FTase inhibition
+Figures 2F, 3A–F and 7, metabolite rescue, DNAJA1 C394S and human pancreatic cancer panel
+Abstract, Patients and Methods and Results, paired peripheral blood and bone marrow HDJ2 assays","https://pmc.ncbi.nlm.nih.gov/articles/PMC2673902/
+https://pubmed.ncbi.nlm.nih.gov/10873082/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6800788/
+https://pubmed.ncbi.nlm.nih.gov/15570084/"
+b-protein-tp53,TP53,Mutant p53 client protein,Chaperones and p53,downstream,not-applicable,A client of DNAJA1 in selected misfolded states. The measured change concerns protein stability.,The proposed lipid-dependent step is on the chaperone.,Abundance of selected mutant p53 proteins can fall in susceptible models.,Loss of chaperone protection can permit CHIP-dependent turnover.,Human cell lines and pancreatic cancer models.,"DNAJA1 depletion, mutant comparison, ubiquitin-ligase dependence and reconstitution.",The statin and FTI studies interrogate distinct steps. Responses vary by variant and cell background.,"b-p53
+b-chaperone","Figures 1–3 and 6–7, mutant selectivity, mevalonate-5-phosphate, CHIP and DNAJA1
+Figures 2F, 3A–F and 7, metabolite rescue, DNAJA1 C394S and human pancreatic cancer panel","https://pmc.ncbi.nlm.nih.gov/articles/PMC5340314/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6800788/"
+b-protein-rhob,RHOB,RhoB,Cell death and stress,substrate,demonstrated,Cells can contain farnesylated and geranylgeranylated RhoB.,FTase inhibition shifted the balance toward the geranylgeranylated form in the cited cellular study.,Geranylgeranylated RhoB accumulated on late endosomes after FTI exposure.,"More EGF receptors recycled to the surface and fewer moved from late endosomes to lysosomes. In a separate study, RhoB contributed to FTI-induced apoptosis despite inhibition of H-Ras processing.","Intact-cell lipid and receptor trafficking studies, plus independent apoptosis assays in transformed mouse fibroblasts.","Reciprocal lipid changes, ultrastructural imaging, gene deletion and tumor models.",The trafficking study does not establish why fibroblasts died. Deleting RhoB removes both lipid forms.,"b-rholipid
+b-trafficking
+b-rhonull","Abstract, reciprocal changes in farnesylated and geranylgeranylated RhoB
+Abstract, localization of RhoB lipid forms, EGF receptor recycling and ultrastructural analysis of lysosomal delivery
+Figures 3, 6–9, H-Ras processing, growth conditions, apoptosis and tumor response","https://pubmed.ncbi.nlm.nih.gov/9188444/
+https://pubmed.ncbi.nlm.nih.gov/15226397/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC86086/"
+b-protein-bim,BCL2L11,BIM,Cell death and stress,downstream,not-applicable,"A pro-apoptotic protein measured downstream of RAF, MEK and ERK.",Alternative lipid transfer is not the mechanism tested for BIM.,BIM abundance increased in sensitive lymphoid cell lines.,BIM contributed to mitochondrial apoptosis after tipifarnib.,Lymphoid lines including Jurkat cells.,"Signaling perturbation, BIM depletion and cell death measurements.",Resistant lines differed. The initiating FTase substrate was less certain than the downstream effect.,b-lymphoid,"Figures 1–6, mitochondrial apoptosis, Bim, ERK signaling and RasGRP1",https://pmc.ncbi.nlm.nih.gov/articles/PMC3208295/
+b-protein-bax,BAX,BCL2-associated X protein (BAX),Cell death and stress,downstream,not-applicable,A mitochondrial death effector measured downstream of a Rheb-linked signaling change.,Protein stabilization is distinct from a change in lipid donor.,BAX and PUMA accumulated in susceptible myeloid cells.,Reducing BAX or PUMA diminished drug-induced apoptosis.,U937 and related myeloid cell studies.,"Protein stability analysis, depletion and Rheb rescue.",This response is model-specific. It does not establish BAX as a direct substrate or a validated patient-selection marker.,b-myeloid,"Figures 3–7, Rheb rescue, Bax and Puma dependence and resistance",https://pmc.ncbi.nlm.nih.gov/articles/PMC4007940/

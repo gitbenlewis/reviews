@@ -1,0 +1,122 @@
+﻿id,name,nodes,explanation,limitation,refs,locators,urls
+b-path-donors,Isoprenoid synthesis,"HMG-CoA reductase produces mevalonate
+Phosphorylation and decarboxylation yield IPP
+FDPS joins DMAPP and two IPP units to make FPP
+FPP supplies FTase or extends to GGPP
+GGPP supplies geranylgeranyltransferases",FPP is a branch point. Its use in sterol synthesis and extension to GGPP explain why restricting donor synthesis affects more processes than selectively blocking FTase.,The sequence tracks carbon flow. It gives no measurement of intracellular pool size or rate.,"b-iso
+b-mvd
+b-fdps
+b-ggpp","Figures 1–2 and the opening section on isoprenoid synthesis
+Introduction and Table 2, human mevalonate diphosphate decarboxylase
+Introduction and Figures 1–2, human FPPS bound to risedronate or zoledronate
+Abstract, human enzyme structure and inhibitory product binding","https://pmc.ncbi.nlm.nih.gov/articles/PMC4106277/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2709241/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1472530/
+https://pubmed.ncbi.nlm.nih.gov/16698791/"
+b-path-transfer,Farnesyl transfer,"FTase accommodates FPP
+Zinc coordinates the acceptor cysteine
+The sulfur forms a thioether to the C15 chain
+The modified protein leaves the active site",A donor-bound enzyme can still accommodate a nonproductive peptide inhibitor. Substrate geometry and product release matter alongside binding affinity.,Structural snapshots and purified peptide kinetics cannot specify the slowest step for every cellular substrate.,"b-ft
+b-zinc
+b-turn
+b-cycle","Figures 2–3 and Table 1, human and rat complexes and nonproductive CaaX binding
+Abstract, human β-subunit mutagenesis and metal ligands
+Abstract, pre-steady-state versus steady-state rates with a peptide substrate
+Abstract, structural snapshots of substrate binding, catalysis and product release","https://pmc.ncbi.nlm.nih.gov/articles/PMC60805/
+https://pubmed.ncbi.nlm.nih.gov/9341181/
+https://pubmed.ncbi.nlm.nih.gov/7756316/
+https://pubmed.ncbi.nlm.nih.gov/12374986/"
+b-path-processing,CaaX processing,"FTase or GGTase-I transfers a lipid
+RCE1 removes aaX from a canonical Ras tail
+ICMT methylates the exposed carboxyl group
+Additional signals direct membrane targeting",Consider a Ras protein that retains its lipid but loses normal localization. A defect in downstream processing or a second targeting signal can explain that pattern.,This route describes canonical Ras processing. Rab proteins generally use an escort protein. Rab8 can also use GGTase-I in cell-free assays.,"b-caax
+b-anchor
+b-splice
+b-rab8
+b-ggt","Introduction and Figures 1, 3, 8–9, protease and methyltransferase loss and prenyl swaps
+Abstract, second membrane-targeting signals in Ras
+Abstract, palmitoylation and basic motifs of K-Ras4A
+Abstract, cell-free CVLL assays and comparison of GGTI-298 treatment with the Y78D mutant in 293 cells
+Figures 2–6, shared α subunit and isoprenoid specificity. Figure 8, release model","https://pmc.ncbi.nlm.nih.gov/articles/PMC1073645/
+https://pubmed.ncbi.nlm.nih.gov/2208277/
+https://pubmed.ncbi.nlm.nih.gov/25561545/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1219609/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC275430/"
+b-path-discovery,Substrate discovery,"Detect selective lipid labeling
+Assign a modified C-terminal peptide
+Test the effect of FTase inhibition
+Check localization and function separately","Each step asks a different question. For ULK3, a modified peptide and acceptor-site dependence strengthen the case for direct modification. Other enriched proteins lack that degree of site evidence.",This is an evidence sequence. It does not imply that every modified protein changes location or activity.,"b-probes
+b-lung","Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching
+Figures 1C–D, 2C–G, 5 and 6, supplementary Figures S3–S4 and S11, labeling, localization and stress responses","https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11848503/"
+b-path-switch,RAS signaling,"FTase inhibition reduces new farnesylation
+Some nascent tails can engage GGTase-I
+K-Ras and N-Ras can retain membrane association
+Downstream signaling depends on the cell context",KRAS and NRAS can take another lipid. HRAS lacked effective compensation in the classical comparison. ERK and AKT feedback can change downstream output independently of the lipid switch.,The capacity to switch cannot predict the amount of signaling preserved or a tumor response.,"b-ras
+b-probes
+b-lung
+b-feedback","Abstract, DLD-1 cells and individual Ras isoforms expressed in COS cells
+Figures 1–5 and Supplementary Data 1, 4, 5 and 7, substrate labeling, modified peptides and switching
+Figures 1C–D, 2C–G, 5 and 6, supplementary Figures S3–S4 and S11, labeling, localization and stress responses
+Figures 1–2, HRAS dependence. Figures 3–6, ERK and AKT responses, genetic screen, combinations and mTOR/S6 signaling","https://pubmed.ncbi.nlm.nih.gov/9162087/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6544531/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11848503/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9081222/"
+b-path-rheb,Growth and membrane signaling,"Rag proteins help recruit mTORC1 to membranes
+Membrane contact brings active RHEB near mTOR
+RHEB binding changes kinase geometry
+mTORC1 activity promotes downstream S6 signaling",Farnesylation supports transient RHEB membrane contacts. An FTI can weaken this branch while nuclear activity remains detectable.,Rag recruitment and RHEB activation are converging inputs. The nuclear reporter result comes from a defined fibroblast model.,"b-membrane
+b-allostery
+b-transient
+b-nuclear
+b-rheb","Figures 1–2 and 5, reconstitution on liposomes and model of lysosomal activation
+Figures 4–5, RHEB binding and mTOR kinase activation, particularly panel 5g
+Figures 1, 3 and 5, endogenous localization and membrane-targeting comparisons
+Figures 3–4, nuclear and cytosolic activity reporters and Rheb rescue
+Abstract, native prenylation, engineered Rheb-CSVL, S6 phosphorylation and combination effects in MCF-7 and ES-2","https://pmc.ncbi.nlm.nih.gov/articles/PMC12448111/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5750076/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6789162/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9667991/
+https://pubmed.ncbi.nlm.nih.gov/16006564/"
+b-path-lamina,Nuclear lamina,"Prelamin A receives a farnesyl group
+Tail cleavage and methylation follow
+ZMPSTE24 normally removes the lipid-bearing segment
+Progerin lacks this final cleavage site
+Lipid-bearing progerin can accumulate",The last two steps describe the disease branch. Inhibiting FTase can slow formation of newly farnesylated progerin while molecules already carrying the lipid persist.,An improvement in nuclear shape does not measure clearance of the existing protein pool.,"b-lamin
+b-fibro
+b-foo","Figure 1A–D and Introduction, prelamin A maturation and the humanized yeast model
+Figures 1–3 and 6, precursor distribution and nuclear shape in human fibroblasts
+Introduction and Figures 4–6, induced progerin clearance, accumulation and timing in dermal fibroblasts","https://pmc.ncbi.nlm.nih.gov/articles/PMC7735620/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1193538/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11113360/"
+b-path-mitosis,Mitotic kinetochore,"FTase modifies Spindly and CENP-E
+Spindly supports dynein recruitment
+The CENP-E tail supports corona expansion
+These functions help align chromosomes",Two substrates support different tasks at the same structure. Losing either contribution can delay progression through mitosis.,These are parallel contributions. The cell studies do not quantify what fraction of the drug phenotype comes from each protein.,"b-spindly
+b-corona
+b-cenp","Figures 1–5 and Supplementary Figures S2–S4, Spindly labeling, kinetochore recruitment and timing
+Figures 1–3 and Supplementary Figure S1, CENP-E tail and corona expansion
+Abstract, enzyme assays, DLD-1 prenylation and A549 kinetochore staining","https://pmc.ncbi.nlm.nih.gov/articles/PMC4436830/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10630089/
+https://pubmed.ncbi.nlm.nih.gov/10852915/"
+b-path-quality,Chaperones and p53,"FTase modifies DNAJA1
+DNAJA1 stabilizes selected mutant p53 clients
+Loss of protection can favor protein degradation",An altered chaperone band and a loss of p53 are different observations. The C394S comparison supports a lipid-dependent contribution in pancreatic cancer models.,The importance of specific mevalonate intermediates varied between the studies. CHIP dependence was established in the statin experiments.,"b-p53
+b-chaperone
+b-shift","Figures 1–3 and 6–7, mutant selectivity, mevalonate-5-phosphate, CHIP and DNAJA1
+Figures 2F, 3A–F and 7, metabolite rescue, DNAJA1 C394S and human pancreatic cancer panel
+Abstract, gel migration of HDJ-2, lamin A and Ras after FTase inhibition","https://pmc.ncbi.nlm.nih.gov/articles/PMC5340314/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6800788/
+https://pubmed.ncbi.nlm.nih.gov/10873082/"
+b-path-stress,Cell death and stress,"FTase inhibition shifts the RhoB lipid balance
+RhoB-dependent stress responses change
+Apoptosis depends on genetic and growth context",RhoB deletion impaired drug-induced apoptosis in transformed fibroblasts despite continued inhibition of H-Ras processing. Other models implicate BIM or BAX and PUMA.,"These findings come from different cell models. They do not establish a single sequence from RhoB to BIM, BAX or PUMA.","b-rholipid
+b-rhonull
+b-lymphoid
+b-myeloid","Abstract, reciprocal changes in farnesylated and geranylgeranylated RhoB
+Figures 3, 6–9, H-Ras processing, growth conditions, apoptosis and tumor response
+Figures 1–6, mitochondrial apoptosis, Bim, ERK signaling and RasGRP1
+Figures 3–7, Rheb rescue, Bax and Puma dependence and resistance","https://pubmed.ncbi.nlm.nih.gov/9188444/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC86086/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3208295/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4007940/"

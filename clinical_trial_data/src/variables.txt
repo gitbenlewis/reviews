@@ -1,0 +1,112 @@
+# ADaM
+STUDYID|Char|Study identifier. Carry the identifier used by the tabulation data.
+USUBJID|Char|Unique subject identifier. Use the full identifier in joins, even when displaying a short suffix.
+AGE|Num|Age at the study reference point in this study, in years.
+SEX|Char|Subject sex as represented in DM. Preserve permissible unknown values.
+RANDDT|Num|Randomization date in this analysis file. A study-specific anchor obtained from disposition.
+TRT01P|Char|Planned period 1 treatment. Preserves assignment for randomized comparisons.
+TRT01A|Char|Actual period 1 treatment. This study uses the first positive-dose product. No dose leaves it missing.
+TRTSDT|Num|Date of first exposure to study treatment.
+TRTEDT|Num|Date of last exposure to study treatment. A safety follow-up extension is separate.
+SAFFL|Char|Safety population flag. This study includes anyone receiving at least one positive dose.
+ITTFL|Char|Intent-to-treat population flag. All randomized people are included under this plan.
+DTHDT|Num|Reconciled date of death from the full clinical extract. An endpoint cutoff can precede this date.
+FLT3|Char|Study-specific FLT3 internal tandem duplication assay stratum. Unknown includes failed assays.
+NPM1|Char|Study-specific NPM1 assay stratum. Negative applies only to the assay’s defined scope.
+CYTORISK|Char|Study-specific baseline cytogenetic category. It is insufficient to determine overall genetic risk.
+PARAM|Char|Human-readable analysis parameter description. Include units or context that distinguish its meaning.
+PARAMCD|Char|Short code identifying one parameter. Its pairing with PARAM is one-to-one inside a dataset.
+AVAL|Num|Numeric analysis value. It can be a standardized measurement, derived quantity or duration.
+AVALC|Char|Character analysis value, such as an adjudicated response category.
+BASE|Num|Reference value for the applicable parameter, subject, period and baseline definition.
+CHG|Num|Numeric change from baseline. In this example subtract BASE from each eligible post-dose AVAL.
+PCHG|Num|Percent change from baseline. Here use 100 × CHG / BASE for ratio-scale measurements with a nonzero baseline. Leave it missing for Celsius temperature.
+ADT|Num|Analysis date. In time-to-event records this is the event or censoring date.
+ADY|Num|Analysis study day relative to the specified reference date, here first exposure. There is no day zero.
+AVISIT|Char|Analysis visit label. A window can place an unscheduled observation at a planned time point.
+AVISITN|Num|Numeric partner to AVISIT. The course orders baseline as 0 and scheduled days by target.
+ABLFL|Char|Baseline record flag. Y marks the selected source observation, distinct from the copied BASE value.
+ANL01FL|Char|First analysis flag. Its meaning is specified per dataset and analysis, such as chosen row per window.
+CNSR|Num|Censoring indicator. Here 0 identifies an event and 1 indicates a right-censored duration.
+STARTDT|Num|Origin date of the endpoint clock, such as randomization or first remission.
+EVNTDESC|Char|Description of the event or censoring reason selected by the algorithm.
+SRCDOM|Char|Source domain of the contributing observation when direct traceability is possible.
+SRCVAR|Char|Source variable being traced. Numeric dates may originate in character ISO date variables.
+SRCSEQ|Num|Within-subject sequence of the contributing SDTM row. Pair with subject and source domain.
+ASTDT|Num|Analysis start date of an occurrence. May differ from the partially reported source date.
+ASTDTF|Char|Start date imputation flag. D denotes an imputed day component in this example.
+AENDT|Num|Analysis end date of an interval or occurrence.
+ASTDY|Num|Start day relative to the first dose in this study.
+TRTEMFL|Char|Treatment-emergent analysis flag. Y means the event met the study’s emergence rule.
+PREFL|Char|Study indicator for a medication initiated before first dose.
+ONTRTFL|Char|Study indicator for an occurrence overlapping the treatment period under the specified rule.
+ATOXGR|Char|Analysis toxicity grade. The course uses synthetic count bands to demonstrate ordering.
+BTOXGR|Char|Baseline toxicity grade using the same illustrative bands as the corresponding post-dose grade.
+WORSTFL|Char|Teaching flag for one worst observed post-dose result by subject and parameter.
+# Source fields
+ID|Char|Subject key in the fictional source transfer. Canonicalized to USUBJID.
+ROWID|Char|Immutable source-record locator used in lineage. It survives re-sorting.
+AGE_YRS|Char|Age in years supplied as a string in the synthetic enrollment export.
+SITE|Char|Source site code, including any leading zeros.
+PLAN|Char|Arm code allocated at randomization.
+DIAGNOSIS|Char|Disease presentation recorded on the baseline form.
+MARROW_PCT|Num|Marrow blast percentage at enrollment or at the response assessment identified by the source row.
+REV|Num|Revision number within the specimen accession. Retain the superseded row for audit.
+ACCESSION|Char|Vendor result identifier used to group revisions in the training transfer.
+RESULT|Char|Vendor result string before unit, limit and missing-value handling.
+UNIT|Char|As-received measurement unit. Interpretation depends on test and specimen.
+DRAW|Char|Collection date in the laboratory transfer.
+ANALYTE|Char|Laboratory vendor’s short name for the measured analyte.
+TIMING|Char|Sampling time relative to dosing. Use to separate same-day pre-dose and post-dose observations.
+VISIT|Num|Nominal source visit number. The analysis may re-window a record.
+SPECIMEN|Char|Identifier of a collected specimen, shared by results measured from it.
+GENE|Char|Reported gene symbol. Combine with the alteration class and assay scope.
+CALL|Char|Final categorical assay interpretation. A failed test cannot establish absence.
+COLLECTED|Char|Specimen collection date. Distinct from report finalization.
+REPORT|Char|Report date used to investigate when information became available.
+GRADE|Num|Reported severity grade for the source event.
+ONSET|Char|Reported event onset date with original precision.
+TERM|Char|Investigator’s event description before coding.
+CONTACT|Char|Date with affirmative evidence of vital status.
+STATE|Char|Vital status observed at contact.
+START|Char|Start of a source drug administration interval.
+END|Char|End of a source drug administration interval.
+TABLETS|Char|Administered quantity from a mock dispensing record.
+KIT|Char|Code of the administered product, which can differ from the randomization assignment.
+SEX_AT_ENTRY|Char|Sex as recorded on the entry form. The teaching export uses Female and Male.
+CONSENT|Char|Date of informed consent for this study. Compare it with specimen collection and enrollment.
+RISKDATE|Char|Date when the baseline cytogenetic stratum was assigned.
+EVENT|Char|Disposition action recorded by the site. Distinguish treatment completion from the end of study follow-up.
+REASON|Char|Context for a disposition, an unperformed laboratory test or an inadequate response assessment. Read with the form type.
+YEAR|Num|Four-digit year component of a disposition date. Combine with MONTH and DAY.
+MONTH|Num|Month of a disposition event. Pad to two digits when constructing the ISO date.
+DAY|Num|Calendar day of the month from the disposition form. This is independent of the derived study day.
+OBSERVED|Char|Date of the paired vital-sign measurements on this form.
+WEIGHT_KG|Char|Reported body weight in kilograms. Parse the vendor string to obtain the numeric analysis value.
+TEMP_C|Char|Reported temperature in degrees Celsius. The transfer column specifies the unit.
+LOCAL_CODE|Char|Fictional event coding key used to group similar symptom reports. It has no official dictionary status.
+EPISODE|Char|Participant-specific event group. Repeated values identify segments belonging to one episode.
+RESOLVED|Char|Reported end date of an adverse event segment. A blank indicates no recorded end in the extract.
+INTENSITY|Char|Reported severity, summarized here as mild, moderate or severe. Review seriousness independently.
+SERIOUS|Char|Whether the adverse event was reported as serious on the site form.
+ADMISSION|Char|Whether the event prompted inpatient admission. Other seriousness criteria exist in real trials.
+RELATED|Char|Investigator assessment of whether an adverse event is related to study treatment.
+TISSUE|Char|Source tissue for the molecular specimen. The fictional panel examines DNA from bone marrow.
+TARGET|Char|Alteration class and assay scope. For example, FLT3 testing here covers internal tandem duplications.
+QC|Char|Laboratory quality disposition. Insufficient material precludes testing and leaves the result unknown.
+METHOD|Char|Assay technology recorded by the molecular laboratory. NGS denotes next-generation sequencing.
+BUILD|Char|Genome assembly configured for the assay. Use the matching assembly when interpreting variant coordinates.
+ASSAY|Char|Name and version of the laboratory panel used to define the target and method.
+PIPELINE|Char|Version of the molecular processing workflow associated with the report.
+ASSESSED|Char|Date of the investigator-independent response review used as the assessment date in this example.
+READOUT|Char|Committee assessment as received. Preserve it even if review of a component raises a data query.
+ADEQUATE|Char|Whether the assessment specimen supported an evaluable response. N indicates insufficient evidence.
+ANC|Num|Absolute neutrophil count in 10^9/L recorded with an adequate response assessment.
+PLT|Num|Platelet count in 10^9/L recorded with an adequate response assessment.
+CIRC_BLAST|Char|Presence of circulating leukemic blasts at assessment. A missing value is distinct from N.
+EXTRAMED|Char|Evidence of extramedullary disease, meaning leukemia outside the marrow and blood.
+SUPPORT7|Char|Whether granulocyte colony-stimulating factor or platelet transfusion occurred in the seven days before assessment.
+PRODUCT|Char|Reported medication or regimen label in the concomitant medication history.
+PURPOSE|Char|Study classification distinguishing supportive medication from subsequent antileukemia treatment.
+PROCEDURE|Char|Procedure recorded as performed, here an allogeneic stem cell transplant.
+DATE|Char|Calendar date of the reported procedure, distinct from the hospital admission period.

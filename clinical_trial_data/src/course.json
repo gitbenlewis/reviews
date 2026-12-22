@@ -1,0 +1,2429 @@
+{
+  "sources": {
+    "cPhase": [
+      "FDA · Step 3, Clinical Research",
+      "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+      "Clinical phases, study questions and protocol elements."
+    ],
+    "cE8": [
+      "ICH E8(R1) · General Considerations for Clinical Studies",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e8r1-general-considerations-clinical-studies",
+      "Study design, development objectives and critical quality factors."
+    ],
+    "cGCP": [
+      "ICH E6(R3) · Good Clinical Practice",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e6r3-good-clinical-practice-gcp",
+      "Trial conduct, responsibilities, data governance and finalization."
+    ],
+    "cE9": [
+      "ICH E9 · Statistical Principles for Clinical Trials",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9-statistical-principles-clinical-trials",
+      "Design, randomization, analysis sets and prespecified statistical methods."
+    ],
+    "cEstim": [
+      "ICH E9(R1) · Estimands and Sensitivity Analysis",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9r1-statistical-principles-clinical-trials-addendum-estimands-and-sensitivity-analysis-clinical",
+      "Target treatment effects, intercurrent events, sensitivity and supplementary analyses."
+    ],
+    "cE3": [
+      "ICH E3 · Structure and Content of Clinical Study Reports",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e3-structure-and-content-clinical-study-reports",
+      "Clinical narratives, populations, disposition and statistical reporting."
+    ],
+    "cERec": [
+      "FDA · Electronic systems and records in clinical investigations",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/electronic-systems-electronic-records-and-electronic-signatures-clinical-investigations-questions",
+      "Questions and answers on electronic records and signatures, including auditability."
+    ],
+    "cCdash": [
+      "CDISC · CDASH",
+      "https://www.cdisc.org/standards/foundational/cdash",
+      "Collection design, implementation guides and examples."
+    ],
+    "cCollect": [
+      "CDISC · SDTM and CDASH, why both are useful",
+      "https://www.cdisc.org/kb/articles/sdtm-and-cdash-why-you-need-both",
+      "Differences between data collection and tabulation."
+    ],
+    "cODM": [
+      "CDISC · ODM v2.0",
+      "https://www.cdisc.org/standards/data-exchange/odm-xml/odm-v2-0",
+      "Exchange and archival of operational study data and metadata."
+    ],
+    "cSEND": [
+      "CDISC · SEND",
+      "https://www.cdisc.org/standards/foundational/send",
+      "Nonclinical applications of the tabulation model."
+    ],
+    "cBC": [
+      "CDISC · Biomedical Concepts",
+      "https://www.cdisc.org/cdisc-biomedical-concepts",
+      "Conceptual semantics and implementation-level SDTM dataset specializations."
+    ],
+    "cTA": [
+      "CDISC · published Therapeutic Area User Guides",
+      "https://www.cdisc.org/standards/therapeutic-areas/published-user-guides",
+      "Disease-specific examples for selected indications, including several solid tumors."
+    ],
+    "cCRC": [
+      "CDISC · Colorectal Cancer Therapeutic Area User Guide v1.0",
+      "https://www.cdisc.org/standards/therapeutic-areas/colorectal-cancer/colorectal-cancer-therapeutic-area-user-guide-v10/html",
+      "Worked oncology data examples. Check versions before adopting a pattern."
+    ],
+    "cQRS": [
+      "CDISC · QRS supplements",
+      "https://www.cdisc.org/standards/foundational/qrs",
+      "Tabulation and analysis of named instruments and disease response criteria."
+    ],
+    "cSD": [
+      "CDISC · SDTM v2.0",
+      "https://www.cdisc.org/standards/foundational/sdtm/sdtm-v2-0",
+      "Model scope and variable definitions for the SDTMIG v3.4 pairing."
+    ],
+    "cIG": [
+      "CDISC · SDTMIG v3.4",
+      "https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4",
+      "2021 human clinical trial guide, errata and changes from v3.3. Some material requires sign-in."
+    ],
+    "cPrior": [
+      "CDISC · SDTMIG v3.3, public HTML",
+      "https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html",
+      "Earlier edition for worked examples and shared rules such as study day in §4.4.4. Check the selected guide for changed domains."
+    ],
+    "cTime": [
+      "CDISC · Representing timing in SDTM",
+      "https://www.cdisc.org/kb/articles/when-did-happen-brief-guide-representing-timing-sdtm",
+      "Choosing timing variables by the meaning of the date."
+    ],
+    "cCT": [
+      "CDISC · Controlled Terminology",
+      "https://www.cdisc.org/standards/terminology/controlled-terminology",
+      "Codelists, publication links and term requests."
+    ],
+    "cCTG": [
+      "CDISC · Controlled Terminology User Guide v2.0",
+      "https://www.cdisc.org/sites/default/files/2026-11/CT%20User%20Guide%20v2.0_FINAL.pdf",
+      "Extensible and fixed lists, submission values and terminology governance."
+    ],
+    "cDefine": [
+      "CDISC · Define-XML",
+      "https://www.cdisc.org/standards/data-exchange/define-xml",
+      "Exchange metadata for tabulations and analysis datasets. Check the exact version and schema."
+    ],
+    "cAD": [
+      "CDISC · ADaM",
+      "https://www.cdisc.org/standards/foundational/adam",
+      "Model and implementation guide relationships, supplements and conformance rules."
+    ],
+    "cAI": [
+      "CDISC · ADaMIG v1.3",
+      "https://www.cdisc.org/standards/foundational/adam/adamig-v1-3",
+      "Standard subject-level and basic data structures and variable conventions."
+    ],
+    "cOC": [
+      "CDISC · OCCDS v1.1",
+      "https://www.cdisc.org/standards/foundational/adam/adam-structure-occurrence-data-implementation-guide-v1-1",
+      "Occurrence analyses such as adverse events and concomitant medications."
+    ],
+    "cTTE": [
+      "CDISC · BDS for time-to-event analyses v1.0",
+      "https://www.cdisc.org/standards/foundational/adam/adam-basic-data-structure-bds-time-event-tte-analyses-v1-0",
+      "Examples of binary censoring, multiple censor codes and competing risks."
+    ],
+    "cTrace": [
+      "CDISC · ADaM Examples of Traceability v1.0",
+      "https://www.cdisc.org/standards/foundational/adam/adam-examples-traceability-v1-0",
+      "Illustrative examples published in 2022 using earlier guide editions."
+    ],
+    "cBDS": [
+      "CDISC · BDS example using PARAMCD",
+      "https://www.cdisc.org/kb/examples/adam-basic-data-structure-bds-using-paramcd-80288192",
+      "Worked parameter-specific definitions, flags and source links in a different disease."
+    ],
+    "cAS": [
+      "CDISC · ADSL example",
+      "https://www.cdisc.org/kb/examples/adam-subject-level-analysis-adsl-dataset-80283806",
+      "Subject-level metadata and example values. Choices reflect the example study."
+    ],
+    "cGF": [
+      "CDISC · Genomics",
+      "https://www.cdisc.org/standards/foundational/genomics",
+      "GF supersedes provisional PF. The page also explains biospecimen domain migration."
+    ],
+    "cVariant": [
+      "CDISC · short variation insertions and deletions",
+      "https://www.cdisc.org/kb/examples/short-variation-insertions-and-deletions-136096263",
+      "A GF example illustrating gene, test detail, specimen, reference sequence and result fields."
+    ],
+    "cLab": [
+      "CDISC · Where does my lab data go in SDTMIG v3.4?",
+      "https://www.cdisc.org/kb/articles/where-does-my-lab-data-go-sdtmig-v3-4",
+      "Choosing between laboratory and other findings domains."
+    ],
+    "cCore": [
+      "CDISC · Open Rules",
+      "https://www.cdisc.org/core/cdisc-open-rules",
+      "Machine-executable forms of CDISC conformance and regulatory business rules."
+    ],
+    "cCatalog": [
+      "FDA · Data Standards Catalog",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-standards-catalog",
+      "December 2026 workbook. Select the clinical context, study start and applicable support and requirement dates."
+    ],
+    "cTCG": [
+      "FDA · Study Data Technical Conformance Guide",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/study-data-technical-conformance-guide-technical-specifications-document",
+      "October 2026 edition. Technical recommendations and links to the complete guide."
+    ],
+    "cTransport": [
+      "FDA · Technical Conformance Guide §3",
+      "https://www.fda.gov/media/153632/download#page=20",
+      "Transport format, dataset organization and practical restrictions in the October 2026 edition."
+    ],
+    "cReq": [
+      "FDA · Providing Regulatory Submissions in Electronic Format, Standardized Study Data",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/providing-regulatory-submissions-electronic-format-standardized-study-data",
+      "Applicability, timing, standards and exceptions for covered submissions."
+    ],
+    "cRules": [
+      "FDA · Study Data Standards Resources",
+      "https://www.fda.gov/industry/fda-data-standards-advisory-board/study-data-standards-resources",
+      "Agency business rules, validator rules, technical rejection criteria and guidance links."
+    ],
+    "cCTD": [
+      "ICH · Common Technical Document",
+      "https://ich.org/ctd/",
+      "The five modules of the CTD."
+    ],
+    "cECTD": [
+      "FDA · eCTD v4.0",
+      "https://www.fda.gov/drugs/electronic-regulatory-submission-and-review/electronic-common-technical-document-ectd-v40",
+      "Implementation status for new applications and forward compatibility."
+    ],
+    "cPHUSE": [
+      "PHUSE · regulatory deliverables",
+      "https://www.phuse.global/working-groups/regulatory-deliverables",
+      "Community cSDRG, ADRG and study data standardization plan packages."
+    ],
+    "cP21": [
+      "Pinnacle 21 · Community validation framework",
+      "https://help.pinnacle21.certara.net/en/articles/9800522-p21-community-validation-framework",
+      "Software implementation and configuration context for automated checks."
+    ],
+    "cELN": [
+      "Döhner et al. · ELN 2022 recommendations for adult acute myeloid leukemia",
+      "https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf",
+      "Blood 140, 1345–1377. Tables 8 and 9 give the clinical response and outcome framework used in the case."
+    ],
+    "cAML": [
+      "FDA · Acute Myeloid Leukemia, Developing Drugs and Biological Products for Treatment",
+      "https://www.fda.gov/media/162362/download",
+      "Revision 1, November 2026. Disease-specific recommendations, induction failure and handling of subsequent treatment."
+    ],
+    "cCancer": [
+      "FDA · Clinical Trial Endpoints for the Approval of Cancer Drugs and Biologics",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-trial-endpoints-approval-cancer-drugs-and-biologics",
+      "Endpoint selection, response assessment and time-to-event analyses."
+    ],
+    "cRECIST": [
+      "Eisenhauer et al. · RECIST version 1.1",
+      "https://dctd.cancer.gov/research/ctep-trials/for-sites/recist-guidelines-v11.pdf",
+      "Original solid-tumor response criteria, lesion selection and progression definitions."
+    ],
+    "cEORTC": [
+      "EORTC · RECIST 1.1 guidance and clarifications",
+      "https://recist.eortc.org/recist-1-1/",
+      "Interpreting lesion measurements and overall response in solid tumors."
+    ],
+    "cMRD": [
+      "ELN-DAVID · 2025 update on measurable residual disease in acute myeloid leukemia",
+      "https://pure.eur.nl/ws/files/226355053/2025_Update_on_MRD_in_Acute_Myeloid_Leukemia.pdf",
+      "Separate MRD consensus published in Blood in 2026. It does not change this course’s prespecified endpoint definitions."
+    ],
+    "cE18": [
+      "ICH E18 · Genomic sampling and management of genomic data",
+      "https://www.fda.gov/files/drugs/published/E18-Genomic-Sampling-and-Management-of-Genomic-Data-Guidance-for-Industry.pdf",
+      "Identity, consent, sample handling and genomic data governance."
+    ],
+    "cE15": [
+      "ICH E15 · Genomic biomarkers and pharmacogenomics",
+      "https://www.fda.gov/media/71389/download",
+      "Terms for genomic biomarkers, pharmacogenetics, pharmacogenomics and coding."
+    ],
+    "cCDx": [
+      "FDA · Companion Diagnostics",
+      "https://www.fda.gov/medical-devices/in-vitro-diagnostics/companion-diagnostics",
+      "Intended use and the connection between a diagnostic and a therapeutic product."
+    ],
+    "cBest": [
+      "FDA–NIH BEST · Prognostic and predictive biomarkers",
+      "https://www.ncbi.nlm.nih.gov/books/NBK402284/",
+      "Distinguishing baseline prognosis from treatment-effect modification."
+    ],
+    "cSub": [
+      "Rothwell · Subgroup analysis in randomised controlled trials",
+      "https://pubmed.ncbi.nlm.nih.gov/15639301/",
+      "Interpretation, interaction and credibility of subgroup claims."
+    ],
+    "cHGNC": [
+      "HGNC · gene symbol report help",
+      "https://hgnc.genenames.org/help/symbol-report/index.html",
+      "Identifiers, symbol changes and aliases."
+    ],
+    "cSAE": [
+      "FDA · What is a serious adverse event?",
+      "https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event",
+      "Seriousness criteria and medically important events."
+    ],
+    "cE2": [
+      "ICH E2A · Clinical Safety Data Management",
+      "https://www.fda.gov/media/71188/download",
+      "Distinguish adverse event, causality, severity and seriousness."
+    ],
+    "cCTCAE": [
+      "NCI · CTCAE and adverse event reporting",
+      "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events",
+      "Versioned oncology grading criteria and reporting resources."
+    ],
+    "cCT6": [
+      "NCI · CTCAE version 6.0 update",
+      "https://dctd.cancer.gov/about/news-events/news/2026-news/ctcae-updated-version-6",
+      "Updated grading considerations and cross-version mapping."
+    ],
+    "cMed": [
+      "MedDRA · hierarchy",
+      "https://www.meddra.org/how-to-use/basics/hierarchy",
+      "Structure from lowest level terms through system organ classes."
+    ],
+    "cMulti": [
+      "MedDRA · Data Retrieval and Presentation, Points to Consider",
+      "https://files.meddra.org/www/Website%20Files/PtCs/001330_datretptc_r3_26_mar2026B.html",
+      "Release 3.26, March 2026. Section 2.5 addresses hierarchy, primary paths and multiaxiality."
+    ],
+    "cLicense": [
+      "MedDRA MSSO · Statement on MedDRA Data Sharing",
+      "https://files.meddra.org/www/Website%20Files/Welcome%20Pages/001418%20Statement%20on%20MedDRA%20Data%20Sharing.pdf",
+      "20 May 2026. Consult applicable subscription terms before using or distributing dictionary content."
+    ],
+    "cRate": [
+      "Risk-based and exposure-based adjusted safety incidence rates",
+      "https://pharmasug.org/proceedings/2020/SA/PharmaSUG-2020-SA-103.pdf",
+      "Technical examples of first-event person-time and alternative denominators."
+    ],
+    "cEvent": [
+      "Statistical considerations for adverse events with varying follow-up",
+      "https://pubmed.ncbi.nlm.nih.gov/30458579/",
+      "Time at risk, estimands and competing events in safety analyses."
+    ],
+    "cKM": [
+      "R survival · survfit.formula",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.formula.html",
+      "Product-limit estimation, multistate estimates and interval options."
+    ],
+    "cKMCI": [
+      "lifelines · KaplanMeierFitter",
+      "https://lifelines.readthedocs.io/en/stable/fitters/univariate/KaplanMeierFitter.html",
+      "Greenwood uncertainty with log-log confidence intervals."
+    ],
+    "cMedian": [
+      "R survival · quantile.survfit",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/quantile.survfit.html",
+      "Exact plateaus and quantile interpolation."
+    ],
+    "cLR": [
+      "R survival · survdiff",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survdiff.html",
+      "Log-rank and related tests, including the choice of rho."
+    ],
+    "cCOX": [
+      "R survival · coxph",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html",
+      "Proportional hazards regression, tie handling and numerical limits."
+    ],
+    "cPH": [
+      "R survival · cox.zph",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/cox.zph.html",
+      "Time trends in scaled Schoenfeld residuals and the proportional hazards assumption."
+    ],
+    "cComp": [
+      "Austin et al. · Survival analysis with competing risks",
+      "https://pubmed.ncbi.nlm.nih.gov/26858290/",
+      "Risk, cause-specific hazards and cumulative incidence."
+    ],
+    "cAJ": [
+      "R survival · multistate models and competing risks",
+      "https://cran.r-project.org/web/packages/survival/vignettes/compete.pdf",
+      "Aalen–Johansen estimates and event-specific cumulative incidence."
+    ],
+    "cRpilot": [
+      "R Consortium · FDA Submission Pilot 3",
+      "https://github.com/RConsortium/submissions-pilot3-adam-to-fda",
+      "Public eCTD example linked to source programs and review documentation."
+    ],
+    "cPilot": [
+      "CDISC · SDTM and ADaM pilot project",
+      "https://github.com/cdisc-org/sdtm-adam-pilot-project",
+      "Historical examples governed by separate terms. The synthetic case is independently authored."
+    ],
+    "cPharm": [
+      "Pharmaverse · clinical reporting ecosystem",
+      "https://pharmaverse.org/",
+      "Community tools and expectations around assessment of fitness for use."
+    ],
+    "cAdm": [
+      "admiral · function reference",
+      "https://cran.r-project.org/web/packages/admiral/refman/admiral.html",
+      "ADaM utilities for baseline, flags, exposure and time-to-event parameters."
+    ],
+    "cOnco": [
+      "admiralonco · reference manual",
+      "https://cran.r-project.org/web/packages/admiralonco/refman/admiralonco.html",
+      "Oncology data structures, source objects and superseded derivations."
+    ],
+    "cPandas": [
+      "pandas · merge",
+      "https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+      "Join validation and null-key semantics."
+    ],
+    "cDplyr": [
+      "dplyr · mutating joins",
+      "https://dplyr.tidyverse.org/reference/mutate-joins.html",
+      "Join relationships and missing values."
+    ],
+    "cSAS": [
+      "SAS · DATA step reference",
+      "https://documentation.sas.com/api/collections/pgmsascdc/v_065/docsets/lestmtsref/content/lestmtsref.pdf?locale=en#page=259",
+      "MERGE and BY-group semantics."
+    ],
+    "cSQL": [
+      "PostgreSQL · Window functions",
+      "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "Ranking within a partition with an explicit ordering."
+    ],
+    "cHaven": [
+      "haven · SAS transport files",
+      "https://haven.tidyverse.org/reference/read_xpt.html",
+      "Version selection and file metadata."
+    ],
+    "cXPT": [
+      "xportr · XPT v5 writer",
+      "https://atorus-research.github.io/xportr/reference/xportr_write.html",
+      "Checks and warning behavior during transport creation."
+    ],
+    "cTest": [
+      "pharmaverseadam · release history",
+      "https://cran.r-project.org/web/packages/pharmaverseadam/news/news.html",
+      "Versions of the source data and templates used to generate reference examples."
+    ],
+    "cELN27": [
+      "Döhner et al. · 2027 ELN recommendations for adult acute myeloid leukemia",
+      "https://pubmed.ncbi.nlm.nih.gov/43170817/",
+      "Published online 11 December 2026, after the synthetic study’s default cutoff. Included for version awareness."
+    ],
+    "cCsv": [
+      "pandas · read_csv",
+      "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+      "Column types, missing-value handling and input parsing."
+    ],
+    "cDates": [
+      "pandas · to_datetime",
+      "https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html",
+      "Date formats, explicit origins and conversion errors."
+    ],
+    "cMelt": [
+      "pandas · DataFrame.melt",
+      "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html",
+      "Convert repeated measurement columns into a long table."
+    ],
+    "cSort": [
+      "pandas · DataFrame.sort_values",
+      "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html",
+      "Stable tie ordering and missing values."
+    ],
+    "cPyCox": [
+      "statsmodels · PHReg",
+      "https://www.statsmodels.org/stable/generated/statsmodels.duration.hazard_regression.PHReg.html",
+      "Optional Python Cox regression reference. Select the tie method and event coding explicitly."
+    ],
+    "cPyTransport": [
+      "pandas · read_sas",
+      "https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html",
+      "Reading SAS7BDAT and XPORT data, encoding and raw byte handling."
+    ],
+    "cPyRank": [
+      "SciPy · logrank",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.logrank.html",
+      "Python log-rank testing for two samples with censoring."
+    ],
+    "cGroup": [
+      "pandas · grouped computations",
+      "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "Group keys, row selection, reductions and missing groups."
+    ],
+    "cPyKM": [
+      "SciPy · empirical distribution and survival functions",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ecdf.html",
+      "Kaplan–Meier estimator for right-censored observations."
+    ],
+    "cPyCensor": [
+      "SciPy · CensoredData",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.CensoredData.html",
+      "Representation of observations with known bounds."
+    ],
+    "cHGVS": [
+      "HGVS Nomenclature · reference sequences",
+      "https://hgvs-nomenclature.org/stable/background/refseq/",
+      "Why the reference and its version matter to a variant description."
+    ],
+    "cVal": [
+      "FDA–NIH BEST · validation",
+      "https://www.ncbi.nlm.nih.gov/books/NBK464453/",
+      "Analytical and clinical validation for a specified use."
+    ],
+    "cCOU": [
+      "FDA · Biomarker context of use",
+      "https://www.fda.gov/drugs/biomarker-qualification-program/context-use",
+      "Intended role and conditions for biomarker interpretation in drug development."
+    ]
+  },
+  "modules": [
+    {
+      "id": 1,
+      "title": "Clinical trial data fundamentals",
+      "summary": "Before opening a dataset, find the clinical question, the person who could observe the answer and the document that fixes the analysis. A single missed visit can matter more than a thousand complete laboratory records.",
+      "objectives": [
+        "Distinguish a protocol decision from a statistical analysis rule and a programming choice.",
+        "Locate the source of assignment, exposure, assessments and follow-up.",
+        "Explain what a database lock certifies and how a result reaches a reviewer."
+      ],
+      "sections": [
+        {
+          "title": "A development question determines the evidence",
+          "body": [
+            "Early trials explore tolerability, dose and how a drug moves through the body. Phase I often includes healthy volunteers, but studies of anticancer agents may enroll people with the malignancy. Phase II refines dose, activity and safety in the intended population. Phase III usually tests a prespecified benefit–risk question against a comparator. Phase IV studies address questions after approval. Combined and adaptive designs can span these labels.",
+            "Compare an early single-arm study estimating the fraction of patients in remission with a randomized comparison of survival. Both may collect marrow assessments and deaths. Only the second has a concurrent randomized comparator. The filenames alone cannot tell you whether a causal treatment comparison is justified."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cPhase",
+            "cE8"
+          ]
+        },
+        {
+          "title": "Read the protocol from eligibility to follow-up",
+          "body": [
+            "The protocol defines who can enroll, when consent and screening take place, which interventions are assigned, what is measured and when follow-up ends. In a parallel design, each participant is assigned to one strategy. A crossover study instead follows assigned sequences across periods and requires attention to carryover, washout and the treatment active at each assessment.",
+            "Read the schedule of activities across a single participant. A baseline sample may precede the first dose, an unscheduled safety assessment may fall between planned visits and a follow-up call may occur months after treatment ends. Preserve all three clocks. Treatment discontinuation, withdrawal from follow-up and end of study answer different questions."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cE8",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Keep randomization, masking and exposure separate",
+          "body": [
+            "Randomization assigns a treatment strategy through a chance mechanism. Stratified randomization can balance important factors such as baseline risk within strata. Allocation concealment protects assignment before enrollment, while masking limits what specified people learn afterward. Preserve randomization system exports, authorized unblinding records and access controls.",
+            "Suppose the assigned arm is experimental but the first administration log shows control. Reconcile the mismatch against dispensing and site records. Keep the original assignment for an intention-to-treat comparison. The safety grouping may use actual treatment under a separate rule. Record who confirmed the discrepancy and how the analysis represents it."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cE9",
+            "cGCP"
+          ]
+        },
+        {
+          "title": "Follow a measurement across systems",
+          "body": [
+            "An electronic data capture system (EDC) hosts electronic case report forms (CRFs) with questions, permitted entries and edit checks. A coordinator can enter a reported event while a central laboratory sends a result in a separate transfer. The point of first recording can differ by field. Keep the source location and record identifier for each.",
+            "An annotated CRF (aCRF) marks how collected items map to submitted tabulations. A form question about onset can point to `AE.AESTDTC`. A lab result arriving only from a vendor needs transfer and mapping documentation. Inventing a CRF page for it would send a reviewer to the wrong place."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cCdash",
+            "cCollect",
+            "cGCP",
+            "cCsv"
+          ]
+        },
+        {
+          "title": "Protocol, SAP and reporting specifications",
+          "body": [
+            "The protocol names the objective and endpoint. The statistical analysis plan (SAP) turns them into reproducible choices about the population, treatment contrast, time origin, event definition, censoring, missing data, estimator and sensitivity analyses. Review those choices before unblinding according to the trial’s governance. Document changes and distinguish planned analyses from later exploration.",
+            "A table shell is a layout with intended rows, columns, denominators and footnotes. For a survival table, specify whether the median is in days or months, how its interval is obtained and how to show a median that the data never reach. A programming specification connects each entry to an analysis dataset, filter and computation."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cE9",
+            "cEstim",
+            "cE3"
+          ]
+        },
+        {
+          "title": "Cutoff, extraction and lock are separate decisions",
+          "body": [
+            "A cutoff limits the clinical evidence eligible for an analysis. The extraction time identifies when a particular snapshot left the source system. A database lock restricts further changes to an approved version after review. Some interim analyses use a controlled snapshot while the study continues. A participant may have later records in the database that cannot inform an earlier analysis.",
+            "Consider a death on 28 June entered on 3 July for a 30 June analysis. Check the clinical cutoff, snapshot date and late-data policy together. A 1 July extract could not have contained that entry. If a later approved extract includes it, preserve both versions and explain why the previous analysis changed. A documented unlock or correction follows the study’s change procedure."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGCP",
+            "cERec"
+          ]
+        },
+        {
+          "title": "Decide who can resolve a discrepancy",
+          "body": [
+            "Data managers coordinate collection, edit checks, site queries and vendor reconciliation. Investigators and clinical scientists interpret medical evidence and handle clinical review. Statisticians specify the treatment effect and analytic methods. Clinical programmers implement mappings, analysis datasets and outputs and document checks. Exact responsibilities vary across organizations.",
+            "A computational biologist can supply the assay version, sample lineage, quality status and meaning of a molecular result. If a sample identifier points to two participants, preserve the conflict for authorized reconciliation. A plausible genotype or matching visit is inadequate evidence for silently choosing an identity."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGCP",
+            "cE8"
+          ]
+        },
+        {
+          "title": "What the reviewer receives",
+          "body": [
+            "CDISC standards connect collection metadata to standardized observations and analysis-ready records. Statistical programs then create tables, listings and figures (TLFs). A table aggregates outcomes, a listing retains row-level detail and a figure makes a pattern visible. The clinical study report (CSR) interprets these alongside methods, protocol deviations, participant flow and limitations.",
+            "A regulatory submission packages the evidence for a particular application. A reviewer should be able to move from a reported event count to the counted participants, the analysis flag and the observed dates. Preserving that route requires decisions at collection time, well before anyone assembles the package."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cE3",
+            "cAD",
+            "cTCG"
+          ]
+        }
+      ],
+      "exercise": "Draft a four-line reconciliation for a participant who was randomized, never dosed, missed a marrow assessment and later died. Identify the supporting record for each fact. Under the course assumptions, retain the participant in randomized survival analyses, exclude them from treated safety summaries and explain why the missed assessment cannot erase the death.",
+      "takeaway": "Locate the source of every fact and the owner of every decision. Study documentation determines how those facts become evidence.",
+      "python": "# Reconcile consent, assignment and first dose\nimport pandas as pd\n\ndm = pd.read_csv(\"data/sdtm/DM.csv\", dtype={\"SUBJID\": \"string\"})\nds = pd.read_csv(\"data/sdtm/DS.csv\")\nrand = ds.loc[ds.DSDECOD.eq(\"RANDOMIZED\"), [\"USUBJID\", \"DSSTDTC\"]]\nroster = dm.merge(rand, on=\"USUBJID\", how=\"left\", validate=\"one_to_one\")\nconsent = pd.to_datetime(roster.RFICDTC)\nassigned = pd.to_datetime(roster.DSSTDTC)\nfirst_dose = pd.to_datetime(roster.RFXSTDTC)\n\nassert consent.le(assigned).all()\nassert first_dose.dropna().ge(assigned[first_dose.notna()]).all()\nprint(\"Earliest consent\", consent.min().date())\nprint(\"Randomized without a dose\")\nprint(roster.loc[first_dose.isna(), [\"USUBJID\", \"ARM\", \"DSSTDTC\"]])",
+      "r": "# Compare consent and assignment, then identify nonstarters\ndm <- read.csv(\"data/sdtm/DM.csv\", na.strings = \"\")\nds <- read.csv(\"data/sdtm/DS.csv\")\nrand <- subset(ds, DSDECOD == \"RANDOMIZED\", c(USUBJID, DSSTDTC))\nx <- merge(dm, rand, by = \"USUBJID\", all.x = TRUE)\nstopifnot(all(as.Date(x$RFICDTC) <= as.Date(x$DSSTDTC)))\nprint(min(as.Date(x$RFICDTC)))\nprint(subset(x, is.na(RFXSTDTC), c(USUBJID, ARM, DSSTDTC)))"
+    },
+    {
+      "id": 2,
+      "title": "The CDISC ecosystem",
+      "summary": "One neutrophil result has several useful representations. Follow it from the collection question to a statistical summary, and identify which standard describes each handoff.",
+      "objectives": [
+        "Name the purpose of CDASH, SDTM, ADaM, SEND, ODM and Define-XML.",
+        "Separate clinical meaning, allowed values, dataset structure and transport.",
+        "Build a version decision from the guide, the regulator’s scope and the study plan."
+      ],
+      "sections": [
+        {
+          "title": "A standard for each handoff",
+          "body": [
+            "The Clinical Data Interchange Standards Consortium (CDISC) develops standards for describing and exchanging clinical research data. The Clinical Data Acquisition Standards Harmonization (CDASH) framework helps design collection questions and fields. The Study Data Tabulation Model (SDTM) represents observations in a shared structure. The Analysis Data Model (ADaM) organizes the information needed to reproduce specified analyses.",
+            "In a computational pipeline, a sample sheet, normalized observation table and fitted-model input each solve different problems. The same distinction matters here. A laboratory can report a value and unit, a tabulation can standardize the unit and an analysis record can identify the baseline used to calculate change."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cCollect",
+            "cAD"
+          ]
+        },
+        {
+          "title": "Design collection before the first transfer",
+          "body": [
+            "At design time, CDASH can inform a form’s question text, response choices and mapping. At execution time, an EDC export is one raw input alongside separate laboratory, randomization and imaging transfers. A diagram that begins at raw data shows the path a programmer inspects. Collection design usually happened earlier.",
+            "A question asking whether any adverse event occurred can control whether a repeating event form opens. An answer of no may explain why no event form exists. Treating that answer as a report of an event called NO would inflate counts. Carry the collection context into reconciliation and apply the relevant domain guidance."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cCdash",
+            "cCollect"
+          ]
+        },
+        {
+          "title": "Separate a model from its implementation guide",
+          "body": [
+            "The model defines the types of observations and variables available. An implementation guide (IG) shows how to apply the model to a particular purpose, including domain or dataset specifications, constraints and examples. SDTMIG v3.4 was developed with SDTM v2.0. ADaMIG v1.3 uses ADaM v2.1 and is complemented by separate guidance for occurrence data.",
+            "Record the model, guide, supplements, errata and terminology releases independently. A validator can run a rule set for the wrong edition and produce a convincing report. Ask which specification the check enforces before accepting its result."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cSD",
+            "cIG",
+            "cAD",
+            "cAI"
+          ]
+        },
+        {
+          "title": "Meaning, codes and value-level metadata",
+          "body": [
+            "A Biomedical Concept describes a clinical idea and its properties independently of a particular table. A dataset specialization expresses how that idea can appear in an SDTM implementation. For a neutrophil measurement, identify the specimen, quantity measured, method and unit before choosing the test code. A concentration and a percentage can both mention neutrophils yet represent different parameters.",
+            "Controlled Terminology (CT) specifies values for defined contexts. Value-level metadata can further describe how a column behaves for a particular test. For example, the standard unit and result interpretation for a blood count differ from those for a qualitative assay even when both use a generic findings result column. Record the exact terminology release and the condition under which the metadata apply."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cBC",
+            "cCT",
+            "cCTG"
+          ]
+        },
+        {
+          "title": "Distinguish operational exchange, metadata and nonclinical data",
+          "body": [
+            "The Operational Data Model (ODM) supports exchanging and archiving study data and operational metadata, including the structure of forms and items. Define-XML describes delivered tabular datasets, variables, codelists, origins and derivations. A recipient opening an analysis dataset uses this documentation to understand its content.",
+            "The Standard for Exchange of Nonclinical Data (SEND) applies SDTM principles to specified nonclinical studies. A toxicology study can have test-system and study-design requirements that differ from a human trial. Use the applicable SEND implementation guide when the nonclinical study falls in scope."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cODM",
+            "cDefine",
+            "cSEND"
+          ]
+        },
+        {
+          "title": "Disease guides supply context",
+          "body": [
+            "Therapeutic Area User Guides (TAUGs) illustrate how foundational standards can represent disease-specific observations. Check the guide’s indication, publication date, referenced model and terminology before adapting an example. The colorectal cancer guide is useful for understanding lesion-based data. A leukemia remission analysis needs its own clinical criteria.",
+            "CDISC QRS supplements address named questionnaires, ratings and disease-response instruments. A response record needs enough information to identify the criterion, assessment and evaluator. When two assessors disagree, retaining both opinions lets a prespecified analysis select the appropriate review source."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cTA",
+            "cCRC",
+            "cQRS"
+          ]
+        },
+        {
+          "title": "Follow one result through the whole lifecycle",
+          "body": [
+            "Suppose a vendor reports a neutrophil count of 1,500 cells/µL. In the tabulation, retain the received value and unit, then convert to 1.5 × 10⁹/L. In ADLB, a baseline of 2.0 × 10⁹/L gives a change of −0.5 × 10⁹/L and a percentage change of −25%. The visit-selection rule decides whether this row enters the planned summary.",
+            "The statistic combines selected records with a named population and arm. A table states the sample size, unit and summary method. A reviewer can use the metadata and source keys to locate the laboratory record, the separate baseline record and the selection rule. The transport file carries the values. The surrounding package explains how to interpret them."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cBDS",
+            "cDefine",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "Identify the authority behind a statement",
+          "body": [
+            "The FDA Data Standards Catalog identifies supported standards and applicable requirement periods. Read the relevant center, application and study type, the study start date and the dates attached to the exact standard. The Study Data Technical Conformance Guide supplies technical recommendations. A publication date on a CDISC page alone cannot establish regulatory applicability.",
+            "In this course, CDISC labels identify standards and published guidance. FDA labels identify agency context. Practice describes a common workflow, Study describes a LUMEN-301 decision, Teaching identifies a worked simplification and Concept explains the underlying reasoning. Use the references to distinguish a formal requirement from an example."
+          ],
+          "kind": "FDA",
+          "refs": [
+            "cCatalog",
+            "cReq",
+            "cTCG"
+          ]
+        }
+      ],
+      "exercise": "Trace a laboratory result through the lifecycle diagram. For each stage, name the owner, the input, the output and one possible loss of information. Verify that you can still recover the original unit and the baseline contributor from the analysis end.",
+      "takeaway": "Collection design, observation structure, analysis rules and submission format are independent decisions. Record their versions and connect them through traceable identifiers.",
+      "python": "# Follow a corrected result to the baseline record\nimport pandas as pd\n\nraw = pd.read_csv(\"data/raw/RAWLAB.csv\", dtype={\"RESULT\": \"string\"})\nlb = pd.read_csv(\"data/sdtm/LB.csv\")\nad = pd.read_csv(\"data/adam/ADLB.csv\")\nsid = \"LUMEN-301-001\"\nrevisions = raw.loc[(raw.ID == sid) & (raw.ACCESSION == \"S001-03\")\n                    & (raw.ANALYTE == \"ANC\")].sort_values(\"REV\")\nprint(revisions[[\"ROWID\", \"REV\", \"RESULT\", \"UNIT\"]])\n\ntab = lb.loc[(lb.USUBJID == sid) & (lb.LBREFID == \"S001-03\")\n             & (lb.LBTESTCD == \"NEUT\")].iloc[0]\nrow = ad.loc[(ad.USUBJID == sid) & (ad.SRCDOM == \"LB\")\n             & (ad.SRCSEQ == tab.LBSEQ)].iloc[0]\nassert float(revisions.iloc[-1].RESULT) / 1000 == tab.LBSTRESN == row.AVAL\nprint(row[[\"PARAMCD\", \"AVAL\", \"ABLFL\", \"BASE\", \"SRCSEQ\"]])",
+      "r": "# Cross-check the laboratory source pointer\nlb <- read.csv(\"data/sdtm/LB.csv\")\nad <- read.csv(\"data/adam/ADLB.csv\")\nx <- subset(lb, LBREFID == \"S001-03\" & LBTESTCD == \"NEUT\")\ny <- subset(ad, USUBJID == x$USUBJID & SRCSEQ == x$LBSEQ)\nstopifnot(x$LBSTRESN == y$AVAL)\nprint(y[c(\"PARAMCD\", \"AVAL\", \"ABLFL\", \"BASE\", \"SRCSEQ\")])"
+    },
+    {
+      "id": 3,
+      "title": "SDTM fundamentals",
+      "summary": "Start with the sentence “one row represents …” and make it precise enough to test. You can predict most mapping, join and duplicate errors by finishing that sentence before touching the data.",
+      "objectives": [
+        "Identify observation classes, variable roles and the intended grain of a domain.",
+        "Apply Required, Expected and Permissible designations to real missing-data scenarios.",
+        "Compute study day, preserve partial dates and choose a defensible link between records."
+      ],
+      "sections": [
+        {
+          "title": "A domain groups observations with a shared topic",
+          "body": [
+            "A domain is a logical group of related observations with a common topic. A dataset is a physical representation of records. Most small examples place each domain in one dataset, but a split domain can occupy several files. Read the metadata for the grain, keys and split criteria before assuming that one filename contains the entire subject history.",
+            "For laboratory data, one participant can contribute many tests at one visit and several results for the same test. Specimen, collection time, replicate, method or lab may distinguish those rows. `USUBJID` plus `VISITNUM` rarely identifies the observation. An assigned `LBSEQ` can make records unique while masking an unreviewed duplicate in the source."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cSD",
+            "cIG",
+            "cPrior"
+          ]
+        },
+        {
+          "title": "Classify an observation by what happened",
+          "body": [
+            "The three general observation classes are Interventions, Events and Findings. An intervention describes something administered or performed, such as a concomitant medication. An event describes an occurrence, such as a reported fever. A finding describes a test, measurement or assessment, such as a temperature. Findings About provides a findings pattern for a characteristic of another observation.",
+            "One clinical episode can produce an event, several temperatures and a treatment. Classify the reported event in AE, measured temperatures in VS and a concomitant medication in CM. Link related records when the study captured that relationship. A shared date alone cannot establish that the medication treated the event."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cSD",
+            "cIG",
+            "cLab"
+          ]
+        },
+        {
+          "title": "Recognize structures outside the three classes",
+          "body": [
+            "Special-purpose domains handle information with its own structure, including demographics in DM, subject elements in SE and subject visits in SV. Trial design datasets describe the plan, such as Trial Arms (TA) and Trial Visits (TV). These include study-level records that do not belong to any individual participant.",
+            "Relationship datasets help represent associations that ordinary keys cannot describe adequately. RELREC groups connected records. Supplemental qualifier datasets carry eligible non-standard attributes of parent observations. Before making a new dataset, identify what information the relationship adds and whether an existing standard identifier already expresses it."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cSD",
+            "cIG",
+            "cPrior"
+          ]
+        },
+        {
+          "title": "Read a row in four passes",
+          "body": [
+            "Identifiers locate the study, domain, participant and record. `STUDYID`, `DOMAIN`, `USUBJID` and `AESEQ` are examples. The topic says what the observation is about, such as `AETERM`. Timing variables, including `AESTDTC` and `AEENDTC`, locate it in time. Qualifiers add meaning, such as severity in `AESEV` or seriousness in `AESER`.",
+            "Generic metadata use `--` as a placeholder for the domain prefix. The pattern `--TESTCD` becomes `LBTESTCD` or `VSTESTCD` in applicable findings datasets. Common identifiers and special-purpose fields have their own names. Constructing a plausible prefix and suffix does not establish that the variable is allowed. Check the model, guide and domain assumptions."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cSD",
+            "cIG",
+            "cTime"
+          ]
+        },
+        {
+          "title": "Core controls inclusion and nullability",
+          "body": [
+            "A Required variable must appear and have a value on every record. An Expected variable must appear even when some values are null. If the study did not include that expected item, retain the null column and document the reason in Define-XML. Populating it with invented values would destroy the meaning of missingness.",
+            "A Permissible variable is conditional on relevance. Under the guide’s inclusion rules, when the study includes the data item, represent it in its applicable variable even if the collected values are all null, and document that circumstance. When the study does not include the item, omit the unused permissible column. Check restrictions and domain-specific assumptions. Core is evaluated for a particular variable in a particular domain and edition."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cIG",
+            "cPrior"
+          ]
+        },
+        {
+          "title": "Keep precision when standardizing dates",
+          "body": [
+            "SDTM date and time strings use ISO 8601 conventions. `2025-04-16` identifies a day, `2025-04` identifies a month and `2025` identifies a year. A complete timestamp can preserve time and an offset when collected. A missing day carries information about uncertainty. Replacing the month with its first day silently changes the observation.",
+            "Distinguish the date of a specimen collection, the date a result was issued and the date a site entered the value. Choose the field appropriate to the target. For timestamps near midnight, agree which calendar date governs the study before deriving days. Avoid browser conversions that silently move an observation into the previous day."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cTime",
+            "cPrior",
+            "cIG"
+          ]
+        },
+        {
+          "title": "Compute study day without a day zero",
+          "body": [
+            "Let `d` be the difference in calendar days between the observation date and the date portion of `DM.RFSTDTC`. For an observation on or after the reference, study day is `d + 1`. For an earlier observation, use `d`. With 10 March as the reference, 9, 10 and 11 March map to days −1, 1 and 2. Leave study day missing if either day is unresolved.",
+            "The elapsed time from 9 to 11 March is two days. The difference between the study-day labels is three. Compute durations from dates, then apply the endpoint’s inclusive or exclusive counting convention. The reference start can differ across studies and an analysis may choose a separate origin such as randomization."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cPrior",
+            "cTime",
+            "cDates"
+          ]
+        },
+        {
+          "title": "Separate received values, standard results and terminology",
+          "body": [
+            "In a findings domain, `--ORRES` retains the received result, `--STRESC` holds the standardized character representation and `--STRESN` holds a numeric result when appropriate. A report of less than 0.1 establishes an upper bound. The precise value remains unknown. Preserve the inequality in the character representation. Any replacement for quantitative analysis needs a separate justified rule.",
+            "Find the codelist linked to the field, then distinguish a submission value from its preferred display name and concept identifier. Check the dated release. A sponsor can extend an extensible list when an existing term is unsuitable, with governance and metadata. For a fixed list, resolve the mapping or request an appropriate change through the standards process."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cIG",
+            "cCT",
+            "cCTG"
+          ]
+        },
+        {
+          "title": "Link the parent at the right grain",
+          "body": [
+            "For an eligible extra attribute of AE sequence 7, a SUPPAE record can identify the parent through `RDOMAIN = AE`, the subject identifiers, `IDVAR = AESEQ` and character `IDVARVAL = \"7\"`. `QNAM` identifies the attribute and `QVAL` stores its text value. Test that the link resolves to exactly the intended parent. Follow domain rules for a single-record parent such as DM.",
+            "For an explicit association between an event and two medication records, RELREC can place each identified record into the same relationship group through `RELID`. Check the study, subject and domain-specific identifiers. Reconstruct the relationship and count its members before joining. Temporal overlap is only a hypothesis when the relationship was never recorded."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cPrior",
+            "cIG"
+          ]
+        }
+      ],
+      "exercise": "Choose one findings row and one event row. Identify the topic, identifier, timing and qualifier fields. Write the smallest defensible key for each and calculate one study day. If the source provides only a month, explain which calculations must remain unresolved.",
+      "takeaway": "A sequence number locates a record. A clinical key explains why that record exists. Validate both, and keep uncertainty visible.",
+      "python": "# Validate AE study day while retaining partial dates\nimport pandas as pd\n\nae = pd.read_csv(\"data/sdtm/AE.csv\")\ndm = pd.read_csv(\"data/sdtm/DM.csv\")\nkeys = [\"STUDYID\", \"USUBJID\"]\nx = ae.merge(dm[keys + [\"RFSTDTC\"]], on=keys, validate=\"many_to_one\")\nfull = x.AESTDTC.str.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", na=False)\nonset = pd.to_datetime(x.AESTDTC.where(full), format=\"%Y-%m-%d\")\ndelta = (onset - pd.to_datetime(x.RFSTDTC)).dt.days\ncomputed = delta + delta.ge(0).astype(int)\n\nassert not computed.eq(0).any()\npd.testing.assert_series_equal(computed, x.AESTDY, check_names=False,\n                               check_dtype=False)\nprint(x.loc[~full, [\"USUBJID\", \"AESTDTC\", \"AESTDY\"]])",
+      "r": "# Only complete dates support a study-day calculation\nae <- read.csv(\"data/sdtm/AE.csv\")\ndm <- read.csv(\"data/sdtm/DM.csv\")\nx <- merge(ae, dm[c(\"USUBJID\", \"RFSTDTC\")], by = \"USUBJID\")\nonset <- as.Date(x$AESTDTC, format = \"%Y-%m-%d\")\ndelta <- as.numeric(onset - as.Date(x$RFSTDTC))\nday <- delta + (delta >= 0)\nstopifnot(isTRUE(all.equal(day, x$AESTDY)))\nprint(subset(x, is.na(onset), c(USUBJID, AESTDTC, AESTDY)))"
+    },
+    {
+      "id": 4,
+      "title": "SDTM domains in clinical context",
+      "summary": "Read related domains together. The plan, the participant’s actual path, the collected observations and the analysis question determine which joins make sense.",
+      "objectives": [
+        "Choose among the requested domains using the clinical meaning of the source.",
+        "Distinguish the planned study schedule from the subject’s actual path.",
+        "Check the observation, timing and join assumptions that will affect an ADaM derivation."
+      ],
+      "sections": [
+        {
+          "title": "Start with the design and trace one participant",
+          "body": [
+            "Trial Summary (TS) stores individual study-level characteristics as parameter records. Trial Inclusion/Exclusion Criteria (TI) describes protocol criteria, including version context where applicable. Trial Elements (TE) defines building blocks, including the rules for entering and leaving them. Trial Arms (TA) arranges elements in planned order by arm. Trial Visits (TV) describes the intended visits.",
+            "Demographics (DM) anchors participant-level identification and reference dates. Subject Elements (SE) describes the actual progression through elements. Subject Visits (SV) in SDTMIG v3.4 can cover planned and actual visits, including missed visits. Distinguish a missed planned visit from an unscheduled one. A participant can change treatment without changing the originally assigned arm."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cIG",
+            "cPrior"
+          ]
+        },
+        {
+          "title": "Reconcile exposure from collection to dose",
+          "body": [
+            "Exposure as Collected (EC) can represent administration information in the form received, including a count of tablets and an interruption. Exposure (EX) describes protocol-specified study treatment in standardized dosing terms. A record transformation can split or combine intervals. Preserve the calculation and original references when the grains differ.",
+            "For an illustrative strength of 25 mg per tablet, two tablets taken correspond to 50 mg. A dispensed bottle does not demonstrate intake. A documented missed dose and an absent log are different evidence. Compare cumulative quantities, first and last positive-dose dates and regimen changes. Keep a valid zero distinct from an unknown amount when reconciling EC and EX."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cIG",
+            "cPrior",
+            "cCollect"
+          ]
+        },
+        {
+          "title": "Separate history, new events and treatments",
+          "body": [
+            "Medical History (MH) provides relevant pre-study conditions. Adverse Events (AE) captures events within the protocol’s collection scope, including possible worsening of pre-existing conditions. Concomitant Medications (CM) describes prior or concurrent non-study therapies in scope. Classification depends on clinical meaning and the collection period. Start date alone cannot resolve every case.",
+            "If chronic fatigue predates randomization and worsens during therapy, examine the reported event, baseline condition and any linked severity changes. Preserve the investigator’s account and coding. A later episode with the same coded term may be a recurrence. Joining every CM record to every AE for the participant can turn two events and three medications into six artificial pairings."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cIG",
+            "cPrior",
+            "cE2"
+          ]
+        },
+        {
+          "title": "Read findings by test, method and time",
+          "body": [
+            "Laboratory Test Results (LB) can hold blood counts with original and standardized units and reference ranges. Vital Signs (VS) captures assessments such as weight or blood pressure. ECG Test Results (EG) can represent intervals or interpretations with appropriate context. Physical Examination (PE) can capture assessed body systems and examination findings.",
+            "Two blood pressure readings taken in different positions can be clinically distinct. Three electrocardiogram replicates can be intentional. An unperformed examination needs the applicable status representation. Check units, test identity, position, method, specimen and time point before selecting a record for ADLB or ADVS. Establish who defines any averaging rule and where it is documented."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cLab",
+            "cIG",
+            "cPrior"
+          ]
+        },
+        {
+          "title": "Disposition and death carry different evidence",
+          "body": [
+            "Disposition (DS) records protocol milestones and disposition events such as randomization or cessation of treatment. Death Details (DD) can contain findings about death, including its cause. Demographics can supply a death date, and a fatal AE can carry its own outcome and end date. The meaning and timing of these fields can differ.",
+            "Compare a death reported by a site with survival follow-up, event outcomes and disposition. A treatment stop two weeks earlier is compatible with death during follow-up. A documented living contact afterward demands review. Check whether a later timestamp is the report entry date. Document the source of the reconciled date before using it in overall survival."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cIG",
+            "cPrior",
+            "cTCG"
+          ]
+        },
+        {
+          "title": "Use the right structure for additional detail",
+          "body": [
+            "Findings About (FA) describes a finding on an identified object such as an event or intervention. It can preserve the timing of repeated assessments of a characteristic. `FAOBJ` identifies what was assessed and `FATESTCD` identifies the test or question. Ensure that link identifiers distinguish repeated occurrences of the same object.",
+            "An eligible extra attribute at the existing parent grain may belong in a SUPP-- dataset. A measured series with its own timing can require a findings structure. RELREC describes an association among already represented records. First check for a standard variable or domain. Storing all three situations in a single text field makes the underlying observations hard to reconstruct."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cPrior",
+            "cIG",
+            "cTime"
+          ]
+        },
+        {
+          "title": "From lesion identity to a response assessment",
+          "body": [
+            "For solid tumors, Tumor Identification (TU) describes individual lesions and their classification. Tumor Results (TR) carries repeated measurements or assessments. A lesion identifier such as `TULNKID` can connect to `TRLNKID` within the appropriate subject and evaluator context. Check that each measurement traces to the intended lesion, including newly identified ones.",
+            "Disease Response and Clinical Classification (RS) can store an assessment under a named criterion and review source. Many TR rows may inform one response. Non-target disease and new lesions can change that assessment even when measured target lesions shrink. Keep investigator and central-reader evaluations separate. In acute myeloid leukemia, response can be represented in RS without inventing a set of solid-tumor lesions."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cCRC",
+            "cQRS",
+            "cRECIST"
+          ]
+        },
+        {
+          "title": "Route molecular and cell data deliberately",
+          "body": [
+            "Genomics Findings (GF) can capture a qualifying molecular result with the gene, tested property, method and specimen. Cell Phenotype Findings (CP) can represent characterizations of cell populations. A routine count, a classified cell phenotype and a genomic alteration can all come from one tube yet need different domain structures.",
+            "Use specimen identity and collection time to relate results. A specimen identifier shared across assays is a link to the material. It cannot replace the test identifier or distinguish different reads of a corrected assay. Check whether the downstream analysis needs one baseline status, a longitudinal series or both."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGF",
+            "cLab",
+            "cVariant"
+          ]
+        }
+      ],
+      "exercise": "Use the domain explorer to compare one pair from each group. Try TA with SE, EC with EX, AE with FA, DM with DD, and TU with TR. For each pair, state the cardinality you expect, the additional identifiers you need and one check that would reveal a wrong match.",
+      "takeaway": "Choose the domain from the meaning and grain of the observation. Verify relationships before translating them into joins.",
+      "python": "# Check a clinical one-to-zero-or-one relationship\nimport pandas as pd\n\nec = pd.read_csv(\"data/sdtm/EC.csv\")\nex = pd.read_csv(\"data/sdtm/EX.csv\").rename(columns={\"EXLNKID\": \"ECLNKID\"})\nkeys = [\"STUDYID\", \"USUBJID\", \"ECLNKID\"]\nx = ec.merge(ex[keys + [\"EXDOSE\"]], on=keys, how=\"outer\",\n             validate=\"one_to_one\", indicator=True)\nheld = x.ECOCCUR.eq(\"N\")\nassert x[\"_merge\"].eq(\"left_only\").equals(held)\nassert not x[\"_merge\"].eq(\"right_only\").any()\nassert x.loc[~held, \"ECDOSE\"].eq(x.loc[~held, \"EXDOSE\"]).all()\nprint(pd.crosstab(x.ECOCCUR, x[\"_merge\"]))\nprint(x.loc[held, [\"USUBJID\", \"ECSTDTC\", \"ECENDTC\"]].head())",
+      "r": "# Positive doses should match EX, documented holds should not\nlibrary(dplyr)\nec <- read.csv(\"data/sdtm/EC.csv\")\nex <- read.csv(\"data/sdtm/EX.csv\")\nx <- left_join(ec, ex, by = join_by(USUBJID, ECLNKID == EXLNKID),\n               relationship = \"one-to-one\")\nstopifnot(all((x$ECOCCUR == \"N\") == is.na(x$EXDOSE)))\nprint(count(x, ECOCCUR, matched = !is.na(EXDOSE)))"
+    },
+    {
+      "id": 5,
+      "title": "ADaM fundamentals",
+      "summary": "Design a dataset by starting at the planned result and walking backward. Each decision about population, treatment, time and missingness should be visible before the statistical model runs.",
+      "objectives": [
+        "Define an estimand and connect it to a reproducible analysis specification.",
+        "Choose ADSL, BDS or OCCDS from the unit of analysis.",
+        "Represent eligibility, derivation choices, imputation and traceability so a second analyst can reproduce them."
+      ],
+      "sections": [
+        {
+          "title": "Name the treatment effect before choosing a model",
+          "body": [
+            "An estimand describes the treatment effect of interest. State the treatment conditions, target population, variable or endpoint, strategy for each relevant intercurrent event and population-level summary. An estimator is the method used to estimate that target. An estimate is the number calculated from the observed sample.",
+            "Take adults with newly diagnosed acute myeloid leukemia assigned to experimental or control care. One possible target compares survival probabilities 12 months after randomization, following patients through subsequent treatment. A second target compares the probabilities of relapse or death after remission in observed responders. Entry to the latter group depends on a post-randomization outcome, which changes the interpretation of the contrast."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cEstim",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Intercurrent events can change the question",
+          "body": [
+            "An intercurrent event occurs after treatment initiation and affects how an outcome can be interpreted or whether it exists. For new anticancer therapy, a treatment-policy strategy uses subsequent outcomes. A hypothetical strategy targets a specified scenario without that therapy and requires assumptions about unobserved outcomes. Simply censoring at the switch rarely establishes those assumptions.",
+            "A composite strategy can include the event itself in the endpoint. A while-on-treatment strategy focuses on outcomes before the event. A principal-stratum strategy targets people defined by how the event would occur under the treatment conditions being compared. Observing who actually switched reveals only one treatment history. Failure to collect a follow-up visit is a missing-data problem and may require its own solution."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cEstim",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Choose a structure from the analysis unit",
+          "body": [
+            "The Subject-Level Analysis Dataset (ADSL) contains one record per participant and carries analysis populations, treatment and subject attributes. Basic Data Structure (BDS) organizes one or more records per subject and analysis parameter, often with analysis time points. Occurrence Data Structure (OCCDS) supports analyses of occurrences such as adverse events and medication episodes.",
+            "Time-to-event data can be represented using BDS conventions. `ADTTE` is a common dataset name for those parameters. `ADLB`, `ADVS` and `ADRS` often use BDS. `ADAE` and `ADCM` commonly use OCCDS. The guide standardizes ADSL and the structures. Other familiar dataset names communicate intent, while the specification determines the actual structure and record grain."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cAI",
+            "cOC",
+            "cTTE"
+          ]
+        },
+        {
+          "title": "Make a record analysis-ready",
+          "body": [
+            "Start with a proposed table of change from baseline by analysis visit. An analyst should be able to select a parameter, population and visit, apply the documented selection flag, group by treatment and summarize `CHG`. The algorithm choosing the baseline and resolving competing visits belongs in the documented derivation pipeline.",
+            "Record the dataset key, parameter definition, units, origin, analysis population, required flags and derivation order. If the same `AVAL` column holds a concentration for one parameter and a count for another, define the value-level metadata. A generic label such as analysis value cannot explain both units and algorithms."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cAD",
+            "cTrace",
+            "cBDS"
+          ]
+        },
+        {
+          "title": "Distinguish population membership and treatment grouping",
+          "body": [
+            "An intention-to-treat principle preserves randomized assignment for efficacy. A full analysis set can have explicitly justified exclusions. A per-protocol set applies prespecified adherence and deviation criteria. A safety set often includes participants who received a qualifying dose. The SAP must define each rule and the grouping treatment.",
+            "Membership and grouping are independent. A participant assigned experimental treatment who received control can contribute to the experimental group for efficacy and the control group for safety. Propagate the appropriate flags from ADSL and reconcile counts at subject level. Restricting to adherent participants can change prognostic balance."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cE9",
+            "cAS",
+            "cAI"
+          ]
+        },
+        {
+          "title": "Define a baseline and an analysis visit",
+          "body": [
+            "A common baseline rule selects the last usable value before first treatment, allowing a same-day result only with adequate pre-dose evidence. Other questions use a mean of repeated screening measurements. State the time anchor, measurement context, record eligibility, tie break and fallback if no candidate exists. If the baseline is an average, document all contributing observations.",
+            "The collected visit describes operational context. An analysis visit is assigned by an analysis rule, often a window around a target day. Store the actual date and analysis day alongside the assigned visit. When two records compete, use a predeclared ranking and retain the losing candidates for review. A flag such as `ANL01FL` identifies the records selected for a specified use."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cBDS",
+            "cAI",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Manage partial dates and derived parameters",
+          "body": [
+            "Separate an unknown date component from an absent outcome. For a month-only adverse event date, a prespecified rule might infer the earliest possible day, use treatment start when it falls inside that month or leave the analysis date missing. Keep the reported date and appropriate imputation flags. Check that an inferred onset cannot follow a known end.",
+            "Deriving a new parameter can change the observation grain. A worst post-baseline toxicity grade summarizes many eligible measurements in one interval. Its source is the winning observation plus the selection set and ranking rule. Retain the original parameter and sufficient metadata to reconstruct the derived one. A failure to measure is different from a measured grade of zero."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cAI",
+            "cE9",
+            "cEstim"
+          ]
+        },
+        {
+          "title": "Censoring encodes the edge of observation",
+          "body": [
+            "For right-censored survival data, the event is unobserved beyond a documented time. An observed death contributes an event, while an alive contact can justify follow-up through that date. A disease-free assessment and a vital-status contact carry different evidence. A telephone confirmation of life may extend overall survival follow-up without supporting an extra month of remission.",
+            "Kaplan–Meier estimation depends on assumptions about why follow-up stops. If patients with deteriorating disease disappear from observation more often, censoring may be informative. List the censor reasons and times by arm. Changing the coding from 1 to another positive number describes a different reason but does not by itself correct informative censoring."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cTTE",
+            "cEstim",
+            "cKM"
+          ]
+        },
+        {
+          "title": "Trace the result in both directions",
+          "body": [
+            "Metadata traceability explains a method. Record-level traceability identifies the contributing data. To reproduce a change score, locate the current result, baseline result, standard units and exact selection algorithm. To reproduce a model result, add the analysis set, exclusions, contrast, estimator, tie method, missing-data handling and software context.",
+            "A sensitivity analysis challenges assumptions while targeting the same estimand. A supplementary analysis can target a different clinical question. Replacing all randomized participants with actual responders or redefining an event often changes the target. State the change before interpreting any difference in estimates."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cTrace",
+            "cEstim",
+            "cE3"
+          ]
+        }
+      ],
+      "exercise": "Write the specification for change in neutrophil count at day 29. Define the population, exposure anchor, units, baseline eligibility, visit window, tie break and missing-baseline behavior. A second analyst should be able to identify the exact two input records and explain why adjacent measurements do not enter the result.",
+      "takeaway": "Analysis-ready data expose the clinical and statistical choices that define a result. A reproducible program still needs a well-defined target.",
+      "python": "# Audit randomized and treated denominators separately\nimport pandas as pd\n\na = pd.read_csv(\"data/adam/ADSL.csv\")\nassert a.USUBJID.notna().all() and a.USUBJID.is_unique\nitt = a.loc[a.ITTFL.eq(\"Y\")]\nsafety = a.loc[a.SAFFL.eq(\"Y\")]\nassert safety.TRT01A.notna().all()\n\nprint(\"Planned treatment among randomized participants\")\nprint(itt.groupby(\"TRT01P\").size())\nprint(\"Actual treatment among treated participants\")\nprint(safety.groupby(\"TRT01A\").size())\nprint(pd.crosstab(itt.TRT01P, itt.TRT01A.fillna(\"No dose\")))",
+      "r": "# A missing actual arm must remain visible\na <- read.csv(\"data/adam/ADSL.csv\", na.strings = \"\")\nstopifnot(!anyDuplicated(a$USUBJID))\nprint(table(a$TRT01P[a$ITTFL == \"Y\"]))\nprint(table(a$TRT01A[a$SAFFL == \"Y\"]))\nprint(with(subset(a, ITTFL == \"Y\"), table(TRT01P, TRT01A, useNA = \"ifany\")))"
+    },
+    {
+      "id": 6,
+      "title": "Eight ADaM datasets, one participant",
+      "summary": "Use participant `LUMEN-301-001` at the default settings to connect subject attributes, repeated measurements, event episodes and survival times. Each number below has a source and a reason for its inclusion.",
+      "objectives": [
+        "Interpret important analysis variables and their units at the right record grain.",
+        "Explain how the eight datasets differ in sources, derivations and intended use.",
+        "Reconstruct a reported value and identify what a single source pointer leaves out."
+      ],
+      "sections": [
+        {
+          "title": "ADSL anchors the analysis populations",
+          "body": [
+            "`STUDYID` identifies the study and `USUBJID` the participant. Start with DM, join the DS randomization milestone, summarize positive-dose EX records and add eligible molecular results from GF. The LUMEN-301 rules set `ITTFL` to Y for documented randomization and `SAFFL` to Y for positive exposure. Both flags belong to the subject.",
+            "`TRT01P` and `TRT01A` refer to planned and actual treatment in period 01. `TRTSDT` and `TRTEDT` are first and last treatment dates in this analysis. Participant 001 was assigned experimental treatment on 1 January 2025, started it on 2 January and last received it on 26 February. Check uniqueness before joining ADSL back to occurrences. An accidental second ADSL row can duplicate every result."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cAS",
+            "cAI",
+            "cE9"
+          ]
+        },
+        {
+          "title": "ADAE retains the occurrence history",
+          "body": [
+            "Each teaching row preserves an AE segment, its reported term, coded category and `AESEQ`. Use the original start string `AESTDTC`, an analysis start date `ASTDT` and `ASTDTF` when an onset component was imputed. Compare the onset and any documented worsening with exposure dates before setting the treatment-emergent flag `TRTEMFL`.",
+            "Participant 001 has two separate records of a queasy sensation. Each qualifies within the default risk window. An occurrence listing shows both rows. A participant incidence table adds one person to the corresponding term. Compare the unique subject list with the arm’s safety denominator even when there are no qualifying events."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cOC",
+            "cE2",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "ADLB connects two laboratory records",
+          "body": [
+            "An ADLB parameter identifies the measured quantity and units. `PARAMCD` is the short code and `PARAM` is the descriptive label. A numeric result enters `AVAL`. The course carries the standardized neutrophil count from `LBSTRESN`. For participant 001, the selected pre-dose value is 1.32 × 10⁹/L and the day 8 value is 0.37 × 10⁹/L.",
+            "`ABLFL` identifies the baseline record. `BASE` carries that value to the analysis row. `CHG = AVAL − BASE` gives −0.95 × 10⁹/L. `PCHG = 100 × CHG / BASE` gives about −71.97%. Group by subject, parameter and applicable baseline definition. Check that a missing measurement leaves change missing and a zero baseline leaves percentage change undefined."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cAI",
+            "cBDS",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "ADVS separates actual dates from nominal visits",
+          "body": [
+            "ADVS uses vital sign results in a BDS pattern. `ADT` is the analysis date and `ADY` counts analysis days relative to the chosen reference. `AVISIT` labels the analysis visit and `AVISITN` supplies its numeric order. The course stores complete analysis dates as numeric days since 1 January 1960 and can display calendar equivalents.",
+            "Participant 001 weighs 84 kg at baseline and 82.3 kg on 9 January. The change is −1.7 kg, about −2.02%. Calculate on unrounded values. `ANL01FL` identifies selected rows for the stated analysis. Check whether any duplicate, missing position, changed unit or out-of-window observation should affect selection for a given vital sign."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cAI",
+            "cBDS"
+          ]
+        },
+        {
+          "title": "ADEX quantifies exposure without double counting",
+          "body": [
+            "Here ADEX uses a BDS parameter, `EXDAYS`, for the inclusive duration of each positive-dose EX interval. For participant 001 the intervals last 9, 16 and 28 days, totaling 53 exposed days. The first-to-last span is 56 calendar days. The gap from 11 through 13 January accounts for the three-day difference.",
+            "An exposure summary can ask for calendar span, distinct treated days, total administered quantity or relative dose intensity. Define which measure the table needs. Merge overlapping intervals before counting distinct days. Summing dose quantities instead requires the applicable frequency, unit, adherence evidence and regimen. Other studies can organize exposure analyses differently."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cBDS",
+            "cAI"
+          ]
+        },
+        {
+          "title": "ADCM identifies prior and concurrent treatment",
+          "body": [
+            "Each ADCM row represents a medication episode from CM, with analysis start and end dates and flags for timing relative to study treatment. Participant 001 began supportive medicine on 30 December and continued until 26 January. It started before the first study dose and overlapped exposure, so prior and concurrent can both be true.",
+            "A later anticancer regimen begins on 18 September, after the 10 September relapse. It can matter for follow-up after relapse. It cannot erase the earlier observed relapse. Check category and timing before using CM as a source for a subsequent-therapy censor rule. With an unknown stop date, record what the observed interval actually establishes."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cOC",
+            "cEstim"
+          ]
+        },
+        {
+          "title": "ADRS separates an assessment from a response endpoint",
+          "body": [
+            "The `OVRLRESP` parameter carries adjudicated RS labels in `AVALC`, the character analysis value. Participant 001 first has remission with partial hematologic recovery (`CRh`) on 29 January, then complete remission (`CR`) on 26 February. The separate `RESP` and `CR` parameters summarize whether the applicable criterion was met by trial day 60.",
+            "A criterion met at two visits still contributes one responder. Preserve the first qualifying date and the assessments that established it. A negative summary due to missing assessment can have a different evidentiary basis from documented disease persistence. Keep the underlying rows and the rule for handling missingness."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cAI",
+            "cQRS",
+            "cELN"
+          ]
+        },
+        {
+          "title": "ADTTE selects an origin and an outcome",
+          "body": [
+            "`STARTDT` is the origin, `ADT` the chosen event or censor date, `AVAL` the elapsed analysis value in the declared units and `EVNTDESC` the outcome description. Here `CNSR = 0` means an event and `CNSR = 1` means right censoring. The binary convention in this example can be expanded with positive censor-reason codes in other implementations.",
+            "At the default cutoff, participant 001’s death ends overall survival at 401 inclusive days. The earlier relapse ends event-free survival at 253 days, relapse-free survival at 225 days and duration of response at 197 days. Recalculate from randomization, first qualifying remission or first strict CR as appropriate. The shorter duration comes from a later origin."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cTTE",
+            "cELN",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Source pointers are part of the evidence",
+          "body": [
+            "`SRCDOM` identifies a source domain or dataset, `SRCVAR` identifies the source variable and `SRCSEQ` identifies the source sequence when that sequence exists. Use the study and subject keys as well. A DM death date can be unambiguous with no sequence, whereas a laboratory source needs the correct `LBSEQ`.",
+            "For day 8 change in participant 001, the current result traces to LB sequence 7. The baseline comes from sequence 5 under the default rule. A single pointer to sequence 7 cannot express the alternate baseline candidates, conversion algorithm or tie break. Define those in metadata and maintain the contributor links needed for review."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cTrace",
+            "cBDS",
+            "cTTE"
+          ]
+        }
+      ],
+      "exercise": "Choose participant 001 and compare ADLB with ADEX and ADTTE. Reproduce −0.95 × 10⁹/L, 53 exposed days and 401 survival days under the defaults. For each, name the source rows, time anchor and operation. Explain why using a single generic date-difference function without an endpoint rule would fail.",
+      "takeaway": "Dataset names suggest where to look. The grain, flags, parameter metadata and source observations explain how the result was made.",
+      "python": "# Find days on treatment, allowing for gaps\nimport pandas as pd\n\nadex = pd.read_csv(\"data/adam/ADEX.csv\")\ns = adex.loc[adex.USUBJID.eq(\"LUMEN-301-001\")].sort_values(\"ADT\")\nassert s.AVAL.eq(s.AENDT - s.ADT + 1).all()\n# Count only the part of each interval not covered by an earlier interval\nprevious_end = s.AENDT.cummax().shift()\nfirst_new = pd.concat([s.ADT, previous_end + 1], axis=1).max(axis=1)\ndays = (s.AENDT - first_new + 1).clip(lower=0).sum()\nspan = s.AENDT.max() - s.ADT.min() + 1\n\nprint(s[[\"ADT\", \"AENDT\", \"AVAL\", \"SRCSEQ\"]])\nprint(\"Exposed\", int(days), \"Span\", span, \"Unexposed\", int(span - days))",
+      "r": "# Check one person by enumerating distinct treatment days\nx <- read.csv(\"data/adam/ADEX.csv\")\nx <- subset(x, USUBJID == \"LUMEN-301-001\")\ndays <- unique(unlist(Map(seq.int, x$ADT, x$AENDT)))\nspan <- max(days) - min(days) + 1\nprint(c(exposed = length(days), span = span, unexposed = span - length(days)))"
+    },
+    {
+      "id": 7,
+      "title": "A randomized acute myeloid leukemia trial",
+      "summary": "Read LUMEN-301 as a clinical programmer. The fictional trial uses synthetic histories to expose decisions that change analysis records. Its results cannot establish a drug’s efficacy.",
+      "objectives": [
+        "Reconstruct the exposure and disease history of one participant from independent sources.",
+        "Apply the selected European LeukemiaNet response categories and explain the induction landmark.",
+        "Keep the solid-tumor RECIST example separate from the leukemia endpoints."
+      ],
+      "sections": [
+        {
+          "title": "Read the study design and two calendars",
+          "body": [
+            "LUMEN-301 is a simulated parallel, randomized Phase III trial of 120 adults with acute myeloid leukemia (AML). A deterministic allocation schedule balances experimental and control arms in blocks of four. It represents a randomized design for teaching. Both arms have background care and a fictional study component. Deliberately constructed events make this unsuitable for treatment decisions or power calculations.",
+            "Participants enter between 1 January and 30 April 2025. Trial day 1 is randomization. For a starter, the next day is the first dose and the reference for dose-based study and analysis days. Someone randomized on 1 January and dosed on 2 January has trial day 29 and dose day 28 on 29 January. Untreated participants have no dose day."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cE9",
+            "cELN"
+          ]
+        },
+        {
+          "title": "Build the baseline profile without leaking future information",
+          "body": [
+            "The EDC extract supplies age, sex, disease history, marrow blast percentage and a cytogenetic category. The trial uses `SC` for selected subject characteristics. The molecular vendor reports a targeted FLT3 internal tandem duplication (ITD) result and a separate NPM1 exon 12 result. The course keeps unresolved results in an unknown category.",
+            "Cytogenetic risk describes the supplied chromosome-based category. A complete integrated European LeukemiaNet (ELN) genetic risk assignment would require additional disease features, methods and the appropriate criteria edition. Avoid rebuilding an official risk group from these few fields. A post-treatment specimen can reflect response or clonal selection and would contaminate a baseline subgroup."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cGF",
+            "cE18",
+            "cELN"
+          ]
+        },
+        {
+          "title": "Fix the clinical criteria before mapping a response",
+          "body": [
+            "The protocol uses a subset of the 2022 ELN adult AML recommendations, especially Tables 8 and 9. The later 2027 ELN recommendations appeared online on 11 December 2026, after this study’s default analysis cutoff. Keep the version chosen for the study when reproducing its results. Moving to another edition would require a separately documented analysis.",
+            "Start with an adequate marrow assessment, less than 5% blasts, no circulating leukemic blasts and no extramedullary disease. In this worked classification, complete remission (CR) additionally requires absolute neutrophils at least 1.0 × 10⁹/L and platelets at least 100 × 10⁹/L. Actual adjudication also considers specimen quality, recovery timing and recent supportive interventions."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cELN",
+            "cELN27",
+            "cMRD"
+          ]
+        },
+        {
+          "title": "Distinguish partial recovery, incomplete recovery and missing evidence",
+          "body": [
+            "After the non-count criteria are met, first test for CR. When full recovery is absent, CR with partial hematologic recovery (`CRh`) requires neutrophils at least 0.5 × 10⁹/L and platelets at least 50 × 10⁹/L. In this hierarchy, CR with incomplete recovery (`CRi`) covers eligible incomplete recovery outside CRh. The course omits several other clinical categories and retains the adjudicated response.",
+            "On 29 January, participant 001 has 4% marrow blasts, neutrophils 0.80 and platelets 68 in those units, with the other criteria satisfied. That is CRh. By 26 February, 1% blasts, neutrophils 1.51 and platelets 151 support CR. An inadequate marrow can yield `NE` for not evaluable. `NR` indicates an assessed nonresponse in this study. Missing evidence must stay distinguishable from persistent disease."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cELN",
+            "cQRS"
+          ]
+        },
+        {
+          "title": "Turn the response sequence into clinical events",
+          "body": [
+            "The planned induction assessments occur around trial days 29 and 57. The primary teaching definition accepts CR, CRh or CRi by trial day 60 inclusive. The day-60 choice belongs to this fictional protocol. FDA’s AML guidance discusses different definitions in particular treatment settings, including a morphological CR criterion tied to the last induction cycle.",
+            "After remission, the synthetic relapse records use at least 5% marrow blasts. ELN also describes qualifying reappearance of leukemic blasts in peripheral blood and development of extramedullary disease. A new molecular signal alone cannot silently become a hematologic relapse. A measurable residual disease endpoint needs its own assay, confirmation and timing rules."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cELN",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Read participant 001 across the timeline",
+          "body": [
+            "Start with experimental assignment on 1 January and positive doses beginning 2 January. Review the brief dose interruption, repeated symptoms and count recovery. After CRh and then CR, this participant undergoes stem cell transplantation, relapses on 10 September and starts another anticancer regimen on 18 September. Death is recorded on 5 February 2026.",
+            "The default analysis follows participants through transplantation and subsequent therapy. Follow-up extends to the last available evidence within the 30 June 2026 cutoff. Source records can extend through 30 September 2026. Stopping before transplant removes later evidence for this participant. It changes both the time and the event indicator, even though the observed history stays intact."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cELN",
+            "cEstim",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Use exceptions to test the specification",
+          "body": [
+            "Participant 002 is randomized, never dosed and dies early. Participant 003 receives the opposite arm’s study component. Participant 004 has a true zero neutrophil baseline. Participant 005 has an unresolved FLT3 test and lacks an adequate induction response. Participant 006 starts treatment without a usable neutrophil baseline.",
+            "Participant 011 achieves CRh on trial day 57 and strict CR on day 85. Under the broad remission rule the early response qualifies. Under a strict CR-only definition the induction deadline passes without success. Later CR can still start the separate descriptive duration analysis. A single `RESPONDER` flag cannot express these distinct questions."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cEstim",
+            "cTTE"
+          ]
+        },
+        {
+          "title": "A separate RECIST 1.1 solid-tumor case",
+          "body": [
+            "In a different study, identify target lesions in TU, follow their measurements in TR and record response in RS. RECIST 1.1 generally selects at most five target lesions in total and two per organ. It uses longest diameters for non-nodal targets and short axes for pathologic nodes. The simple calculation here assumes measurable non-nodal targets, no new lesions and no progression of non-target disease.",
+            "A 50 mm baseline sum falling to 35 mm is a 30% decrease, meeting the target-lesion partial-response threshold. A later sum of 42 mm is 20% above the 35 mm nadir and 7 mm higher. Both the relative increase and the minimum 5 mm absolute increase are met for progression, even though 42 remains below baseline.",
+            "Evaluate new lesions and non-target disease before assigning an overall response. Complete response also requires appropriate resolution outside the target sum, including nodal criteria where applicable. Check confirmation requirements for the study design. None of these diameter rules enters the AML analysis."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cRECIST",
+            "cEORTC",
+            "cCRC"
+          ]
+        }
+      ],
+      "exercise": "Compare participants 001, 002 and 011. Explain the four time origins, the difference between a missing assessment and nonresponse, and the effect of requiring strict CR by day 60. Then calculate the solid-tumor example separately, using baseline for shrinkage and nadir for progression.",
+      "takeaway": "Clinical criteria determine what counts as a response. The SAP specifies how dates and categories enter each analysis. Keep the criteria, version and denominator visible together.",
+      "python": "# Compare broad remission and strict CR on the randomization clock\nimport pandas as pd\n\nds = pd.read_csv(\"data/sdtm/DS.csv\")\nrs = pd.read_csv(\"data/sdtm/RS.csv\")\nrand = ds.loc[ds.DSDECOD.eq(\"RANDOMIZED\"), [\"USUBJID\", \"DSSTDTC\"]]\nx = rs.merge(rand, on=\"USUBJID\", validate=\"many_to_one\")\nx[\"trial_day\"] = (pd.to_datetime(x.RSDTC) - pd.to_datetime(x.DSSTDTC)).dt.days + 1\ninduction = x.loc[x.trial_day.between(1, 60)]\nbroad = induction.RSSTRESC.isin([\"CR\", \"CRh\", \"CRi\"])\nstrict = induction.RSSTRESC.eq(\"CR\")\n\n# The randomized denominator includes people with no RS rows\nfor label, mask in [(\"Remission\", broad), (\"Strict CR\", strict)]:\n    print(label, induction.loc[mask, \"USUBJID\"].nunique(), \"/\", len(rand))\nprint(x.loc[x.USUBJID.eq(\"LUMEN-301-011\"),\n            [\"RSDTC\", \"RSDY\", \"trial_day\", \"RSSTRESC\"]].head(3))",
+      "r": "# Reconcile against the two subject-level response parameters\nlibrary(dplyr)\nadrs <- read.csv(\"data/adam/ADRS.csv\")\nout <- adrs |>\n  filter(PARAMCD %in% c(\"RESP\", \"CR\"), ITTFL == \"Y\") |>\n  summarise(responded = sum(AVALC == \"Y\"), total = n_distinct(USUBJID),\n            .by = PARAMCD)\nprint(out)"
+    },
+    {
+      "id": 8,
+      "title": "Raw sources to SDTM",
+      "summary": "Turn heterogeneous exports into reviewable observations. Preserve the incoming value, apply a justified transformation and carry enough evidence to resolve the next discrepancy.",
+      "objectives": [
+        "Write a mapping specification with declared types, keys, transformations and exceptions.",
+        "Handle corrections, repeated observations, unit conversions, partial dates and missing results.",
+        "Reconcile a raw record against its tabulated representation in both directions."
+      ],
+      "sections": [
+        {
+          "title": "Specify the mapping at field and record level",
+          "body": [
+            "Read the data transfer agreement before the file. Identify the delivery type, extraction date, study and site identifiers, key, encoding, missing codes, units and correction policy. A cumulative replacement file and a transaction feed can contain the same identifier for entirely different reasons. Preserve the received version and its record locator.",
+            "For every target, specify the source table and columns, row selection, target type and length, conversion, codelist, timing, derivation, exception path and quality check. Include the grain change. Some mappings rename one field. Others create two observations from a form or consolidate multiple vendor revisions into one current result."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cCollect",
+            "cIG",
+            "cDefine"
+          ]
+        },
+        {
+          "title": "Map the EDC, disposition and status forms",
+          "body": [
+            "`RAWEDC.ID` supplies the complete `USUBJID` while its final three characters supply the study-local `SUBJID`. Load these as strings to preserve leading zeros. Parse `AGE_YRS` as a numeric value with its unit and translate the collected sex value through the study mapping. Decode `PLAN` to the assigned arm. Determine received treatment independently from positive doses.",
+            "`RAWDISP` separates year, month and day. Combine the components, check that they form a valid date, then standardize to `DSSTDTC`. Classify the milestone and its scope. `RAWSTATUS` records formal follow-up checks mapped to SS. A date labeled alive supports survival to that date. An administrative completion date alone might only indicate when a form was closed."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cCdash",
+            "cIG",
+            "cTime"
+          ]
+        },
+        {
+          "title": "Resolve a vendor correction before sequencing",
+          "body": [
+            "Use `ID`, `ACCESSION` and `ANALYTE` to group laboratory reports in this example. Two rows for the same accession can describe different analytes. Two revisions of the same analyte can describe a correction. Select the highest confirmed revision and retain earlier rows in the source history. Conflicting values at the same highest revision need reconciliation.",
+            "For participant 001, `LAB-001-05` and `LAB-001-06` both concern accession `S001-03` and analyte `ANC`. Revision 1 reports 1,180 cells/µL. Revision 2 corrects the value to 1,320. Map the corrected value to LB, keep the link to the superseded record and avoid averaging the pair. Including both would give this draw twice the influence."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cIG",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "Convert the quantity and preserve the original",
+          "body": [
+            "Here `ANC` becomes `LBTESTCD = NEUT`, and `PLT` becomes `PLAT`. Keep the incoming result and unit in `LBORRES` and `LBORRESU`. One litre contains one million microlitres, so 1,320 cells/µL equals 1.32 × 10⁹/L. For this input unit, divide by 1,000. A source value already in 10⁹/L needs no scaling.",
+            "Apply compatible conversions to any associated bounds or reference ranges. A source result of `<100` cells/µL becomes `<0.1` in standardized character form with the standard unit. Leave `LBSTRESN` missing here. A clotted specimen can carry a not-done status and reason. A numeric zero remains zero. Never allow a parser to convert all three cases to the same value."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cLab",
+            "cCT",
+            "cIG"
+          ]
+        },
+        {
+          "title": "Reshape a wide form and retain source identity",
+          "body": [
+            "One `RAWVITAL` row contains weight in kilograms and temperature in degrees Celsius. Project it into two VS observations. The subject, visit, date and source locator travel with both. Use the source column to identify the test and its unit. Keep test order deterministic so the target sequence is reproducible.",
+            "In pandas, `melt` exposes the source column as data. A mapping table can then resolve source field, test code and unit. Verify that each collected nonmissing measurement reaches the appropriate output once. A date-only join to the original form will fail if the participant has two forms on one day."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cIG",
+            "cPrior",
+            "cMelt"
+          ]
+        },
+        {
+          "title": "Separate a dose log from actual exposure",
+          "body": [
+            "The administration feed `RAWDOSE` supplies kit, tablet count and interval dates. A zero tablet count represents an explicit hold here. EC preserves the non-occurrence, while EX includes only intervals with a positive administered amount. Carry the source row through the EC and EX link identifiers.",
+            "Verify dose periods against dates and route, then reconstruct the first and last positive-dose dates. An undosed participant stays in DM. If an inner join to EX makes the participant disappear, every downstream randomized denominator is at risk. Check nonstarters directly against the randomization roster."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cIG",
+            "cCollect"
+          ]
+        },
+        {
+          "title": "Keep clinical interpretations attached to their source",
+          "body": [
+            "`RAWAE` preserves the investigator’s wording, a local code, intensity, seriousness, relationship and episode identifier. The teaching code map supplies illustrative decoded terms. A month-only onset survives in `AESTDTC`, with the precise study day missing. A deterministic display order for partial dates cannot establish the actual clinical order.",
+            "`RAWBIO` distinguishes the target, method, sample and test outcome. `RAWRESP` contains a committee judgment plus its clinical context. GF stores the relevant molecular finding and RS stores the assessment. If the counts no longer agree with an adjudicated label after a source correction, request review. Automatically overwriting the committee’s answer changes clinical evidence."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cCT",
+            "cQRS",
+            "cGF"
+          ]
+        },
+        {
+          "title": "Generate sequence numbers and reconcile the result",
+          "body": [
+            "After selecting current records, sort within subject and domain by the defined observation fields and a stable source identifier. Assign a sequence such as `LBSEQ`. Check key uniqueness and referential integrity. When a correction changes order, a regenerated sequence can refer to a different row. Rebuild dependent source links and preserve the mapping version.",
+            "Reconcile at the appropriate grain. Each vendor revision must be retained, superseded or investigated. Every current result needs a source. Every held interval should have an explanation for the absence of a positive EX row. Compare missingness, code distributions and unit-specific extremes by site or transfer. Total row counts alone cannot detect a test-code swap."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cIG",
+            "cTrace",
+            "cGCP",
+            "cSort"
+          ]
+        }
+      ],
+      "exercise": "Inspect accession `S001-03` for participant 001. Trace both ANC revisions, identify the retained result and calculate the standard value. Then open the related ADLB record. A valid explanation names the key, chosen revision, conversion factor, pre-dose evidence and downstream baseline effect.",
+      "takeaway": "Preserve the incoming evidence before applying a transformation. Reconcile changes in record grain explicitly, especially corrections, one-to-many form mappings and omissions.",
+      "python": "# Resolve the current vendor revision, then standardize a count\nimport pandas as pd\n\nraw = pd.read_csv(\"data/raw/RAWLAB.csv\", dtype={\"RESULT\": \"string\"})\nkey = [\"ID\", \"ACCESSION\", \"ANALYTE\"]\nassert not raw.duplicated(key + [\"REV\"]).any()\nx = raw.sort_values(key + [\"REV\"]).drop_duplicates(key, keep=\"last\").copy()\nx[\"LBTESTCD\"] = x.ANALYTE.map({\"ANC\": \"NEUT\", \"PLT\": \"PLAT\"})\nfactor = x.UNIT.map({\"cells/uL\": 0.001, \"10^9/L\": 1.0})\nassert factor[x.RESULT.notna()].notna().all()\nbounded = x.RESULT.str.startswith(\"<\", na=False)\n# Keep inequalities in text and leave their exact numeric value missing\nx[\"LBSTRESN\"] = pd.to_numeric(x.RESULT.mask(bounded)) * factor\nx[\"LBSTAT\"] = x.REASON.map({\"Specimen clotted\": \"NOT DONE\"})\n\nfocus = x.ACCESSION.eq(\"S001-03\") | bounded | x.REASON.notna()\nprint(x.loc[focus, [\"ROWID\", \"REV\", \"LBTESTCD\", \"RESULT\", \"LBSTRESN\", \"LBSTAT\"]])",
+      "r": "# Check the corrected accession before mapping\nlibrary(dplyr)\nraw <- read.csv(\"data/raw/RAWLAB.csv\", na.strings = \"\")\nx <- raw |>\n  filter(ACCESSION == \"S001-03\", ANALYTE == \"ANC\") |>\n  slice_max(REV, n = 1) |>\n  mutate(LBSTRESN = as.numeric(RESULT) / 1000)\nprint(select(x, ROWID, REV, UNIT, LBSTRESN))"
+    },
+    {
+      "id": 9,
+      "title": "SDTM to ADaM derivations",
+      "summary": "Turn the study plan into ordered decisions. Change one parameter at a time and predict which source rows, flags, denominators and results should change.",
+      "objectives": [
+        "Derive population and treatment variables without losing randomized nonstarters.",
+        "Implement baseline, visit, worsening and toxicity selection rules with deterministic ties.",
+        "Reconcile remission and survival outcomes against the underlying evidence."
+      ],
+      "sections": [
+        {
+          "title": "Build ADSL before joining repeated observations",
+          "body": [
+            "Begin with one DM row per participant and attach the dated `RANDOMIZED` record from DS. Within each participant, order positive EX intervals. The first supplies actual treatment and first dose. The latest interval end supplies last dose. Retain unmatched people with missing treatment dates. Add the selected pre-randomization molecular findings and the descriptive risk category.",
+            "Under the default teaching rules, all 120 randomized participants have `ITTFL = Y` and 117 have `SAFFL = Y`. Participant 003 moves from planned control to actual experimental treatment. Participants 002, 010 and 079 have no positive dose. Reconcile these exceptions individually. The randomized and safety comparisons answer different questions."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cAS",
+            "cAI",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Find treatment-emergent occurrences",
+          "body": [
+            "The default risk period begins with the first positive dose and ends 30 days after the last dose, inclusive, capped at death. Compare onset with this interval. A new event qualifies within it. A linked change qualifies when its grade exceeds the earlier pre-dose grade under the study rule. Separately retain seriousness and investigator attribution.",
+            "Participant 001’s symptom increases from grade 1 before treatment to grade 2 on 2 January. A 28 March onset is exactly 30 days after the last dose on 26 February. A 29 March onset is outside. Turn off the worsening rule or shorten the window. Inspect which events disappear, then check whether a second qualifying occurrence keeps the participant in the incidence numerator."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cOC",
+            "cE2",
+            "cAdm"
+          ]
+        },
+        {
+          "title": "Bound uncertain onset instead of hiding the uncertainty",
+          "body": [
+            "Participant 009 has an onset reported as `2025-01`. The compatible interval begins on 1 January and ends on 31 January, shortened by a known earlier event end when applicable. The first dose is 12 January. The default conservative rule includes a possible onset in the risk period and assigns the earliest compatible on-treatment date, 12 January, with `ASTDTF = D`.",
+            "Excluding partial onsets is an alternative demonstration. An event known to have ended before first dose cannot overlap the risk period under either rule. If the start is wholly unknown, inspect the available evidence and documented policy. Preserve the original month in the tabulation in every case."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cOC",
+            "cAI"
+          ]
+        },
+        {
+          "title": "Select an eligible laboratory baseline",
+          "body": [
+            "Group comparable records by participant, test and standard unit. Require a nonmissing numeric value and collection before the first dose, allowing the dose date only with explicit `PREDOSE` evidence. Choose the latest date, then the higher sequence for same-date ties in the default example. The selected row gets `ABLFL = Y`. Its value becomes `BASE`.",
+            "For participant 001, the neutrophil baseline is 1.32 × 10⁹/L. Excluding same-day draws changes it to 1.06. Selecting the earliest eligible value gives 0.84. The day 8 result remains 0.37. The three changes are −0.95, −0.69 and −0.47. This isolates a selection effect without changing a source measurement."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cBDS",
+            "cAI"
+          ]
+        },
+        {
+          "title": "Derive change and protect a true zero",
+          "body": [
+            "For each eligible post-dose value, derive `CHG = AVAL − BASE`. Divide by a nonzero baseline and multiply by 100 for `PCHG`. Compute before display rounding. Compare both contributors on the same measurement scale. A mass concentration and a molar concentration require an analyte-specific conversion.",
+            "Participant 004 has a measured zero neutrophil baseline. Absolute change is available whenever the later result is measured. A relative change from zero is undefined. Participant 006 lacks an eligible neutrophil baseline, so both changes are missing. A common truth-value check such as `if base` can accidentally collapse those cases."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cBDS",
+            "cAI"
+          ]
+        },
+        {
+          "title": "Resolve analysis visits and tied candidates",
+          "body": [
+            "Calculate `ADY` from the first dose with no day zero. Consider post-dose candidates within three days of targets 8, 15, 29, 57 and 85. The default ranking minimizes absolute distance, then takes the earlier day and lower sequence. The same-day pre-dose baseline is ineligible for a post-dose window. The course flags the baseline and selected window records with `ANL01FL`.",
+            "The day 28 and day 30 neutrophil results for participant 001 are equidistant from 29. With the earlier tie break, 0.80 enters the day 29 analysis. With the later tie break, 0.94 enters. Their changes are −0.52 and −0.38. Retain both observations so the analysis decision can be checked independently."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cAI",
+            "cBDS"
+          ]
+        },
+        {
+          "title": "Select worst toxicity across the correct interval",
+          "body": [
+            "The course uses illustrative low-count bands. For neutrophils, count the thresholds strictly above the result among 0.5, 1.0, 1.5 and 2.0 in units of 10⁹/L. For platelets the teaching thresholds are 25, 50, 75 and 150 in the same units. These choices illustrate a ranking algorithm. Apply the protocol’s actual grading criteria and boundary conventions in a real analysis.",
+            "Rank all eligible post-dose numeric results by highest band, earliest date and lowest sequence. This includes records outside scheduled analysis windows. Participant 001 has values of 0.37 and 0.32, both in teaching grade 4. The day 8 result wins because it occurs first. Selecting the numerical nadir would pick a different record even though the worst grade is identical."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cCTCAE",
+            "cBDS"
+          ]
+        },
+        {
+          "title": "Build response parameters from the assessment series",
+          "body": [
+            "Use eligible RS assessments from randomization through the earlier of trial day 60 and the selected cutoff. `RESP` identifies a qualifying remission under the active rule. `CR` uses strict complete remission. For these illustrative rates, no observed qualifying response contributes N. Keep `NE`, absent forms and observed nonresponse distinct in the supporting evidence.",
+            "For duration of response, start the clock at the first strict CR in eligible follow-up. The initial day-60 summary and this duration can therefore use different sets of participants. A response after the deadline cannot reverse an earlier induction failure for event-free survival. Check participant 011 before and after restricting the remission definition."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cQRS",
+            "cELN",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Construct an endpoint-specific evidence set",
+          "body": [
+            "Build candidate rows with subject, endpoint, origin, candidate date, event or censor reason and source key. Restrict evidence by cutoff and any active intercurrent-event rule before selecting a date. For overall survival use death or the latest eligible evidence of life. For relapse-free survival and duration start with the relevant remission, then look for relapse or death.",
+            "Event-free survival also requires a decision about induction failure. The default assigns qualifying failures to day 1 after evaluating the landmark evidence. For a documented response, an earlier relapse takes precedence over a later death. Record the selected date and the rule that excluded each alternative. Compare event and censor counts by reason before interpreting any curve."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cTTE",
+            "cELN",
+            "cEstim"
+          ]
+        }
+      ],
+      "exercise": "For participant 001, hold the raw data fixed. Change the baseline rule and verify that AVAL stays put while BASE and CHG change. Restore the default, switch the visit tie break and find the new `SRCSEQ`. Finally censor before transplant and identify the last eligible evidence for each endpoint.",
+      "takeaway": "Recompute the clinical decision and its evidence together. A change in a summary should be explainable as a change in one or more identifiable analysis rows.",
+      "python": "# Rebuild the day-29 baseline and selection for participant 001\nimport pandas as pd\n\nlb = pd.read_csv(\"data/sdtm/LB.csv\")\ndm = pd.read_csv(\"data/sdtm/DM.csv\").set_index(\"USUBJID\")\nassert dm.index.is_unique and not dm.index.hasnans\nsid = \"LUMEN-301-001\"\nfirst = pd.Timestamp(dm.at[sid, \"RFXSTDTC\"])\nx = lb.loc[(lb.USUBJID == sid) & (lb.LBTESTCD == \"NEUT\")\n           & lb.LBSTRESN.notna()].copy()\ndt = pd.to_datetime(x.LBDTC)\npre = (dt < first) | ((dt == first) & x.LBTPT.eq(\"PREDOSE\"))\nbaseline = x.loc[pre].sort_values([\"LBDTC\", \"LBSEQ\"]).iloc[-1]\nbase = baseline.LBSTRESN\n\nx[\"distance\"] = (x.LBDY - 29).abs()\nrows = x.loc[~pre & x.distance.le(3)].sort_values([\"distance\", \"LBDY\", \"LBSEQ\"])\nchosen = rows.iloc[0]\nchange = chosen.LBSTRESN - base\nprint(\"Source sequences\", baseline.LBSEQ, chosen.LBSEQ)\nprint(\"Change\", change, \"Percent\", 100 * change / base if base != 0 else None)",
+      "r": "# Compare with the selected ADLB row\nlibrary(dplyr)\nx <- read.csv(\"data/adam/ADLB.csv\")\nresult <- x |>\n  filter(USUBJID == \"LUMEN-301-001\", PARAMCD == \"NEUT\",\n         AVISITN == 29, ANL01FL == \"Y\") |>\n  select(SRCSEQ, AVAL, BASE, CHG, PCHG)\nprint(result)"
+    },
+    {
+      "id": 10,
+      "title": "Survival analysis and efficacy endpoints",
+      "summary": "An ADTTE record compresses a person’s history into an origin, an end and an event indicator. A survival curve combines those records through changing risk sets. Reconstruct both steps before interpreting an arm difference.",
+      "objectives": [
+        "Specify OS, EFS, RFS, DoR, PFS, DFS and response-rate denominators without mixing disease settings.",
+        "Reproduce a Kaplan–Meier step with ties, an at-risk count and a confidence interval calculation.",
+        "Interpret log-rank tests, Cox hazard ratios, censoring assumptions and competing risks."
+      ],
+      "sections": [
+        {
+          "title": "Overall survival begins at randomization",
+          "body": [
+            "For overall survival (OS), include randomized participants under the default analysis. Use death from any cause through the cutoff as the event. Otherwise use the latest credible evidence of life on or before that cutoff. The synthetic study includes formal status records and dated clinical contacts or observations that can support life. A record entered later about an earlier encounter needs its clinical date.",
+            "Participant 001 was randomized on 1 January 2025 and died on 5 February 2026. The calendar difference is 400 days. The course counts the origin day, so `AVAL = ADT − STARTDT + 1 = 401` and `CNSR = 0`. Move the cutoff before death. The last eligible evidence determines the censor date. Avoid assuming survival all the way to an administrative cutoff."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cELN",
+            "cTTE",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Event-free survival includes induction failure",
+          "body": [
+            "Event-free survival (EFS) starts at randomization. In the default example, an adequate assessment without CR, CRh or CRi by trial day 60 establishes induction failure once the landmark is observed. A death before remission by that landmark also counts as failure. Assign those events to day 1. This uses later evidence to classify a failure at the origin under the stated definition.",
+            "An alive participant with no evaluable response evidence is censored at day 1 in the teaching rule. If observation stops before the deadline, do not use a future assessment to infer failure. For an eligible responder, count the first hematologic relapse or death and otherwise censor at the last adequate assessment. A large drop on day 1 can reflect a definition of treatment failure even when nobody died that day."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cELN",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Relapse-free survival and duration condition on response",
+          "body": [
+            "Relapse-free survival (RFS) starts at first qualifying remission. Duration of response (DoR) in this exercise starts at first strict CR. Both use subsequent hematologic relapse or death, whichever occurs first. Relapse takes priority for an observed same-day tie in the example. Without an event, the default RFS analysis uses last known alive, while DoR uses the last adequate response assessment.",
+            "Participants who never qualify have no analysis record for that parameter. Do not convert them into censored responders. Because treatment can affect who achieves remission, the resulting arm comparisons are descriptive. Counting survival from randomization only among eventual responders would credit participants with time they had to survive to enter that group."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cELN",
+            "cTTE",
+            "cEstim"
+          ]
+        },
+        {
+          "title": "Use PFS and DFS in their clinical context",
+          "body": [
+            "Progression-free survival (PFS) typically measures time from randomization to objective progression or death. A solid-tumor study must define the progression criterion, evaluator, assessment schedule, missed-visit rules and treatment changes. If scans are negative at week 8 and positive at week 16, the exact biological progression time lies somewhere in that interval. A detection-date analysis uses the prespecified observed date.",
+            "Disease-free survival (DFS) often starts after definitive treatment in an eligible disease-free population, frequently at randomization in an adjuvant study. Define which recurrences, second primary cancers and deaths count. Some leukemia literature uses DFS and RFS with equivalent definitions. Confirm the origin and event set in the actual protocol. The AML simulation keeps its own four time-to-event parameters."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cCancer",
+            "cRECIST",
+            "cELN"
+          ]
+        },
+        {
+          "title": "Read a response rate through its denominator",
+          "body": [
+            "Overall response rate (ORR), also called objective response rate in many solid-tumor settings, is a proportion under specified response criteria. A typical RECIST analysis counts complete or partial responses and states whether confirmation is required. In AML, report the exact remission categories included. A composite of CR, CRh and CRi and a strict CR rate convey different clinical evidence.",
+            "Suppose 40 people are randomized, 30 have adequate assessment and 12 respond. Counting missing assessments as nonresponse gives 12/40 or 30%. Restricting to assessed participants gives 12/30 or 40%. Report the denominator, confidence interval method and missingness by arm. Better assessment completeness in one group can affect the comparison."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cCancer",
+            "cELN",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Censoring strategies determine which evidence remains",
+          "body": [
+            "Under the default study policy, follow participants after transplant and subsequent therapy. The alternative stops before the selected intervention date and uses the latest qualifying earlier evidence. An intervention date does not automatically prove disease-free status. For disease endpoints, stopping at a recorded missed or inadequate assessment after remission can remove a later relapse from view.",
+            "Change a single strategy and compare the list of patients who gain or lose events. A transplant may depend on response, fitness and donor availability. Removing follow-up at transplantation can select a different risk set. An apparent improvement could come from informative censoring. A hypothetical no-transplant effect needs an appropriate causal analysis and explicit assumptions."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cEstim",
+            "cAML"
+          ]
+        },
+        {
+          "title": "Reconstruct a Kaplan–Meier step",
+          "body": [
+            "At distinct event time `t`, let `n` be participants still at risk just before the time and `d` the events at that time. Start at `S = 1`. Multiply the preceding survival probability by `(n − d) / n`. Remove both events and censors at that time before forming the next risk set. A censoring mark indicates the end of observed follow-up and causes no vertical drop by itself.",
+            "If 10 participants are at risk, two have events and one is censored together, the first step gives 0.8 and leaves seven under observation. One later event among those seven gives `0.8 × 6/7 ≈ 0.686`. Treating the earlier censor as having already left the risk set would incorrectly use nine at risk for the first step.",
+            "For the single-origin data here, the displayed risk count at day `t` includes everyone with `AVAL ≥ t` in that arm and population. Check the IDs, including any person censored exactly on day `t`. Delayed entry and recurrent-event records would require different risk-set logic."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cKM",
+            "cTTE",
+            "cPyKM"
+          ]
+        },
+        {
+          "title": "Quantify uncertainty and read the median",
+          "body": [
+            "Greenwood’s cumulative term is `G = Σ d / [n(n − d)]` across event times with `n > d`. The estimated standard error on the survival scale is `S × √G`. For `0 < S < 1`, transform to `η = log(−log S)`, use `√G / |log S|` for its standard error and apply the normal 1.96 multiplier for approximate pointwise 95% limits. Back-transform with `exp(−exp(η))`, reversing the order of the two limits.",
+            "At survival 0 or 1, this log-log formula is undefined. Handle the boundaries explicitly and avoid treating a plotted boundary as evidence of precision. Bands are pointwise. They do not provide simultaneous coverage over the curve or replace an interval for an arm difference.",
+            "The simulator takes the earliest time with `S ≤ 0.5`. If the curve stays above one half, the median is not reached. Some implementations use the midpoint of a horizontal segment exactly at one half. Compare step functions and document the quantile convention before treating differing medians as errors."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cKM",
+            "cKMCI",
+            "cMedian"
+          ]
+        },
+        {
+          "title": "Connect the log-rank test to participant records",
+          "body": [
+            "At each pooled event time, let `n₁` and `n₀` be the experimental and control risk counts, `n = n₁ + n₀`, and `d` the pooled events. Under the equal-survival null, expected experimental events are `d × n₁ / n`. Add observed minus expected experimental events across times to obtain `U`.",
+            "The tied-event variance contribution is `d × n₁ × n₀ × (n − d) / [n² × (n − 1)]` when `n > 1`. Sum contributions to obtain `V`. With positive information, compare `U² / V` to a chi-squared distribution with one degree of freedom. Zero variance means no informative test. Rebuild a single line from eligible IDs and their event flags.",
+            "The unweighted log-rank test can have little power if hazards cross because positive and negative contributions can cancel. Repeatedly changing endpoint rules and choosing the smallest p-value invalidates confirmatory interpretation. Use the simulator to understand assumptions."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cLR",
+            "cKM"
+          ]
+        },
+        {
+          "title": "Interpret the Cox model and check proportional hazards",
+          "body": [
+            "The demonstration fits `h(t | x) = h₀(t) × exp(βx)` with experimental treatment coded 1 and control 0. The hazard ratio is `exp(β)`. A value of 0.75 describes a modeled 25% lower instantaneous event rate among people still at risk, under proportional hazards. It does not imply 25% longer life or a 25 percentage point increase in survival.",
+            "With Breslow ties, a risk set containing `n₁` experimental and `n₀` control participants gives experimental weight `q = n₁ exp(β) / [n₀ + n₁ exp(β)]`. The score adds `d₁ − d q`, and information adds `d q(1 − q)`. Solve for zero score. At convergence, an approximate 95% interval is `exp(β ± 1.96 / √information)`. A subgroup with too few informative events can lack a finite estimate.",
+            "Inspect scaled Schoenfeld residuals against time and assess whether a constant hazard ratio is defensible. Consider prespecified time-specific survival differences or restricted mean survival time, the area under survival through a chosen horizon. These have different interpretations and need adequate follow-up."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cCOX",
+            "cPH"
+          ]
+        },
+        {
+          "title": "When death prevents a future relapse",
+          "body": [
+            "For the probability of relapse after remission, death without prior relapse removes the possibility of observing relapse. It is a competing event. An RFS composite counts either outcome as failure. A relapse-specific cumulative incidence function instead accumulates the probability of relapse in the presence of deaths.",
+            "At each time add `S(previous) × d_relapse / n` to relapse incidence, with `S` reduced by both event types. This is the two-cause Aalen–Johansen calculation. If one of four participants dies first and one of the remaining three later relapses, relapse incidence is `3/4 × 1/3 = 1/4`. Treating death as ordinary censoring and using one minus Kaplan–Meier gives 1/3.",
+            "Use the follow-up rule appropriate to the estimand. ELN’s relapse-incidence example censors event-free participants at their last response assessment. The teaching RFS default can use a later vital-status date. Align the censor strategy before comparing estimates and make the chosen source of follow-up visible."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cComp",
+            "cAJ",
+            "cELN"
+          ]
+        },
+        {
+          "title": "Audit statistics in the order they are built",
+          "body": [
+            "Freeze the endpoint, cutoff, population, subgroup, treatment reference and censoring choices. Compare eligible IDs and reasons for exclusion first. Compare each participant’s origin, outcome date, status and duration next. Only then compare event-time risk sets, products, confidence intervals, log-rank contributions and fitted coefficients.",
+            "A binary field called `CNSR` is easy to reverse. For these files the event indicator is `CNSR == 0`. Verify it against at least one death and one alive contact. Match ties, quantile definition, confidence transformation and censor timing in the independent implementation. Two programs can agree on the total event count yet disagree on every later risk set."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cTTE",
+            "cTrace",
+            "cCOX"
+          ]
+        }
+      ],
+      "exercise": "Rebuild one tied Kaplan–Meier step from the participant list. Recalculate the next risk count, identify any censor-only times and check the estimate against the plotted curve. Then restrict the FLT3 subgroup and explain why fewer informative event times can widen the interval or make a model unavailable.",
+      "takeaway": "Every curve is a series of participant-level decisions. Audit the origin, event rule and evidence for censoring before interpreting the statistical comparison.",
+      "python": "# Rebuild Kaplan–Meier steps from the default OS records\nimport pandas as pd\n\ntte = pd.read_csv(\"data/adam/ADTTE.csv\")\nos = tte.loc[(tte.PARAMCD == \"OS\") & (tte.ITTFL == \"Y\")].copy()\nassert os.USUBJID.is_unique and os.CNSR.isin([0, 1]).all()\nos[\"event\"] = os.CNSR.eq(0)\n\nfor arm, rows in os.groupby(\"TRT01P\"):\n    step = rows.groupby(\"AVAL\")[\"event\"].agg(leaving=\"size\", events=\"sum\")\n    step[\"at_risk\"] = step.leaving.iloc[::-1].cumsum().iloc[::-1]\n    step[\"censored\"] = step.leaving - step.events\n    step[\"survival\"] = (1 - step.events / step.at_risk).cumprod()\n    reached = step.index[step.survival <= 0.5 + 1e-14]\n    print(arm, \"median\", reached[0] if len(reached) else \"not reached\")\n    print(step.loc[step.events.gt(0)].head(4))",
+      "r": "# Cross-check the event steps using R survival\nlibrary(survival)\nx <- read.csv(\"data/adam/ADTTE.csv\")\nos <- subset(x, PARAMCD == \"OS\" & ITTFL == \"Y\")\nfit <- survfit(Surv(AVAL, CNSR == 0) ~ TRT01P, data = os,\n               conf.type = \"log-log\")\nprint(fit)\nsteps <- summary(fit, data.frame = TRUE, censored = TRUE)\nprint(head(subset(steps, n.event > 0), 4))"
+    },
+    {
+      "id": 11,
+      "title": "Safety analysis",
+      "summary": "Distinguish what happened, how clinically important it was, whether it followed exposure and how many people it affected. A single adverse event record cannot answer all four questions.",
+      "objectives": [
+        "Separate seriousness, severity, grade, causality and treatment emergence.",
+        "Calculate subject incidence and exposure-adjusted first-event rates with appropriate denominators.",
+        "Audit a baseline-to-worst laboratory shift and explain the limitations of illustrative coding."
+      ],
+      "sections": [
+        {
+          "title": "Keep five safety attributes separate",
+          "body": [
+            "An adverse event (AE) is an unfavorable medical occurrence recorded in the trial context. Relatedness asks whether a causal association with treatment is suspected. Severity describes intensity. A toxicity grade follows the selected grading scheme. Treatment emergence is an analysis classification based on timing and any specified worsening. Each property can differ from the others.",
+            "A serious adverse event (SAE) meets criteria such as death, an immediate threat to life, initial or prolonged inpatient hospitalization, significant disability, congenital anomaly or another medically important event. Determine seriousness from the clinical evidence and applicable rules. Severity alone cannot decide it. A serious event outside a statistical window still requires the appropriate safety review."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cE2",
+            "cSAE",
+            "cCTCAE"
+          ]
+        },
+        {
+          "title": "Preserve the investigator’s words and the coding path",
+          "body": [
+            "MedDRA, the Medical Dictionary for Regulatory Activities, organizes concepts from Lowest Level Terms through Preferred Terms (PTs), High Level Terms, High Level Group Terms and System Organ Classes (SOCs). A verbatim report can map through the coding process to a PT. Multiaxial terms can appear under more than one SOC, with a primary path that helps prevent unintended repeated counting.",
+            "`AETERM` preserves what was reported. `AEDECOD` can contain the mapped preferred term. Verify whether the analysis grouping in `AEBODSYS` matches the dictionary’s primary SOC or another specified grouping. Lock the dictionary version and coding conventions. Review access and redistribution rights. This course uses fictional terms and groups for the coding exercise."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cMed",
+            "cMulti",
+            "cLicense"
+          ]
+        },
+        {
+          "title": "Reconcile exposure and treatment emergence",
+          "body": [
+            "The safety denominator contains participants with positive exposure, grouped by first actual treatment. The default treatment-emergent adverse event (TEAE) definition includes new onsets during the inclusive risk period and qualifying higher-grade segments of an identified pre-dose episode. The default end is 30 days after last dose, capped at death. A partial onset can qualify if the known dates allow overlap.",
+            "Participant 001’s 28 March shivering episode is moderate, serious and classified as unrelated. It falls on the last included day. A severe headache on 29 March is nonserious and falls outside the default window. Reducing the window changes the TEAE analysis. It does not alter the medical record or the investigator’s assessments."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cOC",
+            "cE2",
+            "cEstim"
+          ]
+        },
+        {
+          "title": "Choose the counting unit before summarizing",
+          "body": [
+            "Select qualifying events, group by actual arm and requested category, then count distinct participants. For the denominator use every eligible person in the arm, including those with no AE. For a term-by-grade table, determine the worst qualifying grade within subject and term if that is the specified presentation. Retain the occurrences for review.",
+            "In a hypothetical arm of 50 treated people, two digestive episodes in participant A and one in participant B yield three episodes but two affected people, or 4%. If A also has a skin event, the any-event numerator remains two. Adding term counts can exceed the total because participants can occur in multiple categories."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cOC",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Estimate first-event incidence per person-time",
+          "body": [
+            "A first-event incidence rate divides the number of participants with at least one qualifying event by accumulated time at risk. Start each eligible participant at first exposure and stop at the first qualifying event or the specified end of observation, whichever comes first. Match the denominator to the selected term. A prior event in another category usually leaves the participant at risk for the term of interest.",
+            "With two affected people and 730.5 cumulative at-risk days, divide by 365.25 to get two person-years. The rate is 100 first events per 100 person-years. It is possible to exceed 100 on that scale. A recurrent-event rate can count all qualifying episodes and retain person-time after the first event under a different definition.",
+            "Compare observation lengths and competing outcomes by treatment. A group whose participants die or discontinue sooner can appear to have fewer reported events. Adjusting by person-time alone does not remove differential ascertainment, time-varying hazards or informative censoring."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cRate",
+            "cEvent"
+          ]
+        },
+        {
+          "title": "Grade laboratory results with the correct edition",
+          "body": [
+            "The National Cancer Institute’s Common Terminology Criteria for Adverse Events (CTCAE) assigns event-specific grades using the defined clinical or laboratory criteria. Check the protocol edition, units, reference limits, boundaries and baseline status. NCI’s version 6.0 update addresses several grading issues, including abnormal baseline laboratory values. Preserve the version specified for the study.",
+            "A measured abnormality and an investigator-reported AE can be related but have different collection rules. Do not generate an AE solely from an analysis-grade threshold. Keep reported grades, derived laboratory grades and any reconciliation logic distinct. LUMEN-301’s count bands are illustrative and cannot substitute for the event-specific CTCAE tables."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cCTCAE",
+            "cCT6"
+          ]
+        },
+        {
+          "title": "Build a shift table with an auditable denominator",
+          "body": [
+            "A shift table crosses each participant’s baseline category with the worst eligible post-baseline category, separately by test and treatment. For this example, take the baseline grade `BTOXGR` and the selected `WORSTFL` row’s `ATOXGR`. Collapse tied worst grades once per participant. Clearly identify anyone without baseline or post-baseline evidence.",
+            "Participant 001 moves from neutrophil teaching grade 2 to grade 4 and contributes once to that cell. A participant with no baseline needs an unknown category or an explicitly disclosed exclusion. Reconcile cell membership against the eligible treated population. The absence of a measurement cannot support assignment to a normal grade."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cBDS",
+            "cE9",
+            "cCTCAE"
+          ]
+        },
+        {
+          "title": "Investigate an unexpected increase",
+          "body": [
+            "Suppose a rerun increases an arm’s incidence by three people. Compare the prior and current participant sets for that exact category. For additions and removals, inspect source corrections, dictionary recodes, first exposure, end of observation, partial dates and linked worsening. A term reassignment can move a participant between rows with no change in the overall count.",
+            "Record the changed inputs, affected cells and clinical interpretation. If only a display denominator changed, document that distinction. If the finding affects an ongoing safety assessment, follow the study’s escalation process. A programming investigation never substitutes for clinical review or required reporting."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cTrace",
+            "cE3",
+            "cGCP"
+          ]
+        }
+      ],
+      "exercise": "Inspect one safety summary cell and count its distinct subject IDs. For participant 001, explain why two digestive events contribute once to incidence. Compare the last two AE records for seriousness, severity and inclusion. Recalculate the risk time after selecting a different term.",
+      "takeaway": "Count events to describe burden, people to describe incidence and person-time to describe a rate. Keep the definition of risk and the source of each flag visible.",
+      "python": "# Compare affected participants with the number of qualifying rows\nimport pandas as pd\n\na = pd.read_csv(\"data/adam/ADSL.csv\")\nae = pd.read_csv(\"data/adam/ADAE.csv\")\nsafety = a.loc[a.SAFFL.eq(\"Y\")]\ndenom = safety.groupby(\"TRT01A\").USUBJID.nunique().rename(\"N\")\nterm = \"Upper digestive symptoms\"\nselected = ae.loc[ae.TRTEMFL.eq(\"Y\") & ae.AEDECOD.eq(term)]\nassert selected.USUBJID.isin(safety.USUBJID).all()\ncounts = selected.groupby(\"TRT01A\").USUBJID.agg(n=\"nunique\", rows=\"size\")\nout = denom.to_frame().join(counts).fillna(0)\nout[\"percent\"] = 100 * out.n / out.N\nprint(out.round(1))\nprint(selected.loc[selected.USUBJID.eq(\"LUMEN-301-001\"),\n                   [\"USUBJID\", \"AESEQ\", \"AESTDTC\", \"AETOXGR\"]])",
+      "r": "# Retain arms with no qualifying cases\nlibrary(dplyr)\na <- read.csv(\"data/adam/ADSL.csv\")\nae <- read.csv(\"data/adam/ADAE.csv\")\ncases <- ae |>\n  filter(TRTEMFL == \"Y\", AEDECOD == \"Upper digestive symptoms\") |>\n  distinct(USUBJID)\nprint(a |> filter(SAFFL == \"Y\") |>\n  summarise(n = sum(USUBJID %in% cases$USUBJID), N = n(), .by = TRT01A))"
+    },
+    {
+      "id": 12,
+      "title": "Regulatory submissions and conformance",
+      "summary": "Approach a package as a reviewer. First establish which standards apply, then verify that the submitted files, metadata and explanations tell the same story.",
+      "objectives": [
+        "Identify the governing FDA standard, date and scope for a study.",
+        "Navigate the clinical data, metadata and reviewer materials in an eCTD example.",
+        "Diagnose a validation finding, document impact and plan a reproducible correction."
+      ],
+      "sections": [
+        {
+          "title": "Determine scope before selecting versions",
+          "body": [
+            "Start with the submission type, reviewing center, study type and study start date. For example, FDA’s technical guide describes covered clinical studies for new drug applications (NDAs), abbreviated new drug applications (ANDAs) and applicable biologics license applications (BLAs) starting after 17 December 2016. Review the applicable guidance for scope, exceptions and other application types.",
+            "Under the clinical study-start convention in the guide, the Trial Summary `SSTDTC` parameter reflects the earliest informed consent among enrolled participants. A study whose first randomization was in January may have begun in December. Reconcile the parameter with subject consent dates. The choice can matter near a standards transition.",
+            "The course uses the December 2026 Data Standards Catalog v11.1 and the October 2026 Study Data Technical Conformance Guide as its reference snapshot. Check each standard’s applicable support and requirement dates separately. Record the exact implementation guide, terminology and exchange version. Discuss unusual cases or an unsupported approach with the review division early."
+          ],
+          "kind": "FDA",
+          "refs": [
+            "cReq",
+            "cCatalog",
+            "cTCG"
+          ]
+        },
+        {
+          "title": "Read the electronic submission in context",
+          "body": [
+            "The Common Technical Document has five modules. Module 1 contains regional administrative material. Module 2 summarizes the dossier. Modules 3, 4 and 5 cover quality, nonclinical evidence and clinical evidence respectively. The electronic CTD (eCTD) adds the structure and lifecycle information needed to exchange and update this material.",
+            "For a clinical study, orient yourself in Module 5 and identify the study report, tabulations, analysis data, supporting metadata and applicable programs. FDA’s CDER and CBER report support for new eCTD v4.0 applications since 16 September 2024 and forward compatibility for existing v3.2.2 applications since 16 October 2026. The applicable specification governs how documents are identified and linked. A teaching folder tree cannot validate a real eCTD sequence."
+          ],
+          "kind": "FDA",
+          "refs": [
+            "cCTD",
+            "cECTD",
+            "cTCG"
+          ]
+        },
+        {
+          "title": "Inspect the physical transport files",
+          "body": [
+            "The October 2026 guide specifies SAS XPORT v5 for electronic study datasets in this context. It describes one dataset per uncompressed `.xpt` file with a corresponding member name, such as `ae.xpt` containing AE. A SAS CPORT file or a renamed CSV cannot serve as that transport file. The programming language used to generate a conforming file is a separate question.",
+            "Review transport limits before export. Long identifiers, variable names, labels and text can be damaged during conversion. Check the maximum encoded length, date representation and values after a round trip. Avoid reliance on private SAS formats. Follow the guide’s specific handling for large datasets and explain any splits. The CSVs supplied here are teaching and audit inputs."
+          ],
+          "kind": "FDA",
+          "refs": [
+            "cTransport",
+            "cTCG"
+          ]
+        },
+        {
+          "title": "Define the dataset and its conditional meanings",
+          "body": [
+            "Define-XML is machine-readable metadata. Check dataset purpose, structure, keys, location and variable definitions. Include types, lengths, labels, controlled terms, origins and methods where applicable. When the meaning varies by parameter, use value-level metadata with the relevant condition. Confirm that the dictionary and standards versions agree with the datasets.",
+            "Imagine `AVAL` in ADTTE. For OS, the origin is randomization and the terminal event is death. For DoR, the origin is first qualifying response and the terminal event can include relapse. One generic label cannot explain both calculations. Review the parameter-specific derivation, unit, censor codes, fallback dates and source trace against the records."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cDefine",
+            "cAI",
+            "cIG"
+          ]
+        },
+        {
+          "title": "Orient the reviewer with the appropriate document",
+          "body": [
+            "An annotated blank case report form (`acrf.pdf`) shows the relationship between collected items and tabulations. A clinical Study Data Reviewer’s Guide (cSDRG, `csdrg.pdf`) explains collection and tabulation choices, terminology, special mappings and remaining findings. An Analysis Data Reviewer’s Guide (ADRG, `adrg.pdf`) explains the analysis data, key derivations, programs and issues.",
+            "The technical guide recommends reviewer guides to help orient reviewers. PHUSE publishes community templates, completion guidance and examples, including cSDRG package v1.3 and ADRG package v1.2 in the reviewed catalog. The template does not independently establish a regulatory requirement. Maintain complete Define-XML for the corresponding data even when an explanation also appears in a guide."
+          ],
+          "kind": "FDA",
+          "refs": [
+            "cTCG",
+            "cPHUSE"
+          ]
+        },
+        {
+          "title": "Separate four kinds of validation",
+          "body": [
+            "Check electronic package receipt and technical rejection criteria, then the applicable CDISC conformance rules, FDA business and validator rules, and study-specific scientific logic. These layers can fail independently. A missing expected file can interfere with receipt. An implausible exposure date may survive automated checks yet invalidate a safety analysis.",
+            "Pinnacle 21 can apply configured validation checks and produce a report. Record the product, engine and rule versions, standard and terminology configuration, input files and run date. Reproduce a finding against the actual records. A severity assigned by a tool needs interpretation against the owning rule and the effect on review."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cCore",
+            "cRules",
+            "cP21"
+          ]
+        },
+        {
+          "title": "Investigate a finding from the source upward",
+          "body": [
+            "Suppose a finding identifies duplicate laboratory keys. Locate the exact participant, test, accession, time and sequence. Check the raw revisions, compare the mapping specification and distinguish a technical retransmission from an intentional replicate. If the transformation discarded a differentiating field, correct the mapping and regenerate the dependent SDTM, ADaM and outputs.",
+            "Rerun both the failing check and relevant downstream checks. Compare affected patients, baseline selections and summary cells between versions. For a remaining finding, record the rule ID, scope, explanation, evidence, count, review impact, rationale and disposition. Describe an unresolved issue accurately. A reviewer guide cannot by itself waive a requirement."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGCP",
+            "cERec",
+            "cRules"
+          ]
+        },
+        {
+          "title": "Plan independent quality control and audit trails",
+          "body": [
+            "Independent programming is one approach to quality control. Give a second analyst the approved source extract and SAP. Ask for the event and censor dates without supplying the production program’s derived status. Compare subject-level records before summary values. A shared mapping error can survive two analyses that start from the same flawed intermediate file.",
+            "Preserve the source snapshot, transformation version, execution environment, logs, issue history, approvals and released artifact identifiers. Audit trails should let an authorized reviewer reconstruct a change, including who made it, when, why and what was affected. Use controlled procedures for corrections. Match the depth of review to the risk and the applicable quality system."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGCP",
+            "cERec",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "Inspect a package without confusing it with a filing",
+          "body": [
+            "The simulated explorer and flawed records model parts of a review. Check one dataset against its advertised key, follow an origin to a collected form and identify an analysis rule that needs clarification. Correct the evidence or mapping responsible for the error, then verify that the intended finding clears.",
+            "The CDISC pilot and R Consortium submission pilot provide public examples of package organization and reviewer navigation. Their structures reflect their own versions and purposes. Consult their terms and historical context. Neither a successful course exercise nor a clean subset of automated checks demonstrates that a production submission is ready."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cPilot",
+            "cRpilot",
+            "cPHUSE"
+          ]
+        }
+      ],
+      "exercise": "Write a finding disposition for an incorrect day-1 censor. Identify the affected key, governing rule, source dates, impact on events and risk sets, corrective action and proof after rerun. Decide which details belong in the implementation record and which would help a reviewer understand a remaining issue.",
+      "takeaway": "A defensible package combines the applicable standard, a readable transfer, accurate metadata and evidence that the analysis follows the approved question.",
+      "python": "# Break one source link in memory, then locate the finding\nimport pandas as pd\n\nad = pd.read_csv(\"data/adam/ADLB.csv\")\nlb = pd.read_csv(\"data/sdtm/LB.csv\").rename(columns={\"LBSEQ\": \"SRCSEQ\"})\nkeys = [\"STUDYID\", \"USUBJID\", \"SRCSEQ\"]\ndef unresolved(table):\n    check = table.merge(lb[keys + [\"LBTESTCD\"]], how=\"left\", on=keys,\n                        validate=\"many_to_one\", indicator=True)\n    bad = check[\"_merge\"].ne(\"both\") | check.PARAMCD.ne(check.LBTESTCD)\n    return check.loc[bad, keys + [\"PARAMCD\", \"LBTESTCD\"]]\n\nbroken = ad.copy()\nbroken.loc[broken.index[0], \"SRCSEQ\"] = -1\nprint(\"Deliberate finding\")\nprint(unresolved(broken))\n# Discard the altered copy and recheck the unmodified export\nassert unresolved(ad).empty",
+      "r": "# Compare the correct and altered links without writing a file\nlibrary(dplyr)\na <- read.csv(\"data/adam/ADLB.csv\")\nb <- read.csv(\"data/sdtm/LB.csv\")\nkeys <- join_by(STUDYID, USUBJID, SRCSEQ == LBSEQ, PARAMCD == LBTESTCD)\nstopifnot(nrow(anti_join(a, b, by = keys)) == 0)\na$SRCSEQ[1] <- -1\nprint(anti_join(a, b, by = keys) |> select(USUBJID, SRCSEQ, PARAMCD))"
+    },
+    {
+      "id": 13,
+      "title": "Programming clinical analyses with Python",
+      "summary": "Start with pandas and a testable specification. Compare the shorter R implementation, then check where SQL and SAS handle the same operation differently. The analysis rule should survive a language change.",
+      "objectives": [
+        "Read the supplied CSVs without losing identifiers, partial dates or missingness.",
+        "Use explicit pandas keys, rankings and row selections to make an analysis reproducible.",
+        "Translate a result into R or SAS and identify defaults that can change it."
+      ],
+      "sections": [
+        {
+          "title": "Choose types before reading a whole extract",
+          "body": [
+            "With `pandas.read_csv`, declare identifier columns such as `SUBJID` as strings so `001` stays intact. Review the source missing-value vocabulary. A default parser may classify a literal code such as `NA` as absent. When that token has meaning, use `keep_default_na=False` and declare the permitted missing tokens explicitly. Load original result text separately from numeric analysis values.",
+            "For the course CSVs, reserve date parsing for known complete SDTM dates. A month-only value needs a separate precision indicator or an interval. Numeric ADaM dates here count days from 1 January 1960. Use `pd.to_datetime(values, unit='D', origin='1960-01-01')` on the numeric values. A Unix-epoch default would shift every calendar date."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cCsv",
+            "cDates"
+          ]
+        },
+        {
+          "title": "Make join failures visible in pandas",
+          "body": [
+            "Before enriching LB from ADSL, reject missing subject identifiers and check subject-key uniqueness in ADSL. Explicitly name `STUDYID` and `USUBJID` in `merge`, set `validate='many_to_one'` and request `indicator=True`. Review left-only records. Separately identify randomized participants with no LB data. An assertion about key cardinality cannot detect every missing match.",
+            "In R, `left_join()` can set `relationship = \"many-to-one\"` and `na_matches = \"never\"`. In a SAS DATA step, a many-to-many BY merge follows its own sequential matching rules. A SQL equality join can produce every matching combination. A wrong key can therefore produce different counts across languages."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cPandas",
+            "cDplyr",
+            "cSAS"
+          ]
+        },
+        {
+          "title": "Keep the winning row intact",
+          "body": [
+            "Reshape wide forms with `melt`, retaining the source locator. For a corrected lab transfer, sort the complete vendor key and revision after validating the revision type. Resolve conflicting highest revisions before choosing the current row. When ranking a baseline, retain date, time marker, assay, unit and source sequence on the same record.",
+            "A grouped column-wise `first()` can select the first nonmissing entry independently for each column. A result from one draw and a qualifier from another can appear together. Rank whole rows and use a row selector such as `groupby(keys).head(1)` after sorting. Test with a missing qualifier on the winning record. Check how the grouping operation treats missing keys."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cMelt",
+            "cSort",
+            "cGroup"
+          ]
+        },
+        {
+          "title": "Use SQL for controlled extraction and comparison",
+          "body": [
+            "Partition `ROW_NUMBER()` by the subject and parameter key. Order by eligibility, absolute distance from target, chosen date direction and a stable final identifier. Resolve duplicate clinical observations before relying on an arbitrary final tie break. Filter to rank 1 in an outer query. Keep the candidate ranks for review.",
+            "For large inputs, push required columns and study filters into the database. If data are processed in chunks, candidates for one participant can span chunk boundaries. Combine partial results with the same explicit ranking or partition on complete keys before selecting a winner. A per-chunk winner is only a candidate for the final comparison."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cSQL",
+            "cGroup"
+          ]
+        },
+        {
+          "title": "Cross-check survival in Python",
+          "body": [
+            "In a binary time-to-event dataset, identify events explicitly from `CNSR == 0`. SciPy’s `CensoredData` can separate observed event times from right-censored times. Its `ecdf` result provides a survival function using Kaplan–Meier for this case, and `logrank` compares two samples. Check the definition and sign of the returned statistic before comparing it with a chi-squared result.",
+            "For Cox regression, the optional statsmodels `PHReg` interface accepts status, treatment covariates and an explicit tie method. Use a numeric experimental-arm indicator with control as reference. Check row exclusions, event coding, zero variation and convergence before interpreting a coefficient. These are external Python APIs. The offline course calculates its interactive results locally in JavaScript."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cPyCensor",
+            "cPyKM",
+            "cPyRank",
+            "cPyCox"
+          ]
+        },
+        {
+          "title": "Use a short R companion as an independent check",
+          "body": [
+            "The tidyverse supplies data manipulation tools. Pharmaverse brings clinical programming packages together. `admiral` offers modular ADaM derivations. `admiralonco` adds oncology examples and helpers. Match each template’s response definition to the protocol. The older `derive_param_bor()` is deprecated in favor of `admiral::derive_extreme_event()` in the reviewed release.",
+            "`pharmaversesdtm` and `pharmaverseadam` supply test data. Check the input and template versions used in the relevant release. To verify a Cox model independently in R, `survival::coxph()` accepts an explicit `ties = \"breslow\"` option. Comparing the same algorithm twice does less to detect shared errors than reconstructing the decision from source observations."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cAdm",
+            "cOnco",
+            "cTest",
+            "cCOX"
+          ]
+        },
+        {
+          "title": "Know what the file tools actually do",
+          "body": [
+            "Python’s `pd.read_sas` can read SAS7BDAT and XPORT. Specify or verify the text encoding. Compare the transported member, values, labels and date formats with the approved specification using appropriate metadata tools. A successful read alone cannot establish that the file or its clinical content conforms.",
+            "In R, `metacore` represents structured metadata and `metatools` applies checks and transformations. `xportr` supports XPORT v5 creation. `haven` handles transport I/O and needs an explicit `version = 5` for an unambiguous v5 write. Inspect the tool matrix for dated releases, defaults and limitations. Existing SAS workflows can use the XPORT engine and independent read-back checks."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cPyTransport",
+            "cHaven",
+            "cXPT",
+            "cPharm"
+          ]
+        },
+        {
+          "title": "Reproduce the environment and the result",
+          "body": [
+            "Save source identifiers, data cutoff, specification revision, interpreter and library versions, locale, time zone, missing-value assumptions and code revision. Run the same input twice and compare ordered keys, selected rows, numeric values and final outputs. Record numeric tolerances in advance. Round for display only after the statistical calculations.",
+            "Use the Python examples as a first pass and the R companions as cross-checks. The downloadable SAS examples illustrate another implementation where a licensed runtime is available. Read the validation report for execution coverage. The displayed code is intended for an external interpreter, and reading it does not execute the program."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cRpilot",
+            "cPharm",
+            "cTrace"
+          ]
+        }
+      ],
+      "exercise": "Recreate the LB-to-ADSL join in pandas. Check that each source observation retains one subject match. Then inspect a subject selected at day 29 and verify that the winning result, qualifier and sequence all come from the same input row. Repeat the smaller check in R.",
+      "takeaway": "Make types, keys, exclusions and ranking rules explicit. Compare subject-level decisions across implementations before comparing model output.",
+      "python": "# Compare a pandas ranking with an independent SQL expression\nimport sqlite3\nimport pandas as pd\n\nx = pd.read_csv(\"data/adam/ADLB.csv\")\nx = x.loc[x.AVISITN.eq(29) & x.AVAL.notna()].copy()\nkeys = [\"USUBJID\", \"PARAMCD\"]\nx[\"distance\"] = (x.ADY - 29).abs()\nranked = x.sort_values(keys + [\"distance\", \"ADY\", \"SRCSEQ\"])\nchosen = ranked.drop_duplicates(keys)[keys + [\"SRCSEQ\"]]\n\ndb = sqlite3.connect(\":memory:\")\nx.to_sql(\"candidate\", db, index=False)\nsql = \"\"\"\nSELECT USUBJID, PARAMCD, SRCSEQ FROM (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY USUBJID, PARAMCD\n    ORDER BY ABS(ADY - 29), ADY, SRCSEQ\n  ) AS rn FROM candidate\n) WHERE rn = 1 ORDER BY USUBJID, PARAMCD\n\"\"\"\nother = pd.read_sql_query(sql, db)\ndb.close()\npd.testing.assert_frame_equal(chosen.reset_index(drop=True), other)\nprint(other.head())",
+      "r": "# Rank complete rows with the same deterministic tie break\nlibrary(dplyr)\nx <- read.csv(\"data/adam/ADLB.csv\")\nchosen <- x |>\n  filter(AVISITN == 29, !is.na(AVAL)) |>\n  arrange(USUBJID, PARAMCD, abs(ADY - 29), ADY, SRCSEQ) |>\n  distinct(USUBJID, PARAMCD, .keep_all = TRUE)\nstopifnot(all(chosen$ANL01FL == \"Y\"))\nprint(head(select(chosen, USUBJID, PARAMCD, SRCSEQ), 5))"
+    },
+    {
+      "id": 14,
+      "title": "Biomarkers and computational biology",
+      "summary": "Follow a molecular observation from a specimen through Genomics Findings into a survival risk set. Your existing skills in provenance, assay quality control and statistical modeling matter most at the boundaries between those layers.",
+      "objectives": [
+        "Distinguish raw molecular artifacts, processed results, clinical observations and analysis variables.",
+        "Route genomic, cell phenotype and residual disease measurements according to their meaning.",
+        "Trace one FLT3 result to a Kaplan–Meier step and evaluate the limits of a subgroup claim."
+      ],
+      "sections": [
+        {
+          "title": "Start with intended use and specimen identity",
+          "body": [
+            "An assay can support eligibility, randomization stratification, a prespecified subgroup, a pharmacodynamic endpoint or exploratory translational research. Each use raises different questions about timing, assay suitability and missing data. Define the clinical use before reducing a complex result to a single variable. A report issued after randomization could describe baseline biology without having determined allocation.",
+            "Maintain a controlled link among the coded participant, collection, specimen, aliquot, assay run, issued report and any correction. Record the consent scope and authorized data access. Genomic records can be identifying even after direct identifiers are removed. Keep sensitive artifacts and re-identification links in appropriately governed systems."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cE18",
+            "cCOU",
+            "cBest"
+          ]
+        },
+        {
+          "title": "Separate four representations of the same biology",
+          "body": [
+            "Raw next-generation sequencing (NGS) reads and their quality scores, alignment files and processed variant call files have different provenance. A pipeline output may contain candidate calls, uncertainty and artifact flags. An issued molecular report records a result within a specified assay scope and quality context. Preserve the version and boundary between automated output and authorized interpretation.",
+            "A clinical observation can represent detection of a defined alteration in a specimen at a given time. An analysis variable can select one such observation before randomization and translate it to a subgroup. Neither a binary status nor an SDTM row reconstructs every read. Document the connection to the appropriate external evidence and agree the required submission scope."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cE18",
+            "cE15",
+            "cGF"
+          ]
+        },
+        {
+          "title": "Route the observation by meaning",
+          "body": [
+            "SDTMIG v3.4 introduced Genomics Findings (GF) and Cell Phenotype Findings (CP). CDISC recommends GF over the deprecated provisional PF domain. Biospecimen Events (BE), Biospecimen Findings (BS) and Related Specimens (RELSPEC) can provide context for specimen handling, characteristics and relationships when applicable.",
+            "A genomic finding can belong in GF. A flow cytometry observation characterizing a population by marker expression can fit CP. A routine cell count can fit LB. An adjudicated disease-response assessment can fit RS. Decide from the measured concept, context and domain assumptions. A shared sample or instrument is insufficient reason to store all outputs in one domain."
+          ],
+          "kind": "CDISC",
+          "refs": [
+            "cGF",
+            "cLab",
+            "cIG"
+          ]
+        },
+        {
+          "title": "Preserve the identity of a somatic result",
+          "body": [
+            "Distinguish a gene symbol from the tested alteration. A result for a FLT3 internal tandem duplication is narrower than a statement about every possible FLT3 alteration. Preserve the method, specimen, genomic reference and locus or target definition as applicable. For a reported variant retain the reference accession and version needed to interpret its coordinates and description.",
+            "Record whether the result concerns tumor, germline or an unresolved source. A tumor-only call can require additional evidence before an origin is assigned. The observed variant allele fraction depends on factors including sample composition and copy number. It cannot be read as the percentage of malignant cells without additional assumptions. Keep the measured quantity separate from that inference."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cVariant",
+            "cHGNC",
+            "cHGVS"
+          ]
+        },
+        {
+          "title": "Trace the FLT3 assay to a baseline variable",
+          "body": [
+            "Open `RAWBIO` row `BIO-001-01`. The sample `BM-001` was collected on 25 December 2024 and reported on 30 December, before randomization on 1 January 2025. The fictional myeloid panel reports a detected FLT3 internal tandem duplication with passing quality control. The source records the assay, pipeline version and genome build.",
+            "In GF, use the subject key, `GFREFID`, `GFSYM = FLT3`, the test and its detail, `GFDTC` and `GFSTRESC = POSITIVE`. The study includes just one FLT3 assay target. The selected result becomes `ADSL.FLT3 = POSITIVE`. A broader transfer would require an explicit target filter and a prespecified rule for discordant tests. The NPM1 exon 12 result remains a separate variable.",
+            "Participant 005 has insufficient material. The tabulation records the failed test context and a missing result. The course assigns `UNKNOWN` downstream. Classifying this participant as negative would inflate the negative denominator and conceal missing assay information."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cGF",
+            "cVariant",
+            "cE18"
+          ]
+        },
+        {
+          "title": "Follow one person into a Kaplan–Meier step",
+          "body": [
+            "Select the default cutoff, overall survival, intention-to-treat population and FLT3-positive subset. The original synthetic data contain 39 eligible participants with this marker, 23 assigned experimental treatment and 16 assigned control. Select the OS parameter from ADTTE, join by participant and verify the marker, assigned arm and origin for participant 001.",
+            "At day 401, 12 experimental participants in this subgroup remain at risk just before the event. Participant 001’s death multiplies survival by 11/12, from approximately 0.6213 to 0.5696. The assay determines membership. The death record determines the event. The other 11 eligible histories determine how much that event changes the curve.",
+            "To audit the denominator, list all positive participants in that arm with `AVAL ≥ 401`. Confirm the same cutoff and treatment grouping, and reconcile any difference before interpreting the estimate. Changing a single marker classification can affect several earlier risk sets even if all event dates stay unchanged."
+          ],
+          "kind": "Study",
+          "refs": [
+            "cTTE",
+            "cKM",
+            "cEstim"
+          ]
+        },
+        {
+          "title": "A prognostic marker and a predictive marker answer different questions",
+          "body": [
+            "A prognostic marker identifies different outcome prospects in a specified clinical setting. A predictive marker indicates variation in the effect of an intervention. Comparing survival between marker-positive and marker-negative participants alone cannot establish treatment-effect modification. Compare treatment contrasts across marker strata on a stated effect scale.",
+            "In a proportional hazards model, include treatment, marker and their interaction. With binary coding, the interaction coefficient describes a log ratio of hazard ratios under the model. A small p-value in one subgroup and a large one in another cannot establish that the effects differ. Check the interaction estimate and uncertainty, prespecification, multiplicity, missing assays and support in each arm.",
+            "The randomized comparison within an observed baseline stratum can still be sparse. In the synthetic example only four people have unknown FLT3 status. An unstable or unavailable hazard ratio in that subset is an informative limitation. The simulation provides no evidence of clinical benefit or predictive validity."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cBest",
+            "cSub",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Treat a gene expression score as a versioned measure",
+          "body": [
+            "An expression matrix can produce a continuous score and a categorical signature call. Document the feature identifiers, scoring model version, normalization reference, scaling, missing-feature policy, threshold and assay eligibility. Retain the continuous score when appropriate. A threshold alone cannot reproduce which side of a cut point a marginal sample would land on after a pipeline update.",
+            "Separate training from evaluation. Choosing the cut point that maximizes survival separation in the same trial makes apparent performance optimistic. For an exploratory analysis, describe the search, evaluate robustness and reserve independent data for testing the frozen specification. For a new analysis variable, state the source measurement and the transformation that produced it."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cE15",
+            "cVal",
+            "cCOU"
+          ]
+        },
+        {
+          "title": "Measurable residual disease needs a time and a method",
+          "body": [
+            "Measurable residual disease (MRD) in AML can be assessed through flow cytometry or a suitable molecular target. Record the specimen, method, target, time point, result, units, quality and applicable detection or quantification limits. A result below the quantification limit, a result with no detectable signal and a failed specimen are different observations.",
+            "A baseline mutation, a later MRD result and morphologic remission describe distinct properties. A patient can remain in morphologic remission while a molecular signal emerges. Use the specified adjudication and confirmation rules before assigning a molecular relapse endpoint. The case uses hematologic relapse. The separate ELN-DAVID MRD update provides further context.",
+            "Grouping people at randomization by a future MRD result can introduce guarantee-time bias because they must survive to provide that specimen. A prespecified landmark analysis can begin at a later assessment among eligible people still at risk. A time-dependent covariate model answers another question and must account for the observation process."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cMRD",
+            "cELN",
+            "cLab"
+          ]
+        },
+        {
+          "title": "Translate exploratory biology into a clinical-use claim carefully",
+          "body": [
+            "Pharmacogenomics can relate genomic characteristics to drug response, exposure or toxicity. Translational analyses might connect a baseline genotype to later expression or resistance. Keep the intended use explicit. A subgroup variable, a randomization stratum and a clinical treatment-selection test can require different evidence even when they concern the same gene.",
+            "A companion diagnostic provides information essential to the safe and effective use of a corresponding therapeutic product. A promising retrospective interaction does not establish that status. Distinguish analytical validity, whether the assay measures its intended target reliably, from clinical validity, whether the result relates to the clinical concept under the proposed conditions. Consult the actual product and diagnostic documentation."
+          ],
+          "kind": "Concept",
+          "refs": [
+            "cE15",
+            "cCDx",
+            "cCOU",
+            "cVal"
+          ]
+        }
+      ],
+      "exercise": "Trace `BIO-001-01` through GF and ADSL to the experimental FLT3-positive OS risk set on day 401. Recalculate the survival multiplier. Compare participant 005 and state why missing assay evidence cannot enter the negative group. Finish by describing one test of treatment-effect modification and its limitations.",
+      "takeaway": "A biomarker variable is a clinical interpretation of a versioned assay in a defined population and time window. Preserve those conditions all the way to the reported effect.",
+      "python": "# Audit the FLT3-ITD subgroup and the OS step at day 401\nimport pandas as pd\n\ngf = pd.read_csv(\"data/sdtm/GF.csv\")\na = pd.read_csv(\"data/adam/ADSL.csv\")\ntte = pd.read_csv(\"data/adam/ADTTE.csv\")\n# The course has one baseline FLT3-ITD test per participant\nitd = gf.loc[gf.GFSYM.eq(\"FLT3\") & gf.GFTESTCD.eq(\"DUPLCN\")]\nx = a.merge(itd[[\"USUBJID\", \"GFSTRESC\", \"GFDTC\"]], on=\"USUBJID\",\n            how=\"left\", validate=\"one_to_one\")\nassert x.FLT3.eq(x.GFSTRESC.fillna(\"UNKNOWN\")).all()\nrand = pd.to_datetime(x.RANDDT, unit=\"D\", origin=\"1960-01-01\")\nassert pd.to_datetime(x.GFDTC).le(rand).all()\n\neligible = x.loc[x.FLT3.eq(\"POSITIVE\") & x.ITTFL.eq(\"Y\"), \"USUBJID\"]\nos = tte.loc[tte.PARAMCD.eq(\"OS\") & tte.USUBJID.isin(eligible)]\narm = os.loc[os.TRT01P.eq(\"Experimental\")]\nrisk = arm.loc[arm.AVAL.ge(401)]\nevents = risk.loc[risk.AVAL.eq(401) & risk.CNSR.eq(0)]\nprint(\"Positive\", len(os), \"At risk\", len(risk), \"Events\", len(events))\nprint(events[[\"USUBJID\", \"AVAL\", \"EVNTDESC\"]])\nprint(\"Survival multiplier\", 1 - len(events) / len(risk))",
+      "r": "# Rebuild the positive experimental risk set from ADSL and ADTTE\na <- read.csv(\"data/adam/ADSL.csv\")\ntte <- read.csv(\"data/adam/ADTTE.csv\")\nids <- subset(a, FLT3 == \"POSITIVE\" & TRT01P == \"Experimental\" & ITTFL == \"Y\")\nrisk <- subset(tte, USUBJID %in% ids$USUBJID & PARAMCD == \"OS\" & AVAL >= 401)\nevents <- subset(risk, AVAL == 401 & CNSR == 0)\nprint(events[c(\"USUBJID\", \"AVAL\", \"EVNTDESC\")])\nprint(1 - nrow(events) / nrow(risk))"
+    },
+    {
+      "id": 15,
+      "title": "Interview preparation and technical judgment",
+      "summary": "A strong answer identifies the clinical question, record grain, evidence, rule, exception and check. Use the synthetic trial to demonstrate those skills precisely while keeping your actual industry experience clear.",
+      "objectives": [
+        "Explain a derivation aloud and defend its assumptions with a specific record.",
+        "Handle ambiguous scenarios by identifying the owner and evidence needed for a decision.",
+        "Describe transferable computational biology skills without implying submission experience you have not had."
+      ],
+      "sections": [
+        {
+          "title": "Explain the SDTM-to-ADaM boundary in one minute",
+          "body": [
+            "Start with the observation. A central lab sends a neutrophil count and unit. SDTM LB preserves the supplied measurement and represents it in a standard unit with a date and source identity. ADLB evaluates which result is baseline, assigns an analysis visit and calculates change according to the SAP. The result table selects the eligible participants and visits.",
+            "Then make the distinction concrete. A new baseline rule can change `BASE` and `CHG` while leaving the observed value in LB intact. A corrected vendor result can change both layers. End by explaining how you would trace a particular change score back to two source observations and a selection rule."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cCollect",
+            "cAD",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "Answer an underspecified derivation question",
+          "body": [
+            "If asked to derive a TEAE, identify which exposure starts the risk period, which observation ends it, whether linked worsening counts and how the SAP treats incomplete dates. State what you would do under the course assumptions and identify which assumptions you would confirm in a new protocol.",
+            "Describe one edge case. A symptom is present before treatment, worsens on the first dose date and has a second episode three weeks later. Show how you would link the earlier segment, compare grade, preserve both occurrences and count the participant once per term. Explain why seriousness and causality remain separate."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cE9",
+            "cAI",
+            "cOC"
+          ]
+        },
+        {
+          "title": "Walk a reviewer backward from a Kaplan–Meier curve",
+          "body": [
+            "Identify the treatment arm, population, endpoint, cutoff and time. List those at risk immediately before the selected event and distinguish deaths from same-day censors. Rebuild the multiplier. Follow an event record through `CNSR`, `ADT`, `STARTDT` and the analysis duration to the death and randomization evidence.",
+            "For a censored participant, explain the last eligible proof of follow-up and why any later record was excluded. If you cannot reproduce the estimate, compare eligibility and censoring before discussing software differences. A curve discrepancy often originates in a single date or a changed participant set."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cTTE",
+            "cKM",
+            "cTrace"
+          ]
+        },
+        {
+          "title": "Resolve a disagreement without inventing a date",
+          "body": [
+            "Imagine the death form identifies 15 April, the disposition record shows 16 April and an AE ends on 14 April. Check each field’s meaning, source, timezone and revision history. A report date can differ from the event date. An AE can resolve before death. Verify whether the apparent disagreement remains after aligning definitions.",
+            "If the sources still conflict, preserve the discrepancy, request authorized reconciliation and document the effect on downstream records. Once resolved, update the source or approved mapping under change control, rerun the affected endpoints and compare risk sets. Choosing the earliest date without evidence could alter the statistical result."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGCP",
+            "cERec",
+            "cTCG"
+          ]
+        },
+        {
+          "title": "Respond to a conformance finding",
+          "body": [
+            "Name the rule and configuration, reproduce the finding and inspect representative rows, metadata and source records. Determine whether it is a data issue, mapping issue, metadata mismatch, rule-version mismatch or a documented feature of the study. Check similar records and assess whether the finding affects interpretation or technical acceptance.",
+            "Explain what a satisfactory resolution looks like. A real defect needs a corrected upstream source or implementation, a clean rerun of the relevant checks and evidence that other outputs remain appropriate. A justified remaining finding needs an accurate explanation and impact assessment in the appropriate reviewer materials. Record who reviewed the decision."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cRules",
+            "cP21",
+            "cPHUSE"
+          ]
+        },
+        {
+          "title": "Translate a genomics example into trial language",
+          "body": [
+            "Describe a sample identifier, report revision, measurement scope and status before mentioning a model. A passing FLT3-ITD report before randomization supports a baseline classification under the course rule. A sample failure remains unknown. Link the resulting ADSL field to the participant’s analysis rows and show how the subgroup filter changes the risk set.",
+            "Distinguish a reproducible biomarker pipeline from a validated treatment-selection claim. Discuss when the biomarker became available, whether its threshold was prespecified, which participants lack results and how an interaction would be evaluated. This demonstrates both computational knowledge and clinical restraint."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGF",
+            "cE18",
+            "cBest"
+          ]
+        },
+        {
+          "title": "Present direct experience and practice separately",
+          "body": [
+            "A precise answer can start, “My background is in computational biology and reproducible data analysis. I can explain how I would map an assay result, document its provenance and test a derivation.” Follow with an example you actually performed. Give the reader enough detail to identify your own contribution, constraints and verification.",
+            "After completing the relevant exercise, you can add, “In a synthetic acute myeloid leukemia case, I traced an FLT3 result through GF and ADSL to an overall survival risk set. I checked how the denominator and the estimate changed.” If you have no direct regulatory submission experience, say so plainly. Avoid claiming ownership of a locked production database, validated environment or agency response without direct evidence."
+          ],
+          "kind": "Teaching",
+          "refs": [
+            "cPilot",
+            "cRpilot",
+            "cGCP"
+          ]
+        },
+        {
+          "title": "Turn a weak answer into a targeted exercise",
+          "body": [
+            "Use the question bank in increasing difficulty. Give foundational answers without notes. For technical questions, supply a dataset key and an example. For advanced questions, name a competing interpretation and explain what would settle it. For scenarios, distinguish what can be computed immediately from what requires clinical, statistical or standards review.",
+            "For a programming task, write a six-row example that contains a tie, a missing value and an ineligible candidate before working on the full dataset. Predict the winning rows on paper. Explain the result aloud, then compare with the model answer. Record any missing concept in your notes and revisit it with a different participant."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cAI",
+            "cTrace",
+            "cE9"
+          ]
+        },
+        {
+          "title": "Know the boundary of course evidence",
+          "body": [
+            "Skills demonstrated here include reading excerpts, following identifiers, checking derivations, explaining assumptions and auditing selected results. Production work adds access-controlled blinding, formal specifications, vendor reconciliation, independent sign-off, evolving standards, tool qualification, dataset packaging and reviewer questions under deadlines.",
+            "Useful questions for an interviewer concern who owns the SAP interpretation, how the team controls standards versions, where computational biomarkers enter the submission workflow and how disagreements between production and independent programs are resolved. Those questions reveal what deep working knowledge means for the specific role."
+          ],
+          "kind": "Practice",
+          "refs": [
+            "cGCP",
+            "cTCG",
+            "cRpilot"
+          ]
+        }
+      ],
+      "exercise": "Give a two-minute explanation of a single result. Include the clinical question, source keys, calculation, edge case, validation and one limitation. Label which steps you performed in this synthetic case and which experiences you can substantiate from your own work. Repeat until the listener can reproduce the decision.",
+      "takeaway": "Specific, defensible examples show what you can do. Clear boundaries around experience make the rest of your answer credible.",
+      "python": "# Interview drill. Explain why relapse gives three different durations\nimport pandas as pd\n\ntte = pd.read_csv(\"data/adam/ADTTE.csv\")\ns = tte.loc[tte.USUBJID.eq(\"LUMEN-301-001\")].copy()\nassert s.PARAMCD.is_unique\nassert s.AVAL.eq(s.ADT - s.STARTDT + 1).all()\nfor col in [\"STARTDT\", \"ADT\"]:\n    s[col] = pd.to_datetime(s[col], unit=\"D\", origin=\"1960-01-01\")\n\nprint(s[[\"PARAMCD\", \"STARTDT\", \"ADT\", \"AVAL\", \"CNSR\", \"EVNTDESC\"]])\nrs = pd.read_csv(\"data/sdtm/RS.csv\")\nprint(rs.loc[rs.USUBJID.eq(\"LUMEN-301-001\"),\n             [\"RSSEQ\", \"RSDTC\", \"RSSTRESC\"]])\n# Which later death would disappear if a 2025 cutoff were applied?",
+      "r": "# Check origin and outcome dates against each parameter\nx <- read.csv(\"data/adam/ADTTE.csv\")\ns <- subset(x, USUBJID == \"LUMEN-301-001\")\nstopifnot(all(s$AVAL == s$ADT - s$STARTDT + 1))\ns$STARTDT <- as.Date(s$STARTDT, origin = \"1960-01-01\")\ns$ADT <- as.Date(s$ADT, origin = \"1960-01-01\")\nprint(s[c(\"PARAMCD\", \"STARTDT\", \"ADT\", \"AVAL\", \"CNSR\", \"EVNTDESC\")])"
+    }
+  ]
+}

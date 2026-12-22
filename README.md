@@ -1,0 +1,78 @@
+# Scientific reviews
+
+[Browse the interactive reviews](https://gitbenlewis.github.io/reviews/) · [Project documentation](https://gitbenlewis.github.io/)
+
+These AI-assisted reviews and exercises explore cancer biology and clinical trial data. Each chapter opens independently in your browser.
+
+## Chapters
+
+<!-- BEGIN GENERATED CHAPTERS -->
+
+### [Acute myeloid leukemia](https://gitbenlewis.github.io/reviews/AML-Atlas/)
+
+Trace AML from disrupted blood cell development to molecular drivers, targeted therapies and trial results.
+
+### [Myelodysplastic syndromes](https://gitbenlewis.github.io/reviews/MDS-Atlas/)
+
+Explore how mutant clones expand in MDS and compare single-cell data, diagnostic criteria and risk models.
+
+### [p53 in cancer](https://gitbenlewis.github.io/reviews/p53-atlas/)
+
+Follow p53 signaling from DNA damage to cell fate and see how TP53 mutations help tumors escape control.
+
+### [Clinical trial data](https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html)
+
+Follow a fictional acute myeloid leukemia trial from source records to CDISC datasets, then analyze safety and survival in Python and R.
+
+### [RAS signaling in cancer](https://gitbenlewis.github.io/reviews/Ras-atlas/)
+
+Trace the RAS switch, compare KRAS, NRAS and HRAS, and examine how tumor type and study design shape the evidence.
+
+### [Farnesyltransferase inhibitors](https://gitbenlewis.github.io/reviews/FTI-Atlas/)
+
+Trace how blocking a lipid modification affects proteins, compare inhibitor structures and weigh clinical evidence in cancer and progeria.
+
+### [Receptor tyrosine kinases](https://gitbenlewis.github.io/reviews/RTK-Atlas/)
+
+Follow KIT from stem cell factor binding to clinical studies, compare HER2 tests and explore 20 human receptor families.
+
+### [Gastrointestinal stromal tumors](https://gitbenlewis.github.io/reviews/GIST-Atlas/)
+
+Trace a gastrointestinal stromal tumor from its site of origin to a molecular diagnosis, a clinical trial and resistance across lesions.
+
+### [Pancreatic ductal adenocarcinoma](https://gitbenlewis.github.io/reviews/PDAC-Atlas/)
+
+Follow a pancreatic tumor from a duct lesion to a biopsy, a genomic result and a clinical trial. Explore how the cells in a sample shape what we can measure.
+
+<!-- END GENERATED CHAPTERS -->
+
+**Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)
+
+**Farnesyltransferase inhibitor resources** · [Reference guide (PDF)](https://gitbenlewis.github.io/reviews/FTI-Atlas/output/pdf/FTI-reference-guide.pdf) · [Evidence tables (ZIP)](https://gitbenlewis.github.io/reviews/FTI-Atlas/output/data/FTI-evidence.zip) · [Chapter notes and offline instructions](FTI-Atlas/)
+
+**Receptor tyrosine kinase resources** · [KIT example](https://gitbenlewis.github.io/reviews/RTK-Atlas/#kit) · [Reference guide (PDF)](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Evidence tables (ZIP)](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Chapter notes and offline instructions](RTK-Atlas/)
+
+## Add a chapter
+
+Start with the [standalone chapter template](templates/chapter/README.md). From the repository root, use Python 3.10 or later to regenerate both chapter lists with `python -B scripts/build_catalog.py`. Only top-level chapters whose `chapter.json` sets `status` to `published` appear in the lists. Use `python -B scripts/build_catalog.py --check` to detect stale lists without writing files.
+
+## Check the site locally
+
+With Node.js 24, Playwright and Google Chrome available, run this command from the repository root.
+
+```sh
+node tests/site.cjs
+```
+
+The test serves the public pages under `/reviews/` on a temporary loopback port. It checks search and filters, follows each chapter link, and exercises interactive content. Missing assets, JavaScript errors and pages stuck loading fail the check. If you use Playwright’s bundled Chromium, set `BROWSER_CHANNEL=chromium`.
+
+The local site test also checks the standalone acute myeloid leukemia and myelodysplastic syndromes atlases without network access and compares the downloaded trial CSV with its companion file. It requires no R installation. [GitHub Actions](.github/workflows/reviews.yml) also runs the [course checks](clinical_trial_data/VALIDATION_REPORT.md), including the Python and R examples, numerical comparisons, PDF checks and offline browser tests.
+
+### Check Safari on an iPhone
+
+The automated checks use Chrome at 320, 390 and 768 CSS pixels with emulated touch, keyboard navigation and horizontal scrolling. Physical iPhone Safari verification remains pending. Use the release under review in portrait and landscape.
+
+1. In **Myelodysplastic syndromes → Single cell**, move **Cells sampled**. Confirm that the result changes and **Reset example** restores it.
+2. In **Acute myeloid leukemia → Trials**, tap **Compare two**. Confirm that both study selectors and evidence columns remain readable.
+3. In **Clinical trial data → Dataset explorer**, select a participant and swipe across the records. Check that only the table scrolls sideways and the filters remain reachable.
+4. Record the tested revision, device, iOS version, orientations and any failures.

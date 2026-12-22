@@ -1,0 +1,258 @@
+{
+  "sources": {
+    "oELN": ["Döhner et al. • European LeukemiaNet adult acute myeloid leukemia recommendations", "https://doi.org/10.1182/blood.2022016867", "Blood, 22 September 2022. Tables 8 and 9 define responses, relapse and time-to-event outcomes."],
+    "oMRD": ["Cloos et al. • ELN-DAVID 2025 update on measurable residual disease", "https://doi.org/10.1182/blood.2025031480", "Blood, 12 March 2026. Target, assay, specimen and time point affect interpretation."],
+    "oAML": ["FDA • Acute Myeloid Leukemia, Developing Drugs and Biological Products for Treatment", "https://www.fda.gov/media/162362/download", "The PDF accessed is marked Revision 1, November 2026. See section III.B and Appendix 2 for FDA recommendations."],
+    "oICH": ["ICH E9(R1) • Estimands and sensitivity analysis", "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9r1-statistical-principles-clinical-trials-addendum-estimands-and-sensitivity-analysis-clinical", "FDA final guidance, May 2021. Connect the clinical question to the treatment effect being estimated."],
+    "oRecistGuide": ["Eisenhauer et al. • RECIST 1.1", "https://dctd.cancer.gov/research/ctep-trials/for-sites/recist-guidelines-v11.pdf", "European Journal of Cancer, 2009. Sections 4.4–4.6 cover response assessment, confirmation and response duration."],
+    "oRecist": ["EORTC • RECIST 1.1 for solid tumors", "https://recist.eortc.org/recist-1-1/", "Target and non-target lesions, nodal measurements, new lesions and progression rules. Separate from the leukemia case."],
+    "oGF": ["CDISC • Genomics Findings", "https://www.cdisc.org/standards/foundational/genomics", "GF in SDTMIG 3.4 and the transition from provisional pharmacogenomics domains."],
+    "oIG": ["CDISC • SDTMIG 3.4", "https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4", "Guide for the GF, CP and biospecimen context. Apply the correct model, errata and controlled terminology for a real study."],
+    "oMap": ["CDISC • SDTMIG 3.3, accessible domain examples", "https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html", "Prior edition used for public examples of DM, EC, SS, RS and TU/TR linkage. GF is a later addition."],
+    "oNCI": ["NCI • Common Terminology Criteria for Adverse Events v6.0", "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf", "22 July 2025. Grading is event-specific. LUMEN-301 uses illustrative grades and count bands."],
+    "oSafety": ["FDA • What is a serious adverse event?", "https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event", "Outcomes and medical importance that can establish seriousness."],
+    "oLicense": ["MedDRA MSSO • Statement on MedDRA data sharing", "https://files.meddra.org/www/Website%20Files/Welcome%20Pages/001301%20Statement%20on%20MedDRA%20Data%20Sharing.pdf", "25 August 2025. Consult the terms governing use, access and redistribution. MedDRA® is a registered trademark of ICH."]
+  },
+  "notes": [
+    {
+      "title": "Study design and the two clocks",
+      "body": "LUMEN-301 is a fictional Phase III parallel-arm trial of adults with acute myeloid leukemia. A fixed allocation schedule balances 120 participants 1:1 in blocks of four. Both arms receive background care. The data show only the assigned oral study component and selected concomitant treatments. The simulation plants edge cases and has no calibrated drug effect. Use it to investigate algorithms. Trial day 1 is randomization. A starter takes the first dose the next day. In this study that dose anchors SDTM study days and ADaM analysis days. Thus the same randomization date can be trial day 1 and study day −1. A nonstarter has no dose-based day.",
+      "refs": ["oICH", "oMap"]
+    },
+    {
+      "title": "A remission label needs supporting evidence",
+      "body": "The fictional committee records an overall response in RAWRESP using a subset of ELN 2022 Table 8. Start with an adequate marrow, less than 5% blasts, no circulating leukemic blasts and no extramedullary disease. Read absolute neutrophils and platelets in 10^9/L. Assign CR at ≥1.0 and ≥100 respectively. Below full recovery, assign CRh when both counts reach ≥0.5 and ≥50 respectively. Reserve CRi for other incomplete recovery in an otherwise eligible remission. These cases assume no platelet transfusion or granulocyte colony-stimulating factor in the prior seven days (SUPPORT7 = N). Actual review considers count evolution, specimen quality and treatment timing. The tabulation preserves the committee decision.",
+      "refs": ["oELN"]
+    },
+    {
+      "title": "No response, missing evidence and relapse",
+      "body": "A living participant without adequate assessment can have a recorded nonevaluable result (NE) or no form. An adequate nonresponse (NR) in this simulation has persistent high marrow blasts. Do not recode an inadequate sample as resistant disease. The scheduled induction reviews are on trial days 29 and 57, with the latter allowed through day 60. The synthetic relapse examples use ≥5% marrow blasts after remission. ELN also allows qualifying reappearance in peripheral blood or new extramedullary disease. Partial remission, morphologic leukemia-free state, early count recovery adjudication and molecular relapse are outside this example.",
+      "refs": ["oELN", "oMRD"]
+    },
+    {
+      "title": "Where the teaching analysis plan makes a choice",
+      "body": "Overall survival follows all randomized participants until death or the last dated evidence of life through the cutoff. The default event-free analysis uses CR, CRh or CRi by trial day 60. Failure after adequate assessment and death before the first assessment count at randomization. An alive, nonevaluable participant is censored at randomization. The default relapse-free clock starts at the first qualifying remission and the duration clock at first strict CR. Each counts hematologic relapse or death. Survivor censoring uses last known alive for relapse-free survival and last adequate review for duration. These responder cohorts condition on a post-randomization outcome. Their curves cannot carry the same causal interpretation as the randomized comparison.",
+      "refs": ["oELN", "oAML", "oICH"]
+    },
+    {
+      "title": "ELN and FDA definitions can differ",
+      "body": "The day-60 landmark and the simplified assessment schedule belong to this trial. FDA guidance gives an intensive-induction example tied to the start of the last induction cycle, assigns induction failure to treatment day 1 and discusses relapse-free survival from randomization in postremission trials. Its documentation criteria for complete remission also differ in count boundaries and transfusion history. The default here follows participants across transplant and subsequent therapy. Censoring earlier can preferentially remove participants whose disease or fitness led to the next treatment. A different rule can change the estimand and may require a supplementary analysis.",
+      "refs": ["oAML", "oELN", "oICH"]
+    },
+    {
+      "title": "A late CR does not erase induction failure",
+      "body": "Participant 011 first reaches CRh on trial day 57 and full CR on day 85. The broad remission rule accepts the earlier review. Under a strict CR-only rule this participant misses the induction deadline and contributes an event-free survival failure. The later CR can still start a descriptive duration of response because that analysis allows the first observed CR throughout follow-up. Participants 020, 031 and 046 illustrate the same timing distinction. Compare the induction response denominator, the strict CR numerator and the population entering a duration analysis.",
+      "refs": ["oELN", "oICH"]
+    },
+    {
+      "title": "Try three audits on participant 001",
+      "body": "Check the two reports on accession S001-03 for the same neutrophil test. Revision 2 reports 1,320 cells/µL, which becomes 1.32 × 10^9/L. Compare the day 28 and day 30 results against a day 29 target. Both miss by one day. Then trace transplant, hematologic relapse and death. Under complete follow-up, 1 January 2025 to 5 February 2026 spans 400 elapsed days or 401 inclusive days. Censoring before transplant discards the later outcome in this analysis even though the source still records it.",
+      "refs": ["oELN", "oICH"]
+    },
+    {
+      "title": "Use the designed exceptions",
+      "body": "002 never started and died early. 003 received the opposite kit. 004 has a measured zero neutrophil baseline, 005 an unavailable FLT3 result and inadequate assessments, 006 a reporting limit and a clotted specimen, and 007 no laboratory or vital-sign records. Compare 008 with 001 for tied death times. 009 has a month-only adverse event onset and first remission on trial day 60. 010 has an event without exposure. 013 dies after transplant without recorded relapse. 014 has two inadequate reviews before relapse. 016 starts another therapy before relapse and dies after the default cutoff.",
+      "refs": ["oELN", "oICH"]
+    },
+    {
+      "title": "A baseline assay and a longitudinal disease marker answer different questions",
+      "body": "FLT3 refers only to an internal tandem duplication assay here. NPM1 refers to a short-variant assay covering exon 12. A negative result is limited to the tested target. The synthetic panel supplies a specimen ID, collection and reporting dates, reference build, method, pipeline version and quality status. Clinical data carry interpreted results. Keep raw reads, alignment files, variant evidence and quality reports in separately governed archives. A baseline call alone cannot establish germline status, measurable residual disease or the predictive value of a treatment. Compare both arms within a baseline stratum and inspect unknowns. A claim of effect modification needs an appropriate interaction analysis and a multiplicity plan.",
+      "refs": ["oGF", "oIG", "oMRD", "oAML"]
+    },
+    {
+      "title": "Keep solid tumors in a separate study",
+      "body": "Consider two measurable non-nodal lesions with diameters 30 and 20 mm at baseline. Assume no new lesions and no progression in non-target disease. The sum falls to 35 mm, a 30% decrease from baseline meeting RECIST 1.1 partial response at that visit. A later sum of 42 mm has risen 20% and 7 mm from the 35 mm nadir, meeting both target progression conditions. Match TULNKID to TRLNKID within participant and assessor. Group measurements by TRLNKGRP and connect them to the response in RS, documenting the relationship with RELREC. The leukemia remission analysis uses no lesion-diameter rule.",
+      "refs": ["oRecist", "oMap", "oELN"]
+    },
+    {
+      "title": "Safety labels are original teaching examples",
+      "body": "The event forms carry local symptom descriptions, categories, grades, investigator causality and seriousness. Grade 4 cases are intentionally enriched to exercise safety filters. These frequencies have no clinical interpretation. The coding labels are invented. No MedDRA dictionary, official codes or CTCAE grading tables are bundled. In a real transfer verify the dictionary version, mapping to Preferred Term and primary System Organ Class, and term-specific grading rules. A severe symptom can be nonserious. A moderate event requiring admission can be serious. Each segment remains a separate record. Patient-level incidence counts a participant once within the selected category.",
+      "refs": ["oNCI", "oSafety", "oLicense"]
+    }
+  ],
+  "mapping": {
+    "DM": {
+      "source": "RAWEDC",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "SUBJID": ["ID"], "SITEID": ["SITE"],
+        "RFICDTC": ["CONSENT"], "RFSTDTC": ["START", "TABLETS"], "RFENDTC": ["END", "TABLETS"],
+        "RFXSTDTC": ["START", "TABLETS"], "RFXENDTC": ["END", "TABLETS"],
+        "RFPENDTC": ["EVENT", "YEAR", "MONTH", "DAY"], "DTHDTC": ["EVENT", "YEAR", "MONTH", "DAY"],
+        "DTHFL": ["EVENT"], "AGE": ["AGE_YRS"], "AGEU": ["AGE_YRS"], "SEX": ["SEX_AT_ENTRY"],
+        "ARMCD": ["PLAN"], "ARM": ["PLAN"], "ACTARMCD": ["KIT", "TABLETS"], "ACTARM": ["KIT", "TABLETS"],
+        "ARMNRS": ["PLAN", "TABLETS"], "COUNTRY": ["COUNTRY"]
+      },
+      "rules": [
+        "Join by full ID across RAWEDC, RAWDOSE and RAWDISP. In every domain retain this ID as USUBJID and set STUDYID to LUMEN-301. Use the three-character suffix only for SUBJID.",
+        "Parse age in years. Map Female and Male to F and M. Expand C and E to Control and Experimental, preserving each assigned PLAN.",
+        "Read the first and last positive RAWDOSE intervals. The first actual kit drives ACTARM here because each participant takes at most one kit type. A nonstarter has a missing actual arm, ARMNRS populated and no first-dose reference date.",
+        "Take participation end and reconciled death from the terminal disposition form. A conflict with the survival record requires investigation. Never select the most convenient death date."
+      ]
+    },
+    "DS": {
+      "source": "RAWDISP",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "DSSEQ": ["YEAR", "MONTH", "DAY", "ROWID"],
+        "DSTERM": ["REASON"], "DSDECOD": ["EVENT"], "DSCAT": ["EVENT"], "DSSCAT": ["EVENT"],
+        "DSSTDTC": ["YEAR", "MONTH", "DAY"], "DSSTDY": ["YEAR", "MONTH", "DAY", "START"]
+      },
+      "rules": [
+        "Pad month and day to two digits and join them to the four-digit year. Order records per subject by date and stable source row ID before assigning DSSEQ.",
+        "Separate the randomization milestone, end of study treatment and end of participation. DISCONTINUED and LAST CONTACT are compact study labels for this example. Review the applicable standard terms for a submission.",
+        "Across the excerpts calculate study day relative to the first positive RAWDOSE start. For a nonnegative date difference add one. Keep negative differences unchanged. Leave the day missing for an incomplete date or absent reference."
+      ]
+    },
+    "SC": {
+      "source": "RAWEDC",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "SCSEQ": ["ROWID"],
+        "SCTESTCD": ["CYTORISK"], "SCTEST": ["CYTORISK"], "SCORRES": ["CYTORISK"],
+        "SCSTRESC": ["CYTORISK"], "SCDTC": ["RISKDATE"], "SCDY": ["RISKDATE", "START"]
+      },
+      "rules": [
+        "Project the one-time sponsor stratification field as CYTORISK, a local teaching code. Preserve its reported category. This is a descriptive baseline characteristic.",
+        "A formal classification or an underlying genetic observation needs its own domain assessment. Do not reconstruct integrated ELN genetic risk from this field, FLT3 and NPM1 alone."
+      ]
+    },
+    "SS": {
+      "source": "RAWSTATUS",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "SSSEQ": ["CONTACT", "ROWID"],
+        "SSTESTCD": ["STATE"], "SSTEST": ["STATE"], "SSORRES": ["STATE"], "SSSTRESC": ["STATE"],
+        "SSDTC": ["CONTACT"], "SSDY": ["CONTACT", "START"]
+      },
+      "rules": [
+        "Store one dated survival status per formal contact as SURVSTAT. Keep the response as recorded and standardize its case. Checks occur at randomization and 1, 28 and 56 days later, then every 56 days until follow-up ends. A terminal status form closes the series.",
+        "An ALIVE status is evidence through that date. SSDTC is the status collection date. Confirm the actual date of death from the reconciled disposition and demographics records."
+      ]
+    },
+    "EC": {
+      "source": "RAWDOSE",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "ECSEQ": ["START", "ROWID"],
+        "ECLNKID": ["ROWID"], "ECTRT": ["KIT"], "ECMOOD": [], "ECPRESP": [],
+        "ECOCCUR": ["TABLETS"], "ECDOSE": ["TABLETS"], "ECDOSU": ["TABLETS"], "ECDOSFRQ": ["TABLETS"],
+        "ECSTDTC": ["START"], "ECENDTC": ["END"], "ECSTDY": ["START"], "ECENDY": ["END", "START"]
+      },
+      "rules": [
+        "The administration log records the daily number of tablets over each inclusive interval. The protocol supplies the once-daily schedule. Keep the collected kit code visible.",
+        "A documented zero represents no dose taken. Set ECOCCUR to N and leave ECDOSE blank. Preserve these rows to explain treatment interruptions."
+      ]
+    },
+    "EX": {
+      "source": "RAWDOSE",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "EXSEQ": ["START", "ROWID"],
+        "EXLNKID": ["ROWID"], "EXTRT": ["KIT"], "EXDOSE": ["TABLETS"], "EXDOSU": ["TABLETS"],
+        "EXDOSFRQ": ["TABLETS"], "EXROUTE": ["KIT"], "EXSTDTC": ["START"], "EXENDTC": ["END"],
+        "EXSTDY": ["START"], "EXENDY": ["END", "START"]
+      },
+      "rules": [
+        "Keep administered intervals with a positive numeric tablet count. Decode kit C or E to its protocol treatment label. Use oral, once-daily study-component units for this exercise.",
+        "Join the exposure interval to EC by subject and source row ID stored in ECLNKID and EXLNKID. The full submission relationship metadata are outside this excerpt.",
+        "Check that positive periods do not overlap. Subject 001 has a three-day hold, so calendar span and exposed days differ."
+      ]
+    },
+    "LB": {
+      "source": "RAWLAB",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "LBSEQ": ["DRAW", "ROWID", "REV"],
+        "LBREFID": ["ACCESSION"], "LBTESTCD": ["ANALYTE"], "LBTEST": ["ANALYTE"],
+        "LBORRES": ["RESULT"], "LBORRESU": ["UNIT"], "LBSTRESC": ["RESULT", "UNIT"],
+        "LBSTRESN": ["RESULT", "UNIT"], "LBSTRESU": ["UNIT"], "LBSTAT": ["RESULT", "REASON"],
+        "LBREASND": ["REASON"], "VISITNUM": ["VISIT"], "LBDTC": ["DRAW"], "LBDY": ["DRAW", "START"],
+        "LBTPT": ["TIMING"]
+      },
+      "rules": [
+        "Group within subject by ACCESSION and ANALYTE. Keep the highest vendor revision. Preserve earlier revisions as evidence. Conflicting results at the same highest revision require reconciliation.",
+        "Translate ANC to NEUT and PLT to PLAT. Preserve original text and units. Divide cells per microliter by 1,000 for 10^9/L. Already standardized units need no scaling.",
+        "A reported bound such as <100 cells/µL becomes <0.1 in LBSTRESC. Leave LBSTRESN blank. A clotted specimen documents NOT DONE. A measured zero remains numeric.",
+        "Order retained accessions by collection date and source order within date before sequencing. Preserve the PREDOSE marker on same-day draws so a baseline rule can use it."
+      ]
+    },
+    "VS": {
+      "source": "RAWVITAL",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "VSSEQ": ["OBSERVED", "ROWID"],
+        "VSTESTCD": ["WEIGHT_KG", "TEMP_C"], "VSTEST": ["WEIGHT_KG", "TEMP_C"],
+        "VSORRES": ["WEIGHT_KG", "TEMP_C"], "VSORRESU": ["WEIGHT_KG", "TEMP_C"],
+        "VSSTRESC": ["WEIGHT_KG", "TEMP_C"], "VSSTRESN": ["WEIGHT_KG", "TEMP_C"],
+        "VSSTRESU": ["WEIGHT_KG", "TEMP_C"], "VISITNUM": ["VISIT"], "VSDTC": ["OBSERVED"],
+        "VSDY": ["OBSERVED", "START"], "VSTPT": ["TIMING"]
+      },
+      "rules": [
+        "Reshape each wide vital-sign form into two records. WEIGHT_KG supplies only WEIGHT, and TEMP_C supplies only TEMP. Both share the same observation date, visit and source locator.",
+        "Read the unit from the source column. Carry the original string and parse the standard numeric result. Within the same form, sequence weight before temperature."
+      ]
+    },
+    "AE": {
+      "source": "RAWAE",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "AESEQ": ["ONSET", "ROWID"],
+        "AEGRPID": ["EPISODE"], "AETERM": ["TERM"], "AEDECOD": ["LOCAL_CODE"], "AEBODSYS": ["LOCAL_CODE"],
+        "AESEV": ["INTENSITY"], "AETOXGR": ["GRADE"], "AESER": ["SERIOUS"], "AESHOSP": ["ADMISSION"],
+        "AEREL": ["RELATED"], "AESTDTC": ["ONSET"], "AEENDTC": ["RESOLVED"], "AESTDY": ["ONSET", "START"],
+        "AEENDY": ["RESOLVED", "START"]
+      },
+      "rules": [
+        "Preserve the investigator wording and map LOCAL_CODE through the fictional symptom catalog. Severity, grade, relatedness, seriousness and admission are separate fields.",
+        "Repeated EPISODE identifies connected segments within a subject. Separate episodes with the same decoded symptom can contribute multiple rows but only one patient to a category.",
+        "Preserve a month-only onset and leave AESTDY missing. Lexical date then source row order creates deterministic sequences without claiming a known within-month chronology."
+      ]
+    },
+    "CM": {
+      "source": "RAWMED",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "CMSEQ": ["START", "ROWID"],
+        "CMTRT": ["PRODUCT"], "CMCAT": ["PURPOSE"], "CMSTDTC": ["START"], "CMENDTC": ["END"],
+        "CMSTDY": ["START"], "CMENDY": ["END", "START"]
+      },
+      "rules": [
+        "Carry each medication interval. Map Support to SUPPORTIVE CARE and New therapy to SUBSEQUENT THERAPY.",
+        "The second category marks a nonprotocol antileukemia regimen. This distinction lets an endpoint rule consider a new therapy without treating routine supportive medication as an intercurrent event."
+      ]
+    },
+    "PR": {
+      "source": "RAWPROC",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "PRSEQ": ["DATE", "ROWID"],
+        "PRTRT": ["PROCEDURE"], "PRDECOD": ["PROCEDURE"], "PRSTDTC": ["DATE"], "PRENDTC": ["DATE"],
+        "PRSTDY": ["DATE", "START"], "PRENDY": ["DATE", "START"]
+      },
+      "rules": [
+        "The procedure transfer records only completed allogeneic transplants. Use STEM CELL TRANSPLANT for the protocol category and retain the allogeneic designation in the local decoded label.",
+        "The transplant date marks the procedure in this excerpt. It does not describe preparation, admission length or subsequent recovery."
+      ]
+    },
+    "GF": {
+      "source": "RAWBIO",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "GFSEQ": ["COLLECTED", "ROWID"],
+        "GFREFID": ["SPECIMEN"], "GFTESTCD": ["GENE", "TARGET"], "GFTEST": ["GENE", "TARGET"],
+        "GFTSTDTL": ["TARGET"], "GFSYM": ["GENE"], "GFSPEC": ["TISSUE", "ASSAY"], "GFMETHOD": ["METHOD", "ASSAY"],
+        "GFGENREF": ["BUILD"], "GFORRES": ["CALL", "QC"], "GFSTRESC": ["CALL", "QC"],
+        "GFSTAT": ["QC", "CALL"], "GFREASND": ["QC"], "GFDTC": ["COLLECTED"], "GFDY": ["COLLECTED", "START"]
+      },
+      "rules": [
+        "Keep gene symbol distinct from test. Here FLT3 always means an internal tandem duplication test and NPM1 a targeted short-variant test. Use DUPLCN or SHRTVAR and qualify the measurement as DETECTION.",
+        "In this panel the source tissue is bone marrow, the material assayed is DNA and the method is targeted next-generation sequencing. The source records the assay configuration even when the specimen cannot be tested.",
+        "For usable samples map Detected and Not detected to the study labels POSITIVE and NEGATIVE. Verify permitted result terminology for the actual test combination before submission. Insufficient material prevents the test. Leave its result missing, carry the reason and derive UNKNOWN downstream.",
+        "Use collection date for GFDTC. Review report date, specimen key, assay and pipeline version in RAWBIO before attributing the result to baseline. This compact GF projection omits variant-level detail."
+      ]
+    },
+    "RS": {
+      "source": "RAWRESP",
+      "fields": {
+        "STUDYID": ["ID"], "DOMAIN": [], "USUBJID": ["ID"], "RSSEQ": ["ASSESSED", "ROWID"],
+        "RSTESTCD": ["READOUT"], "RSTEST": ["READOUT"], "RSCAT": [], "RSEVAL": [],
+        "RSORRES": ["READOUT"], "RSSTRESC": ["READOUT"], "VISITNUM": ["VISIT"],
+        "RSDTC": ["ASSESSED"], "RSDY": ["ASSESSED", "START"]
+      },
+      "rules": [
+        "Take one independent assessment per participant per review. Map the original adjudication to the compact study labels CR, CRh, CRi, NR, NE and RELAPSE. These labels are illustrative.",
+        "Audit the committee evidence on RAWRESP. Compare ANC and PLT with matched LB findings on the same date. A discrepancy requires adjudication. Editing one laboratory value does not change a recorded committee decision.",
+        "A recorded NE is an attempted, inadequate assessment. A missing form has no RS row. Check planned assessments separately before applying a gap rule."
+      ]
+    }
+  }
+}

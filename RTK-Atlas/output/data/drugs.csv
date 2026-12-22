@@ -1,0 +1,347 @@
+﻿id,gene,genes,name,aliases,modality,target,mechanism,state,form,structure,cid,formula,inchikey,assay,selectivity,context,limitation,refs,locators,urls
+t-drug-erlotinib,EGFR,EGFR,Erlotinib,"OSI-774 · CP-358,774",Small molecule · reversible,EGFR kinase,An anilinoquinazoline occupies the nucleotide site. The activation loop can retain an active-like geometry even when substrate turnover is blocked.,ATP pocket · active-like example,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",erlotinib.png,176870,C22H23N3O4,AAKJLRGGTJKAMG-UHFFFAOYSA-N,"The 2.60 Å complex resolves the hinge interaction. In a separate dissociation comparison, the purified kinase released erlotinib faster than lapatinib.",The comparison used EGFR as well as HER2 domains. Relative dissociation is one property of the assay.,EGFR-driven lung adenocarcinoma and enzyme models.,A structure of the isolated reference kinase does not establish sensitivity of an individual tumor.,"p12196540
+p15374980
+p18227510
+pdb1M17
+t-cid-176870","Abstract, 2.6 Å kinase structures and activation loop. See 1M17.
+Abstract, comparison with OSI-774 and ZD-1839, purified domains and phosphorylation recovery. See 1XKK.
+Tables 1 and 2 and accompanying text on gefitinib binding, ATP dependence and gatekeeper context.
+X-ray coordinates, chain A, AQ4. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/12196540/
+https://pubmed.ncbi.nlm.nih.gov/15374980/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2538882/
+https://www.rcsb.org/structure/1M17
+https://pubchem.ncbi.nlm.nih.gov/compound/176870#section=2D-Structure"
+t-drug-gefitinib,EGFR,EGFR,Gefitinib,ZD1839 · Iressa,Small molecule · reversible,EGFR kinase,Gefitinib competes with ATP. A change in the competing substrate can reduce inhibition even when direct drug binding remains strong.,ATP pocket · nucleotide competition,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",gefitinib.png,123631,C22H24ClFN4O3,XGALLCVXEZPNRQ-UHFFFAOYSA-N,Yun and colleagues found low-nanomolar binding to T790M-containing protein. The apparent ATP Michaelis constant changed from 148 μM in L858R to 8.4 μM in L858R/T790M.,The gatekeeper effect depends on the accompanying mutation. The ATP constant changed little for T790M alone versus the reference protein.,EGFR-mutant non-small cell lung cancer. See also MET-mediated escape.,The Michaelis constant describes the enzyme reaction. It differs from an inhibitor dissociation constant.,"p18227510
+p17463250
+t-cid-123631","Tables 1 and 2 and accompanying text on gefitinib binding, ATP dependence and gatekeeper context.
+Abstract, resistant cell line, ERBB3–PI3K mechanism and 18 progression specimens.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pmc.ncbi.nlm.nih.gov/articles/PMC2538882/
+https://pubmed.ncbi.nlm.nih.gov/17463250/
+https://pubchem.ncbi.nlm.nih.gov/compound/123631#section=2D-Structure"
+t-drug-lapatinib,EGFR,"EGFR
+ERBB2",Lapatinib,GW572016 · GW2016,Small molecule · reversible,EGFR and HER2 kinases,"A bulky extension reaches a cavity available when the αC helix moves outward. The molecule can dissociate, although recovery may be slow.",ATP pocket · inactive-like example,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",lapatinib.png,208908,C29H26ClFN4O4S,BCFGMOOMADDAQU-UHFFFAOYSA-N,The EGFR complex and washout experiments showed delayed recovery of receptor phosphorylation after free drug was removed.,Purified EGFR and HER2 intracellular domains both showed slow dissociation compared with the other inhibitors tested.,Comparative receptor biochemistry and tumor cell models.,Persistent inhibition after washout is compatible with slow reversible dissociation. It is insufficient evidence for a covalent bond.,"p15374980
+pdb1XKK
+t-cid-208908","Abstract, comparison with OSI-774 and ZD-1839, purified domains and phosphorylation recovery. See 1XKK.
+X-ray coordinates, chain A, FMM. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/15374980/
+https://www.rcsb.org/structure/1XKK
+https://pubchem.ncbi.nlm.nih.gov/compound/208908#section=2D-Structure"
+t-drug-osimertinib,EGFR,EGFR,Osimertinib,AZD9291 · AZD-9291,Small molecule · covalent,"EGFR kinase, including sensitizing mutants and T790M",Reversible recognition positions a reactive group for covalent attachment to Cys797. A serine substitution removes this sulfur.,ATP site · Cys797,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",osimertinib.png,71496458,C28H33N7O2,DUYJMQONPNNFPI-UHFFFAOYSA-N,"In a crystal with Cys797, ligand YY3 is linked at C9. A separate triple-mutant crystal contains YY3 without this deposited link. Functional resistance was assessed independently.",Cellular inhibition favored tested activating and T790M-containing mutants over reference EGFR. Reference EGFR can still bind drug.,EGFR-mutant non-small cell lung cancer.,The two coordinate sets differ at several residues and in crystallization context. Their comparison cannot isolate one substitution’s energetic effect.,"p24893891
+p32672461
+p32943545
+p25939061
+pdb6JXT
+pdb6LUD
+t-cid-71496458","Abstract and Significance, EGFR mutant selectivity and irreversible activity.
+Abstract, alternative poses with Thr790 and Met790. Reference-like construct in 6JXT.
+Abstract, comparison compound CH7233163. Associated deposit 6LUD contains osimertinib.
+Abstract, initial screen, subsequent 15-person serial analysis and C797S cell model.
+X-ray coordinates, chain A, YY3. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. See struct_conn for the covalent link. Selected coordinates from wwPDB, CC0 1.0.
+X-ray coordinates, chain A, YY3. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/24893891/
+https://pubmed.ncbi.nlm.nih.gov/32672461/
+https://pubmed.ncbi.nlm.nih.gov/32943545/
+https://pubmed.ncbi.nlm.nih.gov/25939061/
+https://www.rcsb.org/structure/6JXT
+https://www.rcsb.org/structure/6LUD
+https://pubchem.ncbi.nlm.nih.gov/compound/71496458#section=2D-Structure"
+t-drug-eai001,EGFR,EGFR,EAI001,57N · EAI-001,Small molecule · allosteric,Mutant EGFR kinase,An allosteric pocket opens beside the nucleotide site. EAI001 and an ATP analogue occupy their respective sites in the same chain.,Adjacent pocket · αC displaced,Diagram of the 2R component matching 57N by standard InChIKey. Assay material need not be stereochemically identical.,eai001.png,51607467,C19H15N3O2S,PWRVRDCBFYLYFU-MRXNPFEDSA-N,The purified enzyme study compared reference and mutant kinase inhibition at two ATP concentrations. The structure identifies the binding site in a T790M/V948R construct.,The allosteric site can distinguish mutant conformations. Engineered V948R helped permit the inactive crystal conformation.,Mechanistic work on EGFR-mutant lung cancer.,The related EAI045 was the principal agent in combination experiments. Keep those experiments separate from the identity of ligand 57N.,"p27251290
+pdb5D41
+t-cid-51607467","Figure 1 and Extended Data Figure 1, EAI001 and EAI045. Abstract and combination experiments, cetuximab. See 5D41.
+X-ray coordinates, chain A, 57N. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Diagram of the 2R component matching 57N by standard InChIKey. Assay material need not be stereochemically identical.","https://pmc.ncbi.nlm.nih.gov/articles/PMC4929832/
+https://www.rcsb.org/structure/5D41
+https://pubchem.ncbi.nlm.nih.gov/compound/51607467#section=2D-Structure"
+t-drug-znl1,EGFR,EGFR,ZNL-1,A1CMF · laboratory probe,Small molecule · covalent,EGFR kinase,An electrophilic group captures Cys775 inside the kinase pocket. Osimertinib attaches to Cys797.,ATP site · Cys775,Parent drawing from a PubChem structural match to PDB component A1CMF by standard InChIKey. The deposited receptor adduct differs from free compound.,znl1.png,168237024,C28H32N8O2,NGHZZCITSZEFOQ-UHFFFAOYSA-N,The 2026 report measured an apparent inhibitory concentration of 17.6 nM for half-maximal inhibition of EGFR L858R by ZNL-1. A separate reference kinase crystal locates the attachment.,The location of a bond establishes site engagement in this construct. It cannot establish kinome selectivity.,Preclinical study of EGFR inhibitor resistance.,An apparent IC50 for a time-dependent inhibitor is assay-specific. ZNL-3 and YNW-1 are distinct compounds.,"p42964983
+pdb9PWI
+t-cid-168237024","Figure 1, ZNL-1 measurements and Cys775 complex. See 9PWI. The deposit cites the earlier preprint, while this reference uses the peer-reviewed report.
+X-ray coordinates, chain A, A1CMF. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. See struct_conn for the covalent link. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent drawing from a PubChem structural match to PDB component A1CMF by standard InChIKey. The deposited receptor adduct differs from free compound.","https://pmc.ncbi.nlm.nih.gov/articles/PMC13720926/
+https://www.rcsb.org/structure/9PWI
+https://pubchem.ncbi.nlm.nih.gov/compound/168237024#section=2D-Structure"
+t-drug-tucatinib,ERBB2,ERBB2,Tucatinib,ONT-380 · Irbinitinib,Small molecule · kinase inhibitor,HER2 kinase,"Receptor inhibition reduces HER2 and HER3 pathway output in susceptible cells, including downstream AKT and MAP kinase signals.",Intracellular kinase inhibition,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",tucatinib.png,51039094,C26H24N8O2,SDEAXTCZPQIFQM-UHFFFAOYSA-N,Biochemical and cell signaling assays both reported single-digit nanomolar inhibition of HER2.,"The reported difference exceeding 1,000-fold in favor of HER2 over EGFR concerned cellular signaling. It is specific to those assay systems.",HER2-amplified breast cancer models and studies combining receptor-directed agents.,A paralogue comparison cannot predict safety or combination benefit in a clinical population.,"p32241871
+t-cid-51039094","Abstract, cellular HER2 versus EGFR potency, downstream signals and xenografts.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/32241871/
+https://pubchem.ncbi.nlm.nih.gov/compound/51039094#section=2D-Structure"
+t-drug-zongertinib,ERBB2,ERBB2,Zongertinib,BI 1810631 · BI-1810631,Small molecule · covalent,HER2 kinase,Acrylamide-mediated engagement of Cys805 inhibits HER2 signaling. The researchers tested the relevance of this residue with a substitution.,Covalent · Cys805,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",zongertinib.png,160283094,C29H29N9O2,YSGNGFPNTLERCR-UHFFFAOYSA-N,Growth inhibition differed by approximately 100-fold between engineered cells dependent on the HER2 YVMA insertion and cells dependent on reference EGFR.,The paired cell models establish relative sparing of reference EGFR. Other alterations and cellular backgrounds can differ.,"HER2-driven lung cancer, including kinase-domain insertion models.",A mutation-specific model cannot substitute for an assay of gene copy number or membrane expression.,"p39248702
+t-cid-160283094","Figures 1–2, Cys805 engagement, HER2 YVMA versus reference EGFR assays and growth inhibition.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pmc.ncbi.nlm.nih.gov/articles/PMC11726021/
+https://pubchem.ncbi.nlm.nih.gov/compound/160283094#section=2D-Structure"
+t-drug-imatinib,KIT,"KIT
+PDGFRA",Imatinib,STI-571 · Gleevec,Small molecule · reversible,KIT and PDGFRA in this review. Also inhibits non-receptor kinases including ABL.,The kinase pocket accommodates the inhibitor in an inactive conformation. Binding alters the regulatory position of the juxtamembrane region.,Inactive kinase · deep pocket,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",imatinib.png,5291,C29H31N7O,KTUFNOKKBVMGRW-UHFFFAOYSA-N,Paired structures of KIT with and without inhibitor distinguish drug-mediated inhibition from the native autoinhibitory configuration.,Sensitivity varies across KIT and PDGFRA alterations. The receptor examples cover only part of this compound’s target range.,KIT- or PDGFRA-altered gastrointestinal stromal tumors.,A contact with the reference residue does not establish the activity of a mutant. Secondary alleles may differ across lesions.,"p10991971
+p15123710
+p15930355
+p30792533
+p32972961
+pdb1T46
+t-cid-5291","Abstract, KIT, PDGF receptor and ABL studies of STI571.
+Abstract, unbound and STI-571-bound KIT and the juxtamembrane segment. See 1T46.
+Abstract, comparison of acquired, primary and absent resistance. See the 15 acquired cases.
+Abstract, secondary KIT mutation classes and differences between tested inhibitors.
+Abstract, tumor and plasma findings after avapritinib or imatinib in seven people.
+X-ray coordinates, chain A, STI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/10991971/
+https://pubmed.ncbi.nlm.nih.gov/15123710/
+https://pubmed.ncbi.nlm.nih.gov/15930355/
+https://pubmed.ncbi.nlm.nih.gov/30792533/
+https://pubmed.ncbi.nlm.nih.gov/32972961/
+https://www.rcsb.org/structure/1T46
+https://pubchem.ncbi.nlm.nih.gov/compound/5291#section=2D-Structure"
+t-drug-sunitinib,KIT,"KIT
+KDR",Sunitinib,SU11248 · SU-11248,Small molecule · kinase inhibitor,KIT and vascular endothelial growth factor receptors,"On KIT, sunitinib can bind while the juxtamembrane segment maintains the autoinhibited state. Other receptor targets contribute to its broader biology.",Autoinhibited KIT,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",sunitinib.png,5329102,C22H27FN4O2,WINHZLLDWRZWRT-ATVHPVEESA-N,The KIT crystal and enzyme measurements support binding to autoinhibited KIT. A shift in kinase-state balance helps explain reduced inhibition of D816H.,Models of gastrointestinal stromal tumors showed stronger coverage of several secondary ATP-pocket substitutions than of activation-loop lesions.,KIT-mutant gastrointestinal stromal tumor models after imatinib exposure.,The particular secondary allele and original driver both matter. A broad target profile is distinct from broad coverage of KIT variants.,"p19164557
+p30792533
+p22988103
+pdb3G0E
+t-cid-5329102","Abstract, KIT autoinhibition and D816H activation equilibrium. See 3G0E.
+Abstract, secondary KIT mutation classes and differences between tested inhibitors.
+Abstract, juxtamembrane context in VEGFR2 inhibitor comparisons. See 4AG8.
+X-ray coordinates, chain A, B49. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/19164557/
+https://pubmed.ncbi.nlm.nih.gov/30792533/
+https://pubmed.ncbi.nlm.nih.gov/22988103/
+https://www.rcsb.org/structure/3G0E
+https://pubchem.ncbi.nlm.nih.gov/compound/5329102#section=2D-Structure"
+t-drug-avapritinib,PDGFRA,"PDGFRA
+KIT",Avapritinib,BLU-285,Small molecule · kinase inhibitor,PDGFRA and KIT,Recognition of an active kinase conformation permits inhibition of activation-loop substitutions that destabilize inactive states.,Active conformation favored,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",avapritinib.png,118023034,C26H27FN10,DWYRIWUZIJHQKQ-SANMLTNESA-N,Evans and colleagues reported subnanomolar inhibitory potency against PDGFRA D842V and KIT D816V in preclinical assays.,"The experiments compared homologous activation-loop positions. Their diseases, mutation spectra and response endpoints remain distinct.",PDGFRA-mutant gastrointestinal stromal tumors and KIT-mutant disease models.,Activity against a single activation-loop change need not persist after selection of a second kinase mutation.,"p29093181
+p32972961
+t-cid-118023034","Abstract, active-state recognition and KIT D816V and PDGFRA D842V potency.
+Abstract, tumor and plasma findings after avapritinib or imatinib in seven people.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/29093181/
+https://pubmed.ncbi.nlm.nih.gov/32972961/
+https://pubchem.ncbi.nlm.nih.gov/compound/118023034#section=2D-Structure"
+t-drug-ripretinib,KIT,"KIT
+PDGFRA",Ripretinib,DCC-2618,Small molecule · kinase inhibitor,KIT and PDGFRA,The inhibitor constrains the kinase activation switch and favors an inactive arrangement.,Switch-control inhibition,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",ripretinib.png,71584930,C24H21BrFN5O2,CEFJVGZHQAGLHS-UHFFFAOYSA-N,Smith and colleagues examined signaling and growth across a panel of oncogenic and secondary resistance variants.,Coverage extended across mutations affecting several regions of KIT and PDGFRA. “Broad” describes the tested panel.,Gastrointestinal stromal tumor and mast cell disease models.,A mutation panel cannot measure how different subclones coexist in an individual tumor.,"p31085175
+t-cid-71584930","Abstract, switch-control inhibition and KIT and PDGFRA mutant coverage.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/31085175/
+https://pubchem.ncbi.nlm.nih.gov/compound/71584930#section=2D-Structure"
+t-drug-bezuclastinib,KIT,KIT,Bezuclastinib,PLX9486 · CGT9486,Small molecule · kinase inhibitor,KIT,An inhibitor suited to active KIT was paired with sunitinib to address different sets of secondary kinase alterations.,Active conformation · type I,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",bezuclastinib.png,75593308,C19H17N5O,NVSHVYGIYPBTEZ-UHFFFAOYSA-N,PLX9486 suppressed KIT signaling in two imatinib-resistant gastrointestinal stromal tumor xenograft models. An early nonrandomized study examined complementary coverage.,The rationale concerns activation-loop variants alongside ATP-pocket variants. It does not imply equal activity against all KIT mutants.,"Advanced gastrointestinal stromal tumors, including the subsequent randomized PEAK study.",Only a comparison controlling the backbone therapy can estimate the incremental effect of a partner. The early cohorts cannot supply that contrast.,"p30523507
+p34236401
+c-fda-bezuclastinib
+t-cid-75593308","Abstract, two imatinib-resistant gastrointestinal stromal tumor models.
+Abstract, study design and nonrandomized comparisons of PLX9486 alone or with other kinase inhibitors.
+24 November indication, PEAK study population, central review, crossover and boxed liver warning.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/30523507/
+https://pubmed.ncbi.nlm.nih.gov/34236401/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors
+https://pubchem.ncbi.nlm.nih.gov/compound/75593308#section=2D-Structure"
+t-drug-quizartinib,FLT3,"FLT3
+KIT
+PDGFRA
+PDGFRB
+RET",Quizartinib,AC220 · AC-220,Small molecule · kinase inhibitor,"FLT3, with additional activity on related receptors","Quizartinib extends past the ATP site into a pocket exposed by displacement of the DFG motif, a short sequence at the start of the activation loop.",Type II · DFG-out,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",quizartinib.png,24889392,C29H32N6O4S,CVWXJKQAOSCOAB-UHFFFAOYSA-N,In one MOLM-13 growth assay the IC50 rose from 1.6 nM without added FLT3 ligand to 5.6 nM with ligand. The same study measured the downstream signals.,"FLT3 is a principal target. Inhibition of KIT, PDGF receptors and RET was also reported. Different substitutions at D835 need separate assessments.",Acute myeloid leukemia with a FLT3 internal tandem duplication.,The ligand comparison concerns a cell line with both mutant and reference FLT3. A reference kinase crystal has no internal tandem duplication.,"p19654408
+p22504184
+p25837374
+p26108694
+p31692922
+pdb4XUF
+t-cid-24889392","Abstract, AC220 kinase selectivity and FLT3 activity.
+Abstract, kinase panel and eight selected cases after AC220.
+Results, FLT3 complex, activation loop and interpretation of substitutions. See 4XUF.
+Abstract, substitution-specific response of FLT3 D835 variants to type II inhibitors.
+Figures 1A and 1D, MOLM-13 with and without FLT3 ligand. Figure 5 and Discussion, binding mode, activation-loop disorder and superposition. See 6JQR.
+X-ray coordinates, chain A, P30. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/19654408/
+https://pubmed.ncbi.nlm.nih.gov/22504184/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4383440/
+https://pubmed.ncbi.nlm.nih.gov/26108694/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6817455/
+https://www.rcsb.org/structure/4XUF
+https://pubchem.ncbi.nlm.nih.gov/compound/24889392#section=2D-Structure"
+t-drug-gilteritinib,FLT3,"FLT3
+AXL",Gilteritinib,ASP2215 · ASP-2215,Small molecule · kinase inhibitor,FLT3 and AXL,Gilteritinib binds at the hinge and inhibits several activated FLT3 forms. It can accommodate different kinase conformations.,Type I activity · ATP site,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",gilteritinib.png,49803313,C29H44N8O3,GYQYAJJFPNQOOW-UHFFFAOYSA-N,Mori and colleagues measured biochemical IC50 values of 0.29 nM for FLT3 and 0.73 nM for AXL. A separate MOLM-13 growth study found 15.5 and 20.3 nM without and with added FLT3 ligand.,KIT inhibition in the biochemical study required 230 nM for a half-maximal effect. Other kinases were also affected in the panel.,"FLT3-mutated acute myeloid leukemia, including models with activation-loop substitutions.",The kinase assays used ATP adjusted to each enzyme. Interpreting all concentrations as measures of cell killing would mix endpoints.,"p28516360
+p31692922
+pdb6JQR
+t-cid-49803313","Table 1 and kinase panel, FLT3, AXL and KIT. Figure 1 and mutant cell assays. Abstract, type I designation.
+Figures 1A and 1D, MOLM-13 with and without FLT3 ligand. Figure 5 and Discussion, binding mode, activation-loop disorder and superposition. See 6JQR.
+X-ray coordinates, chain A, C6F. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pmc.ncbi.nlm.nih.gov/articles/PMC5613053/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6817455/
+https://www.rcsb.org/structure/6JQR
+https://pubchem.ncbi.nlm.nih.gov/compound/49803313#section=2D-Structure"
+t-drug-midostaurin,FLT3,FLT3,Midostaurin,PKC412 · CGP 41251,Small molecule · kinase inhibitor,FLT3 in this comparison,"In FLT3-dependent cells, inhibition of receptor phosphorylation accompanies lower STAT5 and ERK phosphorylation.",Activation-loop mutant activity,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",midostaurin.png,9829523,C35H30N4O4,BMGQWWVMWDBQGC-IIFHNQTCSA-N,Barry and colleagues tested eight activation-loop mutants in engineered cells. All eight showed inhibition of cell growth and receptor phosphorylation.,A separate MOLM-13 experiment measured growth IC50 values of 20.7 and 63.7 nM without and with added FLT3 ligand. Neither comparison establishes FLT3 exclusivity.,Leukemia models with activating FLT3 alterations.,Dependence on a single engineered receptor does not reproduce the clonal diversity of acute myeloid leukemia.,"p17827387
+p31692922
+t-cid-9829523","Abstract, panel of eight FLT3 activation-loop variants and phosphoprotein readouts.
+Figures 1A and 1D, MOLM-13 with and without FLT3 ligand. Figure 5 and Discussion, binding mode, activation-loop disorder and superposition. See 6JQR.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/17827387/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6817455/
+https://pubchem.ncbi.nlm.nih.gov/compound/9829523#section=2D-Structure"
+t-drug-axitinib,KDR,"KDR
+FLT1
+FLT4",Axitinib,AG-013736 · AG-13736,Small molecule · kinase inhibitor,"VEGFR2, VEGFR1 and VEGFR3",Inhibition of the kinase domain interrupts the response of endothelial cells to vascular endothelial growth factor (VEGF).,Intracellular kinase pocket,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",axitinib.png,6450551,C22H18N4OS,RITAVMQDGBJQJZ-FMIVXFBMSA-N,Hu-Lowe and colleagues linked inhibition of VEGF receptor phosphorylation to effects on endothelial cells and tumor vascularity in preclinical systems.,"Counterscreens favored VEGF receptor kinases. The 4AG8 structure captures only VEGFR2, encoded by KDR.",Angiogenesis in solid tumor models.,An antiangiogenic effect can originate in host vessels. It does not demonstrate dependence of malignant cells on a KDR mutation.,"p19010843
+p22988103
+pdb4AG8
+t-cid-6450551","Abstract, Results on receptor autophosphorylation, counterscreens and angiogenesis.
+Abstract, juxtamembrane context in VEGFR2 inhibitor comparisons. See 4AG8.
+X-ray coordinates, chain A, AXI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/19010843/
+https://pubmed.ncbi.nlm.nih.gov/22988103/
+https://www.rcsb.org/structure/4AG8
+https://pubchem.ncbi.nlm.nih.gov/compound/6450551#section=2D-Structure"
+t-drug-lorlatinib,ALK,"ALK
+ROS1",Lorlatinib,PF-06463922,Small molecule · kinase inhibitor,ALK and ROS1,A compact macrocycle binds the kinase domain. The development program tested inhibition of resistant receptor variants alongside drug distribution.,Macrocyclic ATP-site inhibitor,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",lorlatinib.png,71731823,C21H19FN6O2,IIXWYSCJSQVBQM-LLVKDONJSA-N,Zou and colleagues observed regression in an EML4–ALK brain metastasis model in mice. The kinase crystal independently establishes binding at ALK.,Activity extended to multiple single resistance substitutions. Tumors with two substitutions on one allele can behave differently.,ALK-rearranged non-small cell lung cancer.,An isolated kinase lacks a fusion partner. Brain exposure and tumor response cannot be inferred from molecular size alone.,"p24819116
+p26144315
+p29650534
+pdb4CLI
+t-cid-71731823","Abstract, macrocycles and compound 8k (PF-06463922). See 4CLI.
+Abstract, ALK variant panel and brain metastasis models.
+Abstract, 20 repeat samples, resistant models and three sequential exome analyses.
+X-ray coordinates, chain A, 5P8. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/24819116/
+https://pubmed.ncbi.nlm.nih.gov/26144315/
+https://pubmed.ncbi.nlm.nih.gov/29650534/
+https://www.rcsb.org/structure/4CLI
+https://pubchem.ncbi.nlm.nih.gov/compound/71731823#section=2D-Structure"
+t-drug-neladalkib,ALK,ALK,Neladalkib,NVL-655 · NUV-655,Small molecule · kinase inhibitor,"ALK, including compound resistance variants",The macrocycle can occupy the pocket beside Arg1202 even with a second substitution at Leu1196.,ATP pocket · solvent-front accommodation,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",neladalkib.png,164718816,C23H22ClFN6O,FWZSCAQEBTVTOM-GFCCVEGCSA-N,The biochemical and cellular program tested single and compound mutants. A complex with G1202R/L1196M confirms the two changes on one kinase domain.,Lin and colleagues reported a 22-fold to greater than 874-fold preference for ALK over TRK across their comparisons.,ALK-driven lung cancer models and early translational observations.,Each ratio depends on the compared kinases and assay. This range cannot predict the frequency of a neurologic adverse event.,"p39269178
+pdb9GBE
+t-cid-164718816","Abstract and Figure 1, NVL-655, compound-mutant ALK and selectivity relative to TRK. See 9GBE.
+X-ray coordinates, chain A, A1IJ8. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pmc.ncbi.nlm.nih.gov/articles/PMC11609626/
+https://www.rcsb.org/structure/9GBE
+https://pubchem.ncbi.nlm.nih.gov/compound/164718816#section=2D-Structure"
+t-drug-repotrectinib,ROS1,"ROS1
+NTRK1
+NTRK2
+NTRK3
+ALK",Repotrectinib,TPX-0005 · Augtyro,Small molecule · kinase inhibitor,"ROS1, TRKA, TRKB, TRKC and ALK",Its compact binding geometry accommodates several changes where the ATP pocket opens toward solvent.,Compact macrocycle · solvent front,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",repotrectinib.png,135565923,C18H18FN5O2,FIKPXCOQUIZNHB-WDEREUQCSA-N,Drilon and colleagues tested mutant kinase models in cells and animals and described initial responses in fusion-positive cancers after earlier inhibitors.,The panel includes ROS1 and TRK solvent-front changes. Shared geometry does not imply equivalent potency for every target or variant.,ROS1-rearranged lung cancer and NTRK fusion-positive solid tumors.,"A fusion, a kinase-domain resistance alteration and expression of an intact receptor are different molecular findings.","p30093503
+p34625502
+t-cid-135565923","Abstract, TPX-0005 solvent-front activity across kinases and fusion-positive examples.
+Abstract, compact inhibitor geometry and activity against mutant TRK fusion proteins.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/30093503/
+https://pubmed.ncbi.nlm.nih.gov/34625502/
+https://pubchem.ncbi.nlm.nih.gov/compound/135565923#section=2D-Structure"
+t-drug-zidesamtinib,ROS1,ROS1,Zidesamtinib,NVL-520 · NUV-520,Small molecule · kinase inhibitor,ROS1 and mutant ROS1 fusion kinases,The inhibitor was evaluated against fusion-driven ROS1 including the G2032R solvent-front substitution.,Solvent-front variant coverage,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",zidesamtinib.png,166560233,C22H22FN7O,DTWUUAFTYSMNQX-GFCCVEGCSA-N,"Biochemical assays, cellular models, intracranial models and initial patient observations addressed separate questions about engagement, growth and distribution.",In the reported comparisons the G2032R kinase remained more susceptible than TRK family kinases.,ROS1 fusion-positive non-small cell lung cancer.,Different resistance variants can coexist. Selectivity in a kinase panel does not show which alteration drives a particular progressing lesion.,"p36511802
+p40299789
+t-cid-166560233","Abstract and Significance, NVL-520, G2032R, TRK comparison and distribution.
+Abstract, inhibition of ROS1 variants by zidesamtinib.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/36511802/
+https://pubmed.ncbi.nlm.nih.gov/40299789/
+https://pubchem.ncbi.nlm.nih.gov/compound/166560233#section=2D-Structure"
+t-drug-selpercatinib,RET,RET,Selpercatinib,LOXO-292 · Retevmo,Small molecule · kinase inhibitor,RET kinase,The ligand reaches the back cleft by a path that avoids direct dependence on the narrow gate beside Val804.,ATP site and back cleft,The stereospecified parent in CID 155804485 matches PDB component Q6G. The name search record CID 134436906 leaves stereochemistry unspecified.,selpercatinib.png,155804485,C29H31N7O3,XIIOFHFUYBLOLW-ZRZAMGCNSA-N,Structural analysis and mutant cell assays distinguished gatekeeper substitutions from changes at the solvent front and the hinge.,Substitutions at Gly810 or Tyr806 can impair inhibition despite retained activity against certain Val804 variants.,RET fusion-positive lung cancer and RET-mutated medullary thyroid carcinoma.,The crystal contains the reference kinase. An observed contact does not automatically predict resistance from a new substitution.,"p33161056
+p31988000
+pdb7JU6
+t-cid-155804485","Abstract, hinge and solvent-front variants, inhibition assays and the back cleft. See 7JU6.
+Figure 1 and accompanying text, KIF5B–RET case and the emergence of G810 variants across samples.
+X-ray coordinates, chain A, Q6G. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. The stereospecified parent in CID 155804485 matches PDB component Q6G. The name search record CID 134436906 leaves stereochemistry unspecified.","https://pubmed.ncbi.nlm.nih.gov/33161056/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7430178/
+https://www.rcsb.org/structure/7JU6
+https://pubchem.ncbi.nlm.nih.gov/compound/155804485#section=2D-Structure"
+t-drug-pemigatinib,FGFR1,"FGFR1
+FGFR2
+FGFR3",Pemigatinib,INCB054828 · INCB-054828,Small molecule · kinase inhibitor,"FGFR1, FGFR2 and FGFR3",Receptor kinase inhibition involves a network of hinge and surrounding pocket contacts. The structure shows the binding site in FGFR1.,ATP pocket · hinge contacts,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",pemigatinib.png,86705695,C24H27F2N5O4,HCDMJFOHIXMBOV-UHFFFAOYSA-N,Lin and colleagues compared inhibition across family members and characterized access to the gatekeeper region using an FGFR1 complex.,The study favored FGFR1–3 and distinguished smaller gatekeeper changes from bulkier substitutions.,"Fibroblast growth factor receptor models, including the interpretation of FGFR2-altered cholangiocarcinoma.",The structural record is FGFR1. A clinical trial selecting FGFR2 rearrangements uses a different gene and a specific assay.,"p36698015
+p37843855
+pdb7WCL
+t-cid-86705695","Abstract, FGFR1 complex, receptor selectivity and gatekeeper interpretation. See 7WCL.
+Results, FGFR2 gatekeeper and molecular brake changes in cholangiocarcinoma.
+X-ray coordinates, chain A, 8ZF. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/36698015/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10767308/
+https://www.rcsb.org/structure/7WCL
+https://pubchem.ncbi.nlm.nih.gov/compound/86705695#section=2D-Structure"
+t-drug-futibatinib,FGFR2,"FGFR2
+FGFR1
+FGFR3
+FGFR4",Futibatinib,TAS-120 · TAS120,Small molecule · covalent,FGFR1 through FGFR4,The inhibitor forms a covalent attachment at a conserved cysteine in the receptor kinase family.,Irreversible kinase inhibition,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",futibatinib.png,71621331,C22H22N6O3,KEIPNCCJPRMIAX-HNNXBMFYSA-N,A 296-kinase assay reported IC50 values from 1.4 to 3.7 nM for the four FGFRs. Selected resistant FGFR2 models retained inhibition.,"The researchers observed activity against several changes that compromised reversible FGFR inhibitors, with mutation-specific differences.",FGFR2 fusion-positive intrahepatic cholangiocarcinoma and related models.,The translational series after earlier FGFR inhibitors contained four patients. That evidence cannot establish the best sequence of therapies.,"p32973082
+p37077386
+p31109923
+t-cid-71621331","Abstract, 296-kinase panel and irreversible inhibition of FGFR1–4.
+Abstract, futibatinib development and irreversible FGFR inhibition.
+Abstract, four patients with FGFR2 fusions, distinct prior inhibitors and functional comparisons.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/32973082/
+https://pubmed.ncbi.nlm.nih.gov/37077386/
+https://pubmed.ncbi.nlm.nih.gov/31109923/
+https://pubchem.ncbi.nlm.nih.gov/compound/71621331#section=2D-Structure"
+t-drug-lirafugratinib,FGFR2,FGFR2,Lirafugratinib,RLY-4008,Small molecule · covalent,FGFR2 kinase,Lirafugratinib preferentially inhibits FGFR2 while reducing engagement of other fibroblast growth factor receptors.,Irreversible · paralogue-selective,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",lirafugratinib.png,155309155,C28H24FN7O2,XOQVZSSDIQQUGO-UHFFFAOYSA-N,"Subbiah and colleagues reported greater than 250-fold selectivity over FGFR1 and greater than 5,000-fold over FGFR4 in vitro.",Activity against selected resistant models coexists with later selection of additional FGFR2 kinase variants and parallel signaling pathways.,"FGFR2-driven tumors, including intrahepatic cholangiocarcinoma.",A fold difference from a preclinical panel provides no denominator for patient toxicity or resistance.,"p37270847
+p38300868
+p41571046
+t-cid-155309155","Abstract, RLY-4008 in vitro comparison against FGFR1 and FGFR4 and tumor models.
+Abstract, lirafugratinib selectivity and irreversible FGFR2 binding.
+Abstract, 28 treated participants and the subgroup of 16 without prior FGFR inhibition.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/37270847/
+https://pubmed.ncbi.nlm.nih.gov/38300868/
+https://pubmed.ncbi.nlm.nih.gov/41571046/
+https://pubchem.ncbi.nlm.nih.gov/compound/155309155#section=2D-Structure"
+t-drug-capmatinib,MET,MET,Capmatinib,INC280 · INCB28060,Small molecule · kinase inhibitor,MET kinase,Capmatinib inhibits the intracellular kinase of the hepatocyte growth factor receptor.,Type I ATP-site inhibition,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",capmatinib.png,25145656,C23H17FN6O,LIOLIMKSCNQPLV-UHFFFAOYSA-N,"Preclinical testing found activity in models driven by MET amplification, marked overexpression, exon 14 skipping or ligand activation.",Kinase screening favored MET. Relative kinase selectivity does not make these four contexts interchangeable biomarkers.,Non-small cell lung cancer models and MET exon 14 skipping.,"The amount, mechanism and location of MET activation all matter. A positive protein stain alone cannot identify exon skipping.","p30674502
+p35690785
+t-cid-25145656","Abstract, Results on MET activation contexts, kinase specificity and xenografts.
+Abstract, MET activation-loop substitutions after type I inhibitors and model comparisons.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/30674502/
+https://pubmed.ncbi.nlm.nih.gov/35690785/
+https://pubchem.ncbi.nlm.nih.gov/compound/25145656#section=2D-Structure"
+t-drug-savolitinib,MET,MET,Savolitinib,AZD6094 · HMPL-504 · Volitinib,Small molecule · kinase inhibitor,MET kinase,"Inhibition of MET can interrupt signaling through MAP kinase and PI3 kinase pathways. With an EGFR inhibitor, the intent is to block a potential bypass input.",MET pathway blockade,"Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",savolitinib.png,68289010,C17H15N9,XYDNMOZJKOGZLS-NSHDSACASA-N,Two patient-derived papillary renal cell carcinoma models showed pharmacodynamic effects. Later lung cancer trials compared the combination against chemotherapy.,MET selectivity at the kinase level differs from patient selection based on copy gain or high expression.,Papillary renal cell carcinoma models and advanced EGFR-mutant non-small cell lung cancer after prior EGFR inhibition.,The randomized lung cancer comparisons used distinct assay and prior treatment requirements. They cannot estimate a single-agent effect of savolitinib.,"p25779944
+p41544643
+p42929693
+t-cid-68289010","Abstract, two papillary renal cell carcinoma xenograft models and pathway effects of AZD6094.
+SACHI abstract, Methods and Findings. Test hierarchy, 30 August 2024 interim cutoff, assigned and treated patients.
+SAFFRON abstract, Background, Methods and Results. Central assessment, MET assay thresholds, screened and randomized groups, progression, overall survival and safety.
+NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.","https://pubmed.ncbi.nlm.nih.gov/25779944/
+https://pubmed.ncbi.nlm.nih.gov/41544643/
+https://pubmed.ncbi.nlm.nih.gov/42929693/
+https://pubchem.ncbi.nlm.nih.gov/compound/68289010#section=2D-Structure"
+t-drug-cetuximab,EGFR,EGFR,Cetuximab,IMC-C225 · Erbitux,Antibody,EGFR extracellular domain III,Part of the Fab footprint overlaps the ligand-binding surface. The Fab also obstructs the extended arrangement associated with receptor pairing.,Ligand-site blockade,Monoclonal antibody. The 1YY9 model contains only the antigen-binding fragment and receptor ectodomain.,,,,,An EGFR ectodomain complex located the contact surface. Subsequent binding experiments distinguished the effects of S492R on two antibodies.,Panitumumab retained binding to the altered receptor in the reported system despite impaired cetuximab binding.,Colorectal cancer with acquired resistance to EGFR antibodies.,Resistance at the epitope differs from downstream pathway activation. The same clinical progression phenotype can result from either.,"p15837620
+p22270724
+p27658254
+pdb1YY9","Abstract, tethered conformation and antibody contacts on domain III. See 1YY9.
+Abstract, ten progression cases and S492R antibody comparisons.
+Abstract, EGFR epitope and panitumumab recognition after cetuximab resistance.
+X-ray coordinates, chain A and C, D, Cetuximab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.","https://pubmed.ncbi.nlm.nih.gov/15837620/
+https://pubmed.ncbi.nlm.nih.gov/22270724/
+https://pubmed.ncbi.nlm.nih.gov/27658254/
+https://www.rcsb.org/structure/1YY9"
+t-drug-trastuzumab,ERBB2,ERBB2,Trastuzumab,Herceptin · anti-HER2,Antibody,HER2 extracellular domain IV,Trastuzumab recognizes a surface near the membrane end of the extracellular receptor. The intact antibody can also engage immune effector functions.,Membrane-proximal epitope,Monoclonal antibody. The 1N8Z representation is a Fab fragment with no attached cytotoxic drug.,,,,,The antigen-binding fragment structure locates the site. Antibody-dependent cell killing assays ask a separate question about the intact molecule.,The epitope differs from the pertuzumab site. Trastuzumab also supplies the targeting framework for distinct payload-bearing agents.,HER2-expressing breast cancer models.,"The Fab crystal lacks Fc, immune cells and a membrane. Presence of the epitope alone cannot establish a response threshold.","p12610629
+p36914633
+p19010901
+pdb1N8Z","Abstract, human HER2–Herceptin Fab interface. See 1N8Z.
+Figures 1–5, domain recognition, clustering, complement-dependent killing and internalization.
+Abstract, DM1, linker stability and comparison of reducible and nonreducible formats.
+X-ray coordinates, chain C and A, B, Trastuzumab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.","https://pubmed.ncbi.nlm.nih.gov/12610629/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10011572/
+https://pubmed.ncbi.nlm.nih.gov/19010901/
+https://www.rcsb.org/structure/1N8Z"
+t-drug-pertuzumab,ERBB2,ERBB2,Pertuzumab,2C4 · Omnitarg,Antibody,HER2 extracellular domain II,The antibody binds near a region important for pairing HER2 with ligand-responsive partners.,Dimerization surface,Monoclonal antibody. The structural record contains the Fab with soluble HER2.,,,,,The study combined a Fab structure with receptor substitutions and measurements of pertuzumab binding and HER2–HER3 pairing.,Trastuzumab and pertuzumab engage different parts of the same receptor. The consequences of binding depend on receptor partners.,HER2 signaling and heterodimerization models.,An extracellular structure cannot by itself determine whether a particular tumor depends on ligand-driven receptor pairing.,"p15093539
+p36914633
+pdb1S78","Abstract, Fab epitope and HER2–HER3 pairing. See 1S78.
+Figures 1–5, domain recognition, clustering, complement-dependent killing and internalization.
+X-ray coordinates, chain A and C, D, Pertuzumab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.","https://pubmed.ncbi.nlm.nih.gov/15093539/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10011572/
+https://www.rcsb.org/structure/1S78"
+t-drug-zanidatamab,ERBB2,ERBB2,Zanidatamab,ZW25 · HER2 biparatopic antibody,Biparatopic antibody,"Two HER2 epitopes, domains II and IV",Two recognition surfaces engage distinct HER2 epitopes. The resulting arrangement can cluster receptors and support internalization and complement activation.,Receptor clustering,IgG1-like biparatopic antibody with a Fab and a single-chain variable fragment. Both recognize HER2.,,,,,"The investigators compared binding, clustering and complement-dependent killing in cell systems, including cells with high HER2 expression.",The reported complement effect differed from trastuzumab alone or combined with pertuzumab under the tested conditions.,HER2-expressing solid tumor models.,Complement availability and receptor abundance vary. The assays cannot rank clinical regimens or prove that one effector pathway dominates in patients.,p36914633,"Figures 1–5, domain recognition, clustering, complement-dependent killing and internalization.",https://pmc.ncbi.nlm.nih.gov/articles/PMC10011572/
+t-drug-amivantamab,EGFR,"EGFR
+MET",Amivantamab,JNJ-61186372,Bispecific antibody,EGFR and MET ectodomains,"Two binding arms recognize EGFR and MET. Immune cells can remove patches of target-cell membrane with bound receptor, a process called trogocytosis.",Two receptors · Fc-dependent receptor removal,Low-fucose bispecific antibody with enhanced Fc effector activity. It carries no cytotoxic payload.,,,,,"Downregulation was limited in isolated tumor cells. Adding immune cells increased receptor loss, and monocytes or macrophages mediated the Fc-dependent component in the reported models.","The study separated receptor binding from dependence on immune effectors. Both antigens are receptors, unlike a ligand–receptor pair.",Mutant EGFR-driven non-small cell lung cancer models.,Coculture and xenograft effects cannot determine which mechanism dominates in a treated patient.,"p32747419
+p27216193","Abstract, immune-cell addition and monocyte or macrophage involvement in receptor removal.
+Abstract, EGFR–MET bispecific binding and lung cancer models.","https://pubmed.ncbi.nlm.nih.gov/32747419/
+https://pubmed.ncbi.nlm.nih.gov/27216193/"
+t-drug-zenocutuzumab,ERBB2,"ERBB2
+ERBB3",Zenocutuzumab,MCLA-128 · Zeno,Bispecific antibody,HER2 and HER3 ectodomains,Simultaneous HER2 and HER3 recognition interferes with signaling driven by a neuregulin 1 (NRG1) fusion product.,Ligand-driven heterodimer blockade,Bispecific antibody against two different HER-family receptors.,,,,,The investigators tested fusion-positive cell models and xenografts. Clinical observations in an early report included pancreatic cancer and non-small cell lung cancer.,NRG1 is a ligand gene. The two receptor antigens need not be the genes rearranged in the tumor.,NRG1 fusion-positive solid tumors.,A finding of ERBB2 amplification or high HER3 expression alone does not reproduce selection for a functional NRG1 fusion.,p35135829,"Abstract, NRG1-driven models and three early clinical observations.",https://pubmed.ncbi.nlm.nih.gov/35135829/
+t-drug-tdm1,ERBB2,ERBB2,Trastuzumab emtansine,T-DM1 · trastuzumab-MCC-DM1,Antibody–drug conjugate,"HER2 for delivery, microtubules for payload activity",The antibody carries the maytansinoid DM1 to HER2-expressing cells. Antibody degradation generates a lysine-containing drug catabolite with limited membrane permeability.,Noncleavable linker · DM1,Antibody conjugated to DM1 through a stable thioether linker. A single payload drawing cannot represent the conjugate.,,,,,Comparisons of linker chemistry informed selection of the nonreducible conjugate. In a mixed-cell model it lacked the bystander effect observed with DS-8201a.,HER2-mediated delivery and sensitivity to a microtubule-directed agent are distinct dependencies.,HER2-overexpressing breast cancer models.,A low bystander effect in one system is not proof that context and extracellular processing never matter.,"p19010901
+p27166974","Abstract, DM1, linker stability and comparison of reducible and nonreducible formats.
+Table 1 and Figures 1–5, payload permeability, mixed cultures and distant controls.","https://pubmed.ncbi.nlm.nih.gov/19010901/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4946713/"
+t-drug-tdxd,ERBB2,ERBB2,Trastuzumab deruxtecan,T-DXd · DS-8201a,Antibody–drug conjugate,"HER2 for delivery, topoisomerase I for payload activity",Processing releases a membrane-permeable topoisomerase I inhibitor. In mixed tumors this can expose neighboring cells with less or no HER2.,Cleavable linker · DXd,HER2-directed antibody coupled to a topoisomerase I inhibitor through a cleavable linker. A Fab model lacks linker and payload.,,,,,"In HER2-positive and HER2-negative coculture, DS-8201a affected both populations. Spatially separate implants provided a control for local bystander activity.",The reference comparisons included T-DM1 and a conjugate with a less permeable payload. Target binding alone did not explain the spatial result.,Breast cancer with heterogeneous HER2 expression.,Exposure depends on delivery and release. A bystander observation cannot define a clinical staining cutoff or guarantee activity across all lesions.,"p27166974
+p37488289
+p43063936","Table 1 and Figures 1–5, payload permeability, mixed cultures and distant controls.
+Results and Extended Data Figure 7, paired immunohistochemistry and drug distribution at resistance in DAISY.
+Abstract, regional observations by HER2 group, predicted local exposure and exploratory paired analysis.","https://pmc.ncbi.nlm.nih.gov/articles/PMC4946713/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10427426/
+https://pubmed.ncbi.nlm.nih.gov/43063936/"
+t-drug-bevacizumab,KDR,"KDR
+FLT1",Bevacizumab,Anti-VEGF-A · Avastin,Ligand antibody,VEGF-A itself. KDR and FLT1 are downstream receptor links.,The antibody binds soluble VEGF-A and limits the ligand available to its endothelial receptors.,Extracellular ligand interception,Ligand-directed monoclonal antibody.,,,,,Direct ligand binding and VEGF-stimulated cellular assays tested neutralization independently of a receptor kinase assay.,A comparative study distinguished binding of VEGF-A from additional ligand capture by the soluble receptor trap.,VEGF-mediated angiogenesis models.,The receptor links describe the affected pathway. Neither KDR nor FLT1 is the antibody antigen.,"p15886877
+p22302382","Abstract, in vitro characterization of VEGF neutralization.
+Introduction, domain composition of VEGF Trap. Tables 1–3 and Figures 1–4, ligand binding and biological activity.","https://pubmed.ncbi.nlm.nih.gov/15886877/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3338918/"
+t-drug-aflibercept,FLT1,"FLT1
+KDR",Aflibercept,VEGF Trap · ziv-aflibercept in oncology,Ligand trap,"VEGF-A, VEGF-B and placental growth factor",An engineered protein combines extracellular domain 2 of VEGFR1 with domain 3 of VEGFR2 and Fc. It captures ligand before productive engagement of membrane receptors.,Soluble receptor decoy,Recombinant receptor-domain fusion protein with an Fc region. Formulation-specific clinical uses are outside this comparison.,,,,,Binding assays detected VEGF-B and placental growth factor capture in addition to VEGF-A. Receptor activation assays measured functional neutralization.,The receptor genes identify the domains contributed to the trap. Neither native kinase is a component of the soluble protein.,Experimental angiogenesis and ligand binding.,The native VEGFR1 fragment in 1FLT illustrates only part of ligand recognition. Aflibercept also contains VEGFR2 and Fc domains absent from the crystal.,"p12177445
+p22302382
+p9393862
+pdb1FLT","Abstract, VEGF Trap receptor-domain engineering and experimental activity.
+Introduction, domain composition of VEGF Trap. Tables 1–3 and Figures 1–4, ligand binding and biological activity.
+Abstract, VEGF recognition by domain 2 of FLT1. See 1FLT.
+X-ray coordinates, chain X and V, W, VEGF-A dimer. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.","https://pubmed.ncbi.nlm.nih.gov/12177445/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3338918/
+https://pubmed.ncbi.nlm.nih.gov/9393862/
+https://www.rcsb.org/structure/1FLT"
+t-drug-flysyn,FLT3,FLT3,FLYSYN,Fc-optimized anti-FLT3 · CD135 antibody,Antibody,Surface FLT3 protein,Surface FLT3 provides an antigen for immune-mediated clearance of leukemic cells. An activating kinase mutation is a different biological criterion.,Immune effector recruitment,Fc-optimized monoclonal antibody. This is distinct from small molecules that enter the kinase pocket.,,,,,Preclinical work showed effector-mediated cytotoxicity against FLT3-expressing cells. A subsequent phase I study treated 31 people with measurable residual disease.,The preclinical target was FLT3 protein on blasts. The secondary efficacy endpoint in marrow was at least a one-log reduction in residual disease or conversion to negativity.,Acute myeloid leukemia after remission with measurable residual disease.,The phase I study was uncontrolled. Changes in residual disease cannot isolate a survival effect.,"p22289926
+p37587502","Abstract, Fc-optimized antibody and FLT3-expressing cells and blasts.
+Abstract, eligibility, 31 treated participants and measurable residual disease assessment.","https://pubmed.ncbi.nlm.nih.gov/22289926/
+https://pubmed.ncbi.nlm.nih.gov/37587502/"

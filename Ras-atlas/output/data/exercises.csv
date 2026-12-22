@@ -1,0 +1,55 @@
+﻿id,name,question,method,example,answer,limitation,file,refs,locators,urls
+r-ex-variants,Translate a coding substitution,Why can two Q61R labels refer to different genes?,"Use the transcript version and position. Subtract one before dividing by three. The quotient plus one gives the amino acid position, and the remainder selects the base within the codon. Translate both codons.","In the synthetic table, compare c.182A>G in NRAS and HRAS. Then try the two KRAS substitutions.",NRAS changes CAA to CGA and HRAS changes CAG to CGG. Both predict p.(Gln61Arg). KRAS c.34G>T and c.35G>A predict p.(Gly12Cys) and p.(Gly12Asp).,The supplied reference codons were checked against RefSeq. The small dictionary only covers these examples. It cannot map genomic coordinates or determine clinical significance.,data/examples/variants.csv,"p35388217
+p26931183
+r-ref-kras
+r-ref-nras
+r-ref-hras","Abstract, matched NCBI and Ensembl transcripts and the MANE Select resource.
+Abstract, consistent descriptions at DNA and protein levels. The examples constrain the task to coding substitutions.
+Coding sequence 191–757, codon 12 GGT, checked in GenBank XML. Coordinates are one-based and inclusive. Snapshot retrieved in 2026.
+Coding sequence 132–701, codon 61 CAA, checked in GenBank XML. Snapshot retrieved in 2026.
+Coding sequence 215–784, codon 61 CAG, checked in GenBank XML. Snapshot retrieved in 2026.","https://pubmed.ncbi.nlm.nih.gov/35388217/
+https://pubmed.ncbi.nlm.nih.gov/26931183/
+https://www.ncbi.nlm.nih.gov/nuccore/NM_004985.5
+https://www.ncbi.nlm.nih.gov/nuccore/NM_002524.5
+https://www.ncbi.nlm.nih.gov/nuccore/NM_005343.4"
+r-ex-mixtures,Separate reads from cells,Can the same fraction of mutant reads occur in a clonal and a subclonal model?,Divide alternate reads by total reads. Multiply by the mean local copy count in the specimen and divide by purity times mutant copies per carrier.,Hold 24/100 synthetic KRAS G12D reads fixed. Change purity from 0.60 to 0.48 or increase tumor copy number to three.,"At 60% purity, two copies give 0.80. Three copies give 1.04 with one mutant copy, or 0.52 with two. At 48% purity, a diploid clonal model gives 1.00.",An estimate above one conflicts with the exact assumptions. Revisit those assumptions and sampling noise. An estimate of one alone cannot establish clonality.,data/examples/mixtures.csv,"p22544022
+p40629455
+p34416171","Abstract, interpreting somatic alterations using purity, ploidy and copy number.
+Discussion of copy number, tumor content and interpreting variant allele fractions.
+Abstract, limitations of a single multiplicity and effects of mutation loss on phylogenetic inference.","https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://pubmed.ncbi.nlm.nih.gov/40629455/
+https://pubmed.ncbi.nlm.nih.gov/34416171/"
+r-ex-clones,Bound the overlap of two clones,Do the NRAS and NPM1 markers have to occupy some of the same cells?,"Take two cancer cell fractions in the same sample. Their sum minus one, bounded below by zero, is the minimum overlap. The smaller value is the maximum.","Compare synthetic marrow A (0.70, 0.60) with a separate marrow B (0.30, 0.40).",At least 30% and at most 60% of A’s tumor cells carry both. The range in B is 0% to 30%. B is consistent with disjoint groups and with one group nested inside another.,The fractions are illustrative and treated as exact. The bounds imply neither temporal order nor a unique phylogeny.,data/examples/clones.csv,"p33398189
+p34416171","Subclonal reconstruction workflow, cell fraction estimates and constraints on phylogenies. Atlas overlap bounds follow from inclusion and exclusion of sets.
+Abstract, limitations of a single multiplicity and effects of mutation loss on phylogenetic inference.","https://pubmed.ncbi.nlm.nih.gov/33398189/
+https://pubmed.ncbi.nlm.nih.gov/34416171/"
+r-ex-dependencies,Stratify a dependency contrast,Can pooling lineages reverse a comparison of KRAS gene effects?,Compute the mean score for hotspot models minus that for reference models. Repeat within each lineage and inspect group sizes.,These eight synthetic models imitate the direction of the DepMap Chronos scale. Pancreatic models dominate the hotspot group and lung models dominate the reference group.,The pooled difference is −0.35. Each lineage gives +0.20. The changing mixture of baseline effects reverses the comparison.,"One subgroup within each lineage has just one model. This is a demonstration of confounding. It supplies no estimate of a real dependency, drug sensitivity or clinical benefit.",data/examples/dependencies.csv,"p34930405
+r-depmap
+r-chronos-units","Abstract, explicit model of cell population dynamics, screen bias and gene knockout fitness effects.
+5 October 2026, release notes. CRISPR and omics updates and corrections to Chronos library effect regularization.
+Replies to the Chronos scale question. Control-relative gene effect is unitless and more negative values indicate greater depletion.","https://pubmed.ncbi.nlm.nih.gov/34930405/
+https://forum.depmap.org/t/announcing-the-26q3-release/4692
+https://forum.depmap.org/t/log-fold-change-lfc/1294"
+r-ex-screen,Inspect a discordant CRISPR screen,How much of the change in guide abundance also occurs in controls?,Take log₂(end/start) for each guide and subtract the median log ratio of the control guides. Check the positive control separately.,Both control counts double in one synthetic model. Compare the two guides labelled KRAS and the essential-gene control.,The controls center at zero. The two KRAS values are −2 and 0. The essential-gene guide is −3. A single average would hide disagreement between the KRAS guides.,"The counts are positive by design. This calculation leaves copy number, guide quality and replication unresolved. It does not fit Chronos or establish essentiality.",data/examples/screen.csv,"p29083409
+p34930405","Abstract, copy number effects on depletion in cancer cell lines and implications for inference of essentiality.
+Abstract, explicit model of cell population dynamics, screen bias and gene knockout fitness effects.","https://pubmed.ncbi.nlm.nih.gov/29083409/
+https://pubmed.ncbi.nlm.nih.gov/34930405/"
+r-ex-rna,Normalize a transcript readout,What happens if the number of DUSP6 reads stays fixed while the library doubles?,"For each synthetic pair, divide each gene count by the corresponding library size. Compute log₂(after/before) using these proportions.",Pair A has 160 DUSP6 reads at both measurements. Total library size rises from one million to two million reads.,DUSP6 halves in relative abundance in both pairs (log₂ ratio −1). SPRY2 gives −2 in A and 0 in B. A two-gene summary would hide the different responses.,"Library fractions depend on composition. No statistical test, dispersion estimate or fitted pathway activity score is implied.",data/examples/rna.csv,"p25516281
+p29295995","Abstract, counts, dispersion and fold change estimation. The atlas computes descriptive library-scaled ratios only.
+Abstract, inference from responses to pathway perturbations. The two teaching transcripts do not constitute a fitted score.","https://pubmed.ncbi.nlm.nih.gov/25516281/
+https://pubmed.ncbi.nlm.nih.gov/29295995/"
+r-ex-phospho,Check the protein denominator,Has the ERK phosphosignal recovered at 24 hours?,"Divide the phosphosignal by the matched total protein signal at each time, then divide each ratio by its baseline.","In arbitrary synthetic units, compare a baseline of 40/100 with 10/100 at one hour and 20/50 at 24 hours.",The normalized signal falls to 0.25 of baseline and returns to 1.00. The raw phosphosignal at 24 hours is still half its baseline value.,"This relative signal cannot establish absolute phosphosite occupancy, a particular feedback route or cell survival.",data/examples/phospho.csv,"p21551504
+p33619172","Abstract, joint measurement of phosphopeptide and protein abundance. Yeast study cited for the normalization principle.
+Abstract, results and conclusions. Adaptive ERBB2/3 or FGFR1 and AXL signaling in different cellular contexts after KRAS G12C inhibition.","https://pubmed.ncbi.nlm.nih.gov/21551504/
+https://pubmed.ncbi.nlm.nih.gov/33619172/"
+r-ex-cells,Build a donor-level pseudobulk,Which donor dominates a pooled single-cell readout?,"Keep epithelial cells. Sum DUSP6 counts and total counts within each donor, then scale each proportion to a million. Compare their equal-weight mean with the pooled proportion.",Synthetic donor A contributes three epithelial cells and B contributes one. Myeloid cells are present in both donors.,"A gives 12,000 and B gives 2,000 counts per million. Equal donor weighting gives 7,000. Pooling cells gives 9,500 as A contributes three times as many epithelial counts overall.",Only two donors were sampled. Additional cells cannot substitute for independent donors. A formal comparison must preserve biological replication and any pairing.,data/examples/cells.csv,"p34584091
+p25516281","Abstract, false discoveries introduced by ignoring between-replicate variation in single-cell comparisons.
+Abstract, counts, dispersion and fold change estimation. The atlas computes descriptive library-scaled ratios only.","https://pubmed.ncbi.nlm.nih.gov/34584091/
+https://pubmed.ncbi.nlm.nih.gov/25516281/"
+r-ex-plasma,Interpret a zero in plasma,How surprising is an empty draw if the underlying fraction stays at 1%?,"Hold the baseline fraction fixed at 10/1,000 and compute (1 − 0.01)ⁿ for n independent informative molecules.","Both synthetic follow-up draws show zero KRAS G12C molecules. The first has 100 informative molecules and the repeat has 1,000.","The chance of zero is about 36.6% at 100 molecules and 0.0043% at 1,000. Identical observed fractions carry different information about the fixed-fraction model.","The starting fraction is uncertain. Sampling, shedding, white blood cell DNA, recovery and errors matter. These probabilities are neither residual disease probabilities nor validated assay limits.",data/examples/plasma.csv,"p31768066
+p35809752
+p42314080","Abstract, matched plasma, white blood cells and tumor sequencing. Hematopoietic contribution to circulating DNA calls.
+Abstract, limitations of plasma testing, false negatives and early dynamic changes.
+Abstract, recommendations on molecular testing, response and the limitations of circulating DNA quantity as a surrogate for disease.","https://pubmed.ncbi.nlm.nih.gov/31768066/
+https://pubmed.ncbi.nlm.nih.gov/35809752/
+https://pubmed.ncbi.nlm.nih.gov/42314080/"

@@ -1,0 +1,51 @@
+name: Review checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  site-and-course:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check catalog generation and draft isolation
+        run: |
+          python -B scripts/build_catalog.py --check
+          python -B tests/catalog.py
+      - name: Check public pages as shipped
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+          node templates/chapter/tests/smoke.cjs
+          node tests/site.cjs
+      - name: Install atlas and course test requirements
+        run: |
+          python -m pip install pandas==2.2.3 pypdf==6.21.4
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-dplyr r-cran-jsonlite r-cran-survival
+      - name: Check standalone atlases, trial data and reference guide
+        run: python -B scripts/build_atlases.py --check
+      - name: Check course delivery, examples, calculations and offline interactions
+        working-directory: clinical_trial_data
+        shell: bash
+        run: |
+          python -B tests/delivery.py --examples
+          python -B build.py
+          node tests/trial.cjs
+          node tests/math.cjs
+          python -B tests/clinical.py
+          python -B tests/endpoints.py
+          node tests/scenarios.cjs | Rscript --vanilla tests/validate.R
+          python -B tests/delivery.py
+          python -B tests/guide_pdf.py
+          node tests/browser.cjs all

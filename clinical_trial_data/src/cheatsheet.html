@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CDISC • Three-page summary and links to complete records</title>
+<style>body{background:#edf1f5;margin:0;font:16px/1.42 Arial,sans-serif;color:#173249}article{background:white;padding:3em;max-width:880px;margin:1.5em auto}small,a,h2{color:#006e65}h1{font-size:1.75em;margin:.25em 0}h2{font-size:1.15em;margin:1em 0 .35em}p{margin:.4em 0}table{width:100%;border-collapse:collapse;font-size:.94em}td,th{vertical-align:top;text-align:left;padding:.4em .6em;border-bottom:1px solid #dde6ed}th{background:#edf4f7}td:first-child{font-weight:600}aside{background:#e6f5f0;border-left:4px solid #006e65;padding:.65em 1em;margin:.7em 0}pre{padding:1em;background:#14334a;color:white;overflow:auto;font-size:.9em}footer{border-top:1px solid #aebfcb;padding-top:1em;margin-top:1.4em;font-size:.85em}footer a{margin-right:1em}@media(max-width:720px){article{padding:1em}table{font-size:.8em}td,th{padding:.25em;overflow-wrap:anywhere}}@media print{body{font-size:10pt;line-height:1.25;background:white}article{break-after:page;margin:0;padding:0}article:last-child{break-after:auto}tr{break-inside:avoid}pre{background:white;color:#14334a;white-space:pre-wrap;padding:.4em}h2{margin:.7em 0 .15em}@page{size:letter;margin:.48in}}</style></head><body>
+<article><small>CDISC FIELD GUIDE &nbsp; / &nbsp; 1 OF 3 &nbsp; / &nbsp; DATA ARCHITECTURE</small><h1>CDISC, SDTM and ADaM at a glance</h1>
+<p>The <b>Study Data Tabulation Model (SDTM)</b> standardizes observations. The <b>Analysis Data Model (ADaM)</b> organizes them for the statistical analysis plan (SAP).</p>
+<h2>01 &nbsp; One patient across ten tables, one example row per table</h2>
+<p><b>USUBJID</b> (unique subject identifier) = <b>LUMEN-301-001</b> in every row. Read <b>EXSTDTC</b> as <b>EX</b> (exposure) + <b>ST</b> (start) + <b>DTC</b> (date/time stored as text). Numeric analysis dates are shown as calendar dates.</p>
+<table>
+<tr><th>SDTM table</th><th>One row represents</th><th>Selected columns and values for participant 001</th></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=5"><b>DM</b> · Demographics</a></td><td>One participant</td><td><b>AGE</b> age in years = 33. <b>ARM</b> planned arm = Experimental.<br/><b>ACTARM</b> actual arm = Experimental.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=8"><b>EX</b> · Exposure</a></td><td>One treatment interval</td><td><b>EXTRT</b> treatment = Experimental. <b>EXDOSE</b> dose in tablets = 2.<br/><b>EXSTDTC</b> start = 2025-01-02. <b>EXENDTC</b> end = 2025-01-10.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=6"><b>DS</b> · Disposition</a></td><td>One milestone or outcome</td><td><b>DSDECOD</b> standardized event = RANDOMIZED.<br/><b>DSSTDTC</b> event date = 2025-01-01.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=9"><b>AE</b> · Adverse events</a></td><td>One event or segment</td><td><b>AETERM</b> reported symptom = Unusually tired.<br/><b>AESEV</b> severity = MODERATE. <b>AESER</b> serious = N.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=11"><b>LB</b> · Laboratory test results</a></td><td>One test per sample and time</td><td><b>LBTESTCD</b> test code = NEUT. <b>LBORRES</b> original result = 0.8.<br/><b>LBSTRESN</b> standardized count in billions/L = 0.8.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=15"><b>RS</b> · Disease response and clinical classification</a></td><td>One assessment by one evaluator</td><td><b>RSDTC</b> assessment date = 2025-01-29.<br/><b>RSSTRESC</b> standardized response = CRh.</td></tr>
+</table>
+<table>
+<tr><th>ADaM table</th><th>One row represents</th><th>Selected columns and values for participant 001</th></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=18"><b>ADSL</b> · Subject-level analysis</a></td><td>One participant, here in period 1</td><td><b>TRT01P</b> planned = Experimental. <b>TRT01A</b> actual = Experimental.<br/><b>ITTFL</b> intent-to-treat = Y. <b>SAFFL</b> safety flag = Y.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=20"><b>ADAE</b> · Adverse event analysis</a></td><td>One event or segment</td><td><b>AESEQ</b> source sequence = 2.<br/><b>TRTEMFL</b> treatment-emergent flag = Y.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=22"><b>ADLB</b> · Laboratory analysis</a></td><td>One parameter per assessment</td><td><b>AVAL</b> analysis value = 0.8. <b>BASE</b> baseline = 1.32.<br/><b>CHG</b> change = -0.52. <b>ANL01FL</b> selected for analysis = Y.</td></tr>
+<tr><td><a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=25"><b>ADTTE</b> · Time-to-event analysis</a></td><td>One participant per eligible endpoint</td><td><b>PARAMCD</b> endpoint = OS. <b>STARTDT</b> origin = 2025-01-01.<br/><b>ADT</b> end = 2026-02-05. <b>AVAL</b> days = 401. <b>CNSR</b> censor flag = 0.</td></tr>
+</table>
+<p><b>Read the values</b> &nbsp; Y means yes and N means no. NEUT means neutrophils. CRh means complete remission with partial blood count recovery. OS means overall survival. CNSR = 0 means the event occurred.</p>
+<p><b>Each arrow means “helps build.”</b> &nbsp; DM + EX + DS → ADSL. AE + ADSL → ADAE. LB + ADSL → ADLB. DM + DS + ADSL → overall survival in ADTTE. Add RS for relapse-free survival. Match records within participant.</p>
+<p><b>AD</b> means analysis data. Basic Data Structure (BDS) holds parameters. Occurrence Data Structure (OCCDS) holds events.</p>
+<p><b>SDTM core</b> &nbsp; Required variables need a value in each row. Expected variables need a column even if blank. Include permissible items if they were part of the study.</p>
+<p>The <b>Clinical Data Interchange Standards Consortium (CDISC)</b> defines data standards. This course uses SDTM 2.0 / SDTMIG 3.4 and ADaM 2.1 / ADaMIG 1.3. Check the FDA Catalog for applicability.</p>
+<p><b>Review package</b> &nbsp; XPT carries data. Define-XML describes variables and origins. The annotated case report form maps fields. Reviewer guides explain analysis decisions.</p>
+<aside><b>Select a table above</b> to see the full row for 001. Page 4 links to all 32 tables and their columns.</aside>
+<footer>
+<a href="https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4">SDTMIG 3.4</a>
+<a href="https://www.cdisc.org/standards/foundational/adam">ADaM guides</a>
+<a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-standards-catalog">FDA Catalog</a>
+<a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/study-data-technical-conformance-guide-technical-specifications-document">FDA technical guide</a>
+<a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=4">Column index and complete records</a>
+<p>Fictional data only. No real patient records. Simulated estimates cannot establish treatment effects.     •     22 Dec 2026</p></footer></article>
+<article><small>CDISC FIELD GUIDE &nbsp; / &nbsp; 2 OF 3 &nbsp; / &nbsp; WORKED EXAMPLE</small><h1>From an assay to a reported result</h1>
+<p>LUMEN-301 is a <b>fictional</b> randomized Phase III acute myeloid leukemia trial with 120 adults. Follow participant 001 from a lab vendor transfer into the day-29 analysis.</p>
+<h2>01 &nbsp; Resolve the lab record and define baseline</h2>
+<table>
+<tr><th>Stage</th><th>Participant 001</th><th>Implementation rule in this trial</th></tr>
+<tr><td>Source</td><td>Absolute neutrophil count (ANC), S001-03, revision 2. Result 1,320 cells/µL.</td><td>Group by subject, accession and analyte. Keep the final revision. Resolve conflicting ties.</td></tr>
+<tr><td>SDTM LB</td><td>Sequence LBSEQ = 5. Code LBTESTCD = NEUT. Standard result LBSTRESN = 1.32 in 10<sup>9</sup>/L.</td><td>Keep the original result (LBORRES) and unit (LBORRESU). Divide cells/µL by 1,000 to get the standard count.</td></tr>
+<tr><td>ADaM ADLB</td><td>Baseline BASE = 1.32. Baseline flag ABLFL = Y.</td><td>Use the latest eligible nonmissing measurement. Day 1 needs an explicit pre-dose marker.</td></tr>
+<tr><td>Visit selection</td><td>Days 28 and 30 tie for day 29. Day 28 wins. AVAL = 0.80.</td><td>Choose the closest day within ±3, then earlier day, then sequence. Set analysis flag ANL01FL = Y.</td></tr>
+<tr><td>Result</td><td>Change CHG = 0.80 − 1.32 = −0.52. Percent change PCHG = −39.39%.</td><td>Use 100 × CHG / BASE. Leave PCHG missing when BASE is zero or missing.</td></tr>
+</table>
+<aside><b>Two clocks</b> &nbsp; Randomized 1 Jan 2025. First dose 2 Jan. Relative to first dose, 1 Jan is day −1 and 2 Jan is day 1. Add 1 only to nonnegative date differences. An incomplete date such as 2025-01 cannot support an exact day without an explicit imputation rule.</aside>
+<h2>02 &nbsp; Reproduce the selected change with Python and pandas</h2>
+<pre>import pandas as pd
+x = pd.read_csv(&quot;data/adam/ADLB.csv&quot;)
+q = x.query(&quot;PARAMCD == &#x27;NEUT&#x27; and AVISITN == 29 and ANL01FL == &#x27;Y&#x27; and SAFFL == &#x27;Y&#x27;&quot;)
+assert not q.duplicated([&quot;STUDYID&quot;, &quot;USUBJID&quot;]).any()
+assert (q.CHG - (q.AVAL - q.BASE)).abs().dropna().lt(1e-10).all()
+print(q.groupby(&quot;TRT01A&quot;).CHG.agg([&quot;count&quot;, &quot;mean&quot;]))</pre>
+<p><b>Read the code</b> &nbsp; STUDYID identifies the study. AVISITN is the analysis visit number. Mean change by actual treatment, in 10<sup>9</sup>/L. Control −0.0041 (54 measured), experimental +0.0478 (55 measured). In R, apply the same filter and use <b>tapply(q$CHG, q$TRT01A, mean, na.rm=TRUE)</b>.</p>
+<h2>03 &nbsp; Trace a baseline biomarker into survival analysis</h2>
+<p><b>Assay → GF → ADSL → ADTTE.</b> Each Genomics Findings (GF) row here holds one test result for a specimen and target. Specimen BM-001 has an FLT3 internal tandem duplication (ITD) detected before randomization. GF records the gene symbol (GFSYM = FLT3) and standardized text result (GFSTRESC = POSITIVE). ADSL.FLT3 defines the survival subgroup.</p>
+<p><b>Check the denominator.</b> Of 120 participants, 39 were positive, 77 negative and 4 unknown. Keep failed assays separate. Verify specimen identity, collection date, assay scope and pipeline version. Different subgroup p-values alone do not establish an interaction.</p>
+<p><b>Subgroup check</b> &nbsp; Join ADTTE to ADSL by study and participant. Filter for overall survival and positive tests. The 39 participants split into 23 experimental and 16 control by assignment.</p>
+<footer>
+<a href="https://www.cdisc.org/standards/foundational/genomics">CDISC genomics</a>
+<a href="https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4">SDTMIG 3.4</a>
+<a href="https://www.cdisc.org/standards/foundational/adam">ADaM guides</a>
+<a href="https://pandas.pydata.org/docs/reference/api/pandas.merge.html">pandas joins</a>
+<a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=4">Column index and complete records</a>
+<p>Fictional data only. No real patient records. Simulated estimates cannot establish treatment effects.     •     22 Dec 2026</p></footer></article>
+<article><small>CDISC FIELD GUIDE &nbsp; / &nbsp; 3 OF 3 &nbsp; / &nbsp; CLINICAL INTERPRETATION</small><h1>Survival, safety and interview checks</h1>
+<p>Always specify the population, time origin, event and censoring rule. These study-specific examples use European LeukemiaNet (ELN) 2022 response categories and a 30 June 2026 cutoff.</p>
+<h2>01 &nbsp; Four clocks for the same participant</h2>
+<table>
+<tr><th>Endpoint</th><th>Origin for 001</th><th>First qualifying event</th><th>Days</th></tr>
+<tr><td>Overall survival</td><td>Randomization, 1 Jan 2025</td><td>Death, 5 Feb 2026. Otherwise censor at last known alive.</td><td>401</td></tr>
+<tr><td>Event-free survival</td><td>Randomization, 1 Jan 2025</td><td>Relapse, 10 Sep 2025. Also count induction failure or death.</td><td>253</td></tr>
+<tr><td>Relapse-free survival</td><td>First qualifying remission, 29 Jan 2025</td><td>Relapse or death. Here relapse occurs first.</td><td>225</td></tr>
+<tr><td>Duration of response</td><td>First strict complete remission, 26 Feb 2025</td><td>Relapse or death. Here relapse occurs first.</td><td>197</td></tr>
+</table>
+<p><b>ADTTE</b> &nbsp; AVAL = ADT − STARTDT + 1 for inclusive days. CNSR = 0 for an event and 1 for censoring. Keep the event description (EVNTDESC) and input records. Continue follow-up after transplantation and subsequent therapy in the primary example. Censoring at either intervention can select who remains under observation.</p>
+<p><b>Remission</b> &nbsp; CR means complete remission. CRh and CRi indicate partial or incomplete count recovery. In this example, evaluable failure to attain any of the three by day 60 is an event assigned to day 1. Death before remission by day 60 also counts as a day-1 failure. If alive at the landmark with no evaluable assessment, censor at day 1 for this endpoint.</p>
+<h2>02 &nbsp; Read the Kaplan-Meier curve backward</h2>
+<p><b>At each event time</b>, multiply the previous survival probability by (1 − d/n). With 20 at risk, 2 deaths and 1 same-time censor, multiply by 0.90. Then 17 remain. Censoring removes a person from later risk sets without an event step. The median is unreached if the curve stays above 0.50.</p>
+<p><b>Fictional output</b> &nbsp; Among 60 per planned arm, day-365 survival is 68.0% experimental and 61.4% control. Cox hazard ratio 0.75 (95% CI 0.44 to 1.28), experimental versus control, Breslow ties. Check proportional hazards and uncertainty. The hazard ratio compares instantaneous rates among participants still at risk.</p>
+<h2>03 &nbsp; Count people and events separately</h2>
+<p><b>Safety</b> &nbsp; 117 received treatment. The study counts new events or qualifying worsening from first dose through last dose + 30 days. It flags 226 event rows in 95 people. Count a person once per summary category. Grade measures intensity. Seriousness depends on criteria such as hospitalization.</p>
+<p><b>Debug in order</b> &nbsp; Check the SAP, keys and population. Inspect source dates, units and partial dates. Rebuild the denominator. Reconcile conflicting death dates with data management. Document decisions and rerun downstream checks.</p>
+<aside><b>Interview wording</b> &nbsp; “My background is reproducible computational biology. I can walk through a synthetic analysis from an assay to an endpoint and show how I checked it. I distinguish that practice from ownership of a regulated submission.” Adapt this to the work you have actually done.</aside>
+<footer>
+<a href="https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf">ELN 2022, Tables 8 and 9</a>
+<a href="https://www.fda.gov/media/162362/download">FDA AML guidance</a>
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.formula.html">R survival</a>
+<a href="https://www.cdisc.org/standards/foundational/adam">ADaM guides</a>
+<a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=4">Column index and complete records</a>
+<p>Fictional data only. No real patient records. Simulated estimates cannot establish treatment effects.     •     22 Dec 2026</p></footer></article>
+</body></html>

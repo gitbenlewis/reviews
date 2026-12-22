@@ -1,0 +1,210 @@
+# Trial operations
+Protocol|The controlled document specifying objectives, design, eligibility, visits and assessments. Record which amendment applied to whom.
+Phase I|Early human investigation of tolerability, pharmacology and dose selection. Oncology studies often enroll participants with the disease.
+Phase II|Exploration of activity, dose and safety in a target population. A promising signal alone does not settle confirmatory questions.
+Phase III|A confirmatory setting, often randomized and comparative, addressing prespecified efficacy and safety questions.
+Phase IV|Post-approval investigation, which can address longer-term effectiveness or safety in broader use.
+Arm|A planned course of treatment through one or more trial elements. Keep assignment separate from actual exposure.
+Cohort|Participants sharing a defined characteristic, enrollment window or treatment stage. Define eligibility before counting.
+Randomization|Chance-based treatment allocation. Retaining assignment protects the comparison when analyzing treatment policy.
+Stratification|Balancing assignments or estimating effects within prespecified prognostic groups. Verify the source and time of each factor.
+Blinding|Withholding assignment from designated parties to reduce bias. Protect the blind during data monitoring and derivation development.
+IRT|Interactive response technology. Often the allocation and kit source that must be reconciled with the EDC.
+EDC|Electronic data capture. A system for collecting and querying clinical observations and corrections.
+CRF|Case report form. The structured questions and response fields for a participant’s trial observations.
+aCRF|Annotated case report form. Connects collected fields to submitted tabulations and explains relevant exceptions.
+Source data|Original records or certified copies supporting the trial. An EDC extract is one possible downstream representation.
+Data transfer agreement|Operational specification of keys, file schemas, units, revisions, cadence and reconciliation responsibilities.
+Data cut|A defined extract frozen for a particular purpose. Distinguish snapshot time from the clinical event cutoff.
+Database lock|Controlled closure of the database after reconciliation. Later corrections require governed reopening or a new version.
+SAP|Statistical analysis plan. Prespecifies populations, handling of intercurrent events, analyses, censoring and sensitivity checks.
+CSR|Clinical study report. Integrated narrative and results describing conduct, methods, findings and limitations.
+TFL|Tables, figures and listings supporting interpretation. Aggregate cells and individual records require different denominators and keys.
+Shell|Prespecified layout of a statistical output. Use headers and footnotes to check counting rules before programming.
+SDV|Source data verification. Comparison of recorded fields with evidence under the monitoring plan.
+Data query|A tracked request to clarify an inconsistency. Resolve contradictory dates through the accountable data owner.
+Adjudication|Structured clinical review that applies prespecified criteria to evidence, for example an independent response assessment.
+Epoch|A period of a trial with a shared purpose, such as screening or follow-up. It can span multiple elements.
+Element|A defined interval in a subject’s trial path with rules for entering and leaving it.
+Visit|A planned or observed encounter. Collected visit labels can differ from analysis windows.
+Unscheduled visit|A contact outside the planned schedule. Retain the data and let the SAP determine its analytical use.
+Interim analysis|A planned look before completion. Control access and repeated testing if drawing confirmatory conclusions.
+# Standards and metadata
+CDISC|Clinical Data Interchange Standards Consortium. Develops models, implementation guides, terminology and exchange standards for clinical research.
+CDASH|Clinical Data Acquisition Standards Harmonization. Collection guidance that makes downstream tabulation more predictable.
+SDTM|Study Data Tabulation Model. Organizes standardized observations so reviewers can inspect what was collected.
+SDTMIG|Implementation guide applying SDTM to clinical data. Consult the edition, domain assumptions, variable tables and errata together.
+ADaM|Analysis Data Model. Organizes data and metadata for transparent, reproducible statistical analysis.
+ADaMIG|Implementation guide for ADaM structures and variables. Additional structure and topic guides can apply.
+SEND|Standard for Exchange of Nonclinical Data. Implements tabulation principles for supported nonclinical studies.
+ODM|Operational Data Model. Exchange framework for clinical study data, metadata and operational information.
+Define-XML|Machine-readable specification for describing datasets, variables, controlled terms, methods, origins and value-level differences.
+CT|Controlled terminology. Permitted values and meanings associated with a variable or test. Record which release is used.
+NCI EVS|National Cancer Institute Enterprise Vocabulary Services. Publishes CDISC terminology packages and supporting concept identifiers.
+Codelist|Set of permissible terms for a field. A code, its submission value and its displayed decode serve different roles.
+Extensible|A codelist that permits justified additional terms under its rules. Check for an existing meaning before extending.
+Non-extensible|A closed codelist. A familiar local synonym is not automatically a valid submission value.
+Biomedical Concept|Machine-readable definition that relates a clinical concept to the data elements needed to represent it.
+TAUG|Therapeutic Area User Guide. Worked applications of standards to a disease area. Reconcile its example versions with the chosen stack.
+Metadata|Definitions of structure, meaning and origin. A reproducible analysis needs more than a column name and storage type.
+VLM|Value-level metadata. Specifies attributes or origins that change with a condition such as LBTESTCD.
+Origin|Metadata explaining where a value came from, such as collection, assignment or derivation.
+Method|Explicit algorithm associated with a derivation. Include eligibility, ordering, ties, units and exceptional cases.
+Domain|A named collection of observations about a common topic. Check its grain before joining.
+Grain|The meaning of one row. A patient, episode, test per time, and endpoint per patient are different grains.
+Identifier|Variable used to identify the study, subject, domain, record or group.
+Topic|The focus of an observation, such as an event term, administered treatment or test code.
+Qualifier|Attribute describing an observation, such as a severity, result, dose or unit.
+Timing|Variables that position an observation in calendar time, trial time or relative to a reference event.
+Interventions|General observation class for treatments, procedures or substances applied to a person.
+Events|General observation class for occurrences observed or reported during a person’s history or study participation.
+Findings|General observation class for results of tests, assessments or questions.
+Special purpose|SDTM structures with distinct roles beyond the three general observation classes, including subject-level context.
+Required|An SDTMIG core designation. Include the variable and supply a value for every applicable observation in the dataset.
+Expected|An SDTMIG core designation. Include the variable even when values are unavailable. Explain material gaps.
+Permissible|An SDTMIG core designation applied according to relevance and available information. Document the mapping decision.
+ISO 8601|International representation of dates and times. Keep known precision instead of inventing missing date components.
+Partial date|A date with unknown components. A month-only onset defines an interval of possible days.
+Study day|Signed day relative to a reference, with day 1 at the reference date and day −1 immediately before it.
+Sequence|Within-subject observation number. Deterministic ordering makes a particular record traceable, but sequence is not a clinical timestamp.
+Natural key|Combination of attributes that should uniquely identify an observation under its collection semantics.
+Supplemental qualifier|A nonstandard attribute related to a parent observation. Check standard variables and other domains before using it.
+RELREC|A table documenting relationships between records or groups in the tabulations. Confirm the meaning of every link.
+# Analysis design
+ADSL|Subject-level analysis dataset. Carries the participant’s analysis populations, treatment assignments, dates and covariates.
+BDS|Basic Data Structure. Rows represent a parameter at a time or assessment for a subject, with analysis values and qualifiers.
+OCCDS|Occurrence Data Structure. Preserves distinguishable event or intervention episodes for occurrence analyses.
+ADAE|Common dataset name for an occurrence-based adverse event analysis. Count people or episodes as the output specifies.
+ADLB|Conventional laboratory analysis dataset. Often BDS, containing standardized values, baseline and analysis windows.
+ADVS|Conventional vital signs analysis dataset. Preserve distinctions such as position, units and measurement method.
+ADRS|Conventional response analysis dataset. Keep observed categories distinct from derived responder indicators.
+ADTTE|Common name for time-to-event BDS data. The parameter controls origin, event definition and censoring.
+ADEX|Conventional exposure analysis dataset. Structure depends on whether intervals, administrations or derived parameters are analyzed.
+ADCM|Conventional concomitant medication analysis dataset. An occurrence representation supports period overlap flags.
+ITT|Intent-to-treat principle. Analyze randomized participants according to assignment for the specified treatment comparison.
+mITT|Modified intent-to-treat. The label has no single eligibility rule. State exclusions and assess their consequences.
+FAS|Full analysis set. Defined to preserve randomization as closely as possible while documenting any exclusions.
+Safety population|Participants eligible for safety summaries. This trial requires exposure and groups people by actual product.
+Per-protocol|Subset meeting prespecified adherence and evaluability criteria. Post-randomization exclusion can introduce selection bias.
+Estimand|Precise treatment effect target, including population, treatment conditions, variable, intercurrent-event handling and summary measure.
+Estimator|Statistical procedure used to estimate the targeted quantity from observed data.
+Estimate|The numerical result obtained by applying an estimator to one sample.
+Intercurrent event|Post-treatment event affecting the existence or interpretation of the endpoint. Specify its handling by clinical question.
+Treatment policy|Strategy that includes outcomes regardless of the specified intercurrent event. It requires continued follow-up.
+Hypothetical strategy|Targets a scenario in which a specified intercurrent event would not occur. Simple censoring needs strong assumptions.
+Composite strategy|Incorporates an intercurrent event into the endpoint, such as counting rescue therapy as failure.
+While on treatment|Targets response before a defined event such as discontinuation. The observation period is part of the clinical question.
+Principal stratum|Subpopulation defined by potential intercurrent events under specified treatments. Membership is generally not fully observed.
+Sensitivity analysis|Evaluates robustness of inference about the same estimand to relevant assumptions.
+Supplementary analysis|Addresses a related question, potentially with a different estimand. Do not mislabel every alternative as sensitivity.
+Baseline|Reference observation or summary selected by a prespecified eligibility and timing rule.
+Windowing|Assignment of records to analysis time points using explicit boundaries and tie breaks.
+Imputation|Replacement of missing information under assumptions. Preserve observed values and flag altered components.
+Traceability|Ability to reconstruct the lineage and reasoning from a result through analysis records to observed evidence.
+Data point traceability|Direct linkage of a particular value to contributing records or a documented derivation chain.
+Analysis-ready|All information needed for a specified analysis is accessible without reconstructing substantial derivations in the reporting step.
+Multiplicity|Increased chance of false positives across repeated tests or endpoints. Prespecify a strategy for confirmatory claims.
+Interaction|Difference in a treatment effect across levels of another factor on a stated scale. Compare effects directly.
+# Survival and response
+OS|Overall survival. Here the clock runs from randomization to death of any cause, with censoring at last known alive.
+PFS|Progression-free survival. Specify origin, qualifying progression, death and assessment-gap rules. A common solid-tumor endpoint.
+EFS|Event-free survival. In the AML example events include induction failure, relapse and death under a defined landmark rule.
+RFS|Relapse-free survival. Here starts at qualifying remission, ending at hematologic relapse or death.
+DFS|Disease-free survival. Often used after definitive therapy. Specify the starting state and qualifying recurrences or deaths.
+DoR|Duration of response. Measured among qualifying responders, beginning at the first qualifying response.
+ORR|Overall or objective response rate, depending on context. Enumerate categories, confirmation and denominator in the protocol.
+Kaplan–Meier|Product-limit estimate of event-free probability. Multiply the conditional survival fractions at event times.
+Risk set|People still observed and event-free just before a time. Same-time censors are included in the event denominator here.
+Right censoring|The time of the event is known to exceed the observed follow-up time under the endpoint definition.
+Administrative censoring|End of observation imposed by a fixed analysis horizon. The last supported assessment can precede that horizon.
+Informative censoring|Loss to observation related to unobserved risk after conditioning on the modeled information. It can bias survival inference.
+Greenwood variance|Sum of d divided by n times n−d over event times, multiplied by squared survival to estimate its variance.
+Median survival|Time at which the survival estimate first reaches or falls below 0.5 under the course convention. It may remain unreached.
+Hazard|Instantaneous event rate among those still at risk. A rate need not lie between zero and one.
+HR|Hazard ratio. Ratio of instantaneous hazards for two groups under the stated model and reference coding.
+Cox model|Regression on the hazard using a shared baseline hazard and exponentiated linear predictor under proportional hazards.
+Proportional hazards|Model assumption that hazard ratios remain constant over time for fixed covariates.
+Log-rank|Comparison accumulating observed minus expected events over pooled event times, with risk-set-based variance.
+Breslow ties|Approximation to the Cox partial likelihood that uses the full risk denominator for each event at a shared time.
+Efron ties|Cox approximation progressively removing fractions of the tied-event risk as consecutive contributions are calculated.
+Competing risk|Event that prevents occurrence of the event of interest, such as death before relapse.
+Cumulative incidence|Probability of a particular first event by time t with other event types accounted for.
+Aalen–Johansen|Transition-probability estimator. For competing risks, accumulate prior event-free probability times the cause-specific event fraction.
+Landmark|Prespecified time used to assess a clinical state. The time assigned to a failure can differ from the date it becomes known.
+Immortal time|Follow-up during which an event cannot occur by design for a group defined using future survival or response.
+Data cutoff|Calendar limit on evidence admitted to an analysis. It need not equal an individual’s censoring date.
+Schoenfeld residual|Difference between an event subject’s covariate and its model-weighted risk-set expectation. Time trends can question proportional hazards.
+RMST|Restricted mean survival time. Area under the survival curve to a specified common horizon.
+Confidence interval|Range constructed by a procedure with stated repeated-sampling coverage under assumptions. Pointwise limits are not simultaneous bands.
+# Safety and oncology
+AE|Adverse event. Untoward medical occurrence without a requirement for a causal relation to treatment.
+TEAE|Treatment-emergent adverse event. Timing or worsening meets a prespecified risk-window rule.
+SAE|Serious adverse event. Meets outcome-based seriousness criteria such as hospitalization or death.
+Severity|Intensity of an event. A severe symptom can occur without a seriousness criterion.
+Seriousness|Regulatory classification based on consequences or other defined criteria. Review independently from intensity.
+Relatedness|Causal attribution by the designated assessor. It is distinct from timing, grade and seriousness.
+MedDRA|Medical Dictionary for Regulatory Activities. Licensed hierarchical terminology used for coding and grouping safety concepts.
+SOC|System organ class. High-level grouping for coded terms. State the hierarchy and primary path used for counting.
+PT|Preferred term. A concept used for event grouping after coding reported descriptions.
+CTCAE|Common Terminology Criteria for Adverse Events. Versioned, event-specific severity grading criteria.
+EAIR|Exposure-adjusted incidence rate. People with first qualifying event divided by person-time at risk, usually scaled to a stated unit.
+Shift table|Cross-tabulation of baseline grade or category against a selected post-baseline state, with defined missing handling.
+AML|Acute myeloid leukemia. A hematologic malignancy requiring disease-specific response assessment.
+ELN|European LeukemiaNet. The course uses its 2022 adult acute myeloid leukemia response and outcome framework.
+CR|Complete remission in the AML trial. Read together with marrow, blood, extramedullary and count-recovery criteria.
+CRh|Complete remission with partial hematologic recovery under the study’s ELN-based classification.
+CRi|Complete remission with incomplete hematologic recovery. Apply the specified hierarchy when partial recovery is separated.
+NE|Not evaluable. The observation does not support a response determination. Distinguish it from observed lack of response.
+ANC|Absolute neutrophil count. Compare values only after standardizing their measurement units.
+Relapse|Return of disease after remission under the applicable assessment criteria. It presupposes a qualifying prior state.
+HSCT|Hematopoietic stem cell transplantation. A post-randomization intervention that can change follow-up and interpretation.
+RECIST|Response Evaluation Criteria in Solid Tumours. Version 1.1 uses lesion measurements and other evidence for solid tumors.
+Nadir|Smallest relevant prior measurement, including baseline when applicable. RECIST target progression compares against the nadir.
+PD|Progressive disease. In RECIST 1.1, target growth has relative and absolute criteria and other evidence can establish progression.
+PR|Partial response in oncology. In a dataset name, PR can also denote Procedures. Always check context.
+# Translational science
+FLT3|Fms-like tyrosine kinase 3. The trial’s assay reports internal tandem duplications, a narrower scope than all alterations in this gene.
+ITD|Internal tandem duplication. Repetition of a sequence segment in tandem. Record what the assay can detect.
+NPM1|Nucleophosmin 1. The example uses a categorical somatic assay result with a separate unknown state.
+MRD|Measurable residual disease. Interpretation depends on assay, target, tissue, sensitivity and time point.
+NGS|Next-generation sequencing. Instrument reads and derived files need a controlled path to the final clinical result.
+FASTQ|Read sequences and base quality scores. These are upstream assay artifacts, distinct from reported observations.
+BAM|Binary alignment representation. Reference assembly, software and parameters affect downstream interpretation.
+VCF|Variant Call Format. Stores candidate variants and annotations, not by itself an adjudicated patient-level marker.
+VAF|Variant allele fraction. Fraction of informative reads supporting the variant. Interpret with depth, purity and copy number.
+HGVS|Sequence variant nomenclature. Record the reference accession and version to resolve coordinate meaning.
+LoD|Limit of detection. Sensitivity under specified conditions. Below-threshold absence of signal is not proof of disease absence.
+LLOQ|Lower limit of quantification. A result below this bound conveys information without an exact quantifiable value.
+No-call|Assay failed to deliver an interpretable result. Preserve the reason and avoid assigning a negative group.
+Flow cytometry|Cell-level measurement technique. Retain population definition, gating version, denominator and specimen quality.
+Expression signature|Frozen function of measured expression features. Specify identifiers, transformation, missing genes and threshold.
+Pharmacogenomics|Investigation of genomic influences on drug response. Separate germline and somatic hypotheses.
+Predictive biomarker|Marker associated with differential treatment effect. A subgroup-specific signal alone does not establish prediction.
+Prognostic biomarker|Marker associated with outcome risk regardless of the treatment comparison. It can be prognostic without being predictive.
+Companion diagnostic|A test providing information essential for safe and effective use of a corresponding therapy, subject to applicable regulatory requirements.
+Chain of custody|Record of specimen identity and handling across collection, shipment, aliquots, analysis and reporting.
+# Submission and programming
+FDA|United States Food and Drug Administration. Identify the reviewing center, product and applicable dates before selecting standards.
+CDER|FDA Center for Drug Evaluation and Research.
+CBER|FDA Center for Biologics Evaluation and Research.
+IND|Investigational new drug application in the US. Commercial IND study-data dates differ from marketing application dates.
+NDA|New drug application. An application type with defined submission and study-data requirements.
+BLA|Biologics license application. Check center-specific standards and guidance.
+ANDA|Abbreviated new drug application. Verify applicable study and submission provisions.
+eCTD|Electronic Common Technical Document. Organizes submission content and lifecycle metadata. Human clinical study reports are in Module 5.
+XPT|SAS transport file extension. The supported exchange specification determines constraints such as name lengths.
+SDRG|Study Data Reviewer’s Guide. Provides context, deviations and review notes for submitted tabulations.
+ADRG|Analysis Data Reviewer’s Guide. Explains analysis datasets, programs, methods, traceability and significant exceptions.
+SDSP|Study Data Standardization Plan. Communicates the intended standards and implementation issues to reviewers.
+Pinnacle 21|Validation software ecosystem. Results depend on engine, rule package, terminology, configuration and input versions.
+Conformance rule|Testable constraint associated with a standard and version. Passing it cannot establish scientific correctness.
+Business rule|Reviewer-oriented expectation used to identify data issues affecting interpretation or process.
+Audit trail|Attributable record of changes, times and reasons. Preserve source history and transformations.
+Independent programming|Separate implementation from the specification with reconciled discrepancies. Shared source assumptions still need review.
+QC|Quality control. Targeted checks of data, code, metadata and outputs against their intended use.
+PHUSE|Community producing industry resources including reviewer guide templates. Assess guidance and version locally.
+Pharmaverse|Community of R packages and practitioners supporting clinical reporting workflows. Evaluate packages separately.
+admiral|R package of reusable ADaM derivation functions. Supply study rules and verify computed records.
+admiralonco|Oncology extension with examples and utilities. Match the endpoint specification before reusing code.
+Cardinality|Expected multiplicity of a join. Enforce many-to-one when attaching one subject-level record to many observations.
+Reconciliation|Compare independent evidence at the appropriate key, investigate disagreements and retain documented resolution.

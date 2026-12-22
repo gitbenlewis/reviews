@@ -1,0 +1,506 @@
+{
+  "sources": {
+    "pSas": [
+      "SAS support periods for 9.4 and earlier",
+      "https://support.sas.com/en/technical-support/services-policies/sas-94-earlier.html",
+      "9.4M9 availability and dated platform support. Check the actual deployment and product list."
+    ],
+    "pMergeSas": [
+      "SAS DATA step reference · MERGE statement",
+      "https://documentation.sas.com/api/collections/pgmsascdc/v_065/docsets/lestmtsref/content/lestmtsref.pdf?locale=en#page=259",
+      "Many-to-many BY matching differs from relational joins."
+    ],
+    "pPhreg": [
+      "SAS/STAT · PROC PHREG MODEL statement",
+      "https://support.sas.com/documentation/cdl/en/statug/63962/HTML/default/statug_phreg_sect020.htm",
+      "Documented tie handling in this edition. Set the method explicitly."
+    ],
+    "pR": [
+      "The R Project for Statistical Computing",
+      "https://www.r-project.org/",
+      "Release announcements and R documentation."
+    ],
+    "pPy": [
+      "Python Software Foundation · release and maintenance table",
+      "https://www.python.org/downloads/",
+      "Python release series, dates and support stages."
+    ],
+    "pSql": [
+      "PostgreSQL · window functions",
+      "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "Example SQL dialect. Ranking with explicit partitions, ordering and tie breaks."
+    ],
+    "pPandas": [
+      "pandas · release notes",
+      "https://pandas.pydata.org/docs/whatsnew/index.html",
+      "Reference release 3.1.2, 30 November 2026."
+    ],
+    "pMerge": [
+      "pandas.merge · reference",
+      "https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+      "Cardinality validation, source indicators and null-key behavior."
+    ],
+    "pJoin": [
+      "dplyr · mutating joins",
+      "https://dplyr.tidyverse.org/reference/mutate-joins.html",
+      "Explicit equality keys, missing-value behavior and expected join relationships."
+    ],
+    "pPharm": [
+      "Pharmaverse · network and selection principles",
+      "https://pharmaverse.org/",
+      "Community recommendations and explicit limits on reliance."
+    ],
+    "pAdmin": [
+      "admiral · function manual",
+      "https://cran.r-project.org/web/packages/admiral/refman/admiral.html",
+      "Baseline, change, analysis day, treatment emergence and time-to-event utilities."
+    ],
+    "pOncoDoc": [
+      "admiralonco · function manual",
+      "https://cran.r-project.org/web/packages/admiralonco/refman/admiralonco.html",
+      "Check the status of older response helpers before reusing a template."
+    ],
+    "pOncoStart": [
+      "admiralonco · workshop entry point",
+      "https://cran.r-project.org/web/packages/admiralonco/vignettes/admiralonco.html",
+      "Template inventory for ADRS, ADTR and ADTTE."
+    ],
+    "pTestTab": [
+      "pharmaversesdtm · dataset origins and file formats",
+      "https://cran.r-project.org/web/packages/pharmaversesdtm/readme/README.html",
+      "Pilot-derived and independently constructed examples are documented separately."
+    ],
+    "pTestAna": [
+      "pharmaverseadam · generation history",
+      "https://cran.r-project.org/web/packages/pharmaverseadam/news/news.html",
+      "Template and input package versions used to produce each data release."
+    ],
+    "pCoreFn": [
+      "metacore · reference index",
+      "https://atorus-research.github.io/metacore/reference/index.html",
+      "Specification and Define-XML import, structural checks and dataset selection."
+    ],
+    "pToolsFn": [
+      "metatools · reference index",
+      "https://pharmaverse.github.io/metatools/reference/index.html",
+      "Key, variable and terminology checks driven by metadata."
+    ],
+    "pWrite": [
+      "xportr · xportr_write",
+      "https://atorus-research.github.io/xportr/reference/xportr_write.html",
+      "Version 5 transport, labels, splitting and strict_checks behavior."
+    ],
+    "pRead": [
+      "haven · SAS transport I/O",
+      "https://haven.tidyverse.org/reference/read_xpt.html",
+      "Version selection, member names, file metadata and limitations of XPT."
+    ],
+    "pPilot": [
+      "CDISC · SDTM and ADaM pilot project",
+      "https://github.com/cdisc-org/sdtm-adam-pilot-project",
+      "Historical test submission. Review its terms of use and disclaimer before accessing data."
+    ],
+    "pRpilot": [
+      "R Consortium · FDA Submission Pilot 3 eCTD example",
+      "https://github.com/RConsortium/submissions-pilot3-adam-to-fda",
+      "Public pilot of R code, analysis data and reviewer reproducibility."
+    ],
+    "pCox": [
+      "R survival · coxph",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html",
+      "Partial likelihood, ties, numerical behavior and convergence."
+    ],
+    "pQuant": [
+      "R survival · quantile.survfit",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/quantile.survfit.html",
+      "Median convention when an estimated survival curve sits at exactly 0.5."
+    ],
+    "pTidy": [
+      "CRAN · tidyverse",
+      "https://cran.r-project.org/web/packages/tidyverse/index.html",
+      "Package version 2.0.0 published 2023-02-22. Registry snapshot and documentation links."
+    ],
+    "pDplyr": [
+      "CRAN · dplyr",
+      "https://cran.r-project.org/web/packages/dplyr/index.html",
+      "Package version 1.2.1 published 2026-04-03. Registry snapshot and documentation links."
+    ],
+    "pAdm": [
+      "CRAN · admiral",
+      "https://cran.r-project.org/web/packages/admiral/index.html",
+      "Package version 1.6.1 published 2026-12-07. Registry snapshot and documentation links."
+    ],
+    "pOnco": [
+      "CRAN · admiralonco",
+      "https://cran.r-project.org/web/packages/admiralonco/index.html",
+      "Package version 1.5.0 published 2026-08-21. Registry snapshot and documentation links."
+    ],
+    "pSdtm": [
+      "CRAN · pharmaversesdtm",
+      "https://cran.r-project.org/web/packages/pharmaversesdtm/index.html",
+      "Package version 1.6.0 published 2026-12-01. Registry snapshot and documentation links."
+    ],
+    "pAdam": [
+      "CRAN · pharmaverseadam",
+      "https://cran.r-project.org/web/packages/pharmaverseadam/index.html",
+      "Package version 1.4.0 published 2026-10-14. Registry snapshot and documentation links."
+    ],
+    "pCore": [
+      "CRAN · metacore",
+      "https://cran.r-project.org/web/packages/metacore/index.html",
+      "Package version 0.3.0 published 2026-04-22. Registry snapshot and documentation links."
+    ],
+    "pMeta": [
+      "CRAN · metatools",
+      "https://cran.r-project.org/web/packages/metatools/index.html",
+      "Package version 0.3.0 published 2026-04-28. Registry snapshot and documentation links."
+    ],
+    "pXpt": [
+      "CRAN · xportr",
+      "https://cran.r-project.org/web/packages/xportr/index.html",
+      "Package version 0.6.1 published 2026-10-30. Registry snapshot and documentation links."
+    ],
+    "pHaven": [
+      "CRAN · haven",
+      "https://cran.r-project.org/web/packages/haven/index.html",
+      "Package version 2.6.1 published 2026-12-19. Registry snapshot and documentation links."
+    ],
+    "pSurv": [
+      "CRAN · survival",
+      "https://cran.r-project.org/web/packages/survival/index.html",
+      "Package version 3.8-13 published 2026-11-23. Registry snapshot and documentation links."
+    ],
+    "pSciPy": [
+      "SciPy · release announcements",
+      "https://scipy.org/news/",
+      "Dated project announcements for the scientific Python distribution."
+    ],
+    "pStm": [
+      "statsmodels · release history",
+      "https://www.statsmodels.org/stable/release/index.html",
+      "Changes in the 0.15.0 release and publication date."
+    ],
+    "pPyCox": [
+      "statsmodels · PHReg",
+      "https://www.statsmodels.org/stable/generated/statsmodels.duration.hazard_regression.PHReg.html",
+      "Optional Python Cox regression reference. Select the tie method and event coding explicitly."
+    ],
+    "pPyKM": [
+      "SciPy · empirical distribution and survival functions",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ecdf.html",
+      "Kaplan–Meier estimator for right-censored observations."
+    ],
+    "pPyCensor": [
+      "SciPy · CensoredData",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.CensoredData.html",
+      "Representation of observations with known bounds."
+    ],
+    "pPyRank": [
+      "SciPy · logrank",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.logrank.html",
+      "Python log-rank testing for two samples with censoring."
+    ],
+    "pPyTransport": [
+      "pandas · read_sas",
+      "https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html",
+      "Reading SAS7BDAT and XPORT data, encoding and raw byte handling."
+    ],
+    "pCsv": [
+      "pandas · read_csv",
+      "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+      "Column types, missing-value handling and input parsing."
+    ],
+    "pDates": [
+      "pandas · to_datetime",
+      "https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html",
+      "Date formats, explicit origins and conversion errors."
+    ],
+    "pGroup": [
+      "pandas · grouped computations",
+      "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "Group keys, row selection, reductions and missing groups."
+    ],
+    "pSort": [
+      "pandas · DataFrame.sort_values",
+      "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html",
+      "Stable tie ordering and missing values."
+    ],
+    "pMelt": [
+      "pandas · DataFrame.melt",
+      "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html",
+      "Convert repeated measurement columns into a long table."
+    ]
+  },
+  "tools": [
+    {
+      "name": "Python",
+      "role": "Automate vendor intake, reconciliation and independent checks. Use typed data frames for clinical records and small hand-calculated fixtures for difficult decisions.",
+      "maintenance": "Python 3.15.3 · 2026-12-08. The 3.15 series was in bugfix support at the research date.",
+      "caution": "Check runtime and dependency compatibility before upgrades. Keep identifiers as strings even when the first extract looks numeric.",
+      "refs": [
+        "pPy",
+        "pPandas"
+      ]
+    },
+    {
+      "name": "pandas",
+      "role": "Use `melt`, `merge`, `groupby` and sorted subsets for long-form observations, population joins, flags and counts.",
+      "maintenance": "pandas 3.1.2 · 2026-11-30.",
+      "caution": "Reject incomplete identifiers before `merge`. Null keys can match each other. Set `validate` and inspect `indicator` to detect orphaned records.",
+      "refs": [
+        "pPandas",
+        "pMerge",
+        "pPyTransport"
+      ]
+    },
+    {
+      "name": "SciPy",
+      "role": "Represent observed and right-censored times using `scipy.stats.CensoredData`. Use `ecdf()` for Kaplan–Meier estimates and `logrank()` for a two-sample comparison.",
+      "maintenance": "SciPy 1.18.1 · 2026-08-21.",
+      "caution": "Optional external Python tools. Check whether the test reports a signed statistic or its square. Confirm which event times and censor marks are represented before comparing curves.",
+      "refs": [
+        "pSciPy",
+        "pPyKM",
+        "pPyCensor",
+        "pPyRank"
+      ]
+    },
+    {
+      "name": "statsmodels",
+      "role": "Fit a Cox model with `PHReg`. Supply durations, an experimental-arm indicator, event status and an explicit ties method.",
+      "maintenance": "statsmodels 0.15.0 · 2026-08-27.",
+      "caution": "Optional Python reference. `status = 1` means an event, so convert the course CNSR field. Check missing-data exclusions and model convergence before interpreting coefficients.",
+      "refs": [
+        "pStm",
+        "pPyCox"
+      ]
+    },
+    {
+      "name": "SQL",
+      "role": "Audit key uniqueness and unmatched records. Rank candidates with `ROW_NUMBER()` partitioned by subject and parameter, then filter in an outer query.",
+      "maintenance": "SQL has multiple implementations. PostgreSQL 19 documentation is the example dialect.",
+      "caution": "Ties require a final stable sort key and an explicit missing-value rule. Check date arithmetic, NULL ordering and character comparison in the engine used for delivery.",
+      "refs": [
+        "pSql"
+      ]
+    },
+    {
+      "name": "R",
+      "role": "Compose derivation functions, metadata checks, model fits and report generation. Preserve the session details alongside the result.",
+      "maintenance": "R 4.6.2 · 2026-10-29.",
+      "caution": "Freeze package versions and control locale, missing values, factor reference levels and treatment contrasts. A package name alone seldom specifies an analysis.",
+      "refs": [
+        "pR",
+        "pRpilot"
+      ]
+    },
+    {
+      "name": "tidyverse",
+      "role": "An R collection for importing, reshaping, transforming and plotting data. Use readr for typed imports, tidyr for pivoting and dplyr for transformations.",
+      "maintenance": "CRAN 2.0.0 · 2023-02-22. Component releases have independent schedules.",
+      "caution": "Pin the component packages. A shared umbrella version can hide changes in join, type and ordering behavior.",
+      "refs": [
+        "pTidy",
+        "pDplyr"
+      ]
+    },
+    {
+      "name": "dplyr",
+      "role": "Use explicit joins, grouped windows and `summarise()` to move between occurrence and participant grains.",
+      "maintenance": "CRAN 1.2.1 · 2026-04-03.",
+      "caution": "Set `relationship = \"many-to-one\"` for a many-row domain enriched from ADSL. Use `na_matches = \"never\"` when missing keys must stay unmatched. Check missing matches separately.",
+      "refs": [
+        "pDplyr",
+        "pJoin"
+      ]
+    },
+    {
+      "name": "survival",
+      "role": "Generate independent Kaplan–Meier estimates with `survfit()`, test curves with `survdiff()` and fit Cox regressions with `coxph()`.",
+      "maintenance": "CRAN 3.8-13 · 2026-11-23.",
+      "caution": "Encode the event explicitly, align tie methods and compare steps before quantiles. An exact 0.5 plateau can give different medians under two valid conventions.",
+      "refs": [
+        "pSurv",
+        "pCox",
+        "pQuant"
+      ]
+    },
+    {
+      "name": "Pharmaverse",
+      "role": "A collaboration around open-source clinical reporting packages. Its catalog helps choose separate tools for derivation, metadata, transfer and reporting.",
+      "maintenance": "The network has no single software version. Check releases for each selected package.",
+      "caution": "Assess intended use, licensing, dependencies, tests and known limitations. Inclusion in the catalog supplies no regulatory assurance.",
+      "refs": [
+        "pPharm"
+      ]
+    },
+    {
+      "name": "admiral",
+      "role": "Build ADaM components with functions such as `derive_var_base()`, `derive_var_chg()`, `derive_var_trtemfl()` and `derive_param_tte()`.",
+      "maintenance": "CRAN 1.6.1 · 2026-12-07.",
+      "caution": "Provide clinical grouping keys, eligibility, timing and precedence. A function can implement an internally consistent rule that answers the wrong SAP question.",
+      "refs": [
+        "pAdm",
+        "pAdmin"
+      ]
+    },
+    {
+      "name": "admiralonco",
+      "role": "Explore oncology response and time-to-event patterns through ADRS, ADTR and ADTTE templates, example events and criterion-specific vignettes.",
+      "maintenance": "CRAN 1.5.0 · 2026-08-21.",
+      "caution": "Version 1.5.0 deprecates `derive_param_bor()` in favor of `admiral::derive_extreme_event()`. An acute myeloid leukemia analysis still needs study-specific remission and relapse definitions.",
+      "refs": [
+        "pOnco",
+        "pOncoDoc",
+        "pOncoStart"
+      ]
+    },
+    {
+      "name": "pharmaversesdtm",
+      "role": "Explore SDTM test tables in R or CSV. Inspect repeated assessments and how individual variables are documented.",
+      "maintenance": "CRAN 1.6.0 · 2026-12-01.",
+      "caution": "Some tables draw on the CDISC pilot. Others were built separately. Check provenance, reuse terms, version and key compatibility before combining examples.",
+      "refs": [
+        "pSdtm",
+        "pTestTab",
+        "pPilot"
+      ]
+    },
+    {
+      "name": "pharmaverseadam",
+      "role": "Inspect analysis examples produced from Pharmaverse test data and derivation templates. Compare their analysis grain with the tabulations.",
+      "maintenance": "CRAN 1.4.0 · 2026-10-14.",
+      "caution": "Release 1.4.0 used version 1.5.0 of admiral, admiralonco and pharmaversesdtm. Newer inputs can change outputs. Results generated with the same template are weak evidence of independent correctness.",
+      "refs": [
+        "pAdam",
+        "pTestAna"
+      ]
+    },
+    {
+      "name": "metacore",
+      "role": "Load structured specifications or Define-XML into an immutable metadata object with `spec_to_metacore()` or `define_to_metacore()`.",
+      "maintenance": "CRAN 0.3.0 · 2026-04-22.",
+      "caution": "Check mappings from the sponsor’s specification layout. An imported object can be internally consistent yet omit scientific assumptions or conditional metadata.",
+      "refs": [
+        "pCore",
+        "pCoreFn"
+      ]
+    },
+    {
+      "name": "metatools",
+      "role": "Use a metacore specification to check keys, expected columns and controlled terms or to apply variable labels.",
+      "maintenance": "CRAN 0.3.0 · 2026-04-28.",
+      "caution": "Inspect failures before dropping extra columns. A check against an outdated specification can pass even when the current study requires different values.",
+      "refs": [
+        "pMeta",
+        "pToolsFn"
+      ]
+    },
+    {
+      "name": "xportr",
+      "role": "Apply storage lengths, formats, ordering and labels before writing SAS XPORT v5 files with `xportr_write()`.",
+      "maintenance": "CRAN 0.6.1 · 2026-10-30.",
+      "caution": "The writer defaults to `strict_checks = FALSE`, allowing writes after warnings. Review findings, select the intended behavior and independently re-read the transport file.",
+      "refs": [
+        "pXpt",
+        "pWrite"
+      ]
+    },
+    {
+      "name": "haven",
+      "role": "Read and write foreign statistical formats, including SAS transport via `read_xpt()` and `write_xpt()`.",
+      "maintenance": "CRAN 2.6.1 · 2026-12-19.",
+      "caution": "For a v5 target specify `version = 5`. Without an explicit version, this release uses available source metadata or falls back to v8. Value labels cannot travel in XPT.",
+      "refs": [
+        "pHaven",
+        "pRead"
+      ]
+    },
+    {
+      "name": "SAS",
+      "role": "Use DATA steps for typed derivations, PROC SQL for relational checks and SAS/STAT procedures such as LIFETEST and PHREG for survival analyses.",
+      "maintenance": "SAS 9.4M9 shipped June 2025. SAS lists standard support through 2030-07-01 for this platform.",
+      "caution": "Record the exact release, maintenance level, available procedures, formats, encoding and log. A many-to-many BY merge can silently produce a different result from a SQL join.",
+      "refs": [
+        "pSas",
+        "pMergeSas",
+        "pPhreg"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "How to read the release dates",
+      "body": "These entries record releases or support information visible on 22 December 2026. A release date is evidence of publication, with no guarantee of future maintenance. The references cover several independent tools, each with its own lifecycle. Use the validation report to see the actual runtimes exercised for this course.",
+      "refs": [
+        "pPharm",
+        "pR",
+        "pPy",
+        "pSas"
+      ]
+    },
+    {
+      "title": "Start with the Python examples",
+      "body": "Run each lesson’s Python snippet from the project root in an external interpreter with pandas. Each reads the original CSVs and leaves them unchanged. Use the shorter R companion to compare a result. Changing a browser scenario does not change the files on disk. Compare with the initial settings or deliberately export the affected datasets and update the input paths.",
+      "refs": [
+        "pCsv",
+        "pDates",
+        "pPandas"
+      ]
+    },
+    {
+      "title": "Keep source fields together through a reshape",
+      "body": "When using `melt`, retain the form’s identifier, participant key and measurement date. Map each source column to its own test and unit. Sort revisions numerically and use an explicit tie break. A grouped `first()` can skip nulls independently across columns. Selecting a full sorted row preserves the original combination of measurement, date and missing qualifiers.",
+      "refs": [
+        "pMelt",
+        "pSort",
+        "pGroup"
+      ]
+    },
+    {
+      "title": "Prevent a false match at the subject join",
+      "body": "Imagine four laboratory rows for one participant and two accidental ADSL rows for that participant. A relational equality join yields eight rows. A SAS DATA step match-merge by subject can yield four, reusing values within the group. Both results can look plausible. Fail the duplicate subject check before the merge and compare unmatched IDs in both directions. Untreated participants with no laboratory data may be a legitimate unmatched set on the ADSL side.",
+      "refs": [
+        "pMerge",
+        "pJoin",
+        "pMergeSas"
+      ]
+    },
+    {
+      "title": "Separate derivation tests from reproduction tests",
+      "body": "A successful rerun of a template shows that a selected environment can reproduce that template. To test the rule, calculate a day-one death, a nonstarter and a response followed by relapse on paper. Give a second programmer the rule and source rows. Compare selected record keys, event flags, dates and durations before comparing summary curves. Use the Pharmaverse changelog to reconcile deliberate changes in historical outputs.",
+      "refs": [
+        "pTestAna",
+        "pRpilot",
+        "pAdmin"
+      ]
+    },
+    {
+      "title": "Make statistical defaults visible",
+      "body": "For binary censor coding with `CNSR = 0` for an event, pass the event indicator `CNSR == 0` into R’s `Surv()`. In PROC PHREG, `AVAL*CNSR(1)` declares 1 as the censor value for that binary example. List every censor code if the study uses several. Ordinary single-event `coxph()` defaults to Efron ties, while the documented PHREG default is Breslow. Set the same method and treatment reference level before comparing hazard ratios.",
+      "refs": [
+        "pCox",
+        "pPhreg",
+        "pSurv"
+      ]
+    },
+    {
+      "title": "Round-trip the intended transport format",
+      "body": "Choose the required transport version, then test dataset name, variable order, labels, types, lengths, dates, missing values and representative numeric precision after reading the file back. Include a long text value and a non-ASCII character as deliberate stress tests. Compare the result against the specification and Define-XML. Record every discrepancy before deciding whether a recode or a documented exception is appropriate.",
+      "refs": [
+        "pWrite",
+        "pRead",
+        "pCoreFn",
+        "pToolsFn"
+      ]
+    },
+    {
+      "title": "Read an external example like a reviewer",
+      "body": "Start with the R Consortium pilot’s Module 5 and its companion source repository. Pick one statistical output, identify the input dataset and population, then trace its code and metadata. Compare that navigation with the historical CDISC pilot after reviewing its use conditions. Both illustrate package organization for particular versions and purposes. All patient records in this course are generated separately.",
+      "refs": [
+        "pRpilot",
+        "pPilot"
+      ]
+    }
+  ]
+}

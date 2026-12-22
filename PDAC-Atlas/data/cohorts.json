@@ -1,0 +1,4055 @@
+{
+  "sources": [
+    {
+      "id": "g-varghese",
+      "author": "Varghese AM et al.",
+      "year": "2025",
+      "title": "Clinicogenomic landscape of pancreatic adenocarcinoma identifies KRAS mutant dosage as prognostic of overall survival",
+      "kind": "Clinicogenomic cohort",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39753968/",
+      "locator": "Table 1, Figs. 1, 3 and 4 and Methods. Stage at diagnosis, genomic groups, integer copy fits, genome doubling and paper-specific survival analysis. Online in 2024, journal issue 2025."
+    },
+    {
+      "id": "g-msk-hub",
+      "author": "cBioPortal Datahub",
+      "year": "2026",
+      "title": "MSK pancreatic adenocarcinoma · pdac_msk_2024",
+      "kind": "Public study snapshot",
+      "url": "https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/public/pdac_msk_2024",
+      "locator": "13 May 2026 revision 407d7340aeee. Clinical sample and patient annotations, case lists, assay matrix, mutations and discrete copy calls. Aggregate adaptation under ODbL 1.0."
+    },
+    {
+      "id": "g-panels",
+      "author": "cBioPortal Datahub",
+      "year": "2026",
+      "title": "MSK-IMPACT panel definitions at the study revision",
+      "kind": "Public assay definitions",
+      "url": "https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/reference_data/gene_panels",
+      "locator": "Gene lists in data_gene_panel_impact341, impact410, impact468 and impact505. Match the assay column for each specimen."
+    },
+    {
+      "id": "g-license",
+      "author": "cBioPortal",
+      "year": "2026",
+      "title": "cBioPortal data reuse and attribution",
+      "kind": "Data policy",
+      "url": "https://docs.cbioportal.org/user-guide/faq/",
+      "locator": "Data licensing question. Cite source studies and the database. Conditions for public data under the Open Database License."
+    },
+    {
+      "id": "g-tcga",
+      "author": "Cancer Genome Atlas Research Network",
+      "year": "2017",
+      "title": "Integrated Genomic Characterization of Pancreatic Ductal Adenocarcinoma",
+      "kind": "Integrated genomic study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28810144/",
+      "locator": "Table S1 and Results on KRAS alleles, cellularity and integrated analysis of CDKN2A. ABSOLUTE purity defines the two study-specific strata."
+    },
+    {
+      "id": "g-pass",
+      "author": "Knox JJ et al.",
+      "year": "2025",
+      "title": "PASS-01: Randomized Phase II Trial of Modified FOLFIRINOX Versus Gemcitabine/Nab-Paclitaxel and Molecular Correlatives for Previously Untreated Metastatic Pancreatic Cancer",
+      "kind": "Randomized phase 2 trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40929627/",
+      "locator": "Abstract, Patients and Methods and Results. Denominators for assignment, treatment, assay availability and receipt of subsequent therapy. RNA comparisons are exploratory."
+    },
+    {
+      "id": "g-hwang",
+      "author": "Hwang WL et al.",
+      "year": "2022",
+      "title": "Single-nucleus and spatial transcriptome profiling of pancreatic cancer identifies multicellular dynamics associated with neoadjuvant treatment",
+      "kind": "Single-nucleus and spatial study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35902743/",
+      "locator": "Figs. 1a, 6a and 7, spatial profiling Results and Supplementary Table 1. Counts of patients, nuclei, spatial specimens and overlap. Three communities and treatment-associated patterns."
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "g-msk",
+      "name": "MSK · targeted DNA",
+      "study": "pdac_msk_2024",
+      "people": 2336,
+      "unit": "One sequenced tumor per person",
+      "scope": "Memorial Sloan Kettering. Patients across stages at diagnosis, with primary or metastatic tissue sampled for targeted profiling. The study appeared online in 2024 and in the 2025 journal issue.",
+      "basis": "Recount of a fixed public release. The originating investigators assigned genomic groups. This atlas counts selected somatic sequence records independently.",
+      "limitation": "A clinical sequencing series can overrepresent patients who reach testing. Sample site, stage at diagnosis and disease status at testing are separate fields. A sequence call need not be a driver.",
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels",
+        "g-license"
+      ]
+    },
+    {
+      "id": "g-tcga",
+      "name": "TCGA · resected tumors",
+      "study": "Cancer Cell 2017",
+      "people": 150,
+      "unit": "One resected primary tumor per person",
+      "scope": "The Cancer Genome Atlas analysis of 150 pathologically reviewed ductal adenocarcinomas, predominantly stages I–III. The paper used several assays for KRAS.",
+      "basis": "Reported study counts. The investigators split the 150 tumors by an estimated cancer cell fraction of 33% using ABSOLUTE. This is a study-specific division.",
+      "limitation": "The broader TCGA pancreas project includes other records. Purity affects sensitivity, and CDKN2A alterations span multiple mechanisms. These fractions cannot be directly compared with MSK sequence calls.",
+      "refs": [
+        "g-tcga"
+      ]
+    },
+    {
+      "id": "g-pass",
+      "name": "PASS-01 · metastatic trial",
+      "study": "NCT04469556",
+      "people": 160,
+      "unit": "People randomized, two groups of 80",
+      "scope": "Newly diagnosed metastatic disease. The trial excluded carriers of germline pathogenic BRCA1, BRCA2 or PALB2 variants. Pretreatment biopsies supplied molecular data.",
+      "basis": "Published analysis populations. Being assigned a regimen, starting it, yielding RNA and reaching second-line treatment define different groups.",
+      "limitation": "RNA was available for a subset. Subgroup medians do not establish that a subtype can select chemotherapy. Rounded assay yields do not give exact counts.",
+      "refs": [
+        "g-pass"
+      ]
+    },
+    {
+      "id": "g-hwang",
+      "name": "Hwang · spatial study",
+      "study": "Nature Genetics 2022",
+      "people": 48,
+      "unit": "People in the study, with overlapping assay subsets",
+      "scope": "Resected primary tumors. The published single-nucleus analysis used 43 patients. Digital spatial profiling used 21 tumors, including 18 with matching single-nucleus data.",
+      "basis": "Published aggregates. There were 224,988 high-quality nuclear profiles. An individual tumor contributes many observations.",
+      "limitation": "The treated and untreated resections came from different people. A tissue region can contain several cell types. No individual cell map is reconstructed here.",
+      "refs": [
+        "g-hwang"
+      ]
+    }
+  ],
+  "subsets": [
+    {
+      "id": "g-msk-all",
+      "cohortId": "g-msk",
+      "name": "All participants",
+      "axis": "Study",
+      "specimens": 2336,
+      "people": 2336,
+      "krasGroup": 2209,
+      "otherMapk": 76,
+      "mapkWt": 51,
+      "alleleLabeled": 2194,
+      "krasShared": 2185,
+      "flaggedGroupOnly": 22,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary",
+      "cohortId": "g-msk",
+      "name": "Primary tumor",
+      "axis": "Specimen",
+      "specimens": 1424,
+      "people": 1424,
+      "krasGroup": 1349,
+      "otherMapk": 44,
+      "mapkWt": 31,
+      "alleleLabeled": 1336,
+      "krasShared": 1329,
+      "flaggedGroupOnly": 19,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis",
+      "cohortId": "g-msk",
+      "name": "Metastasis",
+      "axis": "Specimen",
+      "specimens": 912,
+      "people": 912,
+      "krasGroup": 860,
+      "otherMapk": 32,
+      "mapkWt": 20,
+      "alleleLabeled": 858,
+      "krasShared": 856,
+      "flaggedGroupOnly": 3,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable",
+      "cohortId": "g-msk",
+      "name": "Resectable",
+      "axis": "At diagnosis",
+      "specimens": 731,
+      "people": 731,
+      "krasGroup": 690,
+      "otherMapk": 26,
+      "mapkWt": 15,
+      "alleleLabeled": 685,
+      "krasShared": 681,
+      "flaggedGroupOnly": 8,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local",
+      "cohortId": "g-msk",
+      "name": "Borderline resectable or locally advanced",
+      "axis": "At diagnosis",
+      "specimens": 581,
+      "people": 581,
+      "krasGroup": 557,
+      "otherMapk": 9,
+      "mapkWt": 15,
+      "alleleLabeled": 552,
+      "krasShared": 545,
+      "flaggedGroupOnly": 12,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant",
+      "cohortId": "g-msk",
+      "name": "Metastatic",
+      "axis": "At diagnosis",
+      "specimens": 1024,
+      "people": 1024,
+      "krasGroup": 962,
+      "otherMapk": 41,
+      "mapkWt": 21,
+      "alleleLabeled": 957,
+      "krasShared": 959,
+      "flaggedGroupOnly": 2,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "id": "g-msk-all-kras",
+      "subsetId": "g-msk-all",
+      "gene": "KRAS",
+      "tested": 2336,
+      "detected": 2187,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 44,
+      "partner": "TP53",
+      "joint": 2336,
+      "both": 1707,
+      "geneOnly": 480,
+      "partnerOnly": 69,
+      "neither": 80,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-tp53",
+      "subsetId": "g-msk-all",
+      "gene": "TP53",
+      "tested": 2336,
+      "detected": 1776,
+      "copyTested": 2336,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 1707,
+      "geneOnly": 69,
+      "partnerOnly": 480,
+      "neither": 80,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-cdkn2a",
+      "subsetId": "g-msk-all",
+      "gene": "CDKN2A",
+      "tested": 2336,
+      "detected": 546,
+      "copyTested": 2336,
+      "deepLoss": 359,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 525,
+      "geneOnly": 21,
+      "partnerOnly": 1662,
+      "neither": 128,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-smad4",
+      "subsetId": "g-msk-all",
+      "gene": "SMAD4",
+      "tested": 2336,
+      "detected": 512,
+      "copyTested": 2336,
+      "deepLoss": 98,
+      "fractional": 4,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 491,
+      "geneOnly": 21,
+      "partnerOnly": 1696,
+      "neither": 128,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-gnas",
+      "subsetId": "g-msk-all",
+      "gene": "GNAS",
+      "tested": 2336,
+      "detected": 76,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 10,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 61,
+      "geneOnly": 15,
+      "partnerOnly": 2126,
+      "neither": 134,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-rnf43",
+      "subsetId": "g-msk-all",
+      "gene": "RNF43",
+      "tested": 2336,
+      "detected": 142,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 134,
+      "geneOnly": 8,
+      "partnerOnly": 2053,
+      "neither": 141,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-arid1a",
+      "subsetId": "g-msk-all",
+      "gene": "ARID1A",
+      "tested": 2336,
+      "detected": 204,
+      "copyTested": 2336,
+      "deepLoss": 7,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 183,
+      "geneOnly": 21,
+      "partnerOnly": 2004,
+      "neither": 128,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-kdm6a",
+      "subsetId": "g-msk-all",
+      "gene": "KDM6A",
+      "tested": 2336,
+      "detected": 91,
+      "copyTested": 2336,
+      "deepLoss": 8,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 90,
+      "geneOnly": 1,
+      "partnerOnly": 2097,
+      "neither": 148,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-kmt2d",
+      "subsetId": "g-msk-all",
+      "gene": "KMT2D",
+      "tested": 2336,
+      "detected": 86,
+      "copyTested": 2336,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 78,
+      "geneOnly": 8,
+      "partnerOnly": 2109,
+      "neither": 141,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-tgfbr2",
+      "subsetId": "g-msk-all",
+      "gene": "TGFBR2",
+      "tested": 2336,
+      "detected": 91,
+      "copyTested": 2336,
+      "deepLoss": 14,
+      "fractional": 2,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 85,
+      "geneOnly": 6,
+      "partnerOnly": 2102,
+      "neither": 143,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-brca1",
+      "subsetId": "g-msk-all",
+      "gene": "BRCA1",
+      "tested": 2336,
+      "detected": 16,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 2,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 15,
+      "geneOnly": 1,
+      "partnerOnly": 2172,
+      "neither": 148,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-brca2",
+      "subsetId": "g-msk-all",
+      "gene": "BRCA2",
+      "tested": 2336,
+      "detected": 66,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 5,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 59,
+      "geneOnly": 7,
+      "partnerOnly": 2128,
+      "neither": 142,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-palb2",
+      "subsetId": "g-msk-all",
+      "gene": "PALB2",
+      "tested": 2336,
+      "detected": 15,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 14,
+      "geneOnly": 1,
+      "partnerOnly": 2173,
+      "neither": 148,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-atm",
+      "subsetId": "g-msk-all",
+      "gene": "ATM",
+      "tested": 2336,
+      "detected": 69,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 63,
+      "geneOnly": 6,
+      "partnerOnly": 2124,
+      "neither": 143,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-pold1",
+      "subsetId": "g-msk-all",
+      "gene": "POLD1",
+      "tested": 2319,
+      "detected": 15,
+      "copyTested": 2319,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 4,
+      "partner": "KRAS",
+      "joint": 2319,
+      "both": 13,
+      "geneOnly": 2,
+      "partnerOnly": 2160,
+      "neither": 144,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-braf",
+      "subsetId": "g-msk-all",
+      "gene": "BRAF",
+      "tested": 2336,
+      "detected": 22,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 6,
+      "geneOnly": 16,
+      "partnerOnly": 2181,
+      "neither": 133,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-pik3ca",
+      "subsetId": "g-msk-all",
+      "gene": "PIK3CA",
+      "tested": 2336,
+      "detected": 59,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 50,
+      "geneOnly": 9,
+      "partnerOnly": 2137,
+      "neither": 140,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-erbb2",
+      "subsetId": "g-msk-all",
+      "gene": "ERBB2",
+      "tested": 2336,
+      "detected": 18,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 28,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 14,
+      "geneOnly": 4,
+      "partnerOnly": 2173,
+      "neither": 145,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-myc",
+      "subsetId": "g-msk-all",
+      "gene": "MYC",
+      "tested": 2336,
+      "detected": 2,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 98,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 2,
+      "geneOnly": 0,
+      "partnerOnly": 2185,
+      "neither": 149,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-ctnnb1",
+      "subsetId": "g-msk-all",
+      "gene": "CTNNB1",
+      "tested": 2336,
+      "detected": 18,
+      "copyTested": 2336,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 5,
+      "partner": "KRAS",
+      "joint": 2336,
+      "both": 13,
+      "geneOnly": 5,
+      "partnerOnly": 2174,
+      "neither": 144,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-znrf3",
+      "subsetId": "g-msk-all",
+      "gene": "ZNRF3",
+      "tested": 345,
+      "detected": 0,
+      "copyTested": 345,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 345,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 318,
+      "neither": 27,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-kras",
+      "subsetId": "g-msk-primary",
+      "gene": "KRAS",
+      "tested": 1424,
+      "detected": 1330,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 14,
+      "partner": "TP53",
+      "joint": 1424,
+      "both": 1024,
+      "geneOnly": 306,
+      "partnerOnly": 46,
+      "neither": 48,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-tp53",
+      "subsetId": "g-msk-primary",
+      "gene": "TP53",
+      "tested": 1424,
+      "detected": 1070,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 1024,
+      "geneOnly": 46,
+      "partnerOnly": 306,
+      "neither": 48,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-cdkn2a",
+      "subsetId": "g-msk-primary",
+      "gene": "CDKN2A",
+      "tested": 1424,
+      "detected": 322,
+      "copyTested": 1424,
+      "deepLoss": 165,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 308,
+      "geneOnly": 14,
+      "partnerOnly": 1022,
+      "neither": 80,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-smad4",
+      "subsetId": "g-msk-primary",
+      "gene": "SMAD4",
+      "tested": 1424,
+      "detected": 306,
+      "copyTested": 1424,
+      "deepLoss": 44,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 290,
+      "geneOnly": 16,
+      "partnerOnly": 1040,
+      "neither": 78,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-gnas",
+      "subsetId": "g-msk-primary",
+      "gene": "GNAS",
+      "tested": 1424,
+      "detected": 49,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 7,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 38,
+      "geneOnly": 11,
+      "partnerOnly": 1292,
+      "neither": 83,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-rnf43",
+      "subsetId": "g-msk-primary",
+      "gene": "RNF43",
+      "tested": 1424,
+      "detected": 88,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 82,
+      "geneOnly": 6,
+      "partnerOnly": 1248,
+      "neither": 88,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-arid1a",
+      "subsetId": "g-msk-primary",
+      "gene": "ARID1A",
+      "tested": 1424,
+      "detected": 111,
+      "copyTested": 1424,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 98,
+      "geneOnly": 13,
+      "partnerOnly": 1232,
+      "neither": 81,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-kdm6a",
+      "subsetId": "g-msk-primary",
+      "gene": "KDM6A",
+      "tested": 1424,
+      "detected": 50,
+      "copyTested": 1424,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 49,
+      "geneOnly": 1,
+      "partnerOnly": 1281,
+      "neither": 93,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-kmt2d",
+      "subsetId": "g-msk-primary",
+      "gene": "KMT2D",
+      "tested": 1424,
+      "detected": 51,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 46,
+      "geneOnly": 5,
+      "partnerOnly": 1284,
+      "neither": 89,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-tgfbr2",
+      "subsetId": "g-msk-primary",
+      "gene": "TGFBR2",
+      "tested": 1424,
+      "detected": 58,
+      "copyTested": 1424,
+      "deepLoss": 3,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 52,
+      "geneOnly": 6,
+      "partnerOnly": 1278,
+      "neither": 88,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-brca1",
+      "subsetId": "g-msk-primary",
+      "gene": "BRCA1",
+      "tested": 1424,
+      "detected": 3,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 2,
+      "geneOnly": 1,
+      "partnerOnly": 1328,
+      "neither": 93,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-brca2",
+      "subsetId": "g-msk-primary",
+      "gene": "BRCA2",
+      "tested": 1424,
+      "detected": 31,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 27,
+      "geneOnly": 4,
+      "partnerOnly": 1303,
+      "neither": 90,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-palb2",
+      "subsetId": "g-msk-primary",
+      "gene": "PALB2",
+      "tested": 1424,
+      "detected": 7,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 7,
+      "geneOnly": 0,
+      "partnerOnly": 1323,
+      "neither": 94,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-atm",
+      "subsetId": "g-msk-primary",
+      "gene": "ATM",
+      "tested": 1424,
+      "detected": 37,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 34,
+      "geneOnly": 3,
+      "partnerOnly": 1296,
+      "neither": 91,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-pold1",
+      "subsetId": "g-msk-primary",
+      "gene": "POLD1",
+      "tested": 1415,
+      "detected": 12,
+      "copyTested": 1415,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1415,
+      "both": 10,
+      "geneOnly": 2,
+      "partnerOnly": 1314,
+      "neither": 89,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-braf",
+      "subsetId": "g-msk-primary",
+      "gene": "BRAF",
+      "tested": 1424,
+      "detected": 13,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 2,
+      "geneOnly": 11,
+      "partnerOnly": 1328,
+      "neither": 83,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-pik3ca",
+      "subsetId": "g-msk-primary",
+      "gene": "PIK3CA",
+      "tested": 1424,
+      "detected": 30,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 24,
+      "geneOnly": 6,
+      "partnerOnly": 1306,
+      "neither": 88,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-erbb2",
+      "subsetId": "g-msk-primary",
+      "gene": "ERBB2",
+      "tested": 1424,
+      "detected": 11,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 16,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 8,
+      "geneOnly": 3,
+      "partnerOnly": 1322,
+      "neither": 91,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-myc",
+      "subsetId": "g-msk-primary",
+      "gene": "MYC",
+      "tested": 1424,
+      "detected": 1,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 44,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 1,
+      "geneOnly": 0,
+      "partnerOnly": 1329,
+      "neither": 94,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-ctnnb1",
+      "subsetId": "g-msk-primary",
+      "gene": "CTNNB1",
+      "tested": 1424,
+      "detected": 13,
+      "copyTested": 1424,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 2,
+      "partner": "KRAS",
+      "joint": 1424,
+      "both": 10,
+      "geneOnly": 3,
+      "partnerOnly": 1320,
+      "neither": 91,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-znrf3",
+      "subsetId": "g-msk-primary",
+      "gene": "ZNRF3",
+      "tested": 223,
+      "detected": 0,
+      "copyTested": 223,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 223,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 204,
+      "neither": 19,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-kras",
+      "subsetId": "g-msk-metastasis",
+      "gene": "KRAS",
+      "tested": 912,
+      "detected": 857,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 30,
+      "partner": "TP53",
+      "joint": 912,
+      "both": 683,
+      "geneOnly": 174,
+      "partnerOnly": 23,
+      "neither": 32,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-tp53",
+      "subsetId": "g-msk-metastasis",
+      "gene": "TP53",
+      "tested": 912,
+      "detected": 706,
+      "copyTested": 912,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 683,
+      "geneOnly": 23,
+      "partnerOnly": 174,
+      "neither": 32,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-cdkn2a",
+      "subsetId": "g-msk-metastasis",
+      "gene": "CDKN2A",
+      "tested": 912,
+      "detected": 224,
+      "copyTested": 912,
+      "deepLoss": 194,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 217,
+      "geneOnly": 7,
+      "partnerOnly": 640,
+      "neither": 48,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-smad4",
+      "subsetId": "g-msk-metastasis",
+      "gene": "SMAD4",
+      "tested": 912,
+      "detected": 206,
+      "copyTested": 912,
+      "deepLoss": 54,
+      "fractional": 4,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 201,
+      "geneOnly": 5,
+      "partnerOnly": 656,
+      "neither": 50,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-gnas",
+      "subsetId": "g-msk-metastasis",
+      "gene": "GNAS",
+      "tested": 912,
+      "detected": 27,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 23,
+      "geneOnly": 4,
+      "partnerOnly": 834,
+      "neither": 51,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-rnf43",
+      "subsetId": "g-msk-metastasis",
+      "gene": "RNF43",
+      "tested": 912,
+      "detected": 54,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 52,
+      "geneOnly": 2,
+      "partnerOnly": 805,
+      "neither": 53,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-arid1a",
+      "subsetId": "g-msk-metastasis",
+      "gene": "ARID1A",
+      "tested": 912,
+      "detected": 93,
+      "copyTested": 912,
+      "deepLoss": 6,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 85,
+      "geneOnly": 8,
+      "partnerOnly": 772,
+      "neither": 47,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-kdm6a",
+      "subsetId": "g-msk-metastasis",
+      "gene": "KDM6A",
+      "tested": 912,
+      "detected": 41,
+      "copyTested": 912,
+      "deepLoss": 7,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 41,
+      "geneOnly": 0,
+      "partnerOnly": 816,
+      "neither": 55,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-kmt2d",
+      "subsetId": "g-msk-metastasis",
+      "gene": "KMT2D",
+      "tested": 912,
+      "detected": 35,
+      "copyTested": 912,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 32,
+      "geneOnly": 3,
+      "partnerOnly": 825,
+      "neither": 52,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-tgfbr2",
+      "subsetId": "g-msk-metastasis",
+      "gene": "TGFBR2",
+      "tested": 912,
+      "detected": 33,
+      "copyTested": 912,
+      "deepLoss": 11,
+      "fractional": 2,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 33,
+      "geneOnly": 0,
+      "partnerOnly": 824,
+      "neither": 55,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-brca1",
+      "subsetId": "g-msk-metastasis",
+      "gene": "BRCA1",
+      "tested": 912,
+      "detected": 13,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 1,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 13,
+      "geneOnly": 0,
+      "partnerOnly": 844,
+      "neither": 55,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-brca2",
+      "subsetId": "g-msk-metastasis",
+      "gene": "BRCA2",
+      "tested": 912,
+      "detected": 35,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 4,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 32,
+      "geneOnly": 3,
+      "partnerOnly": 825,
+      "neither": 52,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-palb2",
+      "subsetId": "g-msk-metastasis",
+      "gene": "PALB2",
+      "tested": 912,
+      "detected": 8,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 7,
+      "geneOnly": 1,
+      "partnerOnly": 850,
+      "neither": 54,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-atm",
+      "subsetId": "g-msk-metastasis",
+      "gene": "ATM",
+      "tested": 912,
+      "detected": 32,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 29,
+      "geneOnly": 3,
+      "partnerOnly": 828,
+      "neither": 52,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-pold1",
+      "subsetId": "g-msk-metastasis",
+      "gene": "POLD1",
+      "tested": 904,
+      "detected": 3,
+      "copyTested": 904,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 904,
+      "both": 3,
+      "geneOnly": 0,
+      "partnerOnly": 846,
+      "neither": 55,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-braf",
+      "subsetId": "g-msk-metastasis",
+      "gene": "BRAF",
+      "tested": 912,
+      "detected": 9,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 4,
+      "geneOnly": 5,
+      "partnerOnly": 853,
+      "neither": 50,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-pik3ca",
+      "subsetId": "g-msk-metastasis",
+      "gene": "PIK3CA",
+      "tested": 912,
+      "detected": 29,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 26,
+      "geneOnly": 3,
+      "partnerOnly": 831,
+      "neither": 52,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-erbb2",
+      "subsetId": "g-msk-metastasis",
+      "gene": "ERBB2",
+      "tested": 912,
+      "detected": 7,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 12,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 6,
+      "geneOnly": 1,
+      "partnerOnly": 851,
+      "neither": 54,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-myc",
+      "subsetId": "g-msk-metastasis",
+      "gene": "MYC",
+      "tested": 912,
+      "detected": 1,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 54,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 1,
+      "geneOnly": 0,
+      "partnerOnly": 856,
+      "neither": 55,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-ctnnb1",
+      "subsetId": "g-msk-metastasis",
+      "gene": "CTNNB1",
+      "tested": 912,
+      "detected": 5,
+      "copyTested": 912,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 912,
+      "both": 3,
+      "geneOnly": 2,
+      "partnerOnly": 854,
+      "neither": 53,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-znrf3",
+      "subsetId": "g-msk-metastasis",
+      "gene": "ZNRF3",
+      "tested": 122,
+      "detected": 0,
+      "copyTested": 122,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 122,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 114,
+      "neither": 8,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-kras",
+      "subsetId": "g-msk-resectable",
+      "gene": "KRAS",
+      "tested": 731,
+      "detected": 682,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 10,
+      "partner": "TP53",
+      "joint": 731,
+      "both": 523,
+      "geneOnly": 159,
+      "partnerOnly": 19,
+      "neither": 30,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-tp53",
+      "subsetId": "g-msk-resectable",
+      "gene": "TP53",
+      "tested": 731,
+      "detected": 542,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 523,
+      "geneOnly": 19,
+      "partnerOnly": 159,
+      "neither": 30,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-cdkn2a",
+      "subsetId": "g-msk-resectable",
+      "gene": "CDKN2A",
+      "tested": 731,
+      "detected": 165,
+      "copyTested": 731,
+      "deepLoss": 51,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 159,
+      "geneOnly": 6,
+      "partnerOnly": 523,
+      "neither": 43,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-smad4",
+      "subsetId": "g-msk-resectable",
+      "gene": "SMAD4",
+      "tested": 731,
+      "detected": 157,
+      "copyTested": 731,
+      "deepLoss": 18,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 151,
+      "geneOnly": 6,
+      "partnerOnly": 531,
+      "neither": 43,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-gnas",
+      "subsetId": "g-msk-resectable",
+      "gene": "GNAS",
+      "tested": 731,
+      "detected": 33,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 23,
+      "geneOnly": 10,
+      "partnerOnly": 659,
+      "neither": 39,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-rnf43",
+      "subsetId": "g-msk-resectable",
+      "gene": "RNF43",
+      "tested": 731,
+      "detected": 46,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 44,
+      "geneOnly": 2,
+      "partnerOnly": 638,
+      "neither": 47,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-arid1a",
+      "subsetId": "g-msk-resectable",
+      "gene": "ARID1A",
+      "tested": 731,
+      "detected": 64,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 56,
+      "geneOnly": 8,
+      "partnerOnly": 626,
+      "neither": 41,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-kdm6a",
+      "subsetId": "g-msk-resectable",
+      "gene": "KDM6A",
+      "tested": 731,
+      "detected": 23,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 23,
+      "geneOnly": 0,
+      "partnerOnly": 659,
+      "neither": 49,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-kmt2d",
+      "subsetId": "g-msk-resectable",
+      "gene": "KMT2D",
+      "tested": 731,
+      "detected": 21,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 18,
+      "geneOnly": 3,
+      "partnerOnly": 664,
+      "neither": 46,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-tgfbr2",
+      "subsetId": "g-msk-resectable",
+      "gene": "TGFBR2",
+      "tested": 731,
+      "detected": 22,
+      "copyTested": 731,
+      "deepLoss": 2,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 19,
+      "geneOnly": 3,
+      "partnerOnly": 663,
+      "neither": 46,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-brca1",
+      "subsetId": "g-msk-resectable",
+      "gene": "BRCA1",
+      "tested": 731,
+      "detected": 3,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 3,
+      "geneOnly": 0,
+      "partnerOnly": 679,
+      "neither": 49,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-brca2",
+      "subsetId": "g-msk-resectable",
+      "gene": "BRCA2",
+      "tested": 731,
+      "detected": 17,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 15,
+      "geneOnly": 2,
+      "partnerOnly": 667,
+      "neither": 47,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-palb2",
+      "subsetId": "g-msk-resectable",
+      "gene": "PALB2",
+      "tested": 731,
+      "detected": 5,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 5,
+      "geneOnly": 0,
+      "partnerOnly": 677,
+      "neither": 49,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-atm",
+      "subsetId": "g-msk-resectable",
+      "gene": "ATM",
+      "tested": 731,
+      "detected": 20,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 18,
+      "geneOnly": 2,
+      "partnerOnly": 664,
+      "neither": 47,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-pold1",
+      "subsetId": "g-msk-resectable",
+      "gene": "POLD1",
+      "tested": 721,
+      "detected": 7,
+      "copyTested": 721,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 721,
+      "both": 6,
+      "geneOnly": 1,
+      "partnerOnly": 669,
+      "neither": 45,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-braf",
+      "subsetId": "g-msk-resectable",
+      "gene": "BRAF",
+      "tested": 731,
+      "detected": 6,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 0,
+      "geneOnly": 6,
+      "partnerOnly": 682,
+      "neither": 43,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-pik3ca",
+      "subsetId": "g-msk-resectable",
+      "gene": "PIK3CA",
+      "tested": 731,
+      "detected": 11,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 9,
+      "geneOnly": 2,
+      "partnerOnly": 673,
+      "neither": 47,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-erbb2",
+      "subsetId": "g-msk-resectable",
+      "gene": "ERBB2",
+      "tested": 731,
+      "detected": 7,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 8,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 5,
+      "geneOnly": 2,
+      "partnerOnly": 677,
+      "neither": 47,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-myc",
+      "subsetId": "g-msk-resectable",
+      "gene": "MYC",
+      "tested": 731,
+      "detected": 0,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 21,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 682,
+      "neither": 49,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-ctnnb1",
+      "subsetId": "g-msk-resectable",
+      "gene": "CTNNB1",
+      "tested": 731,
+      "detected": 4,
+      "copyTested": 731,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 731,
+      "both": 4,
+      "geneOnly": 0,
+      "partnerOnly": 678,
+      "neither": 49,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-znrf3",
+      "subsetId": "g-msk-resectable",
+      "gene": "ZNRF3",
+      "tested": 91,
+      "detected": 0,
+      "copyTested": 91,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 91,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 84,
+      "neither": 7,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-kras",
+      "subsetId": "g-msk-local",
+      "gene": "KRAS",
+      "tested": 581,
+      "detected": 545,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 2,
+      "partner": "TP53",
+      "joint": 581,
+      "both": 402,
+      "geneOnly": 143,
+      "partnerOnly": 20,
+      "neither": 16,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-tp53",
+      "subsetId": "g-msk-local",
+      "gene": "TP53",
+      "tested": 581,
+      "detected": 422,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 402,
+      "geneOnly": 20,
+      "partnerOnly": 143,
+      "neither": 16,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-cdkn2a",
+      "subsetId": "g-msk-local",
+      "gene": "CDKN2A",
+      "tested": 581,
+      "detected": 114,
+      "copyTested": 581,
+      "deepLoss": 83,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 112,
+      "geneOnly": 2,
+      "partnerOnly": 433,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-smad4",
+      "subsetId": "g-msk-local",
+      "gene": "SMAD4",
+      "tested": 581,
+      "detected": 129,
+      "copyTested": 581,
+      "deepLoss": 12,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 125,
+      "geneOnly": 4,
+      "partnerOnly": 420,
+      "neither": 32,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-gnas",
+      "subsetId": "g-msk-local",
+      "gene": "GNAS",
+      "tested": 581,
+      "detected": 16,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 14,
+      "geneOnly": 2,
+      "partnerOnly": 531,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-rnf43",
+      "subsetId": "g-msk-local",
+      "gene": "RNF43",
+      "tested": 581,
+      "detected": 45,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 42,
+      "geneOnly": 3,
+      "partnerOnly": 503,
+      "neither": 33,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-arid1a",
+      "subsetId": "g-msk-local",
+      "gene": "ARID1A",
+      "tested": 581,
+      "detected": 35,
+      "copyTested": 581,
+      "deepLoss": 1,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 34,
+      "geneOnly": 1,
+      "partnerOnly": 511,
+      "neither": 35,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-kdm6a",
+      "subsetId": "g-msk-local",
+      "gene": "KDM6A",
+      "tested": 581,
+      "detected": 22,
+      "copyTested": 581,
+      "deepLoss": 2,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 21,
+      "geneOnly": 1,
+      "partnerOnly": 524,
+      "neither": 35,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-kmt2d",
+      "subsetId": "g-msk-local",
+      "gene": "KMT2D",
+      "tested": 581,
+      "detected": 18,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 16,
+      "geneOnly": 2,
+      "partnerOnly": 529,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-tgfbr2",
+      "subsetId": "g-msk-local",
+      "gene": "TGFBR2",
+      "tested": 581,
+      "detected": 31,
+      "copyTested": 581,
+      "deepLoss": 4,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 29,
+      "geneOnly": 2,
+      "partnerOnly": 516,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-brca1",
+      "subsetId": "g-msk-local",
+      "gene": "BRCA1",
+      "tested": 581,
+      "detected": 2,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 1,
+      "geneOnly": 1,
+      "partnerOnly": 544,
+      "neither": 35,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-brca2",
+      "subsetId": "g-msk-local",
+      "gene": "BRCA2",
+      "tested": 581,
+      "detected": 13,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 12,
+      "geneOnly": 1,
+      "partnerOnly": 533,
+      "neither": 35,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-palb2",
+      "subsetId": "g-msk-local",
+      "gene": "PALB2",
+      "tested": 581,
+      "detected": 1,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 1,
+      "geneOnly": 0,
+      "partnerOnly": 544,
+      "neither": 36,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-atm",
+      "subsetId": "g-msk-local",
+      "gene": "ATM",
+      "tested": 581,
+      "detected": 11,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 10,
+      "geneOnly": 1,
+      "partnerOnly": 535,
+      "neither": 35,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-pold1",
+      "subsetId": "g-msk-local",
+      "gene": "POLD1",
+      "tested": 580,
+      "detected": 5,
+      "copyTested": 580,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 580,
+      "both": 4,
+      "geneOnly": 1,
+      "partnerOnly": 540,
+      "neither": 35,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-braf",
+      "subsetId": "g-msk-local",
+      "gene": "BRAF",
+      "tested": 581,
+      "detected": 4,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 2,
+      "geneOnly": 2,
+      "partnerOnly": 543,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-pik3ca",
+      "subsetId": "g-msk-local",
+      "gene": "PIK3CA",
+      "tested": 581,
+      "detected": 13,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 9,
+      "geneOnly": 4,
+      "partnerOnly": 536,
+      "neither": 32,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-erbb2",
+      "subsetId": "g-msk-local",
+      "gene": "ERBB2",
+      "tested": 581,
+      "detected": 2,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 0,
+      "geneOnly": 2,
+      "partnerOnly": 545,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-myc",
+      "subsetId": "g-msk-local",
+      "gene": "MYC",
+      "tested": 581,
+      "detected": 0,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 13,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 545,
+      "neither": 36,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-ctnnb1",
+      "subsetId": "g-msk-local",
+      "gene": "CTNNB1",
+      "tested": 581,
+      "detected": 7,
+      "copyTested": 581,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 2,
+      "partner": "KRAS",
+      "joint": 581,
+      "both": 5,
+      "geneOnly": 2,
+      "partnerOnly": 540,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-znrf3",
+      "subsetId": "g-msk-local",
+      "gene": "ZNRF3",
+      "tested": 84,
+      "detected": 0,
+      "copyTested": 84,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 84,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 76,
+      "neither": 8,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-kras",
+      "subsetId": "g-msk-distant",
+      "gene": "KRAS",
+      "tested": 1024,
+      "detected": 960,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 32,
+      "partner": "TP53",
+      "joint": 1024,
+      "both": 782,
+      "geneOnly": 178,
+      "partnerOnly": 30,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-tp53",
+      "subsetId": "g-msk-distant",
+      "gene": "TP53",
+      "tested": 1024,
+      "detected": 812,
+      "copyTested": 1024,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 782,
+      "geneOnly": 30,
+      "partnerOnly": 178,
+      "neither": 34,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-cdkn2a",
+      "subsetId": "g-msk-distant",
+      "gene": "CDKN2A",
+      "tested": 1024,
+      "detected": 267,
+      "copyTested": 1024,
+      "deepLoss": 225,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 254,
+      "geneOnly": 13,
+      "partnerOnly": 706,
+      "neither": 51,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-smad4",
+      "subsetId": "g-msk-distant",
+      "gene": "SMAD4",
+      "tested": 1024,
+      "detected": 226,
+      "copyTested": 1024,
+      "deepLoss": 68,
+      "fractional": 3,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 215,
+      "geneOnly": 11,
+      "partnerOnly": 745,
+      "neither": 53,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-gnas",
+      "subsetId": "g-msk-distant",
+      "gene": "GNAS",
+      "tested": 1024,
+      "detected": 27,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 4,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 24,
+      "geneOnly": 3,
+      "partnerOnly": 936,
+      "neither": 61,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-rnf43",
+      "subsetId": "g-msk-distant",
+      "gene": "RNF43",
+      "tested": 1024,
+      "detected": 51,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 48,
+      "geneOnly": 3,
+      "partnerOnly": 912,
+      "neither": 61,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-arid1a",
+      "subsetId": "g-msk-distant",
+      "gene": "ARID1A",
+      "tested": 1024,
+      "detected": 105,
+      "copyTested": 1024,
+      "deepLoss": 6,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 93,
+      "geneOnly": 12,
+      "partnerOnly": 867,
+      "neither": 52,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-kdm6a",
+      "subsetId": "g-msk-distant",
+      "gene": "KDM6A",
+      "tested": 1024,
+      "detected": 46,
+      "copyTested": 1024,
+      "deepLoss": 6,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 46,
+      "geneOnly": 0,
+      "partnerOnly": 914,
+      "neither": 64,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-kmt2d",
+      "subsetId": "g-msk-distant",
+      "gene": "KMT2D",
+      "tested": 1024,
+      "detected": 47,
+      "copyTested": 1024,
+      "deepLoss": 1,
+      "fractional": 0,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 44,
+      "geneOnly": 3,
+      "partnerOnly": 916,
+      "neither": 61,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-tgfbr2",
+      "subsetId": "g-msk-distant",
+      "gene": "TGFBR2",
+      "tested": 1024,
+      "detected": 38,
+      "copyTested": 1024,
+      "deepLoss": 8,
+      "fractional": 1,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 37,
+      "geneOnly": 1,
+      "partnerOnly": 923,
+      "neither": 63,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-brca1",
+      "subsetId": "g-msk-distant",
+      "gene": "BRCA1",
+      "tested": 1024,
+      "detected": 11,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 2,
+      "amplified": 1,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 11,
+      "geneOnly": 0,
+      "partnerOnly": 949,
+      "neither": 64,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-brca2",
+      "subsetId": "g-msk-distant",
+      "gene": "BRCA2",
+      "tested": 1024,
+      "detected": 36,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 5,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 32,
+      "geneOnly": 4,
+      "partnerOnly": 928,
+      "neither": 60,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-palb2",
+      "subsetId": "g-msk-distant",
+      "gene": "PALB2",
+      "tested": 1024,
+      "detected": 9,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 8,
+      "geneOnly": 1,
+      "partnerOnly": 952,
+      "neither": 63,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-atm",
+      "subsetId": "g-msk-distant",
+      "gene": "ATM",
+      "tested": 1024,
+      "detected": 38,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 35,
+      "geneOnly": 3,
+      "partnerOnly": 925,
+      "neither": 61,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-pold1",
+      "subsetId": "g-msk-distant",
+      "gene": "POLD1",
+      "tested": 1018,
+      "detected": 3,
+      "copyTested": 1018,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 1018,
+      "both": 3,
+      "geneOnly": 0,
+      "partnerOnly": 951,
+      "neither": 64,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-braf",
+      "subsetId": "g-msk-distant",
+      "gene": "BRAF",
+      "tested": 1024,
+      "detected": 12,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 4,
+      "geneOnly": 8,
+      "partnerOnly": 956,
+      "neither": 56,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-pik3ca",
+      "subsetId": "g-msk-distant",
+      "gene": "PIK3CA",
+      "tested": 1024,
+      "detected": 35,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 32,
+      "geneOnly": 3,
+      "partnerOnly": 928,
+      "neither": 61,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-erbb2",
+      "subsetId": "g-msk-distant",
+      "gene": "ERBB2",
+      "tested": 1024,
+      "detected": 9,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 17,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 9,
+      "geneOnly": 0,
+      "partnerOnly": 951,
+      "neither": 64,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-myc",
+      "subsetId": "g-msk-distant",
+      "gene": "MYC",
+      "tested": 1024,
+      "detected": 2,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 64,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 2,
+      "geneOnly": 0,
+      "partnerOnly": 958,
+      "neither": 64,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-ctnnb1",
+      "subsetId": "g-msk-distant",
+      "gene": "CTNNB1",
+      "tested": 1024,
+      "detected": 7,
+      "copyTested": 1024,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 3,
+      "partner": "KRAS",
+      "joint": 1024,
+      "both": 4,
+      "geneOnly": 3,
+      "partnerOnly": 956,
+      "neither": 61,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-znrf3",
+      "subsetId": "g-msk-distant",
+      "gene": "ZNRF3",
+      "tested": 170,
+      "detected": 0,
+      "copyTested": 170,
+      "deepLoss": 0,
+      "fractional": 0,
+      "amplified": 0,
+      "partner": "KRAS",
+      "joint": 170,
+      "both": 0,
+      "geneOnly": 0,
+      "partnerOnly": 158,
+      "neither": 12,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    }
+  ],
+  "alleles": [
+    {
+      "id": "g-msk-all-g12d",
+      "subsetId": "g-msk-all",
+      "allele": "G12D",
+      "tested": 2336,
+      "calls": 889,
+      "withLabel": 2194,
+      "labeled": 892,
+      "shared": 883,
+      "flaggedLabelOnly": 9,
+      "unlabeledMultiCall": 6,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-g12v",
+      "subsetId": "g-msk-all",
+      "allele": "G12V",
+      "tested": 2336,
+      "calls": 708,
+      "withLabel": 2194,
+      "labeled": 706,
+      "shared": 701,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 7,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-g12r",
+      "subsetId": "g-msk-all",
+      "allele": "G12R",
+      "tested": 2336,
+      "calls": 354,
+      "withLabel": 2194,
+      "labeled": 352,
+      "shared": 348,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 6,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-g12c",
+      "subsetId": "g-msk-all",
+      "allele": "G12C",
+      "tested": 2336,
+      "calls": 28,
+      "withLabel": 2194,
+      "labeled": 26,
+      "shared": 26,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 2,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-q61h",
+      "subsetId": "g-msk-all",
+      "allele": "Q61H",
+      "tested": 2336,
+      "calls": 107,
+      "withLabel": 2194,
+      "labeled": 111,
+      "shared": 107,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-q61r",
+      "subsetId": "g-msk-all",
+      "allele": "Q61R",
+      "tested": 2336,
+      "calls": 38,
+      "withLabel": 2194,
+      "labeled": 37,
+      "shared": 37,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-g12d",
+      "subsetId": "g-msk-primary",
+      "allele": "G12D",
+      "tested": 1424,
+      "calls": 526,
+      "withLabel": 1336,
+      "labeled": 527,
+      "shared": 520,
+      "flaggedLabelOnly": 7,
+      "unlabeledMultiCall": 6,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-g12v",
+      "subsetId": "g-msk-primary",
+      "allele": "G12V",
+      "tested": 1424,
+      "calls": 449,
+      "withLabel": 1336,
+      "labeled": 447,
+      "shared": 442,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 7,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-g12r",
+      "subsetId": "g-msk-primary",
+      "allele": "G12R",
+      "tested": 1424,
+      "calls": 219,
+      "withLabel": 1336,
+      "labeled": 218,
+      "shared": 214,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 5,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-g12c",
+      "subsetId": "g-msk-primary",
+      "allele": "G12C",
+      "tested": 1424,
+      "calls": 18,
+      "withLabel": 1336,
+      "labeled": 16,
+      "shared": 16,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 2,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-q61h",
+      "subsetId": "g-msk-primary",
+      "allele": "Q61H",
+      "tested": 1424,
+      "calls": 70,
+      "withLabel": 1336,
+      "labeled": 74,
+      "shared": 70,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-q61r",
+      "subsetId": "g-msk-primary",
+      "allele": "Q61R",
+      "tested": 1424,
+      "calls": 16,
+      "withLabel": 1336,
+      "labeled": 15,
+      "shared": 15,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-g12d",
+      "subsetId": "g-msk-metastasis",
+      "allele": "G12D",
+      "tested": 912,
+      "calls": 363,
+      "withLabel": 858,
+      "labeled": 365,
+      "shared": 363,
+      "flaggedLabelOnly": 2,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-g12v",
+      "subsetId": "g-msk-metastasis",
+      "allele": "G12V",
+      "tested": 912,
+      "calls": 259,
+      "withLabel": 858,
+      "labeled": 259,
+      "shared": 259,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-g12r",
+      "subsetId": "g-msk-metastasis",
+      "allele": "G12R",
+      "tested": 912,
+      "calls": 135,
+      "withLabel": 858,
+      "labeled": 134,
+      "shared": 134,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-g12c",
+      "subsetId": "g-msk-metastasis",
+      "allele": "G12C",
+      "tested": 912,
+      "calls": 10,
+      "withLabel": 858,
+      "labeled": 10,
+      "shared": 10,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-q61h",
+      "subsetId": "g-msk-metastasis",
+      "allele": "Q61H",
+      "tested": 912,
+      "calls": 37,
+      "withLabel": 858,
+      "labeled": 37,
+      "shared": 37,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-q61r",
+      "subsetId": "g-msk-metastasis",
+      "allele": "Q61R",
+      "tested": 912,
+      "calls": 22,
+      "withLabel": 858,
+      "labeled": 22,
+      "shared": 22,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-g12d",
+      "subsetId": "g-msk-resectable",
+      "allele": "G12D",
+      "tested": 731,
+      "calls": 261,
+      "withLabel": 685,
+      "labeled": 262,
+      "shared": 258,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 3,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-g12v",
+      "subsetId": "g-msk-resectable",
+      "allele": "G12V",
+      "tested": 731,
+      "calls": 234,
+      "withLabel": 685,
+      "labeled": 233,
+      "shared": 232,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 2,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-g12r",
+      "subsetId": "g-msk-resectable",
+      "allele": "G12R",
+      "tested": 731,
+      "calls": 115,
+      "withLabel": 685,
+      "labeled": 116,
+      "shared": 114,
+      "flaggedLabelOnly": 2,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-g12c",
+      "subsetId": "g-msk-resectable",
+      "allele": "G12C",
+      "tested": 731,
+      "calls": 6,
+      "withLabel": 685,
+      "labeled": 5,
+      "shared": 5,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-q61h",
+      "subsetId": "g-msk-resectable",
+      "allele": "Q61H",
+      "tested": 731,
+      "calls": 40,
+      "withLabel": 685,
+      "labeled": 42,
+      "shared": 40,
+      "flaggedLabelOnly": 2,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-q61r",
+      "subsetId": "g-msk-resectable",
+      "allele": "Q61R",
+      "tested": 731,
+      "calls": 7,
+      "withLabel": 685,
+      "labeled": 7,
+      "shared": 7,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-g12d",
+      "subsetId": "g-msk-local",
+      "allele": "G12D",
+      "tested": 581,
+      "calls": 221,
+      "withLabel": 552,
+      "labeled": 223,
+      "shared": 219,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 2,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-g12v",
+      "subsetId": "g-msk-local",
+      "allele": "G12V",
+      "tested": 581,
+      "calls": 170,
+      "withLabel": 552,
+      "labeled": 170,
+      "shared": 166,
+      "flaggedLabelOnly": 4,
+      "unlabeledMultiCall": 4,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-g12r",
+      "subsetId": "g-msk-local",
+      "allele": "G12R",
+      "tested": 581,
+      "calls": 95,
+      "withLabel": 552,
+      "labeled": 94,
+      "shared": 92,
+      "flaggedLabelOnly": 2,
+      "unlabeledMultiCall": 3,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-g12c",
+      "subsetId": "g-msk-local",
+      "allele": "G12C",
+      "tested": 581,
+      "calls": 9,
+      "withLabel": 552,
+      "labeled": 8,
+      "shared": 8,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-q61h",
+      "subsetId": "g-msk-local",
+      "allele": "Q61H",
+      "tested": 581,
+      "calls": 29,
+      "withLabel": 552,
+      "labeled": 31,
+      "shared": 29,
+      "flaggedLabelOnly": 2,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-q61r",
+      "subsetId": "g-msk-local",
+      "allele": "Q61R",
+      "tested": 581,
+      "calls": 8,
+      "withLabel": 552,
+      "labeled": 8,
+      "shared": 8,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-g12d",
+      "subsetId": "g-msk-distant",
+      "allele": "G12D",
+      "tested": 1024,
+      "calls": 407,
+      "withLabel": 957,
+      "labeled": 407,
+      "shared": 406,
+      "flaggedLabelOnly": 1,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-g12v",
+      "subsetId": "g-msk-distant",
+      "allele": "G12V",
+      "tested": 1024,
+      "calls": 304,
+      "withLabel": 957,
+      "labeled": 303,
+      "shared": 303,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-g12r",
+      "subsetId": "g-msk-distant",
+      "allele": "G12R",
+      "tested": 1024,
+      "calls": 144,
+      "withLabel": 957,
+      "labeled": 142,
+      "shared": 142,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 2,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-g12c",
+      "subsetId": "g-msk-distant",
+      "allele": "G12C",
+      "tested": 1024,
+      "calls": 13,
+      "withLabel": 957,
+      "labeled": 13,
+      "shared": 13,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-q61h",
+      "subsetId": "g-msk-distant",
+      "allele": "Q61H",
+      "tested": 1024,
+      "calls": 38,
+      "withLabel": 957,
+      "labeled": 38,
+      "shared": 38,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 0,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-q61r",
+      "subsetId": "g-msk-distant",
+      "allele": "Q61R",
+      "tested": 1024,
+      "calls": 23,
+      "withLabel": 957,
+      "labeled": 22,
+      "shared": 22,
+      "flaggedLabelOnly": 0,
+      "unlabeledMultiCall": 1,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    }
+  ],
+  "dosage": [
+    {
+      "id": "g-msk-all-nonwgd",
+      "subsetId": "g-msk-all",
+      "genomeDoubled": "false",
+      "eligible": 934,
+      "unavailable": 0,
+      "baselineCopies": "1",
+      "baseline": 733,
+      "higherCopies": "2+",
+      "higher": 201,
+      "wtSelected": 21,
+      "gainTested": 913,
+      "gained": 180,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-all-wgd",
+      "subsetId": "g-msk-all",
+      "genomeDoubled": "true",
+      "eligible": 223,
+      "unavailable": 8,
+      "baselineCopies": "2",
+      "baseline": 120,
+      "higherCopies": "3+",
+      "higher": 95,
+      "wtSelected": 11,
+      "gainTested": 212,
+      "gained": 90,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-nonwgd",
+      "subsetId": "g-msk-primary",
+      "genomeDoubled": "false",
+      "eligible": 580,
+      "unavailable": 0,
+      "baselineCopies": "1",
+      "baseline": 496,
+      "higherCopies": "2+",
+      "higher": 84,
+      "wtSelected": 11,
+      "gainTested": 569,
+      "gained": 73,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-primary-wgd",
+      "subsetId": "g-msk-primary",
+      "genomeDoubled": "true",
+      "eligible": 74,
+      "unavailable": 2,
+      "baselineCopies": "2",
+      "baseline": 51,
+      "higherCopies": "3+",
+      "higher": 21,
+      "wtSelected": 5,
+      "gainTested": 69,
+      "gained": 20,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-nonwgd",
+      "subsetId": "g-msk-metastasis",
+      "genomeDoubled": "false",
+      "eligible": 354,
+      "unavailable": 0,
+      "baselineCopies": "1",
+      "baseline": 237,
+      "higherCopies": "2+",
+      "higher": 117,
+      "wtSelected": 10,
+      "gainTested": 344,
+      "gained": 107,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-metastasis-wgd",
+      "subsetId": "g-msk-metastasis",
+      "genomeDoubled": "true",
+      "eligible": 149,
+      "unavailable": 6,
+      "baselineCopies": "2",
+      "baseline": 69,
+      "higherCopies": "3+",
+      "higher": 74,
+      "wtSelected": 6,
+      "gainTested": 143,
+      "gained": 70,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-nonwgd",
+      "subsetId": "g-msk-resectable",
+      "genomeDoubled": "false",
+      "eligible": 264,
+      "unavailable": 0,
+      "baselineCopies": "1",
+      "baseline": 236,
+      "higherCopies": "2+",
+      "higher": 28,
+      "wtSelected": 2,
+      "gainTested": 262,
+      "gained": 26,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-resectable-wgd",
+      "subsetId": "g-msk-resectable",
+      "genomeDoubled": "true",
+      "eligible": 36,
+      "unavailable": 4,
+      "baselineCopies": "2",
+      "baseline": 15,
+      "higherCopies": "3+",
+      "higher": 17,
+      "wtSelected": 2,
+      "gainTested": 34,
+      "gained": 16,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-nonwgd",
+      "subsetId": "g-msk-local",
+      "genomeDoubled": "false",
+      "eligible": 232,
+      "unavailable": 0,
+      "baselineCopies": "1",
+      "baseline": 195,
+      "higherCopies": "2+",
+      "higher": 37,
+      "wtSelected": 6,
+      "gainTested": 226,
+      "gained": 31,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-local-wgd",
+      "subsetId": "g-msk-local",
+      "genomeDoubled": "true",
+      "eligible": 36,
+      "unavailable": 0,
+      "baselineCopies": "2",
+      "baseline": 28,
+      "higherCopies": "3+",
+      "higher": 8,
+      "wtSelected": 1,
+      "gainTested": 35,
+      "gained": 8,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-nonwgd",
+      "subsetId": "g-msk-distant",
+      "genomeDoubled": "false",
+      "eligible": 438,
+      "unavailable": 0,
+      "baselineCopies": "1",
+      "baseline": 302,
+      "higherCopies": "2+",
+      "higher": 136,
+      "wtSelected": 13,
+      "gainTested": 425,
+      "gained": 123,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    },
+    {
+      "id": "g-msk-distant-wgd",
+      "subsetId": "g-msk-distant",
+      "genomeDoubled": "true",
+      "eligible": 151,
+      "unavailable": 4,
+      "baselineCopies": "2",
+      "baseline": 77,
+      "higherCopies": "3+",
+      "higher": 70,
+      "wtSelected": 8,
+      "gainTested": 143,
+      "gained": 66,
+      "refs": [
+        "g-varghese",
+        "g-msk-hub",
+        "g-panels"
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "g-msk-mut",
+      "cohortId": "g-msk",
+      "measure": "Study-defined KRAS group",
+      "numerator": 2209,
+      "denominator": 2336,
+      "unit": "participants",
+      "reportedPercent": null,
+      "interpretation": "Investigators integrated oncogenic alterations. Their study classification is broader than a new filter on the mutation table.",
+      "refs": [
+        "g-varghese"
+      ]
+    },
+    {
+      "id": "g-msk-mapk",
+      "cohortId": "g-msk",
+      "measure": "Other MAPK alteration",
+      "numerator": 76,
+      "denominator": 2336,
+      "unit": "participants",
+      "reportedPercent": null,
+      "interpretation": "A distinct study classification among the remaining tumors.",
+      "refs": [
+        "g-varghese"
+      ]
+    },
+    {
+      "id": "g-msk-wt",
+      "cohortId": "g-msk",
+      "measure": "No assigned MAPK driver",
+      "numerator": 51,
+      "denominator": 2336,
+      "unit": "participants",
+      "reportedPercent": null,
+      "interpretation": "This category describes the assay and rules used. Other drivers can remain unresolved.",
+      "refs": [
+        "g-varghese"
+      ]
+    },
+    {
+      "id": "g-msk-copy",
+      "cohortId": "g-msk",
+      "measure": "Integer allelic state available",
+      "numerator": 1157,
+      "denominator": 2209,
+      "unit": "KRAS group",
+      "reportedPercent": null,
+      "interpretation": "High-quality fits assigned a KRAS state. The published non-doubled group has 934 tumors. A survival model uses further eligibility restrictions.",
+      "refs": [
+        "g-varghese"
+      ]
+    },
+    {
+      "id": "g-tcga-kras",
+      "cohortId": "g-tcga",
+      "measure": "KRAS mutation detected",
+      "numerator": 140,
+      "denominator": 150,
+      "unit": "resected tumors",
+      "reportedPercent": null,
+      "interpretation": "The investigators combined multiple sequencing approaches, improving sensitivity for low tumor fractions.",
+      "refs": [
+        "g-tcga"
+      ]
+    },
+    {
+      "id": "g-tcga-multiple",
+      "cohortId": "g-tcga",
+      "measure": "Multiple KRAS mutations",
+      "numerator": 5,
+      "denominator": 150,
+      "unit": "resected tumors",
+      "reportedPercent": null,
+      "interpretation": "This group overlaps the tumors with a KRAS mutation. A specimen can contribute several sequence events.",
+      "refs": [
+        "g-tcga"
+      ]
+    },
+    {
+      "id": "g-tcga-rich",
+      "cohortId": "g-tcga",
+      "measure": "CDKN2A alteration · higher purity",
+      "numerator": 42,
+      "denominator": 76,
+      "unit": "tumors at or above 33%",
+      "reportedPercent": null,
+      "interpretation": "Includes multiple alteration mechanisms in the group with higher estimated neoplastic cellularity.",
+      "refs": [
+        "g-tcga"
+      ]
+    },
+    {
+      "id": "g-tcga-dilute",
+      "cohortId": "g-tcga",
+      "measure": "CDKN2A alteration · lower purity",
+      "numerator": 23,
+      "denominator": 74,
+      "unit": "tumors below 33%",
+      "reportedPercent": null,
+      "interpretation": "Reduced detection is one explanation. These strata cannot establish the causal effect of changing tumor fraction.",
+      "refs": [
+        "g-tcga"
+      ]
+    },
+    {
+      "id": "g-pass-treated",
+      "cohortId": "g-pass",
+      "measure": "At least one treatment dose",
+      "numerator": 140,
+      "denominator": 160,
+      "unit": "randomized people",
+      "reportedPercent": null,
+      "interpretation": "The per-protocol analysis included 71 and 69 treated participants in the two groups.",
+      "refs": [
+        "g-pass"
+      ]
+    },
+    {
+      "id": "g-pass-rna",
+      "cohortId": "g-pass",
+      "measure": "Transcriptomes generated",
+      "numerator": null,
+      "denominator": null,
+      "unit": "reported assay yield",
+      "reportedPercent": 74,
+      "interpretation": "The paper reports a rounded percentage. Do not infer an exact numerator or equate assay availability with assignment.",
+      "refs": [
+        "g-pass"
+      ]
+    },
+    {
+      "id": "g-pass-second",
+      "cohortId": "g-pass",
+      "measure": "Received a second line",
+      "numerator": 75,
+      "denominator": 140,
+      "unit": "treated participants",
+      "reportedPercent": null,
+      "interpretation": "People able to receive later therapy are a selected group.",
+      "refs": [
+        "g-pass"
+      ]
+    },
+    {
+      "id": "g-pass-guided",
+      "cohortId": "g-pass",
+      "measure": "Second line informed by correlates",
+      "numerator": 33,
+      "denominator": 75,
+      "unit": "second-line recipients",
+      "reportedPercent": null,
+      "interpretation": "A molecular result could inform a subsequent choice. This second comparison was observational.",
+      "refs": [
+        "g-pass"
+      ]
+    },
+    {
+      "id": "g-hwang-nuclei",
+      "cohortId": "g-hwang",
+      "measure": "Single-nucleus profiling",
+      "numerator": 43,
+      "denominator": 48,
+      "unit": "study participants",
+      "reportedPercent": null,
+      "interpretation": "Across the 43 primary tumors, investigators retained 224,988 nuclei. Many cells came from each patient.",
+      "refs": [
+        "g-hwang"
+      ]
+    },
+    {
+      "id": "g-hwang-treated",
+      "cohortId": "g-hwang",
+      "measure": "Preoperative treatment",
+      "numerator": 25,
+      "denominator": 43,
+      "unit": "single-nucleus tumors",
+      "reportedPercent": null,
+      "interpretation": "The other 18 resections were untreated. This was a comparison across people.",
+      "refs": [
+        "g-hwang"
+      ]
+    },
+    {
+      "id": "g-hwang-matched",
+      "cohortId": "g-hwang",
+      "measure": "Matched single-nucleus assay",
+      "numerator": 18,
+      "denominator": 21,
+      "unit": "spatially profiled tumors",
+      "reportedPercent": null,
+      "interpretation": "The two assays overlap. Do not add their sample counts or infer that every participant supplied both.",
+      "refs": [
+        "g-hwang"
+      ]
+    }
+  ]
+}

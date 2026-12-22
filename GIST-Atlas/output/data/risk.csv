@@ -1,0 +1,43 @@
+﻿id,name,site,diameter,mitoses,rupture,setting,afip,rate,modifiedNih,marker,genomic,explanation,refs,locators,urls
+e-gastric,Stomach,Gastric,7,3,Absent,"Untreated primary, fully resected",Low,3.6,Intermediate,KIT exon 11 variant with a 1p deletion,Higher research tier in the gastric model,The 7 cm tumor sits between 5 and 10 cm. Three mitoses in 5 mm² place it in the lower mitotic band. The gastric research model gives the 1p finding considerable weight. The tissue sequence and chromosome arm measure different things.,"e-afip
+e-37129716
+g-msk23-paper","Table 1, AFIP categories for progressive disease by size, mitotic density and site. See the note on microscope field area.
+Table 2, modified NIH risk categories by site, size and mitotic count per 5 mm².
+Abstract and Methods, selection of primary gastric and small bowel cases for the recurrence model. Abstract, Methods and site-specific genomic risk trees for primary localized gastric and small bowel tumors.","https://www.bsg.org.uk/getmedia/0f59784b-77e8-4efb-aa80-2425fd05cda8/G103-Dataset-for-stromal-tumours-2025.pdf
+https://pubmed.ncbi.nlm.nih.gov/37129716/
+https://pubmed.ncbi.nlm.nih.gov/37477937/"
+e-jejunal,Jejunum,Jejunal,7,3,Absent,"Untreated primary, fully resected",Moderate,24,High,KIT exon 11 variant with a 1p deletion and no reported high-tier event,Intermediate research tier in the small bowel model,Only the site changes from the stomach example. A non-gastric location changes the modified NIH category. A 1p deletion also enters a different branch of the proposed small bowel genomic model. Its development group comprised 80 primary tumors.,"e-afip
+e-37129716
+g-msk23-paper","Table 1, AFIP categories for progressive disease by size, mitotic density and site. See the note on microscope field area.
+Table 2, modified NIH risk categories by site, size and mitotic count per 5 mm².
+Abstract and Methods, selection of primary gastric and small bowel cases for the recurrence model. Abstract, Methods and site-specific genomic risk trees for primary localized gastric and small bowel tumors.","https://www.bsg.org.uk/getmedia/0f59784b-77e8-4efb-aa80-2425fd05cda8/G103-Dataset-for-stromal-tumours-2025.pdf
+https://pubmed.ncbi.nlm.nih.gov/37129716/
+https://pubmed.ncbi.nlm.nih.gov/37477937/"
+e-rectal,Rectum,Rectal,7,3,Absent,"Untreated primary, fully resected",Insufficient data,,High,KIT exon 11 variant with a 1p deletion,Outside the two research site groups,The rectal cell of the historical table has insufficient data for this combination. Borrowing the jejunal percentage would supply false precision. The modified NIH rule still identifies a non-gastric tumor in the 5.1 to 10 cm band.,"e-afip
+e-37129716
+g-msk23-paper","Table 1, AFIP categories for progressive disease by size, mitotic density and site. See the note on microscope field area.
+Table 2, modified NIH risk categories by site, size and mitotic count per 5 mm².
+Abstract and Methods, selection of primary gastric and small bowel cases for the recurrence model. Abstract, Methods and site-specific genomic risk trees for primary localized gastric and small bowel tumors.","https://www.bsg.org.uk/getmedia/0f59784b-77e8-4efb-aa80-2425fd05cda8/G103-Dataset-for-stromal-tumours-2025.pdf
+https://pubmed.ncbi.nlm.nih.gov/37129716/
+https://pubmed.ncbi.nlm.nih.gov/37477937/"
+e-margin,Microscopic margin,Gastric,4,3,Absent,"Untreated primary, microscopic margin involvement (R1)",Very low,1.9,Low,Genomic data unavailable,Cannot classify,"This example assumes complete gross resection. A microscopically positive margin alone does not meet the cited rupture definition. The historical percentage gives context for this size, site and count. It cannot isolate the effect of margin status.","e-afip
+e-37129716
+c-30868512","Table 1, AFIP categories for progressive disease by size, mitotic density and site. See the note on microscope field area.
+Table 2, modified NIH risk categories by site, size and mitotic count per 5 mm².
+Tables 1 and 2. Rupture criteria, limited defects and uncomplicated biopsy. See the discussion of limitations. Table 2, tumor fracture or spillage versus mucosal defects or an R1 margin.","https://www.bsg.org.uk/getmedia/0f59784b-77e8-4efb-aa80-2425fd05cda8/G103-Dataset-for-stromal-tumours-2025.pdf
+https://pubmed.ncbi.nlm.nih.gov/37129716/
+https://pubmed.ncbi.nlm.nih.gov/30868512/"
+e-rupture,Documented spillage,Gastric,4,3,Present,"Untreated primary, operative note describes tumor fracture with spillage",Omits rupture,,High,Genomic data unavailable,Cannot classify,"Rupture changes the interpretation despite the small tumor and low mitotic count. This historical table has no rupture input, so the corresponding percentage is withheld. The modified NIH scheme treats rupture as high risk.","e-afip
+e-18774375
+e-21737227
+c-30868512","Table 1, AFIP categories for progressive disease by size, mitotic density and site. See the note on microscope field area.
+Abstract and proposed modified risk categories, including non-gastric disease and rupture.
+Abstract, classification of rupture and validation of the modified criteria.
+Tables 1 and 2. Rupture criteria, limited defects and uncomplicated biopsy. See the discussion of limitations. Table 2, tumor fracture or spillage versus mucosal defects or an R1 margin.","https://www.bsg.org.uk/getmedia/0f59784b-77e8-4efb-aa80-2425fd05cda8/G103-Dataset-for-stromal-tumours-2025.pdf
+https://pubmed.ncbi.nlm.nih.gov/18774375/
+https://pubmed.ncbi.nlm.nih.gov/21737227/
+https://pubmed.ncbi.nlm.nih.gov/30868512/"
+e-pretreated,After therapy,Gastric,4,1,Unknown,Resection after preoperative imatinib,Outside example scope,,Withheld,KIT exon 11 variant. No chromosome arm data.,Cannot classify,"The surgical specimen was obtained after treatment. The low mitotic count and smaller size can reflect treatment effect. Seek the initial size, location, pretreatment pathology and rupture history before interpreting published risk groups.","b-p37655207
+e-37129716","Epidemiology and clinical presentation. Diagnostic evaluation, especially Pathological features and Table 1. Molecular biology, KIT mutations, PDGFRA mutations, Figures 1–2 and False-negative Sanger sequencing analysis. Risk stratification systems. Biopsy, Surgical management, GIST smaller than 2 cm, Adjuvant treatment and Neoadjuvant treatment with imatinib. Baseline pathology and imaging, nodal exceptions and early assessment. Pathology report, molecular diagnosis, risk stratification, management of localized disease and follow-up.
+Table 2, modified NIH risk categories by site, size and mitotic count per 5 mm².","https://pubmed.ncbi.nlm.nih.gov/37655207/
+https://pubmed.ncbi.nlm.nih.gov/37129716/"

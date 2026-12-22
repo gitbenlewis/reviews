@@ -1,0 +1,3496 @@
+{
+  "sources": [
+    {
+      "id": "pdb1M17",
+      "author": "RCSB Protein Data Bank · Stamos, J. et al.",
+      "title": "1M17 · EGFR with erlotinib",
+      "year": "2002",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1M17",
+      "locator": "X-ray coordinates, chain A, AQ4. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb1XKK",
+      "author": "RCSB Protein Data Bank · Wood, E.R. et al.",
+      "title": "1XKK · EGFR with lapatinib",
+      "year": "2004",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1XKK",
+      "locator": "X-ray coordinates, chain A, FMM. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb6JXT",
+      "author": "RCSB Protein Data Bank · Yun, C.H. et al.",
+      "title": "6JXT · EGFR with covalent osimertinib",
+      "year": "2020",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/6JXT",
+      "locator": "X-ray coordinates, chain A, YY3. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. See struct_conn for the covalent link. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb6LUD",
+      "author": "RCSB Protein Data Bank · Kawauchi, H. et al.",
+      "title": "6LUD · Triple-mutant EGFR with osimertinib",
+      "year": "2020",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/6LUD",
+      "locator": "X-ray coordinates, chain A, YY3. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb5D41",
+      "author": "RCSB Protein Data Bank · Yun, C.-H. et al.",
+      "title": "5D41 · EGFR with EAI001 and a nucleotide analogue",
+      "year": "2016",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/5D41",
+      "locator": "X-ray coordinates, chain A, 57N. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb9PWI",
+      "author": "RCSB Protein Data Bank · Beyett, T.S. et al.",
+      "title": "9PWI · EGFR with a probe of Cys775",
+      "year": "2026",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/9PWI",
+      "locator": "X-ray coordinates, chain A, A1CMF. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. See struct_conn for the covalent link. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb1T46",
+      "author": "RCSB Protein Data Bank · Mol, C.D. et al.",
+      "title": "1T46 · KIT with imatinib",
+      "year": "2004",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1T46",
+      "locator": "X-ray coordinates, chain A, STI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb3G0E",
+      "author": "RCSB Protein Data Bank · Gajiwala, K.S. et al.",
+      "title": "3G0E · KIT with sunitinib",
+      "year": "2009",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/3G0E",
+      "locator": "X-ray coordinates, chain A, B49. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb4XUF",
+      "author": "RCSB Protein Data Bank · Zorn, J.A. et al.",
+      "title": "4XUF · FLT3 with quizartinib",
+      "year": "2015",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/4XUF",
+      "locator": "X-ray coordinates, chain A, P30. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb6JQR",
+      "author": "RCSB Protein Data Bank · Amano, Y.",
+      "title": "6JQR · FLT3 with gilteritinib",
+      "year": "2019",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/6JQR",
+      "locator": "X-ray coordinates, chain A, C6F. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb4CLI",
+      "author": "RCSB Protein Data Bank · McTigue, M.A. et al.",
+      "title": "4CLI · ALK with lorlatinib",
+      "year": "2014",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/4CLI",
+      "locator": "X-ray coordinates, chain A, 5P8. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb9GBE",
+      "author": "RCSB Protein Data Bank · Mente, S. et al.",
+      "title": "9GBE · Compound-mutant ALK with neladalkib",
+      "year": "2024",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/9GBE",
+      "locator": "X-ray coordinates, chain A, A1IJ8. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb7JU6",
+      "author": "RCSB Protein Data Bank · Terzyan, S.S. et al.",
+      "title": "7JU6 · RET with selpercatinib",
+      "year": "2020",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/7JU6",
+      "locator": "X-ray coordinates, chain A, Q6G. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb7WCL",
+      "author": "RCSB Protein Data Bank · Chen, X.J. et al.",
+      "title": "7WCL · FGFR1 with pemigatinib",
+      "year": "2022",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/7WCL",
+      "locator": "X-ray coordinates, chain A, 8ZF. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb4AG8",
+      "author": "RCSB Protein Data Bank · McTigue, M. et al.",
+      "title": "4AG8 · VEGFR2 with axitinib",
+      "year": "2012",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/4AG8",
+      "locator": "X-ray coordinates, chain A, AXI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb1N8Z",
+      "author": "RCSB Protein Data Bank · Cho, H.-S. et al.",
+      "title": "1N8Z · HER2 with trastuzumab Fab",
+      "year": "2003",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1N8Z",
+      "locator": "X-ray coordinates, chain C and A, B, Trastuzumab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb1S78",
+      "author": "RCSB Protein Data Bank · Franklin, M.C. et al.",
+      "title": "1S78 · HER2 with pertuzumab Fab",
+      "year": "2004",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1S78",
+      "locator": "X-ray coordinates, chain A and C, D, Pertuzumab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb1YY9",
+      "author": "RCSB Protein Data Bank · Li, S. et al.",
+      "title": "1YY9 · EGFR with cetuximab Fab",
+      "year": "2005",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1YY9",
+      "locator": "X-ray coordinates, chain A and C, D, Cetuximab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "pdb1FLT",
+      "author": "RCSB Protein Data Bank · Wiesmann, C. et al.",
+      "title": "1FLT · VEGFR1 domain 2 with VEGF-A",
+      "year": "1999",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/1FLT",
+      "locator": "X-ray coordinates, chain X and V, W, VEGF-A dimer. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "t-cid-176870",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 176870 · Erlotinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176870#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-123631",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 123631 · Gefitinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/123631#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-208908",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 208908 · Lapatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/208908#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-71496458",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 71496458 · Osimertinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71496458#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-51607467",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 51607467 · EAI001",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/51607467#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Diagram of the 2R component matching 57N by standard InChIKey. Assay material need not be stereochemically identical."
+    },
+    {
+      "id": "t-cid-168237024",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 168237024 · ZNL-1",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/168237024#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent drawing from a PubChem structural match to PDB component A1CMF by standard InChIKey. The deposited receptor adduct differs from free compound."
+    },
+    {
+      "id": "t-cid-51039094",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 51039094 · Tucatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/51039094#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-160283094",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 160283094 · Zongertinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/160283094#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-5291",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 5291 · Imatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5291#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-5329102",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 5329102 · Sunitinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5329102#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-118023034",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 118023034 · Avapritinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/118023034#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-71584930",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 71584930 · Ripretinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71584930#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-75593308",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 75593308 · Bezuclastinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/75593308#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-24889392",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 24889392 · Quizartinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24889392#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-49803313",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 49803313 · Gilteritinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/49803313#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-9829523",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 9829523 · Midostaurin",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9829523#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-6450551",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 6450551 · Axitinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6450551#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-71731823",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 71731823 · Lorlatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71731823#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-164718816",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 164718816 · Neladalkib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/164718816#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-135565923",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 135565923 · Repotrectinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135565923#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-166560233",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 166560233 · Zidesamtinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/166560233#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-155804485",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 155804485 · Selpercatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/155804485#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. The stereospecified parent in CID 155804485 matches PDB component Q6G. The name search record CID 134436906 leaves stereochemistry unspecified."
+    },
+    {
+      "id": "t-cid-86705695",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 86705695 · Pemigatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86705695#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-71621331",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 71621331 · Futibatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71621331#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-155309155",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 155309155 · Lirafugratinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/155309155#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-25145656",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 25145656 · Capmatinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25145656#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "t-cid-68289010",
+      "author": "National Center for Biotechnology Information",
+      "title": "PubChem CID 68289010 · Savolitinib",
+      "year": "2026",
+      "kind": "Chemical record",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/68289010#section=2D-Structure",
+      "locator": "NCBI PubChem, parent compound, molecular formula, standard InChIKey and unmodified 2-D depiction. Retrieved 22 December 2026. Parent molecule. The diagram excludes formulation salts, solvents and the bound protein."
+    },
+    {
+      "id": "p9393862",
+      "author": "Wiesmann C et al.",
+      "title": "Crystal structure at 1.7 A resolution of VEGF in complex with domain 2 of the Flt-1 receptor",
+      "year": "1997",
+      "kind": "Structure and binding",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9393862/",
+      "locator": "Abstract, VEGF recognition by domain 2 of FLT1. See 1FLT."
+    },
+    {
+      "id": "p10991971",
+      "author": "Buchdunger E et al.",
+      "title": "Abl protein-tyrosine kinase inhibitor STI571 inhibits in vitro signal transduction mediated by c-kit and platelet-derived growth factor receptors",
+      "year": "2000",
+      "kind": "Receptor pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10991971/",
+      "locator": "Abstract, KIT, PDGF receptor and ABL studies of STI571."
+    },
+    {
+      "id": "p12177445",
+      "author": "Holash J et al.",
+      "title": "VEGF-Trap: a VEGF blocker with potent antitumor effects",
+      "year": "2002",
+      "kind": "Ligand interception",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12177445/",
+      "locator": "Abstract, VEGF Trap receptor-domain engineering and experimental activity."
+    },
+    {
+      "id": "p12196540",
+      "author": "Stamos J et al.",
+      "title": "Structure of the epidermal growth factor receptor kinase domain alone and in complex with a 4-anilinoquinazoline inhibitor",
+      "year": "2002",
+      "kind": "Structural biology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12196540/",
+      "locator": "Abstract, 2.6 Å kinase structures and activation loop. See 1M17."
+    },
+    {
+      "id": "p12610629",
+      "author": "Cho HS et al.",
+      "title": "Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab",
+      "year": "2003",
+      "kind": "Structural biology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12610629/",
+      "locator": "Abstract, human HER2–Herceptin Fab interface. See 1N8Z."
+    },
+    {
+      "id": "p15093539",
+      "author": "Franklin MC et al.",
+      "title": "Insights into ErbB signaling from the structure of the ErbB2-pertuzumab complex",
+      "year": "2004",
+      "kind": "Structure and mutagenesis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15093539/",
+      "locator": "Abstract, Fab epitope and HER2–HER3 pairing. See 1S78."
+    },
+    {
+      "id": "p15123710",
+      "author": "Mol CD et al.",
+      "title": "Structural basis for the autoinhibition and STI-571 inhibition of c-Kit tyrosine kinase",
+      "year": "2004",
+      "kind": "Structural comparison",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15123710/",
+      "locator": "Abstract, unbound and STI-571-bound KIT and the juxtamembrane segment. See 1T46."
+    },
+    {
+      "id": "p15374980",
+      "author": "Wood ER et al.",
+      "title": "A unique structure for epidermal growth factor receptor bound to GW572016 (Lapatinib): relationships among protein conformation, inhibitor off-rate, and receptor activity in tumor cells",
+      "year": "2004",
+      "kind": "Structure and kinetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15374980/",
+      "locator": "Abstract, comparison with OSI-774 and ZD-1839, purified domains and phosphorylation recovery. See 1XKK."
+    },
+    {
+      "id": "p15837620",
+      "author": "Li S et al.",
+      "title": "Structural basis for inhibition of the epidermal growth factor receptor by cetuximab",
+      "year": "2005",
+      "kind": "Structural biology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15837620/",
+      "locator": "Abstract, tethered conformation and antibody contacts on domain III. See 1YY9."
+    },
+    {
+      "id": "p15886877",
+      "author": "Wang Y et al.",
+      "title": "Biological activity of bevacizumab, a humanized anti-VEGF antibody in vitro",
+      "year": "2004",
+      "kind": "Antibody pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15886877/",
+      "locator": "Abstract, in vitro characterization of VEGF neutralization."
+    },
+    {
+      "id": "p15930355",
+      "author": "Antonescu CR et al.",
+      "title": "Acquired resistance to imatinib in gastrointestinal stromal tumor occurs through secondary gene mutation",
+      "year": "2005",
+      "kind": "Clinical resistance series",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15930355/",
+      "locator": "Abstract, comparison of acquired, primary and absent resistance. See the 15 acquired cases."
+    },
+    {
+      "id": "p17463250",
+      "author": "Engelman JA et al.",
+      "title": "MET amplification leads to gefitinib resistance in lung cancer by activating ERBB3 signaling",
+      "year": "2007",
+      "kind": "Cell model and clinical samples",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17463250/",
+      "locator": "Abstract, resistant cell line, ERBB3–PI3K mechanism and 18 progression specimens."
+    },
+    {
+      "id": "p17827387",
+      "author": "Barry EV et al.",
+      "title": "Uniform sensitivity of FLT3 activation loop mutants to the tyrosine kinase inhibitor midostaurin",
+      "year": "2007",
+      "kind": "Cellular pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17827387/",
+      "locator": "Abstract, panel of eight FLT3 activation-loop variants and phosphoprotein readouts."
+    },
+    {
+      "id": "p18227510",
+      "author": "Yun CH et al.",
+      "title": "The T790M mutation in EGFR kinase causes drug resistance by increasing the affinity for ATP",
+      "year": "2008",
+      "kind": "Binding and enzyme kinetics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2538882/",
+      "locator": "Tables 1 and 2 and accompanying text on gefitinib binding, ATP dependence and gatekeeper context."
+    },
+    {
+      "id": "p19010843",
+      "author": "Hu-Lowe DD et al.",
+      "title": "Nonclinical antiangiogenesis and antitumor activities of axitinib (AG-013736), an oral, potent, and selective inhibitor of vascular endothelial growth factor receptor tyrosine kinases 1, 2, 3",
+      "year": "2008",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19010843/",
+      "locator": "Abstract, Results on receptor autophosphorylation, counterscreens and angiogenesis."
+    },
+    {
+      "id": "p19010901",
+      "author": "Lewis Phillips GD et al.",
+      "title": "Targeting HER2-positive breast cancer with trastuzumab-DM1, an antibody-cytotoxic drug conjugate",
+      "year": "2008",
+      "kind": "Conjugate pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19010901/",
+      "locator": "Abstract, DM1, linker stability and comparison of reducible and nonreducible formats."
+    },
+    {
+      "id": "p19164557",
+      "author": "Gajiwala KS et al.",
+      "title": "KIT kinase mutants show unique mechanisms of drug resistance to imatinib and sunitinib in gastrointestinal stromal tumor patients",
+      "year": "2009",
+      "kind": "Structure and enzyme kinetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19164557/",
+      "locator": "Abstract, KIT autoinhibition and D816H activation equilibrium. See 3G0E."
+    },
+    {
+      "id": "p19654408",
+      "author": "Zarrinkar PP et al.",
+      "title": "AC220 is a uniquely potent and selective inhibitor of FLT3 for the treatment of acute myeloid leukemia (AML)",
+      "year": "2009",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19654408/",
+      "locator": "Abstract, AC220 kinase selectivity and FLT3 activity."
+    },
+    {
+      "id": "p22270724",
+      "author": "Montagut C et al.",
+      "title": "Identification of a mutation in the extracellular domain of the Epidermal Growth Factor Receptor conferring cetuximab resistance in colorectal cancer",
+      "year": "2012",
+      "kind": "Clinical and functional resistance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22270724/",
+      "locator": "Abstract, ten progression cases and S492R antibody comparisons."
+    },
+    {
+      "id": "p22289926",
+      "author": "Hofmann M et al.",
+      "title": "Generation, selection and preclinical characterization of an Fc-optimized FLT3 antibody for the treatment of myeloid leukemia",
+      "year": "2012",
+      "kind": "Cellular immunology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22289926/",
+      "locator": "Abstract, Fc-optimized antibody and FLT3-expressing cells and blasts."
+    },
+    {
+      "id": "p22302382",
+      "author": "Papadopoulos N et al.",
+      "title": "Binding and neutralization of vascular endothelial growth factor (VEGF) and related ligands by VEGF Trap, ranibizumab and bevacizumab",
+      "year": "2012",
+      "kind": "Ligand binding and cell assays",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338918/",
+      "locator": "Introduction, domain composition of VEGF Trap. Tables 1–3 and Figures 1–4, ligand binding and biological activity."
+    },
+    {
+      "id": "p22504184",
+      "author": "Smith CC et al.",
+      "title": "Validation of ITD mutations in FLT3 as a therapeutic target in human acute myeloid leukaemia",
+      "year": "2012",
+      "kind": "Clinical and functional resistance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22504184/",
+      "locator": "Abstract, kinase panel and eight selected cases after AC220."
+    },
+    {
+      "id": "p22988103",
+      "author": "McTigue M et al.",
+      "title": "Molecular conformations, interactions, and properties associated with drug efficiency and clinical performance among VEGFR TK inhibitors",
+      "year": "2012",
+      "kind": "Structure and pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22988103/",
+      "locator": "Abstract, juxtamembrane context in VEGFR2 inhibitor comparisons. See 4AG8."
+    },
+    {
+      "id": "p24819116",
+      "author": "Johnson TW et al.",
+      "title": "Discovery of (10R)-7-amino-12-fluoro-2,10,16-trimethyl-15-oxo-10,15,16,17-tetrahydro-2H-8,4-(metheno)pyrazolo[4,3-h][2,5,11]-benzoxadiazacyclotetradecine-3-carbonitrile (PF-06463922), a macrocyclic inhibitor of anaplastic lymphoma kinase (ALK) and c-ros oncogene 1 (ROS1) with preclinical brain exposure and broad-spectrum potency against ALK-resistant mutations",
+      "year": "2014",
+      "kind": "Medicinal chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24819116/",
+      "locator": "Abstract, macrocycles and compound 8k (PF-06463922). See 4CLI."
+    },
+    {
+      "id": "p24893891",
+      "author": "Cross DA et al.",
+      "title": "AZD9291, an irreversible EGFR TKI, overcomes T790M-mediated resistance to EGFR inhibitors in lung cancer",
+      "year": "2014",
+      "kind": "Preclinical and translational study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24893891/",
+      "locator": "Abstract and Significance, EGFR mutant selectivity and irreversible activity."
+    },
+    {
+      "id": "p25779944",
+      "author": "Schuller AG et al.",
+      "title": "The MET Inhibitor AZD6094 (Savolitinib, HMPL-504) Induces Regression in Papillary Renal Cell Carcinoma Patient-Derived Xenograft Models",
+      "year": "2015",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25779944/",
+      "locator": "Abstract, two papillary renal cell carcinoma xenograft models and pathway effects of AZD6094."
+    },
+    {
+      "id": "p25837374",
+      "author": "Zorn JA et al.",
+      "title": "Crystal structure of the FLT3 kinase domain bound to the inhibitor Quizartinib (AC220)",
+      "year": "2015",
+      "kind": "Structural biology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4383440/",
+      "locator": "Results, FLT3 complex, activation loop and interpretation of substitutions. See 4XUF."
+    },
+    {
+      "id": "p25939061",
+      "author": "Thress KS et al.",
+      "title": "Acquired EGFR C797S mutation mediates resistance to AZD9291 in non-small cell lung cancer harboring EGFR T790M",
+      "year": "2015",
+      "kind": "Serial plasma and functional study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25939061/",
+      "locator": "Abstract, initial screen, subsequent 15-person serial analysis and C797S cell model."
+    },
+    {
+      "id": "p25964297",
+      "author": "Niederst MJ et al.",
+      "title": "The Allelic Context of the C797S Mutation Acquired upon Treatment with Third-Generation EGFR Inhibitors Impacts Sensitivity to Subsequent Treatment Strategies",
+      "year": "2015",
+      "kind": "Functional resistance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25964297/",
+      "locator": "Abstract, T790M/C797S cis, trans and T790M-absent cell models."
+    },
+    {
+      "id": "p26108694",
+      "author": "Smith CC et al.",
+      "title": "FLT3 D835 mutations confer differential resistance to type II FLT3 inhibitors",
+      "year": "2015",
+      "kind": "Mutant kinase pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26108694/",
+      "locator": "Abstract, substitution-specific response of FLT3 D835 variants to type II inhibitors."
+    },
+    {
+      "id": "p26144315",
+      "author": "Zou HY et al.",
+      "title": "PF-06463922, an ALK/ROS1 Inhibitor, Overcomes Resistance to First and Second Generation ALK Inhibitors in Preclinical Models",
+      "year": "2015",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26144315/",
+      "locator": "Abstract, ALK variant panel and brain metastasis models."
+    },
+    {
+      "id": "p27166974",
+      "author": "Ogitani Y et al.",
+      "title": "Bystander killing effect of DS-8201a, a novel anti-human epidermal growth factor receptor 2 antibody-drug conjugate, in tumors with human epidermal growth factor receptor 2 heterogeneity",
+      "year": "2016",
+      "kind": "Conjugate pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4946713/",
+      "locator": "Table 1 and Figures 1–5, payload permeability, mixed cultures and distant controls."
+    },
+    {
+      "id": "p27216193",
+      "author": "Moores SL et al.",
+      "title": "A Novel Bispecific Antibody Targeting EGFR and cMet Is Effective against EGFR Inhibitor-Resistant Lung Tumors",
+      "year": "2016",
+      "kind": "Preclinical antibody study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27216193/",
+      "locator": "Abstract, EGFR–MET bispecific binding and lung cancer models."
+    },
+    {
+      "id": "p27251290",
+      "author": "Jia Y et al.",
+      "title": "Overcoming EGFR(T790M) and EGFR(C797S) resistance with mutant-selective allosteric inhibitors",
+      "year": "2016",
+      "kind": "Structure and models",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4929832/",
+      "locator": "Figure 1 and Extended Data Figure 1, EAI001 and EAI045. Abstract and combination experiments, cetuximab. See 5D41."
+    },
+    {
+      "id": "p27658254",
+      "author": "Sickmier EA et al.",
+      "title": "The Panitumumab EGFR Complex Reveals a Binding Mechanism That Overcomes Cetuximab Induced Resistance",
+      "year": "2016",
+      "kind": "Structure and functional comparison",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27658254/",
+      "locator": "Abstract, EGFR epitope and panitumumab recognition after cetuximab resistance."
+    },
+    {
+      "id": "p28516360",
+      "author": "Mori M et al.",
+      "title": "Gilteritinib, a FLT3/AXL inhibitor, shows antileukemic activity in mouse models of FLT3 mutated acute myeloid leukemia",
+      "year": "2017",
+      "kind": "Biochemical and cellular pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5613053/",
+      "locator": "Table 1 and kinase panel, FLT3, AXL and KIT. Figure 1 and mutant cell assays. Abstract, type I designation."
+    },
+    {
+      "id": "p29093181",
+      "author": "Evans EK et al.",
+      "title": "A precision therapy against cancers driven by KIT/PDGFRA mutations",
+      "year": "2017",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29093181/",
+      "locator": "Abstract, active-state recognition and KIT D816V and PDGFRA D842V potency."
+    },
+    {
+      "id": "p29650534",
+      "author": "Yoda S et al.",
+      "title": "Sequential ALK Inhibitors Can Select for Lorlatinib-Resistant Compound ALK Mutations in ALK-Positive Lung Cancer",
+      "year": "2018",
+      "kind": "Clinical and functional resistance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29650534/",
+      "locator": "Abstract, 20 repeat samples, resistant models and three sequential exome analyses."
+    },
+    {
+      "id": "p30093503",
+      "author": "Drilon A et al.",
+      "title": "Repotrectinib (TPX-0005) Is a Next-Generation ROS1/TRK/ALK Inhibitor That Potently Inhibits ROS1/TRK/ALK Solvent- Front Mutations",
+      "year": "2018",
+      "kind": "Preclinical and early clinical study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30093503/",
+      "locator": "Abstract, TPX-0005 solvent-front activity across kinases and fusion-positive examples."
+    },
+    {
+      "id": "p30523507",
+      "author": "Gebreyohannes YK et al.",
+      "title": "PLX9486 shows anti-tumor efficacy in patient-derived, tyrosine kinase inhibitor-resistant KIT-mutant xenograft models of gastrointestinal stromal tumors",
+      "year": "2019",
+      "kind": "Patient-derived tumor models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30523507/",
+      "locator": "Abstract, two imatinib-resistant gastrointestinal stromal tumor models."
+    },
+    {
+      "id": "p30674502",
+      "author": "Baltschukat S et al.",
+      "title": "Capmatinib (INC280) Is Active Against Models of Non-Small Cell Lung Cancer and Other Cancer Types with Defined Mechanisms of MET Activation",
+      "year": "2019",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30674502/",
+      "locator": "Abstract, Results on MET activation contexts, kinase specificity and xenografts."
+    },
+    {
+      "id": "p30792533",
+      "author": "Serrano C et al.",
+      "title": "Complementary activity of tyrosine kinase inhibitors against secondary kit mutations in imatinib-resistant gastrointestinal stromal tumours",
+      "year": "2019",
+      "kind": "Resistance models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30792533/",
+      "locator": "Abstract, secondary KIT mutation classes and differences between tested inhibitors."
+    },
+    {
+      "id": "p31085175",
+      "author": "Smith BD et al.",
+      "title": "Ripretinib (DCC-2618) Is a Switch Control Kinase Inhibitor of a Broad Spectrum of Oncogenic and Drug-Resistant KIT and PDGFRA Variants",
+      "year": "2019",
+      "kind": "Mutant kinase pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31085175/",
+      "locator": "Abstract, switch-control inhibition and KIT and PDGFRA mutant coverage."
+    },
+    {
+      "id": "p31088841",
+      "author": "McMahon CM et al.",
+      "title": "Clonal Selection with RAS Pathway Activation Mediates Secondary Clinical Resistance to Selective FLT3 Inhibition in Acute Myeloid Leukemia",
+      "year": "2019",
+      "kind": "Longitudinal clinical genomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31088841/",
+      "locator": "Abstract, serial gilteritinib samples, RAS pathway findings and single-cell assessment."
+    },
+    {
+      "id": "p31109923",
+      "author": "Goyal L et al.",
+      "title": "TAS-120 Overcomes Resistance to ATP-Competitive FGFR Inhibitors in Patients with FGFR2 Fusion-Positive Intrahepatic Cholangiocarcinoma",
+      "year": "2019",
+      "kind": "Translational series",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31109923/",
+      "locator": "Abstract, four patients with FGFR2 fusions, distinct prior inhibitors and functional comparisons."
+    },
+    {
+      "id": "p31692922",
+      "author": "Kawase T et al.",
+      "title": "Effect of Fms-like tyrosine kinase 3 (FLT3) ligand (FL) on antitumor activity of gilteritinib, a FLT3 inhibitor, in mice xenografted with FL-overexpressing cells",
+      "year": "2019",
+      "kind": "Structure and cellular pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6817455/",
+      "locator": "Figures 1A and 1D, MOLM-13 with and without FLT3 ligand. Figure 5 and Discussion, binding mode, activation-loop disorder and superposition. See 6JQR."
+    },
+    {
+      "id": "p31911548",
+      "author": "Schoenfeld AJ et al.",
+      "title": "Tumor Analyses Reveal Squamous Transformation and Off-Target Alterations As Early Resistance Mechanisms to First-line Osimertinib in EGFR-Mutant Lung Cancer",
+      "year": "2020",
+      "kind": "Paired biopsy cohort",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31911548/",
+      "locator": "Abstract, Results for the 62 eligible cases and treatment-line strata."
+    },
+    {
+      "id": "p31988000",
+      "author": "Solomon BJ et al.",
+      "title": "RET Solvent Front Mutations Mediate Acquired Resistance to Selective RET Inhibition in RET-Driven Malignancies",
+      "year": "2020",
+      "kind": "Serial plasma and tissue",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7430178/",
+      "locator": "Figure 1 and accompanying text, KIF5B–RET case and the emergence of G810 variants across samples."
+    },
+    {
+      "id": "p32034073",
+      "author": "Recondo G et al.",
+      "title": "Molecular Mechanisms of Acquired Resistance to MET Tyrosine Kinase Inhibitors in Patients with MET Exon 14-Mutant NSCLC",
+      "year": "2020",
+      "kind": "Clinical resistance series",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32034073/",
+      "locator": "Abstract, Results for 20 patients, overlapping on-target and bypass categories."
+    },
+    {
+      "id": "p32241871",
+      "author": "Kulukian A et al.",
+      "title": "Preclinical Activity of HER2-Selective Tyrosine Kinase Inhibitor Tucatinib as a Single Agent or in Combination with Trastuzumab or Docetaxel in Solid Tumor Models",
+      "year": "2020",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32241871/",
+      "locator": "Abstract, cellular HER2 versus EGFR potency, downstream signals and xenografts."
+    },
+    {
+      "id": "p32672461",
+      "author": "Yan XE et al.",
+      "title": "Structural Basis of AZD9291 Selectivity for EGFR T790M",
+      "year": "2020",
+      "kind": "Structure and binding",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32672461/",
+      "locator": "Abstract, alternative poses with Thr790 and Met790. Reference-like construct in 6JXT."
+    },
+    {
+      "id": "p32747419",
+      "author": "Vijayaraghavan S et al.",
+      "title": "Amivantamab (JNJ-61186372), an Fc Enhanced EGFR/cMet Bispecific Antibody, Induces Receptor Downmodulation and Antitumor Activity by Monocyte/Macrophage Trogocytosis",
+      "year": "2020",
+      "kind": "Immune effector models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32747419/",
+      "locator": "Abstract, immune-cell addition and monocyte or macrophage involvement in receptor removal."
+    },
+    {
+      "id": "p32943545",
+      "author": "Kashima K et al.",
+      "title": "CH7233163 Overcomes Osimertinib-Resistant EGFR-Del19/T790M/C797S Mutation",
+      "year": "2020",
+      "kind": "Structure and models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32943545/",
+      "locator": "Abstract, comparison compound CH7233163. Associated deposit 6LUD contains osimertinib."
+    },
+    {
+      "id": "p32972961",
+      "author": "Grunewald S et al.",
+      "title": "Resistance to Avapritinib in PDGFRA-Driven GIST Is Caused by Secondary Mutations in the PDGFRA Kinase Domain",
+      "year": "2021",
+      "kind": "Translational resistance series",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32972961/",
+      "locator": "Abstract, tumor and plasma findings after avapritinib or imatinib in seven people."
+    },
+    {
+      "id": "p32973082",
+      "author": "Sootome H et al.",
+      "title": "Futibatinib Is a Novel Irreversible FGFR 1-4 Inhibitor That Shows Selective Antitumor Activity against FGFR-Deregulated Tumors",
+      "year": "2020",
+      "kind": "Biochemical and cellular pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32973082/",
+      "locator": "Abstract, 296-kinase panel and irreversible inhibition of FGFR1–4."
+    },
+    {
+      "id": "p33161056",
+      "author": "Subbiah V et al.",
+      "title": "Structural basis of acquired resistance to selpercatinib and pralsetinib mediated by non-gatekeeper RET mutations",
+      "year": "2021",
+      "kind": "Structure and resistance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33161056/",
+      "locator": "Abstract, hinge and solvent-front variants, inhibition assays and the back cleft. See 7JU6."
+    },
+    {
+      "id": "p34236401",
+      "author": "Wagner AJ et al.",
+      "title": "Association of Combination of Conformation-Specific KIT Inhibitors With Clinical Benefit in Patients With Refractory Gastrointestinal Stromal Tumors: A Phase 1b/2a Nonrandomized Clinical Trial",
+      "year": "2021",
+      "kind": "Early-phase combination study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34236401/",
+      "locator": "Abstract, study design and nonrandomized comparisons of PLX9486 alone or with other kinase inhibitors."
+    },
+    {
+      "id": "p34625502",
+      "author": "Murray BW et al.",
+      "title": "Molecular Characteristics of Repotrectinib That Enable Potent Inhibition of TRK Fusion Proteins and Resistant Mutations",
+      "year": "2021",
+      "kind": "Biochemical and cellular pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34625502/",
+      "locator": "Abstract, compact inhibitor geometry and activity against mutant TRK fusion proteins."
+    },
+    {
+      "id": "p35135829",
+      "author": "Schram AM et al.",
+      "title": "Zenocutuzumab, a HER2xHER3 Bispecific Antibody, Is Effective Therapy for Tumors Driven by NRG1 Gene Rearrangements",
+      "year": "2022",
+      "kind": "Preclinical and early clinical study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35135829/",
+      "locator": "Abstract, NRG1-driven models and three early clinical observations."
+    },
+    {
+      "id": "p35690785",
+      "author": "Fujino T et al.",
+      "title": "Foretinib can overcome common on-target resistance mutations after capmatinib/tepotinib treatment in NSCLCs with MET exon 14 skipping mutation",
+      "year": "2022",
+      "kind": "Preclinical resistance models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35690785/",
+      "locator": "Abstract, MET activation-loop substitutions after type I inhibitors and model comparisons."
+    },
+    {
+      "id": "p36511802",
+      "author": "Drilon A et al.",
+      "title": "NVL-520 Is a Selective, TRK-Sparing, and Brain-Penetrant Inhibitor of ROS1 Fusions and Secondary Resistance Mutations",
+      "year": "2023",
+      "kind": "Preclinical and early clinical study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36511802/",
+      "locator": "Abstract and Significance, NVL-520, G2032R, TRK comparison and distribution."
+    },
+    {
+      "id": "p36698015",
+      "author": "Lin Q et al.",
+      "title": "Characterization of the cholangiocarcinoma drug pemigatinib against FGFR gatekeeper mutants",
+      "year": "2022",
+      "kind": "Structure and pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36698015/",
+      "locator": "Abstract, FGFR1 complex, receptor selectivity and gatekeeper interpretation. See 7WCL."
+    },
+    {
+      "id": "p36914633",
+      "author": "Weisser NE et al.",
+      "title": "An anti-HER2 biparatopic antibody that induces unique HER2 clustering and complement-dependent cytotoxicity",
+      "year": "2023",
+      "kind": "Antibody pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10011572/",
+      "locator": "Figures 1–5, domain recognition, clustering, complement-dependent killing and internalization."
+    },
+    {
+      "id": "p37077386",
+      "author": "Ito S et al.",
+      "title": "Discovery of Futibatinib: The First Covalent FGFR Kinase Inhibitor in Clinical Use",
+      "year": "2023",
+      "kind": "Medicinal chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37077386/",
+      "locator": "Abstract, futibatinib development and irreversible FGFR inhibition."
+    },
+    {
+      "id": "p37270847",
+      "author": "Subbiah V et al.",
+      "title": "RLY-4008, the First Highly Selective FGFR2 Inhibitor with Activity across FGFR2 Alterations and Resistance Mutations",
+      "year": "2023",
+      "kind": "Preclinical and translational study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37270847/",
+      "locator": "Abstract, RLY-4008 in vitro comparison against FGFR1 and FGFR4 and tumor models."
+    },
+    {
+      "id": "p37488289",
+      "author": "Mosele F et al.",
+      "title": "Trastuzumab deruxtecan in metastatic breast cancer with variable HER2 expression: the phase 2 DAISY trial",
+      "year": "2023",
+      "kind": "Clinical biomarker study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10427426/",
+      "locator": "Results and Extended Data Figure 7, paired immunohistochemistry and drug distribution at resistance in DAISY."
+    },
+    {
+      "id": "p37587502",
+      "author": "Heitmann JS et al.",
+      "title": "Phase I study evaluating the Fc-optimized FLT3 antibody FLYSYN in AML patients with measurable residual disease",
+      "year": "2023",
+      "kind": "Phase I study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37587502/",
+      "locator": "Abstract, eligibility, 31 treated participants and measurable residual disease assessment."
+    },
+    {
+      "id": "p37843855",
+      "author": "Wu Q et al.",
+      "title": "Landscape of Clinical Resistance Mechanisms to FGFR Inhibitors in FGFR2-Altered Cholangiocarcinoma",
+      "year": "2024",
+      "kind": "Translational resistance analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767308/",
+      "locator": "Results, FGFR2 gatekeeper and molecular brake changes in cholangiocarcinoma."
+    },
+    {
+      "id": "p38300868",
+      "author": "Schönherr H et al.",
+      "title": "Discovery of lirafugratinib (RLY-4008), a highly selective irreversible small-molecule inhibitor of FGFR2",
+      "year": "2024",
+      "kind": "Medicinal chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38300868/",
+      "locator": "Abstract, lirafugratinib selectivity and irreversible FGFR2 binding."
+    },
+    {
+      "id": "p39248702",
+      "author": "Wilding B et al.",
+      "title": "Zongertinib (BI 1810631), an Irreversible HER2 TKI, Spares EGFR Signaling and Improves Therapeutic Response in Preclinical Models and Patients with HER2-Driven Cancers",
+      "year": "2025",
+      "kind": "Biochemical and cellular pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11726021/",
+      "locator": "Figures 1–2, Cys805 engagement, HER2 YVMA versus reference EGFR assays and growth inhibition."
+    },
+    {
+      "id": "p39269178",
+      "author": "Lin JJ et al.",
+      "title": "NVL-655 Is a Selective and Brain-Penetrant Inhibitor of Diverse ALK-Mutant Oncoproteins, Including Lorlatinib-Resistant Compound Mutations",
+      "year": "2024",
+      "kind": "Structure and pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609626/",
+      "locator": "Abstract and Figure 1, NVL-655, compound-mutant ALK and selectivity relative to TRK. See 9GBE."
+    },
+    {
+      "id": "p39745368",
+      "author": "Abelman RO et al.",
+      "title": "TOP1 Mutations and Cross-Resistance to Antibody-Drug Conjugates in Patients with Metastatic Breast Cancer",
+      "year": "2025",
+      "kind": "Clinical and functional resistance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079096/",
+      "locator": "Abstract and Figure 1, patient groups, TOP1 alterations and characterization of mutant proteins."
+    },
+    {
+      "id": "p40299789",
+      "author": "Tangpeerachaikul A et al.",
+      "title": "Zidesamtinib Selective Targeting of Diverse ROS1 Drug-Resistant Mutations",
+      "year": "2025",
+      "kind": "Preclinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40299789/",
+      "locator": "Abstract, inhibition of ROS1 variants by zidesamtinib."
+    },
+    {
+      "id": "p41571046",
+      "author": "Ellis H et al.",
+      "title": "Mechanisms of clinical resistance to selective FGFR2 inhibition by lirafugratinib",
+      "year": "2026",
+      "kind": "Circulating tumor DNA analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41571046/",
+      "locator": "Abstract, 28 treated participants and the subgroup of 16 without prior FGFR inhibition."
+    },
+    {
+      "id": "p41632446",
+      "author": "Facchinetti F et al.",
+      "title": "Recurrent Resistance Mutations to Lirafugratinib Inform Treatment Sequencing in FGFR2-Driven Tumors",
+      "year": "2026",
+      "kind": "Clinical resistance cohort",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41632446/",
+      "locator": "Abstract, ReFocus and UNLOCK sampling, with a separate 16-person acquired-resistance subset."
+    },
+    {
+      "id": "p42224378",
+      "author": "Kennedy VE et al.",
+      "title": "Dynamic genetic and nongenetic RAS-pathway activation drives resistance to FLT3 and BCL2 inhibitor therapy",
+      "year": "2026",
+      "kind": "Longitudinal single-cell analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42224378/",
+      "locator": "Abstract, venetoclax with gilteritinib, RAS program and differentiation model."
+    },
+    {
+      "id": "p42584468",
+      "author": "Semba Y et al.",
+      "title": "Quizartinib Resistance Mutations and Treatment Outcomes in Relapsed or Refractory FLT3-ITD-Positive AML",
+      "year": "2026",
+      "kind": "Clinical resistance study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42584468/",
+      "locator": "Abstract, enrollment, efficacy population and seven evaluable patients for mutation analysis."
+    },
+    {
+      "id": "p42964983",
+      "author": "Li Z et al.",
+      "title": "Overcoming EGFR Resistance by Monovalent and Bident Inhibitors Targeting Cys775",
+      "year": "2026",
+      "kind": "Structure and preclinical pharmacology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720926/",
+      "locator": "Figure 1, ZNL-1 measurements and Cys775 complex. See 9PWI. The deposit cites the earlier preprint, while this reference uses the peer-reviewed report."
+    },
+    {
+      "id": "p43063936",
+      "author": "Park C et al.",
+      "title": "Spatial transcriptomics uncovers pharmacokinetic and tumor-intrinsic determinants of resistance to trastuzumab deruxtecan in breast cancer",
+      "year": "2026",
+      "kind": "Spatial transcriptomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43063936/",
+      "locator": "Abstract, regional observations by HER2 group, predicted local exposure and exploratory paired analysis."
+    },
+    {
+      "id": "t-enzyme-manual",
+      "author": "Brooks HB et al.",
+      "title": "Basics of Enzymatic Assays for HTS",
+      "year": "2012",
+      "kind": "Assay Guidance Manual",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK92007/",
+      "locator": "Enzyme kinetics, Michaelis constant, substrate concentration and inhibitor potency. Updated October 2012."
+    },
+    {
+      "id": "t-binding-manual",
+      "author": "Auld DS et al.",
+      "title": "Receptor Binding Assays for HTS and Drug Discovery",
+      "year": "2018",
+      "kind": "Assay Guidance Manual",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK91992/",
+      "locator": "Binding equilibrium, dissociation constant and competition binding measurements. Updated July 2018."
+    },
+    {
+      "id": "pdb2E9W",
+      "author": "RCSB Protein Data Bank · Yuzawa, S. et al.",
+      "title": "2E9W · KIT ectodomains bound to stem cell factor",
+      "year": "2007",
+      "kind": "Experimental structure",
+      "url": "https://www.rcsb.org/structure/2E9W",
+      "locator": "Human KIT A/B and ligand C/D. mmCIF assembly 1, identity operation, atom_site, struct_ref_seq and struct_ref_seq_dif. Ligand alignment to UniProt P21583. Selected coordinates from wwPDB, CC0 1.0."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 9,
+      "title": "Small molecules, kinase states and selectivity",
+      "question": "How can a kinase still bind a drug tightly after becoming resistant to it?",
+      "takeaway": "A useful potency statement specifies the protein, its state, the assay endpoint and the comparator. A change in any one can alter the conclusion.",
+      "sections": [
+        {
+          "title": "Two molecules compete for the same site",
+          "text": "Consider EGFR with the activating substitution L858R. A purified binding experiment asks how much gefitinib binds at equilibrium. A catalytic assay asks how much phosphate transfer remains while ATP is present. Now add T790M at the gate to an adjacent pocket. Yun and colleagues found that T790M-containing EGFR still bound gefitinib with low-nanomolar affinity. Yet the apparent Michaelis constant for ATP fell from 148 μM in L858R to 8.4 μM in the double mutant. ATP became a stronger competitor under the conditions of the experiment. A simple picture of a larger side chain obstructing drug entry misses this change.",
+          "refs": [
+            "p18227510"
+          ]
+        },
+        {
+          "title": "Which number belongs on the axis?",
+          "text": "A dissociation constant, Kd, describes equilibrium binding. A Michaelis constant, Km, is the substrate concentration at half-maximal reaction velocity under a Michaelis–Menten model. The concentration that reduces a measured activity by half, IC50, depends on the experiment. A cell growth IC50 already combines entry, target engagement and the consequences of pathway inhibition over time. Keep separate columns for endpoint, protein construct, substrate conditions, exposure time and units. A shared unit such as nM is insufficient reason to put enzyme inhibition and cell death on one potency axis.",
+          "refs": [
+            "t-enzyme-manual",
+            "t-binding-manual",
+            "p18227510",
+            "p28516360",
+            "p31692922",
+            "p42964983"
+          ]
+        },
+        {
+          "title": "A kinase can occupy several conformations",
+          "text": "At the start of many activation loops, an aspartate, phenylalanine and glycine form the DFG motif. The aspartate helps organize the active site. When the motif moves outward, a pocket becomes available behind the ATP site. Quizartinib uses this pocket on FLT3, a classic type II example. Type I activity is compatible with the active site in an active kinase. Other movements matter independently. Compare EGFR with erlotinib and lapatinib. In the latter complex the regulatory αC helix moves outward, allowing an extension of the ligand to occupy additional space. A single label such as “inactive” conceals these differences.",
+          "refs": [
+            "p25837374",
+            "p31692922",
+            "pdb4XUF",
+            "p12196540",
+            "p15374980",
+            "pdb1M17",
+            "pdb1XKK"
+          ]
+        },
+        {
+          "title": "What the FLT3 pair teaches",
+          "text": "Gilteritinib illustrates a trap in assigning a drug class from a single crystal. It inhibits activated FLT3 forms and is commonly described as a type I inhibitor. In 6JQR, the juxtamembrane region stabilizes an autoinhibited arrangement. The visible Asp829 and Phe830 point outward, while density for Gly831 and Asp835 is missing. The authors found contacts at the hinge and little direct dependence on the activation loop. They considered binding to active FLT3 plausible and modeled its compatibility. That model and an observed active-state complex would be different kinds of evidence.",
+          "refs": [
+            "p28516360",
+            "p31692922",
+            "pdb6JQR"
+          ]
+        },
+        {
+          "title": "Duration can come from different mechanisms",
+          "text": "In a washout experiment, receptor phosphorylation can remain suppressed after free drug has been removed. Slow dissociation offers one explanation. Lapatinib left purified EGFR and HER2 domains more slowly than erlotinib or gefitinib in a comparative study. Osimertinib adds a chemically distinct step when its reactive group forms a covalent bond with EGFR Cys797. An apparent IC50 measured after a fixed time combines initial recognition and time-dependent engagement. To distinguish these mechanisms, look for a dissociation experiment, a deposited bond or chemical evidence of modification.",
+          "refs": [
+            "p15374980",
+            "p24893891",
+            "p32672461",
+            "pdb6JXT",
+            "p42964983"
+          ]
+        },
+        {
+          "title": "Choose a selectivity comparison that can be answered",
+          "text": "Tucatinib showed a greater than 1,000-fold difference favoring HER2 over EGFR in a cellular signaling comparison. In another study, zongertinib showed approximately 100-fold separation in a growth assay comparing cells dependent on a HER2 insertion with cells dependent on reference EGFR. Ranking the drugs by these two numbers would discard the different endpoints and receptor forms. Selectivity for a mutant over the reference sequence, for one receptor family member over another, and for tumor cells over normal tissues each require a different comparison.",
+          "refs": [
+            "p32241871",
+            "p39248702"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "A kinase retains gefitinib binding, yet the apparent Km for ATP falls substantially. Which effect can contribute to resistance?",
+          "choices": [
+            "A larger gatekeeper must exclude all drug",
+            "ATP can compete more effectively under the assay conditions",
+            "The cell must have lost the receptor"
+          ],
+          "correct": 1,
+          "explanation": "The paired EGFR experiment directly measured binding and kinetics. A change in substrate competition can reduce effective inhibition without abolishing direct drug binding.",
+          "refs": [
+            "p18227510"
+          ]
+        },
+        {
+          "question": "Which observation best supports a type II binding interpretation for quizartinib?",
+          "choices": [
+            "The inhibitor reaches a pocket exposed by the displaced DFG motif",
+            "The sample came from acute myeloid leukemia",
+            "The measured IC50 uses nanomolar units"
+          ],
+          "correct": 0,
+          "explanation": "The binding geometry and dependence on an inactive kinase configuration matter. An outward DFG snapshot alone is less informative, as the separate gilteritinib comparison illustrates.",
+          "refs": [
+            "p25837374",
+            "p31692922",
+            "pdb4XUF"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Antibodies, conjugates and ligand interception",
+      "question": "What does a positive biomarker tell us about the molecule a drug recognizes?",
+      "takeaway": "Distinguish the feature used to select a tumor, the surface recognized by the antibody, and the mechanism that injures the cell. A single gene name may describe only one of these.",
+      "sections": [
+        {
+          "title": "Start with two surfaces on HER2",
+          "text": "Compare the structures of HER2 with the antigen-binding fragments, or Fabs, of trastuzumab and pertuzumab. Trastuzumab engages domain IV near the membrane end of the extracellular region. Pertuzumab engages domain II near the surface used to pair with another receptor. In the pertuzumab study, substitutions in the receptor helped connect a structural footprint to binding and HER2–HER3 pairing. The two crystals show where recognition occurs. Neither includes the intact membrane, immune cells or the antibody Fc region that can recruit immune effectors.",
+          "refs": [
+            "p12610629",
+            "p15093539",
+            "pdb1N8Z",
+            "pdb1S78"
+          ]
+        },
+        {
+          "title": "Count epitopes and receptors separately",
+          "text": "An epitope is the part of an antigen that an antibody recognizes. Zanidatamab is biparatopic. Its two recognition sites bind different epitopes on HER2. In cell models with abundant HER2, the investigators observed receptor clustering and complement-dependent killing that differed from a mixture of two HER2 antibodies. Zenocutuzumab uses a different arrangement, with one specificity for HER2 and one for HER3. A fusion of the ligand gene NRG1 can drive signaling through this receptor pair. The rearranged gene and the two receptor antigens have three separate roles.",
+          "refs": [
+            "p36914633",
+            "p35135829"
+          ]
+        },
+        {
+          "title": "Ask which cells must be present",
+          "text": "Amivantamab recognizes EGFR and MET. Isolated tumor cells showed limited receptor loss in one study. Adding immune cells increased that loss. Monocytes and macrophages removed fragments of the tumor-cell membrane bearing antibody-bound receptor, a process called trogocytosis. Experiments disrupting Fc-dependent activity helped distinguish immune-mediated removal from receptor binding alone. This explains why a culture that measures only rapid changes in tumor-cell phosphorylation can miss part of the mechanism. The relative contributions of these effects in an individual tumor remain uncertain.",
+          "refs": [
+            "p32747419",
+            "p27216193"
+          ]
+        },
+        {
+          "title": "An enzyme can also serve as an antigen",
+          "text": "In acute myeloid leukemia, one can ask whether an internal tandem duplication activates FLT3, or whether leukemia cells present FLT3 protein on their surface. FLYSYN uses surface FLT3 to recruit immune cells through an engineered Fc region. A phase I study treated 31 people in remission with measurable residual disease. Safety was the primary objective. A secondary endpoint counted a reduction in marrow residual disease by at least one log, a tenfold change, or conversion to negativity. The uncontrolled design leaves the effect on survival unresolved.",
+          "refs": [
+            "p22289926",
+            "p37587502"
+          ]
+        },
+        {
+          "title": "Follow the payload across a cell boundary",
+          "text": "Trastuzumab emtansine carries a microtubule-directed agent through a stable linker. Its lysine-containing breakdown product crosses membranes poorly. Trastuzumab deruxtecan releases a more permeable inhibitor of topoisomerase I after linker cleavage. In experiments with admixed cells, the latter conjugate also affected HER2-negative neighbors. A negative tumor implanted on the opposite side of the same animal provided a spatial control. That distant implant lacked the effect seen in the mixture. This finding supports local bystander activity and leaves the effective distance in a human tumor open.",
+          "refs": [
+            "p19010901",
+            "p27166974"
+          ]
+        },
+        {
+          "title": "Separate delivery from payload sensitivity",
+          "text": "A cell can express HER2 yet receive little released drug. In a 2026 spatial analysis of metastatic breast cancer, resistant regions with low HER2 expression contained cancer cells farther from blood vessels. The investigators also found less spatial overlap between HER2 and enzymes that could cleave the linker. Their estimates of local payload concentration came from modeling. A separate progression study of several conjugates identified variants in TOP1, the payload target. Antigen abundance, tissue distribution and susceptibility to the released agent require different measurements.",
+          "refs": [
+            "p43063936",
+            "p37488289",
+            "p39745368"
+          ]
+        },
+        {
+          "title": "Intercept a signal before the receptor binds it",
+          "text": "VEGF-A can activate endothelial receptors. Bevacizumab binds the ligand itself. Aflibercept acts as a soluble decoy made from domain 2 of VEGFR1, domain 3 of VEGFR2 and an Fc region. Binding assays detected capture of VEGF-B and placental growth factor as well as VEGF-A. Open 1FLT to see the VEGFR1 recognition domain with VEGF-A. The crystal shows only one part of the decoy design. Then open 4AG8 to see axitinib at the intracellular kinase of VEGFR2. The same angiogenic pathway offers several distinct points of intervention.",
+          "refs": [
+            "p15886877",
+            "p22302382",
+            "p12177445",
+            "p9393862",
+            "p19010843",
+            "pdb1FLT",
+            "pdb4AG8"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "A tumor is selected for an NRG1 fusion in a zenocutuzumab study. Which pair does the antibody recognize?",
+          "choices": [
+            "NRG1 and its fusion partner",
+            "Two sites on HER2",
+            "HER2 and HER3"
+          ],
+          "correct": 2,
+          "explanation": "The fusion product can drive the receptor pair. The antibody engages the two receptor proteins. Zanidatamab illustrates recognition of two sites on HER2.",
+          "refs": [
+            "p35135829",
+            "p36914633"
+          ]
+        },
+        {
+          "question": "Which comparison best tests whether neighboring HER2-positive cells contribute to killing HER2-negative cells?",
+          "choices": [
+            "Admixed and spatially separated tumor implants in the same animal",
+            "Two measurements of receptor RNA in the same bulk sample",
+            "A kinase sequence before and after treatment"
+          ],
+          "correct": 0,
+          "explanation": "Separating the implants tests whether proximity matters while both tumors share systemic exposure. The result supports a local bystander effect in that model.",
+          "refs": [
+            "p27166974"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Reading a structure as evidence",
+      "question": "A ligand appears beside a resistance hotspot. What can the coordinates establish?",
+      "takeaway": "Start with the experimental construct and chain. Map the residue to the reference sequence, identify which atoms were modeled and separate measured geometry from the mechanism that still needs testing.",
+      "sections": [
+        {
+          "title": "Read the deposit before rotating it",
+          "text": "Start with Protein Data Bank entry 4XUF. This X-ray model of FLT3 with quizartinib has two kinase copies in the asymmetric unit, the part of a crystal represented before symmetry operations. The viewer uses chain A. The construct has a shortened kinase insert and lacks the internal tandem duplication common in the leukemia models studied elsewhere. The nominal resolution is 3.2 Å. A distance displayed to two decimal places describes a calculation on fitted coordinates. The final digits exceed the certainty with which individual atoms can be placed.",
+          "refs": [
+            "pdb4XUF",
+            "p25837374",
+            "p22504184"
+          ]
+        },
+        {
+          "title": "Find the same residue under two names",
+          "text": "On the extracellular surface of EGFR in 1YY9, author Ser468 corresponds to Ser492 of UniProt P00533. The difference is 24 residues, the length of the signal peptide. S492R was identified in colorectal cancer after cetuximab and tested in binding assays. On HER2 in 1S78 the offset changes to 22. Author His296 is precursor His318. A nearby tyrosine on antibody chain D carries author label 99B. The letter B is an insertion code within that chain. Do not apply the receptor offset to the antibody.",
+          "refs": [
+            "pdb1YY9",
+            "r-uni-P00533",
+            "p15837620",
+            "p22270724",
+            "pdb1S78",
+            "r-uni-P04626",
+            "p15093539"
+          ]
+        },
+        {
+          "title": "Use a common atomic measurement",
+          "text": "Compare two EGFR structures using the terminal nitrogen of Lys745 and the nearer carboxyl oxygen of Glu762 in precursor numbering. With erlotinib in 1M17 the distance is about 3.05 Å. With lapatinib in 1XKK it is about 13.50 Å. Glu762 travels with the αC helix, so this pair gives a reproducible description of the movement even if the two models face different directions. The authors also measured how slowly inhibitors dissociated. A single protein–ligand distance cannot supply that rate.",
+          "refs": [
+            "pdb1M17",
+            "pdb1XKK",
+            "p12196540",
+            "p15374980",
+            "r-uni-P00533"
+          ]
+        },
+        {
+          "title": "Trace a covalent bond to its two atoms",
+          "text": "In 6JXT the deposit explicitly links sulfur SG of EGFR Cys797 to C9 of the osimertinib component YY3. The atoms are about 1.80 Å apart. The title describes wild-type EGFR, yet the construct includes three engineered substitutions at positions 865–867. Position 865 is unresolved. In 6LUD, L858R, T790M and C797S accompany those changes. Osimertinib is still present. A backbone nitrogen of Ser797 lies about 3.13 Å from a ligand oxygen. That proximity cannot replace the missing sulfur attachment. A crystal containing drug can therefore be compatible with loss of cellular sensitivity.",
+          "refs": [
+            "pdb6JXT",
+            "pdb6LUD",
+            "p32672461",
+            "p32943545",
+            "p25939061"
+          ]
+        },
+        {
+          "title": "Confirm that the compound matches the claim",
+          "text": "Open 9PWI and identify Cys775. This October 2026 deposit links its sulfur to atom C34 of the experimental probe ZNL-1, about 1.77 Å away. A separate example, 5D41, places EAI001 beside a bound nucleotide analogue and magnesium. The simultaneous occupancy helps locate an allosteric pocket, a site distinct from the nucleotide site. The investigators tested a related molecule, EAI045, with cetuximab in mouse models. The structure and the animal experiment belong to the same discovery program but use different compounds.",
+          "refs": [
+            "pdb9PWI",
+            "p42964983",
+            "pdb5D41",
+            "p27251290"
+          ]
+        },
+        {
+          "title": "Treat a gap as an unanswered question",
+          "text": "The viewer traces the backbone through modeled alpha carbons, written Cα. It includes selected heavy atoms at binding surfaces. It keeps positive-occupancy atoms with a blank or A alternate-location label and omits solvent, glycans and unrelated molecules. Some gaps already exist in the original model. For example, enter FLT3 Asp835 in 4XUF, then inspect the same position in 6JQR. The second crystal lacks a modeled Asp835. The sequence still contains the residue. A distance from that side chain to gilteritinib cannot be measured from this deposit.",
+          "refs": [
+            "pdb4XUF",
+            "pdb6JQR",
+            "p25837374",
+            "p31692922",
+            "r-uni-P36888"
+          ]
+        },
+        {
+          "title": "Ask whether two changes share one chain",
+          "text": "At the solvent-facing edge of the ALK pocket, 4CLI contains Gly1202 beside lorlatinib. In 9GBE, Arg1202 lies beside neladalkib and the same chain also contains Met1196. Two features changed together, the protein sequence and the inhibitor. A comparison of these pictures cannot isolate the effect of either substitution. The engineered double mutant fixes both changes on one molecule. In a patient sample with two variant calls, evidence linking the changes to the same allele would be needed before assuming this configuration.",
+          "refs": [
+            "pdb4CLI",
+            "pdb9GBE",
+            "p39269178",
+            "p29650534"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "A progression report lists EGFR S492R. Which position should you inspect on EGFR in the cetuximab deposit 1YY9?",
+          "choices": [
+            "Author 492 because all Protein Data Bank entries use precursor numbering",
+            "Author 470 after subtracting the HER2 offset",
+            "Author 468 after subtracting the EGFR offset"
+          ],
+          "correct": 2,
+          "explanation": "Subtract 24 for this EGFR chain. HER2 uses a different offset, and many kinase-domain deposits already use precursor numbering.",
+          "refs": [
+            "pdb1YY9",
+            "r-uni-P00533",
+            "p22270724"
+          ]
+        },
+        {
+          "question": "The viewer displays no Cα at FLT3 Asp835 in 6JQR. What can you conclude?",
+          "choices": [
+            "Gilteritinib deletes Asp835",
+            "The deposit cannot supply a distance from Asp835 to the ligand",
+            "The residue lies beyond the binding site in every FLT3 state"
+          ],
+          "correct": 1,
+          "explanation": "The activation loop was incompletely resolved. The absence of fitted atoms leaves the distance unknown.",
+          "refs": [
+            "pdb6JQR",
+            "p31692922"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Resistance, bypass and the logic of combinations",
+      "question": "When a tumor grows again, how can you distinguish failure at the drug target from recovery of signaling elsewhere?",
+      "takeaway": "Reconstruct the exposure, time point, specimen and denominator before assigning a resistance mechanism. Then inspect what the comparator can establish about the combination.",
+      "sections": [
+        {
+          "title": "Reconstruct the baseline clone",
+          "text": "In an early osimertinib study of non-small cell lung cancer, 15 people had detectable EGFR T790M in pretreatment plasma and serial samples for analysis. Six acquired detectable C797S. Five retained T790M without C797S, and four lost detectable T790M while the activating alteration remained. Detection depends on which clones release DNA into plasma. A newly detected alteration may have been present below the earlier detection limit. The denominator here is the selected serial group with T790M at baseline. Applying six of 15 to a first-line population would change the question.",
+          "refs": [
+            "p25939061"
+          ]
+        },
+        {
+          "title": "Determine whether the variants are in cis",
+          "text": "Cis means two changes occur on the same allele. Trans places them on different alleles. In engineered EGFR models, T790M and C797S in trans left different receptor copies vulnerable to different inhibitors. A first- and third-generation inhibitor together suppressed signaling more effectively in that arrangement than when both changes occurred in cis. Two variant calls in plasma could also originate from separate clones. This experiment gives a reason to investigate phase and clonal origin. It cannot supply a clinical estimate of benefit for a combination.",
+          "refs": [
+            "p25964297",
+            "p25939061",
+            "pdb6LUD"
+          ]
+        },
+        {
+          "title": "Test whether a second receptor restores the signal",
+          "text": "In gefitinib-resistant lung cancer cells, amplified MET maintained signaling through ERBB3 and phosphoinositide 3-kinase despite EGFR inhibition. Adding MET inhibition restored sensitivity in that model. The investigators also found MET amplification in four of 18 resistant tumor specimens after gefitinib or erlotinib. The cell experiment tested whether a second receptor could sustain the pathway. The specimens established that the genomic alteration occurred in human disease. Neither result measures the effect of adding a MET inhibitor to a clinical regimen after osimertinib.",
+          "refs": [
+            "p17463250"
+          ]
+        },
+        {
+          "title": "Identify the actual comparator",
+          "text": "SACHI enrolled 211 participants in China with EGFR-mutant non-small cell lung cancer and MET amplification after an EGFR inhibitor. SAFFRON required progression during osimertinib and either MET staining of 3+ in at least 90% of tumor cells, at least ten MET copies by fluorescence in situ hybridization, or both. SAFFRON assigned 171 participants to osimertinib plus savolitinib and 167 to platinum–pemetrexed. The hazard ratio for progression or death was 0.55 with a 95% confidence interval of 0.42–0.72. The comparison measures the difference between regimens. Both arms would have needed osimertinib to isolate the incremental effect of adding savolitinib to that backbone.",
+          "refs": [
+            "p41544643",
+            "p42929693"
+          ]
+        },
+        {
+          "title": "Compare two ways to target one receptor",
+          "text": "In gastrointestinal stromal tumor, different lesions can acquire secondary KIT changes affecting the ATP pocket or activation loop. Cell models showed contrasting sensitivity patterns across these regions. A combination of inhibitors with complementary coverage could therefore affect different subclones. Early PLX9486 studies combined kinase measurements, xenografts and nonrandomized clinical groups. The later PEAK trial compared bezuclastinib, also known as PLX9486, plus sunitinib against sunitinib alone. The shared backbone makes the added intervention interpretable. Explaining its effect in every lesion would still require sampling those lesions.",
+          "refs": [
+            "p15930355",
+            "p30792533",
+            "p30523507",
+            "p34236401",
+            "c-fda-bezuclastinib"
+          ]
+        },
+        {
+          "title": "Keep the mutation denominator visible",
+          "text": "An early series identified secondary FLT3 substitutions in eight selected cases of acute myeloid leukemia with acquired quizartinib resistance. A 2026 study enrolled 18 people, treated 15 and evaluated seven for mutation changes. Four of those seven had a newly detected mutation, one each in FLT3, NRAS, NF1 and CSF3R. Two lost the detectable FLT3 duplication. These groups may overlap. Separate gilteritinib studies found RAS mutations during single-agent therapy and a RAS-associated transcriptional program during combination therapy with venetoclax. A cell state can change without a detectable new coding mutation.",
+          "refs": [
+            "p22504184",
+            "p42584468",
+            "p31088841",
+            "p42224378"
+          ]
+        },
+        {
+          "title": "Allow more than one route in each sample",
+          "text": "After MET inhibitor resistance in non-small cell lung cancer with MET exon 14 alterations, seven of 20 patients had an on-target finding and nine had an off-target finding. One had both. The union is 15, leaving five without an identified mechanism. In a separate lirafugratinib cohort, eight of 16 patients without prior FGFR inhibition had polyclonal FGFR2 alterations and nine had bypass alterations. At least one patient must belong to both groups. The counts alone cannot tell you whether the same cells carried both findings.",
+          "refs": [
+            "p32034073",
+            "p41571046",
+            "p41632446"
+          ]
+        },
+        {
+          "title": "Choose a measurement for the failure you suspect",
+          "text": "A plasma panel can detect kinase substitutions or variants in a payload target such as TOP1. It cannot show the histologic transformation identified by paired tissue studies after osimertinib. In the DAISY study of trastuzumab deruxtecan for metastatic breast cancer, HER2 staining declined in 13 of 20 paired cases. Spatial studies ask a further question about drug delivery within each biopsy. A useful resistance report names the sampled lesion, assay and treatment interval, then lists plausible mechanisms that those measurements leave unresolved.",
+          "refs": [
+            "p31911548",
+            "p37488289",
+            "p43063936",
+            "p39745368"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Seven of 20 patients have an on-target finding, nine have an off-target finding and one has both. How many have neither?",
+          "choices": [
+            "Five",
+            "Four",
+            "Six"
+          ],
+          "correct": 0,
+          "explanation": "The union contains seven plus nine minus one, or 15 people. The other five lack an identified mechanism in this analysis. Their biology remains unresolved.",
+          "refs": [
+            "p32034073"
+          ]
+        },
+        {
+          "question": "Which design estimates the effect of adding an experimental inhibitor to a fixed treatment backbone?",
+          "choices": [
+            "Two uncontrolled studies in different biomarker groups",
+            "Random assignment to the same backbone with or without the inhibitor",
+            "A combination compared with an unrelated chemotherapy regimen"
+          ],
+          "correct": 1,
+          "explanation": "PEAK kept sunitinib in both arms. SAFFRON addressed a different question by comparing the two-drug regimen with chemotherapy. Both comparisons can be informative for their specified populations.",
+          "refs": [
+            "c-fda-bezuclastinib",
+            "p42929693"
+          ]
+        }
+      ]
+    }
+  ],
+  "drugs": [
+    {
+      "id": "t-drug-erlotinib",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR"
+      ],
+      "name": "Erlotinib",
+      "aliases": "OSI-774 · CP-358,774",
+      "modality": "Small molecule · reversible",
+      "target": "EGFR kinase",
+      "mechanism": "An anilinoquinazoline occupies the nucleotide site. The activation loop can retain an active-like geometry even when substrate turnover is blocked.",
+      "state": "ATP pocket · active-like example",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "erlotinib.png",
+      "cid": "176870",
+      "formula": "C22H23N3O4",
+      "inchikey": "AAKJLRGGTJKAMG-UHFFFAOYSA-N",
+      "assay": "The 2.60 Å complex resolves the hinge interaction. In a separate dissociation comparison, the purified kinase released erlotinib faster than lapatinib.",
+      "selectivity": "The comparison used EGFR as well as HER2 domains. Relative dissociation is one property of the assay.",
+      "context": "EGFR-driven lung adenocarcinoma and enzyme models.",
+      "limitation": "A structure of the isolated reference kinase does not establish sensitivity of an individual tumor.",
+      "refs": [
+        "p12196540",
+        "p15374980",
+        "p18227510",
+        "pdb1M17",
+        "t-cid-176870"
+      ]
+    },
+    {
+      "id": "t-drug-gefitinib",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR"
+      ],
+      "name": "Gefitinib",
+      "aliases": "ZD1839 · Iressa",
+      "modality": "Small molecule · reversible",
+      "target": "EGFR kinase",
+      "mechanism": "Gefitinib competes with ATP. A change in the competing substrate can reduce inhibition even when direct drug binding remains strong.",
+      "state": "ATP pocket · nucleotide competition",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "gefitinib.png",
+      "cid": "123631",
+      "formula": "C22H24ClFN4O3",
+      "inchikey": "XGALLCVXEZPNRQ-UHFFFAOYSA-N",
+      "assay": "Yun and colleagues found low-nanomolar binding to T790M-containing protein. The apparent ATP Michaelis constant changed from 148 μM in L858R to 8.4 μM in L858R/T790M.",
+      "selectivity": "The gatekeeper effect depends on the accompanying mutation. The ATP constant changed little for T790M alone versus the reference protein.",
+      "context": "EGFR-mutant non-small cell lung cancer. See also MET-mediated escape.",
+      "limitation": "The Michaelis constant describes the enzyme reaction. It differs from an inhibitor dissociation constant.",
+      "refs": [
+        "p18227510",
+        "p17463250",
+        "t-cid-123631"
+      ]
+    },
+    {
+      "id": "t-drug-lapatinib",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR",
+        "ERBB2"
+      ],
+      "name": "Lapatinib",
+      "aliases": "GW572016 · GW2016",
+      "modality": "Small molecule · reversible",
+      "target": "EGFR and HER2 kinases",
+      "mechanism": "A bulky extension reaches a cavity available when the αC helix moves outward. The molecule can dissociate, although recovery may be slow.",
+      "state": "ATP pocket · inactive-like example",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "lapatinib.png",
+      "cid": "208908",
+      "formula": "C29H26ClFN4O4S",
+      "inchikey": "BCFGMOOMADDAQU-UHFFFAOYSA-N",
+      "assay": "The EGFR complex and washout experiments showed delayed recovery of receptor phosphorylation after free drug was removed.",
+      "selectivity": "Purified EGFR and HER2 intracellular domains both showed slow dissociation compared with the other inhibitors tested.",
+      "context": "Comparative receptor biochemistry and tumor cell models.",
+      "limitation": "Persistent inhibition after washout is compatible with slow reversible dissociation. It is insufficient evidence for a covalent bond.",
+      "refs": [
+        "p15374980",
+        "pdb1XKK",
+        "t-cid-208908"
+      ]
+    },
+    {
+      "id": "t-drug-osimertinib",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR"
+      ],
+      "name": "Osimertinib",
+      "aliases": "AZD9291 · AZD-9291",
+      "modality": "Small molecule · covalent",
+      "target": "EGFR kinase, including sensitizing mutants and T790M",
+      "mechanism": "Reversible recognition positions a reactive group for covalent attachment to Cys797. A serine substitution removes this sulfur.",
+      "state": "ATP site · Cys797",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "osimertinib.png",
+      "cid": "71496458",
+      "formula": "C28H33N7O2",
+      "inchikey": "DUYJMQONPNNFPI-UHFFFAOYSA-N",
+      "assay": "In a crystal with Cys797, ligand YY3 is linked at C9. A separate triple-mutant crystal contains YY3 without this deposited link. Functional resistance was assessed independently.",
+      "selectivity": "Cellular inhibition favored tested activating and T790M-containing mutants over reference EGFR. Reference EGFR can still bind drug.",
+      "context": "EGFR-mutant non-small cell lung cancer.",
+      "limitation": "The two coordinate sets differ at several residues and in crystallization context. Their comparison cannot isolate one substitution’s energetic effect.",
+      "refs": [
+        "p24893891",
+        "p32672461",
+        "p32943545",
+        "p25939061",
+        "pdb6JXT",
+        "pdb6LUD",
+        "t-cid-71496458"
+      ]
+    },
+    {
+      "id": "t-drug-eai001",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR"
+      ],
+      "name": "EAI001",
+      "aliases": "57N · EAI-001",
+      "modality": "Small molecule · allosteric",
+      "target": "Mutant EGFR kinase",
+      "mechanism": "An allosteric pocket opens beside the nucleotide site. EAI001 and an ATP analogue occupy their respective sites in the same chain.",
+      "state": "Adjacent pocket · αC displaced",
+      "form": "Diagram of the 2R component matching 57N by standard InChIKey. Assay material need not be stereochemically identical.",
+      "structure": "eai001.png",
+      "cid": "51607467",
+      "formula": "C19H15N3O2S",
+      "inchikey": "PWRVRDCBFYLYFU-MRXNPFEDSA-N",
+      "assay": "The purified enzyme study compared reference and mutant kinase inhibition at two ATP concentrations. The structure identifies the binding site in a T790M/V948R construct.",
+      "selectivity": "The allosteric site can distinguish mutant conformations. Engineered V948R helped permit the inactive crystal conformation.",
+      "context": "Mechanistic work on EGFR-mutant lung cancer.",
+      "limitation": "The related EAI045 was the principal agent in combination experiments. Keep those experiments separate from the identity of ligand 57N.",
+      "refs": [
+        "p27251290",
+        "pdb5D41",
+        "t-cid-51607467"
+      ]
+    },
+    {
+      "id": "t-drug-znl1",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR"
+      ],
+      "name": "ZNL-1",
+      "aliases": "A1CMF · laboratory probe",
+      "modality": "Small molecule · covalent",
+      "target": "EGFR kinase",
+      "mechanism": "An electrophilic group captures Cys775 inside the kinase pocket. Osimertinib attaches to Cys797.",
+      "state": "ATP site · Cys775",
+      "form": "Parent drawing from a PubChem structural match to PDB component A1CMF by standard InChIKey. The deposited receptor adduct differs from free compound.",
+      "structure": "znl1.png",
+      "cid": "168237024",
+      "formula": "C28H32N8O2",
+      "inchikey": "NGHZZCITSZEFOQ-UHFFFAOYSA-N",
+      "assay": "The 2026 report measured an apparent inhibitory concentration of 17.6 nM for half-maximal inhibition of EGFR L858R by ZNL-1. A separate reference kinase crystal locates the attachment.",
+      "selectivity": "The location of a bond establishes site engagement in this construct. It cannot establish kinome selectivity.",
+      "context": "Preclinical study of EGFR inhibitor resistance.",
+      "limitation": "An apparent IC50 for a time-dependent inhibitor is assay-specific. ZNL-3 and YNW-1 are distinct compounds.",
+      "refs": [
+        "p42964983",
+        "pdb9PWI",
+        "t-cid-168237024"
+      ]
+    },
+    {
+      "id": "t-drug-tucatinib",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Tucatinib",
+      "aliases": "ONT-380 · Irbinitinib",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "HER2 kinase",
+      "mechanism": "Receptor inhibition reduces HER2 and HER3 pathway output in susceptible cells, including downstream AKT and MAP kinase signals.",
+      "state": "Intracellular kinase inhibition",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "tucatinib.png",
+      "cid": "51039094",
+      "formula": "C26H24N8O2",
+      "inchikey": "SDEAXTCZPQIFQM-UHFFFAOYSA-N",
+      "assay": "Biochemical and cell signaling assays both reported single-digit nanomolar inhibition of HER2.",
+      "selectivity": "The reported difference exceeding 1,000-fold in favor of HER2 over EGFR concerned cellular signaling. It is specific to those assay systems.",
+      "context": "HER2-amplified breast cancer models and studies combining receptor-directed agents.",
+      "limitation": "A paralogue comparison cannot predict safety or combination benefit in a clinical population.",
+      "refs": [
+        "p32241871",
+        "t-cid-51039094"
+      ]
+    },
+    {
+      "id": "t-drug-zongertinib",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Zongertinib",
+      "aliases": "BI 1810631 · BI-1810631",
+      "modality": "Small molecule · covalent",
+      "target": "HER2 kinase",
+      "mechanism": "Acrylamide-mediated engagement of Cys805 inhibits HER2 signaling. The researchers tested the relevance of this residue with a substitution.",
+      "state": "Covalent · Cys805",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "zongertinib.png",
+      "cid": "160283094",
+      "formula": "C29H29N9O2",
+      "inchikey": "YSGNGFPNTLERCR-UHFFFAOYSA-N",
+      "assay": "Growth inhibition differed by approximately 100-fold between engineered cells dependent on the HER2 YVMA insertion and cells dependent on reference EGFR.",
+      "selectivity": "The paired cell models establish relative sparing of reference EGFR. Other alterations and cellular backgrounds can differ.",
+      "context": "HER2-driven lung cancer, including kinase-domain insertion models.",
+      "limitation": "A mutation-specific model cannot substitute for an assay of gene copy number or membrane expression.",
+      "refs": [
+        "p39248702",
+        "t-cid-160283094"
+      ]
+    },
+    {
+      "id": "t-drug-imatinib",
+      "gene": "KIT",
+      "genes": [
+        "KIT",
+        "PDGFRA"
+      ],
+      "name": "Imatinib",
+      "aliases": "STI-571 · Gleevec",
+      "modality": "Small molecule · reversible",
+      "target": "KIT and PDGFRA in this review. Also inhibits non-receptor kinases including ABL.",
+      "mechanism": "The kinase pocket accommodates the inhibitor in an inactive conformation. Binding alters the regulatory position of the juxtamembrane region.",
+      "state": "Inactive kinase · deep pocket",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "imatinib.png",
+      "cid": "5291",
+      "formula": "C29H31N7O",
+      "inchikey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+      "assay": "Paired structures of KIT with and without inhibitor distinguish drug-mediated inhibition from the native autoinhibitory configuration.",
+      "selectivity": "Sensitivity varies across KIT and PDGFRA alterations. The receptor examples cover only part of this compound’s target range.",
+      "context": "KIT- or PDGFRA-altered gastrointestinal stromal tumors.",
+      "limitation": "A contact with the reference residue does not establish the activity of a mutant. Secondary alleles may differ across lesions.",
+      "refs": [
+        "p10991971",
+        "p15123710",
+        "p15930355",
+        "p30792533",
+        "p32972961",
+        "pdb1T46",
+        "t-cid-5291"
+      ]
+    },
+    {
+      "id": "t-drug-sunitinib",
+      "gene": "KIT",
+      "genes": [
+        "KIT",
+        "KDR"
+      ],
+      "name": "Sunitinib",
+      "aliases": "SU11248 · SU-11248",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "KIT and vascular endothelial growth factor receptors",
+      "mechanism": "On KIT, sunitinib can bind while the juxtamembrane segment maintains the autoinhibited state. Other receptor targets contribute to its broader biology.",
+      "state": "Autoinhibited KIT",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "sunitinib.png",
+      "cid": "5329102",
+      "formula": "C22H27FN4O2",
+      "inchikey": "WINHZLLDWRZWRT-ATVHPVEESA-N",
+      "assay": "The KIT crystal and enzyme measurements support binding to autoinhibited KIT. A shift in kinase-state balance helps explain reduced inhibition of D816H.",
+      "selectivity": "Models of gastrointestinal stromal tumors showed stronger coverage of several secondary ATP-pocket substitutions than of activation-loop lesions.",
+      "context": "KIT-mutant gastrointestinal stromal tumor models after imatinib exposure.",
+      "limitation": "The particular secondary allele and original driver both matter. A broad target profile is distinct from broad coverage of KIT variants.",
+      "refs": [
+        "p19164557",
+        "p30792533",
+        "p22988103",
+        "pdb3G0E",
+        "t-cid-5329102"
+      ]
+    },
+    {
+      "id": "t-drug-avapritinib",
+      "gene": "PDGFRA",
+      "genes": [
+        "PDGFRA",
+        "KIT"
+      ],
+      "name": "Avapritinib",
+      "aliases": "BLU-285",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "PDGFRA and KIT",
+      "mechanism": "Recognition of an active kinase conformation permits inhibition of activation-loop substitutions that destabilize inactive states.",
+      "state": "Active conformation favored",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "avapritinib.png",
+      "cid": "118023034",
+      "formula": "C26H27FN10",
+      "inchikey": "DWYRIWUZIJHQKQ-SANMLTNESA-N",
+      "assay": "Evans and colleagues reported subnanomolar inhibitory potency against PDGFRA D842V and KIT D816V in preclinical assays.",
+      "selectivity": "The experiments compared homologous activation-loop positions. Their diseases, mutation spectra and response endpoints remain distinct.",
+      "context": "PDGFRA-mutant gastrointestinal stromal tumors and KIT-mutant disease models.",
+      "limitation": "Activity against a single activation-loop change need not persist after selection of a second kinase mutation.",
+      "refs": [
+        "p29093181",
+        "p32972961",
+        "t-cid-118023034"
+      ]
+    },
+    {
+      "id": "t-drug-ripretinib",
+      "gene": "KIT",
+      "genes": [
+        "KIT",
+        "PDGFRA"
+      ],
+      "name": "Ripretinib",
+      "aliases": "DCC-2618",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "KIT and PDGFRA",
+      "mechanism": "The inhibitor constrains the kinase activation switch and favors an inactive arrangement.",
+      "state": "Switch-control inhibition",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "ripretinib.png",
+      "cid": "71584930",
+      "formula": "C24H21BrFN5O2",
+      "inchikey": "CEFJVGZHQAGLHS-UHFFFAOYSA-N",
+      "assay": "Smith and colleagues examined signaling and growth across a panel of oncogenic and secondary resistance variants.",
+      "selectivity": "Coverage extended across mutations affecting several regions of KIT and PDGFRA. “Broad” describes the tested panel.",
+      "context": "Gastrointestinal stromal tumor and mast cell disease models.",
+      "limitation": "A mutation panel cannot measure how different subclones coexist in an individual tumor.",
+      "refs": [
+        "p31085175",
+        "t-cid-71584930"
+      ]
+    },
+    {
+      "id": "t-drug-bezuclastinib",
+      "gene": "KIT",
+      "genes": [
+        "KIT"
+      ],
+      "name": "Bezuclastinib",
+      "aliases": "PLX9486 · CGT9486",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "KIT",
+      "mechanism": "An inhibitor suited to active KIT was paired with sunitinib to address different sets of secondary kinase alterations.",
+      "state": "Active conformation · type I",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "bezuclastinib.png",
+      "cid": "75593308",
+      "formula": "C19H17N5O",
+      "inchikey": "NVSHVYGIYPBTEZ-UHFFFAOYSA-N",
+      "assay": "PLX9486 suppressed KIT signaling in two imatinib-resistant gastrointestinal stromal tumor xenograft models. An early nonrandomized study examined complementary coverage.",
+      "selectivity": "The rationale concerns activation-loop variants alongside ATP-pocket variants. It does not imply equal activity against all KIT mutants.",
+      "context": "Advanced gastrointestinal stromal tumors, including the subsequent randomized PEAK study.",
+      "limitation": "Only a comparison controlling the backbone therapy can estimate the incremental effect of a partner. The early cohorts cannot supply that contrast.",
+      "refs": [
+        "p30523507",
+        "p34236401",
+        "c-fda-bezuclastinib",
+        "t-cid-75593308"
+      ]
+    },
+    {
+      "id": "t-drug-quizartinib",
+      "gene": "FLT3",
+      "genes": [
+        "FLT3",
+        "KIT",
+        "PDGFRA",
+        "PDGFRB",
+        "RET"
+      ],
+      "name": "Quizartinib",
+      "aliases": "AC220 · AC-220",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "FLT3, with additional activity on related receptors",
+      "mechanism": "Quizartinib extends past the ATP site into a pocket exposed by displacement of the DFG motif, a short sequence at the start of the activation loop.",
+      "state": "Type II · DFG-out",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "quizartinib.png",
+      "cid": "24889392",
+      "formula": "C29H32N6O4S",
+      "inchikey": "CVWXJKQAOSCOAB-UHFFFAOYSA-N",
+      "assay": "In one MOLM-13 growth assay the IC50 rose from 1.6 nM without added FLT3 ligand to 5.6 nM with ligand. The same study measured the downstream signals.",
+      "selectivity": "FLT3 is a principal target. Inhibition of KIT, PDGF receptors and RET was also reported. Different substitutions at D835 need separate assessments.",
+      "context": "Acute myeloid leukemia with a FLT3 internal tandem duplication.",
+      "limitation": "The ligand comparison concerns a cell line with both mutant and reference FLT3. A reference kinase crystal has no internal tandem duplication.",
+      "refs": [
+        "p19654408",
+        "p22504184",
+        "p25837374",
+        "p26108694",
+        "p31692922",
+        "pdb4XUF",
+        "t-cid-24889392"
+      ]
+    },
+    {
+      "id": "t-drug-gilteritinib",
+      "gene": "FLT3",
+      "genes": [
+        "FLT3",
+        "AXL"
+      ],
+      "name": "Gilteritinib",
+      "aliases": "ASP2215 · ASP-2215",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "FLT3 and AXL",
+      "mechanism": "Gilteritinib binds at the hinge and inhibits several activated FLT3 forms. It can accommodate different kinase conformations.",
+      "state": "Type I activity · ATP site",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "gilteritinib.png",
+      "cid": "49803313",
+      "formula": "C29H44N8O3",
+      "inchikey": "GYQYAJJFPNQOOW-UHFFFAOYSA-N",
+      "assay": "Mori and colleagues measured biochemical IC50 values of 0.29 nM for FLT3 and 0.73 nM for AXL. A separate MOLM-13 growth study found 15.5 and 20.3 nM without and with added FLT3 ligand.",
+      "selectivity": "KIT inhibition in the biochemical study required 230 nM for a half-maximal effect. Other kinases were also affected in the panel.",
+      "context": "FLT3-mutated acute myeloid leukemia, including models with activation-loop substitutions.",
+      "limitation": "The kinase assays used ATP adjusted to each enzyme. Interpreting all concentrations as measures of cell killing would mix endpoints.",
+      "refs": [
+        "p28516360",
+        "p31692922",
+        "pdb6JQR",
+        "t-cid-49803313"
+      ]
+    },
+    {
+      "id": "t-drug-midostaurin",
+      "gene": "FLT3",
+      "genes": [
+        "FLT3"
+      ],
+      "name": "Midostaurin",
+      "aliases": "PKC412 · CGP 41251",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "FLT3 in this comparison",
+      "mechanism": "In FLT3-dependent cells, inhibition of receptor phosphorylation accompanies lower STAT5 and ERK phosphorylation.",
+      "state": "Activation-loop mutant activity",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "midostaurin.png",
+      "cid": "9829523",
+      "formula": "C35H30N4O4",
+      "inchikey": "BMGQWWVMWDBQGC-IIFHNQTCSA-N",
+      "assay": "Barry and colleagues tested eight activation-loop mutants in engineered cells. All eight showed inhibition of cell growth and receptor phosphorylation.",
+      "selectivity": "A separate MOLM-13 experiment measured growth IC50 values of 20.7 and 63.7 nM without and with added FLT3 ligand. Neither comparison establishes FLT3 exclusivity.",
+      "context": "Leukemia models with activating FLT3 alterations.",
+      "limitation": "Dependence on a single engineered receptor does not reproduce the clonal diversity of acute myeloid leukemia.",
+      "refs": [
+        "p17827387",
+        "p31692922",
+        "t-cid-9829523"
+      ]
+    },
+    {
+      "id": "t-drug-axitinib",
+      "gene": "KDR",
+      "genes": [
+        "KDR",
+        "FLT1",
+        "FLT4"
+      ],
+      "name": "Axitinib",
+      "aliases": "AG-013736 · AG-13736",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "VEGFR2, VEGFR1 and VEGFR3",
+      "mechanism": "Inhibition of the kinase domain interrupts the response of endothelial cells to vascular endothelial growth factor (VEGF).",
+      "state": "Intracellular kinase pocket",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "axitinib.png",
+      "cid": "6450551",
+      "formula": "C22H18N4OS",
+      "inchikey": "RITAVMQDGBJQJZ-FMIVXFBMSA-N",
+      "assay": "Hu-Lowe and colleagues linked inhibition of VEGF receptor phosphorylation to effects on endothelial cells and tumor vascularity in preclinical systems.",
+      "selectivity": "Counterscreens favored VEGF receptor kinases. The 4AG8 structure captures only VEGFR2, encoded by KDR.",
+      "context": "Angiogenesis in solid tumor models.",
+      "limitation": "An antiangiogenic effect can originate in host vessels. It does not demonstrate dependence of malignant cells on a KDR mutation.",
+      "refs": [
+        "p19010843",
+        "p22988103",
+        "pdb4AG8",
+        "t-cid-6450551"
+      ]
+    },
+    {
+      "id": "t-drug-lorlatinib",
+      "gene": "ALK",
+      "genes": [
+        "ALK",
+        "ROS1"
+      ],
+      "name": "Lorlatinib",
+      "aliases": "PF-06463922",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "ALK and ROS1",
+      "mechanism": "A compact macrocycle binds the kinase domain. The development program tested inhibition of resistant receptor variants alongside drug distribution.",
+      "state": "Macrocyclic ATP-site inhibitor",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "lorlatinib.png",
+      "cid": "71731823",
+      "formula": "C21H19FN6O2",
+      "inchikey": "IIXWYSCJSQVBQM-LLVKDONJSA-N",
+      "assay": "Zou and colleagues observed regression in an EML4–ALK brain metastasis model in mice. The kinase crystal independently establishes binding at ALK.",
+      "selectivity": "Activity extended to multiple single resistance substitutions. Tumors with two substitutions on one allele can behave differently.",
+      "context": "ALK-rearranged non-small cell lung cancer.",
+      "limitation": "An isolated kinase lacks a fusion partner. Brain exposure and tumor response cannot be inferred from molecular size alone.",
+      "refs": [
+        "p24819116",
+        "p26144315",
+        "p29650534",
+        "pdb4CLI",
+        "t-cid-71731823"
+      ]
+    },
+    {
+      "id": "t-drug-neladalkib",
+      "gene": "ALK",
+      "genes": [
+        "ALK"
+      ],
+      "name": "Neladalkib",
+      "aliases": "NVL-655 · NUV-655",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "ALK, including compound resistance variants",
+      "mechanism": "The macrocycle can occupy the pocket beside Arg1202 even with a second substitution at Leu1196.",
+      "state": "ATP pocket · solvent-front accommodation",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "neladalkib.png",
+      "cid": "164718816",
+      "formula": "C23H22ClFN6O",
+      "inchikey": "FWZSCAQEBTVTOM-GFCCVEGCSA-N",
+      "assay": "The biochemical and cellular program tested single and compound mutants. A complex with G1202R/L1196M confirms the two changes on one kinase domain.",
+      "selectivity": "Lin and colleagues reported a 22-fold to greater than 874-fold preference for ALK over TRK across their comparisons.",
+      "context": "ALK-driven lung cancer models and early translational observations.",
+      "limitation": "Each ratio depends on the compared kinases and assay. This range cannot predict the frequency of a neurologic adverse event.",
+      "refs": [
+        "p39269178",
+        "pdb9GBE",
+        "t-cid-164718816"
+      ]
+    },
+    {
+      "id": "t-drug-repotrectinib",
+      "gene": "ROS1",
+      "genes": [
+        "ROS1",
+        "NTRK1",
+        "NTRK2",
+        "NTRK3",
+        "ALK"
+      ],
+      "name": "Repotrectinib",
+      "aliases": "TPX-0005 · Augtyro",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "ROS1, TRKA, TRKB, TRKC and ALK",
+      "mechanism": "Its compact binding geometry accommodates several changes where the ATP pocket opens toward solvent.",
+      "state": "Compact macrocycle · solvent front",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "repotrectinib.png",
+      "cid": "135565923",
+      "formula": "C18H18FN5O2",
+      "inchikey": "FIKPXCOQUIZNHB-WDEREUQCSA-N",
+      "assay": "Drilon and colleagues tested mutant kinase models in cells and animals and described initial responses in fusion-positive cancers after earlier inhibitors.",
+      "selectivity": "The panel includes ROS1 and TRK solvent-front changes. Shared geometry does not imply equivalent potency for every target or variant.",
+      "context": "ROS1-rearranged lung cancer and NTRK fusion-positive solid tumors.",
+      "limitation": "A fusion, a kinase-domain resistance alteration and expression of an intact receptor are different molecular findings.",
+      "refs": [
+        "p30093503",
+        "p34625502",
+        "t-cid-135565923"
+      ]
+    },
+    {
+      "id": "t-drug-zidesamtinib",
+      "gene": "ROS1",
+      "genes": [
+        "ROS1"
+      ],
+      "name": "Zidesamtinib",
+      "aliases": "NVL-520 · NUV-520",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "ROS1 and mutant ROS1 fusion kinases",
+      "mechanism": "The inhibitor was evaluated against fusion-driven ROS1 including the G2032R solvent-front substitution.",
+      "state": "Solvent-front variant coverage",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "zidesamtinib.png",
+      "cid": "166560233",
+      "formula": "C22H22FN7O",
+      "inchikey": "DTWUUAFTYSMNQX-GFCCVEGCSA-N",
+      "assay": "Biochemical assays, cellular models, intracranial models and initial patient observations addressed separate questions about engagement, growth and distribution.",
+      "selectivity": "In the reported comparisons the G2032R kinase remained more susceptible than TRK family kinases.",
+      "context": "ROS1 fusion-positive non-small cell lung cancer.",
+      "limitation": "Different resistance variants can coexist. Selectivity in a kinase panel does not show which alteration drives a particular progressing lesion.",
+      "refs": [
+        "p36511802",
+        "p40299789",
+        "t-cid-166560233"
+      ]
+    },
+    {
+      "id": "t-drug-selpercatinib",
+      "gene": "RET",
+      "genes": [
+        "RET"
+      ],
+      "name": "Selpercatinib",
+      "aliases": "LOXO-292 · Retevmo",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "RET kinase",
+      "mechanism": "The ligand reaches the back cleft by a path that avoids direct dependence on the narrow gate beside Val804.",
+      "state": "ATP site and back cleft",
+      "form": "The stereospecified parent in CID 155804485 matches PDB component Q6G. The name search record CID 134436906 leaves stereochemistry unspecified.",
+      "structure": "selpercatinib.png",
+      "cid": "155804485",
+      "formula": "C29H31N7O3",
+      "inchikey": "XIIOFHFUYBLOLW-ZRZAMGCNSA-N",
+      "assay": "Structural analysis and mutant cell assays distinguished gatekeeper substitutions from changes at the solvent front and the hinge.",
+      "selectivity": "Substitutions at Gly810 or Tyr806 can impair inhibition despite retained activity against certain Val804 variants.",
+      "context": "RET fusion-positive lung cancer and RET-mutated medullary thyroid carcinoma.",
+      "limitation": "The crystal contains the reference kinase. An observed contact does not automatically predict resistance from a new substitution.",
+      "refs": [
+        "p33161056",
+        "p31988000",
+        "pdb7JU6",
+        "t-cid-155804485"
+      ]
+    },
+    {
+      "id": "t-drug-pemigatinib",
+      "gene": "FGFR1",
+      "genes": [
+        "FGFR1",
+        "FGFR2",
+        "FGFR3"
+      ],
+      "name": "Pemigatinib",
+      "aliases": "INCB054828 · INCB-054828",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "FGFR1, FGFR2 and FGFR3",
+      "mechanism": "Receptor kinase inhibition involves a network of hinge and surrounding pocket contacts. The structure shows the binding site in FGFR1.",
+      "state": "ATP pocket · hinge contacts",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "pemigatinib.png",
+      "cid": "86705695",
+      "formula": "C24H27F2N5O4",
+      "inchikey": "HCDMJFOHIXMBOV-UHFFFAOYSA-N",
+      "assay": "Lin and colleagues compared inhibition across family members and characterized access to the gatekeeper region using an FGFR1 complex.",
+      "selectivity": "The study favored FGFR1–3 and distinguished smaller gatekeeper changes from bulkier substitutions.",
+      "context": "Fibroblast growth factor receptor models, including the interpretation of FGFR2-altered cholangiocarcinoma.",
+      "limitation": "The structural record is FGFR1. A clinical trial selecting FGFR2 rearrangements uses a different gene and a specific assay.",
+      "refs": [
+        "p36698015",
+        "p37843855",
+        "pdb7WCL",
+        "t-cid-86705695"
+      ]
+    },
+    {
+      "id": "t-drug-futibatinib",
+      "gene": "FGFR2",
+      "genes": [
+        "FGFR2",
+        "FGFR1",
+        "FGFR3",
+        "FGFR4"
+      ],
+      "name": "Futibatinib",
+      "aliases": "TAS-120 · TAS120",
+      "modality": "Small molecule · covalent",
+      "target": "FGFR1 through FGFR4",
+      "mechanism": "The inhibitor forms a covalent attachment at a conserved cysteine in the receptor kinase family.",
+      "state": "Irreversible kinase inhibition",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "futibatinib.png",
+      "cid": "71621331",
+      "formula": "C22H22N6O3",
+      "inchikey": "KEIPNCCJPRMIAX-HNNXBMFYSA-N",
+      "assay": "A 296-kinase assay reported IC50 values from 1.4 to 3.7 nM for the four FGFRs. Selected resistant FGFR2 models retained inhibition.",
+      "selectivity": "The researchers observed activity against several changes that compromised reversible FGFR inhibitors, with mutation-specific differences.",
+      "context": "FGFR2 fusion-positive intrahepatic cholangiocarcinoma and related models.",
+      "limitation": "The translational series after earlier FGFR inhibitors contained four patients. That evidence cannot establish the best sequence of therapies.",
+      "refs": [
+        "p32973082",
+        "p37077386",
+        "p31109923",
+        "t-cid-71621331"
+      ]
+    },
+    {
+      "id": "t-drug-lirafugratinib",
+      "gene": "FGFR2",
+      "genes": [
+        "FGFR2"
+      ],
+      "name": "Lirafugratinib",
+      "aliases": "RLY-4008",
+      "modality": "Small molecule · covalent",
+      "target": "FGFR2 kinase",
+      "mechanism": "Lirafugratinib preferentially inhibits FGFR2 while reducing engagement of other fibroblast growth factor receptors.",
+      "state": "Irreversible · paralogue-selective",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "lirafugratinib.png",
+      "cid": "155309155",
+      "formula": "C28H24FN7O2",
+      "inchikey": "XOQVZSSDIQQUGO-UHFFFAOYSA-N",
+      "assay": "Subbiah and colleagues reported greater than 250-fold selectivity over FGFR1 and greater than 5,000-fold over FGFR4 in vitro.",
+      "selectivity": "Activity against selected resistant models coexists with later selection of additional FGFR2 kinase variants and parallel signaling pathways.",
+      "context": "FGFR2-driven tumors, including intrahepatic cholangiocarcinoma.",
+      "limitation": "A fold difference from a preclinical panel provides no denominator for patient toxicity or resistance.",
+      "refs": [
+        "p37270847",
+        "p38300868",
+        "p41571046",
+        "t-cid-155309155"
+      ]
+    },
+    {
+      "id": "t-drug-capmatinib",
+      "gene": "MET",
+      "genes": [
+        "MET"
+      ],
+      "name": "Capmatinib",
+      "aliases": "INC280 · INCB28060",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "MET kinase",
+      "mechanism": "Capmatinib inhibits the intracellular kinase of the hepatocyte growth factor receptor.",
+      "state": "Type I ATP-site inhibition",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "capmatinib.png",
+      "cid": "25145656",
+      "formula": "C23H17FN6O",
+      "inchikey": "LIOLIMKSCNQPLV-UHFFFAOYSA-N",
+      "assay": "Preclinical testing found activity in models driven by MET amplification, marked overexpression, exon 14 skipping or ligand activation.",
+      "selectivity": "Kinase screening favored MET. Relative kinase selectivity does not make these four contexts interchangeable biomarkers.",
+      "context": "Non-small cell lung cancer models and MET exon 14 skipping.",
+      "limitation": "The amount, mechanism and location of MET activation all matter. A positive protein stain alone cannot identify exon skipping.",
+      "refs": [
+        "p30674502",
+        "p35690785",
+        "t-cid-25145656"
+      ]
+    },
+    {
+      "id": "t-drug-savolitinib",
+      "gene": "MET",
+      "genes": [
+        "MET"
+      ],
+      "name": "Savolitinib",
+      "aliases": "AZD6094 · HMPL-504 · Volitinib",
+      "modality": "Small molecule · kinase inhibitor",
+      "target": "MET kinase",
+      "mechanism": "Inhibition of MET can interrupt signaling through MAP kinase and PI3 kinase pathways. With an EGFR inhibitor, the intent is to block a potential bypass input.",
+      "state": "MET pathway blockade",
+      "form": "Parent molecule. The diagram excludes formulation salts, solvents and the bound protein.",
+      "structure": "savolitinib.png",
+      "cid": "68289010",
+      "formula": "C17H15N9",
+      "inchikey": "XYDNMOZJKOGZLS-NSHDSACASA-N",
+      "assay": "Two patient-derived papillary renal cell carcinoma models showed pharmacodynamic effects. Later lung cancer trials compared the combination against chemotherapy.",
+      "selectivity": "MET selectivity at the kinase level differs from patient selection based on copy gain or high expression.",
+      "context": "Papillary renal cell carcinoma models and advanced EGFR-mutant non-small cell lung cancer after prior EGFR inhibition.",
+      "limitation": "The randomized lung cancer comparisons used distinct assay and prior treatment requirements. They cannot estimate a single-agent effect of savolitinib.",
+      "refs": [
+        "p25779944",
+        "p41544643",
+        "p42929693",
+        "t-cid-68289010"
+      ]
+    },
+    {
+      "id": "t-drug-cetuximab",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR"
+      ],
+      "name": "Cetuximab",
+      "aliases": "IMC-C225 · Erbitux",
+      "modality": "Antibody",
+      "target": "EGFR extracellular domain III",
+      "mechanism": "Part of the Fab footprint overlaps the ligand-binding surface. The Fab also obstructs the extended arrangement associated with receptor pairing.",
+      "state": "Ligand-site blockade",
+      "form": "Monoclonal antibody. The 1YY9 model contains only the antigen-binding fragment and receptor ectodomain.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "An EGFR ectodomain complex located the contact surface. Subsequent binding experiments distinguished the effects of S492R on two antibodies.",
+      "selectivity": "Panitumumab retained binding to the altered receptor in the reported system despite impaired cetuximab binding.",
+      "context": "Colorectal cancer with acquired resistance to EGFR antibodies.",
+      "limitation": "Resistance at the epitope differs from downstream pathway activation. The same clinical progression phenotype can result from either.",
+      "refs": [
+        "p15837620",
+        "p22270724",
+        "p27658254",
+        "pdb1YY9"
+      ]
+    },
+    {
+      "id": "t-drug-trastuzumab",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Trastuzumab",
+      "aliases": "Herceptin · anti-HER2",
+      "modality": "Antibody",
+      "target": "HER2 extracellular domain IV",
+      "mechanism": "Trastuzumab recognizes a surface near the membrane end of the extracellular receptor. The intact antibody can also engage immune effector functions.",
+      "state": "Membrane-proximal epitope",
+      "form": "Monoclonal antibody. The 1N8Z representation is a Fab fragment with no attached cytotoxic drug.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "The antigen-binding fragment structure locates the site. Antibody-dependent cell killing assays ask a separate question about the intact molecule.",
+      "selectivity": "The epitope differs from the pertuzumab site. Trastuzumab also supplies the targeting framework for distinct payload-bearing agents.",
+      "context": "HER2-expressing breast cancer models.",
+      "limitation": "The Fab crystal lacks Fc, immune cells and a membrane. Presence of the epitope alone cannot establish a response threshold.",
+      "refs": [
+        "p12610629",
+        "p36914633",
+        "p19010901",
+        "pdb1N8Z"
+      ]
+    },
+    {
+      "id": "t-drug-pertuzumab",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Pertuzumab",
+      "aliases": "2C4 · Omnitarg",
+      "modality": "Antibody",
+      "target": "HER2 extracellular domain II",
+      "mechanism": "The antibody binds near a region important for pairing HER2 with ligand-responsive partners.",
+      "state": "Dimerization surface",
+      "form": "Monoclonal antibody. The structural record contains the Fab with soluble HER2.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "The study combined a Fab structure with receptor substitutions and measurements of pertuzumab binding and HER2–HER3 pairing.",
+      "selectivity": "Trastuzumab and pertuzumab engage different parts of the same receptor. The consequences of binding depend on receptor partners.",
+      "context": "HER2 signaling and heterodimerization models.",
+      "limitation": "An extracellular structure cannot by itself determine whether a particular tumor depends on ligand-driven receptor pairing.",
+      "refs": [
+        "p15093539",
+        "p36914633",
+        "pdb1S78"
+      ]
+    },
+    {
+      "id": "t-drug-zanidatamab",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Zanidatamab",
+      "aliases": "ZW25 · HER2 biparatopic antibody",
+      "modality": "Biparatopic antibody",
+      "target": "Two HER2 epitopes, domains II and IV",
+      "mechanism": "Two recognition surfaces engage distinct HER2 epitopes. The resulting arrangement can cluster receptors and support internalization and complement activation.",
+      "state": "Receptor clustering",
+      "form": "IgG1-like biparatopic antibody with a Fab and a single-chain variable fragment. Both recognize HER2.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "The investigators compared binding, clustering and complement-dependent killing in cell systems, including cells with high HER2 expression.",
+      "selectivity": "The reported complement effect differed from trastuzumab alone or combined with pertuzumab under the tested conditions.",
+      "context": "HER2-expressing solid tumor models.",
+      "limitation": "Complement availability and receptor abundance vary. The assays cannot rank clinical regimens or prove that one effector pathway dominates in patients.",
+      "refs": [
+        "p36914633"
+      ]
+    },
+    {
+      "id": "t-drug-amivantamab",
+      "gene": "EGFR",
+      "genes": [
+        "EGFR",
+        "MET"
+      ],
+      "name": "Amivantamab",
+      "aliases": "JNJ-61186372",
+      "modality": "Bispecific antibody",
+      "target": "EGFR and MET ectodomains",
+      "mechanism": "Two binding arms recognize EGFR and MET. Immune cells can remove patches of target-cell membrane with bound receptor, a process called trogocytosis.",
+      "state": "Two receptors · Fc-dependent receptor removal",
+      "form": "Low-fucose bispecific antibody with enhanced Fc effector activity. It carries no cytotoxic payload.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "Downregulation was limited in isolated tumor cells. Adding immune cells increased receptor loss, and monocytes or macrophages mediated the Fc-dependent component in the reported models.",
+      "selectivity": "The study separated receptor binding from dependence on immune effectors. Both antigens are receptors, unlike a ligand–receptor pair.",
+      "context": "Mutant EGFR-driven non-small cell lung cancer models.",
+      "limitation": "Coculture and xenograft effects cannot determine which mechanism dominates in a treated patient.",
+      "refs": [
+        "p32747419",
+        "p27216193"
+      ]
+    },
+    {
+      "id": "t-drug-zenocutuzumab",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2",
+        "ERBB3"
+      ],
+      "name": "Zenocutuzumab",
+      "aliases": "MCLA-128 · Zeno",
+      "modality": "Bispecific antibody",
+      "target": "HER2 and HER3 ectodomains",
+      "mechanism": "Simultaneous HER2 and HER3 recognition interferes with signaling driven by a neuregulin 1 (NRG1) fusion product.",
+      "state": "Ligand-driven heterodimer blockade",
+      "form": "Bispecific antibody against two different HER-family receptors.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "The investigators tested fusion-positive cell models and xenografts. Clinical observations in an early report included pancreatic cancer and non-small cell lung cancer.",
+      "selectivity": "NRG1 is a ligand gene. The two receptor antigens need not be the genes rearranged in the tumor.",
+      "context": "NRG1 fusion-positive solid tumors.",
+      "limitation": "A finding of ERBB2 amplification or high HER3 expression alone does not reproduce selection for a functional NRG1 fusion.",
+      "refs": [
+        "p35135829"
+      ]
+    },
+    {
+      "id": "t-drug-tdm1",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Trastuzumab emtansine",
+      "aliases": "T-DM1 · trastuzumab-MCC-DM1",
+      "modality": "Antibody–drug conjugate",
+      "target": "HER2 for delivery, microtubules for payload activity",
+      "mechanism": "The antibody carries the maytansinoid DM1 to HER2-expressing cells. Antibody degradation generates a lysine-containing drug catabolite with limited membrane permeability.",
+      "state": "Noncleavable linker · DM1",
+      "form": "Antibody conjugated to DM1 through a stable thioether linker. A single payload drawing cannot represent the conjugate.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "Comparisons of linker chemistry informed selection of the nonreducible conjugate. In a mixed-cell model it lacked the bystander effect observed with DS-8201a.",
+      "selectivity": "HER2-mediated delivery and sensitivity to a microtubule-directed agent are distinct dependencies.",
+      "context": "HER2-overexpressing breast cancer models.",
+      "limitation": "A low bystander effect in one system is not proof that context and extracellular processing never matter.",
+      "refs": [
+        "p19010901",
+        "p27166974"
+      ]
+    },
+    {
+      "id": "t-drug-tdxd",
+      "gene": "ERBB2",
+      "genes": [
+        "ERBB2"
+      ],
+      "name": "Trastuzumab deruxtecan",
+      "aliases": "T-DXd · DS-8201a",
+      "modality": "Antibody–drug conjugate",
+      "target": "HER2 for delivery, topoisomerase I for payload activity",
+      "mechanism": "Processing releases a membrane-permeable topoisomerase I inhibitor. In mixed tumors this can expose neighboring cells with less or no HER2.",
+      "state": "Cleavable linker · DXd",
+      "form": "HER2-directed antibody coupled to a topoisomerase I inhibitor through a cleavable linker. A Fab model lacks linker and payload.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "In HER2-positive and HER2-negative coculture, DS-8201a affected both populations. Spatially separate implants provided a control for local bystander activity.",
+      "selectivity": "The reference comparisons included T-DM1 and a conjugate with a less permeable payload. Target binding alone did not explain the spatial result.",
+      "context": "Breast cancer with heterogeneous HER2 expression.",
+      "limitation": "Exposure depends on delivery and release. A bystander observation cannot define a clinical staining cutoff or guarantee activity across all lesions.",
+      "refs": [
+        "p27166974",
+        "p37488289",
+        "p43063936"
+      ]
+    },
+    {
+      "id": "t-drug-bevacizumab",
+      "gene": "KDR",
+      "genes": [
+        "KDR",
+        "FLT1"
+      ],
+      "name": "Bevacizumab",
+      "aliases": "Anti-VEGF-A · Avastin",
+      "modality": "Ligand antibody",
+      "target": "VEGF-A itself. KDR and FLT1 are downstream receptor links.",
+      "mechanism": "The antibody binds soluble VEGF-A and limits the ligand available to its endothelial receptors.",
+      "state": "Extracellular ligand interception",
+      "form": "Ligand-directed monoclonal antibody.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "Direct ligand binding and VEGF-stimulated cellular assays tested neutralization independently of a receptor kinase assay.",
+      "selectivity": "A comparative study distinguished binding of VEGF-A from additional ligand capture by the soluble receptor trap.",
+      "context": "VEGF-mediated angiogenesis models.",
+      "limitation": "The receptor links describe the affected pathway. Neither KDR nor FLT1 is the antibody antigen.",
+      "refs": [
+        "p15886877",
+        "p22302382"
+      ]
+    },
+    {
+      "id": "t-drug-aflibercept",
+      "gene": "FLT1",
+      "genes": [
+        "FLT1",
+        "KDR"
+      ],
+      "name": "Aflibercept",
+      "aliases": "VEGF Trap · ziv-aflibercept in oncology",
+      "modality": "Ligand trap",
+      "target": "VEGF-A, VEGF-B and placental growth factor",
+      "mechanism": "An engineered protein combines extracellular domain 2 of VEGFR1 with domain 3 of VEGFR2 and Fc. It captures ligand before productive engagement of membrane receptors.",
+      "state": "Soluble receptor decoy",
+      "form": "Recombinant receptor-domain fusion protein with an Fc region. Formulation-specific clinical uses are outside this comparison.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "Binding assays detected VEGF-B and placental growth factor capture in addition to VEGF-A. Receptor activation assays measured functional neutralization.",
+      "selectivity": "The receptor genes identify the domains contributed to the trap. Neither native kinase is a component of the soluble protein.",
+      "context": "Experimental angiogenesis and ligand binding.",
+      "limitation": "The native VEGFR1 fragment in 1FLT illustrates only part of ligand recognition. Aflibercept also contains VEGFR2 and Fc domains absent from the crystal.",
+      "refs": [
+        "p12177445",
+        "p22302382",
+        "p9393862",
+        "pdb1FLT"
+      ]
+    },
+    {
+      "id": "t-drug-flysyn",
+      "gene": "FLT3",
+      "genes": [
+        "FLT3"
+      ],
+      "name": "FLYSYN",
+      "aliases": "Fc-optimized anti-FLT3 · CD135 antibody",
+      "modality": "Antibody",
+      "target": "Surface FLT3 protein",
+      "mechanism": "Surface FLT3 provides an antigen for immune-mediated clearance of leukemic cells. An activating kinase mutation is a different biological criterion.",
+      "state": "Immune effector recruitment",
+      "form": "Fc-optimized monoclonal antibody. This is distinct from small molecules that enter the kinase pocket.",
+      "structure": "",
+      "cid": "",
+      "formula": "",
+      "inchikey": "",
+      "assay": "Preclinical work showed effector-mediated cytotoxicity against FLT3-expressing cells. A subsequent phase I study treated 31 people with measurable residual disease.",
+      "selectivity": "The preclinical target was FLT3 protein on blasts. The secondary efficacy endpoint in marrow was at least a one-log reduction in residual disease or conversion to negativity.",
+      "context": "Acute myeloid leukemia after remission with measurable residual disease.",
+      "limitation": "The phase I study was uncontrolled. Changes in residual disease cannot isolate a survival effect.",
+      "refs": [
+        "p22289926",
+        "p37587502"
+      ]
+    }
+  ],
+  "complexes": [
+    {
+      "id": "t-pdb-1m17",
+      "pdb": "1M17",
+      "label": "EGFR with erlotinib",
+      "species": "Homo sapiens",
+      "resolution": "2.6",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Active-like loop",
+      "ligand": "AQ4",
+      "drugId": "t-drug-erlotinib",
+      "construct": "Unphosphorylated kinase domain with part of the C-terminal tail. AQ4 represents erlotinib.",
+      "mapping": "Author chain A maps to P00533 positions 695–1022. Add 24 to each receptor author number for the full precursor position.",
+      "gaps": "No modeled receptor Cα within the listed segments at 695, 749, 989–1000, 1020–1022.",
+      "teaching": "Find the hinge at author Met769, corresponding to Met793 in the precursor. The closest Lys745 NZ to Glu762 carboxyl oxygen distance is 3.05 Å. Compare the same pair in 1XKK.",
+      "limitation": "The loop resembles an active kinase while a drug occupies the nucleotide pocket. Geometry and catalytic turnover are separate observations.",
+      "file": "1M17.json",
+      "refs": [
+        "pdb1M17",
+        "p12196540",
+        "r-uni-P00533",
+        "p15374980"
+      ]
+    },
+    {
+      "id": "t-pdb-1xkk",
+      "pdb": "1XKK",
+      "label": "EGFR with lapatinib",
+      "species": "Homo sapiens",
+      "resolution": "2.4",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Inactive-like · αC displaced",
+      "ligand": "FMM",
+      "drugId": "t-drug-lapatinib",
+      "construct": "Intracellular kinase fragment with the quinazoline GW572016, deposited as FMM.",
+      "mapping": "Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments.",
+      "gaps": "No modeled receptor Cα within the listed segments at 695–701, 734–737, 750–753, 868–875, 988–994, 1005–1009, 1019–1022.",
+      "teaching": "Lapatinib occupies the hinge region and extends into a pocket exposed by movement of the αC helix. The closest Lys745 NZ to Glu762 carboxyl oxygen distance is 13.50 Å.",
+      "limitation": "The structure motivates a question about residence time. Wood and colleagues separately measured dissociation and recovery of receptor phosphorylation.",
+      "file": "1XKK.json",
+      "refs": [
+        "pdb1XKK",
+        "p15374980",
+        "r-uni-P00533",
+        "p12196540"
+      ]
+    },
+    {
+      "id": "t-pdb-6jxt",
+      "pdb": "6JXT",
+      "label": "EGFR with covalent osimertinib",
+      "species": "Homo sapiens",
+      "resolution": "2.307",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "Thr790 and Cys797",
+      "state": "Covalent ATP-site complex",
+      "ligand": "YY3",
+      "drugId": "t-drug-osimertinib",
+      "construct": "The deposit title refers to wild-type EGFR. The engineered kinase has E865A, E866A and K867A. Position 865 is unresolved.",
+      "mapping": "Author chain A maps to P00533 positions 696–1022. Receptor author and reference numbers agree within these segments. Modeled differences from P00533 are E866A, K867A.",
+      "gaps": "No modeled receptor Cα within the listed segments at 696, 750–751, 865, 873–874, 985–1022.",
+      "teaching": "The deposit links sulfur SG of Cys797 directly to C9 of YY3. Their centers are 1.80 Å apart. Compare this annotated bond with the noncovalent model in 6LUD.",
+      "limitation": "This construct retains the target cysteine and the reference gatekeeper. The coordinates cannot give a rate of target modification.",
+      "file": "6JXT.json",
+      "refs": [
+        "pdb6JXT",
+        "p32672461",
+        "r-uni-P00533",
+        "p24893891"
+      ]
+    },
+    {
+      "id": "t-pdb-6lud",
+      "pdb": "6LUD",
+      "label": "Triple-mutant EGFR with osimertinib",
+      "species": "Homo sapiens",
+      "resolution": "2.05",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "L858R, T790M, C797S",
+      "state": "ATP site occupied · no Cys797",
+      "ligand": "YY3",
+      "drugId": "t-drug-osimertinib",
+      "construct": "The kinase carries three disease-related substitutions and engineered E865A, E866A and K867A.",
+      "mapping": "Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments. Modeled differences from P00533 are T790M, C797S, L858R, E865A, E866A, K867A.",
+      "gaps": "No modeled receptor Cα within the listed segments at 695, 748–751, 991–999, 1019–1022.",
+      "teaching": "The bound component is still YY3. Residue 797 is serine. Its backbone nitrogen is about 3.13 Å from a ligand oxygen, but there is no cysteine sulfur to form the bond in 6JXT.",
+      "limitation": "Ligand density can persist even when covalent anchoring is lost. The paper also studies CH7233163, a different compound. Do not transfer its activity to this complex.",
+      "file": "6LUD.json",
+      "refs": [
+        "pdb6LUD",
+        "p32943545",
+        "r-uni-P00533",
+        "p25939061"
+      ]
+    },
+    {
+      "id": "t-pdb-5d41",
+      "pdb": "5D41",
+      "label": "EGFR with EAI001 and a nucleotide analogue",
+      "species": "Homo sapiens",
+      "resolution": "2.31",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "T790M, V948R",
+      "state": "Allosteric site · αC displaced",
+      "ligand": "57N",
+      "drugId": "t-drug-eai001",
+      "construct": "The engineered EGFR kinase in chain A has EAI001 (57N), adenylyl imidodiphosphate (ANP) and magnesium. Chain B is omitted.",
+      "mapping": "Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments. Modeled differences from P00533 are T790M, V948R.",
+      "gaps": "No modeled receptor Cα within the listed segments at 695–697, 859–875, 1015–1022. The N-terminal expression tag at author positions 692–694 is excluded.",
+      "teaching": "Two ligands fit at once. Look for 57N near Met790 and ANP near Lys745. The site beside the displaced αC helix differs from the nucleotide site.",
+      "limitation": "This structure contains EAI001. The related agent in the cetuximab combination study was EAI045. The engineered dimer interface limits conclusions about a normal receptor pair.",
+      "file": "5D41.json",
+      "refs": [
+        "pdb5D41",
+        "p27251290",
+        "r-uni-P00533"
+      ]
+    },
+    {
+      "id": "t-pdb-9pwi",
+      "pdb": "9PWI",
+      "label": "EGFR with a probe of Cys775",
+      "species": "Homo sapiens",
+      "resolution": "2.6",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Covalent probe · Cys775",
+      "ligand": "A1CMF",
+      "drugId": "t-drug-znl1",
+      "construct": "Human kinase fragment with ZNL-1, deposited as A1CMF. Released on 28 October 2026.",
+      "mapping": "Author chain A maps to P00533 positions 695–1022. Receptor author and reference numbers agree within these segments.",
+      "gaps": "No modeled receptor Cα within the listed segments at 695–696, 862–875, 985–1022.",
+      "teaching": "The annotated link joins Cys775 SG to ligand atom C34, about 1.77 Å apart. Locate Cys797 separately to see why the two attachment sites cannot be interchanged.",
+      "limitation": "The crystal contains ZNL-1. The article describes additional molecules and mouse studies. This deposit cannot establish clinical benefit or simultaneous capture of two residues.",
+      "file": "9PWI.json",
+      "refs": [
+        "pdb9PWI",
+        "p42964983",
+        "r-uni-P00533"
+      ]
+    },
+    {
+      "id": "t-pdb-1t46",
+      "pdb": "1T46",
+      "label": "KIT with imatinib",
+      "species": "Homo sapiens",
+      "resolution": "1.6",
+      "gene": "KIT",
+      "accession": "P10721",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Inactive · switch region displaced",
+      "ligand": "STI",
+      "drugId": "t-drug-imatinib",
+      "construct": "Kinase construct with the kinase insert shortened and the inhibitor STI-571. The two linker residues that substitute for the insert are excluded.",
+      "mapping": "Author chain A maps to P10721 positions 565–693, 754–935. Receptor author and reference numbers agree within these segments. The second segment is annotated against NP_000213 in the deposit. Each observed position agrees with P10721.",
+      "gaps": "The mapped segments exclude 694–753. No modeled receptor Cα within the listed segments at 690–693, 754–761, 934–935.",
+      "teaching": "Thr670 lies at the gate to the deeper pocket. Its side-chain oxygen is about 2.95 Å from ligand N13. Locate Val654 and Asp816 separately.",
+      "limitation": "The authors describe different juxtamembrane positions in unbound and inhibitor-bound KIT. This complex alone cannot explain the behavior of every activating mutation.",
+      "file": "1T46.json",
+      "refs": [
+        "pdb1T46",
+        "p15123710",
+        "r-uni-P10721",
+        "p19164557"
+      ]
+    },
+    {
+      "id": "t-pdb-3g0e",
+      "pdb": "3G0E",
+      "label": "KIT with sunitinib",
+      "species": "Homo sapiens",
+      "resolution": "1.6",
+      "gene": "KIT",
+      "accession": "P10721",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Autoinhibited conformation",
+      "ligand": "B49",
+      "drugId": "t-drug-sunitinib",
+      "construct": "KIT fragment with the juxtamembrane region and a shortened kinase insert. B49 represents sunitinib.",
+      "mapping": "Author chain A maps to P10721 positions 544–693, 754–935. Receptor author and reference numbers agree within these segments.",
+      "gaps": "The mapped segments exclude 694–753. No modeled receptor Cα within the listed segments at 932–935.",
+      "teaching": "Compare the space occupied by B49 with STI in 1T46. Both ligands approach Val654 and Thr670. The regulatory segment helps distinguish these conformations.",
+      "limitation": "The model has Asp816. A shift toward a more active population with D816H comes from complementary enzymology and biophysics.",
+      "file": "3G0E.json",
+      "refs": [
+        "pdb3G0E",
+        "p19164557",
+        "r-uni-P10721",
+        "p15123710"
+      ]
+    },
+    {
+      "id": "t-pdb-4xuf",
+      "pdb": "4XUF",
+      "label": "FLT3 with quizartinib",
+      "species": "Homo sapiens",
+      "resolution": "3.2",
+      "gene": "FLT3",
+      "accession": "P36888",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Type II binding · DFG-out",
+      "ligand": "P30",
+      "drugId": "t-drug-quizartinib",
+      "construct": "Chain A of two kinase copies, each with quizartinib (P30). The kinase insert is shortened. This crystal lacks an internal tandem duplication.",
+      "mapping": "Author chain A maps to P36888 positions 600–710, 762–947. Receptor author and reference numbers agree within these segments.",
+      "gaps": "The mapped segments exclude 711–761. No modeled receptor Cα within the listed segments at 649–651, 708–710, 762–782.",
+      "teaching": "Locate Phe691, Asp829 and Phe830. The inhibitor extends into the pocket made accessible by displacement of the DFG segment. Asp835 is modeled farther along the activation loop.",
+      "limitation": "The nominal resolution is 3.2 Å. Some very short fitted distances deserve particular caution. A close approach does not establish favorable binding energy.",
+      "file": "4XUF.json",
+      "refs": [
+        "pdb4XUF",
+        "p25837374",
+        "r-uni-P36888"
+      ]
+    },
+    {
+      "id": "t-pdb-6jqr",
+      "pdb": "6JQR",
+      "label": "FLT3 with gilteritinib",
+      "species": "Homo sapiens",
+      "resolution": "2.2",
+      "gene": "FLT3",
+      "accession": "P36888",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "ATP pocket · partial DFG-out snapshot",
+      "ligand": "C6F",
+      "drugId": "t-drug-gilteritinib",
+      "construct": "Juxtamembrane and kinase regions with the kinase insert shortened. The construct lacks an internal tandem duplication.",
+      "mapping": "Author chain A maps to P36888 positions 571–710, 762–951. Receptor author and reference numbers agree within these segments.",
+      "gaps": "The mapped segments exclude 711–761. No modeled receptor Cα within the listed segments at 634–636, 649–650, 763–780, 831–836.",
+      "teaching": "Notice the backbone contacts near Glu692 and Cys694. The authors found Asp829 and Phe830 oriented out. Density for Gly831 and Asp835 was insufficient for modeling.",
+      "limitation": "The type I pharmacological classification is compatible with binding to active FLT3. A single partially resolved conformation cannot show that the inhibitor requires DFG-out.",
+      "file": "6JQR.json",
+      "refs": [
+        "pdb6JQR",
+        "p31692922",
+        "r-uni-P36888",
+        "p28516360"
+      ]
+    },
+    {
+      "id": "t-pdb-4cli",
+      "pdb": "4CLI",
+      "label": "ALK with lorlatinib",
+      "species": "Homo sapiens",
+      "resolution": "2.05",
+      "gene": "ALK",
+      "accession": "Q9UM73",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "Macrocycle in the ATP pocket",
+      "ligand": "5P8",
+      "drugId": "t-drug-lorlatinib",
+      "construct": "Human ALK kinase fragment with PF-06463922. The oncogenic fusion partner is absent.",
+      "mapping": "Author chain A maps to Q9UM73 positions 1093–1411. Receptor author and reference numbers agree within these segments.",
+      "gaps": "No modeled receptor Cα within the listed segments at 1136–1143, 1280–1285, 1401–1411.",
+      "teaching": "Locate the Leu1196 gatekeeper, Met1199 at the hinge and Gly1202 near the solvent front. The ligand folds back into a ring.",
+      "limitation": "The kinase fragment contains no blood–brain barrier. Tissue exposure and activity in a brain model require separate experiments.",
+      "file": "4CLI.json",
+      "refs": [
+        "pdb4CLI",
+        "p24819116",
+        "r-uni-Q9UM73",
+        "p26144315"
+      ]
+    },
+    {
+      "id": "t-pdb-9gbe",
+      "pdb": "9GBE",
+      "label": "Compound-mutant ALK with neladalkib",
+      "species": "Homo sapiens",
+      "resolution": "1.58",
+      "gene": "ALK",
+      "accession": "Q9UM73",
+      "chain": "A",
+      "variant": "L1196M, G1202R",
+      "state": "ATP site · two changes on one chain",
+      "ligand": "A1IJ8",
+      "drugId": "t-drug-neladalkib",
+      "construct": "Engineered ALK kinase domain bound to NVL-655. Where alternate side chains are present, the displayed coordinates use conformer A.",
+      "mapping": "Author chain A maps to Q9UM73 positions 1069–1411. Receptor author and reference numbers agree within these segments. Modeled differences from Q9UM73 are L1196M, G1202R.",
+      "gaps": "No modeled receptor Cα within the listed segments at 1069–1085, 1137–1142, 1281–1286, 1402–1411.",
+      "teaching": "Locate both substitutions on the same modeled protein. Arg1202 CG is about 3.53 Å from ligand N31. Contrast the small glycine in 4CLI.",
+      "limitation": "A construct fixes the two substitutions on one protein. Two variants detected in plasma can instead come from different alleles or lesions.",
+      "file": "9GBE.json",
+      "refs": [
+        "pdb9GBE",
+        "p39269178",
+        "r-uni-Q9UM73",
+        "p29650534"
+      ]
+    },
+    {
+      "id": "t-pdb-7ju6",
+      "pdb": "7JU6",
+      "label": "RET with selpercatinib",
+      "species": "Homo sapiens",
+      "resolution": "2.06",
+      "gene": "RET",
+      "accession": "P07949",
+      "chain": "A",
+      "variant": "Reference kinase",
+      "state": "ATP pocket and back cleft",
+      "ligand": "Q6G",
+      "drugId": "t-drug-selpercatinib",
+      "construct": "Chain A of two RET kinase copies bound to component Q6G.",
+      "mapping": "Author chain A maps to P07949 positions 705–1013. Receptor author and reference numbers agree within these segments.",
+      "gaps": "No modeled receptor Cα within the listed segments at 705–712, 829–840, 1013.",
+      "teaching": "Trace the ligand past the hinge around Tyr806. The Gly810 Cα sits about 3.47 Å from Q6G OAF. The inhibitor skirts the gate controlled by Val804.",
+      "limitation": "This is a reference kinase. The effects of a glycine substitution need mutant assays and progression specimens.",
+      "file": "7JU6.json",
+      "refs": [
+        "pdb7JU6",
+        "p33161056",
+        "r-uni-P07949",
+        "p31988000"
+      ]
+    },
+    {
+      "id": "t-pdb-7wcl",
+      "pdb": "7WCL",
+      "label": "FGFR1 with pemigatinib",
+      "species": "Homo sapiens",
+      "resolution": "2.495",
+      "gene": "FGFR1",
+      "accession": "P11362",
+      "chain": "A",
+      "variant": "C584S construct",
+      "state": "ATP site · reference gatekeeper",
+      "ligand": "8ZF",
+      "drugId": "t-drug-pemigatinib",
+      "construct": "Chain A of a kinase-domain crystal. The deposited FGFR1 construct has C584S. The ligand is 8ZF.",
+      "mapping": "Author chain A maps to P11362 positions 458–765. Receptor author and reference numbers agree within these segments. Modeled differences from P11362 are C584S.",
+      "gaps": "No modeled receptor Cα within the listed segments at 458, 765.",
+      "teaching": "Compare gatekeeper Val561 and hinge Ala564. The latter contributes a backbone oxygen about 2.84 Å from ligand atom NAZ.",
+      "limitation": "The structure is FGFR1. Numbering and inhibitor sensitivity cannot be transferred to FGFR2 fusion proteins without an isoform-aware alignment and direct assays.",
+      "file": "7WCL.json",
+      "refs": [
+        "pdb7WCL",
+        "p36698015",
+        "r-uni-P11362"
+      ]
+    },
+    {
+      "id": "t-pdb-4ag8",
+      "pdb": "4AG8",
+      "label": "VEGFR2 with axitinib",
+      "species": "Homo sapiens",
+      "resolution": "1.95",
+      "gene": "KDR",
+      "accession": "P35968",
+      "chain": "A",
+      "variant": "Reference contact region",
+      "state": "Intracellular kinase pocket",
+      "ligand": "AXI",
+      "drugId": "t-drug-axitinib",
+      "construct": "The human KDR construct includes the juxtamembrane segment and a shortened kinase insert. Engineered E990V is unmodeled.",
+      "mapping": "Author chain A maps to P35968 positions 806–939, 990–1171. Receptor author and reference numbers agree within these segments.",
+      "gaps": "The mapped segments exclude 940–989. No modeled receptor Cα within the listed segments at 806–815, 939, 990–995, 1169–1171.",
+      "teaching": "Inspect the Cys919 backbone nitrogen near AXI N14 and compare the intracellular site with an extracellular VEGF interface in 1FLT.",
+      "limitation": "Axitinib inhibits a receptor kinase. The extracellular comparison is a different receptor, FLT1, and contains no axitinib.",
+      "file": "4AG8.json",
+      "refs": [
+        "pdb4AG8",
+        "p22988103",
+        "r-uni-P35968",
+        "p19010843"
+      ]
+    },
+    {
+      "id": "t-pdb-1n8z",
+      "pdb": "1N8Z",
+      "label": "HER2 with trastuzumab Fab",
+      "species": "Human HER2 with trastuzumab Fab",
+      "resolution": "2.52",
+      "gene": "ERBB2",
+      "accession": "P04626",
+      "chain": "C",
+      "variant": "Reference ectodomain",
+      "state": "Extracellular domain IV",
+      "ligand": "Trastuzumab Fab",
+      "drugId": "t-drug-trastuzumab",
+      "construct": "Soluble human HER2 chain C with the antibody light chain A and heavy chain B. Fc and membrane are absent.",
+      "mapping": "Author chain C maps to P04626 positions 23–629. Add 22 to each receptor author number for the full precursor position. Partner labels use deposit numbering only.",
+      "gaps": "No modeled receptor Cα within the listed segments at 124–132, 325–327, 383–386, 603–612.",
+      "teaching": "The Fab binds near the membrane end of the ectodomain. Author Asp560 is precursor Asp582. Its OD2 atom is about 2.82 Å from light-chain Thr94 OG1.",
+      "limitation": "This is an antibody fragment. A shared binding domain does not establish the delivery, cleavage or activity of a linked cytotoxic payload.",
+      "file": "1N8Z.json",
+      "refs": [
+        "pdb1N8Z",
+        "p12610629",
+        "r-uni-P04626"
+      ]
+    },
+    {
+      "id": "t-pdb-1s78",
+      "pdb": "1S78",
+      "label": "HER2 with pertuzumab Fab",
+      "species": "Human HER2 with pertuzumab Fab",
+      "resolution": "3.25",
+      "gene": "ERBB2",
+      "accession": "P04626",
+      "chain": "A",
+      "variant": "Reference ectodomain",
+      "state": "Extracellular domain II",
+      "ligand": "Pertuzumab Fab",
+      "drugId": "t-drug-pertuzumab",
+      "construct": "HER2 chain A with pertuzumab light and heavy chains C and D. A second copy and glycan coordinates are omitted.",
+      "mapping": "Author chain A maps to P04626 positions 23–646. Add 22 to each receptor author number for the full precursor position. Partner labels use deposit numbering only.",
+      "gaps": "No modeled receptor Cα within the listed segments at 124–132, 587–646. Author insertion codes on Fab chain D are retained, including Tyr99B.",
+      "teaching": "The binding site approaches the dimerization surface. Author His296 is precursor His318. One close partner is heavy-chain Tyr99B, where B is an insertion code.",
+      "limitation": "Separate HER2 complexes show spatially distinct epitopes. Neither model alone demonstrates simultaneous occupancy or the clinical effect of a combination.",
+      "file": "1S78.json",
+      "refs": [
+        "pdb1S78",
+        "p15093539",
+        "r-uni-P04626",
+        "p12610629"
+      ]
+    },
+    {
+      "id": "t-pdb-1yy9",
+      "pdb": "1YY9",
+      "label": "EGFR with cetuximab Fab",
+      "species": "Human EGFR with cetuximab Fab",
+      "resolution": "2.605",
+      "gene": "EGFR",
+      "accession": "P00533",
+      "chain": "A",
+      "variant": "Ser492 reference epitope",
+      "state": "Extracellular domain III",
+      "ligand": "Cetuximab Fab",
+      "drugId": "t-drug-cetuximab",
+      "construct": "EGFR chain A with antibody chains C and D. Ser468 in the deposit corresponds to Ser492 when the signal peptide is counted.",
+      "mapping": "Author chain A maps to P00533 positions 25–642. Add 24 to each receptor author number for the full precursor position. Partner labels use deposit numbering only. Modeled differences from P00533 are S498K, N540K, E634R.",
+      "gaps": "No modeled receptor Cα within the listed segments at 25, 639–642.",
+      "teaching": "Locate Ser492 at the interface. Its backbone nitrogen is about 2.60 Å from light-chain Asn91 O. The fragment occupies part of the region used for ligand binding.",
+      "limitation": "The model predates the S492R resistance observation and contains serine. A backbone distance alone cannot measure the effect of substitution.",
+      "file": "1YY9.json",
+      "refs": [
+        "pdb1YY9",
+        "p15837620",
+        "r-uni-P00533",
+        "p22270724"
+      ]
+    },
+    {
+      "id": "t-pdb-1flt",
+      "pdb": "1FLT",
+      "label": "VEGFR1 domain 2 with VEGF-A",
+      "species": "Homo sapiens",
+      "resolution": "1.7",
+      "gene": "FLT1",
+      "accession": "P17948",
+      "chain": "X",
+      "variant": "Reference receptor segment",
+      "state": "Extracellular ligand recognition",
+      "ligand": "VEGF-A dimer",
+      "drugId": "",
+      "construct": "One human FLT1 domain 2 (chain X) bound to the VEGF-A dimer (chains V and W). A second FLT1 fragment is omitted.",
+      "mapping": "Author chain X maps to P17948 positions 132–226. Receptor author and reference numbers agree within these segments. Partner labels use deposit numbering only.",
+      "gaps": "All listed receptor positions have a modeled Cα.",
+      "teaching": "The same receptor fragment approaches both ligand chains. Select Gln225 near His86 on V and Arg224 near Asp63 on W.",
+      "limitation": "This is a native recognition interface. Aflibercept also contains VEGFR2 material and an Fc region. Those components and a complete receptor are absent.",
+      "file": "1FLT.json",
+      "refs": [
+        "pdb1FLT",
+        "p9393862",
+        "r-uni-P17948",
+        "p12177445"
+      ]
+    },
+    {
+      "id": "t-pdb-2e9w",
+      "pdb": "2E9W",
+      "label": "KIT ectodomains bound to stem cell factor",
+      "species": "Homo sapiens",
+      "resolution": "3.5",
+      "gene": "KIT",
+      "accession": "P10721",
+      "chain": "A",
+      "variant": "N130S, N145S in both KIT chains",
+      "state": "Extracellular ligand-bound pair",
+      "ligand": "Stem cell factor dimer",
+      "drugId": "",
+      "construct": "The stem cell factor dimer (chains C and D) engages two human KIT ectodomains (A and B). Author assembly 1 uses the deposited chains without symmetry expansion. Both KIT copies contain engineered N130S and N145S. The construct includes all five immunoglobulin-like domains but lacks the membrane spans and intracellular kinases.",
+      "mapping": "KIT A and B use P10721 numbers 26–514. The position selector maps chain A. Partner chains keep author numbering. For stem cell factor chains C and D, add 25 to convert author 1–141 to P21583 positions 26–166.",
+      "gaps": "Missing Cα positions in author numbering are A 26–32, 446–449, 466–468 and 508–514, B 26–32, 318–319, 446–449 and 508–514, C 1, 96–99, 132–134 and 141, and D 1–2 and 131–141. The remaining KIT ectodomain segment 515–524 lies beyond this construct.",
+      "teaching": "Choose Whole complex to see the ligand dimer between two receptors. KIT domains 1–3 approach the ligand. Compare Arg122 on A near Asp54 on C with Arg381 on A near Glu386 on B. The latter pair lies at the domain 4 receptor interface. The study also tested receptor activation after substitutions at that interface.",
+      "limitation": "At 3.5 Å resolution these distances describe a fitted model. The two Asn505 side chains approach one another in domain 5, but the displayed proximity cannot establish a bond. The crystal cannot show how the intracellular kinases respond.",
+      "file": "2E9W.json",
+      "refs": [
+        "pdb2E9W",
+        "p17662946",
+        "r-uni-P10721"
+      ]
+    }
+  ],
+  "resistance": [
+    {
+      "id": "t-res-competition",
+      "gene": "EGFR",
+      "name": "Competition changes without abolishing binding",
+      "route": "Target · ATP competition",
+      "drugId": "t-drug-gefitinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Purified mutant EGFR kinase domains, enzyme kinetics and direct drug binding.",
+      "timing": "Comparison of a sensitizing change with the same protein carrying an additional gatekeeper alteration.",
+      "observation": "Adding T790M to L858R changed the apparent ATP Michaelis constant from 148 ± 4 to 8.4 ± 0.3 μM. Gefitinib retained low-nanomolar direct binding to T790M-containing protein.",
+      "comparison": "The difference in ATP competition helps explain why a tightly binding inhibitor can lose activity in a cellular setting.",
+      "limitation": "A crystal image can suggest a clash. It cannot distinguish this kinetic mechanism without the binding and enzyme measurements.",
+      "refs": [
+        "p18227510"
+      ]
+    },
+    {
+      "id": "t-res-phase",
+      "gene": "EGFR",
+      "name": "Does C797S occur on the same allele as T790M?",
+      "route": "Target · covalent attachment",
+      "drugId": "t-drug-osimertinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Serial plasma analysis in an early osimertinib cohort and separate engineered-cell experiments.",
+      "timing": "All 15 participants in the serial analysis had detectable T790M before treatment. The classification used samples at resistance.",
+      "observation": "Six acquired detectable C797S, five retained T790M without C797S, and four lost detectable T790M while retaining the activating alteration.",
+      "comparison": "In cell models, first- plus third-generation inhibitors suppressed the trans configuration better than the cis configuration. Cis means both changes occupy one allele.",
+      "limitation": "Two unphased plasma calls can also represent different clones. An engineered allelic comparison does not establish a clinical combination.",
+      "refs": [
+        "p25939061",
+        "p25964297",
+        "pdb6LUD",
+        "pdb6JXT"
+      ]
+    },
+    {
+      "id": "t-res-met",
+      "gene": "EGFR",
+      "name": "A second receptor restores downstream signaling",
+      "route": "Bypass · MET and ERBB3",
+      "drugId": "t-drug-gefitinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Gefitinib-resistant lung cancer cells and a separate series of progression samples after gefitinib or erlotinib.",
+      "timing": "Resistance after EGFR inhibition.",
+      "observation": "MET amplification maintained ERBB3-dependent PI3 kinase signaling in a resistant model. Four of 18 resistant tumor specimens had MET amplification.",
+      "comparison": "Adding MET inhibition restored sensitivity in the cell system. Later randomized trials tested different EGFR and MET inhibitors against chemotherapy.",
+      "limitation": "The four observations are a specimen count from this series. They cannot estimate the frequency after first-line osimertinib.",
+      "refs": [
+        "p17463250",
+        "p41544643",
+        "p42929693"
+      ]
+    },
+    {
+      "id": "t-res-met-trial",
+      "gene": "MET",
+      "name": "Which assay defines a bypass-selected population?",
+      "route": "Combination · randomized comparator",
+      "drugId": "t-drug-savolitinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "SACHI and SAFFRON randomized patients with an EGFR mutation to osimertinib plus savolitinib or chemotherapy.",
+      "timing": "SACHI enrolled after EGFR kinase inhibitor failure with MET amplification. SAFFRON required progression during osimertinib and high MET expression, amplification or both.",
+      "observation": "SAFFRON randomized 171 and 167 participants. The hazard ratio for progression or death was 0.55 (95% CI 0.42–0.72). SACHI separately enrolled 211 participants in China.",
+      "comparison": "In SAFFRON, high protein expression meant strong staining in at least 90% of tumor cells. The amplification criterion was at least ten gene copies by fluorescence in situ hybridization.",
+      "limitation": "The comparison estimates a regimen effect against chemotherapy. Neither study randomized the addition of savolitinib to an otherwise identical osimertinib arm.",
+      "refs": [
+        "p41544643",
+        "p42929693"
+      ]
+    },
+    {
+      "id": "t-res-lineage",
+      "gene": "EGFR",
+      "name": "Tissue reveals a change in morphology",
+      "route": "Phenotype · lineage change",
+      "drugId": "t-drug-osimertinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Paired tumor profiling of 62 eligible patients who had received osimertinib.",
+      "timing": "Before therapy and at progression, with first-line and later-line groups reported separately.",
+      "observation": "The investigators identified histologic transformation in 15% of the first-line group and 14% of the later-line group. Squamous changes predominated.",
+      "comparison": "Tissue supported morphological classification alongside molecular profiling. Plasma sequencing alone cannot reconstruct tissue architecture.",
+      "limitation": "Eligibility required suitable tissue. The percentages apply to those selected groups and should not be pooled across treatment lines.",
+      "refs": [
+        "p31911548"
+      ]
+    },
+    {
+      "id": "t-res-epitope",
+      "gene": "EGFR",
+      "name": "An extracellular change affects one antibody more than another",
+      "route": "Target · antibody epitope",
+      "drugId": "t-drug-cetuximab",
+      "disease": "Colorectal cancer",
+      "model": "Cellular binding and growth assays with an EGFR variant plus a small clinical progression series.",
+      "timing": "After cetuximab exposure and progression.",
+      "observation": "Two of ten individuals had acquired S492R. The variant impaired cetuximab binding in the experimental model.",
+      "comparison": "Panitumumab retained binding and growth inhibition in those cells. Reference Ser492 is author Ser468 in the cetuximab structure.",
+      "limitation": "The separate observation of a subsequent patient response does not establish a general strategy or a population effect.",
+      "refs": [
+        "p22270724",
+        "p27658254",
+        "pdb1YY9"
+      ]
+    },
+    {
+      "id": "t-res-antigen",
+      "gene": "ERBB2",
+      "name": "Less tumor antigen at progression",
+      "route": "Delivery · antigen abundance",
+      "drugId": "t-drug-tdxd",
+      "disease": "Metastatic breast cancer",
+      "model": "DAISY paired tumor samples with immunohistochemistry.",
+      "timing": "Pretreatment compared with acquired resistance to trastuzumab deruxtecan.",
+      "observation": "HER2 staining decreased in 13 of 20 paired cases (65%, 95% CI 40.8–84.6). The declines included changes of more than one staining category.",
+      "comparison": "The study also examined drug distribution. Antigen abundance addresses one step in a longer process involving internalization and release.",
+      "limitation": "The denominator is the paired subset. A different biopsy site, spatial variation and shifts near a scoring threshold complicate interpretation.",
+      "refs": [
+        "p37488289"
+      ]
+    },
+    {
+      "id": "t-res-space",
+      "gene": "ERBB2",
+      "name": "Distance to blood vessels and delivery",
+      "route": "Delivery · spatial distribution",
+      "drugId": "t-drug-tdxd",
+      "disease": "Metastatic breast cancer",
+      "model": "Spatial transcriptomics in trastuzumab deruxtecan-treated tumors, with analyses by HER2 expression.",
+      "timing": "Regional comparisons and exploratory paired samples before treatment and after progression, reported November 2026.",
+      "observation": "Resistant HER2-low fragments showed greater cancer-cell distance from vessels and less overlap of HER2 with candidate linker-cleaving enzymes. The model predicted lower local payload levels.",
+      "comparison": "In HER2-positive tumors, the investigators instead emphasized lower ERBB2 expression and increased PI3 kinase and EGFR pathway activity.",
+      "limitation": "Predicted tissue concentration is a model output. Fragment-level associations cannot establish a causal exposure threshold for an individual.",
+      "refs": [
+        "p43063936"
+      ]
+    },
+    {
+      "id": "t-res-top1",
+      "gene": "ERBB2",
+      "name": "A different antigen can leave the payload target unchanged",
+      "route": "Payload · topoisomerase I",
+      "drugId": "t-drug-tdxd",
+      "disease": "Metastatic breast cancer",
+      "model": "Plasma genotyping in a series exposed to topoisomerase I inhibitor conjugates and separate biochemical characterization.",
+      "timing": "Progression on an antibody–drug conjugate. This pooled exposure group includes products directed at different antigens.",
+      "observation": "The investigators detected TOP1 mutations in 4/31 exposed patients at progression and 3/420 patients without prior conjugate treatment. Three new mutant proteins were characterized functionally.",
+      "comparison": "The protein assays supported altered topoisomerase function and reduced payload sensitivity. Changing the antibody need not change the payload target.",
+      "limitation": "The cohorts were not randomized. The 4/31 finding is not an incidence estimate specific to trastuzumab deruxtecan or to HER2 selection.",
+      "refs": [
+        "p39745368"
+      ]
+    },
+    {
+      "id": "t-res-kit",
+      "gene": "KIT",
+      "name": "Secondary mutations occupy different parts of KIT",
+      "route": "Target · heterogeneous kinase mutations",
+      "drugId": "t-drug-imatinib",
+      "disease": "Gastrointestinal stromal tumor",
+      "model": "Surgical tumor material with mutation analysis and a separate panel of gastrointestinal stromal tumor models.",
+      "timing": "Acquired imatinib resistance compared with primary resistance or maintained control.",
+      "observation": "Seven of 15 patients with acquired resistance had a secondary mutation. All seven carried an initial KIT exon 11 mutation. Most secondary changes involved exon 17.",
+      "comparison": "Later model studies found distinct susceptibility patterns for secondary ATP-pocket and activation-loop changes. These patterns motivated combinations targeting complementary conformations.",
+      "limitation": "One resected lesion cannot establish the genotype of every metastasis. Parallel activity in cell lines cannot establish a clinical effect of a combination.",
+      "refs": [
+        "p15930355",
+        "p30792533",
+        "p34236401"
+      ]
+    },
+    {
+      "id": "t-res-kit-pair",
+      "gene": "KIT",
+      "name": "Combining inhibitors with complementary coverage",
+      "route": "Combination · target conformations",
+      "drugId": "t-drug-bezuclastinib",
+      "disease": "Gastrointestinal stromal tumor",
+      "model": "Patient-derived xenografts, a phase 1b/2a study of PLX9486 alone or with a kinase inhibitor, and the subsequent PEAK comparison.",
+      "timing": "After prior kinase inhibition. The studies address different phases of clinical development.",
+      "observation": "PLX9486 inhibited KIT signaling in models with resistance to imatinib. The early clinical study examined exposure, tumor DNA and outcomes across nonrandomized groups.",
+      "comparison": "PEAK compared bezuclastinib plus sunitinib with sunitinib. This preserves a shared treatment backbone and allows an estimate of the added intervention.",
+      "limitation": "Neither group-level progression data nor plasma variant trends can resolve drug action in every individual clone. Benefit and toxicity require separate assessment.",
+      "refs": [
+        "p30523507",
+        "p34236401",
+        "c-fda-bezuclastinib"
+      ]
+    },
+    {
+      "id": "t-res-pdgfra",
+      "gene": "PDGFRA",
+      "name": "A sensitive driver can acquire additional pocket changes",
+      "route": "Target · secondary kinase alteration",
+      "drugId": "t-drug-avapritinib",
+      "disease": "Gastrointestinal stromal tumor",
+      "model": "Tumor and plasma samples in a PDGFRA-driven progression series with functional follow-up.",
+      "timing": "After avapritinib or imatinib, depending on the patient.",
+      "observation": "Six of seven patients had secondary substitutions in PDGFRA exons 13–15. Recurrent findings included V658A, N659K, Y676C and G680R.",
+      "comparison": "The primary activation-loop driver and a later kinase-pocket alteration affect different aspects of inhibition.",
+      "limitation": "The series pools two prior exposures. Six of seven cannot be assigned exclusively to avapritinib-treated D842V tumors.",
+      "refs": [
+        "p32972961",
+        "p29093181"
+      ]
+    },
+    {
+      "id": "t-res-flt3-pocket",
+      "gene": "FLT3",
+      "name": "An activation-loop change can undermine type II binding",
+      "route": "Target · conformational selection",
+      "drugId": "t-drug-quizartinib",
+      "disease": "Acute myeloid leukemia",
+      "model": "Selected FLT3 internal tandem duplication-positive leukemia samples and variant-specific enzyme and cellular models.",
+      "timing": "Acquired resistance after quizartinib in an early series of patients with initial benefit.",
+      "observation": "All eight selected cases showed resistance-associated FLT3 substitutions. The gatekeeper Phe691 and activation-loop Asp835 are important sites, with distinct effects across substitutions.",
+      "comparison": "The quizartinib-bound structure contains a displaced DFG segment. Later studies found that substitutions at the same D835 position need not cause equivalent loss of sensitivity.",
+      "limitation": "A selected resistance series cannot supply the probability of resistance among everyone starting treatment.",
+      "refs": [
+        "p22504184",
+        "p25837374",
+        "p26108694",
+        "pdb4XUF"
+      ]
+    },
+    {
+      "id": "t-res-flt3-sampling",
+      "gene": "FLT3",
+      "name": "Who contributed paired mutation data?",
+      "route": "Selection · kinase and alternate routes",
+      "drugId": "t-drug-quizartinib",
+      "disease": "Acute myeloid leukemia",
+      "model": "A Japanese multicenter, single-arm study of relapsed or refractory disease with a FLT3 internal tandem duplication.",
+      "timing": "During or after quizartinib, reported in 2026. Eighteen enrolled, 15 received treatment and seven were evaluable for the mutation analysis.",
+      "observation": "Four of seven evaluable patients had a newly detected mutation, one each in NF1, CSF3R, NRAS and FLT3. Two showed loss of the initial FLT3 duplication.",
+      "comparison": "The FLT3 substitution was D835Y. The other observations motivate evaluation beyond the targeted kinase.",
+      "limitation": "The loss and gain categories should not be presumed mutually exclusive. The mutation denominator differs from the efficacy denominator.",
+      "refs": [
+        "p42584468"
+      ]
+    },
+    {
+      "id": "t-res-flt3-ras",
+      "gene": "FLT3",
+      "name": "RAS activity can return by more than one route",
+      "route": "Bypass · RAS and cell state",
+      "drugId": "t-drug-gilteritinib",
+      "disease": "Acute myeloid leukemia",
+      "model": "Serial sequencing during gilteritinib monotherapy and an independent single-cell study with venetoclax plus gilteritinib.",
+      "timing": "Baseline and progression on single-agent treatment, or longitudinal assessment in the phase 1b combination study.",
+      "observation": "NRAS and KRAS changes appeared during single-agent treatment. The combination study also found a RAS-associated transcriptional program and a shift toward monocytic differentiation.",
+      "comparison": "Cells can acquire a pathway state without a newly detected coding alteration. The combination study used a model to test whether signaling contributed to reduced sensitivity.",
+      "limitation": "A transcriptional score does not prove a RAS mutation. The regimens and measurement platforms differ, and no randomized rescue comparison follows from these studies.",
+      "refs": [
+        "p31088841",
+        "p42224378"
+      ]
+    },
+    {
+      "id": "t-res-alk",
+      "gene": "ALK",
+      "name": "Two substitutions on one kinase domain",
+      "route": "Target · compound mutation",
+      "drugId": "t-drug-lorlatinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Repeat biopsies of ALK-positive tumors with separate functional studies.",
+      "timing": "After sequential ALK inhibitors and resistance to lorlatinib.",
+      "observation": "Seven of 20 resistant samples contained compound ALK mutations. Exome analysis supported sequential accumulation in three cases.",
+      "comparison": "A separate structure of L1196M/G1202R with neladalkib illustrates a specific compound mutant. The source crystal fixes phase by construction.",
+      "limitation": "The crystal does not represent all seven observations. A pair of plasma variant fractions cannot establish that both substitutions occupy one protein.",
+      "refs": [
+        "p29650534",
+        "p39269178",
+        "pdb9GBE"
+      ]
+    },
+    {
+      "id": "t-res-ret",
+      "gene": "RET",
+      "name": "Different substitutions converge on the solvent front",
+      "route": "Target · solvent front",
+      "drugId": "t-drug-selpercatinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Serial circulating tumor DNA and multisite tissue analysis in a KIF5B–RET fusion-positive case, with additional experimental validation.",
+      "timing": "After initial response to selpercatinib. A plasma G810S signal appeared while radiographic response continued.",
+      "observation": "The study found G810R, G810S and G810C in distinct subclones. Several paths therefore converged on Gly810 at the solvent front.",
+      "comparison": "The structure identifies Gly810 beside the ligand. Experimental substitution and convergent clinical evolution strengthen the argument for selection.",
+      "limitation": "Early molecular detection and clinical progression occurred at different times. A single longitudinal case cannot establish a monitoring rule.",
+      "refs": [
+        "p31988000",
+        "p33161056",
+        "pdb7JU6"
+      ]
+    },
+    {
+      "id": "t-res-fgfr",
+      "gene": "FGFR2",
+      "name": "On-target and bypass changes can coexist",
+      "route": "Bypass · receptor and MAP kinase alterations",
+      "drugId": "t-drug-lirafugratinib",
+      "disease": "FGFR2-altered solid tumors",
+      "model": "Circulating tumor DNA from 28 lirafugratinib-treated patients in the ReFocus program, including 16 without prior FGFR inhibitor exposure.",
+      "timing": "During emergence of resistance, reported in 2026. The remaining 12 had prior FGFR inhibitor resistance.",
+      "observation": "Within the 16 previously untreated with FGFR inhibitors, eight showed polyclonal FGFR2 kinase alterations and nine showed receptor or MAP kinase bypass changes.",
+      "comparison": "A separate analysis reported M538 or L618 changes in 11 of 16 acquired-resistance cases. The same denominator size does not establish an identical cohort definition.",
+      "limitation": "The first two categories cannot be disjoint because 8 + 9 exceeds 16. The two publications may overlap and should not be pooled as independent samples.",
+      "refs": [
+        "p41571046",
+        "p41632446"
+      ]
+    },
+    {
+      "id": "t-res-met-escape",
+      "gene": "MET",
+      "name": "A second look at MET exon 14 skipping",
+      "route": "Bypass · parallel receptor or RAS pathway",
+      "drugId": "t-drug-capmatinib",
+      "disease": "Non-small cell lung cancer",
+      "model": "Patients with MET exon 14-altered tumors and tissue or plasma available after resistance to a MET kinase inhibitor.",
+      "timing": "Progression after different MET inhibitors. The linked capmatinib profile is an example of this class.",
+      "observation": "Of 20 evaluable patients, seven had an on-target finding and nine had an off-target finding. One had both, giving 15 with a candidate mechanism.",
+      "comparison": "On-target alterations included kinase substitutions and amplification. Alternate findings included KRAS alterations and gains affecting EGFR or other signaling genes.",
+      "limitation": "This series combines agents and specimen types. It cannot estimate a capmatinib-specific risk or assign causal primacy within a mixed sample.",
+      "refs": [
+        "p32034073",
+        "p35690785"
+      ]
+    }
+  ]
+}

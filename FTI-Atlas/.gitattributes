@@ -1,0 +1,5 @@
+# Keep the standalone edition and its embedded downloads byte-identical after checkout.
+/index.html text eol=lf
+/REFERENCES.md text eol=lf
+output/data/*.csv -text whitespace=cr-at-eol
+output/pdf/*.pdf binary

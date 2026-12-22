@@ -1,0 +1,54 @@
+﻿id,name,context,evidence,limitation,refs,locators,urls
+cb-hdj,HDJ-2 processing,On-treatment pharmacodynamic marker in multiple myeloma and juvenile myelomonocytic leukemia. HDJ-2 is also called DNAJA1.,A shift toward unprocessed protein reports inhibition of a substrate’s maturation. Tipifarnib suppressed HDJ-2 farnesylation in purified myeloma cells. In the pediatric trial 14 of 16 tested showed inhibited HDJ-2 prenylation.,Neither study established a relationship to clinical response or stabilization. A blood measurement may differ from effects in tumor cells.,"c-myeloma
+c-jmml
+b-hdj
+b-shift","Abstract, pharmacodynamic assays. Full paper, Discussion, 23 of 36 with stable disease (DOI 10.1182/blood-2003-08-2764)
+Statistical Analysis, Results and Table III (blood count and organ size). Eligibility prints NCT00070174, which belongs to AAML03P1. The registry identifies AAML0122 as NCT00025038.
+Table 2, DNAJA1 row and historical names HDJ2 and hDJ-2
+Abstract, gel migration of HDJ-2, lamin A and Ras after FTase inhibition","https://pubmed.ncbi.nlm.nih.gov/14726402/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4339233/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2673902/
+https://pubmed.ncbi.nlm.nih.gov/10873082/"
+cb-hras,Tumor HRAS mutation and variant allele frequency,Baseline selection in recurrent or metastatic head and neck squamous cell carcinoma.,The initial study selected tumors with at least 20% variant reads and imposed a conditional serum albumin threshold. AIM-HN used a prespecified high-frequency population for its primary endpoint.,"Sample purity, local copy number and subclones influence variant frequency. Neither report randomized patients by treatment within marker strata. The thyroid cohort illustrates limits on extrapolation.","c-ho
+c-aim
+c-aim-registry
+c-purity
+c-thyroid-registry","Methods, eligibility amendment. Figure 1 and efficacy results, selected and evaluable cohorts. Tables 2–3
+ESMO LBA47, Methods, Results and table, investigator and independent review columns
+AIM-HN participant flow and primary independent review in the high variant allele frequency population
+Abstract, ABSOLUTE estimates of tumor purity, ploidy and subclonality
+Participant flow and primary objective response analysis, cohort 1, thyroid cancer. See exclusions from the analysis set","https://pmc.ncbi.nlm.nih.gov/articles/PMC8189627/
+https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2023_abstracts/LBA47.html.pdf
+https://clinicaltrials.gov/study/NCT03719690?tab=results
+https://pubmed.ncbi.nlm.nih.gov/22544022/
+https://clinicaltrials.gov/study/NCT02383927?tab=results"
+cb-ratio,RASGRP1/APTX expression ratio,Candidate baseline enrichment marker in acute myeloid leukemia. RASGRP1 promotes nucleotide exchange on RAS. APTX encodes the DNA repair protein aprataxin.,In 58 independent relapsed or refractory samples the classifier had 92% negative and 28% positive predictive value. Higher ratios also tracked with remission in a subset treated with tipifarnib and etoposide.,The prospective single-agent study used a ratio of at least 5. Two of 18 evaluable patients achieved remission. The study stopped early. Treatment-specific benefit remains unproven.,"c-ratio
+c-etoposide
+c-ratio-trial
+c-ratio-registry","Abstract, leave-one-out discovery and independent validation samples
+Abstract, randomized dose comparison, correlative subset and separate chemotherapy cohort
+Blood 120, ASH abstract 1508, Objectives and Results, screening and clinical responses
+Eligibility criteria, participant flow, primary complete remission rate and one-year survival description with stopping rule","https://pubmed.ncbi.nlm.nih.gov/18160667/
+https://pubmed.ncbi.nlm.nih.gov/22001391/
+https://doi.org/10.1182/blood.V120.21.1508.1508
+https://clinicaltrials.gov/study/NCT01361464?tab=results"
+cb-rho,RHOA mutation in angioimmunoblastic T-cell lymphoma,Exploratory pretreatment genomic association within a peripheral T-cell lymphoma study.,"Of 43 patients with sufficient baseline tissue for sequencing, 26 had the angioimmunoblastic subtype. RHOA mutations occurred in 9/15 responders and 4/11 nonresponders within that subtype.","These are mutation frequencies conditional on response. Co-occurring mutations, tissue availability and small groups constrain inference. This association does not identify RHOA as the direct drug target.",c-ptcl,"Table 2, efficacy and safety results, mutational analysis and Discussion of CXCL12",https://pmc.ncbi.nlm.nih.gov/articles/PMC11401221/
+cb-cxcl12,CXCL12 genetic variation,A proposed response biomarker in peripheral T-cell lymphoma.,"Early work examined a CXCL12 single-nucleotide polymorphism. With more mature data, the trial authors concluded the marker lacked support for predicting clinical response to tipifarnib.",A biological rationale involving a chemokine can motivate research. It cannot replace validation of an assay in the intended population.,"c-stroma
+c-ptcl","AACR CT191, Figures 1A–B, mouse marrow stromal cultures and plasma CXCL12 in two patients
+Table 2, efficacy and safety results, mutational analysis and Discussion of CXCL12","https://kuraoncology.com/wp-content/uploads/AACR-2919_Gualberto_Tipifarnib_and_its_Clinical_Applications.pdf
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11401221/"
+cb-ras-status,Wild-type KRAS and NRAS,Prespecified primary subgroup in chronic myelomonocytic leukemia.,The conference poster reported 3/21 responses in the wild-type group. Responses also occurred in three of nine patients carrying mutations and one of two without genotype information.,This small nonrandomized comparison lacks the treatment interaction needed to infer predictive value from the subgroup rates.,"c-cmml
+c-prognosis","ESMO poster 1793, primary objective and Best Response (CMML) table
+Abstract and Figure 2, treatment interaction and prognostic effects","https://kuraoncology.com/wp-content/uploads/2021_study_004_ESMO_FINAL.pdf
+https://pubmed.ncbi.nlm.nih.gov/26392104/"
+cb-pi3k,PIK3CA alteration or HRAS overexpression,Entry markers for the combination of tipifarnib and alpelisib in head and neck squamous cell carcinoma.,Models with disrupted PI3K or HRAS signaling showed convergence on mTOR. KURRENT-HN enrolled 42 with PIK3CA alterations and three with HRAS overexpression in the cited report.,HRAS overexpression and HRAS mutation are distinct assays. Responses from a selected dose subgroup cannot validate either marker or isolate the effect of one drug.,"c-pi3k
+c-kurrent","Figures 2–5, feedback signaling, subcellular fractionation, HRAS and RHEB depletion, tumor models
+ESMO 1349P, Methods and Results, adverse event attribution and PIK3CA-altered 1200/250 mg subgroup","https://pmc.ncbi.nlm.nih.gov/articles/PMC10543974/
+https://doi.org/10.1016/j.annonc.2025.08.1981"
+cb-erk,"Phosphorylated ERK, AKT and STAT3",Candidate signaling readouts in lymphoid cancers and multiple myeloma.,"Baseline phosphorylated ERK and RelB were associated with sensitivity and resistance, respectively, in T-cell lines. Treated myeloma marrow showed lower phosphorylated AKT and STAT3 with little change in phosphorylated ERK.",Baseline association and on-treatment change answer different questions. A phosphosite can change with protein abundance or shifts in the cells sampled.,"c-rna
+c-myeloma
+c-phospho","Abstract, T-cell line panel, mutation and protein analyses, 72-hour RNA sequencing
+Abstract, pharmacodynamic assays. Full paper, Discussion, 23 of 36 with stable disease (DOI 10.1182/blood-2003-08-2764)
+Abstract, joint analysis of phosphopeptides and total protein in yeast","https://pubmed.ncbi.nlm.nih.gov/32317694/
+https://pubmed.ncbi.nlm.nih.gov/14726402/
+https://pubmed.ncbi.nlm.nih.gov/21551504/"
