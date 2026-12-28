@@ -1,0 +1,31 @@
+﻿id,cohortId,name,definition,samples,people,profiled,refs
+g-tcga-all,g-tcga,All specimens,Study sample list,276,276,224,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-right,g-tcga,Right colon,PRIMARY_SITE = 1 - right colon,92,92,66,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-left,g-tcga,Left colon,PRIMARY_SITE = 3 - left colon,86,86,74,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-transverse,g-tcga,Transverse colon,PRIMARY_SITE = 2 - transverse colon,18,18,13,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-rectum,g-tcga,Rectum,PRIMARY_SITE = 4 - rectum,75,75,70,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-hyper,g-tcga,Hypermutated,HYPERMUTATED = 1,35,35,35,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-nonhyper,g-tcga,Non-hypermutated,HYPERMUTATED = 0,189,189,189,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-high,g-tcga,MSI-high,MSI_STATUS = MSI-H,38,38,28,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-stable,g-tcga,Microsatellite stable,MSI_STATUS = MSS,193,193,159,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-low,g-tcga,MSI-low,MSI_STATUS = MSI-L,44,44,36,g-tcga-portal | b-p22810696 | g-portal-api
+g-msk-all,g-msk,All specimens,Study sample list,1134,1099,1134,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-left,g-msk,"Left, as coded",PRIMARY_TUMOR_LOCATION = Left,779,760,779,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-right,g-msk,"Right, as coded",PRIMARY_TUMOR_LOCATION = Right,341,326,341,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-rectum,g-msk,Rectum,PRIMARY_SITE = Rectum,261,255,261,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-primary,g-msk,Primary specimen,SAMPLE_TYPE = Primary,601,596,601,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-met,g-msk,Metastatic specimen,SAMPLE_TYPE = Metastasis,533,522,533,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-stable,g-msk,Recorded MSS,MSI_STATUS = MSS,701,677,701,g-msk-portal | g-msk-paper | g-portal-api
+g-msk-msi,g-msk,Recorded MSI,MSI_STATUS = MSI,105,102,105,g-msk-portal | g-msk-paper | g-portal-api
+g-age-all,g-age,All specimens,Study sample list,1516,1516,1513,g-age-portal | g-age-paper | g-portal-api
+g-age-young,g-age,Early onset,AGE_GROUPS = EO,817,817,814,g-age-portal | g-age-paper | g-portal-api
+g-age-older,g-age,Average onset,AGE_GROUPS = AO,698,698,698,g-age-portal | g-age-paper | g-portal-api
+g-age-left,g-age,"Left, as coded",PRIMARY_TUMOR_LOCATION = Left,664,664,663,g-age-portal | g-age-paper | g-portal-api
+g-age-right,g-age,"Right, as coded",PRIMARY_TUMOR_LOCATION = Right,374,374,374,g-age-portal | g-age-paper | g-portal-api
+g-age-rectum,g-age,Rectum,PRIMARY_TUMOR_LOCATION = Rectum,411,411,411,g-age-portal | g-age-paper | g-portal-api
+g-age-mss,g-age,Included in MSS genomic analysis,USED_IN_GENOMIC_MSS_ANALYSIS = 1,1356,1356,1356,g-age-portal | g-age-paper | g-portal-api
+g-age-eo-mss,g-age,Early onset · MSS analysis,AGE_GROUPS = EO and USED_IN_GENOMIC_MSS_ANALYSIS = 1,729,729,729,g-age-portal | g-age-paper | g-portal-api
+g-age-ao-mss,g-age,Average onset · MSS analysis,AGE_GROUPS = AO and USED_IN_GENOMIC_MSS_ANALYSIS = 1,626,626,626,g-age-portal | g-age-paper | g-portal-api
+g-htan-normal,g-htan,Normal,SAMPLE_TYPE = Normal,21,21,21,g-htan-portal | g-htan-paper | g-portal-api
+g-htan-primary,g-htan,Primary,SAMPLE_TYPE = Primary,29,28,28,g-htan-portal | g-htan-paper | g-portal-api
+g-htan-metastasis,g-htan,Metastasis,SAMPLE_TYPE = Metastasis,33,27,32,g-htan-portal | g-htan-paper | g-portal-api

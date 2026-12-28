@@ -1,0 +1,5 @@
+﻿id,name,observation,meaning,applies,cutoffMm,refs
+e-pelvis-direct,Primary tumor,The primary tumor extends beyond the muscular wall into mesorectal fat. Measure from the nearest tumor edge.,A clear layer of mesorectal fat can remain even when the tumor has grown beyond the bowel wall.,True,1,b-p41609770 | c-41609771
+e-pelvis-vein,Tumor in an extramural vein,Abnormal tissue expands a vein outside the bowel muscle. This is extramural venous invasion (EMVI).,Measure the venous extension. Report EMVI separately even if the fascia is clear.,True,1,b-p41609770 | c-41609771
+e-pelvis-irregular,Irregular nodule,An irregular nodule in the mesorectum is suspicious for a deposit or a node with extranodal spread.,The MRI rule includes an irregular nodule. Pathological distinction between deposit and node is a separate task.,True,1,b-p41609770 | c-41609771
+e-pelvis-smooth,Smooth lymph node,A smoothly marginated node is the only structure close to the fascia. The primary and other findings are farther away.,"Under this consensus, a smooth node alone leaves the fascia uninvolved. A node still requires its own assessment for regional spread.",False,1,b-p41609770 | c-41609771

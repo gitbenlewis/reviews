@@ -1,0 +1,36 @@
+﻿id,cohortId,left,right,eligible,leftCount,rightCount,either,both,leftOnly,rightOnly,neither,refs
+g-tcga-coad-rna-maf,g-tcga-coad,rna,maf,461,458,428,459,427,31,1,2,g-tcga-coad | g-api
+g-tcga-coad-rna-copy,g-tcga-coad,rna,copy,461,458,454,460,452,6,2,1,g-tcga-coad | g-api
+g-tcga-coad-rna-meth,g-tcga-coad,rna,meth,461,458,457,460,455,3,2,1,g-tcga-coad | g-api
+g-tcga-coad-rna-protein,g-tcga-coad,rna,protein,461,458,360,459,359,99,1,2,g-tcga-coad | g-api
+g-tcga-coad-maf-copy,g-tcga-coad,maf,copy,461,428,454,460,422,6,32,1,g-tcga-coad | g-api
+g-tcga-coad-maf-meth,g-tcga-coad,maf,meth,461,428,457,460,425,3,32,1,g-tcga-coad | g-api
+g-tcga-coad-maf-protein,g-tcga-coad,maf,protein,461,428,360,452,336,92,24,9,g-tcga-coad | g-api
+g-tcga-coad-copy-meth,g-tcga-coad,copy,meth,461,454,457,460,451,3,6,1,g-tcga-coad | g-api
+g-tcga-coad-copy-protein,g-tcga-coad,copy,protein,461,454,360,458,356,98,4,3,g-tcga-coad | g-api
+g-tcga-coad-meth-protein,g-tcga-coad,meth,protein,461,457,360,458,359,98,1,3,g-tcga-coad | g-api
+g-tcga-read-rna-maf,g-tcga-read,rna,maf,172,167,155,170,152,15,3,2,g-tcga-read | g-api
+g-tcga-read-rna-copy,g-tcga-read,rna,copy,172,167,167,167,167,0,0,5,g-tcga-read | g-api
+g-tcga-read-rna-meth,g-tcga-read,rna,meth,172,167,165,167,165,2,0,5,g-tcga-read | g-api
+g-tcga-read-rna-protein,g-tcga-read,rna,protein,172,167,131,169,129,38,2,3,g-tcga-read | g-api
+g-tcga-read-maf-copy,g-tcga-read,maf,copy,172,155,167,170,152,3,15,2,g-tcga-read | g-api
+g-tcga-read-maf-meth,g-tcga-read,maf,meth,172,155,165,170,150,5,15,2,g-tcga-read | g-api
+g-tcga-read-maf-protein,g-tcga-read,maf,protein,172,155,131,168,118,37,13,4,g-tcga-read | g-api
+g-tcga-read-copy-meth,g-tcga-read,copy,meth,172,167,165,167,165,2,0,5,g-tcga-read | g-api
+g-tcga-read-copy-protein,g-tcga-read,copy,protein,172,167,131,169,129,38,2,3,g-tcga-read | g-api
+g-tcga-read-meth-protein,g-tcga-read,meth,protein,172,165,131,168,128,37,3,4,g-tcga-read | g-api
+g-tcga-seq-copy,g-tcga,seq,copy,276,224,257,269,212,12,45,7,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-seq-rna,g-tcga,seq,rna,276,224,244,263,205,19,39,13,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-seq-array,g-tcga,seq,array,276,224,224,241,207,17,17,35,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-seq-methyl,g-tcga,seq,methyl,276,224,236,241,219,5,17,35,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-copy-rna,g-tcga,copy,rna,276,257,244,274,227,30,17,2,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-copy-array,g-tcga,copy,array,276,257,224,273,208,49,16,3,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-copy-methyl,g-tcga,copy,methyl,276,257,236,274,219,38,17,2,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-rna-array,g-tcga,rna,array,276,244,224,260,208,36,16,16,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-rna-methyl,g-tcga,rna,methyl,276,244,236,266,214,30,22,10,g-tcga-portal | b-p22810696 | g-portal-api
+g-tcga-array-methyl,g-tcga,array,methyl,276,224,236,237,223,1,13,39,g-tcga-portal | b-p22810696 | g-portal-api
+g-msk-seq-copy,g-msk,seq,copy,1134,1134,1134,1134,1134,0,0,0,g-msk-portal | g-msk-paper | g-portal-api
+g-age-seq-copy,g-age,seq,copy,1516,1516,1516,1516,1516,0,0,0,g-age-portal | g-age-paper | g-portal-api
+g-htan-seq-copy,g-htan,seq,copy,83,28,28,28,28,0,0,55,g-htan-portal | g-htan-paper | g-portal-api
+g-htan-seq-rna,g-htan,seq,rna,83,28,81,81,28,0,53,2,g-htan-portal | g-htan-paper | g-portal-api
+g-htan-copy-rna,g-htan,copy,rna,83,28,81,81,28,0,53,2,g-htan-portal | g-htan-paper | g-portal-api

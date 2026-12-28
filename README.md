@@ -56,6 +56,10 @@ Sample three regions of a kidney tumor, trace how the cells evolved and explore 
 
 Explore how salivary gland anatomy, tumor type and molecular tests shape the evidence, with a close look at HRAS-mutant disease.
 
+### [Colorectal cancer](https://gitbenlewis.github.io/reviews/CRC-Atlas/)
+
+Compare two tumors with the same DNA repair defect, trace their origins in the bowel and explore how site, timing and follow-up change the meaning of a response.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)
