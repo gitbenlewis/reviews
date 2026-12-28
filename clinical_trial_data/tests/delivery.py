@@ -6,8 +6,10 @@ import csv
 from datetime import date, timedelta
 import io
 import json
+import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -180,9 +182,27 @@ def verify_release_scope(source, pack, shipped):
         print("Scratch scripts, CSVs and private plans left the HTML and ZIP unchanged.")
 
 
+def verify_exercise_dates(directory):
+    from pandas.api.types import is_integer_dtype
+
+    previous = Path.cwd()
+    try:
+        os.chdir(directory)
+        result = runpy.run_path("examples/exercises/exercise_07.py")
+    finally:
+        os.chdir(previous)
+
+    # pandas 2.2 can overflow when rounding floating-point day offsets with missing values.
+    for column, name in (("TRTSDT", "start"), ("TRTEDT", "stop"), ("DTHDT", "death")):
+        days = result["x"][column]
+        assert is_integer_dtype(days.dtype), f"Exercise 07 lost integer days for {column}"
+        assert result[name].isna().equals(days.isna()), f"Exercise 07 changed missing dates for {column}"
+
+
 def run_examples(archive, rscript):
     with tempfile.TemporaryDirectory() as directory:
         archive.extractall(directory)
+        verify_exercise_dates(directory)
         commands = {"py": [sys.executable, "-B"], "R": [rscript, "--vanilla"]}
         for ext, command in commands.items():
             paths = sorted((Path(directory) / "examples").rglob("*." + ext))
