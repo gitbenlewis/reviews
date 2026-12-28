@@ -1,0 +1,345 @@
+{
+  "sources": [
+    {
+      "id": "m-rights",
+      "author": "RCSB Protein Data Bank",
+      "year": "2026",
+      "title": "RCSB PDB usage policies",
+      "kind": "Data terms",
+      "url": "https://www.rcsb.org/pages/usage-policy",
+      "locator": "wwPDB archive policy. Coordinate entries are CC0. Original depositions and associated papers credited. Retrieved 28 December 2026."
+    },
+    {
+      "id": "m-coords-1lm8",
+      "author": "Worldwide Protein Data Bank",
+      "year": "2002",
+      "title": "1LM8 · Atomic coordinates and assembly records",
+      "kind": "Experimental coordinates",
+      "url": "https://files.rcsb.org/download/1LM8.pdb",
+      "locator": "PDB format, original atom coordinates, CONECT, DBREF, SEQADV and REMARK 2, 350, 465 and 470. Retrieved 28 December 2026."
+    },
+    {
+      "id": "m-coords-7w80",
+      "author": "Worldwide Protein Data Bank",
+      "year": "2022",
+      "title": "7W80 · Atomic coordinates and assembly records",
+      "kind": "Experimental coordinates",
+      "url": "https://files.rcsb.org/download/7W80.pdb",
+      "locator": "PDB format, original atom coordinates, CONECT, DBREF, SEQADV and REMARK 2, 350, 465 and 470. Retrieved 28 December 2026."
+    }
+  ],
+  "structures": [
+    {
+      "id": "m-1lm8",
+      "pdb": "1LM8",
+      "gene": "VHL",
+      "chain": "V",
+      "name": "VHL recognizes hydroxylated HIF-1α",
+      "species": "Human",
+      "method": "X-ray diffraction",
+      "resolution": 1.85,
+      "assembly": "Biological assembly 1 · identity operator",
+      "drug": "",
+      "component": "HYP",
+      "componentChain": "H",
+      "componentNumber": 564,
+      "componentAtoms": 8,
+      "target": "HIF-1α hydroxyproline 564",
+      "defaultPosition": 98,
+      "highlights": [
+        98,
+        111,
+        115,
+        88,
+        117,
+        167,
+        60,
+        54
+      ],
+      "overview": "A short HIF-1α peptide supplies the modified proline. Follow its side-chain oxygen OD1 toward VHL Ser111 or His115. The closest atom to Tyr98 on this residue is the backbone oxygen O. Elongins B and C are also visible.",
+      "limitation": "Distances use only the eight modeled heavy atoms of HYP 564 on the peptide side. Other peptide residues also touch VHL. The structure lacks the full ubiquitin ligase and the remainder of HIF-1α.",
+      "url": "https://files.rcsb.org/download/1LM8.pdb",
+      "sha256": "a5484f183e140ea9b2227874ca24dec24ecb3e99ddeaf052bd11984b87df7039",
+      "retrieved": "2026-12-28",
+      "license": "CC0 1.0",
+      "refs": [
+        "b-pdb-1lm8",
+        "b-p12004076",
+        "m-coords-1lm8",
+        "m-rights"
+      ]
+    },
+    {
+      "id": "m-7w80",
+      "pdb": "7W80",
+      "gene": "EPAS1",
+      "chain": "B",
+      "name": "Belzutifan inside HIF-2α",
+      "species": "Mouse",
+      "method": "X-ray diffraction",
+      "resolution": 2.75,
+      "assembly": "Biological assembly 1 · identity operator",
+      "drug": "Belzutifan",
+      "component": "72Q",
+      "componentChain": "B",
+      "componentNumber": 401,
+      "componentAtoms": 26,
+      "target": "Belzutifan",
+      "defaultPosition": 252,
+      "highlights": [
+        252,
+        293,
+        248,
+        323,
+        324,
+        337,
+        34,
+        80
+      ],
+      "overview": "The inhibitor sits in an internal pocket of the HIF-2α PAS-B domain. Structural and functional work implicates Met252 in changing the interaction with ARNT, the partner in the transcription factor. A drug-bound pair can still be captured in a crystal.",
+      "limitation": "The constructs are fragments of mouse proteins with initiating methionines at A81 and B2. Use deposited numbering. The model contains no human variant and gives no dose, affinity or predicted response.",
+      "url": "https://files.rcsb.org/download/7W80.pdb",
+      "sha256": "f6d6c9473f5ea9e37d9e0cca338b2bc47b600cb720c1bfc0af665219fb681285",
+      "retrieved": "2026-12-28",
+      "license": "CC0 1.0",
+      "refs": [
+        "b-pdb-7w80",
+        "b-p36167425",
+        "m-coords-7w80",
+        "m-rights"
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "m-1lm8-v",
+      "pdb": "1LM8",
+      "chain": "V",
+      "name": "VHL",
+      "accession": "P40337",
+      "start": 54,
+      "end": 213,
+      "refs": [
+        "b-pdb-1lm8",
+        "b-p12004076",
+        "m-coords-1lm8"
+      ]
+    },
+    {
+      "id": "m-1lm8-h",
+      "pdb": "1LM8",
+      "chain": "H",
+      "name": "HIF-1α peptide",
+      "accession": "Q16665",
+      "start": 556,
+      "end": 575,
+      "refs": [
+        "b-pdb-1lm8",
+        "b-p12004076",
+        "m-coords-1lm8"
+      ]
+    },
+    {
+      "id": "m-1lm8-c",
+      "pdb": "1LM8",
+      "chain": "C",
+      "name": "Elongin C",
+      "accession": "Q15369",
+      "start": 17,
+      "end": 112,
+      "refs": [
+        "b-pdb-1lm8",
+        "b-p12004076",
+        "m-coords-1lm8"
+      ]
+    },
+    {
+      "id": "m-1lm8-b",
+      "pdb": "1LM8",
+      "chain": "B",
+      "name": "Elongin B",
+      "accession": "Q15370",
+      "start": 1,
+      "end": 118,
+      "refs": [
+        "b-pdb-1lm8",
+        "b-p12004076",
+        "m-coords-1lm8"
+      ]
+    },
+    {
+      "id": "m-7w80-b",
+      "pdb": "7W80",
+      "chain": "B",
+      "name": "HIF-2α",
+      "accession": "P97481",
+      "start": 2,
+      "end": 361,
+      "refs": [
+        "b-pdb-7w80",
+        "b-p36167425",
+        "m-coords-7w80"
+      ]
+    },
+    {
+      "id": "m-7w80-a",
+      "pdb": "7W80",
+      "chain": "A",
+      "name": "ARNT",
+      "accession": "P53762",
+      "start": 81,
+      "end": 464,
+      "refs": [
+        "b-pdb-7w80",
+        "b-p36167425",
+        "m-coords-7w80"
+      ]
+    }
+  ],
+  "oxygen": [
+    {
+      "id": "m-oxygen-110",
+      "oxygen": "Available",
+      "vhl": "Functional",
+      "inhibition": "Off",
+      "hydroxylation": true,
+      "turnover": true,
+      "stabilized": false,
+      "hif1Active": false,
+      "hif2Active": false,
+      "explanation": "Oxygen permits proline hydroxylation and pVHL recognizes the marked protein. Both α subunits turn over. Little HIF-2 signal remains for an assembly inhibitor to suppress.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-111",
+      "oxygen": "Available",
+      "vhl": "Functional",
+      "inhibition": "On",
+      "hydroxylation": true,
+      "turnover": true,
+      "stabilized": false,
+      "hif1Active": false,
+      "hif2Active": false,
+      "explanation": "Oxygen permits proline hydroxylation and pVHL recognizes the marked protein. Both α subunits turn over. Little HIF-2 signal remains for an assembly inhibitor to suppress.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-100",
+      "oxygen": "Available",
+      "vhl": "Absent",
+      "inhibition": "Off",
+      "hydroxylation": true,
+      "turnover": false,
+      "stabilized": true,
+      "hif1Active": true,
+      "hif2Active": true,
+      "explanation": "Marking can proceed, but the substrate receptor is missing. Hydroxylated protein can accumulate in spite of abundant oxygen. Both modeled α subunits can pair with ARNT. Their target programs can differ.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-101",
+      "oxygen": "Available",
+      "vhl": "Absent",
+      "inhibition": "On",
+      "hydroxylation": true,
+      "turnover": false,
+      "stabilized": true,
+      "hif1Active": true,
+      "hif2Active": false,
+      "explanation": "Marking can proceed, but the substrate receptor is missing. Hydroxylated protein can accumulate in spite of abundant oxygen. HIF-2α remains available, but its productive pairing with ARNT is blocked in this model. HIF-1α can still pair.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-010",
+      "oxygen": "Low",
+      "vhl": "Functional",
+      "inhibition": "Off",
+      "hydroxylation": false,
+      "turnover": false,
+      "stabilized": true,
+      "hif1Active": true,
+      "hif2Active": true,
+      "explanation": "The oxygen-dependent mark is limiting. Without the mark, even functional pVHL has little substrate to recognize. Both modeled α subunits can pair with ARNT. Their target programs can differ.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-011",
+      "oxygen": "Low",
+      "vhl": "Functional",
+      "inhibition": "On",
+      "hydroxylation": false,
+      "turnover": false,
+      "stabilized": true,
+      "hif1Active": true,
+      "hif2Active": false,
+      "explanation": "The oxygen-dependent mark is limiting. Without the mark, even functional pVHL has little substrate to recognize. HIF-2α remains available, but its productive pairing with ARNT is blocked in this model. HIF-1α can still pair.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-000",
+      "oxygen": "Low",
+      "vhl": "Absent",
+      "inhibition": "Off",
+      "hydroxylation": false,
+      "turnover": false,
+      "stabilized": true,
+      "hif1Active": true,
+      "hif2Active": true,
+      "explanation": "Both oxygen-dependent marking and pVHL recognition are impaired. Restoring oxygen alone would leave recognition defective. Both modeled α subunits can pair with ARNT. Their target programs can differ.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "m-oxygen-001",
+      "oxygen": "Low",
+      "vhl": "Absent",
+      "inhibition": "On",
+      "hydroxylation": false,
+      "turnover": false,
+      "stabilized": true,
+      "hif1Active": true,
+      "hif2Active": false,
+      "explanation": "Both oxygen-dependent marking and pVHL recognition are impaired. Restoring oxygen alone would leave recognition defective. HIF-2α remains available, but its productive pairing with ARNT is blocked in this model. HIF-1α can still pair.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    }
+  ]
+}

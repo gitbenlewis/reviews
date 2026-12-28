@@ -48,6 +48,10 @@ Follow a pancreatic tumor from a duct lesion to a biopsy, a genomic result and a
 
 Follow a lung biopsy from the airway to the sequencing lab, then compare trial populations and trace resistance across sites.
 
+### [Renal cell carcinoma](https://gitbenlewis.github.io/reviews/RCC-Atlas/)
+
+Sample three regions of a kidney tumor, trace how the cells evolved and explore why tumor type and prior treatment matter when reading a clinical trial.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

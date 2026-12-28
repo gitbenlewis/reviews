@@ -1,0 +1,1945 @@
+{
+  "sources": [
+    {
+      "id": "e-p39774619",
+      "author": "Fernández-Sanromán Á et al.",
+      "year": "2025",
+      "title": "Tracking Nongenetic Evolution from Primary to Metastatic ccRCC: TRACERx Renal",
+      "kind": "Research article",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39774619/",
+      "locator": "Abstract and Significance. Joint analysis of DNA, RNA and evolutionary trees in 243 samples from 79 participants."
+    },
+    {
+      "id": "e-p42566529",
+      "author": "Ge Q et al.",
+      "year": "2026",
+      "title": "APOE+ macrophages and POSTN+CAFs form immune-exclusion niche driving immunotherapy resistance in clear-cell renal carcinoma",
+      "kind": "Research article",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42566529/",
+      "locator": "Abstract. Spatial associations of macrophages and fibroblasts with T-cell exclusion. Experimental perturbation in models."
+    },
+    {
+      "id": "e-p42164383",
+      "author": "Hu Z, Wang F and Lin Y",
+      "year": "2026",
+      "title": "Spatial multi-omics reveals a cancer-associated fibroblast-T cell niche sustaining tissue-resident immunity in clear-cell renal cell carcinoma",
+      "kind": "Research article",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42164383/",
+      "locator": "Abstract, Results and Conclusions. Spatial and computational evidence for an inflammatory fibroblast and resident CD4 T-cell neighborhood."
+    },
+    {
+      "id": "e-p26392104",
+      "author": "Ballman KV",
+      "year": "2015",
+      "title": "Biomarker: Predictive or Prognostic?",
+      "kind": "Statistical commentary",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26392104/",
+      "locator": "Abstract. Biomarker status and treatment-by-biomarker interaction across treatment groups."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 17,
+      "title": "Four ways to measure the same tumor",
+      "question": "Why can a VHL alteration, a lost copy of 3p and a high RNA signal tell different stories?",
+      "takeaway": "Start with the material assayed. A variant call, chromosome loss, transcript abundance and protein abundance measure different properties.",
+      "sections": [
+        {
+          "title": "Read the specimen label first",
+          "text": "Imagine a report that lists loss of one copy of chromosome arm 3p, a sequence change in VHL and abundant RNA from a hypoxia response gene. The first measurement concerns DNA dosage across a segment. The second names an altered sequence in a sample. The third counts transcripts produced by cells in the piece of tissue. To argue that the two DNA events disabled both VHL copies, ask whether the variant disrupts function and whether it lies on the retained copy in the same cells. A bulk RNA signal alone cannot answer either question.",
+          "refs": [
+            "b-p29656891",
+            "b-p11292862",
+            "g-ricketts"
+          ]
+        },
+        {
+          "title": "Follow the denominator from project to paper",
+          "text": "The Genomic Data Commons (GDC) listed 537 cases in its kidney clear cell project at this review. A published analysis across three kidney cancer projects reviewed histology and classified 488 tumors as clear cell. The study’s supplementary table marks 463 of those tumors for inclusion in the mutation annotation file (MAF). These counts describe three different selections. Start the calculation in the publication table. Subtracting 488 from 537 would assume that membership and classification stayed the same between releases.",
+          "refs": [
+            "g-kirc-source",
+            "g-status",
+            "g-ricketts",
+            "g-s1"
+          ]
+        },
+        {
+          "title": "Rebuild one conditional frequency",
+          "text": "Within the 463 clear cell MAF inclusions, 255 tumors have a listed VHL event, or 55.1%. Requiring inclusion for copy number and messenger RNA as well leaves 457 tumors, 254 with a VHL entry, or 55.6%. One listed event and five unlisted entries dropped out. Nothing changed inside the tumors. A blank gene field among included tumors means the table lists no event. The file flag cannot establish adequate sequencing depth at a specific base, and excluded tumors cannot supply negative results.",
+          "refs": [
+            "g-s1",
+            "g-ricketts"
+          ]
+        },
+        {
+          "title": "Change the question before changing the assay",
+          "text": "The Clinical Proteomic Tumor Analysis Consortium (CPTAC) compared clear cell cancer with adjacent kidney. For HK2, which encodes hexokinase 2, the published tumor-to-adjacent log₂ changes are 4.68 for RNA and 2.17 for protein. A log₂ change of one represents a doubling on that assay’s scale. Both values point upward. Subtracting these numbers would not measure a rate of translation. Protein production and degradation, assay sensitivity and the cell populations in each specimen all stand between a transcript measurement and a protein measurement.",
+          "refs": [
+            "g-clark",
+            "g-s4"
+          ]
+        },
+        {
+          "title": "Turn the data matrix around",
+          "text": "For one gene, rank specimens by RNA and again by protein. Spearman’s correlation measures how well the two rankings agree. The median of those correlations across 7,026 genes was 0.43 in tumors and 0.34 in adjacent kidney. Now hold one specimen fixed and rank genes within it. The paper reports median sample-wise correlations of 0.44 in tumors and 0.52 in adjacent tissue. The ordering reverses because the unit being ranked changed. The first calculation uses the gene rows in Table S4. The second comes from Figure 3.",
+          "refs": [
+            "g-clark",
+            "g-s4"
+          ]
+        },
+        {
+          "title": "Account for what survived measurement",
+          "text": "The gene-wise comparison uses 103 clear cell tumors and 72 adjacent tissues with matching measurements. The article’s Results mention 7,027 pairs. The Methods and the named rows of Table S4 give 7,026, the set used here. Among 79 oxidative phosphorylation genes the median tumor correlation is 0.15. Across 22 glycolysis genes it is 0.63. These are summaries of selected, sometimes overlapping gene lists. A median describes neither a particular gene nor an individual tumor’s dependence on a pathway.",
+          "refs": [
+            "g-s4",
+            "g-clark"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Why does the clear cell VHL fraction move from 255/463 to 254/457?",
+          "choices": [
+            "The assay found six new VHL variants",
+            "The second selection requires two additional data types",
+            "Six tumors changed histology"
+          ],
+          "correct": 1,
+          "explanation": "Requiring copy number and messenger RNA removes six records, one of which carried a listed VHL event. The selection rule changes both sides of the fraction.",
+          "refs": [
+            "g-s1"
+          ]
+        },
+        {
+          "question": "What is ranked for one gene’s RNA–protein correlation in the tumor set?",
+          "choices": [
+            "Specimens, once by each measurement",
+            "Genes inside a single tumor",
+            "The sizes of the two tissue groups"
+          ],
+          "correct": 0,
+          "explanation": "Each tumor contributes a pair for that gene. Ranking genes within one tumor instead gives a sample-wise statistic.",
+          "refs": [
+            "g-s4",
+            "g-clark"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Which changes do two regions share?",
+      "question": "If every cell in the first core shares an alteration, how far does that observation travel?",
+      "takeaway": "A local observation can look universal. Compare regions, mark failed tests and keep the person, the tumor and the sample distinct.",
+      "sections": [
+        {
+          "title": "Count the levels of sampling",
+          "text": "The primary TRACERx Renal study sampled 1,206 regions from 106 primary tumors in 101 people. Taking another core adds information within a tumor. Sampling another mass from the same kidney adds a tumor but can leave the patient count unchanged. Regions from the same mass share ancestry, exposure and tissue handling. Treating all 1,206 as unrelated people would give disproportionate influence to heavily sampled tumors and exaggerate the amount of independent evidence.",
+          "refs": [
+            "g-primary"
+          ]
+        },
+        {
+          "title": "Read a proposed family tree",
+          "text": "A clone is a population of cells with a shared ancestor. A phylogeny is a hypothesis about how such populations are related. A trunk event precedes the divergence of the represented branches. A later event may be widespread in one branch and absent elsewhere. In a clear cell cancer, broad 3p loss may have occurred early. A separate whole-genome study used mutation counts to estimate that timing. The inferred dates come from a model. Nobody had obtained serial childhood biopsies of these adult tumors.",
+          "refs": [
+            "g-primary",
+            "b-p29656891",
+            "b-p25837535"
+          ]
+        },
+        {
+          "title": "Keep an unknown cell in the matrix",
+          "text": "In the fictional lab, A and B share 3p loss and a VHL alteration. A valid test for a particular PBRM1 change is negative in A and positive in B. C has no usable result at that site. There is evidence of regional variation already. Calling the change exclusive to B goes a step too far. C could carry it too. A negative observation in A also depends on detection sensitivity, the amount of tumor in the core and whether the relevant clone was sampled.",
+          "refs": [
+            "g-primary",
+            "b-p25837535"
+          ]
+        },
+        {
+          "title": "Ask which event the figure counts",
+          "text": "TRACERx counted VHL mutations in 77 of 106 primary tumors. A broader clonal pathway definition included 17 more tumors with VHL methylation and one with a TCEB1 alteration, bringing the total to 95 of 106. Methylation can change expression without altering the underlying sequence. TCEB1, now called ELOC, encodes another member of the protein complex. Adding 77 to 95 would double count the mutation group. Neither definition gives the prevalence of an inherited VHL syndrome.",
+          "refs": [
+            "g-primary",
+            "b-pdq",
+            "b-seq-eloc"
+          ]
+        },
+        {
+          "title": "Interpret a two-core experiment",
+          "text": "The investigators repeatedly paired biopsies from masses they had already sampled. A pair can miss a driver entirely or make a regional event look clonal, meaning present throughout the cancer. In 11 of 15 small masses in Figure 6D, the averages per tumor were at most one missed and at most one falsely clonal driver. This is a property of the sampled tumors, available pairs and chosen event list. It cannot guarantee a particular level of accuracy for two future cores.",
+          "refs": [
+            "g-primary"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "A is positive and B is negative for a validated event. C failed. What is the strongest conclusion?",
+          "choices": [
+            "The event occurs only in A",
+            "C is negative",
+            "A and B differ, and C remains unresolved"
+          ],
+          "correct": 2,
+          "explanation": "The valid A and B observations establish a difference at the sensitivity of those tests. Failure in C cannot establish absence or exclusivity.",
+          "refs": [
+            "g-primary",
+            "b-p25837535"
+          ]
+        },
+        {
+          "question": "Why does the same figure support 77/106 and 95/106?",
+          "choices": [
+            "The second count includes methylation and an event in a partner gene",
+            "A second group of people enrolled",
+            "The larger count uses regions as its denominator"
+          ],
+          "correct": 0,
+          "explanation": "The tumor denominator is unchanged. The 95 include the 77 VHL mutation calls and 18 additional tumors under a broader pathway definition.",
+          "refs": [
+            "g-primary"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Which cells reached another site?",
+      "question": "Does finding a new alteration after progression prove that treatment created it?",
+      "takeaway": "Separate ancestry, the selection of a branch and the effect of an exposure. A pair of biopsies rarely identifies all three.",
+      "sections": [
+        {
+          "title": "Compare the right samples",
+          "text": "A kidney tumor can contain several related branches. A distant deposit may descend from just one of them. In a companion TRACERx analysis, 38 people contributed 463 primary regions and 169 additional regions in 56 matched comparisons. The study included venous tumor thrombus, lymph nodes and distant sites. A thrombus is growth within a vessel and can represent local extension. Counting all 169 samples as distant metastases would misclassify the anatomy. Adding the 38 people to the primary series would count some participants twice.",
+          "refs": [
+            "g-spread",
+            "g-primary",
+            "c-eau-stage"
+          ]
+        },
+        {
+          "title": "Ask which branch contributed descendants",
+          "text": "Suppose a primary contains two detectable branches. If a lung deposit shares the distinguishing events of one, the tree supports a closer relationship to that branch. The other branch might have left descendants elsewhere or below the detection limit. In the study, the investigators asked which alterations appeared more often in clones that contributed to sampled spread. They compared clones within each series, then combined statistical evidence across TRACERx, HUC and MSK. That approach keeps the differently sampled study populations distinct.",
+          "refs": [
+            "g-spread"
+          ]
+        },
+        {
+          "title": "Check what survives many tests",
+          "text": "Loss at chromosome 9p21.3 was enriched in selected clones in Figure 2C. The authors reported a combined P value of 0.0026 and an adjusted value below 0.1. The corresponding analysis for 14q31.1 gave 0.0275 before adjustment and 0.303 afterward. When many features have a chance to look unusual, the correction matters. These group associations do not show that a particular lesion will spread, specify when it will happen or establish which treatment changes that risk.",
+          "refs": [
+            "g-spread"
+          ]
+        },
+        {
+          "title": "Read the RNA on the tree",
+          "text": "A later TRACERx analysis combined genome and transcript measurements from 243 samples in 79 participants. Distinct branches could converge on similar patterns of proliferation or metabolism. Some differences in expression within a tumor could not be attributed to the measured genetic changes. Local cell mixtures and states add information to the branch diagram. A change in the number of immune cells, for example, can alter the measured RNA profile even if the cancer cells have acquired no new coding event.",
+          "refs": [
+            "e-p39774619",
+            "g-clark"
+          ]
+        },
+        {
+          "title": "Interrogate a resistance claim",
+          "text": "In a study of the investigational HIF-2 inhibitor PT2385, serial tissue and tests of protein assembly linked a HIF-2α G323E substitution to impaired drug action. Evidence that a change alters the protein’s response to that compound strengthens a mechanistic explanation. A variant first seen at progression might still have existed in a rare cell before treatment. Sampling different sites at two times makes that distinction harder. This report provides no population frequency of resistance to belzutifan and no validated rule for choosing a subsequent therapy.",
+          "refs": [
+            "b-p31727677",
+            "c-43223352"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Which result retained evidence of enrichment after the paper’s multiple-testing adjustment?",
+          "choices": [
+            "Both losses equally",
+            "Loss at 9p21.3",
+            "Only loss at 14q31.1"
+          ],
+          "correct": 1,
+          "explanation": "Figure 2C reports an adjusted value below 0.1 for 9p21.3. The 14q31.1 value increased to 0.303 after correction.",
+          "refs": [
+            "g-spread"
+          ]
+        },
+        {
+          "question": "A change appears in a progressing lung deposit but was absent from a pretreatment kidney core. What remains possible?",
+          "choices": [
+            "The change must have arisen on treatment",
+            "Every kidney region lacked the change",
+            "An unsampled branch already carried the change"
+          ],
+          "correct": 2,
+          "explanation": "Both the sampling site and the time changed. The two observations cannot date the first occurrence of the event.",
+          "refs": [
+            "g-spread",
+            "b-p31727677"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Who is next to the tumor cells?",
+      "question": "What can a map of vessels, immune cells and tumor nests add to a bulk RNA measurement?",
+      "takeaway": "A signal can change when cell proportions change, when cells move or when individual cells change what they express. Spatial data help distinguish these questions.",
+      "sections": [
+        {
+          "title": "Two pieces of tissue with one average",
+          "text": "Imagine a marker confined to immune cells. In one field those cells sit among tumor nests. In another, the same number line the outer rim. Homogenizing either piece may yield the same RNA total. A spatial assay retains information about where the signal came from. Even then, a measured spot or region may include several cell types. A nearby macrophage and lymphocyte may contribute to the same reading without the marker being produced by both.",
+          "refs": [
+            "g-hasanov",
+            "e-p42566529"
+          ]
+        },
+        {
+          "title": "Separate the vessels from the signal that recruits them",
+          "text": "Clear cell cancers can activate hypoxia-responsive genes in oxygenated tissue after loss of functional VHL. A vascular growth signal from cancer cells and a gene expressed by endothelial cells lining a vessel answer different questions. A sample with a large vascular fraction can have more endothelial RNA with no change in transcription per endothelial cell. In the lab, hold the cell profiles constant and change only the fractions. The synthetic readout moves even though the individual profiles stay fixed.",
+          "refs": [
+            "b-p11292862",
+            "g-clark",
+            "g-hasanov"
+          ]
+        },
+        {
+          "title": "Follow selection into the operating room",
+          "text": "In a 2026 report of sunitinib before surgery for metastatic clear cell disease, 50 people received treatment. Of these, 41 underwent surgery and 46 were evaluable for efficacy. These groups answer separate questions. Tissue from 23 surgical participants underwent spatial profiling. Within those 23, the best imaging responses during treatment included 11 complete or partial responses and 12 instances of stable disease. Across the wider efficacy population, 17 of 46 responded. The smaller group was selected for tissue availability.",
+          "refs": [
+            "g-hasanov"
+          ]
+        },
+        {
+          "title": "Put the biopsy on the treatment clock",
+          "text": "The profiled specimens came from surgery during the second cycle of sunitinib. Early progression or toxicity could prevent a person from contributing tissue. A vascular or immune difference at surgery might have been present at baseline, might reflect adaptation to therapy or might track who remained well enough to undergo the operation. Predicting treatment benefit before exposure requires baseline measurements, a defined outcome and a suitable comparison of treatment effects. These on-treatment observations generate hypotheses for that work.",
+          "refs": [
+            "g-hasanov"
+          ]
+        },
+        {
+          "title": "Distinguish two stromal neighborhoods",
+          "text": "Fibroblasts help build the tissue framework around tumor cells. Ge and colleagues described POSTN-expressing fibroblasts near APOE-expressing macrophages and exclusion of CD8 T cells. Perturbations in experimental models supported a mechanism. Hu and colleagues described a different neighborhood, with inflammatory fibroblasts near resident CD4 T cells at the tumor boundary. Cell identities, physical location and study methods differ. A count of all fibroblasts would erase these distinctions. Neither study establishes a clinical threshold for selecting immune therapy.",
+          "refs": [
+            "e-p42566529",
+            "e-p42164383"
+          ]
+        },
+        {
+          "title": "Design a better comparison on paper",
+          "text": "Start with the intended use. A marker associated with survival regardless of therapy may be prognostic. A predictive marker identifies a difference in the effect of one treatment relative to another. To examine the second claim, preserve randomization, specify when and where tissue was obtained and compare treatment effects across prespecified marker groups. Report how many randomized participants lacked usable tissue. A favorable outcome among marker-positive treated people alone cannot separate prognosis from a difference in drug benefit.",
+          "refs": [
+            "e-p26392104",
+            "c-40750932",
+            "g-hasanov"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Why might two samples with equal immune-cell RNA have very different tissue maps?",
+          "choices": [
+            "The same cells can occupy the rim or the tumor interior",
+            "Bulk RNA always identifies each cell’s coordinates",
+            "Equal RNA requires identical contact between cell types"
+          ],
+          "correct": 0,
+          "explanation": "Mixing tissue can preserve abundance while erasing position. Spatial measurements retain some location information at their assay resolution.",
+          "refs": [
+            "g-hasanov",
+            "e-p42566529"
+          ]
+        },
+        {
+          "question": "Which comparison describes the spatially profiled group in the sunitinib study?",
+          "choices": [
+            "17 of 50 before treatment",
+            "11 of 23 with response, using tissue collected during treatment",
+            "41 of 46 with complete response"
+          ],
+          "correct": 1,
+          "explanation": "The surgical tissue subset included 23 participants. The larger 46-person efficacy set had 17 responses. Tissue obtained during cycle two cannot directly demonstrate a pretreatment selection test.",
+          "refs": [
+            "g-hasanov"
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "e-small",
+      "name": "A small mass and a reassuring-looking core",
+      "question": "Has a benign diagnosis been established?",
+      "stages": [
+        {
+          "time": "Incidental imaging",
+          "observation": "An ultrasound for gallstones shows a 2.6 cm left cortical mass. There is no visible blood in the urine.",
+          "interpretation": "The finding describes a location and a size. Symptoms cannot classify a solid renal mass."
+        },
+        {
+          "time": "Dedicated imaging",
+          "observation": "Contrast imaging confirms an enhancing mass confined to the kidney. There is no visible macroscopic fat or evidence of spread.",
+          "interpretation": "If malignant, its clinical extent fits cT1a. Enhancement alone cannot distinguish a benign oncocytoma from every RCC."
+        },
+        {
+          "time": "First biopsy",
+          "observation": "The report describes normal tubules and glomeruli. The pathologist cannot identify tissue from the mass.",
+          "interpretation": "The core proves that the needle reached renal tissue. The sample is nondiagnostic for the target."
+        },
+        {
+          "time": "Later scan",
+          "observation": "The diameter on a comparable scan is still 2.6 cm. Kidney function is reduced and stable.",
+          "interpretation": "The observed period of stability and kidney function inform a conversation about surveillance, repeat sampling and local treatment. Neither observation establishes histology."
+        }
+      ],
+      "conclusion": "Keep the lesion on the unresolved list. A diagnostic result would need to explain the imaging target.",
+      "limitation": "No growth over one interval cannot establish a permanently indolent course. Observational surveillance cohorts involve selection.",
+      "refs": [
+        "b-eau-dx",
+        "b-p26901507",
+        "c-eau-stage",
+        "c-eau-treatment",
+        "c-40262276"
+      ]
+    },
+    {
+      "id": "e-high",
+      "name": "A small primary with an unexpected vein finding",
+      "question": "How does a microscopic finding alter the postoperative evidence question?",
+      "stages": [
+        {
+          "time": "Before surgery",
+          "observation": "A 5 cm mass appears confined to the kidney. The scans show no nodal or distant disease.",
+          "interpretation": "The imaging description fits cT1b N0 M0. A clinical stage can change when more tissue is examined."
+        },
+        {
+          "time": "Resection",
+          "observation": "A clear cell carcinoma extends into a segmental branch of the renal vein. Margins and sampled nodes are negative.",
+          "interpretation": "Venous extension supports pT3a despite the diameter. With N0 M0 the anatomic stage group is III."
+        },
+        {
+          "time": "Pathology review",
+          "observation": "The report documents grade 3 and tumor necrosis. The mass measures 5 cm.",
+          "interpretation": "In the 2003 Leibovich model, pT3a contributes 4, grade 3 adds 1 and necrosis adds 1. Size below 10 cm and negative nodes add zero. Six points fall in the high group."
+        },
+        {
+          "time": "Evidence meeting",
+          "observation": "A reader calls this the high-risk arm of KEYNOTE-564.",
+          "interpretation": "The trial called pT3 N0 M0 intermediate-high risk. Trial categories and model groups use different definitions. Study arms refer to the treatments assigned."
+        }
+      ],
+      "conclusion": "Record the stage, score and eligibility category on separate lines. The two postoperative trials used different control groups.",
+      "limitation": "The historical model estimates prognosis. Its score cannot determine an individual treatment effect or settle all protocol exclusions.",
+      "refs": [
+        "c-eau-stage",
+        "c-eau-risk",
+        "c-12655523",
+        "c-kn564-reg",
+        "c-34407342",
+        "c-42384869"
+      ]
+    },
+    {
+      "id": "e-m1",
+      "name": "A lung deposit removed at month eighteen",
+      "question": "Does a clean scan after metastasectomy return the original disease to M0?",
+      "stages": [
+        {
+          "time": "Nephrectomy",
+          "observation": "A clear cell primary is resected with negative margins. Staging shows no distant lesion.",
+          "interpretation": "M0 describes the evaluation at that point. It cannot rule out a later recurrence."
+        },
+        {
+          "time": "Month 18",
+          "observation": "A solitary lung nodule is removed completely. Histology confirms metastatic clear cell RCC.",
+          "interpretation": "The tissue establishes distant spread. Removing a metastasis is called metastasectomy."
+        },
+        {
+          "time": "Restaging",
+          "observation": "No residual disease is visible. The patient has had no systemic therapy.",
+          "interpretation": "M1 NED means metastatic disease has occurred and there is currently no evidence of disease. That history persists after complete resection."
+        },
+        {
+          "time": "Compare protocols",
+          "observation": "The interval from nephrectomy to complete removal of the lung deposit is eighteen months.",
+          "interpretation": "This exceeds the one-year window in KEYNOTE-564 and falls within the two-year window in LITESPARK-022. Other clinical and timing criteria still matter."
+        }
+      ],
+      "conclusion": "The interval changes which study population could include this sequence of events.",
+      "limitation": "These trials compared systemic treatments after surgery. They did not randomize whether to remove a lung metastasis.",
+      "refs": [
+        "c-kn564-reg",
+        "c-ls022-reg",
+        "c-34407342",
+        "c-42384869",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-vhl",
+      "name": "New nodules in both kidneys",
+      "question": "Which evidence applies to inherited VHL disease?",
+      "stages": [
+        {
+          "time": "History",
+          "observation": "An adult previously treated for a retinal hemangioblastoma now has several small enhancing masses in both kidneys.",
+          "interpretation": "A retinal vascular tumor and bilateral renal tumors raise a hereditary question. The imaging pattern by itself cannot confirm the syndrome."
+        },
+        {
+          "time": "Two specimens",
+          "observation": "A prior renal tumor has a VHL alteration. Separate testing of constitutional DNA identifies a pathogenic VHL variant.",
+          "interpretation": "The constitutional finding in this clinical context establishes the inherited predisposition. Tumor-only VHL changes are common in sporadic clear cell disease."
+        },
+        {
+          "time": "Treatment setting",
+          "observation": "The largest lesion measures 2.4 cm. There is measurable disease, no metastasis, no prior systemic therapy and no need for immediate surgery in this vignette.",
+          "interpretation": "These features resemble the setting of LITESPARK-004. The US indication concerns VHL-associated tumors requiring therapy but no immediate surgery."
+        },
+        {
+          "time": "Longer follow-up",
+          "observation": "One report gives 30 renal responses among 61 people. The next gives 41 among 61.",
+          "interpretation": "The same people had more time to respond. Adding the reports would count each participant twice."
+        }
+      ],
+      "conclusion": "Keep the genetic diagnosis, need for therapy and setting of the trial distinct.",
+      "limitation": "A selected single-arm study cannot estimate benefit over surgery or surveillance. Nodule count is a different unit from the number of responding people.",
+      "refs": [
+        "b-pdq",
+        "b-p34343338",
+        "c-34818478",
+        "c-40228516",
+        "c-welireg"
+      ]
+    },
+    {
+      "id": "e-met",
+      "name": "A gain at the MET locus",
+      "question": "Does an extra gene copy identify a MET-dependent tumor?",
+      "stages": [
+        {
+          "time": "Architecture",
+          "observation": "A nephrectomy shows a papillary RCC. An older outside report used the term type 1.",
+          "interpretation": "Keep the older description when interpreting its cohort. Contemporary classification asks whether the morphology or genetics define a more specific entity."
+        },
+        {
+          "time": "Copy number",
+          "observation": "The laboratory reports a broad gain spanning chromosome 7, including MET.",
+          "interpretation": "An extra chromosome increases the dosage of many genes. This result alone cannot specify focal MET amplification or an activating sequence variant."
+        },
+        {
+          "time": "Sequencing",
+          "observation": "The covered MET kinase exons show no reportable sequence change. A constitutional assay has not been performed.",
+          "interpretation": "The result narrows the tested sequence question. Copy number and inherited risk remain separate lines of evidence."
+        },
+        {
+          "time": "At metastatic recurrence",
+          "observation": "A trial report compares cabozantinib with sunitinib in papillary RCC. Another requires a study-defined MET alteration.",
+          "interpretation": "PAPMET enrolled on histology. SAVOIR selected by molecular criteria that included chromosome 7 gain. Protocol eligibility and dependency on one kinase are different claims."
+        }
+      ],
+      "conclusion": "Describe the exact alteration before applying the word positive. The two studies test different comparisons.",
+      "limitation": "A multikinase drug can affect several targets. Its activity across a histology cannot prove that this one copy gain predicts benefit.",
+      "refs": [
+        "b-p26536169",
+        "b-p36645398",
+        "b-p9140397",
+        "b-p9731534",
+        "c-33592176",
+        "c-32469384"
+      ]
+    },
+    {
+      "id": "e-fh",
+      "name": "A stain that looks reassuring",
+      "question": "Does preserved fumarate hydratase staining settle the diagnosis?",
+      "stages": [
+        {
+          "time": "Presentation",
+          "observation": "An adult in their thirties has a unilateral tumor with papillary and solid areas. Several nuclei have striking nucleoli.",
+          "interpretation": "The combination raises suspicion for fumarate hydratase (FH) deficiency. Other renal tumors can share these appearances."
+        },
+        {
+          "time": "Stains",
+          "observation": "Tumor cells retain FH protein by immunohistochemistry. Staining for 2SC, a marker of excess fumarate reacting with proteins, is strongly abnormal. Controls are satisfactory.",
+          "interpretation": "An antibody can recognize a protein that no longer functions normally. The discordance calls for review rather than dismissal of the metabolic finding."
+        },
+        {
+          "time": "Tumor analysis",
+          "observation": "Testing documents inactivation of both FH copies in the tumor. No constitutional sample accompanies it.",
+          "interpretation": "The integrated tumor findings support FH-deficient RCC. Two altered tumor copies do not tell us where the first alteration arose."
+        },
+        {
+          "time": "Genetics visit",
+          "observation": "The family history contains no known kidney cancer. Germline testing is pending.",
+          "interpretation": "Family history alone cannot resolve inheritance. The tumor diagnosis provides a reason for formal evaluation even in a small family."
+        }
+      ],
+      "conclusion": "A biochemical clue and tumor genetics can resolve classification before the family question is answered.",
+      "limitation": "Evidence in hereditary leiomyomatosis and RCC cannot be assigned automatically to every tumor with two acquired FH hits.",
+      "refs": [
+        "b-p38145398",
+        "b-p36581128",
+        "b-p33658299",
+        "b-pdq",
+        "c-40532152"
+      ]
+    },
+    {
+      "id": "e-onco",
+      "name": "More than one kind of pink cell",
+      "question": "When should the report retain a differential diagnosis?",
+      "stages": [
+        {
+          "time": "Limited core",
+          "observation": "The mass contains nests of cells packed with granular pink cytoplasm. Only a narrow portion is present.",
+          "interpretation": "Oncocytic describes appearance. Both benign oncocytoma and chromophobe RCC, among other entities, can look this way."
+        },
+        {
+          "time": "Stain panel",
+          "observation": "KIT is positive. CK7 marks scattered cells with one larger positive focus.",
+          "interpretation": "KIT expression overlaps. A small core may misrepresent the distribution of CK7. Neither marker here is decisive."
+        },
+        {
+          "time": "Review of the whole mass",
+          "observation": "Resection reveals broad sheets of cells with distinct borders, irregular wrinkled nuclei and pale zones around the nuclei. CK7 is diffuse across these areas.",
+          "interpretation": "These concordant features on broader sampling favor chromophobe RCC in this vignette. The expanded panel and architecture explain the change in confidence."
+        },
+        {
+          "time": "Final report",
+          "observation": "The tumor is confined to the kidney. A reader requests a WHO/ISUP nuclear grade.",
+          "interpretation": "This nuclear grading system is used for clear cell and papillary RCC. Chromophobe tumors can have striking nuclear irregularity without the same grading implications."
+        }
+      ],
+      "conclusion": "Explain what the additional tissue supplied. Keep the anatomic stage separate from the classification.",
+      "limitation": "The observations illustrate a differential diagnosis. An isolated CK7 patch cannot classify all oncocytic tumors.",
+      "refs": [
+        "b-p29090117",
+        "b-p28058773",
+        "b-eau-path",
+        "b-p24025520"
+      ]
+    },
+    {
+      "id": "e-tfe3",
+      "name": "Two nearby probes",
+      "question": "How can an apparently negative test coexist with a fusion?",
+      "stages": [
+        {
+          "time": "Morphology",
+          "observation": "A young adult has a renal carcinoma with papillary areas, clear cells and psammoma bodies. Nuclear TFE3 staining is strong.",
+          "interpretation": "The stain and morphology prompt investigation of a TFE3 rearrangement. Staining alone cannot identify the genomic partner."
+        },
+        {
+          "time": "First tests",
+          "observation": "Break-apart fluorescence in situ hybridization (FISH) shows no convincing split. Extracted RNA fails quality review.",
+          "interpretation": "The probes remained close at the resolution of FISH. The RNA test is uninformative. Calling this two negative tests would erase the quality failure."
+        },
+        {
+          "time": "A second tissue block",
+          "observation": "Adequate RNA from another block shows an expressed RBM10–TFE3 junction on a validated assay.",
+          "interpretation": "A short inversion can place these sequences together without separating the original probes far enough. The junction supplies direct evidence for the expressed fusion."
+        },
+        {
+          "time": "Integrated report",
+          "observation": "The molecular pathologist confirms the junction and reviews the histology together with the assay controls.",
+          "interpretation": "The findings support TFE3-rearranged RCC. A TFEB alteration would require its own evidence."
+        }
+      ],
+      "conclusion": "Read the physical question each test can answer. Two close probes and an expressed junction can coexist.",
+      "limitation": "A hidden inversion explains some discordant findings. It cannot be assumed whenever FISH is negative.",
+      "refs": [
+        "b-p28296677",
+        "b-p30851332",
+        "b-p34148064",
+        "b-p39112111"
+      ]
+    },
+    {
+      "id": "e-sarc",
+      "name": "A spindle-cell focus changes the description",
+      "question": "Which trial group most closely resembles this presentation?",
+      "stages": [
+        {
+          "time": "Kidney lesion",
+          "observation": "A core from one enhancing region shows clear cell RCC. A separate lung lesion is confirmed metastatic.",
+          "interpretation": "The clinical question concerns systemic therapy with disease present. A core has limited power to exclude focal high-grade change."
+        },
+        {
+          "time": "Different region",
+          "observation": "A second region has malignant spindle cells merging with recognizable clear cell carcinoma. Review confirms sarcomatoid differentiation.",
+          "interpretation": "This feature can occur in several renal tumor types. In clear cell RCC it establishes WHO/ISUP grade 4, even when the remainder appears lower grade."
+        },
+        {
+          "time": "Before systemic treatment",
+          "observation": "The oncology record identifies intermediate IMDC risk. No previous systemic treatment has been given.",
+          "interpretation": "Histology, baseline risk and treatment history resemble the sarcomatoid subgroup examined in CheckMate 214. The spindle-cell finding alone would be insufficient."
+        },
+        {
+          "time": "Study review",
+          "observation": "A colleague describes the 139 participants with these features as a separate randomized trial.",
+          "interpretation": "They came from the parent randomized trial. Selecting the intermediate- or poor-risk subgroup with sarcomatoid features makes this an exploratory comparison."
+        }
+      ],
+      "conclusion": "Report the underlying tumor type and the sarcomatoid component together. Read the subgroup alongside the parent trial.",
+      "limitation": "The estimate cannot automatically be transferred to a favorable-risk group or to a different underlying histology.",
+      "refs": [
+        "b-p25837535",
+        "b-p24025520",
+        "b-p28326247",
+        "c-eau-risk",
+        "c-36549781",
+        "c-29562145"
+      ]
+    },
+    {
+      "id": "e-renal",
+      "name": "Two changes at the same visit",
+      "question": "Do new lesions explain the decline in kidney function?",
+      "stages": [
+        {
+          "time": "Before the next scan",
+          "observation": "A person with metastatic clear cell RCC has received a PD-1 inhibitor and a VEGF receptor tyrosine kinase inhibitor. Filtration has been stable after nephrectomy.",
+          "interpretation": "The treatment history matters for eligibility. A stable filtration estimate is a baseline, and structural kidney reserve also matters."
+        },
+        {
+          "time": "Missed visit",
+          "observation": "A planned blood draw and scan are missed. The next note mentions reduced fluid intake.",
+          "interpretation": "There is no measurement in the gap. The timing of any kidney change remains uncertain."
+        },
+        {
+          "time": "Return",
+          "observation": "Imaging confirms new metastases. Creatinine is above baseline and the person reports diarrhea.",
+          "interpretation": "The new lesions indicate tumor progression. Volume loss, medicines, obstruction and immune injury remain possible contributors to the renal finding. A filtration estimate is less reliable while creatinine changes rapidly."
+        },
+        {
+          "time": "Reassessment",
+          "observation": "Kidney function partly improves on repeat testing. The lesions remain visible. The team compares studies after checkpoint blockade.",
+          "interpretation": "The two outcomes have diverged. LITESPARK-005 required both prior treatment classes. LITESPARK-011 used a different comparator and prior VEGF receptor therapy was optional."
+        }
+      ],
+      "conclusion": "Evaluate the cancer course, kidney course and tolerability separately before interpreting trial eligibility.",
+      "limitation": "This vignette cannot establish a cause of kidney injury, a dose or a safe next treatment. Trial organ-function requirements and safety monitoring remain relevant.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-cabo",
+        "c-welireg",
+        "c-43223352",
+        "c-42927855"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "e-lab-sampling",
+      "name": "One tumor, three cores",
+      "summary": "Choose regions on a kidney, inspect their test results and predict which alterations another core could reveal.",
+      "limitation": "Fictional tumor with one dominant lineage per region and no recurrent hits. A positive call represents detection at the sampled site. A negative applies only to the event tested. Real tumors contain mixtures of cells.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-lab-diagnostics",
+      "name": "A specimen in stages",
+      "summary": "Open a fictional pathology file. Weigh the appearance, clinical context and test quality before choosing an interpretation.",
+      "limitation": "These are constructed teaching examples. Each panel addresses a particular differential diagnosis. A missing test leaves that question open.",
+      "refs": [
+        "b-eau-path",
+        "b-eau-dx",
+        "b-pdq"
+      ]
+    },
+    {
+      "id": "e-lab-oxygen",
+      "name": "Oxygen, VHL and HIF",
+      "summary": "Follow an oxygen mark to protein disposal. Then interrupt assembly of one transcription factor and see what remains.",
+      "limitation": "This qualitative model assumes both α proteins are synthesized, cofactors and ARNT are available and the selected block completely prevents HIF-2 assembly. It omits residual VHL function, other degradation routes and feedback. Pairing is possible activity, not a measured transcript or a dose response.",
+      "refs": [
+        "b-p11292862",
+        "b-p19061835",
+        "b-p36167425",
+        "b-p16261165"
+      ]
+    },
+    {
+      "id": "e-lab-structures",
+      "name": "Two binding sites in three dimensions",
+      "summary": "Rotate a human recognition complex or a mouse inhibitor complex. Measure the closest modeled atoms at a protein position.",
+      "limitation": "A deposited structure is a snapshot. Distances use recorded heavy atoms and one conformer. Missing atoms could change the nearest pair. A short distance alone cannot establish a bond, binding affinity, variant effect or clinical response.",
+      "refs": [
+        "b-pdb-1lm8",
+        "b-pdb-7w80",
+        "m-coords-1lm8",
+        "m-coords-7w80",
+        "m-rights"
+      ]
+    },
+    {
+      "id": "e-lab-cohorts",
+      "name": "Who was measured?",
+      "summary": "Start with a named study. Follow cases into assay subsets, or switch to a study that counted tumors, regions or responses.",
+      "limitation": "File metadata, published assay flags and gene-specific measurements have distinct meanings. Nested groups and overlapping studies cannot be added. The tables contain aggregate evidence only.",
+      "refs": [
+        "g-api",
+        "g-status",
+        "g-s1",
+        "g-primary",
+        "g-spread",
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-lab-expression",
+      "name": "From transcripts to proteins",
+      "summary": "Find a gene in paired tissue measurements. Change the composition of an imaginary specimen and watch a bulk signal move.",
+      "limitation": "The publication reports summary measurements. The independent mixture uses fictional values, linear averaging and equal cell contributions. It estimates neither cell fractions in the study nor treatment benefit.",
+      "refs": [
+        "g-s4",
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-lab-risk",
+      "name": "Extent and prognosis",
+      "summary": "Change the extent of a fictional tumor. See which anatomic stage applies, then choose a setting for reading a prognostic model.",
+      "limitation": "Uses the 2017 TNM definitions in the 2026 EAU guidance. Only the specified examples are modeled. Clinical and pathologic assessments differ. This exercise cannot calculate personal prognosis or trial eligibility.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage",
+        "c-eau-risk",
+        "c-12655523",
+        "c-31578141",
+        "c-19826129"
+      ]
+    },
+    {
+      "id": "e-lab-course",
+      "name": "Two courses after diagnosis",
+      "summary": "Step through visits and compare what happened to the tumor, kidney function and symptoms. Mark a gap before you interpret a change.",
+      "limitation": "Fictional observations, without a monitoring schedule or treatment instructions. The data cannot diagnose toxicity or establish what happened between visits. Estimated filtration is unreliable during rapid changes in creatinine.",
+      "refs": [
+        "c-eau-follow",
+        "c-kdigo",
+        "c-42536415",
+        "c-welireg",
+        "c-opdivo"
+      ]
+    },
+    {
+      "id": "e-lab-trials",
+      "name": "Read two reports side by side",
+      "summary": "Hold the population, control and endpoint in view. Check whether two reports answer the same question or follow the same participants.",
+      "limitation": "Read each effect against its own control. Separate trial estimates cannot rank therapies. Matching registry identifiers may indicate repeated analyses or distinct arms and do not establish identical analysis sets.",
+      "refs": [
+        "c-34407342",
+        "c-42384869",
+        "c-42927855",
+        "c-42927856",
+        "e-p26392104"
+      ]
+    }
+  ],
+  "sampling": [
+    {
+      "id": "e-core-a-3p",
+      "region": "A",
+      "feature": "Chromosome 3p",
+      "event": "Arm loss",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "Trunk",
+      "reason": "One copy of the chromosome arm is lost before divergence.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-b-3p",
+      "region": "B",
+      "feature": "Chromosome 3p",
+      "event": "Arm loss",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "Trunk",
+      "reason": "One copy of the chromosome arm is lost before divergence.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-c-3p",
+      "region": "C",
+      "feature": "Chromosome 3p",
+      "event": "Arm loss",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "Trunk",
+      "reason": "One copy of the chromosome arm is lost before divergence.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-a-vhl",
+      "region": "A",
+      "feature": "VHL",
+      "event": "Sequence variant",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "Trunk",
+      "reason": "All three regional lineages inherit this VHL alteration.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-b-vhl",
+      "region": "B",
+      "feature": "VHL",
+      "event": "Sequence variant",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "Trunk",
+      "reason": "All three regional lineages inherit this VHL alteration.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-c-vhl",
+      "region": "C",
+      "feature": "VHL",
+      "event": "Sequence variant",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "Trunk",
+      "reason": "All three regional lineages inherit this VHL alteration.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-a-pbrm1",
+      "region": "A",
+      "feature": "PBRM1",
+      "event": "Sequence variant",
+      "call": 0,
+      "status": "Assessed absent",
+      "truth": 0,
+      "branch": "B and C",
+      "reason": "B and C share a later ancestor. The modeled change in C remains hidden because its test failed.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-b-pbrm1",
+      "region": "B",
+      "feature": "PBRM1",
+      "event": "Sequence variant",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "B and C",
+      "reason": "B and C share a later ancestor. The modeled change in C remains hidden because its test failed.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-c-pbrm1",
+      "region": "C",
+      "feature": "PBRM1",
+      "event": "Sequence variant",
+      "call": null,
+      "status": "Failed",
+      "truth": 1,
+      "branch": "B and C",
+      "reason": "B and C share a later ancestor. The modeled change in C remains hidden because its test failed.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-a-mtor",
+      "region": "A",
+      "feature": "MTOR",
+      "event": "Sequence variant",
+      "call": 0,
+      "status": "Assessed absent",
+      "truth": 0,
+      "branch": "B only",
+      "reason": "An additional event appears after the B and C lineages diverge.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-b-mtor",
+      "region": "B",
+      "feature": "MTOR",
+      "event": "Sequence variant",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "B only",
+      "reason": "An additional event appears after the B and C lineages diverge.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-c-mtor",
+      "region": "C",
+      "feature": "MTOR",
+      "event": "Sequence variant",
+      "call": 0,
+      "status": "Assessed absent",
+      "truth": 0,
+      "branch": "B only",
+      "reason": "An additional event appears after the B and C lineages diverge.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-a-setd2",
+      "region": "A",
+      "feature": "SETD2",
+      "event": "Sequence variant",
+      "call": 0,
+      "status": "Assessed absent",
+      "truth": 0,
+      "branch": "C only",
+      "reason": "The last branch has a different event, measurable in C even though the PBRM1 test there failed.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-b-setd2",
+      "region": "B",
+      "feature": "SETD2",
+      "event": "Sequence variant",
+      "call": 0,
+      "status": "Assessed absent",
+      "truth": 0,
+      "branch": "C only",
+      "reason": "The last branch has a different event, measurable in C even though the PBRM1 test there failed.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-core-c-setd2",
+      "region": "C",
+      "feature": "SETD2",
+      "event": "Sequence variant",
+      "call": 1,
+      "status": "Detected",
+      "truth": 1,
+      "branch": "C only",
+      "reason": "The last branch has a different event, measurable in C even though the PBRM1 test there failed.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    }
+  ],
+  "diagnosticSteps": [
+    {
+      "id": "e-dx-cortex",
+      "specimenId": "b-specimen-cortex",
+      "history": "The imaging target is solid. No inherited syndrome is known.",
+      "morphology": "Glomeruli and preserved tubules dominate the slide. Is the target represented?",
+      "refs": [
+        "b-p26901507",
+        "b-eau-dx",
+        "b-nephron"
+      ]
+    },
+    {
+      "id": "e-dx-clear",
+      "specimenId": "b-specimen-clear",
+      "history": "There is no reported family history. The biopsy showed only one area of the mass.",
+      "morphology": "Several blocks contain clear nests. One focus has a distinctly different cell shape.",
+      "refs": [
+        "b-p24025520",
+        "b-p38736105",
+        "b-p42212433",
+        "b-p32150988"
+      ]
+    },
+    {
+      "id": "e-dx-cup",
+      "specimenId": "b-specimen-cup",
+      "history": "The mass is localized. No constitutional testing is available.",
+      "morphology": "Inspect the nuclear position as well as which edges of the cells take up stain.",
+      "refs": [
+        "b-p32150988",
+        "b-p36645398",
+        "b-p33223139"
+      ]
+    },
+    {
+      "id": "e-dx-papillary",
+      "specimenId": "b-specimen-papillary",
+      "history": "A parent also had bilateral papillary renal tumors. No family variant report is available.",
+      "morphology": "Delicate papillae have a single layer of small cells. A chromosome-level copy assay follows.",
+      "refs": [
+        "b-p26536169",
+        "b-p9731534",
+        "b-p34343338"
+      ]
+    },
+    {
+      "id": "e-dx-oncocytic",
+      "specimenId": "b-specimen-oncocytic",
+      "history": "The family history is unavailable. There is no whole-tumor specimen.",
+      "morphology": "Consider the distribution of pink granular cells, the nuclear outlines and the limited sampling.",
+      "refs": [
+        "b-p29090117",
+        "b-p28058773",
+        "b-eau-path"
+      ]
+    },
+    {
+      "id": "e-dx-fh",
+      "specimenId": "b-specimen-fh",
+      "history": "There is a family history of early uterine fibroids. The relatives have had no genetic testing.",
+      "morphology": "Some nucleoli have a surrounding clear halo. Architecture varies across the lesion.",
+      "refs": [
+        "b-p38145398",
+        "b-p36581128",
+        "b-p33658299"
+      ]
+    },
+    {
+      "id": "e-dx-sdh",
+      "specimenId": "b-specimen-sdh",
+      "history": "A relative had a paraganglioma. Germline testing has not been reported.",
+      "morphology": "Look for cytoplasmic inclusions and compare the granular mitochondrial pattern with non-tumor tissue.",
+      "refs": [
+        "b-p25025441",
+        "b-p34949766",
+        "b-p31299266"
+      ]
+    },
+    {
+      "id": "e-dx-tfe3",
+      "specimenId": "b-specimen-tfe3",
+      "history": "The family history is unremarkable. No earlier molecular result is available.",
+      "morphology": "Both clear and pink cells are present. Consider whether the two assays could assess the suspected event.",
+      "refs": [
+        "b-p28296677",
+        "b-p30851332",
+        "b-p34148064"
+      ]
+    },
+    {
+      "id": "e-dx-medulla",
+      "specimenId": "b-specimen-medulla",
+      "history": "The hemoglobin trait is documented. The sample comes from an infiltrative central mass.",
+      "morphology": "The architecture is reticular. Check whether surrounding cells supply an internal staining control.",
+      "refs": [
+        "b-p38145398",
+        "b-p30980040",
+        "b-p30287223"
+      ]
+    },
+    {
+      "id": "e-dx-pelvis",
+      "specimenId": "b-specimen-pelvis",
+      "history": "The family history is unknown. Imaging alone did not locate the site of origin.",
+      "morphology": "Follow the epithelial lining into the invasive component before interpreting a nuclear stain.",
+      "refs": [
+        "b-p24071011",
+        "b-p33406251"
+      ]
+    },
+    {
+      "id": "e-dx-family",
+      "specimenId": "b-specimen-family",
+      "history": "A sibling previously had a spontaneous pneumothorax. No familial variant has been confirmed.",
+      "morphology": "The resection contains more than one oncocytic pattern. The molecular report is limited to tumor DNA.",
+      "refs": [
+        "b-pdq",
+        "b-p12459621",
+        "b-seq-flcn",
+        "b-cv3363",
+        "b-p31050713",
+        "b-p34343338"
+      ]
+    }
+  ],
+  "mixture": [
+    {
+      "id": "e-mix-nest-rna",
+      "marker": "Tumor-associated signal",
+      "assay": "RNA",
+      "tumor": 90,
+      "vascular": 12,
+      "immune": 6,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-nest-protein",
+      "marker": "Tumor-associated signal",
+      "assay": "Protein",
+      "tumor": 34,
+      "vascular": 6,
+      "immune": 9,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-vessel-rna",
+      "marker": "Vessel-associated signal",
+      "assay": "RNA",
+      "tumor": 15,
+      "vascular": 100,
+      "immune": 5,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-vessel-protein",
+      "marker": "Vessel-associated signal",
+      "assay": "Protein",
+      "tumor": 7,
+      "vascular": 55,
+      "immune": 3,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-immune-rna",
+      "marker": "Immune-associated signal",
+      "assay": "RNA",
+      "tumor": 5,
+      "vascular": 10,
+      "immune": 100,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-immune-protein",
+      "marker": "Immune-associated signal",
+      "assay": "Protein",
+      "tumor": 3,
+      "vascular": 4,
+      "immune": 50,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-flat-rna",
+      "marker": "Control with a fixed signal",
+      "assay": "RNA",
+      "tumor": 30,
+      "vascular": 30,
+      "immune": 30,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    },
+    {
+      "id": "e-mix-flat-protein",
+      "marker": "Control with a fixed signal",
+      "assay": "Protein",
+      "tumor": 16,
+      "vascular": 16,
+      "immune": 16,
+      "unit": "Arbitrary units within this assay",
+      "refs": [
+        "g-clark",
+        "g-hasanov"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "e-extent-small",
+      "sizeCm": 4,
+      "extent": "Confined to kidney",
+      "category": "T1a",
+      "explanation": "A confined tumor up to and including 4 cm is T1a.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-mid",
+      "sizeCm": 5,
+      "extent": "Confined to kidney",
+      "category": "T1b",
+      "explanation": "The tumor exceeds 4 cm and measures no more than 7 cm.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-large",
+      "sizeCm": 8,
+      "extent": "Confined to kidney",
+      "category": "T2a",
+      "explanation": "Above 7 cm through 10 cm, size assigns T2a if the tumor remains confined.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-larger",
+      "sizeCm": 11,
+      "extent": "Confined to kidney",
+      "category": "T2b",
+      "explanation": "A confined tumor exceeding 10 cm is T2b.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-sinus",
+      "sizeCm": 5,
+      "extent": "Renal sinus fat",
+      "category": "T3a",
+      "explanation": "The tumor has reached sinus fat without extending beyond Gerota’s fascia, the fascial envelope around the kidney.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-vein",
+      "sizeCm": 5,
+      "extent": "Renal vein or segmental branch",
+      "category": "T3a",
+      "explanation": "Tumor extends into a renal vein branch. Venous extension takes priority over the 5 cm diameter.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-below",
+      "sizeCm": 5,
+      "extent": "Vena cava below the diaphragm",
+      "category": "T3b",
+      "explanation": "The tumor extends into the inferior vena cava below the diaphragm without invasion of the caval wall.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-above",
+      "sizeCm": 5,
+      "extent": "Vena cava above the diaphragm",
+      "category": "T3c",
+      "explanation": "The upper extent is above the diaphragm. Invasion of the caval wall would also qualify at any height.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-wall",
+      "sizeCm": 5,
+      "extent": "Caval wall below the diaphragm",
+      "category": "T3c",
+      "explanation": "Invasion of the wall of the inferior vena cava qualifies even below the diaphragm.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    },
+    {
+      "id": "e-extent-beyond",
+      "sizeCm": 5,
+      "extent": "Beyond Gerota’s fascia",
+      "category": "T4",
+      "explanation": "Direct growth beyond the fascial envelope establishes T4, including direct invasion of the ipsilateral adrenal gland.",
+      "refs": [
+        "c-eau-stage",
+        "c-nci-stage"
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "id": "e-visit-surgery-0",
+      "series": "surgery",
+      "name": "After nephrectomy",
+      "month": 0,
+      "time": "Before surgery",
+      "imaging": "One localized right renal mass",
+      "egfr": 84,
+      "hemoglobin": 14.1,
+      "symptom": "No limiting symptoms",
+      "interpretation": "This baseline measures both kidneys together. The planned operation removes a kidney.",
+      "refs": [
+        "c-kdigo",
+        "c-eau-follow",
+        "c-23850254",
+        "c-21186077",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-visit-surgery-1",
+      "series": "surgery",
+      "name": "After nephrectomy",
+      "month": 1,
+      "time": "Month 1",
+      "imaging": "No scan scheduled",
+      "egfr": 57,
+      "hemoglobin": 12.7,
+      "symptom": "Recovering energy",
+      "interpretation": "Filtration is lower after nephrectomy. One low estimate alone cannot establish chronicity. The blank imaging interval carries no recurrence information.",
+      "refs": [
+        "c-kdigo",
+        "c-eau-follow",
+        "c-23850254",
+        "c-21186077",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-visit-surgery-2",
+      "series": "surgery",
+      "name": "After nephrectomy",
+      "month": 4,
+      "time": "Month 4",
+      "imaging": "No visible disease",
+      "egfr": 59,
+      "hemoglobin": 13.1,
+      "symptom": "Back to usual activities",
+      "interpretation": "Persistently lower values over time deserve separate follow-up from the tumor scans. Albumin in urine and cardiovascular risk are additional clinical questions.",
+      "refs": [
+        "c-kdigo",
+        "c-eau-follow",
+        "c-23850254",
+        "c-21186077",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-visit-surgery-3",
+      "series": "surgery",
+      "name": "After nephrectomy",
+      "month": 8,
+      "time": "Month 8",
+      "imaging": "Visit missed",
+      "egfr": null,
+      "hemoglobin": null,
+      "symptom": "Unknown",
+      "interpretation": "There is no observation at this visit. A straight line across the gap would imply knowledge we lack.",
+      "refs": [
+        "c-kdigo",
+        "c-eau-follow",
+        "c-23850254",
+        "c-21186077",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-visit-surgery-4",
+      "series": "surgery",
+      "name": "After nephrectomy",
+      "month": 12,
+      "time": "Month 12",
+      "imaging": "New indeterminate 4 mm lung nodule",
+      "egfr": 60,
+      "hemoglobin": 13.4,
+      "symptom": "Feels well",
+      "interpretation": "Kidney function is similar to the earlier postoperative values. One small indeterminate nodule does not establish a metastasis.",
+      "refs": [
+        "c-kdigo",
+        "c-eau-follow",
+        "c-23850254",
+        "c-21186077",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-visit-surgery-5",
+      "series": "surgery",
+      "name": "After nephrectomy",
+      "month": 18,
+      "time": "Month 18",
+      "imaging": "Nodule unchanged in size",
+      "egfr": 58,
+      "hemoglobin": 13.6,
+      "symptom": "Usual activities",
+      "interpretation": "Imaging has shown no growth of that nodule over this interval. A stable scan does not measure renal recovery or remove future recurrence risk.",
+      "refs": [
+        "c-kdigo",
+        "c-eau-follow",
+        "c-23850254",
+        "c-21186077",
+        "c-eau-treatment"
+      ]
+    },
+    {
+      "id": "e-visit-therapy-0",
+      "series": "therapy",
+      "name": "After checkpoint and VEGF receptor therapy",
+      "month": 0,
+      "time": "Before belzutifan",
+      "imaging": "Measurable lung metastases after a PD-1 inhibitor and a VEGF receptor tyrosine kinase inhibitor",
+      "egfr": 62,
+      "hemoglobin": 13.4,
+      "symptom": "Usual activities",
+      "interpretation": "The fictional case has a clear cell component. Baseline filtration and hemoglobin provide separate starting points.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-welireg",
+        "c-43223352"
+      ]
+    },
+    {
+      "id": "e-visit-therapy-1",
+      "series": "therapy",
+      "name": "After checkpoint and VEGF receptor therapy",
+      "month": 1,
+      "time": "Month 1",
+      "imaging": "No new scan",
+      "egfr": 60,
+      "hemoglobin": 11.9,
+      "symptom": "Mild fatigue",
+      "interpretation": "Hemoglobin has fallen during exposure. Anemia is a recognized risk, but the trend alone cannot establish the cause of fatigue or a tumor response.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-welireg",
+        "c-43223352"
+      ]
+    },
+    {
+      "id": "e-visit-therapy-2",
+      "series": "therapy",
+      "name": "After checkpoint and VEGF receptor therapy",
+      "month": 2,
+      "time": "Month 2",
+      "imaging": "Smaller measured lesions",
+      "egfr": 61,
+      "hemoglobin": 10.7,
+      "symptom": "Fatigue limits long walks",
+      "interpretation": "Fatigue limits walking despite smaller lesions. This description lacks a formal response measurement and does not assign a toxicity grade.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-welireg",
+        "c-43223352"
+      ]
+    },
+    {
+      "id": "e-visit-therapy-3",
+      "series": "therapy",
+      "name": "After checkpoint and VEGF receptor therapy",
+      "month": 3,
+      "time": "Month 3",
+      "imaging": "Visit missed",
+      "egfr": null,
+      "hemoglobin": null,
+      "symptom": "Unknown",
+      "interpretation": "No laboratory or symptom value is available. A gap cannot be treated as time without an adverse event.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-welireg",
+        "c-43223352"
+      ]
+    },
+    {
+      "id": "e-visit-therapy-4",
+      "series": "therapy",
+      "name": "After checkpoint and VEGF receptor therapy",
+      "month": 4,
+      "time": "Month 4",
+      "imaging": "Similar measured lesions",
+      "egfr": 42,
+      "hemoglobin": 9.9,
+      "symptom": "Poor intake and new breathlessness",
+      "interpretation": "Breathlessness warrants prompt clinical assessment. Anemia and hypoxia are distinct labeled risks. No oxygen measurement is given. The decline since the last measurement also warrants assessment. The missed visit leaves its timing uncertain.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-welireg",
+        "c-43223352"
+      ]
+    },
+    {
+      "id": "e-visit-therapy-5",
+      "series": "therapy",
+      "name": "After checkpoint and VEGF receptor therapy",
+      "month": 5,
+      "time": "Month 5",
+      "imaging": "Scan deferred during reassessment",
+      "egfr": 55,
+      "hemoglobin": 10.6,
+      "symptom": "Symptoms improved after clinical review",
+      "interpretation": "Partial improvement in these laboratory values cannot tell us what happened to the cancer. No cause or treatment adjustment can be inferred from the series.",
+      "refs": [
+        "c-kdigo",
+        "c-42536415",
+        "c-opdivo",
+        "c-welireg",
+        "c-43223352"
+      ]
+    }
+  ],
+  "trialReads": [
+    {
+      "id": "e-read-post",
+      "first": "c-ls022",
+      "second": "c-kn564",
+      "question": "What was added to each control after surgery?",
+      "answer": "KEYNOTE-564 compared pembrolizumab with placebo. In LITESPARK-022 both groups were assigned pembrolizumab and the randomized addition was belzutifan or placebo. Both reports concern disease-free survival. Dividing their hazard ratios cannot establish the effect of the doublet against observation.",
+      "refs": [
+        "c-42384869",
+        "c-b022",
+        "c-welireg",
+        "c-ls022-reg",
+        "c-34407342",
+        "c-keylabel",
+        "c-kn564-reg",
+        "c-keynew"
+      ]
+    },
+    {
+      "id": "e-read-context",
+      "first": "c-ls011-final",
+      "second": "c-ls012",
+      "question": "Does a benefit after prior therapy require a benefit up front?",
+      "answer": "The later-line pair of belzutifan and lenvatinib was tested against cabozantinib after checkpoint therapy. First-line LITESPARK-012 added belzutifan to an active doublet in one comparison. The control, background therapy and population changed. Its negative result can coexist with a later-line progression benefit.",
+      "refs": [
+        "c-42927855",
+        "c-welireg",
+        "c-42927856"
+      ]
+    },
+    {
+      "id": "e-read-clocks",
+      "first": "c-ls022",
+      "second": "c-ls011",
+      "question": "When does the clock start, and what event is sought?",
+      "answer": "LITESPARK-022 began after complete resection and counted disease-free survival events. LITESPARK-011 began with advanced disease after checkpoint treatment and studied progression or death. The two estimates do not belong to a common sequence of visits in one population.",
+      "refs": [
+        "c-42384869",
+        "c-b022",
+        "c-welireg",
+        "c-ls022-reg",
+        "c-42586114",
+        "c-b011"
+      ]
+    },
+    {
+      "id": "e-read-threshold",
+      "first": "c-ls011-final",
+      "second": "c-ls011-os",
+      "question": "Did the final report establish both progression and survival benefits?",
+      "answer": "These endpoints follow the same randomized participants. The progression estimate favored the combination. For overall survival the one-sided P value of 0.04689 exceeded the prespecified boundary of 0.0223. A conventional 0.05 threshold would misstate the study’s decision.",
+      "refs": [
+        "c-42927855",
+        "c-welireg",
+        "c-b011"
+      ]
+    },
+    {
+      "id": "e-read-time",
+      "first": "c-ls004",
+      "second": "c-ls004-update",
+      "question": "How many different people contributed to these reports?",
+      "answer": "Both analyses describe the same 61 participants with VHL disease. With longer follow-up the response count rose from 30 to 41. The second analysis does not add another 61 independent observations.",
+      "refs": [
+        "c-34818478",
+        "c-welireg",
+        "c-40228516"
+      ]
+    },
+    {
+      "id": "e-read-base",
+      "first": "c-ls005-response",
+      "second": "c-ls005-control",
+      "question": "Which denominators go with the label’s response counts?",
+      "answer": "Table 18 counts 82 of 373 for belzutifan and 13 of 364 for everolimus among participants with measurable disease at baseline by central review. The randomized populations comprised 374 on belzutifan and 372 on everolimus.",
+      "refs": [
+        "c-welireg",
+        "c-39167807"
+      ]
+    },
+    {
+      "id": "e-read-set",
+      "first": "c-ls005-response",
+      "second": "c-ls005-orr",
+      "question": "Why are there different response percentages for the same study?",
+      "answer": "The label row extracts one arm of Table 18 using participants with measurable baseline disease. The article reports both randomized arms. Do not move a numerator across analysis definitions or infer raw counts from rounded percentages.",
+      "refs": [
+        "c-welireg",
+        "c-39167807",
+        "c-l5-reg"
+      ]
+    },
+    {
+      "id": "e-read-repeat",
+      "first": "c-ls005-final-os",
+      "second": "c-ls005-paper-os",
+      "question": "Should these survival results be combined in a meta-analysis?",
+      "answer": "They report the same trial and final data cutoff. The later journal article provides a new source for the result, not a second population. Record one analysis and retain both sources for provenance.",
+      "refs": [
+        "c-ls005-final",
+        "c-welireg",
+        "c-39167807",
+        "c-43223352",
+        "c-l5-reg"
+      ]
+    },
+    {
+      "id": "e-read-histo",
+      "first": "c-sunni",
+      "second": "c-sunni-pap",
+      "question": "What changes when the analysis requires central confirmation of papillary histology?",
+      "answer": "The randomized population covered multiple histologies. The smaller group of 127 is a subset with different uncertainty. Significance in the whole group and a larger P value in one subset cannot establish a treatment-by-histology interaction.",
+      "refs": [
+        "c-40180121",
+        "c-42235464"
+      ]
+    },
+    {
+      "id": "e-read-origins",
+      "first": "c-hlrcc",
+      "second": "c-sporadic",
+      "question": "Were participants randomized between these groups?",
+      "answer": "The same combination was examined in two cohorts defined by disease context. The response denominators are 43 for HLRCC and 40 for sporadic papillary RCC. Different response rates cannot establish that one regimen outperformed another or that inherited status caused the difference.",
+      "refs": [
+        "c-40532152",
+        "c-fh-reg"
+      ]
+    },
+    {
+      "id": "e-read-new",
+      "first": "c-papmet",
+      "second": "c-papmet2",
+      "question": "Is the second report longer follow-up of the first?",
+      "answer": "The trials enrolled different groups. Cabozantinib moved from a comparison with sunitinib to a control for a combination. The newer conference result used a small eligible group, a one-sided test and a 90% interval.",
+      "refs": [
+        "c-33592176",
+        "c-39255440",
+        "c-s2200",
+        "c-papmet2-reg"
+      ]
+    },
+    {
+      "id": "e-read-overlap",
+      "first": "c-ncc-final",
+      "second": "c-ncc-final-fh",
+      "question": "May we add the eight FH-deficient participants to 53?",
+      "answer": "The eight are already included among 53. Seven partial responses in a small subgroup leave a wide interval. These observations cannot estimate treatment interaction or prove inherited disease.",
+      "refs": [
+        "c-cabonivo-final",
+        "c-35298296"
+      ]
+    },
+    {
+      "id": "e-read-protocol",
+      "first": "c-stellar304-pfs",
+      "second": "c-stellar304-orr",
+      "question": "Do two entries amount to two positive outcomes?",
+      "answer": "Both rows describe planned measurements from one registration. Neither provides an observed result. A blank estimate or event count cannot be converted to zero.",
+      "refs": [
+        "c-stellar-reg",
+        "c-40008409"
+      ]
+    },
+    {
+      "id": "e-read-b61",
+      "first": "c-b61",
+      "second": "c-b61-three",
+      "question": "Do later complete responses require new enrollment?",
+      "answer": "The 158 treated participants are the denominator at both looks. A partial response can deepen and additional people can respond during longer observation. Aggregate counts alone cannot reconstruct individual trajectories.",
+      "refs": [
+        "c-37451291",
+        "c-keynew",
+        "c-b61-three-report",
+        "c-40707309"
+      ]
+    },
+    {
+      "id": "e-read-after",
+      "first": "c-contact03",
+      "second": "c-tinivo2",
+      "question": "Does prior checkpoint treatment justify adding another checkpoint inhibitor?",
+      "answer": "Neither randomized test demonstrated the hoped-for progression benefit. The kinase inhibitors, doses and checkpoint agents differed, so the negative comparisons do not constitute a direct trial of one combination against the other.",
+      "refs": [
+        "c-37290461",
+        "c-39284329"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e-eligibility",
+      "name": "Change the assay requirement",
+      "question": "What happens to the frequency of listed VHL events when clear cell tumors need three data types?",
+      "method": "Filter the mutation table to the reviewed clear cell group and VHL. Compare MAF inclusion with joint MAF, copy number and messenger RNA inclusion. Report the fraction, unlisted entries and exclusions for both.",
+      "interpretation": "The first fraction is 255/463. The second is 254/457. Excluding six tumors removes one listed event. Unlisted entries do not prove full coverage.",
+      "refs": [
+        "g-s1",
+        "g-ricketts"
+      ]
+    },
+    {
+      "id": "e-units",
+      "name": "Count people, tumors and regions",
+      "question": "How many sampling units belong to the primary TRACERx series?",
+      "method": "Read the three units separately and divide regions by tumors for a mean. Compare the two tumor-level VHL definitions. Keep the matched spread series separate.",
+      "interpretation": "There were 101 people, 106 tumors and 1,206 regions. The two tumor counts of 77 and 95 use nested event definitions. The mean number of regions is a sampling summary.",
+      "refs": [
+        "g-primary",
+        "g-spread"
+      ]
+    },
+    {
+      "id": "e-branches",
+      "name": "Distinguish unknown from absent",
+      "question": "Which events look shared or restricted to one region of the fictional tumor?",
+      "method": "Group the sampling table by feature and count detected, assessed absent and failed tests. Require complete testing for a claim of exclusivity. Compare the calls with the fictional truth only after classifying them.",
+      "interpretation": "Both 3p loss and the VHL alteration are shared by A, B and C. The PBRM1 pattern shows regional variation but a failed C result prevents a claim of exclusivity. The simulation places it in B and C.",
+      "refs": [
+        "g-primary",
+        "b-p25837535"
+      ]
+    },
+    {
+      "id": "e-pairs",
+      "name": "Summarize a matched measurement",
+      "question": "Do RNA and protein ranks agree equally well across gene sets?",
+      "method": "Use the published gene-wise Spearman coefficients, one pair per gene. Compute median coefficients for all rows, glycolysis and oxidative phosphorylation in tumors and adjacent kidney separately.",
+      "interpretation": "The tumor medians are 0.43 overall, 0.63 for glycolysis and 0.15 for oxidative phosphorylation. Each gene can belong to multiple lists. These are summaries of reported correlations.",
+      "refs": [
+        "g-s4",
+        "g-clark"
+      ]
+    },
+    {
+      "id": "e-endpoints",
+      "name": "Keep the label denominator",
+      "question": "What is the percentage-point difference calculated from the response counts in LITESPARK-005 Table 18?",
+      "method": "Read the belzutifan and everolimus measurable-disease rows. Divide the explicit response counts by their own denominators. Subtract the second proportion from the first and multiply by 100 before rounding.",
+      "interpretation": "The unrounded fractions are 82/373 and 13/364. Their difference rounds to 18.4 percentage points. This descriptive difference cannot replace a time-to-event analysis or its interval.",
+      "refs": [
+        "c-welireg",
+        "c-39167807"
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "id": "e-context-clear",
+      "name": "Resected clear cell RCC",
+      "metastasis": "M0",
+      "model": "2003 Leibovich",
+      "features": "The original model used pathologic T and nodal category, diameter, nuclear grade and histologic necrosis to estimate the risk of distant metastasis after radical nephrectomy.",
+      "caution": "Developed in a historical clear cell series. Its points are separate from postoperative trial eligibility.",
+      "refs": [
+        "c-eau-risk",
+        "c-12655523"
+      ]
+    },
+    {
+      "id": "e-context-pap",
+      "name": "Resected papillary RCC",
+      "metastasis": "M0",
+      "model": "VENUSS",
+      "features": "The model addresses recurrence after surgery for nonmetastatic papillary RCC. It considers venous extension, nuclear grade, tumor size, T stage and nodal status.",
+      "caution": "Death without recurrence competes with the observed event. Do not transfer the published percentages to clear cell RCC.",
+      "refs": [
+        "c-eau-risk",
+        "c-31578141"
+      ]
+    },
+    {
+      "id": "e-context-advanced",
+      "name": "Starting systemic therapy with metastases present",
+      "metastasis": "M1",
+      "model": "IMDC",
+      "features": "The International Metastatic RCC Database Consortium model concerns overall survival in metastatic disease. It uses performance status, time from diagnosis to treatment and hemoglobin, corrected calcium, neutrophil and platelet values.",
+      "caution": "Its original setting was VEGF-targeted therapy. TNM alone cannot assign this group. IMDC does not identify which drug will work for an individual.",
+      "refs": [
+        "c-eau-risk",
+        "c-19826129",
+        "c-23312463"
+      ]
+    },
+    {
+      "id": "e-context-ned",
+      "name": "All known metastases removed",
+      "metastasis": "M1",
+      "model": "None of these three for this question",
+      "features": "The historical stage reflects distant spread. M1 NED describes no evidence of disease after complete resection of the primary and all known metastases.",
+      "caution": "Compare timing and eligibility in postoperative protocols. The original M0 model cohorts and a group starting systemic therapy for active metastatic disease answer other questions.",
+      "refs": [
+        "c-kn564-reg",
+        "c-ls022-reg",
+        "c-eau-risk"
+      ]
+    }
+  ]
+}

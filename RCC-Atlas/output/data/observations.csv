@@ -1,0 +1,23 @@
+﻿id,cohortId,measurement,population,count,eligible,unit,interpretation,refs
+g-ob-people,g-tracerx,People studied,Primary TRACERx Renal cohort,101,,people,One person may contribute more than one primary tumor.,b-p29656894
+g-ob-tumors,g-tracerx,Primary tumors profiled,Primary TRACERx Renal cohort,106,,tumors,An event seen in two regions of one tumor counts once per tumor.,b-p29656894
+g-ob-regions,g-tracerx,Regions profiled,Primary TRACERx Renal cohort,1206,,regions,A high region count improves spatial detail. It does not increase the number of independent participants.,b-p29656894
+g-ob-vhl,g-tracerx,VHL mutation,Primary TRACERx Renal cohort,77,106,tumors,Figure 1A counts coding and other sequence events meeting the authors’ definitions. One tumor is one opportunity to count.,b-p29656894
+g-ob-pathway,g-tracerx,VHL pathway disruption,Primary TRACERx Renal cohort,95,106,tumors,The definition expands to include 17 additional tumors with VHL methylation and one with a TCEB1 event. The 77 are included in 95.,b-p29656894
+g-ob-paired,g-tracerx,At most one missed and one falsely clonal driver on average,Small renal masses in the paired-biopsy simulation,11,15,tumors,Figure 6D averages over biopsy pairs within each tumor. These are retrospective simulations. No number of biopsies guarantees complete detection.,b-p29656894
+g-ob-matched-people,g-metastasis,People studied,TRACERx subset of the metastasis paper,38,,people,Individuals also studied in the primary report.,g-spread
+g-ob-matched-primary,g-metastasis,Primary regions studied,TRACERx subset of the metastasis paper,463,,primary regions,Regions sampled in the kidney tumor.,g-spread
+g-ob-matched-pairs,g-metastasis,Primary–metastasis pairs,TRACERx subset of the metastasis paper,56,,pairs,Some participants contributed more than one comparison. The 56 pairs reuse participants.,g-spread
+g-ob-matched-secondary,g-metastasis,Matched regions studied,TRACERx subset of the metastasis paper,169,,matched regions,"Multiple regions may describe one lesion. The study group includes tumor thrombus, which can be local venous extension without distant spread.",g-spread
+g-ob-tumor-protein,g-cptac,Protein and phosphoprotein profiles aligned,CPTAC at tissue collection,110,110,tumors,Cross-assay identity checks precede histologic selection. Some features still have missing values.,b-p31675502
+g-ob-nat-protein,g-cptac,Protein and phosphoprotein profiles aligned,CPTAC at tissue collection,84,84,adjacent tissues,Each tissue was profiled on both platforms. A phosphopeptide measurement depends on protein abundance and modification state.,b-p31675502
+g-ob-nat-rna,g-cptac,RNA sequenced,CPTAC at tissue collection,75,84,adjacent tissues,RNA quality restricted availability. The retained correlation set is smaller.,b-p31675502
+g-ob-cc,g-cptac,Main clear cell protein analysis,CPTAC at tissue collection,103,110,tumors,Seven atypical tumors were excluded from most clear cell analyses.,b-p31675502
+g-ob-nat,g-cptac,Main adjacent protein analysis,CPTAC at tissue collection,80,84,adjacent tissues,Three tissues were linked to the atypical tumors and one had discordant profiles.,b-p31675502
+g-ob-cc-rna,g-cptac,RNA paired with protein for correlation,CPTAC at tissue collection,103,110,tumors,The authors compared RNA and protein measured in the same tissue. These tumors also enter the main clear cell protein set.,b-p31675502
+g-ob-matched,g-cptac,RNA paired with protein for correlation,CPTAC at tissue collection,72,84,adjacent tissues,The paper gives 72 adjacent tissues for matched correlation. No single explanation is assigned to every omitted specimen.,b-p31675502
+g-ob-geo-surgery,g-spatial,Kidney surgery after starting sunitinib,All who started sunitinib,41,50,people,Three participants stopped for toxicity and six for progression before surgery.,g-hasanov
+g-ob-geo-efficacy,g-spatial,Clinical efficacy analysis,All who started sunitinib,46,50,people,Surgical histology excluded four people with other tumor types from efficacy. All 50 contributed to safety.,g-hasanov
+g-ob-geo-rna,g-spatial,Spatial RNA profiling,People who had surgery,23,41,people,"Only resection specimens meeting histology, availability and quality criteria contributed.",g-hasanov
+g-ob-geo-overall,g-spatial,Complete or partial response,Trial efficacy analysis,17,46,people,Table 3 lists two complete and 15 partial responses. The estimated response rate was 37.0% (95% CI 23.1–50.9%). The 46 include people without surgery.,g-hasanov
+g-ob-geo-response,g-spatial,Complete or partial response,Spatial profiling subset,11,23,people,The other 12 had stable disease. This split describes the selected tissue analysis. Use the trial efficacy set for a trial-wide estimate.,g-hasanov

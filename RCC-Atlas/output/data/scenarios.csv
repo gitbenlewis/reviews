@@ -1,0 +1,11 @@
+﻿id,sizeCm,extent,category,explanation,refs
+e-extent-small,4,Confined to kidney,T1a,A confined tumor up to and including 4 cm is T1a.,c-eau-stage | c-nci-stage
+e-extent-mid,5,Confined to kidney,T1b,The tumor exceeds 4 cm and measures no more than 7 cm.,c-eau-stage | c-nci-stage
+e-extent-large,8,Confined to kidney,T2a,"Above 7 cm through 10 cm, size assigns T2a if the tumor remains confined.",c-eau-stage | c-nci-stage
+e-extent-larger,11,Confined to kidney,T2b,A confined tumor exceeding 10 cm is T2b.,c-eau-stage | c-nci-stage
+e-extent-sinus,5,Renal sinus fat,T3a,"The tumor has reached sinus fat without extending beyond Gerota’s fascia, the fascial envelope around the kidney.",c-eau-stage | c-nci-stage
+e-extent-vein,5,Renal vein or segmental branch,T3a,Tumor extends into a renal vein branch. Venous extension takes priority over the 5 cm diameter.,c-eau-stage | c-nci-stage
+e-extent-below,5,Vena cava below the diaphragm,T3b,The tumor extends into the inferior vena cava below the diaphragm without invasion of the caval wall.,c-eau-stage | c-nci-stage
+e-extent-above,5,Vena cava above the diaphragm,T3c,The upper extent is above the diaphragm. Invasion of the caval wall would also qualify at any height.,c-eau-stage | c-nci-stage
+e-extent-wall,5,Caval wall below the diaphragm,T3c,Invasion of the wall of the inferior vena cava qualifies even below the diaphragm.,c-eau-stage | c-nci-stage
+e-extent-beyond,5,Beyond Gerota’s fascia,T4,"Direct growth beyond the fascial envelope establishes T4, including direct invasion of the ipsilateral adrenal gland.",c-eau-stage | c-nci-stage

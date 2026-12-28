@@ -1,0 +1,16 @@
+﻿id,region,feature,event,call,status,truth,branch,reason,refs
+e-core-a-3p,A,Chromosome 3p,Arm loss,1,Detected,1,Trunk,One copy of the chromosome arm is lost before divergence.,b-p29656894 | b-p25837535
+e-core-b-3p,B,Chromosome 3p,Arm loss,1,Detected,1,Trunk,One copy of the chromosome arm is lost before divergence.,b-p29656894 | b-p25837535
+e-core-c-3p,C,Chromosome 3p,Arm loss,1,Detected,1,Trunk,One copy of the chromosome arm is lost before divergence.,b-p29656894 | b-p25837535
+e-core-a-vhl,A,VHL,Sequence variant,1,Detected,1,Trunk,All three regional lineages inherit this VHL alteration.,b-p29656894 | b-p25837535
+e-core-b-vhl,B,VHL,Sequence variant,1,Detected,1,Trunk,All three regional lineages inherit this VHL alteration.,b-p29656894 | b-p25837535
+e-core-c-vhl,C,VHL,Sequence variant,1,Detected,1,Trunk,All three regional lineages inherit this VHL alteration.,b-p29656894 | b-p25837535
+e-core-a-pbrm1,A,PBRM1,Sequence variant,0,Assessed absent,0,B and C,B and C share a later ancestor. The modeled change in C remains hidden because its test failed.,b-p29656894 | b-p25837535
+e-core-b-pbrm1,B,PBRM1,Sequence variant,1,Detected,1,B and C,B and C share a later ancestor. The modeled change in C remains hidden because its test failed.,b-p29656894 | b-p25837535
+e-core-c-pbrm1,C,PBRM1,Sequence variant,,Failed,1,B and C,B and C share a later ancestor. The modeled change in C remains hidden because its test failed.,b-p29656894 | b-p25837535
+e-core-a-mtor,A,MTOR,Sequence variant,0,Assessed absent,0,B only,An additional event appears after the B and C lineages diverge.,b-p29656894 | b-p25837535
+e-core-b-mtor,B,MTOR,Sequence variant,1,Detected,1,B only,An additional event appears after the B and C lineages diverge.,b-p29656894 | b-p25837535
+e-core-c-mtor,C,MTOR,Sequence variant,0,Assessed absent,0,B only,An additional event appears after the B and C lineages diverge.,b-p29656894 | b-p25837535
+e-core-a-setd2,A,SETD2,Sequence variant,0,Assessed absent,0,C only,"The last branch has a different event, measurable in C even though the PBRM1 test there failed.",b-p29656894 | b-p25837535
+e-core-b-setd2,B,SETD2,Sequence variant,0,Assessed absent,0,C only,"The last branch has a different event, measurable in C even though the PBRM1 test there failed.",b-p29656894 | b-p25837535
+e-core-c-setd2,C,SETD2,Sequence variant,1,Detected,1,C only,"The last branch has a different event, measurable in C even though the PBRM1 test there failed.",b-p29656894 | b-p25837535
