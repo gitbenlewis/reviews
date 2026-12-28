@@ -1,0 +1,6 @@
+id,measure,numerator,denominator,unit,window,sources
+eligible,Evaluable among people with postoperative samples,108,131,people,At least one sample within 120 days of surgery before adjuvant treatment or relapse,mrd
+detected,Detected among evaluable people,27,108,people,At least one sample within 120 days of surgery before adjuvant treatment or relapse,mrd
+relapse,Relapsed among evaluable people,51,108,people,At least one sample within 120 days of surgery before adjuvant treatment or relapse,mrd
+ppv,Relapsed among those with detection,25,27,people,At least one sample within 120 days of surgery before adjuvant treatment or relapse,mrd
+sensitivity,Detected among those with relapse,25,51,people,At least one sample within 120 days of surgery before adjuvant treatment or relapse,mrd

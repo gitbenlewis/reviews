@@ -1,0 +1,311 @@
+{
+  "flow": [
+    {
+      "id": "initial",
+      "label": "Initial lung adenocarcinomas",
+      "count": 2522,
+      "meaning": "One tumor per person in this series. The DNA panel came first.",
+      "sources": "rna"
+    },
+    {
+      "id": "negative",
+      "label": "No driver on DNA testing",
+      "count": 589,
+      "meaning": "The study used a defined panel and list of drivers. Other events could still be present.",
+      "sources": "rna"
+    },
+    {
+      "id": "tissue",
+      "label": "Tissue left for extraction",
+      "count": 275,
+      "meaning": "314 lacked tissue for the RNA step. Their RNA results are unknown.",
+      "sources": "rna"
+    },
+    {
+      "id": "attempted",
+      "label": "RNA sequencing attempted",
+      "count": 254,
+      "meaning": "21 specimens had insufficient RNA quality before sequencing.",
+      "sources": "rna"
+    },
+    {
+      "id": "successful",
+      "label": "Passed sequencing checks",
+      "count": 232,
+      "meaning": "22 attempts failed coverage. The assay could not resolve their status.",
+      "sources": "rna"
+    },
+    {
+      "id": "positive",
+      "label": "Additional positive findings",
+      "count": 36,
+      "meaning": "196 successfully tested samples remained negative. The study identified 33 findings as actionable, including 27 in-frame fusions and six MET exon 14 skipping events.",
+      "sources": "rna"
+    }
+  ],
+  "landscape": [
+    {
+      "id": "g1",
+      "histology": "Adenocarcinoma",
+      "feature": "KRAS",
+      "definition": "Cancer-associated mutation",
+      "cohort_size": 230,
+      "positive": 74,
+      "reported_percent": "",
+      "unit": "tumors",
+      "note": "Resected tumors. The authors restricted this analysis to known cancer-associated events.",
+      "sources": "luad"
+    },
+    {
+      "id": "g2",
+      "histology": "Adenocarcinoma",
+      "feature": "EGFR",
+      "definition": "Cancer-associated mutation",
+      "cohort_size": 230,
+      "positive": 26,
+      "reported_percent": "",
+      "unit": "tumors",
+      "note": "Resected tumors. The authors restricted this analysis to known cancer-associated events.",
+      "sources": "luad"
+    },
+    {
+      "id": "g3",
+      "histology": "Adenocarcinoma",
+      "feature": "BRAF",
+      "definition": "Cancer-associated mutation",
+      "cohort_size": 230,
+      "positive": 16,
+      "reported_percent": "",
+      "unit": "tumors",
+      "note": "Resected tumors. The authors restricted this analysis to known cancer-associated events.",
+      "sources": "luad"
+    },
+    {
+      "id": "g4",
+      "histology": "Adenocarcinoma",
+      "feature": "TP53",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 46,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g5",
+      "histology": "Adenocarcinoma",
+      "feature": "KRAS",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 33,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g6",
+      "histology": "Adenocarcinoma",
+      "feature": "STK11",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 17,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g7",
+      "histology": "Adenocarcinoma",
+      "feature": "KEAP1",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 17,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g8",
+      "histology": "Adenocarcinoma",
+      "feature": "EGFR",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 14,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g9",
+      "histology": "Adenocarcinoma",
+      "feature": "BRAF",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 10,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g10",
+      "histology": "Adenocarcinoma",
+      "feature": "PIK3CA",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 7,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g11",
+      "histology": "Adenocarcinoma",
+      "feature": "MET",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 7,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g12",
+      "histology": "Adenocarcinoma",
+      "feature": "RB1",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 4,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g13",
+      "histology": "Adenocarcinoma",
+      "feature": "CDKN2A",
+      "definition": "Mutation, broader call set",
+      "cohort_size": 230,
+      "positive": "",
+      "reported_percent": 4,
+      "unit": "tumors",
+      "note": "Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.",
+      "sources": "luad"
+    },
+    {
+      "id": "g14",
+      "histology": "Squamous carcinoma",
+      "feature": "TP53",
+      "definition": "Mutation",
+      "cohort_size": 178,
+      "positive": "",
+      "reported_percent": 81,
+      "unit": "tumors",
+      "note": "Reported whole percentage, initial mutation analysis. Additional review of reads identified further potential calls.",
+      "sources": "lusc"
+    },
+    {
+      "id": "g15",
+      "histology": "Squamous carcinoma",
+      "feature": "NFE2L2 / KEAP1 axis",
+      "definition": "Pathway alteration",
+      "cohort_size": 178,
+      "positive": "",
+      "reported_percent": 34,
+      "unit": "tumors",
+      "note": "Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.",
+      "sources": "lusc"
+    },
+    {
+      "id": "g16",
+      "histology": "Squamous carcinoma",
+      "feature": "Squamous differentiation",
+      "definition": "Pathway alteration",
+      "cohort_size": 178,
+      "positive": "",
+      "reported_percent": 44,
+      "unit": "tumors",
+      "note": "Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.",
+      "sources": "lusc"
+    },
+    {
+      "id": "g17",
+      "histology": "Squamous carcinoma",
+      "feature": "PI3K / AKT",
+      "definition": "Pathway alteration",
+      "cohort_size": 178,
+      "positive": "",
+      "reported_percent": 47,
+      "unit": "tumors",
+      "note": "Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.",
+      "sources": "lusc"
+    },
+    {
+      "id": "g18",
+      "histology": "Squamous carcinoma",
+      "feature": "CDKN2A / RB1",
+      "definition": "Pathway alteration",
+      "cohort_size": 178,
+      "positive": "",
+      "reported_percent": 72,
+      "unit": "tumors",
+      "note": "Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.",
+      "sources": "lusc"
+    }
+  ],
+  "landmark": [
+    {
+      "id": "eligible",
+      "measure": "Evaluable among people with postoperative samples",
+      "numerator": 108,
+      "denominator": 131,
+      "unit": "people",
+      "window": "At least one sample within 120 days of surgery before adjuvant treatment or relapse",
+      "sources": "mrd"
+    },
+    {
+      "id": "detected",
+      "measure": "Detected among evaluable people",
+      "numerator": 27,
+      "denominator": 108,
+      "unit": "people",
+      "window": "At least one sample within 120 days of surgery before adjuvant treatment or relapse",
+      "sources": "mrd"
+    },
+    {
+      "id": "relapse",
+      "measure": "Relapsed among evaluable people",
+      "numerator": 51,
+      "denominator": 108,
+      "unit": "people",
+      "window": "At least one sample within 120 days of surgery before adjuvant treatment or relapse",
+      "sources": "mrd"
+    },
+    {
+      "id": "ppv",
+      "measure": "Relapsed among those with detection",
+      "numerator": 25,
+      "denominator": 27,
+      "unit": "people",
+      "window": "At least one sample within 120 days of surgery before adjuvant treatment or relapse",
+      "sources": "mrd"
+    },
+    {
+      "id": "sensitivity",
+      "measure": "Detected among those with relapse",
+      "numerator": 25,
+      "denominator": 51,
+      "unit": "people",
+      "window": "At least one sample within 120 days of surgery before adjuvant treatment or relapse",
+      "sources": "mrd"
+    }
+  ]
+}

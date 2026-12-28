@@ -1,0 +1,157 @@
+{
+  "actions": [
+    {
+      "id": "oscombo",
+      "date": "2024-02-16",
+      "drug": "Osimertinib with platinum-based chemotherapy",
+      "category": "Approval",
+      "scope": "Locally advanced or metastatic non-small cell lung cancer with EGFR exon 19 deletion or exon 21 L858R detected by an FDA-approved test.",
+      "detail": "FLAURA2 studied previously untreated advanced disease. The comparison includes osimertinib in both groups.",
+      "trial": "fla",
+      "sources": "fda2"
+    },
+    {
+      "id": "oscrt",
+      "date": "2024-09-25",
+      "drug": "Osimertinib",
+      "category": "Approval",
+      "scope": "Adults with locally advanced unresectable stage III disease, no progression during or after concurrent or sequential platinum chemoradiotherapy, and EGFR exon 19 deletion or exon 21 L858R by an FDA-approved test.",
+      "detail": "Retain the no-progression and treatment-history restrictions when reading the notice.",
+      "trial": "laura",
+      "sources": "fda1"
+    },
+    {
+      "id": "nivoperi",
+      "date": "2024-10-03",
+      "drug": "Nivolumab with platinum-doublet chemotherapy before surgery, then nivolumab",
+      "category": "Approval",
+      "scope": "Adults with resectable non-small cell lung cancer, tumor at least 4 cm or node positive, without known EGFR mutations or ALK rearrangements.",
+      "detail": "The action covers a treatment sequence. CheckMate 816 evaluated a different sequence.",
+      "trial": "neo",
+      "sources": "fda6"
+    },
+    {
+      "id": "zen",
+      "date": "2024-12-04",
+      "drug": "Zenocutuzumab-zbco",
+      "category": "Accelerated approval",
+      "scope": "Adults with advanced, unresectable or metastatic NRG1 fusion-positive non-small cell lung cancer progressing on or after systemic therapy.",
+      "detail": "The 64-person FDA lung set had a centrally assessed response rate of 33% (95% CI 22–46%). The published investigator assessment used a different population.",
+      "trial": "nrg",
+      "sources": "fda3 areg"
+    },
+    {
+      "id": "dato",
+      "date": "2025-06-23",
+      "drug": "Datopotamab deruxtecan-dlnk",
+      "category": "Accelerated approval",
+      "scope": "Adults with locally advanced or metastatic EGFR-mutated non-small cell lung cancer after EGFR-directed therapy and platinum-based chemotherapy.",
+      "detail": "FDA pooled 114 previously treated participants across TROPION-Lung05 and TROPION-Lung01. The selection marker differs from the conjugate’s TROP2 target.",
+      "trial": "",
+      "sources": "fda4 adc areg"
+    }
+  ],
+  "burden": [
+    {
+      "id": "cmtox",
+      "trial": "cm",
+      "measure": "Grade 3 or 4 treatment-related events",
+      "population": "176 treated per arm",
+      "value": "33.5% vs 36.9%",
+      "interpretation": "Treatment-related events use an attribution judgment. Do not compare their percentages with all-cause grade 3–5 events in another study.",
+      "sources": "cm"
+    },
+    {
+      "id": "cmop",
+      "trial": "pathcr",
+      "measure": "Underwent definitive surgery",
+      "population": "179 randomized per arm",
+      "value": "83.2% vs 75.4%",
+      "interpretation": "The population reaching surgery is selected after randomization. A resected-only calculation answers another question.",
+      "sources": "cm"
+    },
+    {
+      "id": "knall",
+      "trial": "kn5",
+      "measure": "Grade 3–5 adverse events, any cause",
+      "population": "278 vs 280 treated",
+      "value": "74.8% vs 70.0%",
+      "interpretation": "One randomized control participant did not enter the safety population. Use the five-year analysis for these figures.",
+      "sources": "kn5"
+    },
+    {
+      "id": "knq",
+      "trial": "kn",
+      "measure": "Patient-reported global health and quality of life",
+      "population": "554 completed at least one QLQ-C30 assessment. This does not imply 554 at week 18.",
+      "value": "Week 18 adjusted difference in change +4.9 points (95% CI 1.4–8.3), combination minus control.",
+      "interpretation": "This is the companion patient-reported analysis, not a five-year estimate. The symptom deterioration HR was 0.79 (95% CI 0.58–1.06). The endpoints answer different questions.",
+      "sources": "pro"
+    },
+    {
+      "id": "herild",
+      "trial": "her",
+      "measure": "Adjudicated drug-related interstitial lung disease",
+      "population": "101 vs 50 treated",
+      "value": "13/101 vs 14/50",
+      "interpretation": "The denominators differ from those in the efficacy analysis. The categories include multiple grades of severity.",
+      "sources": "her"
+    }
+  ],
+  "measures": [
+    {
+      "id": "population",
+      "term": "Analysis population",
+      "definition": "The people included in an estimate. A trial can report survival in everyone randomized, toxicity in those treated and brain response in a smaller group with measurable lesions.",
+      "sources": "kn5 her alex"
+    },
+    {
+      "id": "os",
+      "term": "Overall survival (OS)",
+      "definition": "Time from a defined starting point to death from any cause. Check where the clock starts. A trial that randomizes after chemoradiation omits the time spent receiving that treatment.",
+      "sources": "endpoints pac"
+    },
+    {
+      "id": "pfs",
+      "term": "Progression-free survival (PFS)",
+      "definition": "Time to disease progression or death under the protocol. Scan frequency, missed assessments and the choice of reviewer can affect when progression is observed.",
+      "sources": "endpoints fla"
+    },
+    {
+      "id": "efs",
+      "term": "Event-free survival (EFS)",
+      "definition": "Time to the first event on a specified list. In a surgical study, progression that prevents surgery can count. Check the protocol before comparing two definitions.",
+      "sources": "endpoints cm"
+    },
+    {
+      "id": "response",
+      "term": "Objective response rate (ORR)",
+      "definition": "The fraction meeting complete or partial response criteria. Look for any confirmation requirement, the assessor and the analysis denominator. Response duration answers a separate question.",
+      "sources": "endpoints met"
+    },
+    {
+      "id": "recist",
+      "term": "RECIST",
+      "definition": "Response Evaluation Criteria in Solid Tumors. These rules classify changes on imaging. A pathological complete response uses examination of tissue after surgery.",
+      "sources": "recist cm"
+    },
+    {
+      "id": "hr",
+      "term": "Hazard ratio (HR)",
+      "definition": "A comparison of the instantaneous event rates among those still at risk in each group. One indicates equal hazards. A single estimate can hide changes over time.",
+      "sources": "hazard"
+    },
+    {
+      "id": "ci",
+      "term": "Confidence interval (CI)",
+      "definition": "An interval reflecting uncertainty under the analysis assumptions. Read the reported confidence level. For a ratio the no-difference value is one. For a difference it is zero.",
+      "sources": "cm pro hazard"
+    },
+    {
+      "id": "censor",
+      "term": "Censoring",
+      "definition": "An event time is known only up to a point. In a survival analysis, a participant last known alive contributes observed follow-up through that time. Investigate why observation ended.",
+      "sources": "km reg"
+    }
+  ]
+}

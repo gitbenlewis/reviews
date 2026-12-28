@@ -1,0 +1,94 @@
+{
+  "exercises": [
+    {
+      "id": "1",
+      "title": "Count assays, then tumors",
+      "input": "flow.csv and landscape.csv · observed",
+      "task": "Keep 36 findings fixed and change the denominator. Then recompute the cancer-associated KRAS fraction in resected adenocarcinoma.",
+      "answer": "36/254 and 36/232 give different yields. In a separate study 74/230 is 32.2%. The missing assays have no observed call.",
+      "caveat": "Only divide by a defined eligible group. Rounded percentages cannot recover exact counts.",
+      "sources": "rna luad"
+    },
+    {
+      "id": "2",
+      "title": "Build a joint table",
+      "input": "profiles.csv · synthetic",
+      "task": "Count KRAS and TP53 calls in the order both, KRAS only, TP53 only, neither. Exclude unknowns for either gene.",
+      "answer": "The four cells are 2, 1, 6 and 3. Two profiles lack a joint measurement. Sum the table before quoting a proportion.",
+      "caveat": "These invented samples combine histologies. Even in real data a pooled association could reflect that mixture.",
+      "sources": "camp co"
+    },
+    {
+      "id": "3",
+      "title": "Mix two spectra",
+      "input": "observations.csv · synthetic",
+      "task": "Each row is a substitution class. Columns a and b give template counts, c gives observed counts. Average a and b assuming equal opportunities, then subtract c.",
+      "answer": "All three residuals are zero. A single source with the shape of c would fit equally well. Preserve the class labels when aligning rows.",
+      "caveat": "Three collapsed substitution classes cannot identify a mutational process. Real signatures require richer context and an appropriate reference.",
+      "sources": "smoke"
+    },
+    {
+      "id": "4",
+      "title": "Explain one allele fraction twice",
+      "input": "observations.csv · synthetic",
+      "task": "Use a as tumor fraction p, b as carrier fraction f among tumor cells and c as tumor copy number C. Evaluate pf / (pC + 2(1 − p)).",
+      "answer": "A sparse clonal tumor and a purer subclone both yield 6%. Copy gain changes the denominator. Here only one copy is mutant in each carrier.",
+      "caveat": "Assumes diploid normal cells, no sampling bias and uniform total copy number within tumor cells.",
+      "sources": "purity"
+    },
+    {
+      "id": "5",
+      "title": "Audit a fusion table",
+      "input": "observations.csv · synthetic",
+      "task": "Columns a and b are DNA and RNA calls. Column c labels the reported event if any. Count positive RNA results only among valid DNA negatives with readable RNA.",
+      "answer": "F1 adds a finding, F4 stays negative. F2 had no DNA coverage, F3 failed RNA testing, F5 was DNA positive and F6 had no RNA test.",
+      "caveat": "A conditional yield in this exercise cannot measure clinical sensitivity.",
+      "sources": "rna cyt"
+    },
+    {
+      "id": "6",
+      "title": "Separate expression from composition",
+      "input": "observations.csv · synthetic",
+      "task": "The same gene set has fixed mean linear expression b in tumor and c in stroma. Use tumor RNA fraction a to compute ab + (1 − a)c.",
+      "answer": "The bulk score shifts from 8.4 to 4.4 with no within-compartment change. Replace a with the same fraction for both samples to remove the difference.",
+      "caveat": "Do not average log values as molecule counts. RNA fraction need not equal cell fraction. No enrichment test is implied.",
+      "sources": "sc"
+    },
+    {
+      "id": "7",
+      "title": "Choose the unit of analysis",
+      "input": "observations.csv · synthetic",
+      "task": "Divide the number of cells of interest a by the captured cells b for each donor. Compare the mean donor fraction with the pooled fraction.",
+      "answer": "The pool gives 29/115. Each donor weighted equally gives (0.8 + 0.2 + 0.2)/3 = 0.4. The high-yield donor dominates the pool.",
+      "caveat": "Three donors are three biological units. A larger cell count alone cannot replace biological replication.",
+      "sources": "cells sc"
+    },
+    {
+      "id": "8",
+      "title": "Rebuild a survival curve",
+      "input": "observations.csv · synthetic",
+      "task": "Column a is time in days and b indicates death (1) or censoring (0). Multiply survival by 1 − deaths / at risk at each death time.",
+      "answer": "Six are at risk just before day 2. Count that death before the tied censoring. Survival becomes 5/6, then 5/8 at day 4 and 5/16 at day 7.",
+      "caveat": "Censoring ends observed follow-up. The estimator relies on assumptions about censoring. Stop at observed times.",
+      "sources": "km"
+    },
+    {
+      "id": "9",
+      "title": "Miss a rare molecule",
+      "input": "observations.csv · synthetic",
+      "task": "Use a as mutant probability p and b as independent molecules n. Compute (1 − p) raised to n.",
+      "answer": "At 0.5%, the chance of zero mutant draws drops from about 61% with 100 molecules to about 8% with 500. With p = 0 the chance is one.",
+      "caveat": "No technical losses or assay error are included. Sequencing reads may duplicate the same molecule.",
+      "sources": "sample plasma"
+    },
+    {
+      "id": "10",
+      "title": "Align observations over time",
+      "input": "observations.csv · synthetic",
+      "task": "Column a is month, b is the call for one baseline variant and c is coverage. Retain the first and last positive samples and classify the gap.",
+      "answer": "Only months 0 and 9 have observed positive calls. Plasma at month 3 had no detection. Month 6 is missing. Imaging at month 8 did not sequence the lesion.",
+      "caveat": "The interval cannot date a new clone. Histologic transformation needs appropriate tissue evidence.",
+      "sources": "res plasma"
+    }
+  ]
+}

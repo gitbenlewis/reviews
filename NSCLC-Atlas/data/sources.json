@@ -1,0 +1,804 @@
+{
+  "sources": [
+    {
+      "id": "rna",
+      "author": "Benayed R et al.",
+      "title": "High Yield of RNA Sequencing for Targetable Kinase Fusions in Lung Adenocarcinomas with No Mitogenic Driver Alteration Detected by DNA Sequencing and Low Tumor Mutation Burden",
+      "venue": "Clinical Cancer Research",
+      "year": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679790/",
+      "locator": "Abstract, Figures 2 and 3A, results on driver-negative cases",
+      "kind": "Assay cohort"
+    },
+    {
+      "id": "path",
+      "author": "Yatabe Y et al.",
+      "title": "Best Practices Recommendations for Diagnostic Immunohistochemistry in Lung Cancer",
+      "venue": "J Thorac Oncol",
+      "year": "2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30572031/",
+      "locator": "Diagnostic immunohistochemistry, questions 1–3 on TTF1 and p40",
+      "kind": "Consensus"
+    },
+    {
+      "id": "stage",
+      "author": "Rami-Porta R et al.",
+      "title": "The International Association for the Study of Lung Cancer Lung Cancer Staging Project: Proposals for Revision of the TNM Stage Groups in the Forthcoming (Ninth) Edition of the TNM Classification for Lung Cancer",
+      "venue": "J Thorac Oncol",
+      "year": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38447919/",
+      "locator": "Methods and results, proposed ninth edition stage groups",
+      "kind": "Staging project"
+    },
+    {
+      "id": "smoke",
+      "author": "Alexandrov LB et al.",
+      "title": "Mutational signatures associated with tobacco smoking in human cancer",
+      "venue": "Science",
+      "year": "2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27811275/",
+      "locator": "Abstract and mutational signatures by organ",
+      "kind": "Genomic series"
+    },
+    {
+      "id": "tracer",
+      "author": "Al Bakir M et al.",
+      "title": "The evolution of non-small cell lung cancer metastases in TRACERx",
+      "venue": "Nature",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37046095/",
+      "locator": "Results on metastatic seeding and timing",
+      "kind": "Longitudinal cohort"
+    },
+    {
+      "id": "plasma",
+      "author": "Pascual J et al.",
+      "title": "ESMO recommendations on the use of circulating tumour DNA assays for patients with cancer: a report from the ESMO Precision Medicine Working Group",
+      "venue": "Ann Oncol",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35809752/",
+      "locator": "Abstract, limitations of negative results and residual disease",
+      "kind": "Consensus"
+    },
+    {
+      "id": "cyt",
+      "author": "Lindeman NI et al.",
+      "title": "Updated Molecular Testing Guideline for the Selection of Lung Cancer Patients for Treatment With Targeted Tyrosine Kinase Inhibitors: Guideline From the College of American Pathologists, the International Association for the Study of Lung Cancer, and the Association for Molecular Pathology",
+      "venue": "J Thorac Oncol",
+      "year": "2018",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29396253/",
+      "locator": "Recommendations on specimen types, testing methods and targets",
+      "kind": "Guideline"
+    },
+    {
+      "id": "luad",
+      "author": "Cancer Genome Atlas Research Network",
+      "title": "Comprehensive molecular profiling of lung adenocarcinoma",
+      "venue": "Nature",
+      "year": "2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/",
+      "locator": "Results, somatic mutations and RTK/RAS/RAF pathway, Supplementary Figure 9a discussion",
+      "kind": "Genomic series"
+    },
+    {
+      "id": "lusc",
+      "author": "Cancer Genome Atlas Research Network",
+      "title": "Comprehensive genomic characterization of squamous cell lung cancers",
+      "venue": "Nature",
+      "year": "2012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/",
+      "locator": "Abstract and Figures 1–3, squamous tumors",
+      "kind": "Genomic series"
+    },
+    {
+      "id": "camp",
+      "author": "Campbell JD et al.",
+      "title": "Distinct patterns of somatic genome alterations in lung adenocarcinomas and squamous cell carcinomas",
+      "venue": "Nat Genet",
+      "year": "2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4884143/",
+      "locator": "Abstract and recurrent pathway alterations by histology",
+      "kind": "Genomic series"
+    },
+    {
+      "id": "ada",
+      "author": "Tsuboi M et al.",
+      "title": "Overall Survival with Osimertinib in Resected EGFR-Mutated NSCLC",
+      "venue": "N Engl J Med",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37272535/",
+      "locator": "Overall survival analysis, combined stage IB–IIIA population",
+      "kind": "Trial report"
+    },
+    {
+      "id": "laura",
+      "author": "Lu S et al.",
+      "title": "Osimertinib after Chemoradiotherapy in Stage III EGFR-Mutated NSCLC",
+      "venue": "N Engl J Med",
+      "year": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38828946/",
+      "locator": "Primary analysis, independent central review of progression-free survival",
+      "kind": "Trial report"
+    },
+    {
+      "id": "fla",
+      "author": "Planchard D et al.",
+      "title": "Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC",
+      "venue": "N Engl J Med",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37937763/",
+      "locator": "Primary analysis of investigator-assessed progression-free survival and Figure 1",
+      "kind": "Trial report"
+    },
+    {
+      "id": "flaos",
+      "author": "Jänne PA et al.",
+      "title": "Survival with Osimertinib plus Chemotherapy in EGFR-Mutated Advanced NSCLC",
+      "venue": "N Engl J Med",
+      "year": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41104938/",
+      "locator": "Statistical analysis and results, final data cutoff, follow-up in censored patients and overall survival",
+      "kind": "Trial update"
+    },
+    {
+      "id": "cm",
+      "author": "Forde PM et al.",
+      "title": "Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer",
+      "venue": "N Engl J Med",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844511/",
+      "locator": "Methods, efficacy analyses, Table 2 (safety) and Supplementary Table S5 (surgery)",
+      "kind": "Trial report"
+    },
+    {
+      "id": "cmos",
+      "author": "Forde PM et al.",
+      "title": "Overall Survival with Neoadjuvant Nivolumab plus Chemotherapy in Lung Cancer",
+      "venue": "N Engl J Med",
+      "year": "2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40454642/",
+      "locator": "Abstract, overall survival at final analysis",
+      "kind": "Trial update"
+    },
+    {
+      "id": "kn",
+      "author": "Paz-Ares L et al.",
+      "title": "Pembrolizumab plus Chemotherapy for Squamous Non-Small-Cell Lung Cancer",
+      "venue": "N Engl J Med",
+      "year": "2018",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30280635/",
+      "locator": "Methods and results, first interim survival analysis",
+      "kind": "Trial report"
+    },
+    {
+      "id": "kn5",
+      "author": "Novello S et al.",
+      "title": "Pembrolizumab Plus Chemotherapy in Squamous Non-Small-Cell Lung Cancer: 5-Year Update of the Phase III KEYNOTE-407 Study",
+      "venue": "J Clin Oncol",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082300/",
+      "locator": "Abstract and results, five-year analysis",
+      "kind": "Trial update"
+    },
+    {
+      "id": "pro",
+      "author": "Mazieres J et al.",
+      "title": "Health-Related Quality of Life With Carboplatin-Paclitaxel or nab-Paclitaxel With or Without Pembrolizumab in Patients With Metastatic Squamous Non-Small-Cell Lung Cancer",
+      "venue": "J Clin Oncol",
+      "year": "2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31751163/",
+      "locator": "Methods and results, global health status and symptoms at weeks 9 and 18",
+      "kind": "Patient reports"
+    },
+    {
+      "id": "pac",
+      "author": "Spigel DR et al.",
+      "title": "Five-Year Survival Outcomes From the PACIFIC Trial: Durvalumab After Chemoradiotherapy in Stage III Non-Small-Cell Lung Cancer",
+      "venue": "J Clin Oncol",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+      "locator": "Abstract and results, five-year estimates from randomization",
+      "kind": "Trial update"
+    },
+    {
+      "id": "neo",
+      "author": "Cascone T et al.",
+      "title": "Perioperative Nivolumab in Resectable Lung Cancer",
+      "venue": "N Engl J Med",
+      "year": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38749033/",
+      "locator": "Abstract, event-free survival and perioperative design",
+      "kind": "Trial report"
+    },
+    {
+      "id": "eg20",
+      "author": "Zhou C et al.",
+      "title": "Amivantamab plus Chemotherapy in NSCLC with EGFR Exon 20 Insertions",
+      "venue": "N Engl J Med",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37870976/",
+      "locator": "Abstract, eligibility and independent central assessment",
+      "kind": "Trial report"
+    },
+    {
+      "id": "alex",
+      "author": "Gadgeel S et al.",
+      "title": "Alectinib versus crizotinib in treatment-naive anaplastic lymphoma kinase-positive (ALK+) non-small-cell lung cancer: CNS efficacy results from the ALEX study",
+      "venue": "Ann Oncol",
+      "year": "2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6290889/",
+      "locator": "Baseline CNS population, Figure 4A–B, RECIST response by prior radiotherapy",
+      "kind": "Trial analysis"
+    },
+    {
+      "id": "met",
+      "author": "Wolf J et al.",
+      "title": "Capmatinib in MET Exon 14-Mutated or MET-Amplified Non-Small-Cell Lung Cancer",
+      "venue": "N Engl J Med",
+      "year": "2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32877583/",
+      "locator": "Methods and efficacy table, exon 14 cohorts 4 and 5b, separate tissue copy number strata and cutoff footnote",
+      "kind": "Trial report"
+    },
+    {
+      "id": "braf",
+      "author": "Planchard D et al.",
+      "title": "Dabrafenib plus trametinib in patients with previously treated BRAF(V600E)-mutant metastatic non-small cell lung cancer: an open-label, multicentre phase 2 trial",
+      "venue": "Lancet Oncol",
+      "year": "2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4993103/",
+      "locator": "Methods and findings, previously treated BRAF V600E group",
+      "kind": "Trial report"
+    },
+    {
+      "id": "ros",
+      "author": "Shaw AT et al.",
+      "title": "Crizotinib in ROS1-rearranged non-small-cell lung cancer",
+      "venue": "N Engl J Med",
+      "year": "2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4264527/",
+      "locator": "Abstract and fusion partners in advanced disease",
+      "kind": "Trial report"
+    },
+    {
+      "id": "ret",
+      "author": "Zhou C et al.",
+      "title": "First-Line Selpercatinib or Chemotherapy and Pembrolizumab in RET Fusion-Positive NSCLC",
+      "venue": "N Engl J Med",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+      "locator": "Abstract, prespecified pembrolizumab population and all randomized participants",
+      "kind": "Trial report"
+    },
+    {
+      "id": "kras",
+      "author": "de Langen AJ et al.",
+      "title": "Sotorasib versus docetaxel for previously treated non-small-cell lung cancer with KRAS G12C mutation: a randomised, open-label, phase 3 trial",
+      "venue": "Lancet",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36764316/",
+      "locator": "Findings, masked central review and safety",
+      "kind": "Trial report"
+    },
+    {
+      "id": "switch",
+      "author": "Patricelli MP et al.",
+      "title": "Selective Inhibition of Oncogenic KRAS Output with Small Molecules Targeting the Inactive State",
+      "venue": "Cancer Discov",
+      "year": "2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26739882/",
+      "locator": "Abstract, mutant cysteine and inactive KRAS binding",
+      "kind": "Mechanism"
+    },
+    {
+      "id": "her",
+      "author": "Goto K et al.",
+      "title": "Trastuzumab Deruxtecan in Patients With HER2-Mutant Metastatic Non-Small-Cell Lung Cancer: Primary Results From the Randomized, Phase II DESTINY-Lung02 Trial",
+      "venue": "J Clin Oncol",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10617843/",
+      "locator": "Abstract, confirmed response and drug-related pneumonitis by dose",
+      "kind": "Trial report"
+    },
+    {
+      "id": "ntrk",
+      "author": "Drilon A et al.",
+      "title": "Efficacy of Larotrectinib in TRK Fusion-Positive Cancers in Adults and Children",
+      "venue": "N Engl J Med",
+      "year": "2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5857389/",
+      "locator": "Abstract, independent response review across tumor types",
+      "kind": "Pooled trials"
+    },
+    {
+      "id": "nrg",
+      "author": "Schram AM et al.",
+      "title": "Efficacy of Zenocutuzumab in NRG1 Fusion-Positive Cancer",
+      "venue": "N Engl J Med",
+      "year": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+      "locator": "Abstract, lung subset and all evaluable cancers",
+      "kind": "Trial report"
+    },
+    {
+      "id": "res",
+      "author": "Schoenfeld AJ et al.",
+      "title": "Tumor Analyses Reveal Squamous Transformation and Off-Target Alterations As Early Resistance Mechanisms to First-line Osimertinib in EGFR-Mutant Lung Cancer",
+      "venue": "Clin Cancer Res",
+      "year": "2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7448565/",
+      "locator": "Abstract and results, transformations and resistance mechanisms",
+      "kind": "Paired biopsies"
+    },
+    {
+      "id": "sc",
+      "author": "Lambrechts D et al.",
+      "title": "Phenotype molding of stromal cells in the lung tumor microenvironment",
+      "venue": "Nat Med",
+      "year": "2018",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29988129/",
+      "locator": "Abstract, cellular composition and stromal phenotypes",
+      "kind": "Single-cell study"
+    },
+    {
+      "id": "pd1",
+      "author": "Rizvi NA et al.",
+      "title": "Cancer immunology. Mutational landscape determines sensitivity to PD-1 blockade in non-small cell lung cancer",
+      "venue": "Science",
+      "year": "2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25765070/",
+      "locator": "Abstract, mutation load and neoantigen response",
+      "kind": "Correlative study"
+    },
+    {
+      "id": "pdl",
+      "author": "Tsao MS et al.",
+      "title": "PD-L1 Immunohistochemistry Comparability Study in Real-Life Clinical Samples: Results of Blueprint Phase 2 Project",
+      "venue": "J Thorac Oncol",
+      "year": "2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8386299/",
+      "locator": "Results, tumor and immune cell staining across platforms",
+      "kind": "Assay comparison"
+    },
+    {
+      "id": "co",
+      "author": "Papillon-Cavanagh S et al.",
+      "title": "STK11 and KEAP1 mutations as prognostic biomarkers in an observational real-world lung adenocarcinoma cohort",
+      "venue": "ESMO Open",
+      "year": "2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199918/",
+      "locator": "Methods and results, prognosis and treatment interaction",
+      "kind": "Observational study"
+    },
+    {
+      "id": "lm",
+      "author": "Le Rhun E et al.",
+      "title": "Leptomeningeal metastasis from solid tumours: EANO-ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up",
+      "venue": "ESMO Open",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37863528/",
+      "locator": "Diagnosis, imaging, cytology and response assessment",
+      "kind": "Guideline"
+    },
+    {
+      "id": "tk",
+      "author": "Yun CH et al.",
+      "title": "Structures of lung cancer-derived EGFR mutants and inhibitor complexes: mechanism of activation and insights into differential inhibitor sensitivity",
+      "venue": "Cancer Cell",
+      "year": "2007",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1939942/",
+      "locator": "Abstract and kinase structures with gefitinib",
+      "kind": "Structure study"
+    },
+    {
+      "id": "mrd",
+      "author": "Abbosh C et al.",
+      "title": "Tracking early lung cancer metastatic dissemination in TRACERx using ctDNA",
+      "venue": "Nature",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614605/",
+      "locator": "Figure 3a–d and results, postoperative landmark and relapse definition",
+      "kind": "Longitudinal cohort"
+    },
+    {
+      "id": "adc",
+      "author": "Mi Y et al.",
+      "title": "Advances in antibody-drug conjugate-based combination therapy strategies for non-small cell lung cancer",
+      "venue": "Expert Opin Biol Ther",
+      "year": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42467409/",
+      "locator": "Antibody–drug conjugate design and investigational targets",
+      "kind": "Review"
+    },
+    {
+      "id": "elios",
+      "author": "Piotrowska Z et al.",
+      "title": "ELIOS: A Multicenter, Molecular Profiling Study of Patients with EGFR-Mutant Advanced Non-Small Cell Lung Cancer Treated with First-Line Osimertinib",
+      "venue": "Cancer Discov",
+      "year": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41790042/",
+      "locator": "Results, evaluable paired samples at progression",
+      "kind": "Paired biopsies"
+    },
+    {
+      "id": "pd",
+      "author": "Borst J et al.",
+      "title": "Mechanism of action of PD-1 receptor/ligand targeted cancer immunotherapy",
+      "venue": "Eur J Immunol",
+      "year": "2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34106465/",
+      "locator": "PD-1 and ligand interactions in immune regulation",
+      "kind": "Mechanism review"
+    },
+    {
+      "id": "her2",
+      "author": "Ren S et al.",
+      "title": "Consensus for HER2 alterations testing in non-small-cell lung cancer",
+      "venue": "ESMO Open",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35149428/",
+      "locator": "Testing and interpretation by HER2 alteration class",
+      "kind": "Consensus"
+    },
+    {
+      "id": "c797",
+      "author": "Niederst MJ et al.",
+      "title": "The Allelic Context of the C797S Mutation Acquired upon Treatment with Third-Generation EGFR Inhibitors Impacts Sensitivity to Subsequent Treatment Strategies",
+      "venue": "Clin Cancer Res",
+      "year": "2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25964297/",
+      "locator": "EGFR C797S in model systems and allelic context",
+      "kind": "Model study"
+    },
+    {
+      "id": "purity",
+      "author": "Carter SL et al.",
+      "title": "Absolute quantification of somatic DNA alterations in human cancer",
+      "venue": "Nat Biotechnol",
+      "year": "2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22544022/",
+      "locator": "Absolute copy number and tumor purity",
+      "kind": "Methods"
+    },
+    {
+      "id": "km",
+      "author": "Goel MK et al.",
+      "title": "Understanding survival analysis: Kaplan-Meier estimate",
+      "venue": "Int J Ayurveda Res",
+      "year": "2010",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21455458/",
+      "locator": "Product-limit calculation and censored survival times",
+      "kind": "Methods"
+    },
+    {
+      "id": "cells",
+      "author": "Junttila S et al.",
+      "title": "Benchmarking methods for detecting differential states between conditions from multi-subject single-cell RNA-seq data",
+      "venue": "Brief Bioinform",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35880426/",
+      "locator": "Differential states and multi-subject designs",
+      "kind": "Methods"
+    },
+    {
+      "id": "sample",
+      "author": "Gamisch A et al.",
+      "title": "Molecular sampling limits of ctDNA detection in clinical plasma samples",
+      "venue": "J Liq Biopsy",
+      "year": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42433604/",
+      "locator": "Abstract, limits imposed by finite numbers of molecules",
+      "kind": "Methods"
+    },
+    {
+      "id": "lineage",
+      "author": "Sato Y et al.",
+      "title": "Histologic transformation in lung cancer: when one door shuts, another opens",
+      "venue": "Ther Adv Med Oncol",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36268218/",
+      "locator": "Histologic plasticity and lineage change",
+      "kind": "Review"
+    },
+    {
+      "id": "morph",
+      "author": "Travis WD et al.",
+      "title": "Diagnosis of lung cancer in small biopsies and cytology: implications of the 2011 International Association for the Study of Lung Cancer/American Thoracic Society/European Respiratory Society classification",
+      "venue": "Arch Pathol Lab Med",
+      "year": "2013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22970842/",
+      "locator": "Small specimen terminology and morphology in diagnosis",
+      "kind": "Pathology review"
+    },
+    {
+      "id": "air",
+      "author": "Agudelo CW et al.",
+      "title": "Alveolar lipids in pulmonary disease. A review",
+      "venue": "Lipids Health Dis",
+      "year": "2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32493486/",
+      "locator": "Alveolar epithelium, surfactant and gas exchange",
+      "kind": "Physiology review"
+    },
+    {
+      "id": "tmb",
+      "author": "Büttner R et al.",
+      "title": "Implementing TMB measurement in clinical practice: considerations on assay requirements",
+      "venue": "ESMO Open",
+      "year": "2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30792906/",
+      "locator": "Factors affecting panel estimates of mutation burden",
+      "kind": "Methods"
+    },
+    {
+      "id": "alexos",
+      "author": "Peters S et al.",
+      "title": "Alectinib versus crizotinib in previously untreated ALK-positive advanced non-small cell lung cancer: final overall survival analysis of the phase III ALEX study",
+      "venue": "Ann Oncol",
+      "year": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41110693/",
+      "locator": "Final overall survival analysis, randomized population",
+      "kind": "Trial update"
+    },
+    {
+      "id": "growth",
+      "author": "Liu CY et al.",
+      "title": "Molecular target therapeutics of EGF-TKI and downstream signaling pathways in non-small cell lung cancers",
+      "venue": "J Chin Med Assoc",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35383703/",
+      "locator": "EGFR signaling and downstream pathways",
+      "kind": "Mechanism review"
+    },
+    {
+      "id": "spatial",
+      "author": "Enfield KSS et al.",
+      "title": "Spatial Architecture of Myeloid and T Cells Orchestrates Immune Evasion and Clinical Outcome in Lung Cancer",
+      "venue": "Cancer Discov",
+      "year": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38581685/",
+      "locator": "Abstract and results, myeloid and T-cell neighborhoods",
+      "kind": "Spatial study"
+    },
+    {
+      "id": "nci",
+      "author": "National Cancer Institute",
+      "title": "Non-Small Cell Lung Cancer Treatment (PDQ) · Health professional edition",
+      "venue": "National Cancer Institute",
+      "year": "Living reference",
+      "url": "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq",
+      "locator": "General information, cellular classification and treatment by stage",
+      "kind": "Clinical overview"
+    },
+    {
+      "id": "nci2",
+      "author": "National Cancer Institute",
+      "title": "Lung Cancer Prevention (PDQ)",
+      "venue": "National Cancer Institute",
+      "year": "Living reference",
+      "url": "https://www.cancer.gov/types/lung/patient/lung-prevention-pdq",
+      "locator": "Risk factors and protective factors",
+      "kind": "Risk review"
+    },
+    {
+      "id": "aero",
+      "author": "National Cancer Institute",
+      "title": "Bronchi, bronchial tree and lungs",
+      "venue": "National Cancer Institute",
+      "year": "Living reference",
+      "url": "https://training.seer.cancer.gov/anatomy/respiratory/passages/bronchi.html?newwindow=true",
+      "locator": "Respiratory passages and lung lobes",
+      "kind": "Anatomy"
+    },
+    {
+      "id": "g",
+      "author": "National Cancer Institute",
+      "title": "What is cancer?",
+      "venue": "National Cancer Institute",
+      "year": "Living reference",
+      "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+      "locator": "Types of genes and metastasis",
+      "kind": "Mechanism review"
+    },
+    {
+      "id": "tps",
+      "author": "Incorvaia L et al.",
+      "title": "Programmed Death Ligand 1 (PD-L1) as a Predictive Biomarker for Pembrolizumab Therapy in Patients with Advanced Non-Small-Cell Lung Cancer (NSCLC)",
+      "venue": "Advances in Therapy",
+      "year": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6822831/",
+      "locator": "Tumor proportion score, membrane staining and scoring examples",
+      "kind": "Assay review"
+    },
+    {
+      "id": "fda1",
+      "author": "US FDA",
+      "title": "Osimertinib after chemoradiotherapy in unresectable stage III disease",
+      "venue": "US FDA",
+      "year": "2024",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-osimertinib-locally-advanced-unresectable-stage-iii-non-small-cell-lung-cancer",
+      "locator": "Indication and LAURA results, September 25",
+      "kind": "US notice"
+    },
+    {
+      "id": "fda2",
+      "author": "US FDA",
+      "title": "Osimertinib with chemotherapy in EGFR-mutated disease",
+      "venue": "US FDA",
+      "year": "2024",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-osimertinib-chemotherapy-egfr-mutated-non-small-cell-lung-cancer",
+      "locator": "Indication and FLAURA2 results, February 16",
+      "kind": "US notice"
+    },
+    {
+      "id": "fda3",
+      "author": "US FDA",
+      "title": "Zenocutuzumab-zbco for NRG1 fusion-positive cancers",
+      "venue": "US FDA",
+      "year": "2024",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-zenocutuzumab-zbco-non-small-cell-lung-cancer-and-pancreatic",
+      "locator": "Lung indication and efficacy cohort, December 4",
+      "kind": "US notice"
+    },
+    {
+      "id": "fda4",
+      "author": "US FDA",
+      "title": "Datopotamab deruxtecan-dlnk for EGFR-mutated lung cancer",
+      "venue": "US FDA",
+      "year": "2025",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-datopotamab-deruxtecan-dlnk-egfr-mutated-non-small-cell-lung-cancer",
+      "locator": "Indication and pooled analysis, June 23",
+      "kind": "US notice"
+    },
+    {
+      "id": "fda6",
+      "author": "US FDA",
+      "title": "Perioperative nivolumab for resectable lung cancer",
+      "venue": "US FDA",
+      "year": "2024",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-neoadjuvantadjuvant-nivolumab-resectable-non-small-cell-lung-cancer",
+      "locator": "Indication and CheckMate 77T, October 3",
+      "kind": "US notice"
+    },
+    {
+      "id": "areg",
+      "author": "US FDA",
+      "title": "Accelerated approval",
+      "venue": "US FDA",
+      "year": "Living reference",
+      "url": "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/accelerated-approval",
+      "locator": "Surrogate endpoints and confirmatory studies",
+      "kind": "Regulatory framework"
+    },
+    {
+      "id": "ld",
+      "author": "DailyMed",
+      "title": "TAGRISSO · prescribing information",
+      "venue": "DailyMed",
+      "year": "Living reference",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5e81b4a7-b971-45e1-9c31-29cea8c87ce7",
+      "locator": "Section 14, follow-up for FLAURA2 and LAURA",
+      "kind": "Label"
+    },
+    {
+      "id": "papx",
+      "author": "European Medicines Agency",
+      "title": "Rybrevant variation assessment report II-0010",
+      "venue": "European Medicines Agency",
+      "year": "2024",
+      "url": "https://www.ema.europa.eu/en/documents/variation-report/rybrevant-h-c-005454-ii-0010-epar-assessment-report_en.pdf#page=41",
+      "locator": "PAPILLON primary analysis cutoff",
+      "kind": "Trial assessment"
+    },
+    {
+      "id": "reg",
+      "author": "US FDA",
+      "title": "Oncologic Drugs Advisory Committee meeting · sotorasib",
+      "venue": "US FDA",
+      "year": "2023",
+      "url": "https://www.fda.gov/media/172698/download#page=67",
+      "locator": "October 5, investigation of bias in CodeBreaK 200",
+      "kind": "Trial assessment"
+    },
+    {
+      "id": "cmDate",
+      "author": "Forde PM et al.",
+      "title": "Overall survival with neoadjuvant nivolumab (NIVO) + chemotherapy (chemo) in patients with resectable NSCLC in CheckMate 816",
+      "venue": "J Clin Oncol",
+      "year": "2025",
+      "url": "https://doi.org/10.1200/JCO.2025.43.17_suppl.LBA8000",
+      "locator": "ASCO 2025 abstract LBA8000, results, database lock. Use the journal article for the final estimates",
+      "kind": "Conference analysis"
+    },
+    {
+      "id": "kn24",
+      "author": "Reck M et al.",
+      "title": "Five-Year Outcomes With Pembrolizumab Versus Chemotherapy for Metastatic Non–Small-Cell Lung Cancer With PD-L1 Tumor Proportion Score ≥ 50%",
+      "venue": "J Clin Oncol",
+      "year": "2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280089/",
+      "locator": "Methods, eligibility criteria for KEYNOTE-024, tumor proportion score and exclusion of sensitizing EGFR or ALK alterations",
+      "kind": "Trial update"
+    },
+    {
+      "id": "cc",
+      "author": "Worldwide Protein Data Bank",
+      "title": "PDB archive usage policies",
+      "venue": "Worldwide Protein Data Bank",
+      "year": "Living reference",
+      "url": "https://www.wwpdb.org/about/usage-policies",
+      "locator": "Data file reuse under CC0 1.0",
+      "kind": "Reuse policy"
+    },
+    {
+      "id": "2ITY",
+      "author": "Yun CH et al.",
+      "title": "EGFR kinase with gefitinib · 2ITY",
+      "venue": "RCSB PDB",
+      "year": "2007",
+      "url": "https://www.rcsb.org/structure/2ITY",
+      "locator": "Chain A, ligand IRE, DBREF, SEQADV and REMARK 465/470. PDB file revision 2024-03-27.",
+      "kind": "Coordinates"
+    },
+    {
+      "id": "2ITZ",
+      "author": "Yun CH et al.",
+      "title": "EGFR kinase with gefitinib · 2ITZ",
+      "venue": "RCSB PDB",
+      "year": "2007",
+      "url": "https://www.rcsb.org/structure/2ITZ",
+      "locator": "Chain A, ligand IRE, DBREF, SEQADV and REMARK 465/470. PDB file revision 2024-03-27.",
+      "kind": "Coordinates"
+    },
+    {
+      "id": "2ITO",
+      "author": "Yun CH et al.",
+      "title": "EGFR kinase with gefitinib · 2ITO",
+      "venue": "RCSB PDB",
+      "year": "2007",
+      "url": "https://www.rcsb.org/structure/2ITO",
+      "locator": "Chain A, ligand IRE, DBREF, SEQADV and REMARK 465/470. PDB file revision 2024-03-27.",
+      "kind": "Coordinates"
+    },
+    {
+      "id": "datolabel",
+      "author": "Daiichi Sankyo, Inc.",
+      "title": "DATROWAY (datopotamab deruxtecan-dlnk) prescribing information",
+      "venue": "DailyMed",
+      "year": "2026",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2950227c-6230-4ca4-a135-46e44d9424a0",
+      "locator": "December 2026 revision, sections 11 and 12.1, antibody target and payload. The linked label may update",
+      "kind": "Label"
+    },
+    {
+      "id": "endpoints",
+      "author": "US Food and Drug Administration",
+      "title": "Clinical Trial Endpoints for the Approval of Cancer Drugs and Biologics",
+      "venue": "FDA guidance for industry",
+      "year": "2018",
+      "url": "https://www.fda.gov/media/71195/download",
+      "locator": "December 2018, section III.A–B, survival and tumor assessment endpoints",
+      "kind": "Methods"
+    },
+    {
+      "id": "hazard",
+      "author": "Blagoev KB et al.",
+      "title": "Hazard ratios in cancer clinical trials—a primer",
+      "venue": "Nat Rev Clin Oncol",
+      "year": "2012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7457144/",
+      "locator": "Hazard rate and hazard ratio, interpretation and changes over time",
+      "kind": "Methods"
+    },
+    {
+      "id": "recist",
+      "author": "Eisenhauer EA et al.",
+      "title": "New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1)",
+      "venue": "Eur J Cancer",
+      "year": "2009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19097774/",
+      "locator": "Response categories, measurable disease and imaging assessment",
+      "kind": "Methods"
+    }
+  ]
+}

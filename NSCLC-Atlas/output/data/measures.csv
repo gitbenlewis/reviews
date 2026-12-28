@@ -1,0 +1,10 @@
+id,term,definition,sources
+population,Analysis population,"The people included in an estimate. A trial can report survival in everyone randomized, toxicity in those treated and brain response in a smaller group with measurable lesions.",kn5 her alex
+os,Overall survival (OS),Time from a defined starting point to death from any cause. Check where the clock starts. A trial that randomizes after chemoradiation omits the time spent receiving that treatment.,endpoints pac
+pfs,Progression-free survival (PFS),"Time to disease progression or death under the protocol. Scan frequency, missed assessments and the choice of reviewer can affect when progression is observed.",endpoints fla
+efs,Event-free survival (EFS),"Time to the first event on a specified list. In a surgical study, progression that prevents surgery can count. Check the protocol before comparing two definitions.",endpoints cm
+response,Objective response rate (ORR),"The fraction meeting complete or partial response criteria. Look for any confirmation requirement, the assessor and the analysis denominator. Response duration answers a separate question.",endpoints met
+recist,RECIST,Response Evaluation Criteria in Solid Tumors. These rules classify changes on imaging. A pathological complete response uses examination of tissue after surgery.,recist cm
+hr,Hazard ratio (HR),A comparison of the instantaneous event rates among those still at risk in each group. One indicates equal hazards. A single estimate can hide changes over time.,hazard
+ci,Confidence interval (CI),An interval reflecting uncertainty under the analysis assumptions. Read the reported confidence level. For a ratio the no-difference value is one. For a difference it is zero.,cm pro hazard
+censor,Censoring,"An event time is known only up to a point. In a survival analysis, a participant last known alive contributes observed follow-up through that time. Investigate why observation ended.",km reg

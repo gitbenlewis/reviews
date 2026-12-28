@@ -1,0 +1,998 @@
+{
+  "chapters": [
+    {
+      "id": "01",
+      "title": "From airway to air sac",
+      "lead": "What does a biopsy site tell you about the tissue in the tube?",
+      "body": "Follow a breath past the trachea into a main bronchus. The right lung has three lobes and the left has two. Bronchi branch into smaller airways. At the end of the respiratory tree, air meets thin walls around clusters of alveoli. Blood moves through capillaries on the opposite side.",
+      "detail": "Type I alveolar cells provide a broad, thin surface for gas exchange. Type II cells make surfactant, a mixture that lowers surface tension. A tissue core near the edge of a tumor can include intact alveoli, blood vessels, immune cells and tumor cells. A bulk sequencing result combines molecules from all these compartments.",
+      "prompt": "A fictional specimen label says “right upper lobe.” The core contains mostly air spaces and a small malignant focus.",
+      "interpretation": "Keep the lobe as anatomical metadata. Ask the pathologist which part of the section supplied DNA. The malignant fraction in that area matters more to a variant calculation than the size of the lesion on a scan.",
+      "limit": "Location alone cannot establish a histologic subtype or identify the first normal cell to acquire a driver.",
+      "route": "labs/anatomy",
+      "action": "Trace the airways",
+      "sources": "aero air nci"
+    },
+    {
+      "id": "02",
+      "title": "Risk, exposures and denominators",
+      "lead": "Why can a sequencing series tell us so little about the risk of developing cancer?",
+      "body": "An incidence rate starts with people at risk, records new diagnoses over a specified interval and accounts for the time observed. A sequencing series starts after diagnosis. Eligibility can then depend on surgery, available tissue, referral patterns and assay success. Each step changes the people represented.",
+      "detail": "Tobacco smoke is an important exposure. Secondhand smoke and radon also matter. Exposure history and a pattern of DNA substitutions measure different things. Mutagen exposure, repair and selection can all influence which changes remain visible in a sampled tumor.",
+      "prompt": "A hospital reports many tumors with a particular variant among people who never smoked. Does this estimate lung cancer incidence in people who never smoked?",
+      "interpretation": "The numerator and denominator are both drawn from people with cancer. To estimate incidence, identify a source population and count person-time before diagnosis. To study enrichment among tumors, retain the hospital denominator and describe how cases entered it.",
+      "limit": "Missing exposure history belongs in its own category. Coding it as never exposed can change the apparent composition of a subgroup.",
+      "route": "labs/landscape",
+      "action": "Inspect the cohorts",
+      "sources": "nci2 smoke luad"
+    },
+    {
+      "id": "03",
+      "title": "A small biopsy has a tissue budget",
+      "lead": "How can a pathologist narrow a diagnosis while preserving tissue for a molecular assay?",
+      "body": "Start with the architecture and cytology on the routine stain. Clear gland formation or convincing squamous features may answer the main question. In a poorly differentiated tumor, selected immunostains can reveal lineage-associated proteins. Every additional section consumes material that could support another test.",
+      "detail": "In the appropriate lung carcinoma setting, nuclear TTF-1 can support adenocarcinoma and strong, diffuse p40 can support squamous differentiation. A few p40-positive cells are less informative. Read the tumor cells, check controls and consider other possible primary sites before interpreting the pair.",
+      "prompt": "A crushed core shows malignant cells. Neither stain resolves the lineage, although the controls worked.",
+      "interpretation": "Keep the uncertainty visible. A limited sample may remain non-small cell carcinoma, not otherwise specified. Record what was examined, how much viable tissue remains and whether the block represents the lesion well enough for further testing.",
+      "limit": "A technically valid stain does not guarantee that the biopsy sampled every component of a heterogeneous mass.",
+      "route": "labs/anatomy/biopsy",
+      "action": "Read a biopsy",
+      "sources": "path morph cyt"
+    },
+    {
+      "id": "04",
+      "title": "Two patterns of differentiation",
+      "lead": "How do glandular and squamous patterns change the population you look for in a paper?",
+      "body": "Adenocarcinoma can show glands or mucin. Squamous differentiation can appear as keratin production or bridges between neighboring cells. In a small fragment those features may be absent. An immunostain supports an interpretation in context. It cannot supply the missing architecture.",
+      "detail": "Keep the actual report wording. A study enrolling metastatic squamous carcinoma and one enrolling metastatic nonsquamous disease draw different populations. The broader term nonsquamous can include tumors beyond adenocarcinoma. A mixed tumor may be incompletely represented on a single core.",
+      "prompt": "A fictional pathology report favors squamous differentiation. A second specimen contains gland-forming areas. Should the first report be discarded?",
+      "interpretation": "Retain both observations, their sites, dates and materials. Review the possibility of sampling different components or even different lesions. A mixed diagnosis requires appropriate pathology evidence. Mark the trial match unresolved until the classification is reconciled.",
+      "limit": "The more specific the label used for cohort filtering, the more important it is to retain the evidence behind that label.",
+      "route": "cases/squamous",
+      "action": "Follow the squamous case",
+      "sources": "morph path kn"
+    },
+    {
+      "id": "05",
+      "title": "A tumor has more than one history",
+      "lead": "What can shared and private alterations tell us about the ancestry of two lesions?",
+      "body": "A clone is a population of cells descended from a common ancestor. In a branching history, early alterations may be carried into several regions. Later changes may be confined to a branch. Sampling one region can make a branch look universal if that region happens to contain mostly its descendants.",
+      "detail": "Comparing primary and metastatic samples can reveal compatible histories. Start with high-confidence shared events, then evaluate private events against local coverage, copy number and tumor content. Dissemination can precede the first scan that makes a deposit visible. A detection date provides an observation bound.",
+      "prompt": "Fictional regions A and B both carry event X. Only B has a call for Y. In region A the locus for Y failed quality control.",
+      "interpretation": "X supports a shared history if other evidence agrees. Y cannot yet be placed on a B-only branch. The absence of a readable measurement in A leaves several trees possible. Display a question mark on that edge.",
+      "limit": "A recurrent hotspot can arise independently. Many shared alterations provide stronger ancestry evidence than a single common driver.",
+      "route": "cases/progression",
+      "action": "Walk through serial samples",
+      "sources": "tracer mrd purity"
+    },
+    {
+      "id": "06",
+      "title": "Stage, resectability and treatment intent",
+      "lead": "What information disappears when a study table gives only a stage number?",
+      "body": "TNM describes the primary tumor, regional nodes and distant metastasis. Clinical staging combines the evidence available before definitive treatment. A pathological assessment adds material removed at surgery. After preoperative therapy, the pathology also reflects treatment effect. Keep the timing and prefix with the group.",
+      "detail": "Resectability asks whether local removal is feasible. Operability also depends on the person’s ability to undergo the procedure. Multidisciplinary judgment, anatomy and functional reserve matter. Treatment intent is a further field. It cannot be inferred from the presence of radiation alone.",
+      "prompt": "Two protocols say stage III. One uses an older staging edition and enrolls patients before planned surgery. The other enrolls after definitive chemoradiotherapy.",
+      "interpretation": "Extract the edition, permitted T and N categories, assessment time, planned local therapy and any requirement to remain progression-free. Preserve each study’s historical stage labels. Reclassification requires raw descriptors that may be missing.",
+      "limit": "A later edition can change group assignments. This review preserves study definitions and provides no individual staging tool.",
+      "route": "trials/cm/neo",
+      "action": "Compare two surgical trials",
+      "sources": "stage nci cm neo"
+    },
+    {
+      "id": "07",
+      "title": "When a DNA panel finds no driver",
+      "lead": "Which step could explain an apparently negative result?",
+      "body": "DNA (deoxyribonucleic acid) testing looks for changes in genomic material. A targeted panel may lack probes over a relevant breakpoint. RNA (ribonucleic acid) testing examines expressed transcripts and can reveal a junction between exons that were far apart in the genome. RNA can also degrade before it reaches the sequencer.",
+      "detail": "Benayed and colleagues identified a group with no driver detected by their DNA assay. Only some tumors had tissue left. Further losses occurred before sequencing and at the coverage check. The study counted additional positive findings in relation to all attempts. A reader interested in successful assays uses a different denominator.",
+      "prompt": "There are 36 additional findings. Would you divide by 589, 254 or 232?",
+      "interpretation": "Use 254 to describe the yield of sequencing attempts and 232 to describe the fraction among readable results. The larger set of 589 includes untested cases. A plasma assay would introduce still another question about how much tumor DNA reached the blood.",
+      "limit": "Neither calculation establishes how many alterations a perfect reference assay would find in the untested samples.",
+      "route": "labs/rna",
+      "action": "Change the denominator",
+      "sources": "rna cyt plasma"
+    },
+    {
+      "id": "08",
+      "title": "Read a landscape without losing its legend",
+      "lead": "How can two percentages for the same gene in the same publication both be correct?",
+      "body": "A landscape depends on which samples and events the authors count. The Cancer Genome Atlas reported a broad mutation analysis and a narrower analysis of variants considered cancer-associated in the paper. The second applies a functional interpretation in addition to a sequence call.",
+      "detail": "In squamous tumors, the authors also described pathways with several genes and several alteration classes. Adding marginal gene frequencies double counts some tumors and can miss other alteration types. A mutational signature asks a different question again. It summarizes patterns of substitutions across contexts.",
+      "prompt": "The adenocarcinoma paper reports EGFR mutation in 14% of tumors. Its narrower driver discussion lists 26 of 230, about 11%.",
+      "interpretation": "Read the broader and narrower definitions side by side. The counts refer to the same underlying series. Preserve the rounded percentage as published. Only the explicitly enumerated group supplies an exact numerator in this display.",
+      "limit": "A signature associated with tobacco in a population cannot reconstruct an individual exposure history. An enrichment also depends on the mutation opportunities measured.",
+      "route": "labs/landscape",
+      "action": "Switch event definitions",
+      "sources": "luad lusc smoke"
+    },
+    {
+      "id": "09",
+      "title": "Read past the gene name",
+      "lead": "What does an EGFR report need to say before you can match it to a study?",
+      "body": "The epidermal growth factor receptor has an intracellular kinase domain. In a kinase, the shape of the active site and the balance between conformations affect catalysis and inhibitor binding. The L858R substitution changes a leucine to arginine. A structural model lets you ask whether that residue actually touches the bound molecule.",
+      "detail": "Three different trials studied exon 19 deletions or the exon 21 L858R substitution. ADAURA began after complete resection, LAURA after chemoradiotherapy without progression and FLAURA2 in untreated advanced disease. An exon 20 insertion poses a different eligibility question, illustrated by PAPILLON.",
+      "prompt": "One report says “EGFR positive.” A second specifies L858R. Both mention stage III.",
+      "interpretation": "Obtain the exact alteration and treatment history for the first report. For the second, determine resectability, whether local therapy has finished and when follow-up would start. Even a precise variant cannot supply that history.",
+      "limit": "The viewer shows gefitinib-bound kinase domains. It does not model the specific drugs or whole treatment combinations in every trial.",
+      "route": "labs/structure/2ITZ/858",
+      "action": "Rotate the EGFR kinase",
+      "sources": "tk ada laura fla eg20"
+    },
+    {
+      "id": "10",
+      "title": "KRAS and the chemistry of one letter",
+      "lead": "What makes a G12C result different from a G12D result?",
+      "body": "RAS proteins switch between nucleotide states. Receptor signals favor loading of guanosine triphosphate, or GTP. Hydrolysis yields guanosine diphosphate, or GDP. In an active state RAS can engage effectors such as RAF. Changes in nucleotide cycling can prolong signaling.",
+      "detail": "G12C replaces glycine at position 12 with cysteine. A cysteine side chain provides a site for covalent chemistry. Biochemical work with ARS-853 showed how trapping a GDP-bound mutant could interrupt signaling. That experiment addressed a mechanism. The clinical comparison in CodeBreaK 200 used another molecule and a selected population.",
+      "prompt": "A fictional analysis combines G12C and G12D under a single binary field called KRAS altered.",
+      "interpretation": "Keep that field for a broad frequency question if its definition is explicit. For a cysteine-dependent mechanism, recover the amino acid change. G12D introduces aspartate. It cannot supply the cysteine at position 12 required by this mechanism.",
+      "limit": "Read the trial together with the FDA discussion of differences in treatment initiation and missing assessments. A plausible mechanism cannot resolve bias in an outcome analysis.",
+      "route": "labs/signals/ras",
+      "action": "Trace the MAPK pathway",
+      "sources": "switch kras reg growth"
+    },
+    {
+      "id": "11",
+      "title": "ALK and the geography of response",
+      "lead": "Who can contribute to a brain response rate?",
+      "body": "An ALK rearrangement can produce a fusion that retains the kinase domain. A validated immunostain can support an ALK result. A junction-level assay asks which transcript is expressed. These measurements and an imaging response belong to separate parts of the evidence record.",
+      "detail": "ALEX randomized 303 participants. Independent review identified 122 with measurable or nonmeasurable central nervous system disease at baseline. For the RECIST analysis of measurable lesions, prior radiotherapy divided this group further. Assessment rules define which lesions can be measured consistently across scans.",
+      "prompt": "The paper reports 11 intracranial responses among 14 people taking alectinib in one analysis. Why not use 152 as the denominator?",
+      "interpretation": "The 14 had measurable lesions and no prior brain radiotherapy. The 152 include people with no baseline brain involvement. Include all randomized participants for the later overall survival comparison. Keep the assessment date and analysis population attached to each result.",
+      "limit": "A small response subgroup cannot estimate prevention of future metastases. Brain progression can also be precluded by other events such as death.",
+      "route": "trials/alex/alexos",
+      "action": "Inspect two ALEX analyses",
+      "sources": "alex alexos cyt"
+    },
+    {
+      "id": "12",
+      "title": "ROS1 and RET fusions",
+      "lead": "What does the assay establish, and what can the study estimate?",
+      "body": "A rearrangement may place a kinase domain next to a new partner. Break-apart fluorescence in situ hybridization detects separation of genomic probes. RNA sequencing can show a specific expressed junction. Document the genes, exon boundaries when reported, reading frame, kinase retention and quality evidence. An uncertain junction stays uncertain.",
+      "detail": "PROFILE 1001 included a ROS1-rearranged expansion cohort receiving crizotinib. LIBRETTO-431 randomized patients with RET fusion-positive disease. A prespecified population in that trial depended on the investigator’s intent to use pembrolizumab if the person entered the control group.",
+      "prompt": "A database returns a response rate for crizotinib and median progression-free survival for selpercatinib. Can the larger number identify a better inhibitor?",
+      "interpretation": "Start by labeling the molecular event and units. One estimate is a proportion among treated people, the other a time estimate in a randomized comparison. Place the two records in separate columns and identify the control available for each.",
+      "limit": "A partner distribution among tested specimens can differ from the distribution among all enrolled participants. Require the partner-testing denominator.",
+      "route": "trials/ros/ret",
+      "action": "Compare study designs",
+      "sources": "ros ret rna"
+    },
+    {
+      "id": "13",
+      "title": "MET has more than one readout",
+      "lead": "Why are a splice event, an RNA junction and a copy gain different observations?",
+      "body": "A DNA change near a splice boundary can alter which exons appear in a mature transcript. When MET exon 14 is skipped, the transcript joins exons on either side. The missing segment normally contributes to receptor turnover. A splice-aware DNA interpretation predicts an effect. An RNA result can demonstrate the resulting transcript.",
+      "detail": "Amplification concerns the number of genomic copies. GEOMETRY mono-1 separated MET exon 14 skipping from amplification. Within the amplification group the investigators distinguished tumors with at least 10 tissue gene copies from lower copy strata. A copy estimate depends on the platform, tumor content and reference. A broader chromosome gain can also raise the count.",
+      "prompt": "One fictional baseline report predicts exon 14 skipping. A later report from another tumor describes increased MET copy number after an EGFR inhibitor.",
+      "interpretation": "Record the first as a predicted splice consequence until the evidence supports a transcript call. Record the second as a copy measurement with timing and assay details. A possible route around EGFR blockade needs evidence that links the change to progression.",
+      "limit": "The absence of a copy threshold in a historical report cannot be repaired by silently borrowing a threshold from another assay.",
+      "route": "trials/met/ret",
+      "action": "Read the MET cohort",
+      "sources": "met rna elios"
+    },
+    {
+      "id": "14",
+      "title": "BRAF, MEK and the evidence for a pair",
+      "lead": "What does a combination cohort tell us about each component?",
+      "body": "The MAP kinase cascade carries a signal through RAF, MEK and ERK. BRAF is a RAF kinase. MAP2K1 encodes MEK1. A diagram can place both along the same route. The actual effect of a variant depends on its biochemical behavior and the signaling context.",
+      "detail": "In the previously treated BRAF V600E cohort, dabrafenib targeted RAF and trametinib targeted MEK. The paper reported 36 confirmed responses among 57 eligible participants. Two previously untreated enrollees were excluded from this analysis. Record that exclusion before calculating the proportion.",
+      "prompt": "A researcher labels the result “benefit of adding trametinib.”",
+      "interpretation": "The numerator shows responses during combined treatment. To estimate an incremental benefit, look for a comparable group assigned to the same backbone without the addition. A single cohort provides no such randomized contrast.",
+      "limit": "The V600E evidence does not establish a response estimate for a non-V600 substitution, a fusion or a change in MAP2K1.",
+      "route": "trials/braf/kras",
+      "action": "Read the BRAF cohort",
+      "sources": "braf growth luad camp"
+    },
+    {
+      "id": "15",
+      "title": "HER2 can mean three different tests",
+      "lead": "What exactly is positive when a report says HER2 positive?",
+      "body": "ERBB2 is the gene that encodes the HER2 receptor. Sequencing can identify a change in its coding sequence. A copy assay can identify excess copies of the locus. Immunohistochemistry can show membrane staining. These observations describe different levels of biology and need different scoring rules.",
+      "detail": "DESTINY-Lung02 studied metastatic disease selected for HER2 mutation after prior platinum treatment. It assigned two dose cohorts of an antibody–drug conjugate. The trial measured confirmed response by independent central review. It also tracked interstitial lung disease through adjudication, a separate review of possible cases.",
+      "prompt": "A pathology report contains a membrane staining score but gives no sequencing result. Can it identify a patient with the study’s molecular entry criterion?",
+      "interpretation": "Keep the staining result with its assay and scoring system. Mark sequence status unknown. In a registry, a single yes/no column would lose the distinction and could mix expression-selected and mutation-selected studies.",
+      "limit": "A higher observed response percentage in one dose cohort does not establish superiority. Consider uncertainty and the analysis set for adverse events separately.",
+      "route": "trials/her/pap",
+      "action": "Inspect HER2 trial entry",
+      "sources": "her2 her"
+    },
+    {
+      "id": "16",
+      "title": "One rare fusion, several populations",
+      "lead": "When can you use a result across several tumor types?",
+      "body": "A fusion can alter a kinase or change how a ligand is presented. NTRK1, NTRK2 and NTRK3 encode TRK receptors. A qualifying fusion can retain a kinase domain. NRG1 encodes a ligand. Certain NRG1 fusion products can stimulate HER3 and HER2 signaling, which explains the receptor pair targeted by zenocutuzumab.",
+      "detail": "The early larotrectinib analysis pooled 55 participants with 17 tumor types across three trials. The eNRGy report supplies a separate example of a tumor-specific estimate. Investigators recorded 27 responses among 93 evaluable people with non-small cell lung cancer.",
+      "prompt": "A US notice for zenocutuzumab describes 64 adults with lung cancer and a different response estimate. Is either count a transcription error?",
+      "interpretation": "Compare the prior therapy requirement, eligibility window, measurable disease and reader. The regulatory assessment used independent central review and a selected group. Preserve the two estimates with their definitions. Different denominators alone do not establish a reason for each individual exclusion.",
+      "limit": "Pooling improves the size of a rare-event sample while leaving uncertainty about individual tissues, partner genes and treatment histories.",
+      "route": "trials/nrg/ntrk",
+      "action": "Compare pooled and lung results",
+      "sources": "nrg ntrk fda3"
+    },
+    {
+      "id": "17",
+      "title": "When alterations travel together",
+      "lead": "What should a blank square in a genomic heatmap mean?",
+      "body": "An oncoprint places samples in columns and features in rows. A positive mark indicates an event that met the analysis rules. An open cell can mean a measured negative only if the event was covered and evaluable. Use a different mark for missing data. Restrict a two-gene comparison to samples with a valid call for both.",
+      "detail": "Squamous tumors illustrate why this matters. Sequence changes, deletions and other mechanisms can disrupt cell-cycle regulation. NFE2L2 and KEAP1 participate in a stress-response pathway. Combining measurements without preserving alteration classes can hide the route by which a tumor enters a group.",
+      "prompt": "In a fictional panel series, no squamous sample has a reported STK11 result. A colleague records a frequency of zero.",
+      "interpretation": "Count the evaluable squamous samples first. With no evaluable samples, there is no fraction to report. Compare this with a covered row that has no positive calls. In observational studies of STK11 and KEAP1, also distinguish outcome associations across therapies from differences in treatment effect.",
+      "limit": "Apparent co-occurrence can reflect histology or the panel used at one hospital. Neither a heatmap nor a two-by-two table alone establishes a functional dependency.",
+      "route": "labs/oncoprint",
+      "action": "Build a joint table",
+      "sources": "lusc luad co camp"
+    },
+    {
+      "id": "18",
+      "title": "Where the cells came from",
+      "lead": "What disappears when a tissue section becomes a spreadsheet?",
+      "body": "Bulk expression mixes signals from malignant cells, immune cells and supporting stroma. A change in the mixture can shift a gene set average even if the expression pattern within each compartment stays constant. A dissociated single-cell experiment separates profiles but loses most information about which cells were adjacent.",
+      "detail": "Lambrechts and colleagues profiled stromal diversity. A later spatial analysis of early lung cancer used imaging mass cytometry to retain cell neighborhoods. Its samples came from multiple regions and people. An image can distinguish nearby cells from populations occupying different areas of the same tissue.",
+      "prompt": "In a fictional experiment one donor contributes 100 recovered cells and another contributes ten. Should both donors contribute equally?",
+      "interpretation": "For the composition of the recovered cell pool, weight by captured cells. For the average sampled donor, calculate each person’s fraction and then average those fractions. In the lab, change the recovery of a single donor and watch which summary moves.",
+      "limit": "Proximity can suggest a signaling hypothesis. It cannot establish the direction of a signal, and counting each cell as an independent patient exaggerates replication.",
+      "route": "labs/mixture",
+      "action": "Weight cells or donors",
+      "sources": "sc spatial cells"
+    },
+    {
+      "id": "19",
+      "title": "Immune recognition has several steps",
+      "lead": "Why might two tumors with similar mutation burdens show different immune responses?",
+      "body": "A coding change may create a peptide that differs from normal tissue. The altered sequence must be expressed and processed. A compatible major histocompatibility complex molecule must present it. A T cell with a matching receptor must recognize it and remain able to act. Each step can limit the next.",
+      "detail": "Programmed cell death protein 1, or PD-1, is an inhibitory receptor on activated T cells. Engagement by its ligand PD-L1 can dampen signaling. An antibody that blocks this interaction acts at one link in the chain. The presence of a mutation alone says little about antigen display or T-cell access.",
+      "prompt": "Two fictional tumors carry the same number of coding changes. One shows T cells adjacent to tumor islands. In the other they remain mostly in the surrounding stroma.",
+      "interpretation": "Test competing explanations. Look for differences in antigen expression, presentation and local cell organization. Distinguish evidence of proximity from evidence that a T cell recognizes a specific tumor antigen.",
+      "limit": "A correlation between mutation load and outcomes among treated people cannot by itself show how much treatment changes outcomes relative to a control.",
+      "route": "labs/signals/immune",
+      "action": "Trace a checkpoint",
+      "sources": "pd pd1 spatial"
+    },
+    {
+      "id": "20",
+      "title": "A stain and a sequencing score",
+      "lead": "Why is a percentage of stained cells incompatible with a count per megabase?",
+      "body": "A tumor proportion score, or TPS, summarizes a defined membrane staining pattern among viable tumor cells. Identify the antibody, scoring protocol, specimen, adequacy and cell compartment. An immune cell with visible stain can be biologically interesting without belonging in this numerator.",
+      "detail": "Tumor mutational burden, or TMB, divides qualifying changes by the genomic territory examined. Panel content and filtering affect the result. Blueprint found differences in tumor staining across some PD-L1 assays. Trial design matters too. KEYNOTE-024 required a TPS of at least 50% for entry. KEYNOTE-407 enrolled metastatic squamous cancers without a minimum TPS.",
+      "prompt": "A fictional sample has 40 qualifying stained tumor cells among 200 viable tumor cells. A panel reports eight qualifying mutations across 0.8 evaluable megabases.",
+      "interpretation": "The first score is 20%. The second is 10 mutations per megabase. Adding stained immune cells changes the first question. Changing which genomic bases are evaluable changes the second calculation.",
+      "limit": "These are arithmetic examples. They define no clinical threshold and cannot replace an assay-specific interpretation.",
+      "route": "labs/biomarkers",
+      "action": "Inspect two assays",
+      "sources": "pdl tps tmb kn24 kn"
+    },
+    {
+      "id": "21",
+      "title": "Put local and systemic treatment on a timeline",
+      "lead": "Why does the order of surgery, radiation and drug therapy matter when interpreting a trial?",
+      "body": "Surgery removes a defined volume of tissue and provides material for pathological assessment. Radiation delivers energy to a planned field, so its effect depends in part on the anatomy included. A cytotoxic drug circulates systemically. A regimen may combine modalities to address local control and the possibility of distant disease.",
+      "detail": "Draw each component on the same timeline as randomization. Preoperative treatment occurs while the primary tumor remains in place. Postoperative therapy begins after resection. Concurrent chemoradiotherapy overlaps systemic and local treatment. An intervention tested after chemoradiotherapy starts in a group that already completed an earlier treatment period.",
+      "prompt": "Two fictional studies both mention platinum chemotherapy. In one it precedes planned surgery. In the other it accompanies definitive radiation.",
+      "interpretation": "Identify the question in each study before comparing results. The first may assess the resected tissue and the proportion reaching surgery. The second may select for people who completed chemoradiotherapy without progression. Track adverse events and treatment interruptions in the relevant period.",
+      "limit": "An intervention name alone cannot establish its intent. A local procedure may also be used for symptom relief, which calls for different outcomes.",
+      "route": "trials/cm/pac",
+      "action": "Contrast treatment sequences",
+      "sources": "nci cm pac"
+    },
+    {
+      "id": "22",
+      "title": "When surgery is part of the endpoint",
+      "lead": "What happens to someone who never reaches the operating room?",
+      "body": "CheckMate 816 compared two preoperative strategies. For pathological complete response, independent reviewers looked for no viable tumor in the resected primary and sampled lymph nodes. The analysis retained participants without surgery or evaluable tissue as nonresponders. Event-free survival also counted events that could prevent resection.",
+      "detail": "The two randomized groups each included 179 people in the concurrent comparison. Definitive surgery occurred in 83.2% and 75.4%. Restricting the analysis to those who reached surgery would select different groups after randomization. Safety used 176 treated participants in each group.",
+      "prompt": "CheckMate 77T assigned therapy before and after surgery. Can a comparison with CheckMate 816 isolate the postoperative drug effect?",
+      "interpretation": "No. The studies assigned different strategies to different populations. To isolate a postoperative component, seek a design that varies that component while keeping the preceding treatment and relevant eligibility comparable.",
+      "limit": "A response in the surgical specimen is important evidence about that tissue. Its relationship with survival requires separate follow-up and may be affected by post-treatment selection.",
+      "route": "trials/pathcr/neo",
+      "action": "Compare surgical endpoints",
+      "sources": "cm cmos neo"
+    },
+    {
+      "id": "23",
+      "title": "The clock starts after chemoradiation",
+      "lead": "What had already happened when these participants entered a trial?",
+      "body": "Unresectable stage III disease can involve a combined local and systemic treatment period. In both LAURA and PACIFIC, patients entered the randomized comparison only after completing chemoradiotherapy without progression. Events during earlier therapy therefore influence who can enter but do not appear as events after assignment.",
+      "detail": "LAURA selected tumors with specified EGFR alterations and allowed concurrent or sequential chemoradiotherapy. PACIFIC enrolled a broader population after concurrent chemoradiotherapy. The treatment class, entry requirements and endpoints in the displayed reports differ.",
+      "prompt": "A fictional cohort measures overall survival from diagnosis. A trial reports progression-free survival beginning after definitive therapy.",
+      "interpretation": "Draw two vertical marks, one for diagnosis and one for randomization. Any loss of eligibility between them changes the study population. Also identify what ends each clock. Disease progression can end progression-free follow-up while a person remains alive.",
+      "limit": "A shared placebo label cannot make the two active arms a randomized head-to-head comparison. The EGFR-selected effect is conditional on that selection.",
+      "route": "trials/laura/pac",
+      "action": "Compare LAURA and PACIFIC",
+      "sources": "laura pac fda1"
+    },
+    {
+      "id": "24",
+      "title": "Read the control arm first",
+      "lead": "What effect can a comparison estimate when both groups receive the same targeted drug?",
+      "body": "FLAURA2 compared osimertinib with chemotherapy against osimertinib alone. Both groups received an EGFR inhibitor. The contrast concerns the addition of chemotherapy in the trial’s setting. A different trial comparing osimertinib against placebo after surgery answers another question.",
+      "detail": "The first analysis emphasized investigator-assessed progression-free survival. A later report described overall survival. Both analyses start from the same 557 randomized participants. Death and radiographic progression are different events. Subsequent therapies can influence survival after progression.",
+      "prompt": "A spreadsheet contains 557 records in an early report and another 557 in the survival update. Should a review count 1,114 randomized people?",
+      "interpretation": "Use one trial identifier, two arms and two analysis records. Preserve both dates. For a forest plot of a specific endpoint, choose a justified analysis time and avoid counting repeated follow-up as another trial.",
+      "limit": "A common drug across arms need not imply a common population across studies. Verify variant, stage, histology, prior therapy and comparator for each entry.",
+      "route": "trials/fla/flaos",
+      "action": "Follow FLAURA2 over time",
+      "sources": "fla flaos ada eg20"
+    },
+    {
+      "id": "25",
+      "title": "The squamous trial has its own population",
+      "lead": "What does a trial of checkpoint blockade plus chemotherapy tell us about squamous disease?",
+      "body": "KEYNOTE-407 enrolled previously untreated metastatic squamous non-small cell lung cancer. Both groups received carboplatin with a taxane. One group received pembrolizumab and the other placebo. Enrollment did not require a high PD-L1 score. Subgroup analyses by expression answer narrower questions.",
+      "detail": "The initial report estimated median survival. The later analysis also showed estimated survival at five years. The hazard ratio changed with additional observation. That change can reflect the follow-up window and evolving risk sets. It does not mean the investigators rerandomized the cohort.",
+      "prompt": "The update reports grade 3–5 adverse events in 74.8% versus 70.0%. The randomized arm sizes were 278 and 281. Which numbers belong in a toxicity table?",
+      "interpretation": "Use the 278 and 280 participants in the as-treated groups. Record the severity range and that these were events of any cause. Keep the separate quality-of-life analysis with its questionnaire completion information.",
+      "limit": "Results for this regimen in metastatic squamous carcinoma do not define an effect in resectable disease or identify the effect of pembrolizumab used alone.",
+      "route": "trials/kn/kn5",
+      "action": "Compare KEYNOTE-407 reports",
+      "sources": "kn kn5 pro"
+    },
+    {
+      "id": "26",
+      "title": "The antibody target and the entry marker",
+      "lead": "Must the molecular criterion for entry be the antigen on the drug’s label?",
+      "body": "An antibody–drug conjugate joins a targeting antibody to a payload through a linker. Binding and uptake can deliver cytotoxic material to a cell. Target abundance, access, internalization and payload sensitivity can all influence a response. The antigen describes where the antibody binds. A study can still select people using a different measurement.",
+      "detail": "DESTINY-Lung02 selected HER2-mutant cancers for a HER2-directed conjugate. Datopotamab deruxtecan instead binds TROP2 and carries a topoisomerase I inhibitor. Its cited US decision used EGFR mutation and prior therapy for selection. A TROP2 expression measurement in a profiling study serves a separate research purpose.",
+      "prompt": "A dataset has one field called target. It contains EGFR for a study of a TROP2-directed conjugate.",
+      "interpretation": "Split the field into binding target, payload class, eligibility marker, assay and treatment history. Add the response population and the treated safety population. This makes it possible to search by either mechanism or entry criterion.",
+      "limit": "A response in a selected single arm does not establish that the selection marker predicts more benefit than another treatment. A regulatory action also has a date and scope.",
+      "route": "actions/dato",
+      "action": "Examine the selection marker",
+      "sources": "her fda4 adc elios datolabel"
+    },
+    {
+      "id": "27",
+      "title": "Brain lesions and meningeal disease",
+      "lead": "How can an intracranial endpoint change when the whole-body assessment stays the same?",
+      "body": "A scan can reveal measurable lesions in brain tissue, smaller nonmeasurable abnormalities or no visible brain disease. A response analysis often needs a measurable baseline target. Time to a new brain event can instead include people without a baseline lesion. Frequency of imaging influences when events can first be found.",
+      "detail": "Leptomeningeal disease involves the membranes and cerebrospinal fluid spaces around the brain and spinal cord. Imaging, neurological findings and cerebrospinal fluid studies provide complementary evidence. A diameter-based analysis of discrete brain lesions cannot simply be applied to diffuse meningeal disease.",
+      "prompt": "A report combines everyone with central nervous system findings into one response denominator. Some had prior radiotherapy and others have no measurable target.",
+      "interpretation": "Separate anatomical compartment, lesion measurability, prior local treatment, criteria, assessor and scan interval. In ALEX, look first at the restricted central review analysis. Then open the final overall survival report to see a different population.",
+      "limit": "Death before a recorded brain event changes the chance of observing that event. Check how the study handles competing risks and scans after systemic progression.",
+      "route": "trials/alex/alexos",
+      "action": "Examine brain response",
+      "sources": "alex alexos lm"
+    },
+    {
+      "id": "28",
+      "title": "A new finding at progression",
+      "lead": "Did an alteration arise during treatment, or did we first observe it then?",
+      "body": "A progressing tumor may change the drug target, engage a parallel pathway or acquire a different cellular phenotype. C797S in EGFR is an example of an on-target substitution studied in resistance models. Increased MET copy number can suggest bypass signaling. Histologic transformation is a tissue diagnosis.",
+      "detail": "Paired tissue measurements help separate observation from inference. ELIOS enrolled 154 people, but only 52 had sequencing results from paired tissue biopsies. That difference matters when quoting a rate of acquired events. Accessible lesions and adequate specimens determine whose molecular history is visible.",
+      "prompt": "A fictional plasma assay becomes negative. Later, a progressing lesion still contains the original EGFR alteration and has a different microscopic appearance.",
+      "interpretation": "Confirm the tissue site, the baseline morphology and the coverage of both tests. Retaining an earlier variant can support continuity of lineage. The negative plasma result cannot establish disappearance of the clone or reveal the architecture of the lesion.",
+      "limit": "Even well-matched specimens sample limited regions. Prefer “first detected at progression” when baseline sensitivity cannot rule out a small pre-existing population.",
+      "route": "cases/progression",
+      "action": "Reconstruct the timeline",
+      "sources": "res elios c797 lineage"
+    },
+    {
+      "id": "29",
+      "title": "One postoperative table, two conditional probabilities",
+      "lead": "Why did most people with a positive test relapse, even though the test missed about half of those who relapsed?",
+      "body": "A landmark fixes an assessment window before evaluating subsequent outcomes. In the TRACERx analysis, 108 of 131 people with postoperative plasma had an eligible sample within 120 days of surgery before adjuvant therapy or relapse. Among the 108, there were 27 with detectable circulating tumor DNA and 51 who met the study’s relapse definition.",
+      "detail": "Twenty-five people belonged to both groups. Start with the 27 positive tests to ask how many positive participants relapsed. Start with the 51 relapses to ask how many had earlier detection. Neither calculation changes the number in the overlap.",
+      "prompt": "What is the meaning of the 26 people who relapsed without landmark detection?",
+      "interpretation": "The study did not detect circulating tumor DNA in their eligible window. A later sample may differ. Limited shedding, molecule sampling and changes in disease burden can all affect detection. The study definition also included four cases of incomplete resection recognized in follow-up.",
+      "limit": "Earlier molecular detection can lengthen observed time from detection without changing the time of death. Prognostic evidence alone cannot establish a benefit from acting on the signal.",
+      "route": "labs/landmark",
+      "action": "Switch the condition",
+      "sources": "mrd plasma sample"
+    },
+    {
+      "id": "30",
+      "title": "Three views of treatment burden",
+      "lead": "How can survival, adverse events and patient experience all be important without measuring the same outcome?",
+      "body": "A hazard ratio compares event rates among those still at risk over follow-up. It is not a ratio of median times or an individual probability. A fixed-time survival estimate asks how much of a group remains alive at a specified time. Report uncertainty and the observation schedule alongside each summary.",
+      "detail": "Adverse event tables describe severity, attribution and who received treatment. A patient-reported outcome asks people directly about symptoms or function. In the KEYNOTE-407 companion study, 554 people completed at least one core questionnaire. That fact does not supply the number still responding at week 18.",
+      "prompt": "At week 18, the estimated difference in change in global health and quality of life was 4.9 points, with a 95% confidence interval of 1.4 to 8.3.",
+      "interpretation": "Describe the scale and direction, then inspect the missing assessments. The interval concerns a modeled group difference. It cannot tell us that every person improved or that this size of change was important to each respondent. A separate symptom deterioration analysis used a time-to-event outcome.",
+      "limit": "A questionnaire can be missing because someone became unwell. Reporting only the respondents may hide an important part of treatment burden.",
+      "route": "trials/kn5/her",
+      "action": "Inspect safety populations",
+      "sources": "pro kn5 km her hazard"
+    },
+    {
+      "id": "31",
+      "title": "Follow a result into a regulatory record",
+      "lead": "Why keep the paper, the registry entry and the regulatory action in separate records?",
+      "body": "A registry describes planned outcomes and can change as a study proceeds. A report analyzes a particular data cutoff. A regulator evaluates an application for a defined use in a jurisdiction. Dates, assessors and eligible groups can differ even when the same study name appears in all three places.",
+      "detail": "US accelerated approval can depend on a surrogate or intermediate endpoint considered reasonably likely to predict clinical benefit. Confirmation is a separate question. Consult subsequent regulatory records for verification, conversion or withdrawal. A dated notice establishes what happened on that date.",
+      "prompt": "A reader sees 29% response in the eNRGy lung report and 33% in a US regulatory notice.",
+      "interpretation": "The publication reported investigator assessment in 93 people. The notice summarized central review in 64 adults under the regulatory criteria. Preserve both source populations. A change in the percentage need not represent a change in disease biology.",
+      "limit": "This historical selection is not a list of currently available treatments. An absent entry carries no conclusion about another country, indication or later action.",
+      "route": "actions/zen",
+      "action": "Read a dated US action",
+      "sources": "fda3 nrg areg fda6"
+    },
+    {
+      "id": "32",
+      "title": "Rebuild the figure and challenge it",
+      "lead": "Can a colleague reproduce a number and still disagree with its interpretation?",
+      "body": "Start with a sentence that names the population, measurement, denominator and time window. Follow the source number to its locator. Download the table and identify which rows represent reported observations, which values were calculated and which examples were simulated.",
+      "detail": "Rebuild the RNA yields from the counts in flow.csv. Next, hold the overlap fixed in the postoperative plasma example and reverse the conditioning group. Finally, work through the survival exercise. A death and a censored observation share a time. Both were at risk just before that time.",
+      "prompt": "Your colleague reproduces 36/232 but labels the result “sensitivity in lung cancer.”",
+      "interpretation": "The arithmetic is correct for additional findings among interpretable RNA tests in a selected group. Sensitivity would require a reference definition for true positives and an appropriate population. Revise the caption and retain the provenance of the calculation.",
+      "limit": "Matching Python and R output can detect implementation differences. Both programs can share an incorrect assumption. Check a simple case by hand and state what would change your conclusion.",
+      "route": "exercises/1",
+      "action": "Run the exercises",
+      "sources": "rna mrd km purity"
+    }
+  ],
+  "questions": [
+    {
+      "id": "01a",
+      "chapter": "01",
+      "prompt": "Which alveolar cell produces surfactant?",
+      "right": "Type II",
+      "wrong": "Type I",
+      "why": "Type II cells synthesize surfactant lipids. Type I cells form much of the thin gas-exchange surface.",
+      "sources": "air"
+    },
+    {
+      "id": "01b",
+      "chapter": "01",
+      "prompt": "Two cores share a lobe label. Can you assume equal tumor content?",
+      "right": "No, assess each sampled region",
+      "wrong": "Yes, use the lobe as a proxy",
+      "why": "The same location can contain different mixtures. The DNA measurement depends on the mixture that entered extraction.",
+      "sources": "purity air"
+    },
+    {
+      "id": "02a",
+      "chapter": "02",
+      "prompt": "What denominator supports an incidence rate?",
+      "right": "Person-time at risk",
+      "wrong": "Successfully sequenced tumors",
+      "why": "Incidence tracks new diagnoses over observation time. A molecular series starts with a selected set of diagnoses.",
+      "sources": "nci2 luad"
+    },
+    {
+      "id": "02b",
+      "chapter": "02",
+      "prompt": "A new center accepts only surgical resections. What may change?",
+      "right": "The distribution of disease stages",
+      "wrong": "The genetic code used in sequencing",
+      "why": "Referral and resectability select a different case mix. Compare eligibility before comparing frequencies.",
+      "sources": "luad nci"
+    },
+    {
+      "id": "03a",
+      "chapter": "03",
+      "prompt": "What should be assessed before ordering a large stain panel?",
+      "right": "Morphology and remaining tissue",
+      "wrong": "The size of a sequencing vendor’s gene list",
+      "why": "A focused panel can preserve tissue for additional studies when morphology already narrows the possibilities.",
+      "sources": "path morph"
+    },
+    {
+      "id": "03b",
+      "chapter": "03",
+      "prompt": "A control fails on a negative slide. What can you conclude?",
+      "right": "The result is technically unresolved",
+      "wrong": "The tumor lacks the antigen",
+      "why": "A failed control removes the basis for interpreting absent signal as a biological result.",
+      "sources": "path"
+    },
+    {
+      "id": "04a",
+      "chapter": "04",
+      "prompt": "Which feature supports squamous differentiation?",
+      "right": "Intercellular bridges",
+      "wrong": "Well-formed malignant glands",
+      "why": "Intercellular bridges and keratinization support squamous morphology. Malignant glands instead support glandular differentiation.",
+      "sources": "morph"
+    },
+    {
+      "id": "04b",
+      "chapter": "04",
+      "prompt": "Can a result from metastatic squamous disease describe all nonsquamous tumors?",
+      "right": "No, the histology restriction matters",
+      "wrong": "Yes, both are lung cancers",
+      "why": "KEYNOTE-407 enrolled a specified squamous population. Extending the effect outside it needs additional evidence.",
+      "sources": "kn"
+    },
+    {
+      "id": "05a",
+      "chapter": "05",
+      "prompt": "Which observation weakens a branch-specific claim?",
+      "right": "Uncovered sequence in the other region",
+      "wrong": "Good coverage in both regions",
+      "why": "A missing measurement cannot establish absence in the comparison region.",
+      "sources": "tracer purity"
+    },
+    {
+      "id": "05b",
+      "chapter": "05",
+      "prompt": "Two scans bracket the first visible metastasis. What remains unknown?",
+      "right": "When cells first disseminated",
+      "wrong": "Which scan was read first, given dated reports",
+      "why": "A microscopic deposit can predate radiographic visibility. Sampling time and lineage time need separate labels.",
+      "sources": "tracer"
+    },
+    {
+      "id": "06a",
+      "chapter": "06",
+      "prompt": "Which field separates clinical staging from a resection finding?",
+      "right": "Timing and basis of assessment",
+      "wrong": "The trial acronym",
+      "why": "Preoperative clinical findings and pathology after resection arise from different information sets.",
+      "sources": "stage nci"
+    },
+    {
+      "id": "06b",
+      "chapter": "06",
+      "prompt": "Is a resectable study automatically comparable with an unresectable one at the same stage?",
+      "right": "No, intent and eligibility differ",
+      "wrong": "Yes, a stage label defines the full cohort",
+      "why": "Planned surgery and selection after definitive chemoradiotherapy change entry conditions and the clock for outcomes.",
+      "sources": "cm laura"
+    },
+    {
+      "id": "07a",
+      "chapter": "07",
+      "prompt": "How should the 36 additional findings be labeled?",
+      "right": "Positive findings across event classes",
+      "wrong": "36 confirmed fusions",
+      "why": "The 33 findings the study called actionable included 27 in-frame fusions and six MET exon 14 skipping events. The broader set of 36 counts all additional positive findings.",
+      "sources": "rna"
+    },
+    {
+      "id": "07b",
+      "chapter": "07",
+      "prompt": "A new sample has inadequate coverage. Where does it belong?",
+      "right": "Among attempts, with unresolved status",
+      "wrong": "Among verified negatives",
+      "why": "A coverage failure tells us about the measurement. It gives no reliable biological call. It affects yield per attempt but does not enter the successful-test denominator.",
+      "sources": "rna"
+    },
+    {
+      "id": "08a",
+      "chapter": "08",
+      "prompt": "Can the exact numerator be recovered from a rounded 14% alone?",
+      "right": "No, retain the published precision",
+      "wrong": "Yes, always round 0.14 times the denominator",
+      "why": "Several integer counts may yield the same rounded value. Use the original count when available.",
+      "sources": "luad"
+    },
+    {
+      "id": "08b",
+      "chapter": "08",
+      "prompt": "Two tumors share alterations in three pathway members. How many tumors belong in a pathway union?",
+      "right": "Two",
+      "wrong": "Six",
+      "why": "Count each eligible tumor once for a union. Six would count alteration records instead.",
+      "sources": "lusc"
+    },
+    {
+      "id": "09a",
+      "chapter": "09",
+      "prompt": "Which alteration matches the defining subgroup in PAPILLON?",
+      "right": "EGFR exon 20 insertion",
+      "wrong": "Any detectable EGFR alteration",
+      "why": "The eligibility criterion specifies an insertion. A gene-level filter would merge structurally different events.",
+      "sources": "eg20"
+    },
+    {
+      "id": "09b",
+      "chapter": "09",
+      "prompt": "Can a substitution affect activity without touching the ligand?",
+      "right": "Yes, through protein conformation",
+      "wrong": "No, only direct contacts matter",
+      "why": "A change can alter the equilibrium between conformations. A static distance offers a geometric observation, while kinase kinetics require experiments.",
+      "sources": "tk"
+    },
+    {
+      "id": "10a",
+      "chapter": "10",
+      "prompt": "Which part of G12C names the new residue?",
+      "right": "C for cysteine",
+      "wrong": "G for glycine",
+      "why": "Protein shorthand lists the original residue, its position and the replacement.",
+      "sources": "switch"
+    },
+    {
+      "id": "10b",
+      "chapter": "10",
+      "prompt": "Would a shared pathway make an NRAS event eligible for CodeBreaK 200?",
+      "right": "No, a specific gene and allele were required",
+      "wrong": "Yes, both belong to the RAS family",
+      "why": "The comparator trial enrolled a defined KRAS G12C population. Pathway membership alone is insufficient.",
+      "sources": "kras"
+    },
+    {
+      "id": "11a",
+      "chapter": "11",
+      "prompt": "Which test most directly identifies an expressed fusion partner?",
+      "right": "Sequencing the RNA junction",
+      "wrong": "A positive ALK protein stain alone",
+      "why": "The joined RNA sequence can name both sides. A stain measures a protein signal.",
+      "sources": "cyt rna"
+    },
+    {
+      "id": "11b",
+      "chapter": "11",
+      "prompt": "Can someone without a baseline brain lesion contribute to an analysis of new brain progression?",
+      "right": "Yes, if the study follows that endpoint",
+      "wrong": "No, because they lack a response target",
+      "why": "New progression and shrinkage of an existing measurable lesion are different events with different at-risk groups.",
+      "sources": "alex"
+    },
+    {
+      "id": "12a",
+      "chapter": "12",
+      "prompt": "Does a rearrangement signal alone always identify the partner?",
+      "right": "No, the assay design matters",
+      "wrong": "Yes, every positive result names both genes",
+      "why": "A break-apart signal can establish a rearrangement without identifying the transcript sequence.",
+      "sources": "ros rna"
+    },
+    {
+      "id": "12b",
+      "chapter": "12",
+      "prompt": "What defines the focused randomized population in this RET example?",
+      "right": "Intended pembrolizumab use before assignment",
+      "wrong": "Subsequent response to pembrolizumab",
+      "why": "Preassignment intention defines the subgroup without selecting on treatment response.",
+      "sources": "ret"
+    },
+    {
+      "id": "13a",
+      "chapter": "13",
+      "prompt": "Which observation directly shows skipping?",
+      "right": "An expressed exon 13 to 15 junction",
+      "wrong": "A higher copy estimate",
+      "why": "A junction joining the flanking exons demonstrates the RNA consequence. Copy gain measures abundance of genomic sequence.",
+      "sources": "rna met"
+    },
+    {
+      "id": "13b",
+      "chapter": "13",
+      "prompt": "Why keep the 69 and 28 people in separate groups?",
+      "right": "Their prior treatment histories differ",
+      "wrong": "They were randomized between the two groups",
+      "why": "The study reported treated and treatment-naive cohorts separately. Cohort membership was not assigned at random.",
+      "sources": "met"
+    },
+    {
+      "id": "14a",
+      "chapter": "14",
+      "prompt": "Which protein does MAP2K1 encode?",
+      "right": "MEK1",
+      "wrong": "BRAF",
+      "why": "MEK1 is downstream of RAF in the pathway illustrated here.",
+      "sources": "growth camp"
+    },
+    {
+      "id": "14b",
+      "chapter": "14",
+      "prompt": "Would 36 divided by 59 reproduce the published eligible cohort result?",
+      "right": "No, two were excluded from the analysis",
+      "wrong": "Yes, use everyone screened",
+      "why": "Eligibility for the previously treated group removed two untreated participants. Always name the analysis population.",
+      "sources": "braf"
+    },
+    {
+      "id": "15a",
+      "chapter": "15",
+      "prompt": "What type of measurement directly identifies a coding insertion?",
+      "right": "Sequence analysis",
+      "wrong": "Membrane staining intensity",
+      "why": "The DNA sequence resolves an insertion. A protein staining intensity cannot specify the nucleotide change.",
+      "sources": "her2"
+    },
+    {
+      "id": "15b",
+      "chapter": "15",
+      "prompt": "Which group is the base for the reported lung toxicity fraction in the lower study dose?",
+      "right": "101 treated participants",
+      "wrong": "102 randomized participants",
+      "why": "One randomized person did not enter that safety set. The adjudicated event fraction uses treated participants.",
+      "sources": "her"
+    },
+    {
+      "id": "16a",
+      "chapter": "16",
+      "prompt": "Which event in this chapter involves a ligand?",
+      "right": "NRG1 fusion",
+      "wrong": "NTRK kinase fusion",
+      "why": "NRG1 can supply a ligand signal to receptor partners. NTRK genes encode the receptor kinases.",
+      "sources": "nrg ntrk"
+    },
+    {
+      "id": "16b",
+      "chapter": "16",
+      "prompt": "A trial pooled 17 tumor types. What should the chart title retain?",
+      "right": "The pooled tumor scope",
+      "wrong": "Only the organ of current interest",
+      "why": "A mixed-tumor denominator cannot be relabeled as a lung-specific response estimate.",
+      "sources": "ntrk"
+    },
+    {
+      "id": "17a",
+      "chapter": "17",
+      "prompt": "What is the base for testing whether two calls occur together?",
+      "right": "Samples evaluable for both",
+      "wrong": "Samples tested for either gene",
+      "why": "A missing second measurement cannot establish whether the two events coexist.",
+      "sources": "camp"
+    },
+    {
+      "id": "17b",
+      "chapter": "17",
+      "prompt": "A group fares poorly on two therapies. Does that prove it benefits less from one of them?",
+      "right": "No, compare the treatment contrast across groups",
+      "wrong": "Yes, any adverse prognosis implies resistance",
+      "why": "Prognosis describes outcomes. A predictive effect requires evidence that the treatment contrast changes by marker status.",
+      "sources": "co"
+    },
+    {
+      "id": "18a",
+      "chapter": "18",
+      "prompt": "What information is directly retained by spatial imaging?",
+      "right": "Relative positions within a section",
+      "wrong": "All molecular events in the whole tumor",
+      "why": "Coordinates can preserve local neighborhoods. The section and measured markers still limit inference.",
+      "sources": "spatial"
+    },
+    {
+      "id": "18b",
+      "chapter": "18",
+      "prompt": "Bulk expression falls while cell-specific means stay fixed. What could explain it?",
+      "right": "A change in compartment proportions",
+      "wrong": "Only a new coding mutation",
+      "why": "A weighted average moves when weights change even if the component values stay constant.",
+      "sources": "sc"
+    },
+    {
+      "id": "19a",
+      "chapter": "19",
+      "prompt": "What has to happen between a DNA mutation and recognition by a T cell?",
+      "right": "Expression, processing and presentation",
+      "wrong": "Only a second DNA mutation",
+      "why": "T-cell recognition depends on an antigen in an appropriate presentation context.",
+      "sources": "pd pd1"
+    },
+    {
+      "id": "19b",
+      "chapter": "19",
+      "prompt": "Does a dense immune neighborhood prove antigen-specific killing?",
+      "right": "No, it records spatial organization",
+      "wrong": "Yes, proximity demonstrates function",
+      "why": "Functional or specificity measurements are needed to interpret what nearby cells are doing.",
+      "sources": "spatial"
+    },
+    {
+      "id": "20a",
+      "chapter": "20",
+      "prompt": "What is the base for the illustrated tumor proportion score?",
+      "right": "Viable tumor cells",
+      "wrong": "All cells on the slide",
+      "why": "The specified score uses tumor membrane staining in a viable tumor-cell population.",
+      "sources": "tps pdl"
+    },
+    {
+      "id": "20b",
+      "chapter": "20",
+      "prompt": "A panel covers half the intended territory. Can you automatically use the intended size?",
+      "right": "No, check how evaluable territory was defined",
+      "wrong": "Yes, the advertised size is sufficient",
+      "why": "The denominator must follow the assay’s validated rules. Missing regions can change which mutations are observable.",
+      "sources": "tmb"
+    },
+    {
+      "id": "21a",
+      "chapter": "21",
+      "prompt": "Which observation becomes available through surgery?",
+      "right": "A resection specimen for pathological assessment",
+      "wrong": "A record of every microscopic deposit in the body",
+      "why": "A resection can reveal residual tumor in the removed tissue and sampled nodes. Unseen sites remain uncertain.",
+      "sources": "cm"
+    },
+    {
+      "id": "21b",
+      "chapter": "21",
+      "prompt": "What changes when randomization moves after chemoradiotherapy?",
+      "right": "Who can enter the comparison",
+      "wrong": "Only the formatting of the time axis",
+      "why": "People must reach the later time point and satisfy entry criteria. Early events may prevent inclusion.",
+      "sources": "pac"
+    },
+    {
+      "id": "22a",
+      "chapter": "22",
+      "prompt": "How did the CheckMate 816 primary response analysis handle absent surgery?",
+      "right": "Counted it as no complete response",
+      "wrong": "Removed it from both groups",
+      "why": "The denominator retained the concurrently randomized groups. Tissue availability was an outcome of the pathway.",
+      "sources": "cm"
+    },
+    {
+      "id": "22b",
+      "chapter": "22",
+      "prompt": "Would survival among complete responders preserve randomization?",
+      "right": "No, response is observed after allocation",
+      "wrong": "Yes, all subgroups inherit randomization",
+      "why": "Response depends on treatment and tumor characteristics. Responder analyses are exploratory comparisons.",
+      "sources": "cmos"
+    },
+    {
+      "id": "23a",
+      "chapter": "23",
+      "prompt": "Which prior course was acceptable in LAURA under the cited US notice?",
+      "right": "Concurrent or sequential platinum chemoradiotherapy",
+      "wrong": "Surgery alone",
+      "why": "The notice specifies unresectable stage III disease and no progression during or following the specified chemoradiotherapy.",
+      "sources": "fda1"
+    },
+    {
+      "id": "23b",
+      "chapter": "23",
+      "prompt": "Should a patient who progressed during definitive therapy enter a reconstruction of these randomized populations?",
+      "right": "No, the trial entry condition excludes that history",
+      "wrong": "Yes, stage III is sufficient",
+      "why": "The no-progression entry condition matters even if stage and histology match.",
+      "sources": "laura pac"
+    },
+    {
+      "id": "24a",
+      "chapter": "24",
+      "prompt": "What is the randomized contrast in FLAURA2?",
+      "right": "Adding chemotherapy to osimertinib",
+      "wrong": "Using osimertinib instead of placebo",
+      "why": "The control arm contains osimertinib. The incremental strategy is the randomized difference.",
+      "sources": "fla"
+    },
+    {
+      "id": "24b",
+      "chapter": "24",
+      "prompt": "Is the later survival report an independent replication?",
+      "right": "No, it follows the same trial",
+      "wrong": "Yes, it has a new publication date",
+      "why": "The registry ID and allocation identify one cohort. Follow-up supplies another endpoint and time horizon.",
+      "sources": "fla flaos"
+    },
+    {
+      "id": "25a",
+      "chapter": "25",
+      "prompt": "What did both groups receive?",
+      "right": "Carboplatin and a taxane",
+      "wrong": "Pembrolizumab",
+      "why": "The shared chemotherapy backbone defines what the addition of pembrolizumab is compared against.",
+      "sources": "kn"
+    },
+    {
+      "id": "25b",
+      "chapter": "25",
+      "prompt": "What happens to the control denominator for safety?",
+      "right": "It falls from 281 to 280",
+      "wrong": "It stays at 281 for every outcome",
+      "why": "The five-year update reports events among those treated, while survival retains the randomized population.",
+      "sources": "kn5"
+    },
+    {
+      "id": "26a",
+      "chapter": "26",
+      "prompt": "Which term describes what the antibody recognizes?",
+      "right": "Binding target",
+      "wrong": "Trial enrollment denominator",
+      "why": "The antigen binds the antibody. Eligibility may depend on a different feature of the tumor.",
+      "sources": "adc fda4"
+    },
+    {
+      "id": "26b",
+      "chapter": "26",
+      "prompt": "Can the cited datopotamab decision be filtered correctly by a TROP2 cutoff alone?",
+      "right": "No, retain EGFR and treatment history",
+      "wrong": "Yes, binding target always defines eligibility",
+      "why": "The 2025 notice describes prior EGFR-directed therapy and platinum chemotherapy in EGFR-mutated disease.",
+      "sources": "fda4"
+    },
+    {
+      "id": "27a",
+      "chapter": "27",
+      "prompt": "Who can contribute to shrinkage of a measurable baseline brain target?",
+      "right": "Someone with a qualifying measurable lesion",
+      "wrong": "Everyone with an ALK fusion",
+      "why": "A genotype is an entry criterion. The response analysis additionally needs a target measured at baseline.",
+      "sources": "alex"
+    },
+    {
+      "id": "27b",
+      "chapter": "27",
+      "prompt": "Is diffuse meningeal spread equivalent to a measurable parenchymal lesion?",
+      "right": "No, record it separately",
+      "wrong": "Yes, any central nervous system finding suffices",
+      "why": "Meningeal disease can require clinical, imaging and fluid assessments beyond lesion diameters.",
+      "sources": "lm"
+    },
+    {
+      "id": "28a",
+      "chapter": "28",
+      "prompt": "What evidence is most direct for a histologic change?",
+      "right": "Review of baseline and progression tissue",
+      "wrong": "A drop in plasma allele fraction",
+      "why": "Cell morphology and architecture require material suitable for pathological review.",
+      "sources": "res lineage"
+    },
+    {
+      "id": "28b",
+      "chapter": "28",
+      "prompt": "Should an alteration rate derived from paired tissue automatically use all 154 enrollees?",
+      "right": "No, specify the evaluable paired group",
+      "wrong": "Yes, use every enrollee as if both tests succeeded",
+      "why": "Only 52 had paired sequencing results in the cited report. Missing follow-up tissue leaves unresolved status.",
+      "sources": "elios"
+    },
+    {
+      "id": "29a",
+      "chapter": "29",
+      "prompt": "Which fraction asks how many relapses had a positive landmark test?",
+      "right": "25/51",
+      "wrong": "25/27",
+      "why": "The condition is relapse. The 27 belong to a different question about people with detection.",
+      "sources": "mrd"
+    },
+    {
+      "id": "29b",
+      "chapter": "29",
+      "prompt": "A marker flags recurrence earlier. Does that alone prove survival is longer?",
+      "right": "No, the start of observation moved",
+      "wrong": "Yes, earlier warning guarantees benefit",
+      "why": "Lead time can change measured intervals. Clinical utility needs evidence about outcomes after acting on the marker.",
+      "sources": "plasma mrd"
+    },
+    {
+      "id": "30a",
+      "chapter": "30",
+      "prompt": "Can a hazard ratio of 0.7 be read as 70% survival at five years?",
+      "right": "No, the quantities differ",
+      "wrong": "Yes, the ratio gives the survival level",
+      "why": "A fixed-time estimate depends on the survival curve. A relative event rate alone cannot recover it.",
+      "sources": "km kn5"
+    },
+    {
+      "id": "30b",
+      "chapter": "30",
+      "prompt": "Does completing one form establish completion at week 18?",
+      "right": "No, check visit-level participation",
+      "wrong": "Yes, any completion counts at every visit",
+      "why": "An ever-completed count and a visit-specific analysis set answer different questions.",
+      "sources": "pro"
+    },
+    {
+      "id": "31a",
+      "chapter": "31",
+      "prompt": "Which date anchors the legal scope described by a US notice?",
+      "right": "Date of regulatory action",
+      "wrong": "Trial enrollment start",
+      "why": "The action records a decision for a defined indication. Enrollment and analysis dates document other events.",
+      "sources": "fda3"
+    },
+    {
+      "id": "31b",
+      "chapter": "31",
+      "prompt": "How should a later decision on the same indication be recorded?",
+      "right": "As a linked event with a new date",
+      "wrong": "By overwriting the original notice",
+      "why": "Maintaining the earlier action preserves the historical evidence available to a reader at that time.",
+      "sources": "areg"
+    },
+    {
+      "id": "32a",
+      "chapter": "32",
+      "prompt": "Which is most useful for auditing a derived percentage?",
+      "right": "Source counts and inclusion rules",
+      "wrong": "More decimal places",
+      "why": "Precision cannot recover who was measured or excluded. Preserve the numerator, denominator and their definitions.",
+      "sources": "rna"
+    },
+    {
+      "id": "32b",
+      "chapter": "32",
+      "prompt": "Two scripts agree but both code missing tests as negative. What should change?",
+      "right": "The analysis rule and its test case",
+      "wrong": "Only the displayed precision",
+      "why": "Agreement establishes consistency between implementations. Check the underlying measurement categories independently.",
+      "sources": "rna plasma"
+    }
+  ]
+}

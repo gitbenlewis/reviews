@@ -1,0 +1,148 @@
+{
+  "drugs": [
+    {
+      "id": "osi",
+      "name": "Osimertinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "EGFR",
+      "reports": "ada laura fla flaos",
+      "note": "The study question changes with stage and background chemotherapy.",
+      "sources": "ada laura fla flaos"
+    },
+    {
+      "id": "niv",
+      "name": "Nivolumab",
+      "mechanism": "Checkpoint antibody",
+      "target": "PD-1",
+      "reports": "cm pathcr cmos neo",
+      "note": "Look for which treatment periods were randomized.",
+      "sources": "cm neo pd"
+    },
+    {
+      "id": "dur",
+      "name": "Durvalumab",
+      "mechanism": "Checkpoint antibody",
+      "target": "PD-L1",
+      "reports": "pac",
+      "note": "The selected report starts after concurrent chemoradiation.",
+      "sources": "pac pd"
+    },
+    {
+      "id": "pem",
+      "name": "Pembrolizumab",
+      "mechanism": "Checkpoint antibody",
+      "target": "PD-1",
+      "reports": "kn kn5 ret",
+      "note": "The same antibody appears in experimental and control strategies across studies.",
+      "sources": "kn ret pd"
+    },
+    {
+      "id": "ami",
+      "name": "Amivantamab",
+      "mechanism": "Bispecific antibody",
+      "target": "EGFR and MET",
+      "reports": "pap",
+      "note": "The illustrated double target and the exon 20 eligibility marker play different roles.",
+      "sources": "eg20"
+    },
+    {
+      "id": "alec",
+      "name": "Alectinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "ALK",
+      "reports": "alex alexos",
+      "note": "Look separately at brain imaging and whole-cohort survival.",
+      "sources": "alex alexos"
+    },
+    {
+      "id": "criz",
+      "name": "Crizotinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "ALK and ROS1",
+      "reports": "alex ros",
+      "note": "The ROS1 cohort has no randomized comparator. ALEX has one.",
+      "sources": "alex ros"
+    },
+    {
+      "id": "sel",
+      "name": "Selpercatinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "RET",
+      "reports": "ret",
+      "note": "The selected analysis uses intended pembrolizumab in the control strategy.",
+      "sources": "ret"
+    },
+    {
+      "id": "sot",
+      "name": "Sotorasib",
+      "mechanism": "Covalent inhibitor",
+      "target": "KRAS G12C",
+      "reports": "kras",
+      "note": "Review the missing assessments and censoring concerns in the regulatory discussion.",
+      "sources": "kras reg"
+    },
+    {
+      "id": "tdxd",
+      "name": "Trastuzumab deruxtecan",
+      "mechanism": "Antibody–drug conjugate",
+      "target": "HER2",
+      "reports": "her",
+      "note": "A topoisomerase I inhibitor payload is linked to a HER2-directed antibody.",
+      "sources": "her adc"
+    },
+    {
+      "id": "zen",
+      "name": "Zenocutuzumab",
+      "mechanism": "Bispecific antibody",
+      "target": "HER2 and HER3",
+      "reports": "nrg",
+      "note": "The driver in this study is a ligand fusion involving NRG1.",
+      "sources": "nrg"
+    },
+    {
+      "id": "dab",
+      "name": "Dabrafenib and trametinib",
+      "mechanism": "Kinase inhibitors",
+      "target": "BRAF and MEK",
+      "reports": "braf",
+      "note": "The regimen targets two points in a signaling cascade.",
+      "sources": "braf"
+    },
+    {
+      "id": "cap",
+      "name": "Capmatinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "MET",
+      "reports": "met",
+      "note": "Use the correct cohort for exon skipping or amplification.",
+      "sources": "met"
+    },
+    {
+      "id": "lar",
+      "name": "Larotrectinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "TRK",
+      "reports": "ntrk",
+      "note": "The displayed evidence pools three studies.",
+      "sources": "ntrk"
+    },
+    {
+      "id": "dat",
+      "name": "Datopotamab deruxtecan",
+      "mechanism": "Antibody–drug conjugate",
+      "target": "TROP2",
+      "reports": "",
+      "note": "The US action uses EGFR history. The antibody delivers a topoisomerase I inhibitor payload.",
+      "sources": "fda4 adc datolabel"
+    },
+    {
+      "id": "gef",
+      "name": "Gefitinib",
+      "mechanism": "Kinase inhibitor",
+      "target": "EGFR",
+      "reports": "",
+      "note": "The three structural examples show a kinase with bound gefitinib. They do not model osimertinib.",
+      "sources": "tk 2ITY 2ITZ 2ITO"
+    }
+  ]
+}

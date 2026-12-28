@@ -1,0 +1,7 @@
+id,label,count,meaning,sources
+initial,Initial lung adenocarcinomas,2522,One tumor per person in this series. The DNA panel came first.,rna
+negative,No driver on DNA testing,589,The study used a defined panel and list of drivers. Other events could still be present.,rna
+tissue,Tissue left for extraction,275,314 lacked tissue for the RNA step. Their RNA results are unknown.,rna
+attempted,RNA sequencing attempted,254,21 specimens had insufficient RNA quality before sequencing.,rna
+successful,Passed sequencing checks,232,22 attempts failed coverage. The assay could not resolve their status.,rna
+positive,Additional positive findings,36,"196 successfully tested samples remained negative. The study identified 33 findings as actionable, including 27 in-frame fusions and six MET exon 14 skipping events.",rna

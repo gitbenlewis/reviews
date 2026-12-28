@@ -1,0 +1,19 @@
+id,histology,feature,definition,cohort_size,positive,reported_percent,unit,note,sources
+g1,Adenocarcinoma,KRAS,Cancer-associated mutation,230,74,,tumors,Resected tumors. The authors restricted this analysis to known cancer-associated events.,luad
+g2,Adenocarcinoma,EGFR,Cancer-associated mutation,230,26,,tumors,Resected tumors. The authors restricted this analysis to known cancer-associated events.,luad
+g3,Adenocarcinoma,BRAF,Cancer-associated mutation,230,16,,tumors,Resected tumors. The authors restricted this analysis to known cancer-associated events.,luad
+g4,Adenocarcinoma,TP53,"Mutation, broader call set",230,,46,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g5,Adenocarcinoma,KRAS,"Mutation, broader call set",230,,33,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g6,Adenocarcinoma,STK11,"Mutation, broader call set",230,,17,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g7,Adenocarcinoma,KEAP1,"Mutation, broader call set",230,,17,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g8,Adenocarcinoma,EGFR,"Mutation, broader call set",230,,14,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g9,Adenocarcinoma,BRAF,"Mutation, broader call set",230,,10,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g10,Adenocarcinoma,PIK3CA,"Mutation, broader call set",230,,7,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g11,Adenocarcinoma,MET,"Mutation, broader call set",230,,7,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g12,Adenocarcinoma,RB1,"Mutation, broader call set",230,,4,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g13,Adenocarcinoma,CDKN2A,"Mutation, broader call set",230,,4,tumors,Reported whole percentages. Includes variants outside the paper’s cancer-associated driver definition.,luad
+g14,Squamous carcinoma,TP53,Mutation,178,,81,tumors,"Reported whole percentage, initial mutation analysis. Additional review of reads identified further potential calls.",lusc
+g15,Squamous carcinoma,NFE2L2 / KEAP1 axis,Pathway alteration,178,,34,tumors,Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.,lusc
+g16,Squamous carcinoma,Squamous differentiation,Pathway alteration,178,,44,tumors,Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.,lusc
+g17,Squamous carcinoma,PI3K / AKT,Pathway alteration,178,,47,tumors,Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.,lusc
+g18,Squamous carcinoma,CDKN2A / RB1,Pathway alteration,178,,72,tumors,Reported whole percentages for groups of genes. Events overlap and include more than sequence variants.,lusc
