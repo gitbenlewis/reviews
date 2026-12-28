@@ -1,0 +1,166 @@
+{
+  "patterns": [
+    {
+      "id": "early",
+      "label": "EIDEE",
+      "title": "Early-infantile DEE",
+      "age": "0–3 months",
+      "seizures": "Frequent seizures beginning in early infancy.",
+      "eeg": "Suppression-burst or multifocal discharges with diffuse slowing.",
+      "development": "The early examination is abnormal. Consider the underlying condition, including potentially treatable metabolic causes.",
+      "caution": "Older reports may use Ohtahara syndrome or early myoclonic encephalopathy.",
+      "lesson": "G07",
+      "refs": "early earlyEEG infant"
+    },
+    {
+      "id": "migration",
+      "label": "EIMFS",
+      "title": "Epilepsy of infancy with migrating focal seizures",
+      "age": "Under 12 months",
+      "seizures": "Focal motor events can change location within one seizure and become frequent.",
+      "eeg": "Successive involvement of independent regions in one seizure. Prolonged recording may be needed.",
+      "development": "Development can slow or regress as seizures intensify.",
+      "caution": "Onset from six to under twelve months is an alert. Ictal EEG is strongly recommended. Clinical observation may document migration under defined conditions.",
+      "lesson": "K02",
+      "refs": "eimfs eimfsEEG infant"
+    },
+    {
+      "id": "spasms",
+      "label": "IESS",
+      "title": "Infantile epileptic spasms syndrome",
+      "age": "1–24 months",
+      "seizures": "Epileptic spasms, often clustered.",
+      "eeg": "Hypsarrhythmia or focal or multifocal epileptiform changes. The criteria specify when an ictal recording is required.",
+      "development": "Look for plateau or regression after onset. Developmental concerns can also precede spasms.",
+      "caution": "The West triad is one presentation. Suspected spasms in children under two require urgent specialist attention under UK guidance.",
+      "lesson": "G09",
+      "refs": "iess iessCriteria niceUrgent"
+    },
+    {
+      "id": "dravet",
+      "label": "Dravet",
+      "title": "Dravet syndrome",
+      "age": "1–20 months",
+      "seizures": "Convulsions may be prolonged, one-sided and triggered by fever. Other types can emerge.",
+      "eeg": "Early background often looks normal. Slowing may emerge later.",
+      "development": "Development often appears typical initially. The pace can change from the second year.",
+      "caution": "A first fever-associated event alone does not establish a syndrome. Compare the subsequent course.",
+      "lesson": "G10",
+      "refs": "dravet dravetEEG drcons"
+    },
+    {
+      "id": "lgs",
+      "label": "LGS",
+      "title": "Lennox-Gastaut syndrome",
+      "age": "Typically 18 months to 8 years",
+      "seizures": "Tonic seizures, often in sleep, with additional seizure types.",
+      "eeg": "Generalized slow spike-wave below 2.5 Hz and generalized fast activity of at least 10 Hz in slow-wave sleep.",
+      "development": "Developmental and behavioral impairment may become clearer with age.",
+      "caution": "The pattern can evolve after another epilepsy. Historical recordings can matter in adults.",
+      "lesson": "G11",
+      "refs": "lgs lgsEEG"
+    },
+    {
+      "id": "emats",
+      "label": "EMAtS",
+      "title": "Epilepsy with myoclonic-atonic seizures",
+      "age": "6 months to 8 years under age criteria",
+      "seizures": "A brief jerk followed by loss of tone. Falls alone do not identify the event type.",
+      "eeg": "Generalized 2–6 Hz spike-wave or polyspike-wave activity.",
+      "development": "Look at development before the onset of frequent seizures and reassess during the active phase.",
+      "caution": "Spasms are an exclusion. Generalized fast activity in sleep warrants review of the classification.",
+      "lesson": "G13",
+      "refs": "emats child"
+    },
+    {
+      "id": "swas",
+      "label": "D/EE-SWAS",
+      "title": "Spike-wave activation in sleep",
+      "age": "Typically 2–12 years at seizure onset",
+      "seizures": "The timing of a change in skills matters as well as the seizure history.",
+      "eeg": "Marked spike-wave activation in non-REM sleep. A sleep recording is required.",
+      "development": "Look for a plateau or regression in cognitive, behavioral or motor function in temporal relation to activation.",
+      "caution": "EE-SWAS follows previously typical development. DEE-SWAS involves pre-existing impairment.",
+      "lesson": "G12",
+      "refs": "swas swasCriteria"
+    },
+    {
+      "id": "she",
+      "label": "SHE",
+      "title": "Sleep-related hypermotor epilepsy",
+      "age": "Broad age range",
+      "seizures": "Brief stereotyped motor episodes with vigorous movements or asymmetric stiffening mainly during sleep.",
+      "eeg": "The criteria allow diagnosis without an ictal EEG. Examine the clinical sequence and sleep association.",
+      "development": "Development and learning vary. Review cognition, behavior and family history independently.",
+      "caution": "This is part of the KCNT1 spectrum. A sleep-related presentation does not automatically establish DEE.",
+      "lesson": "K03",
+      "refs": "she gene bonardi"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "screen",
+      "label": "Before entry",
+      "clock": "Clinical history",
+      "seizures": "A clinical diagnosis of infantile spasms was required.",
+      "eeg": "A hypsarrhythmic or similar EEG within seven days of enrollment was required.",
+      "development": "Risk of developmental impairment was a stratification factor.",
+      "treatment": "766 screened, 377 randomized to hormonal therapy with or without vigabatrin.",
+      "refs": "iciss"
+    },
+    {
+      "id": "diary",
+      "label": "Days 14–42",
+      "clock": "From trial entry",
+      "seizures": "No witnessed spasms in 133/186 versus 108/191 across the interval.",
+      "eeg": "The primary outcome was a caregiver diary measure. Do not infer electrographic resolution.",
+      "development": "The primary endpoint provides no direct score for adaptive skills.",
+      "treatment": "Combination versus hormonal alone. The initial report also recorded 17 versus 16 infants hospitalized with serious reactions.",
+      "refs": "iciss"
+    },
+    {
+      "id": "later",
+      "label": "18 months",
+      "clock": "Age of the child",
+      "seizures": "54/180 versus 52/178 with epilepsy at assessment. The secondary outcome covered the preceding 28 days.",
+      "eeg": "These seizure figures are based on reports. They do not supply a continuous EEG record.",
+      "development": "Vineland adaptive composite means 73.9 versus 72.7, with 181 assessed per arm.",
+      "treatment": "Keep the original assignment. Grouping by observed early response answers a separate question.",
+      "refs": "follow"
+    }
+  ],
+  "events": [
+    {
+      "id": "within",
+      "label": "Migration",
+      "scale": "Within one seizure",
+      "pattern": "One cortical region is involved, then another independent region is involved within the same seizure. The report must support that independence.",
+      "interpretation": "Consecutive involvement is the point to document. Evidence of location alone cannot demonstrate it.",
+      "refs": "eimfsEEG eimfs"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "scale": "Within one seizure",
+      "pattern": "Activity from one focus propagates into other areas. More than one location can therefore appear during one event.",
+      "interpretation": "Propagation alone does not establish successive independent involvement.",
+      "refs": "eimfsEEG eeg7"
+    },
+    {
+      "id": "between",
+      "label": "Alternating sides",
+      "scale": "Separate seizures",
+      "pattern": "The location observed during one seizure differs from the location in a later seizure.",
+      "interpretation": "Two separate events cannot establish the sequence within a single event.",
+      "refs": "eimfsEEG eimfs"
+    },
+    {
+      "id": "interictal",
+      "label": "Between events",
+      "scale": "No ictal sequence",
+      "pattern": "Discharges in multiple areas appear between seizures. These findings can be part of the wider EEG picture.",
+      "interpretation": "Interictal findings cannot supply the missing ictal sequence. Gaps in recording also leave the sequence unresolved.",
+      "refs": "eimfsEEG eimfs"
+    }
+  ]
+}

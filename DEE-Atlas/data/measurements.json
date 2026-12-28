@@ -1,0 +1,578 @@
+{
+  "facts": [
+    {
+      "id": "nzGroup",
+      "value": 235,
+      "unit": "children",
+      "measure": "Epilepsy and developmental impairment, Wellington, age under 16",
+      "refs": "nz"
+    },
+    {
+      "id": "nzDEE",
+      "value": 152,
+      "unit": "children",
+      "measure": "Study-classified DEE in the Wellington group",
+      "refs": "nz"
+    },
+    {
+      "id": "nzUnknown",
+      "value": 50,
+      "unit": "children",
+      "measure": "No syndrome assigned among Wellington DEE cases",
+      "refs": "nz"
+    },
+    {
+      "id": "nzOther",
+      "value": 83,
+      "unit": "children",
+      "measure": "Intellectual disability with epilepsy, separate study stratum",
+      "refs": "nz"
+    },
+    {
+      "id": "nzPrev",
+      "value": 112,
+      "unit": "per 100,000 children",
+      "measure": "DEE point prevalence in Wellington",
+      "refs": "nz"
+    },
+    {
+      "id": "nzInc",
+      "value": 169,
+      "unit": "per 100,000 children",
+      "measure": "DEE cumulative incidence in Wellington",
+      "refs": "nz"
+    },
+    {
+      "id": "enroll",
+      "value": 251,
+      "unit": "infants",
+      "measure": "Enrolled in the National Infantile Spasms Consortium study",
+      "refs": "cause"
+    },
+    {
+      "id": "evaluated",
+      "value": 250,
+      "unit": "infants",
+      "measure": "Etiology analysis set",
+      "refs": "cause"
+    },
+    {
+      "id": "initial",
+      "value": 138,
+      "unit": "infants",
+      "measure": "Identified on initial assessment or MRI",
+      "refs": "cause"
+    },
+    {
+      "id": "further",
+      "value": 23,
+      "unit": "infants",
+      "measure": "Identified through additional investigation",
+      "refs": "cause"
+    },
+    {
+      "id": "known",
+      "value": 161,
+      "unit": "infants",
+      "measure": "Identified etiology after investigations",
+      "refs": "cause"
+    },
+    {
+      "id": "unresolved",
+      "value": 112,
+      "unit": "infants",
+      "measure": "Cause initially unclear after assessment and MRI",
+      "refs": "cause"
+    },
+    {
+      "id": "tested",
+      "value": 81,
+      "unit": "infants",
+      "measure": "Genetically tested among initially unresolved",
+      "refs": "cause"
+    },
+    {
+      "id": "diary",
+      "value": 314,
+      "unit": "children",
+      "measure": "Children in the electronic diary cohort",
+      "refs": "spasmDiary"
+    },
+    {
+      "id": "overnight",
+      "value": 9,
+      "unit": "children",
+      "measure": "Children in the separate overnight video-EEG cohort",
+      "refs": "spasmDiary"
+    },
+    {
+      "id": "reports",
+      "value": 108,
+      "unit": "recordings",
+      "measure": "Ambulatory video-EEG reports in Australian clinics",
+      "refs": "monitor"
+    },
+    {
+      "id": "lgsRep",
+      "value": 65,
+      "unit": "patients",
+      "measure": "LGS stratum in ambulatory report review",
+      "refs": "monitor"
+    },
+    {
+      "id": "drRep",
+      "value": 10,
+      "unit": "patients",
+      "measure": "Dravet stratum in ambulatory report review",
+      "refs": "monitor"
+    },
+    {
+      "id": "elseRep",
+      "value": 33,
+      "unit": "patients",
+      "measure": "Other or unspecified DEE stratum in report review",
+      "refs": "monitor"
+    },
+    {
+      "id": "drActive",
+      "value": 43,
+      "unit": "%",
+      "measure": "At least 50% fewer convulsive seizures, cannabidiol",
+      "refs": "dravetTrial"
+    },
+    {
+      "id": "drControl",
+      "value": 27,
+      "unit": "%",
+      "measure": "At least 50% fewer convulsive seizures, placebo",
+      "refs": "dravetTrial"
+    },
+    {
+      "id": "drB",
+      "value": 12.4,
+      "unit": "per month",
+      "measure": "Dravet convulsive seizures, active arm baseline median",
+      "refs": "dravetTrial"
+    },
+    {
+      "id": "drT",
+      "value": 5.9,
+      "unit": "per month",
+      "measure": "Dravet convulsive seizures, active arm treatment median",
+      "refs": "dravetTrial"
+    },
+    {
+      "id": "drContrast",
+      "value": -22.8,
+      "unit": "percentage points",
+      "measure": "Adjusted median difference in change, cannabidiol versus placebo",
+      "refs": "dravetTrial"
+    },
+    {
+      "id": "scnAll",
+      "value": 64,
+      "unit": "participants",
+      "measure": "SCN2A developmental cohort",
+      "refs": "scores"
+    },
+    {
+      "id": "scnEpi",
+      "value": 50,
+      "unit": "participants",
+      "measure": "With epilepsy in the SCN2A cohort",
+      "refs": "scores"
+    },
+    {
+      "id": "scnMin",
+      "value": 1.3,
+      "unit": "points per year",
+      "measure": "Lower magnitude of reported annual decline in standard scores",
+      "refs": "scores"
+    },
+    {
+      "id": "scnMax",
+      "value": 2.8,
+      "unit": "points per year",
+      "measure": "Higher magnitude of reported annual decline in standard scores",
+      "refs": "scores"
+    },
+    {
+      "id": "icAll",
+      "value": 377,
+      "unit": "infants",
+      "measure": "ICISS randomized",
+      "refs": "iciss"
+    },
+    {
+      "id": "icA",
+      "value": 186,
+      "unit": "infants",
+      "measure": "Hormonal treatment plus vigabatrin, randomized",
+      "refs": "iciss"
+    },
+    {
+      "id": "icB",
+      "value": 191,
+      "unit": "infants",
+      "measure": "Hormonal treatment alone, randomized",
+      "refs": "iciss"
+    },
+    {
+      "id": "stopA",
+      "value": 133,
+      "unit": "infants",
+      "measure": "No witnessed spasms on days 14–42, combination",
+      "refs": "iciss"
+    },
+    {
+      "id": "stopB",
+      "value": 108,
+      "unit": "infants",
+      "measure": "No witnessed spasms on days 14–42, hormonal alone",
+      "refs": "iciss"
+    },
+    {
+      "id": "saA",
+      "value": 17,
+      "unit": "infants",
+      "measure": "Serious reaction requiring hospitalization, combination",
+      "refs": "iciss"
+    },
+    {
+      "id": "saB",
+      "value": 16,
+      "unit": "infants",
+      "measure": "Serious reaction requiring hospitalization, hormonal alone",
+      "refs": "iciss"
+    },
+    {
+      "id": "devA",
+      "value": 181,
+      "unit": "infants",
+      "measure": "18-month assessment, combination",
+      "refs": "follow"
+    },
+    {
+      "id": "devB",
+      "value": 181,
+      "unit": "infants",
+      "measure": "18-month assessment, hormonal alone",
+      "refs": "follow"
+    },
+    {
+      "id": "scoreA",
+      "value": 73.9,
+      "unit": "points",
+      "measure": "Mean adaptive composite at 18 months, combination",
+      "refs": "follow"
+    },
+    {
+      "id": "scoreB",
+      "value": 72.7,
+      "unit": "points",
+      "measure": "Mean adaptive composite at 18 months, hormonal alone",
+      "refs": "follow"
+    },
+    {
+      "id": "eA",
+      "value": 180,
+      "unit": "infants",
+      "measure": "Epilepsy comparison, 18 months, combination",
+      "refs": "follow"
+    },
+    {
+      "id": "eB",
+      "value": 178,
+      "unit": "infants",
+      "measure": "Epilepsy comparison, 18 months, hormonal alone",
+      "refs": "follow"
+    },
+    {
+      "id": "yesA",
+      "value": 54,
+      "unit": "infants",
+      "measure": "Epilepsy present at assessment, combination",
+      "refs": "follow"
+    },
+    {
+      "id": "yesB",
+      "value": 52,
+      "unit": "infants",
+      "measure": "Epilepsy present at assessment, hormonal alone",
+      "refs": "follow"
+    },
+    {
+      "id": "achieve",
+      "value": 79.1,
+      "unit": "points",
+      "measure": "18-month mean composite with early spasm control",
+      "refs": "follow"
+    },
+    {
+      "id": "persist",
+      "value": 63.2,
+      "unit": "points",
+      "measure": "18-month mean composite without early spasm control",
+      "refs": "follow"
+    },
+    {
+      "id": "eim",
+      "value": 135,
+      "unit": "people",
+      "measure": "International EIMFS cohort",
+      "refs": "burgess"
+    },
+    {
+      "id": "solved",
+      "value": 93,
+      "unit": "people",
+      "measure": "EIMFS with genetic cause attributed",
+      "refs": "burgess"
+    },
+    {
+      "id": "ek",
+      "value": 36,
+      "unit": "people",
+      "measure": "EIMFS attributed to KCNT1",
+      "refs": "burgess"
+    },
+    {
+      "id": "escn",
+      "value": 10,
+      "unit": "people",
+      "measure": "EIMFS attributed to SCN2A",
+      "refs": "burgess"
+    },
+    {
+      "id": "kAll",
+      "value": 248,
+      "unit": "people",
+      "measure": "Combined KCNT1 series",
+      "refs": "bonardi"
+    },
+    {
+      "id": "ke",
+      "value": 152,
+      "unit": "people",
+      "measure": "EIMFS within combined series",
+      "refs": "bonardi"
+    },
+    {
+      "id": "kOther",
+      "value": 37,
+      "unit": "people",
+      "measure": "Other DEE within combined series",
+      "refs": "bonardi"
+    },
+    {
+      "id": "kShe",
+      "value": 53,
+      "unit": "people",
+      "measure": "Sleep-related hypermotor epilepsy within combined series",
+      "refs": "bonardi"
+    },
+    {
+      "id": "kElse",
+      "value": 6,
+      "unit": "people",
+      "measure": "Other presentations within combined series",
+      "refs": "bonardi"
+    },
+    {
+      "id": "kNew",
+      "value": 66,
+      "unit": "people",
+      "measure": "Previously unpublished subset",
+      "refs": "bonardi"
+    },
+    {
+      "id": "kPrior",
+      "value": 182,
+      "unit": "people",
+      "measure": "Previously published subset",
+      "refs": "bonardi"
+    },
+    {
+      "id": "kNewE",
+      "value": 33,
+      "unit": "people",
+      "measure": "EIMFS among previously unpublished cases",
+      "refs": "bonardi"
+    },
+    {
+      "id": "qReg",
+      "value": 43,
+      "unit": "people",
+      "measure": "KCNT1 treatment registry",
+      "refs": "fitz"
+    },
+    {
+      "id": "qUsed",
+      "value": 20,
+      "unit": "people",
+      "measure": "Quinidine exposure in registry",
+      "refs": "fitz"
+    },
+    {
+      "id": "qResp",
+      "value": 4,
+      "unit": "people",
+      "measure": "More than 50% reduction reported after quinidine in registry",
+      "refs": "fitz"
+    },
+    {
+      "id": "qRev",
+      "value": 56,
+      "unit": "people",
+      "measure": "EIMFS treated with quinidine across reviewed studies",
+      "refs": "gras"
+    },
+    {
+      "id": "qBen",
+      "value": 25,
+      "unit": "people",
+      "measure": "EIMFS with reported benefit under broad review definition",
+      "refs": "gras"
+    },
+    {
+      "id": "qTrial",
+      "value": 6,
+      "unit": "people",
+      "measure": "Randomized quinidine crossover entrants",
+      "refs": "mullen"
+    },
+    {
+      "id": "qDone",
+      "value": 4,
+      "unit": "people",
+      "measure": "Randomized quinidine crossover completers",
+      "refs": "mullen"
+    },
+    {
+      "id": "qQT",
+      "value": 2,
+      "unit": "people",
+      "measure": "QT prolongation among crossover entrants",
+      "refs": "mullen"
+    },
+    {
+      "id": "qHalf",
+      "value": 0,
+      "unit": "people",
+      "measure": "Completers reaching a 50% seizure reduction",
+      "refs": "mullen"
+    },
+    {
+      "id": "asoN",
+      "value": 2,
+      "unit": "children",
+      "measure": "Experimental ASO report",
+      "refs": "aso"
+    },
+    {
+      "id": "asoImp",
+      "value": 2,
+      "unit": "children",
+      "measure": "Reported seizure improvement in ASO series",
+      "refs": "aso"
+    },
+    {
+      "id": "asoH",
+      "value": 2,
+      "unit": "children",
+      "measure": "Ventricular enlargement or hydrocephalus in ASO series",
+      "refs": "aso"
+    },
+    {
+      "id": "kyFirst",
+      "value": 4,
+      "unit": "participants",
+      "measure": "First KYRON participants in conference abstract",
+      "refs": "aes"
+    },
+    {
+      "id": "ky12",
+      "value": 4,
+      "unit": "participants",
+      "measure": "Completed 12 weeks in sponsor update",
+      "refs": "jazz"
+    },
+    {
+      "id": "ky6",
+      "value": 4,
+      "unit": "participants",
+      "measure": "At least six weeks in second schedule group",
+      "refs": "jazz"
+    },
+    {
+      "id": "ky3",
+      "value": 3,
+      "unit": "participants",
+      "measure": "At least three weeks in younger group",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyN",
+      "value": 11,
+      "unit": "participants",
+      "measure": "Participants in 4 December Part 1 release",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyResp",
+      "value": 11,
+      "unit": "participants",
+      "measure": "At least 50% reduction in sponsor update",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyFull",
+      "value": 2,
+      "unit": "participants",
+      "measure": "No countable seizures during available follow-up",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyPool",
+      "value": 96.9,
+      "unit": "%",
+      "measure": "Reported pooled seizure-frequency reduction",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyStart",
+      "value": 15,
+      "unit": "%",
+      "measure": "Seizure-free days at baseline, rounded",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyEnd",
+      "value": 89,
+      "unit": "%",
+      "measure": "Seizure-free days during treatment, rounded",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyEv",
+      "value": 22,
+      "unit": "events",
+      "measure": "Treatment-emergent adverse events",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyAff",
+      "value": 9,
+      "unit": "participants",
+      "measure": "With treatment-emergent events",
+      "refs": "jazz"
+    },
+    {
+      "id": "kyRelated",
+      "value": 1,
+      "unit": "event",
+      "measure": "Event attributed to treatment by the sponsor",
+      "refs": "jazz"
+    }
+  ]
+}

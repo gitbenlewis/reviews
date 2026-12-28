@@ -1,0 +1,39 @@
+id,lab,prompt,op,keys,unit,expected,explanation,refs
+M01,X01,What fraction of the selected group had DEE?,pct,nzDEE nzGroup,%,64.7,This is sample composition. The denominator already selects for epilepsy and developmental impairment.,nz
+M02,X01,What fraction of those with DEE lacked a named syndrome?,pct,nzUnknown nzDEE,%,32.9,A clinical syndrome remained unassigned for about one third.,nz
+M03,X02,How many causes were identified across both stages?,sum,initial further,infants,161,The 23 additional explanations follow the 138 identified initially.,cause
+M04,X02,What proportion of analyzed infants had a cause identified?,pct,known evaluated,%,64.4,"Use the 250 with an etiology analysis, keeping 251 as enrollment.",cause
+M05,X02,What fraction of the initially unresolved group underwent genetic testing?,pct,tested unresolved,%,72.3,The total of 112 is specific to the group remaining after the first stage.,cause
+M06,X03,How many patients were in the three diagnostic groups?,sum,lgsRep drRep elseRep,patients,108,The sum of the patient groups happens to match the recording count. Neither gives the number of seizures.,monitor spasmDiary diaries
+M07,X03,What share of these patients had LGS?,share,lgsRep drRep elseRep,%,60.2,Use the sum of the patient counts as the denominator. Sensitivity requires matched diary and reference events.,monitor spasmDiary diaries
+M08,X03,How much larger was the electronic diary group than the overnight group in the spasms study?,diff,diary overnight,children,305,The indexed abstract gives these group sizes. A correction notice is linked from the source. Group size alone cannot quantify missed spasms.,monitor spasmDiary diaries
+M09,X04,How far apart were the published responder percentages?,diff,drActive drControl,percentage points,16,The trial reported a responder odds ratio of 2.00 (95% CI 0.93 to 4.30). The interval includes one.,dravetTrial label
+M10,X04,How large is the drop between the two active-arm group medians?,change,drB drT,%,52.4,This descriptive ratio of published medians is not the median of individual percentage changes or a placebo contrast.,dravetTrial label
+M11,X05,What proportion of the SCN2A study had epilepsy?,pct,scnEpi scnAll,%,78.1,The sample was broader than an epilepsy-only group.,scores
+M12,X05,How far apart were the reported annual decline magnitudes?,diff,scnMax scnMin,points per year,1.5,The difference refers to magnitudes across standardized measures. Raw gains and declining age-relative scores can coexist.,scores
+M13,X06,What was the combination-group cessation proportion?,pct,stopA icA,%,71.5,The paper rounded to 72%. Keep the counts for calculations.,iciss
+M14,X06,What was the hormonal-only cessation proportion?,pct,stopB icB,%,56.5,The paper rounded to 57%. This outcome was observed throughout the specified interval.,iciss
+M15,X06,What is the combination minus hormonal-alone difference?,gap,stopA icA stopB icB,percentage points,15,Subtract before rounding. Early clinical control does not establish a later developmental advantage.,iciss
+M16,X06,How many infants had serious reactions requiring hospitalization across arms?,sum,saA saB,infants,33,Count affected infants across the two disjoint assignment groups.,iciss
+M17,X07,How many infants were assessed at 18 months?,sum,devA devB,infants,362,The assigned groups each contributed 181.,iciss follow
+M18,X07,How many randomized infants were outside that total?,remaining,icAll devA devB,infants,15,Do not assign an outcome or reason to these records by subtraction.,iciss follow
+M19,X07,What was the denominator for the epilepsy outcome?,sum,eA eB,infants,358,This endpoint used 180 and 178 observations.,iciss follow
+M20,X07,How much smaller was the epilepsy analysis than the assessment total?,coverage,devA devB eA eB,observations,4,Use endpoint-specific denominators of 180 and 178 for the 54 and 52 observations with epilepsy.,iciss follow
+M21,X07,What was the mean score contrast in the paper’s direction?,diff,scoreB scoreA,points,-1.2,Subtract the combination mean from the hormonal-alone mean to match the published sign.,iciss follow
+M22,X08,"Among people selected for EIMFS, what fraction had a KCNT1 cause?",pct,ek eim,%,26.7,Start with all 135 people in the EIMFS cohort.,burgess bonardi
+M23,X08,"Among those with a genetic cause, what fraction had KCNT1 involvement?",pct,ek solved,%,38.7,The same 36 are now divided by 93.,burgess bonardi
+M24,X08,"In the KCNT1 series, how common was EIMFS?",pct,ke kAll,%,61.3,This uses a different cohort selected by the genetic disorder.,burgess bonardi
+M25,X09,How many people are accounted for by the four phenotype groups?,sum,ke kOther kShe kElse,people,248,These are the four mutually assigned categories in this report.,bonardi
+M26,X09,How do the publication strata reconcile?,sum,kNew kPrior,people,248,They partition the same 248 by a different property.,bonardi
+M27,X09,What fraction of new cases had EIMFS?,pct,kNewE kNew,%,50,"Compare this subset with 152/248 (61.3%) descriptively, without treating them as independent.",bonardi
+M28,X10,How many of the 43 registry participants tried quinidine?,pct,qUsed qReg,%,46.5,This estimates treatment exposure in the registry. The response group is smaller.,fitz gras
+M29,X10,What fraction of exposed registry participants exceeded 50% reduction?,pct,qResp qUsed,%,20,The registry described four such responses among 20 exposed people.,fitz gras
+M30,X10,What share met the review’s wider benefit definition in EIMFS?,pct,qBen qRev,%,44.6,Intensity or quality of life could improve even without the registry threshold.,fitz gras
+M31,X11,How many crossover entrants did not complete?,diff,qTrial qDone,people,2,The first two experienced QT prolongation. Restricting the safety view to completers would omit them.,mullen aso
+M32,X11,What proportion of completers achieved the reduction threshold?,pct,qHalf qDone,%,0,This is an observed zero in four completers. It does not prove that a response is impossible.,mullen aso
+M33,X11,How many ASO recipients had both seizure improvement and a ventricular safety observation?,both,asoN asoImp asoH,children,2,Both outcomes were reported for the entire two-child series. This intersection works because both outcomes covered everyone.,mullen aso
+M34,X12,How many participants are represented in the release’s three groups?,sum,ky12 ky6 ky3,participants,11,"Four completed 12 weeks, four had at least six and three had at least three. Do not add the earlier abstract.",jazz aes NCT07600736
+M35,X12,By how many percentage points did seizure-free days change?,diff,kyEnd kyStart,percentage points,74,The subtraction uses rounded study-level percentages. The individual number of days is unavailable.,jazz aes NCT07600736
+M36,X12,What proportion reached at least a 50% reduction?,pct,kyResp kyN,%,100,A responder fraction counts people. The sponsor’s pooled frequency reduction measures a different outcome.,jazz aes NCT07600736
+M37,X12,What proportion had no countable seizures during available follow-up?,pct,kyFull kyN,%,18.2,Observation times differed. This does not imply sustained freedom from all seizure types.,jazz aes NCT07600736
+M38,X12,What fraction had treatment-emergent adverse events?,pct,kyAff kyN,%,81.8,Nine participants experienced 22 events. The total event count is not a participant numerator.,jazz aes NCT07600736

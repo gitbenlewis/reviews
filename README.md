@@ -64,6 +64,10 @@ Compare two tumors with the same DNA repair defect, trace their origins in the b
 
 Follow a graft from its cell source to a motor exam, a home diary and the evidence behind Japan’s conditional approval.
 
+### [Developmental and epileptic encephalopathies](https://gitbenlewis.github.io/reviews/DEE-Atlas/)
+
+Follow seizures, EEG findings and development over time, then explore KCNT1-related epilepsy from channel biology to clinical trials.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

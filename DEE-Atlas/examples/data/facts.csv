@@ -1,0 +1,83 @@
+id,value,unit,measure,refs
+nzGroup,235,children,"Epilepsy and developmental impairment, Wellington, age under 16",nz
+nzDEE,152,children,Study-classified DEE in the Wellington group,nz
+nzUnknown,50,children,No syndrome assigned among Wellington DEE cases,nz
+nzOther,83,children,"Intellectual disability with epilepsy, separate study stratum",nz
+nzPrev,112,"per 100,000 children",DEE point prevalence in Wellington,nz
+nzInc,169,"per 100,000 children",DEE cumulative incidence in Wellington,nz
+enroll,251,infants,Enrolled in the National Infantile Spasms Consortium study,cause
+evaluated,250,infants,Etiology analysis set,cause
+initial,138,infants,Identified on initial assessment or MRI,cause
+further,23,infants,Identified through additional investigation,cause
+known,161,infants,Identified etiology after investigations,cause
+unresolved,112,infants,Cause initially unclear after assessment and MRI,cause
+tested,81,infants,Genetically tested among initially unresolved,cause
+diary,314,children,Children in the electronic diary cohort,spasmDiary
+overnight,9,children,Children in the separate overnight video-EEG cohort,spasmDiary
+reports,108,recordings,Ambulatory video-EEG reports in Australian clinics,monitor
+lgsRep,65,patients,LGS stratum in ambulatory report review,monitor
+drRep,10,patients,Dravet stratum in ambulatory report review,monitor
+elseRep,33,patients,Other or unspecified DEE stratum in report review,monitor
+drActive,43,%,"At least 50% fewer convulsive seizures, cannabidiol",dravetTrial
+drControl,27,%,"At least 50% fewer convulsive seizures, placebo",dravetTrial
+drB,12.4,per month,"Dravet convulsive seizures, active arm baseline median",dravetTrial
+drT,5.9,per month,"Dravet convulsive seizures, active arm treatment median",dravetTrial
+drContrast,-22.8,percentage points,"Adjusted median difference in change, cannabidiol versus placebo",dravetTrial
+scnAll,64,participants,SCN2A developmental cohort,scores
+scnEpi,50,participants,With epilepsy in the SCN2A cohort,scores
+scnMin,1.3,points per year,Lower magnitude of reported annual decline in standard scores,scores
+scnMax,2.8,points per year,Higher magnitude of reported annual decline in standard scores,scores
+icAll,377,infants,ICISS randomized,iciss
+icA,186,infants,"Hormonal treatment plus vigabatrin, randomized",iciss
+icB,191,infants,"Hormonal treatment alone, randomized",iciss
+stopA,133,infants,"No witnessed spasms on days 14–42, combination",iciss
+stopB,108,infants,"No witnessed spasms on days 14–42, hormonal alone",iciss
+saA,17,infants,"Serious reaction requiring hospitalization, combination",iciss
+saB,16,infants,"Serious reaction requiring hospitalization, hormonal alone",iciss
+devA,181,infants,"18-month assessment, combination",follow
+devB,181,infants,"18-month assessment, hormonal alone",follow
+scoreA,73.9,points,"Mean adaptive composite at 18 months, combination",follow
+scoreB,72.7,points,"Mean adaptive composite at 18 months, hormonal alone",follow
+eA,180,infants,"Epilepsy comparison, 18 months, combination",follow
+eB,178,infants,"Epilepsy comparison, 18 months, hormonal alone",follow
+yesA,54,infants,"Epilepsy present at assessment, combination",follow
+yesB,52,infants,"Epilepsy present at assessment, hormonal alone",follow
+achieve,79.1,points,18-month mean composite with early spasm control,follow
+persist,63.2,points,18-month mean composite without early spasm control,follow
+eim,135,people,International EIMFS cohort,burgess
+solved,93,people,EIMFS with genetic cause attributed,burgess
+ek,36,people,EIMFS attributed to KCNT1,burgess
+escn,10,people,EIMFS attributed to SCN2A,burgess
+kAll,248,people,Combined KCNT1 series,bonardi
+ke,152,people,EIMFS within combined series,bonardi
+kOther,37,people,Other DEE within combined series,bonardi
+kShe,53,people,Sleep-related hypermotor epilepsy within combined series,bonardi
+kElse,6,people,Other presentations within combined series,bonardi
+kNew,66,people,Previously unpublished subset,bonardi
+kPrior,182,people,Previously published subset,bonardi
+kNewE,33,people,EIMFS among previously unpublished cases,bonardi
+qReg,43,people,KCNT1 treatment registry,fitz
+qUsed,20,people,Quinidine exposure in registry,fitz
+qResp,4,people,More than 50% reduction reported after quinidine in registry,fitz
+qRev,56,people,EIMFS treated with quinidine across reviewed studies,gras
+qBen,25,people,EIMFS with reported benefit under broad review definition,gras
+qTrial,6,people,Randomized quinidine crossover entrants,mullen
+qDone,4,people,Randomized quinidine crossover completers,mullen
+qQT,2,people,QT prolongation among crossover entrants,mullen
+qHalf,0,people,Completers reaching a 50% seizure reduction,mullen
+asoN,2,children,Experimental ASO report,aso
+asoImp,2,children,Reported seizure improvement in ASO series,aso
+asoH,2,children,Ventricular enlargement or hydrocephalus in ASO series,aso
+kyFirst,4,participants,First KYRON participants in conference abstract,aes
+ky12,4,participants,Completed 12 weeks in sponsor update,jazz
+ky6,4,participants,At least six weeks in second schedule group,jazz
+ky3,3,participants,At least three weeks in younger group,jazz
+kyN,11,participants,Participants in 4 December Part 1 release,jazz
+kyResp,11,participants,At least 50% reduction in sponsor update,jazz
+kyFull,2,participants,No countable seizures during available follow-up,jazz
+kyPool,96.9,%,Reported pooled seizure-frequency reduction,jazz
+kyStart,15,%,"Seizure-free days at baseline, rounded",jazz
+kyEnd,89,%,"Seizure-free days during treatment, rounded",jazz
+kyEv,22,events,Treatment-emergent adverse events,jazz
+kyAff,9,participants,With treatment-emergent events,jazz
+kyRelated,1,event,Event attributed to treatment by the sponsor,jazz
