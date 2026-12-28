@@ -1,0 +1,355 @@
+{
+  "exercises": [
+    {
+      "id": "X01",
+      "title": "Change the denominator",
+      "origin": "Published series",
+      "prompt": "Count mucoepidermoid carcinomas among all salivary tumors and again among the malignant tumors.",
+      "inputs": "cohorts",
+      "expected": "8.9% / 25.6%",
+      "interpretation": "The same 508 cases yield two case-mix percentages. Neither measures population incidence.",
+      "chapter": "G03",
+      "sources": "series"
+    },
+    {
+      "id": "X02",
+      "title": "Count people and specimens",
+      "origin": "Simulated",
+      "prompt": "Add a second biopsy. How many people, primary sites and specimens does it add?",
+      "inputs": "specimens",
+      "expected": "3 people, 2 known sites, 1 unknown, 4 specimens -> 5 specimens",
+      "interpretation": "Only the specimen count increases. Keep the person whose primary site is unknown. A sampling site cannot fill that gap.",
+      "chapter": "G05",
+      "sources": "site parnodes"
+    },
+    {
+      "id": "X03",
+      "title": "Trace the testing sequence",
+      "origin": "Simulated",
+      "prompt": "Change the second RNA test. Which specimens have a conclusive result for a named fusion?",
+      "inputs": "testing",
+      "expected": "1/2 confirmed -> 2/3 confirmed, 1 untested, 1 unresolved",
+      "interpretation": "Count only conclusive RNA results in this exercise. Break-apart evidence alone cannot identify a partner. A negative result is limited to the panel tested.",
+      "chapter": "G15",
+      "sources": "trktest who"
+    },
+    {
+      "id": "X04",
+      "title": "Locate an observation gap",
+      "origin": "Simulated",
+      "prompt": "Examine the scan and symptom history after surgery and radiation. What is the last assessment for distant recurrence?",
+      "inputs": "visits",
+      "expected": "12 months censored -> 24 months detected",
+      "interpretation": "An unobserved visit supplies no disease assessment. The first positive examination records detection. Symptoms and local control are separate observations.",
+      "chapter": "G19",
+      "sources": "qol late esmo"
+    },
+    {
+      "id": "X05",
+      "title": "Distinguish progression from response",
+      "origin": "Published trial",
+      "prompt": "Compare six-month progression-free survival with objective response in recurrent or metastatic adenoid cystic carcinoma.",
+      "inputs": "accOutcomes",
+      "expected": "73% vs 23% PFS, 0% axitinib ORR",
+      "interpretation": "An estimate of freedom from progression or death can differ from the fraction with an objective response. Individual times and response counts cannot be recovered from these percentages.",
+      "chapter": "G21",
+      "sources": "acc accReg"
+    },
+    {
+      "id": "X06",
+      "title": "Condition on histology and origin",
+      "origin": "Published pathology series",
+      "prompt": "Compare Q61R among mutant and all epithelial–myoepithelial carcinomas. Then divide the series by precursor history.",
+      "inputs": "cohorts",
+      "expected": "79.5% / 83.3% / 66.3% / 86.8% / 0.0% / undefined",
+      "interpretation": "A zero among seven observed tumors differs from an empty group. The selected pathology series cannot establish population prevalence or exclude an allele in future cases.",
+      "chapter": "H02",
+      "sources": "emc"
+    },
+    {
+      "id": "X07",
+      "title": "Reverse the condition",
+      "origin": "Published and simulated",
+      "prompt": "Keep the published salivary duct carcinoma subset intact. Reverse the question in a separate table with both assays complete.",
+      "inputs": "cohorts profiles",
+      "expected": "13/14 published, 3/4 vs 3/6 simulated",
+      "interpretation": "Reversing the condition changes the eligible set. The simulated table illustrates the arithmetic only. It cannot fill gaps in the published series.",
+      "chapter": "H03",
+      "sources": "sdc"
+    },
+    {
+      "id": "X08",
+      "title": "Read a variant allele fraction",
+      "origin": "Simulated",
+      "prompt": "Change the tissue context and the sequencing depth. Can equal read fractions determine tumor purity or clonality?",
+      "inputs": "reads",
+      "expected": "20.0% / 20.0% / undefined",
+      "interpretation": "Variant allele fraction (VAF) uses informative reads. Purity, local copy state and subclones complicate cell-level interpretation. A specimen without informative reads provides no estimate.",
+      "chapter": "H04",
+      "sources": "vaf ho hoErr"
+    },
+    {
+      "id": "X09",
+      "title": "Reconcile response groups",
+      "origin": "Published salivary cohort",
+      "prompt": "Trace access, scan assessment and response in the tipifarnib report. How many stable cases contribute to objective response?",
+      "inputs": "cohorts",
+      "expected": "13 treated, 12 evaluable, 8.3% PR, 58.3% SD, 66.7% PR + SD",
+      "interpretation": "Stable disease contributes zero objective responses. The last number combines partial response and stable disease for arithmetic only. The series has no control group.",
+      "chapter": "H06",
+      "sources": "hanna tipreg recist"
+    },
+    {
+      "id": "X10",
+      "title": "Audit a selected table",
+      "origin": "Conference poster and sponsor plan",
+      "prompt": "Trace the FIT-001 monotherapy counts. Decide whether the highlighted cases or an announced future study can supply a salivary response rate.",
+      "inputs": "cohorts evidence",
+      "expected": "All 31 treated, 25 evaluable. HRAS 13 treated, 8 evaluable. 7 selected, 4 salivary. SGC ORR unavailable.",
+      "interpretation": "The treated and evaluable groups include multiple tumor sites. Table 4 selects on benefit. A proposed study provides no observed outcomes.",
+      "chapter": "H07",
+      "sources": "fit fitreg kura sec"
+    }
+  ],
+  "specimens": [
+    {
+      "id": "B01",
+      "person": "A",
+      "primary": "Parotid",
+      "sampled": "Parotid",
+      "phase": "Aspirate",
+      "origin": "Simulated"
+    },
+    {
+      "id": "B02",
+      "person": "A",
+      "primary": "Parotid",
+      "sampled": "Parotid",
+      "phase": "Resection",
+      "origin": "Simulated"
+    },
+    {
+      "id": "B03",
+      "person": "B",
+      "primary": "Palate",
+      "sampled": "Palate",
+      "phase": "Core",
+      "origin": "Simulated"
+    },
+    {
+      "id": "B04",
+      "person": "C",
+      "primary": "Unknown",
+      "sampled": "Node in parotid",
+      "phase": "Core",
+      "origin": "Simulated"
+    },
+    {
+      "id": "B05",
+      "person": "B",
+      "primary": "Palate",
+      "sampled": "Lung",
+      "phase": "Repeat biopsy at recurrence",
+      "origin": "Simulated"
+    }
+  ],
+  "testing": [
+    {
+      "id": "T1",
+      "dna": "No fusion called",
+      "ihc": "Pan-TRK positive",
+      "fish": "ETV6 split",
+      "rna": "Failed",
+      "repeat": "ETV6::NTRK3",
+      "origin": "Simulated"
+    },
+    {
+      "id": "T2",
+      "dna": "No fusion called",
+      "ihc": "Pan-TRK negative",
+      "fish": "Negative",
+      "rna": "Negative",
+      "repeat": "Negative",
+      "origin": "Simulated"
+    },
+    {
+      "id": "T3",
+      "dna": "Not tested",
+      "ihc": "Pan-TRK positive",
+      "fish": "Not tested",
+      "rna": "Not tested",
+      "repeat": "Not tested",
+      "origin": "Simulated"
+    },
+    {
+      "id": "T4",
+      "dna": "ETV6 partner unclear",
+      "ihc": "Pan-TRK positive",
+      "fish": "ETV6 split",
+      "rna": "Unresolved",
+      "repeat": "Unresolved",
+      "origin": "Simulated"
+    },
+    {
+      "id": "T5",
+      "dna": "ETV6::NTRK3",
+      "ihc": "Pan-TRK positive",
+      "fish": "ETV6 split",
+      "rna": "ETV6::NTRK3",
+      "repeat": "ETV6::NTRK3",
+      "origin": "Simulated"
+    }
+  ],
+  "visits": [
+    {
+      "id": "V1",
+      "month": 3,
+      "local": "Clear",
+      "distant": "Clear",
+      "function": "Dry mouth",
+      "origin": "Simulated"
+    },
+    {
+      "id": "V2",
+      "month": 6,
+      "local": "Clear",
+      "distant": "Clear",
+      "function": "Difficulty eating",
+      "origin": "Simulated"
+    },
+    {
+      "id": "V3",
+      "month": 9,
+      "local": "Missing",
+      "distant": "Missing",
+      "function": "Missing",
+      "origin": "Simulated"
+    },
+    {
+      "id": "V4",
+      "month": 12,
+      "local": "Clear",
+      "distant": "Clear",
+      "function": "Dry mouth",
+      "origin": "Simulated"
+    },
+    {
+      "id": "V5",
+      "month": 18,
+      "local": "Missing",
+      "distant": "Missing",
+      "function": "Missing",
+      "origin": "Simulated"
+    },
+    {
+      "id": "V6",
+      "month": 24,
+      "local": "Clear",
+      "distant": "Recurrence",
+      "function": "Dry mouth",
+      "origin": "Simulated"
+    }
+  ],
+  "accOutcomes": [
+    {
+      "id": "axp",
+      "arm": "Axitinib",
+      "endpoint": "6-month PFS",
+      "percent": 73,
+      "origin": "Published",
+      "sources": "acc"
+    },
+    {
+      "id": "obp",
+      "arm": "Observation",
+      "endpoint": "6-month PFS",
+      "percent": 23,
+      "origin": "Published",
+      "sources": "acc"
+    },
+    {
+      "id": "axr",
+      "arm": "Axitinib",
+      "endpoint": "ORR",
+      "percent": 0,
+      "origin": "Published",
+      "sources": "acc"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "S1",
+      "hras": 1,
+      "pik3ca": 1,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S2",
+      "hras": 1,
+      "pik3ca": 1,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S3",
+      "hras": 1,
+      "pik3ca": 1,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S4",
+      "hras": 1,
+      "pik3ca": 0,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S5",
+      "hras": 0,
+      "pik3ca": 1,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S6",
+      "hras": 0,
+      "pik3ca": 1,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S7",
+      "hras": 0,
+      "pik3ca": 1,
+      "origin": "Simulated"
+    },
+    {
+      "id": "S8",
+      "hras": 0,
+      "pik3ca": 0,
+      "origin": "Simulated"
+    }
+  ],
+  "reads": [
+    {
+      "id": "A",
+      "purity": 40,
+      "copies": 2,
+      "variant": 24,
+      "depth": 120,
+      "origin": "Simulated"
+    },
+    {
+      "id": "B",
+      "purity": 50,
+      "copies": 3,
+      "variant": 12,
+      "depth": 60,
+      "origin": "Simulated"
+    },
+    {
+      "id": "C",
+      "purity": 50,
+      "copies": 3,
+      "variant": 0,
+      "depth": 0,
+      "origin": "Simulated"
+    }
+  ]
+}

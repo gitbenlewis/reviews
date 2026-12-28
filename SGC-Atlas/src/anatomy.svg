@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="head" viewBox="0 0 640 466" role="group" aria-label="Select a gland on this schematic lateral view">
+<title>Salivary glands and selected duct paths</title>
+<desc>Profile facing left. The parotid wraps below the ear. The submandibular gland is below the jaw, the sublingual gland under the tongue. Small glands also line the palate.</desc>
+<defs>
+ <radialGradient id="skin" cx=".3" cy=".46" r=".72"><stop stop-color="#fffdf5"/><stop offset=".7" stop-color="#f5ebd9"/><stop offset="1" stop-color="#dddfcf"/></radialGradient>
+ <linearGradient id="jaw" x2="0.5" y2="1"><stop stop-color="#fff9eb"/><stop offset="1" stop-color="#dacdb5"/></linearGradient>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path stroke="#857762" stroke-opacity=".32" stroke-width=".8" d="M1 0v5"/></pattern>
+ <pattern id="speck" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#587975" opacity=".25"/></pattern>
+ <path id="profile" d="M213 432Q225 398 218 377Q211 356 190 356L147 363Q114 367 111 345Q110 334 114 326Q115 321 105 317Q97 313 102 303L106 296Q94 291 98 283L105 273L106 264Q105 258 93 259L80 257Q67 253 73 242C87 220 108 201 113 182Q116 177 109 162C102 141 122 91 149 65C195 19 278 11 343 34C393 52 436 104 439 173C442 226 410 273 391 290Q367 315 364 349Q359 413 417 442Q293 466 213 432Z"/>
+ <clipPath id="skull"><use href="#profile"/></clipPath>
+</defs>
+<circle fill="#e3eee5" cx="253" cy="233" r="215"/>
+<circle fill="none" stroke="#729a8e" opacity=".55" stroke-width=".95" stroke-dasharray="2 6" cx="253" cy="233" r="232"/>
+<path fill="url(#speck)" d="M25 53h426v361H25z" opacity=".6"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <use href="#profile" fill="url(#skin)" stroke="#6f7771" stroke-width="1.6"/>
+ <g clip-path="url(#skull)" fill="none" stroke="#8a836f" stroke-width="1">
+  <path fill="url(#hatch)" stroke="none" d="M126 117Q180 32 281 45Q457 73 382 243Q322 290 341 392L316 456H461V12H120z"/>
+  <path fill="url(#hatch)" stroke="none" d="M235 352Q265 335 315 275L342 262Q281 367 270 451L194 443L192 351Z" opacity=".76"/>
+  <path stroke-width="14" stroke="#fffefa" opacity=".7" d="M153 88C202 16 357 32 395 114"/>
+  <path d="M152 81C240 -10 412 40 414 184M173 82C257 10 382 61 404 154M357 264Q375 257 383 238M425 172Q422 226 390 262" opacity=".47"/>
+  <path fill="#e4c8ae" opacity=".43" d="M332 242Q324 292 258 378L233 448L256 464C272 369 371 305 350 236Z"/>
+  <path d="M229 450Q239 389 278 349T333 254M267 450Q275 400 312 350T347 246M351 287Q332 369 366 429M345 320Q337 371 349 398" opacity=".45"/>
+  <path d="M113 179Q122 154 146 157Q160 158 173 165Q147 157 123 174ZM114 196Q103 219 87 240M122 195Q120 216 112 227" fill="url(#hatch)"/>
+  <path fill="#fffefa" d="M119 188Q132 172 153 181Q134 186 131 195Z"/>
+  <path d="M122 187Q123 183 128 182Q135 192 128 193Z" fill="#65746e"/>
+  <path d="M117 187Q128 173 155 181M118 183Q129 168 157 175M120 199Q142 202 159 189M112 155Q138 141 172 161M95 249Q108 240 118 252Q120 258 108 259M83 251Q88 248 97 253M112 261L119 279M102 293L132 296M112 320Q130 326 132 343" />
+  <path fill="#b78071" opacity=".38" d="M98 287Q110 278 136 293L108 297L101 310Q99 302 106 296Z"/>
+  <path fill="#f6ded0" d="M135 278Q181 256 208 267Q242 275 249 319L262 390L247 394Q236 333 198 318L126 310Z"/>
+  <path fill="#cb9583" opacity=".8" d="M130 296C153 285 203 272 228 300L242 332Q220 313 180 309L134 303Z"/>
+  <path d="M139 294Q202 269 225 296M139 280Q177 264 214 278M140 280Q148 286 144 292L126 290L124 281Z" fill="#fff9ee"/>
+  <path fill="url(#jaw)" d="M130 307C131 326 159 329 192 326Q230 322 246 293L259 224Q263 205 272 213L275 231L294 224L299 235Q281 248 281 280Q275 322 255 334C224 353 170 353 139 353L123 346L120 314Z"/>
+  <path fill="url(#hatch)" d="M128 339Q225 349 260 304L274 261L269 305Q251 350 146 350Z" opacity=".65" stroke="none"/>
+  <path d="M128 302L143 303L141 316L130 316Z" fill="#fffaf0"/>
+  <path d="M190 172Q241 132 296 154M186 179Q225 164 265 173M177 224Q207 194 285 201M153 225Q175 231 205 220" opacity=".46"/>
+  <path fill="#e2ae95" opacity=".23" d="M192 226Q221 212 258 212L265 306L232 337Q220 272 192 226Z"/>
+  <path d="M203 235L235 320M214 231L243 313M220 220L253 311M240 215L258 300" opacity=".6"/>
+  <path d="M299 199C296 155 364 147 359 198C357 218 343 246 328 252Q314 257 308 238" fill="#eedac5" stroke-width="1.8"/>
+  <path d="M309 196C306 165 353 156 353 194Q351 215 331 233Q332 213 326 203L337 187Q317 196 309 213L314 225L305 224" fill="url(#hatch)"/>
+  <path d="M313 215C328 201 330 220 322 228M333 207Q346 192 340 182Q333 175 327 183M312 232Q317 243 325 239" stroke-width="1.6"/>
+ </g>
+ <g stroke-width="5" stroke-linecap="round" fill="none">
+  <path stroke="#f9e7cf" stroke-width="9" d="M266 254Q219 246 192 252Q170 257 164 280"/>
+  <path stroke="#b65134" d="M266 254Q219 246 192 252Q170 257 164 280"/>
+  <path stroke="#f7ad75" stroke-width="2" d="M266 253Q219 245 192 251Q170 256 164 279"/>
+  <path stroke="#17685c" d="M218 340Q246 309 221 301L153 304"/>
+  <path stroke="#6eb6a2" stroke-width="2" d="M218 340Q246 309 221 301L153 304"/>
+ </g>
+ <!--GLANDS-->
+ <g stroke="#fcda8c" fill="none" stroke-width="2.3" opacity=".95">
+  <path d="M317 247Q288 262 279 229T236 175M307 250Q275 248 243 210L209 202M298 250Q267 242 232 264L178 282M296 252Q265 264 254 291T205 332"/>
+ </g>
+</g>
+<!--LABELS-->
+</svg>

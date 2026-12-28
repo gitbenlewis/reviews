@@ -1,0 +1,34 @@
+id,group,unit,parent,label,value,sources
+all,International pathology series,tumors,,All eligible tumors,5739,series
+benign,International pathology series,tumors,all,Benign tumors,3751,series
+malignant,International pathology series,tumors,all,Malignant tumors,1988,series
+mec,International pathology series,tumors,malignant,Mucoepidermoid carcinomas,508,series
+emc,EMC pathology series,cases,,Epithelial–myoepithelial carcinomas,83,emc
+denovo,EMC pathology series,cases,emc,De novo,76,emc
+expa,EMC pathology series,cases,emc,Arising in pleomorphic adenoma,7,emc
+denovom,EMC pathology series,cases,denovo,De novo with an HRAS mutation,66,emc
+expam,EMC pathology series,cases,expa,Precursor-associated with an HRAS mutation,0,emc
+mut,EMC pathology series,cases,emc,Any reported HRAS mutation,66,emc
+q61r,EMC pathology series,cases,mut,HRAS p.Q61R by sequencing,55,emc
+stain,EMC pathology series,cases,denovo,Q61R stain positive in de novo cases,54,emc
+sdcm,SDC molecular series,samples,,HRAS-mutant samples,14,sdc
+sdcp,SDC molecular series,samples,sdcm,Also with a PIK3CA alteration,13,sdc
+tip,Tipifarnib SGC,people,,All treated,13,hanna
+protocol,Tipifarnib SGC,people,tip,Protocol cohort,7,hanna
+access,Tipifarnib SGC,people,tip,Individual access,6,hanna
+eval,Tipifarnib SGC,people,tip,Response evaluable,12,hanna
+ne,Tipifarnib SGC,people,tip,Unevaluable for central assessment,1,hanna
+pr,Tipifarnib SGC,people,eval,Partial response,1,hanna
+sd,Tipifarnib SGC,people,eval,Stable disease,7,hanna
+pd,Tipifarnib SGC,people,eval,Progressive disease,4,hanna
+tq,Tipifarnib SGC,people,tip,Treated with a tumor carrying HRAS p.Q61R,7,hanna
+adjust,Tipifarnib SGC,people,tip,Toxicity leading to dose adjustment,6,hanna
+vafset,Tipifarnib SGC,people,tip,Evaluable for VAF and change in tumor size,11,hanna
+fit,FIT-001 monotherapy,people,,All tumors treated,31,fit
+fite,FIT-001 monotherapy,people,fit,All tumors evaluable,25,fit
+fith,FIT-001 monotherapy,people,fit,HRAS-mutant tumors treated,13,fit
+fithe,FIT-001 monotherapy,people,fith,HRAS-mutant tumors evaluable,8,fit
+fitb,FIT-001 monotherapy,people,fithe,Clinical-benefit subset in Table 4,7,fit
+fits,FIT-001 monotherapy,people,fitb,Salivary rows within selected benefit subset,4,fit
+fitpr,FIT-001 monotherapy,people,fits,Partial response in those selected rows,1,fit
+fitsd,FIT-001 monotherapy,people,fits,Stable disease in those selected rows,3,fit

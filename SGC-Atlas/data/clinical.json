@@ -1,0 +1,210 @@
+{
+  "studies": [
+    {
+      "id": "acc",
+      "name": "Axitinib and observation",
+      "registry": "NCT02859012",
+      "design": "Randomized phase II, open label. Crossover permitted after progression.",
+      "population": "Recurrent or metastatic adenoid cystic carcinoma. 60 randomized, 54 assessed for response.",
+      "selection": "The publication describes progression within nine months. The registry uses different interval wording.",
+      "assessment": "Primary outcome was progression-free survival at six months. Objective response was secondary.",
+      "result": "Six-month PFS estimates were 73% with axitinib and 23% with observation. Medians were 10.8 and 2.8 months. Axitinib ORR was 0%.",
+      "safety": "Oral mucositis and fatigue were frequent with axitinib. No rate inferred from the abstract.",
+      "time": "Median follow-up 25.4 months. Analysis date unspecified in the abstract.",
+      "limit": "A survival estimate cannot be multiplied by the response denominator to reconstruct event counts. Do not assume the entire ACC cohort arose in a major gland.",
+      "sources": "acc accReg"
+    },
+    {
+      "id": "ar",
+      "name": "Combined androgen blockade",
+      "registry": "UMIN000005703",
+      "design": "Prospective single-arm phase II. Leuprorelin plus bicalutamide.",
+      "population": "36 eligible. 34 salivary duct carcinomas and 2 adenocarcinomas NOS. 33 recurrent or metastatic and 3 unresectable locally advanced cases.",
+      "selection": "AR-positive by nuclear staining. Protocol threshold at least 1%. Observed staining ranged from 30% to 100%.",
+      "assessment": "Investigator assessment under RECIST 1.1 every six weeks.",
+      "result": "15/36 responses, 41.7% (95% CI 25.5–59.2). The study’s clinical benefit rate was 27/36, or 75%.",
+      "safety": "One patient stopped a study agent due to an adverse event. Liver enzyme and creatinine abnormalities were reported.",
+      "time": "Median follow-up 15 months. Enrollment in 2012–2016. Exact cutoff not used here.",
+      "limit": "A permissive staining threshold does not show that the response estimate applies to weakly positive tumors. No concurrent comparator.",
+      "sources": "ar"
+    },
+    {
+      "id": "her2",
+      "name": "Trastuzumab plus docetaxel",
+      "registry": "UMIN000009437",
+      "design": "Single-arm phase II. Antibody combined with chemotherapy.",
+      "population": "57 eligible patients with locally advanced or recurrent or metastatic salivary duct carcinoma.",
+      "selection": "HER2-positive SDC under the trial’s definition. Do not equate an isolated ERBB2 sequence variant with this population.",
+      "assessment": "Overall response was primary. The analysis also reported clinical benefit and survival.",
+      "result": "Reported ORR 70.2% (95% CI 56.6–81.6) among 57. Median PFS 8.9 months (95% CI 7.8–9.9).",
+      "safety": "Grade 3 febrile neutropenia occurred in 8/57. A grade 4 decrease in neutrophils was reported in 34/57.",
+      "time": "2019 paper. Cutoff not specified in the abstract.",
+      "limit": "Selected SDC population. There is no randomized comparison with androgen blockade or antibody–drug conjugates here.",
+      "sources": "her2 herTest"
+    },
+    {
+      "id": "adc",
+      "name": "Trastuzumab deruxtecan",
+      "registry": "NCT02564900 NCT03383692",
+      "design": "Pooled subgroup across two phase I studies. Antibody–drug conjugate.",
+      "population": "17 HER2-expressing salivary gland carcinomas. 14 had previous HER2-targeted treatment.",
+      "selection": "Study-defined HER2 expression. This analysis and a later tumor-agnostic label have different eligibility definitions.",
+      "assessment": "Investigator-assessed confirmed objective response.",
+      "result": "ORR 58.8% (95% CI 32.9–81.6) among 17. Median response duration 17.6 months (95% CI 4.0 to not evaluable).",
+      "safety": "5/17 had adjudicated drug-related interstitial lung disease. Three were grade 1, one grade 2 and one grade 3.",
+      "time": "Median follow-up 12.0 months. Pooled 2024 report. No common cutoff assumed.",
+      "limit": "A pooled subset from two studies cannot establish comparative effectiveness. Check the dated label separately.",
+      "sources": "adc adc1 adc2 fher"
+    },
+    {
+      "id": "trk",
+      "name": "Larotrectinib",
+      "registry": "NCT02122913 NCT02576431",
+      "design": "Combined phase I and phase II salivary cases. Single-agent analysis.",
+      "population": "24 treated patients with TRK fusion-positive salivary gland cancer. Several histologies were represented, including secretory carcinoma.",
+      "selection": "All 24 had ETV6::NTRK3. This is a fusion-selected subset.",
+      "assessment": "Investigator RECIST 1.1. Three complete and 19 partial responses, two with progression.",
+      "result": "22/24 responded. The paper reports 92% (95% CI 73–99). The 24-month PFS estimate was 78%.",
+      "safety": "No discontinuations for adverse events among the 24. Most treatment-related events were grade 1–2.",
+      "time": "20 July 2020 cutoff. Median PFS follow-up 30.9 months.",
+      "limit": "The analysis does not estimate fusion frequency. The two parent trials include additional cancers beyond this report.",
+      "sources": "trk trk1 trk2"
+    },
+    {
+      "id": "cap",
+      "name": "CAP chemotherapy",
+      "registry": "No identifier in abstract",
+      "design": "Phase II. Cisplatin, doxorubicin and cyclophosphamide.",
+      "population": "22 previously treated patients with advanced salivary gland carcinomas. Local, regional and metastatic presentations were included.",
+      "selection": "Mixed histologies. No molecular selection reported.",
+      "assessment": "Best response in the historical report. Predates RECIST 1.1.",
+      "result": "6/22 partial responses and no complete responses. ORR 27% (95% CI 11–50). Median response duration seven months.",
+      "safety": "Safety denominators are unavailable in the abstract. No zero-event assumption.",
+      "time": "1996 paper. Cutoff and median follow-up unavailable in the abstract.",
+      "limit": "Historical definitions, prior treatment and histologic classification limit comparisons with current studies.",
+      "sources": "captrial"
+    },
+    {
+      "id": "key",
+      "name": "Pembrolizumab · KEYNOTE-158",
+      "registry": "NCT02628067",
+      "design": "Nonrandomized phase II basket trial. Salivary cohort.",
+      "population": "109 previously treated advanced salivary carcinomas, ECOG performance status 0–1.",
+      "selection": "Any PD-L1 status allowed. The protocol defined positivity as a combined positive score of at least 1 with 22C3.",
+      "assessment": "RECIST 1.1 objective response. Frequent early imaging followed by longer intervals.",
+      "result": "5/109 responses, 4.6% (95% CI 1.5–10.4). One complete and four partial. All five responses lasted at least 24 months.",
+      "safety": "Among 109, treatment-related adverse events occurred in 75.2%. Grades 3–4 accounted for 15.6% of patients.",
+      "time": "5 October 2020 cutoff. Median follow-up 53.3 months.",
+      "limit": "Long duration among responders does not describe the other 104 people. Subgroups were not randomized by PD-L1 status.",
+      "sources": "key keyReg"
+    },
+    {
+      "id": "tip",
+      "name": "Tipifarnib · Salivary series",
+      "registry": "NCT02383927",
+      "design": "Prospective nonrandomized series. Seven on protocol plus six through individual access.",
+      "population": "13 recurrent or metastatic salivary cancers with prior systemic treatment. 12 evaluable on central imaging.",
+      "selection": "Activating HRAS alterations across histologies. Disease progression in the previous six months.",
+      "assessment": "Central verification under RECIST 1.1. One bone-only case unevaluable.",
+      "result": "1/12 partial response (8.3% recalculated), ongoing at 14 months. 7/12 stable and 4/12 progressive. Median PFS 7 months (95% CI 5.9–10.1).",
+      "safety": "Toxicity led to dose changes in 6/13, including severe cytopenias and reversible kidney injury. No one stopped because of toxicity.",
+      "time": "6 January 2020 analysis. Median follow-up 22 months.",
+      "limit": "No concurrent comparator. Stable-disease range differs between abstract and full text. No universal allele or VAF claim.",
+      "sources": "hanna tipreg"
+    },
+    {
+      "id": "fit",
+      "name": "Darlifarnib · FIT-001",
+      "registry": "NCT06026410",
+      "design": "Phase I monotherapy escalation, presented as a conference poster.",
+      "population": "31 treated across solid tumors, 25 response evaluable. Within HRAS-mutant tumors, 8/13 evaluable.",
+      "selection": "RAS-altered solid tumors. The case table selects for clinical benefit.",
+      "assessment": "Response-evaluable required a post-baseline scan. Table 4 is a subset of the evaluable group.",
+      "result": "Four selected salivary rows include one partial response and three stable disease observations. Overall SGC response rate unavailable from that table.",
+      "safety": "Anemia and neutropenia were among events reported by dose across tumor types. No SGC-specific safety rate inferred.",
+      "time": "15 August 2025 cutoff. Early presentation with ongoing observations.",
+      "limit": "Use the monotherapy arm. Do not mix in combination cohorts, a separate sponsor proposal or the earlier tipifarnib study.",
+      "sources": "fit fitreg"
+    },
+    {
+      "id": "ho",
+      "name": "Tipifarnib · Squamous comparator",
+      "registry": "NCT02383927",
+      "design": "Single-arm phase II report with an individual access case. Outside the SGC population.",
+      "population": "Recurrent or metastatic HNSCC. 22 high-VAF patients, 20 evaluable for response.",
+      "selection": "Amendment after exploratory review restricted enrollment by HRAS VAF of at least 20%.",
+      "assessment": "Objective response among evaluable high-VAF squamous cancers.",
+      "result": "ORR 55% (95% CI 31.5–76.9) among 20. No salivary response estimate in this record.",
+      "safety": "Anemia (37%) and lymphopenia (13%) were among frequent treatment-emergent events in the 30-person squamous safety group.",
+      "time": "2021 publication. Exact cutoff not used in this comparison.",
+      "limit": "The registry also covers the original solid-tumor experience. Neither the VAF selection nor the response transfers to SGC.",
+      "sources": "ho hoErr tipreg"
+    }
+  ],
+  "registries": [
+    {
+      "id": "NCT02859012",
+      "title": "Study of Axitinib in Patients With Recurred or Metastatic Adenoid Cystic Carcinoma",
+      "sponsor": "Seoul National University Hospital",
+      "posted": "2024-05-29",
+      "status": "completed",
+      "sources": "accReg"
+    },
+    {
+      "id": "NCT02628067",
+      "title": "Study of Pembrolizumab (MK-3475) in Participants With Advanced Solid Tumors (MK-3475-158/KEYNOTE-158)",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "posted": "2025-09-22",
+      "status": "active not recruiting",
+      "sources": "keyReg"
+    },
+    {
+      "id": "NCT02122913",
+      "title": "A Study to Test the Safety of the Investigational Drug Larotrectinib in Adults That May Treat Cancer",
+      "sponsor": "Bayer",
+      "posted": "2026-02-05",
+      "status": "completed",
+      "sources": "trk1"
+    },
+    {
+      "id": "NCT02576431",
+      "title": "A Study to Test the Effect of the Drug Larotrectinib in Adults and Children With NTRK-fusion Positive Solid Tumors",
+      "sponsor": "Bayer",
+      "posted": "2026-07-01",
+      "status": "completed",
+      "sources": "trk2"
+    },
+    {
+      "id": "NCT02564900",
+      "title": "Study of DS-8201a in Subjects With Advanced Solid Malignant Tumors",
+      "sponsor": "Daiichi Sankyo Co., Ltd.",
+      "posted": "2024-01-22",
+      "status": "completed",
+      "sources": "adc1"
+    },
+    {
+      "id": "NCT03383692",
+      "title": "Study of DS-8201a for Participants With Advanced Solid Malignant Tumors",
+      "sponsor": "Daiichi Sankyo Co., Ltd.",
+      "posted": "2023-12-11",
+      "status": "completed",
+      "sources": "adc2"
+    },
+    {
+      "id": "NCT02383927",
+      "title": "Phase II Study of Tipifarnib in Squamous Head and Neck Cancer With HRAS Mutations",
+      "sponsor": "Kura Oncology, Inc.",
+      "posted": "2024-07-11",
+      "status": "completed",
+      "sources": "tipreg"
+    },
+    {
+      "id": "NCT06026410",
+      "title": "KO-2806 Monotherapy and Combination Therapies in Advanced Solid Tumors",
+      "sponsor": "Kura Oncology, Inc.",
+      "posted": "2026-10-14",
+      "status": "recruiting",
+      "sources": "fitreg"
+    }
+  ]
+}

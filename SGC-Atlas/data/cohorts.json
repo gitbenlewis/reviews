@@ -1,0 +1,301 @@
+{
+  "cohorts": [
+    {
+      "id": "all",
+      "group": "International pathology series",
+      "unit": "tumors",
+      "parent": "",
+      "label": "All eligible tumors",
+      "value": 5739,
+      "sources": "series"
+    },
+    {
+      "id": "benign",
+      "group": "International pathology series",
+      "unit": "tumors",
+      "parent": "all",
+      "label": "Benign tumors",
+      "value": 3751,
+      "sources": "series"
+    },
+    {
+      "id": "malignant",
+      "group": "International pathology series",
+      "unit": "tumors",
+      "parent": "all",
+      "label": "Malignant tumors",
+      "value": 1988,
+      "sources": "series"
+    },
+    {
+      "id": "mec",
+      "group": "International pathology series",
+      "unit": "tumors",
+      "parent": "malignant",
+      "label": "Mucoepidermoid carcinomas",
+      "value": 508,
+      "sources": "series"
+    },
+    {
+      "id": "emc",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "",
+      "label": "Epithelial–myoepithelial carcinomas",
+      "value": 83,
+      "sources": "emc"
+    },
+    {
+      "id": "denovo",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "emc",
+      "label": "De novo",
+      "value": 76,
+      "sources": "emc"
+    },
+    {
+      "id": "expa",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "emc",
+      "label": "Arising in pleomorphic adenoma",
+      "value": 7,
+      "sources": "emc"
+    },
+    {
+      "id": "denovom",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "denovo",
+      "label": "De novo with an HRAS mutation",
+      "value": 66,
+      "sources": "emc"
+    },
+    {
+      "id": "expam",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "expa",
+      "label": "Precursor-associated with an HRAS mutation",
+      "value": 0,
+      "sources": "emc"
+    },
+    {
+      "id": "mut",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "emc",
+      "label": "Any reported HRAS mutation",
+      "value": 66,
+      "sources": "emc"
+    },
+    {
+      "id": "q61r",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "mut",
+      "label": "HRAS p.Q61R by sequencing",
+      "value": 55,
+      "sources": "emc"
+    },
+    {
+      "id": "stain",
+      "group": "EMC pathology series",
+      "unit": "cases",
+      "parent": "denovo",
+      "label": "Q61R stain positive in de novo cases",
+      "value": 54,
+      "sources": "emc"
+    },
+    {
+      "id": "sdcm",
+      "group": "SDC molecular series",
+      "unit": "samples",
+      "parent": "",
+      "label": "HRAS-mutant samples",
+      "value": 14,
+      "sources": "sdc"
+    },
+    {
+      "id": "sdcp",
+      "group": "SDC molecular series",
+      "unit": "samples",
+      "parent": "sdcm",
+      "label": "Also with a PIK3CA alteration",
+      "value": 13,
+      "sources": "sdc"
+    },
+    {
+      "id": "tip",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "",
+      "label": "All treated",
+      "value": 13,
+      "sources": "hanna"
+    },
+    {
+      "id": "protocol",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Protocol cohort",
+      "value": 7,
+      "sources": "hanna"
+    },
+    {
+      "id": "access",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Individual access",
+      "value": 6,
+      "sources": "hanna"
+    },
+    {
+      "id": "eval",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Response evaluable",
+      "value": 12,
+      "sources": "hanna"
+    },
+    {
+      "id": "ne",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Unevaluable for central assessment",
+      "value": 1,
+      "sources": "hanna"
+    },
+    {
+      "id": "pr",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "eval",
+      "label": "Partial response",
+      "value": 1,
+      "sources": "hanna"
+    },
+    {
+      "id": "sd",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "eval",
+      "label": "Stable disease",
+      "value": 7,
+      "sources": "hanna"
+    },
+    {
+      "id": "pd",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "eval",
+      "label": "Progressive disease",
+      "value": 4,
+      "sources": "hanna"
+    },
+    {
+      "id": "tq",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Treated with a tumor carrying HRAS p.Q61R",
+      "value": 7,
+      "sources": "hanna"
+    },
+    {
+      "id": "adjust",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Toxicity leading to dose adjustment",
+      "value": 6,
+      "sources": "hanna"
+    },
+    {
+      "id": "vafset",
+      "group": "Tipifarnib SGC",
+      "unit": "people",
+      "parent": "tip",
+      "label": "Evaluable for VAF and change in tumor size",
+      "value": 11,
+      "sources": "hanna"
+    },
+    {
+      "id": "fit",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "",
+      "label": "All tumors treated",
+      "value": 31,
+      "sources": "fit"
+    },
+    {
+      "id": "fite",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fit",
+      "label": "All tumors evaluable",
+      "value": 25,
+      "sources": "fit"
+    },
+    {
+      "id": "fith",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fit",
+      "label": "HRAS-mutant tumors treated",
+      "value": 13,
+      "sources": "fit"
+    },
+    {
+      "id": "fithe",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fith",
+      "label": "HRAS-mutant tumors evaluable",
+      "value": 8,
+      "sources": "fit"
+    },
+    {
+      "id": "fitb",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fithe",
+      "label": "Clinical-benefit subset in Table 4",
+      "value": 7,
+      "sources": "fit"
+    },
+    {
+      "id": "fits",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fitb",
+      "label": "Salivary rows within selected benefit subset",
+      "value": 4,
+      "sources": "fit"
+    },
+    {
+      "id": "fitpr",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fits",
+      "label": "Partial response in those selected rows",
+      "value": 1,
+      "sources": "fit"
+    },
+    {
+      "id": "fitsd",
+      "group": "FIT-001 monotherapy",
+      "unit": "people",
+      "parent": "fits",
+      "label": "Stable disease in those selected rows",
+      "value": 3,
+      "sources": "fit"
+    }
+  ]
+}

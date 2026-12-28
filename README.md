@@ -52,6 +52,10 @@ Follow a lung biopsy from the airway to the sequencing lab, then compare trial p
 
 Sample three regions of a kidney tumor, trace how the cells evolved and explore why tumor type and prior treatment matter when reading a clinical trial.
 
+### [Salivary gland cancer](https://gitbenlewis.github.io/reviews/SGC-Atlas/)
+
+Explore how salivary gland anatomy, tumor type and molecular tests shape the evidence, with a close look at HRAS-mutant disease.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)
