@@ -27,11 +27,14 @@ for (const url of [aml, mds, p53, course]) assert.ok(chapters.includes(url), 'Mi
 const prefix = '/reviews/';
 // Serve only public entry points and their assets, with case-sensitive URLs even on macOS.
 const files = new Map([[prefix, 'index.html']]);
-for (const {folder, entry, url} of catalog) files.set(prefix + url, path.join(folder, entry));
+for (const {folder, entry, url, artwork} of catalog) {
+  files.set(prefix + url, path.join(folder, entry));
+  files.set(prefix + 'assets/covers/' + encodeURIComponent(artwork), path.join('assets', 'covers', artwork));
+}
 for (const dir of [aml, mds]) {
   for (const asset of ['atlas.js', 'atlas.css']) files.set(prefix + dir + asset, dir + asset);
 }
-const types = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html'};
+const types = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webp': 'image/webp'};
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost').pathname;
   if (url === '/favicon.ico') return response.writeHead(204).end();
@@ -39,7 +42,8 @@ const server = http.createServer((request, response) => {
   if (!file) return response.writeHead(404).end();
   fs.readFile(path.join(root, file), (error, body) => {
     if (error) return response.writeHead(404).end();
-    response.writeHead(200, {'Content-Type': types[path.extname(file)] + '; charset=utf-8'}).end(body);
+    const type = types[path.extname(file)];
+    response.writeHead(200, {'Content-Type': type.startsWith('image/') ? type : type + '; charset=utf-8'}).end(body);
   });
 });
 
@@ -48,6 +52,15 @@ async function checkCatalog(page) {
   const search = page.getByRole('searchbox');
   await search.waitFor();
   assert.deepEqual(await visible(), chapters);
+  const covers = await page.locator('article img.art').evaluateAll(async images => {
+    for (const image of images) {
+      image.scrollIntoView({block: 'center'});
+      await image.decode();
+    }
+    window.scrollTo(0, 0);
+    return images.map(image => [image.getAttribute('src'), image.naturalWidth === image.naturalHeight]);
+  });
+  assert.deepEqual(covers, catalog.map(c => ['assets/covers/' + encodeURIComponent(c.artwork), true]));
   await search.fill('lUmen 301');
   assert.deepEqual(await visible(), [course]);
   await page.getByRole('button', {name: 'Hematologic malignancies'}).click();

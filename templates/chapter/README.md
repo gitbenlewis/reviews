@@ -21,11 +21,11 @@ Open `index.html` directly to try the fictional survey exercise. The example use
 | `category`, `action` | Homepage label and link prompt. |
 | `topics` | One or more filter keys from `blood`, `cancer`, `clinical`, `genes`. |
 | `keywords` | Additional searchable terms, separated by spaces. |
-| `artwork` | Homepage illustration quadrant, one of `top-left`, `top-right`, `bottom-left`, `bottom-right`. |
+| `artwork` | Filename of a unique square WebP in `assets/covers/` at the repository root. Replace the example `survey.webp` with your own filename before publication. Match capitalization exactly. |
 
 ## Verify the catalog from the repository root
 
 1. Run `python -B scripts/build_catalog.py --check` while the chapter is a draft. Both published lists must remain current.
-2. Run `python -B tests/catalog.py` to exercise draft and published states in a temporary copy.
+2. Add a 560 × 560 pixel cover with a recognizable subject and no embedded text. Run `python -B tests/catalog.py` to exercise draft and published states in a temporary copy.
 3. After approval, change the chapter status to `published` and remove the draft label from the page. Run `python -B scripts/build_catalog.py`.
 4. Run `node tests/site.cjs` to check the catalog, URLs and interactions. Review the generated changes to `index.html` and `README.md` before publishing.

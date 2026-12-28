@@ -13,7 +13,10 @@ PAGES = "https://gitbenlewis.github.io/reviews/"
 
 
 def check_links(folder):
-    cards = re.findall(r'<h2><a href="([^"]+)">', (folder / "index.html").read_text(encoding="utf-8"))
+    html = (folder / "index.html").read_text(encoding="utf-8")
+    cards = re.findall(r'<h2><a href="([^"]+)">', html)
+    covers = re.findall(r'<img class="art" src="([^"]+)"', html)
+    assert len(cards) == len(covers) == len(set(covers)), "Each review needs a distinct cover"
     headings = re.findall(r"^### \[.*\]\((.+)\)$", (folder / "README.md").read_text(encoding="utf-8"), re.M)
     assert headings == [PAGES + url for url in cards]
     for url in ("AML-Atlas/", "MDS-Atlas/", "p53-atlas/", "clinical_trial_data/CDISC_Interactive_Masterclass.html",
@@ -28,6 +31,8 @@ def main():
         root = Path(directory)
         (root / "scripts").mkdir()
         shutil.copyfile(ROOT / "scripts/build_catalog.py", root / "scripts/build_catalog.py")
+        covers = root / "assets/covers"
+        shutil.copytree(ROOT / "assets/covers", covers)
         outputs = (root / "index.html", root / "README.md")
         for path in outputs:
             shutil.copyfile(ROOT / path.name, path)
@@ -58,6 +63,11 @@ def main():
         data = json.loads(metadata.read_text(encoding="utf-8"))
         data.update(status="published", title="Review [A] & <B>", order=-1)
         metadata.write_text(json.dumps(data), encoding="utf-8")
+        build("--check", failure="missing or incorrectly capitalized cover")
+        misnamed = covers / data["artwork"].capitalize()
+        misnamed.touch()
+        build("--check", failure="missing or incorrectly capitalized cover")
+        misnamed.rename(covers / data["artwork"])
         build("--check", failure="Stale chapter lists")
         assert [path.read_bytes() for path in outputs] == baseline, "--check modified the catalog"
         build()
