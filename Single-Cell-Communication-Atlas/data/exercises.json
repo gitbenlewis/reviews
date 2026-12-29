@@ -1,0 +1,298 @@
+[
+  {
+    "id": "E01",
+    "case": "A",
+    "q": "Of 4,541 primary cells, 2,817 have only the non-cancer flag and 1,427 only the cancer flag. How many have neither?",
+    "options": [
+      "1,724",
+      "297",
+      "324"
+    ],
+    "answer": 1,
+    "hint": "Remove both disjoint classes from the primary total.",
+    "why": "4,541 − 2,817 − 1,427 = 297. Keep these cells separate when defining malignant receivers.",
+    "sources": [
+      "hnfile"
+    ]
+  },
+  {
+    "id": "E02",
+    "case": "A",
+    "q": "What fraction of primary cells labeled exactly Fibroblast has detectable TGFB2?",
+    "options": [
+      "19.6%",
+      "80.4%",
+      "4.8%"
+    ],
+    "answer": 0,
+    "hint": "Use 218 detections in the specified sender group.",
+    "why": "218 ÷ 1,112 is 19.6%. Other primary cells and the separate -Fibroblast label do not enter this denominator.",
+    "sources": [
+      "hnfile"
+    ]
+  },
+  {
+    "id": "E03",
+    "case": "A",
+    "q": "With 734 TGFBR1 detections, 330 TGFBR2 detections and 213 double positives, how many malignant cells show exactly one?",
+    "options": [
+      "851",
+      "1,064",
+      "638"
+    ],
+    "answer": 2,
+    "hint": "The two marginal counts each include the intersection.",
+    "why": "734 + 330 − 2 × 213 = 638. The two exclusive cells of the table contain 521 and 117.",
+    "sources": [
+      "hnfile"
+    ]
+  },
+  {
+    "id": "E04",
+    "case": "B",
+    "q": "Why does an exact search for ACKR3 miss a measured gene in the tumor matrix?",
+    "options": [
+      "The source uses CXCR7",
+      "The receptor is absent",
+      "The sample is mouse"
+    ],
+    "answer": 0,
+    "hint": "Look up human gene 57007.",
+    "why": "CXCR7 is an earlier name for ACKR3. Retain the source label and reconcile collisions before counting symbols.",
+    "sources": [
+      "ackr3",
+      "hnfile"
+    ]
+  },
+  {
+    "id": "E05",
+    "case": "B",
+    "q": "Two required subunits have illustrative summaries of 4 and 9. What happens to their geometric mean when the second is zero, then unmeasured?",
+    "options": [
+      "6 → 2 → 2",
+      "6 → 0 → unavailable",
+      "6 → 0 → 0"
+    ],
+    "answer": 1,
+    "hint": "A missing feature has no measured value.",
+    "why": "√(4 × 9) = 6 and √(4 × 0) = 0. With no measurement the required input is unknown.",
+    "sources": [
+      "cccode",
+      "ccdb"
+    ]
+  },
+  {
+    "id": "E06",
+    "case": "C",
+    "q": "How can 218 fibroblasts have positive TGFB2 while the group trimean is zero?",
+    "options": [
+      "The database lacks TGFB2",
+      "Every detection was removed",
+      "All three quartiles are zero"
+    ],
+    "answer": 2,
+    "hint": "Consider the 894 measurements equal to zero.",
+    "why": "Over three quarters of the 1,112 values are zero. Each term in (Q1 + 2Q2 + Q3) ÷ 4 is zero.",
+    "sources": [
+      "hnfile",
+      "cccode"
+    ]
+  },
+  {
+    "id": "E07",
+    "case": "C",
+    "q": "For L = 0.5, R = 0.5, Kh = 0.5 and n = 1, what is the isolated Hill term?",
+    "options": [
+      "1/3",
+      "1/4",
+      "1/2"
+    ],
+    "answer": 0,
+    "hint": "The denominator includes the product as well as Kh.",
+    "why": "The product is 0.25. Divide by 0.25 + 0.5 to get 1/3. This exercise omits modifiers and spatial terms.",
+    "sources": [
+      "cccode"
+    ]
+  },
+  {
+    "id": "E08",
+    "case": "C",
+    "q": "The saved lesional tensor has 365 positive entries below 0.05 and two at 0.05. What does an inclusive rule retain?",
+    "options": [
+      "363",
+      "367",
+      "365"
+    ],
+    "answer": 1,
+    "hint": "Include equality once for each positive entry on the boundary.",
+    "why": "The pathway rule includes the two boundary scores. The default aggregate count uses the strict rule and totals 365.",
+    "sources": [
+      "lsfile",
+      "cccode"
+    ]
+  },
+  {
+    "id": "E09",
+    "case": "C",
+    "q": "The saved non-lesional CCL19–CCR7 score and permutation field are both zero for inflammatory fibroblast to inflammatory DC. What do you check first?",
+    "options": [
+      "Mark it as the strongest edge",
+      "Infer ligand absence",
+      "Check group support and the filter mask"
+    ],
+    "answer": 2,
+    "hint": "The receiving group contains one cell.",
+    "why": "The cell-count filter suppresses the score. A surviving zero in the permutation field supplies no positive evidence for that edge.",
+    "sources": [
+      "nlfile",
+      "cccode"
+    ]
+  },
+  {
+    "id": "E10",
+    "case": "C",
+    "q": "Moving from lesional to non-lesional skin, how does CXCL12–CXCR4 from APOE+ FIB to LC compare with total retained weight?",
+    "options": [
+      "Both rise",
+      "The interaction rises and total weight falls",
+      "Both fall"
+    ],
+    "answer": 1,
+    "hint": "Compare the same group pair at two levels of aggregation.",
+    "why": "The individual score rises from 0.1212 to 0.1452. Total retained weight falls from 0.5599 to 0.3854. The two candidate universes differ.",
+    "sources": [
+      "skinfit"
+    ]
+  },
+  {
+    "id": "E11",
+    "case": "D",
+    "q": "Which cutoff reproduces the published HNSCC ligand screen?",
+    "options": [
+      "Mean TPM ≥ 15 after inversion",
+      "At least 15% positive cells",
+      "Mean transformed value ≥ 4"
+    ],
+    "answer": 0,
+    "hint": "Take the inverse of log2(mean TPM + 1) ≥ 4.",
+    "why": "2⁴ − 1 equals 15. Recover TPM in each cell before averaging. The source matrix is log2(TPM/10 + 1).",
+    "sources": [
+      "nncase"
+    ]
+  },
+  {
+    "id": "E12",
+    "case": "D",
+    "q": "A toy response has 3 genes. The background has 9, with 2 shared. What is the positive fraction after the union?",
+    "options": [
+      "0.25",
+      "0.33",
+      "0.30"
+    ],
+    "answer": 2,
+    "hint": "Count shared genes once.",
+    "why": "The evaluation universe has 3 + 9 − 2 = 10 distinct genes. Three are positive. The remaining seven are negatives.",
+    "sources": [
+      "nnsets"
+    ]
+  },
+  {
+    "id": "E13",
+    "case": "D",
+    "q": "With AUPR 0.48 and prevalence 0.30, what is corrected AUPR?",
+    "options": [
+      "1.60",
+      "0.18",
+      "0.78"
+    ],
+    "answer": 1,
+    "hint": "Subtract the expected precision under random selection.",
+    "why": "0.48 − 0.30 = 0.18. This expresses ranking performance above baseline. It carries no hypothesis-test interpretation.",
+    "sources": [
+      "nnscores"
+    ]
+  },
+  {
+    "id": "E14",
+    "case": "E",
+    "q": "One ligand maps to four receptor assemblies. How many single-ligand activity scores are there for one fixed program, background and prior?",
+    "options": [
+      "One",
+      "Two",
+      "Four"
+    ],
+    "answer": 0,
+    "hint": "Identify the unit scored by each method.",
+    "why": "NicheNet evaluates one ligand column once. Four receptor-specific hypotheses can remain separate in CellChat.",
+    "sources": [
+      "nnapp",
+      "ccdb"
+    ]
+  },
+  {
+    "id": "E15",
+    "case": "F",
+    "q": "How many complete participant pairs have more than 5, then more than 10 cells in each broad fibroblast and epithelial tissue group?",
+    "options": [
+      "9 and 7",
+      "5 and 1",
+      "7 and 5"
+    ],
+    "answer": 2,
+    "hint": "Use the minimum over the four counts for each person.",
+    "why": "Seven minima exceed 5, and five exceed 10. This descriptive screen differs from the multi-sample tutorial’s rule.",
+    "sources": [
+      "sccmeta"
+    ]
+  },
+  {
+    "id": "E16",
+    "case": "F",
+    "q": "A tumor edge passes its screen while the normal group fails the cell filter. Is a condition effect established?",
+    "options": [
+      "Yes, its normal score is zero",
+      "No, check support and test a replicated contrast",
+      "Yes, if many cells were sequenced"
+    ],
+    "answer": 1,
+    "hint": "Inspect who could contribute evidence in both conditions.",
+    "why": "A suppressed edge has no comparable estimate. A condition effect requires a direct comparison with the biological replication accounted for.",
+    "sources": [
+      "replicate",
+      "multicase"
+    ]
+  },
+  {
+    "id": "E17",
+    "case": "G",
+    "q": "A ligand and a receptor occur in one capture spot. What follows?",
+    "options": [
+      "Both transcripts were detected in the spot",
+      "Two cells made physical contact",
+      "The signal was autocrine"
+    ],
+    "answer": 0,
+    "hint": "How many cells can contribute RNA to a spot?",
+    "why": "A mixture can contain both transcripts without identifying their source cells or demonstrating contact. Resolve the cell boundaries independently.",
+    "sources": [
+      "brainfile",
+      "spaceranger"
+    ]
+  },
+  {
+    "id": "E18",
+    "case": "H",
+    "q": "Which conclusion follows from the illustrated SCC9 experiment in Figure 4?",
+    "options": [
+      "Fibroblasts secreted TGFB2 in all tumors",
+      "TGFB2 specifically drove the response",
+      "The cell line responded to a TGF-β3 perturbation"
+    ],
+    "answer": 2,
+    "hint": "Read the exact ligand and model in panels G–I.",
+    "why": "The treatment supports pathway responsiveness in SCC9. Endogenous source identity and a specific TGFB2 effect in human tumors remain open.",
+    "sources": [
+      "puramfig"
+    ]
+  }
+]

@@ -1,0 +1,497 @@
+[
+  {
+    "id": 1,
+    "key": "puram",
+    "kind": "Study",
+    "author": "Puram et al. · Cell, 2017",
+    "title": "Single-cell transcriptomic analysis of primary and metastatic tumor ecosystems in head and neck cancer",
+    "note": "Methods for TPM scaling and annotation. Figure 4 maps the invasive edge, fibroblast association and SCC9 experiments.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5878932/"
+  },
+  {
+    "id": 2,
+    "key": "puramfig",
+    "kind": "Experiment",
+    "author": "Puram et al. · Cell, 2017",
+    "title": "SCC9 perturbation and partial EMT",
+    "note": "Figure 4G–I and legend. The illustrated perturbation used TGF-β3. TGFBI is a response-associated gene.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29198524/"
+  },
+  {
+    "id": 3,
+    "key": "hnfile",
+    "kind": "Data",
+    "author": "Puram et al. · GEO GSE103322",
+    "title": "Head and neck expression and cell annotations",
+    "note": "GSE103322_HNSCC_all_data.txt.gz. Five annotation rows precede transformed RNA. Used for broad groups and the full expression cross-check.",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103322/suppl/GSE103322_HNSCC_all_data.txt.gz"
+  },
+  {
+    "id": 4,
+    "key": "ackr3",
+    "kind": "Resource",
+    "author": "NCBI Gene · human 57007",
+    "title": "ACKR3 and its aliases",
+    "note": "Nomenclature and aliases. The GEO row called CXCR7 corresponds to ACKR3.",
+    "url": "https://www.ncbi.nlm.nih.gov/gene/57007/"
+  },
+  {
+    "id": 5,
+    "key": "tgfb",
+    "kind": "Structure",
+    "author": "Nature Communications, 2025",
+    "title": "Structures of TGF-β with betaglycan and signaling receptors reveal mechanisms of complex assembly and signaling",
+    "note": "Receptor assembly and accessory roles. A curated complex alone cannot resolve ligand capture or surface availability.",
+    "url": "https://www.nature.com/articles/s41467-025-56796-9"
+  },
+  {
+    "id": 6,
+    "key": "nnexpr",
+    "kind": "Data",
+    "author": "Browaeys · Zenodo 3260758, 2019",
+    "title": "NicheNet example data and partial EMT signature",
+    "note": "hnscc_expression.rds and pemt_signature.txt. The CAF subtype and tumor field come from this release. CC BY 4.0.",
+    "url": "https://zenodo.org/records/3260758"
+  },
+  {
+    "id": 7,
+    "key": "nnmethod",
+    "kind": "Method",
+    "author": "Browaeys, Saelens & Saeys · Nature Methods, 2020",
+    "title": "NicheNet models intercellular communication by linking ligands to target genes",
+    "note": "Model construction and evaluation. Ligand–target potential incorporates multiple sources of prior knowledge.",
+    "url": "https://www.nature.com/articles/s41592-019-0667-5"
+  },
+  {
+    "id": 8,
+    "key": "nnprotocol",
+    "kind": "Protocol",
+    "author": "Nature Protocols · doi 10.1038/s41596-024-01121-9",
+    "title": "Unraveling cell–cell communication with NicheNet by inferring active ligands from transcriptomics data",
+    "note": "Program selection, sender-focused and sender-agnostic workflows, ligand ranking and interpretation.",
+    "url": "https://www.nature.com/articles/s41596-024-01121-9"
+  },
+  {
+    "id": 9,
+    "key": "nncase",
+    "kind": "Tutorial",
+    "author": "Saeys Lab · nichenetr 66f90d5",
+    "title": "Ligand activity from a gene set",
+    "note": "HNSCC example. See tumor exclusions, expressed genes, response, background, ranking and receptor sections.",
+    "url": "https://github.com/saeyslab/nichenetr/blob/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/vignettes/ligand_activity_geneset.md"
+  },
+  {
+    "id": 10,
+    "key": "nnv2",
+    "kind": "Prior",
+    "author": "Browaeys · Zenodo 7074291, 2022",
+    "title": "NicheNet v2 final networks and ligand–target matrices",
+    "note": "Human 21122021 ligand–receptor table, NSGA-II ligand–target matrix and weighted networks. CC BY 4.0.",
+    "url": "https://zenodo.org/records/7074291"
+  },
+  {
+    "id": 11,
+    "key": "nnall",
+    "kind": "Prior",
+    "author": "Browaeys · Zenodo 10229222, 2023",
+    "title": "NicheNet v2 ligand–receptor networks with integrated OmniPath information",
+    "note": "Human allInfo 30112033 release for the multi-sample example. Separate from the HNSCC interaction table. CC BY 4.0.",
+    "url": "https://zenodo.org/records/10229222"
+  },
+  {
+    "id": 12,
+    "key": "nnversion",
+    "kind": "Software",
+    "author": "Saeys Lab · nichenetr 66f90d5",
+    "title": "NicheNet R package metadata",
+    "note": "DESCRIPTION identifies version 2.2.1.1. Prior files have their own release identifiers.",
+    "url": "https://github.com/saeyslab/nichenetr/blob/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/DESCRIPTION"
+  },
+  {
+    "id": 13,
+    "key": "nnapp",
+    "kind": "Code",
+    "author": "Saeys Lab · nichenetr 66f90d5",
+    "title": "Single-ligand activity prediction",
+    "note": "application_prediction.R, predict_ligand_activities. Each candidate is evaluated independently in the single-ligand mode.",
+    "url": "https://github.com/saeyslab/nichenetr/blob/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/R/application_prediction.R"
+  },
+  {
+    "id": 14,
+    "key": "nnsets",
+    "kind": "Code",
+    "author": "Saeys Lab · nichenetr 66f90d5",
+    "title": "Construct the gene-set labels",
+    "note": "evaluate_model_target_prediction.R, convert_gene_list_settings_evaluation and evaluate_target_prediction. Remove positives from background, then append them.",
+    "url": "https://github.com/saeyslab/nichenetr/blob/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/R/evaluate_model_target_prediction.R"
+  },
+  {
+    "id": 15,
+    "key": "nnscores",
+    "kind": "Code",
+    "author": "Saeys Lab · nichenetr 66f90d5",
+    "title": "Join gene names and evaluate target predictions",
+    "note": "supporting_functions.R. Inspect convert_alias_to_symbols, evaluate_target_prediction_strict and classification_evaluation_continuous_pred for aliases, trapezoids and prevalence.",
+    "url": "https://github.com/saeyslab/nichenetr/blob/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/R/supporting_functions.R"
+  },
+  {
+    "id": 16,
+    "key": "nncalc",
+    "kind": "Code",
+    "author": "Saeys Lab · nichenetr 66f90d5",
+    "title": "Evaluate one ligand per setting",
+    "note": "evaluate_model_ligand_prediction.R, get_single_ligand_importances. Explains why a receptor-level join must preserve the ligand denominator.",
+    "url": "https://github.com/saeyslab/nichenetr/blob/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/R/evaluate_model_ligand_prediction.R"
+  },
+  {
+    "id": 17,
+    "key": "nnpy",
+    "kind": "Software",
+    "author": "Saeys Lab · nichenetpy",
+    "title": "Python implementation of NicheNet",
+    "note": "Repository and examples. The numerical NicheNet refits in this atlas used R.",
+    "url": "https://github.com/saeyslab/nichenetpy"
+  },
+  {
+    "id": 18,
+    "key": "ccmethod",
+    "kind": "Method",
+    "author": "Jin et al. · Nature Communications, 2021",
+    "title": "Inference and analysis of cell–cell communication using CellChat",
+    "note": "Model equations, roles, skin cohort and atopic dermatitis analysis. Distinguish the full study from the smaller example object.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7889871/"
+  },
+  {
+    "id": 19,
+    "key": "ccprotocol",
+    "kind": "Protocol",
+    "author": "Jin, Plikus & Nie · Nature Protocols, 2025",
+    "title": "CellChat for systematic analysis of cell–cell communication from single-cell transcriptomics",
+    "note": "Workflow, group and pathway comparisons, interpretation of putative communication.",
+    "url": "https://www.nature.com/articles/s41596-024-01045-4"
+  },
+  {
+    "id": 20,
+    "key": "chatversion",
+    "kind": "Software",
+    "author": "Jin Lab · CellChat 75253cd",
+    "title": "CellChat package metadata",
+    "note": "DESCRIPTION identifies the R implementation as 2.2.0.9001. Saved tutorial objects can have a different build history.",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/DESCRIPTION"
+  },
+  {
+    "id": 21,
+    "key": "cctutorial",
+    "kind": "Tutorial",
+    "author": "Jin Lab · CellChat 75253cd",
+    "title": "Analysis of a single skin dataset",
+    "note": "CellChat-vignette.Rmd. Database subsetting, normalized input, computation, filtering, pathway networks, centrality and patterns.",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/tutorial/CellChat-vignette.Rmd"
+  },
+  {
+    "id": 22,
+    "key": "ccdb",
+    "kind": "Prior",
+    "author": "Jin Lab · CellChat 75253cd",
+    "title": "Human CellChatDB",
+    "note": "CellChatDB.human.rda. Interaction, complex and cofactor tables. Selected annotations are expanded and reformatted for this atlas.",
+    "url": "https://raw.githubusercontent.com/jinworks/CellChat/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/data/CellChatDB.human.rda"
+  },
+  {
+    "id": 23,
+    "key": "ccfilter",
+    "kind": "Code",
+    "author": "Jin Lab · CellChat 75253cd",
+    "title": "Interaction screening and expression tests",
+    "note": "utilities.R. Inspect identifyOverExpressedGenes and identifyOverExpressedInteractions. The refit uses the stats branch.",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/R/utilities.R"
+  },
+  {
+    "id": 24,
+    "key": "cccode",
+    "kind": "Code",
+    "author": "Jin Lab · CellChat 75253cd",
+    "title": "Communication scoring and filtering",
+    "note": "modeling.R. See computeCommunProb, filterCommunication, computeCommunProbPathway and aggregateNet. Boundary handling differs between aggregations.",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/R/modeling.R"
+  },
+  {
+    "id": 25,
+    "key": "skin",
+    "kind": "Data",
+    "author": "CellChat · Figshare 24470719 v1",
+    "title": "Normalized atopic dermatitis skin tutorial",
+    "note": "Selected human skin matrix and labels. The atlas provides calculations and links to the upstream object.",
+    "url": "https://doi.org/10.6084/m9.figshare.24470719.v1"
+  },
+  {
+    "id": 26,
+    "key": "skinraw",
+    "kind": "Data",
+    "author": "CellChat · Figshare file 42997198",
+    "title": "Skin tutorial input",
+    "note": "Direct public data file. Selected columns match the metadata and the supplied condition-specific objects.",
+    "url": "https://ndownloader.figshare.com/files/42997198"
+  },
+  {
+    "id": 27,
+    "key": "skinfit",
+    "kind": "Fitted objects",
+    "author": "CellChat · Figshare 24516340 v1",
+    "title": "Deposited human skin networks",
+    "note": "Condition-specific objects. Inspect the interaction tensor, pathway tensor, parameters, count and weight matrices.",
+    "url": "https://doi.org/10.6084/m9.figshare.24516340.v1"
+  },
+  {
+    "id": 28,
+    "key": "lsfile",
+    "kind": "Fitted object",
+    "author": "CellChat · Figshare file 43061488",
+    "title": "Lesional skin result",
+    "note": "Upstream serialized object. Aggregate and pathway totals independently checked against the saved interaction scores.",
+    "url": "https://ndownloader.figshare.com/files/43061488"
+  },
+  {
+    "id": 29,
+    "key": "nlfile",
+    "kind": "Fitted object",
+    "author": "CellChat · Figshare file 43061485",
+    "title": "Non-lesional skin result",
+    "note": "Upstream serialized object. Includes the one-cell inflammatory dendritic group.",
+    "url": "https://ndownloader.figshare.com/files/43061485"
+  },
+  {
+    "id": 30,
+    "key": "ji",
+    "kind": "Study",
+    "author": "Ji et al. · Cell, 2020",
+    "title": "Multimodal analysis of composition and spatial architecture in human squamous cell carcinoma",
+    "note": "Cutaneous squamous cell carcinoma and normal skin. Tissue composition and tumor-specific keratinocytes.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391009/"
+  },
+  {
+    "id": 31,
+    "key": "sccfiles",
+    "kind": "Data",
+    "author": "Ji et al. · GEO GSE144236",
+    "title": "Public cutaneous carcinoma data release",
+    "note": "Supplement directory. Counts and patient metadata are the only inputs to the broad-label analysis.",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144236/suppl/"
+  },
+  {
+    "id": 32,
+    "key": "sccmeta",
+    "kind": "Data",
+    "author": "Ji et al. · GEO GSE144236",
+    "title": "Patient metadata and hierarchical cell labels",
+    "note": "Use the level1_celltype and level2_celltype columns. Tumor and normal samples share a participant code.",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144236/suppl/GSE144236_patient_metadata_new.txt.gz"
+  },
+  {
+    "id": 33,
+    "key": "scccounts",
+    "kind": "Data",
+    "author": "Ji et al. · GEO GSE144236",
+    "title": "Raw gene-by-cell count matrix",
+    "note": "The first two annotation lines encode participant and tissue. All column sums and detected gene counts were checked.",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE144nnn/GSE144236/suppl/GSE144236_cSCC_counts.txt.gz"
+  },
+  {
+    "id": 34,
+    "key": "replicate",
+    "kind": "Study",
+    "author": "Squair et al. · Nature Communications, 2021",
+    "title": "Confronting false discoveries in single-cell differential expression",
+    "note": "Biological replication, donor variability and interpretation of pseudobulk comparisons.",
+    "url": "https://www.nature.com/articles/s41467-021-25960-2"
+  },
+  {
+    "id": 35,
+    "key": "multi",
+    "kind": "Software",
+    "author": "Saeys Lab · multinichenetr f1db92c",
+    "title": "MultiNicheNet for differential cell communication",
+    "note": "Repository overview. Sample-level evidence and prioritization across conditions.",
+    "url": "https://github.com/saeyslab/multinichenetr/blob/f1db92cf1ef72fee6edfa570d0bd6055d943a064/README.md"
+  },
+  {
+    "id": 36,
+    "key": "multicase",
+    "kind": "Tutorial",
+    "author": "Saeys Lab · multinichenetr f1db92c",
+    "title": "Paired analysis of cutaneous squamous cell carcinoma",
+    "note": "paired_analysis_SCC.knit.md. See the final cell threshold, patient adjustment, gene-set selection and regular prioritization.",
+    "url": "https://github.com/saeyslab/multinichenetr/blob/f1db92cf1ef72fee6edfa570d0bd6055d943a064/vignettes/paired_analysis_SCC.knit.md"
+  },
+  {
+    "id": 37,
+    "key": "multidata",
+    "kind": "Data",
+    "author": "Browaeys · Zenodo 8010790, 2023",
+    "title": "MultiNicheNet example datasets",
+    "note": "sce_subset_scc.rds. A four-label subset, distinct from the full GEO matrix. CC BY 4.0.",
+    "url": "https://zenodo.org/records/8010790"
+  },
+  {
+    "id": 38,
+    "key": "multide",
+    "kind": "Code",
+    "author": "Saeys Lab · multinichenetr f1db92c",
+    "title": "Pseudobulk model and contrast",
+    "note": "muscat_de.R. Inspect the design matrix, participant covariate, contrast and muscat call.",
+    "url": "https://github.com/saeyslab/multinichenetr/blob/f1db92cf1ef72fee6edfa570d0bd6055d943a064/R/muscat_de.R"
+  },
+  {
+    "id": 39,
+    "key": "multiexp",
+    "kind": "Code",
+    "author": "Saeys Lab · multinichenetr f1db92c",
+    "title": "Expression and abundance screens",
+    "note": "expression_processing.R. Sample inclusion and gene prevalence affect later eligibility.",
+    "url": "https://github.com/saeyslab/multinichenetr/blob/f1db92cf1ef72fee6edfa570d0bd6055d943a064/R/expression_processing.R"
+  },
+  {
+    "id": 40,
+    "key": "multiscore",
+    "kind": "Code",
+    "author": "Saeys Lab · multinichenetr f1db92c",
+    "title": "Prioritization of directed ligand–receptor hypotheses",
+    "note": "prioritization.R. Scaled criteria and scenario weights are separate from gene-level statistical tests.",
+    "url": "https://github.com/saeyslab/multinichenetr/blob/f1db92cf1ef72fee6edfa570d0bd6055d943a064/R/prioritization.R"
+  },
+  {
+    "id": 41,
+    "key": "cortex",
+    "kind": "Data",
+    "author": "CellChat · Figshare 23621151 v2",
+    "title": "Annotated mouse cortex Visium tutorial",
+    "note": "One anterior section. The active identities and cellchat_clusters fields define two resolutions.",
+    "url": "https://doi.org/10.6084/m9.figshare.23621151.v2"
+  },
+  {
+    "id": 42,
+    "key": "brainfile",
+    "kind": "Data",
+    "author": "CellChat · Figshare file 41446839",
+    "title": "Mouse cortical section object",
+    "note": "Array row and column, Spatial assay and spot annotations. Reconstructed neighborhoods and selected RNA detections.",
+    "url": "https://ndownloader.figshare.com/files/41446839"
+  },
+  {
+    "id": 43,
+    "key": "spaceranger",
+    "kind": "Documentation",
+    "author": "10x Genomics · Space Ranger",
+    "title": "Spatial outputs and scale factors",
+    "note": "Array indices, full-resolution positions and scale metadata. A pixel distance alone does not establish a physical distance.",
+    "url": "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/spatial-outputs"
+  },
+  {
+    "id": 44,
+    "key": "ccsp",
+    "kind": "Tutorial",
+    "author": "Jin Lab · CellChat 75253cd",
+    "title": "Spatial transcriptomics analysis using CellChat",
+    "note": "Coordinate alignment, scale factors and distance-sensitive analysis. The neighborhood example here is an independent calculation.",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/tutorial/CellChat_analysis_of_spatial_transcriptomics_data.Rmd"
+  },
+  {
+    "id": 45,
+    "key": "spatialchat",
+    "kind": "Tutorial",
+    "author": "Jin Lab · SpatialCellChat 0706564",
+    "title": "SpatialCellChat analysis of spatially resolved transcriptomics",
+    "note": "Separate spatial workflow. Consult its own object and distance conventions.",
+    "url": "https://github.com/jinworks/SpatialCellChat/blob/0706564b8afe8653c666f636fa24481fb6605b96/tutorial/SpatialCellChat_analysis_of_spatial_transcriptomics_data.Rmd"
+  },
+  {
+    "id": 46,
+    "key": "ptn",
+    "kind": "Experiment",
+    "author": "Journal of Neuroscience · PMC6605312",
+    "title": "Pleiotrophin, receptor phosphatase Z and oligodendrocyte precursors",
+    "note": "Independent evidence for the PTN–PTPRZ interaction. It does not validate any contact in the selected section.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6605312/"
+  },
+  {
+    "id": 47,
+    "key": "fractalkine",
+    "kind": "Study",
+    "author": "PMC4507037",
+    "title": "In vivo structure, function and expression of fractalkine",
+    "note": "CX3CL1 and its receptor CX3CR1. Soluble and membrane-associated forms complicate a simple distance rule.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507037/"
+  },
+  {
+    "id": 48,
+    "key": "dll",
+    "kind": "Experiment",
+    "author": "PubMed 30289388, 2018",
+    "title": "Selectivity of DLL1 and DLL4 for NOTCH receptors",
+    "note": "Ligand selectivity and contact signaling. Adjacent capture spots cannot resolve membrane contact.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30289388/"
+  },
+  {
+    "id": 49,
+    "key": "benchmark",
+    "kind": "Benchmark",
+    "author": "Dimitrov et al. · Nature Communications, 2022",
+    "title": "Comparison of methods and resources for cell–cell communication inference",
+    "note": "Evaluate the effects of interaction resources separately from those of scoring methods.",
+    "url": "https://www.nature.com/articles/s41467-022-30755-0"
+  },
+  {
+    "id": 50,
+    "key": "cpdb",
+    "kind": "Protocol",
+    "author": "Nature Protocols · doi 10.1038/s41596-024-01137-1",
+    "title": "CellPhoneDB v5",
+    "note": "Multisubunit interaction inference, microenvironments and optional transcription factor evidence.",
+    "url": "https://www.nature.com/articles/s41596-024-01137-1"
+  },
+  {
+    "id": 51,
+    "key": "liana",
+    "kind": "Method",
+    "author": "Dimitrov et al. · Nature Cell Biology, 2024",
+    "title": "LIANA+ for cell communication in single-cell and spatial data",
+    "note": "Method comparison, resource choice and consensus rankings.",
+    "url": "https://www.nature.com/articles/s41556-024-01469-w"
+  },
+  {
+    "id": 52,
+    "key": "omni",
+    "kind": "Resource",
+    "author": "OmniPath · OmnipathR",
+    "title": "Curated ligand–receptor interactions",
+    "note": "Resource names, direction, categories and reference provenance.",
+    "url": "https://r.omnipathdb.org/reference/curated_ligand_receptor_interactions.html"
+  },
+  {
+    "id": 53,
+    "key": "tensor",
+    "kind": "Method",
+    "author": "Armingol et al. · Nature Communications, 2022",
+    "title": "Context-aware deconvolution with Tensor-cell2cell",
+    "note": "Interaction patterns across contexts and communication factors.",
+    "url": "https://www.nature.com/articles/s41467-022-31369-2"
+  },
+  {
+    "id": 54,
+    "key": "commot",
+    "kind": "Method",
+    "author": "Cang et al. · Nature Methods, 2023",
+    "title": "Screening cell–cell communication in spatial transcriptomics via collective optimal transport",
+    "note": "Spatially constrained communication with ligand competition and transport assumptions.",
+    "url": "https://www.nature.com/articles/s41592-022-01728-4"
+  },
+  {
+    "id": 55,
+    "key": "multiact",
+    "kind": "Code",
+    "author": "Saeys Lab · multinichenetr f1db92c",
+    "title": "Receiver gene sets and ligand activity",
+    "note": "ligand_activities.R. Inspect process_geneset_data for the suggested program fraction and get_ligand_activities_targets_DEgenes for the target intersection and missing-value rule.",
+    "url": "https://github.com/saeyslab/multinichenetr/blob/f1db92cf1ef72fee6edfa570d0bd6055d943a064/R/ligand_activities.R"
+  }
+]

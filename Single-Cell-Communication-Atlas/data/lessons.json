@@ -1,0 +1,501 @@
+[
+  {
+    "id": "B01",
+    "title": "Where does an RNA measurement stop?",
+    "body": "A sender transcribes a ligand gene. Translation, processing and release happen before a soluble ligand can reach a receiver. The receptor must be accessible, the intracellular pathway competent and the downstream genes responsive. A dissociated RNA assay samples transcripts in the two cell groups. Everything between those measurements needs evidence of its own.",
+    "task": "Read TGFB2 in the sender, TGFBR1 and TGFBR2 in the receiver, then TGFBI as a possible response. Name one unobserved step between each pair.",
+    "case": "A",
+    "sources": [
+      "puram",
+      "tgfb",
+      "ccmethod"
+    ]
+  },
+  {
+    "id": "B02",
+    "title": "Which cells can reach each other?",
+    "body": "A paracrine signal acts locally. Autocrine signaling acts back on the source. A loop on a group network can also represent two different cells with the same label. Endocrine signals can travel through circulation. Juxtacrine signaling requires membrane proximity, while extracellular matrix can retain or present molecules at a tissue boundary.",
+    "task": "Compare a Dll1–Notch1 contact hypothesis with Ptn–Ptprz1. Ask what one capture spot could resolve for either pair.",
+    "case": "G",
+    "sources": [
+      "dll",
+      "ptn",
+      "ccmethod"
+    ]
+  },
+  {
+    "id": "B03",
+    "title": "How much active ligand reaches the surface?",
+    "body": "Some signals leave a cell in an inactive form. Local activation, binding to matrix, uptake, competing receptors and clearance can change the concentration a receiver encounters. A high ligand transcript count therefore describes one early step. Even measuring total protein may mix precursor with active ligand.",
+    "task": "Write two different explanations for high TGFB2 RNA and a weak response. Choose an assay that could distinguish the two explanations.",
+    "case": "H",
+    "sources": [
+      "tgfb",
+      "puram",
+      "ccprotocol"
+    ]
+  },
+  {
+    "id": "B04",
+    "title": "Can this receiver respond?",
+    "body": "Subunits can serve different jobs in a receptor complex. A coreceptor can change how efficiently ligand is presented. After binding, receptor state, downstream effectors and feedback affect transcription. A receptor label alone cannot describe the entire assembly or establish that the cell is competent.",
+    "task": "Expand a TGF-β record, identify the required members, then inspect modifiers separately. Compare the resource’s role assignment with structural evidence.",
+    "case": "B",
+    "sources": [
+      "ccdb",
+      "tgfb"
+    ]
+  },
+  {
+    "id": "B05",
+    "title": "What else could explain the response?",
+    "body": "A wound-like environment might independently increase fibroblast ligand RNA and a malignant-cell stress program. The association then persists even if signaling between those groups is weak. The malignant cells themselves are another possible source. Different ligands also share targets.",
+    "task": "Switch the proposed sender. Decide which evidence would distinguish source identity from a common environmental cause.",
+    "case": "H",
+    "sources": [
+      "puram",
+      "nnprotocol",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "R01",
+    "title": "What is an independent observation?",
+    "body": "A barcode belongs to a library, a specimen and a biological source. A participant may contribute multiple tissues. Joining on an abbreviated barcode can combine different people. Preserve full keys for alignment and retain the matching structure when summarizing. A condition describes a specimen, while a cell label describes part of its composition.",
+    "task": "Count paired participants before counting cells. Check why two tissues from one participant still contribute one matched contrast.",
+    "case": "F",
+    "sources": [
+      "sccmeta",
+      "multicase",
+      "replicate"
+    ]
+  },
+  {
+    "id": "R02",
+    "title": "Which expression layer belongs here?",
+    "body": "Raw integer counts support library-size models. Nonnegative normalized expression describes relative RNA for CellChat. The published tumor matrix is already transformed. Seurat assays and SingleCellExperiment typically use genes in rows. AnnData usually uses cells in rows. An integrated embedding is a set of coordinates, and residuals can be negative. Neither supplies molecular abundance.",
+    "task": "Inspect the GEO scale. Convert one value of 1 back to 10 TPM. Explain why subtracting 1 after averaging log values answers a different question.",
+    "case": "A",
+    "sources": [
+      "hnfile",
+      "nncase",
+      "cctutorial"
+    ]
+  },
+  {
+    "id": "R03",
+    "title": "Whose RNA made it into the matrix?",
+    "body": "Low depth can hide transcripts. Ambient RNA can create isolated detections. Doublets can mimic a complete receptor by pooling two cells. Dissociation can induce a stress response or remove fragile populations. Keep ambiguous labels visible and ask how a tighter quality filter would change the cells under study.",
+    "task": "Compare exact Fibroblast labels with the separately prefixed label. Inspect the cells with neither classification flag and keep their status unresolved.",
+    "case": "A",
+    "sources": [
+      "hnfile",
+      "puram",
+      "ccprotocol"
+    ]
+  },
+  {
+    "id": "R04",
+    "title": "What does the resource call an interaction?",
+    "body": "A database entry can represent a gene pair, a multimeric assembly or a ligand with modifiers. Check species, evidence and direction. Ortholog conversion can turn one human gene into several alternatives in mouse. Keep resource-specific identifiers until there is evidence that two records describe the same molecular entity.",
+    "task": "Resolve CXCR7 to ACKR3. Then compare an interaction name with the subunit table before declaring a match across releases.",
+    "case": "B",
+    "sources": [
+      "ackr3",
+      "ccdb",
+      "omni",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "R05",
+    "title": "Do receptor transcripts occur in one cell?",
+    "body": "Two marginal frequencies ignore overlap. If subunit A appears in one half of cells and B in the other half, both group means are positive while the intersection is empty. Even joint RNA detection says nothing about protein localization. Conversely, shallow sequencing can miss a member that is present.",
+    "task": "Calculate the observed receptor intersection and the count expected under independence. Keep the assumption separate from the observed count.",
+    "case": "B",
+    "sources": [
+      "hnfile",
+      "cccode"
+    ]
+  },
+  {
+    "id": "R06",
+    "title": "Why did an interaction disappear?",
+    "body": "Follow the candidate through assay coverage, resource membership, gene screening, interaction screening, scoring, group-size filtering and thresholding. A missing gene, an untested row, a zero estimate, a masked value and a positive value outside a threshold have distinct meanings. Always report the denominator at each step.",
+    "task": "Select CCL19–CCR7 and trace the inflammatory dendritic group across both conditions. Check the group size before reading the permutation field.",
+    "case": "C",
+    "sources": [
+      "ccfilter",
+      "cccode",
+      "skinfit"
+    ]
+  },
+  {
+    "id": "C01",
+    "title": "What goes into a CellChat object?",
+    "body": "Use nonnegative normalized RNA with genes in rows. Match column keys exactly to metadata row names. Keep sample identity as well as the cell labels. The object holds expression, candidate interactions, a three-dimensional interaction array and a separate pathway array. The first two array axes are sender and receiver.",
+    "task": "Find APOE+ FIB on the row axis and LC on the column axis. Reverse them without changing the ligand. Explain the different result.",
+    "case": "C",
+    "sources": [
+      "cctutorial",
+      "skin",
+      "skinfit"
+    ]
+  },
+  {
+    "id": "C02",
+    "title": "Which interactions enter the model?",
+    "body": "The database subset defines a starting collection. Signaling genes must map to measured rows. The local workflow screens overexpressed genes with the stats Wilcoxon branch, then selects interactions. This is a group contrast inside one pooled dataset. The skin example uses secreted signaling, leaving matrix, contact and non-protein categories outside this fit.",
+    "task": "Compare the database size with the screened interaction count. Check why an interaction missing from a screened array cannot be assigned a fitted zero.",
+    "case": "B",
+    "sources": [
+      "ccdb",
+      "cctutorial",
+      "ccfilter"
+    ]
+  },
+  {
+    "id": "C03",
+    "title": "What can a robust average hide?",
+    "body": "The trimean gives the median twice the weight of either quartile. If the third quartile is zero in nonnegative data, the trimean is zero too. A 10% trimmed mean removes the same number of observations from both tails. A positive minority can affect the two estimators very differently.",
+    "task": "Compare TGFB2 with TGFB3 in the broad fibroblast group. Switch to the trimmed mean, then open the matched subset for the actual refit.",
+    "case": "A",
+    "sources": [
+      "hnfile",
+      "cccode"
+    ]
+  },
+  {
+    "id": "C04",
+    "title": "How does a ligand–receptor score work?",
+    "body": "The implementation rescales signaling expression by its maximum. For a complex, it combines required subunit summaries geometrically. A Hill function saturates as the product of ligand and effective receptor grows. Agonists, antagonists, coreceptors and optional group abundance modify the calculation. Spatial workflows add a distance model. The score has no calibrated physical probability scale.",
+    "task": "Use the calculator to isolate the Hill term. In the fitted network switch population weighting on and keep the expression rule fixed.",
+    "case": "C",
+    "sources": [
+      "ccmethod",
+      "cccode",
+      "ccprotocol"
+    ]
+  },
+  {
+    "id": "C05",
+    "title": "What does a permutation value measure?",
+    "body": "The model reassigns group labels and asks how often the simulated score strictly exceeds the observed score. With 100 shuffles, the stored fraction changes in increments of 0.01. A zero for a positive score means no exceedances in that finite run. The filter can also erase a score and leave its previous permutation field. Neither case gives a false discovery rate.",
+    "task": "Inspect positive scores at exactly 0.05. Compare the two package cutoffs, then inspect a row with a zero score and a zero permutation field.",
+    "case": "C",
+    "sources": [
+      "cccode",
+      "skinfit"
+    ]
+  },
+  {
+    "id": "C06",
+    "title": "How do interactions become an edge?",
+    "body": "At fixed direction, each eligible ligand–receptor record has its own score. An aggregate count tallies retained positive records and a weight sums them. A pathway total uses only records from that pathway, with its own threshold rule. Dividing an eligible record by the pathway total gives a within-route share when the denominator is positive.",
+    "task": "Decompose CXCL for APOE+ FIB to LC. Check how the individual CXCL12 score and all-pathway weight move in opposite directions across the two skin objects.",
+    "case": "C",
+    "sources": [
+      "cccode",
+      "skinfit"
+    ]
+  },
+  {
+    "id": "C07",
+    "title": "Who sends, receives or connects groups?",
+    "body": "Outgoing strength sums a row of the retained network. Incoming strength sums a column. A self-edge contributes to each. Centrality depends on the network and the definition. A node with many strong partners may have little control over the paths connecting other nodes. Pattern analysis factorizes shared profiles across pathways and depends on the chosen number of factors.",
+    "task": "Inspect weighted degree and the number of distinct partners. Check whether a loop drives the result. For a pattern study, vary the factor count and compare assignments before naming a module.",
+    "case": "C",
+    "sources": [
+      "ccmethod",
+      "cctutorial"
+    ]
+  },
+  {
+    "id": "C08",
+    "title": "Did signaling change between conditions?",
+    "body": "Align labels, check group support and specify whether cell abundance belongs in the question. A missing group can become an apparent zero after merging networks. Fixed plot scales preserve comparability but cannot create replication. A pooled network can motivate a sample-level question about a particular ligand and receptor.",
+    "task": "Contrast the two stored skin objects. Next, move to the paired skin cancer study and identify its independent unit. Keep the diseases separate.",
+    "case": "F",
+    "sources": [
+      "ccprotocol",
+      "skinfit",
+      "replicate"
+    ]
+  },
+  {
+    "id": "N01",
+    "title": "What is the receiver doing?",
+    "body": "A program is a set of genes chosen to represent a response. Partial epithelial–mesenchymal transition, or p-EMT, describes malignant cells that express some mesenchymal or invasive features while retaining epithelial identity. The example uses the published program. It does not observe every cell changing state through time.",
+    "task": "List two criteria that should be set before examining ligand ranks. Locate the program’s input size, mapped size and missing gene names.",
+    "case": "D",
+    "sources": [
+      "puram",
+      "nnexpr",
+      "nncase"
+    ]
+  },
+  {
+    "id": "N02",
+    "title": "How does a prior link a ligand to genes?",
+    "body": "NicheNet integrates information about ligand binding, intracellular signaling and regulation into a matrix with target genes in rows and ligands in columns. A weight describes regulatory potential based on that prior. A high weight can reflect several possible paths. It gives neither a measured response nor the sign of a particular effect.",
+    "task": "Trace TGFB2 through TGFBR1 and SMAD3 to SERPINE1 in the weighted networks. Treat this as one possible explanation for the prior.",
+    "case": "D",
+    "sources": [
+      "nnmethod",
+      "nnv2"
+    ]
+  },
+  {
+    "id": "N03",
+    "title": "Which ligands are allowed to compete?",
+    "body": "The sender-focused screen asks for a ligand above the fibroblast expression threshold and at least one linked receptor above the malignant-cell threshold. The agnostic screen relaxes only the sender requirement. Because each ligand column is scored independently, a candidate’s rank can change while its score stays fixed.",
+    "task": "Find TGFB1 in the agnostic ranking. Compare its CAF abundance with TGFB2 and describe why the leading candidate changed.",
+    "case": "D",
+    "sources": [
+      "nncase",
+      "nnapp",
+      "nncalc"
+    ]
+  },
+  {
+    "id": "N04",
+    "title": "What is the correct background?",
+    "body": "The negative set comprises eligible background genes outside the program. The positive set contains the mapped program genes. For unique symbols the union is the scoring universe. The literal vignette repeats two background entries after alias mapping. ANXA8L1 is reintroduced once as a positive. RPS17 remains twice among negatives. The resulting 6,287 evaluation rows give a slightly different baseline.",
+    "task": "Compare the literal and unique-symbol denominators. Explain why a gene in the response but outside the expression screen can still enter the helper’s evaluation.",
+    "case": "D",
+    "sources": [
+      "nnsets",
+      "nnscores",
+      "nncase"
+    ]
+  },
+  {
+    "id": "N05",
+    "title": "How is ligand activity calculated?",
+    "body": "Sort receiver genes by regulatory potential. At a cutoff, precision is the fraction of selected genes in the program. Recall is the fraction of the program recovered. The package integrates by trapezoids, then subtracts program prevalence. AUROC measures ordering of positives against negatives. Pearson correlation measures linear association with a binary label.",
+    "task": "Use the curve to find the earliest true hits. Compare the area with the baseline and see why a larger AUROC need not imply a larger corrected AUPR.",
+    "case": "D",
+    "sources": [
+      "nnscores",
+      "nnapp",
+      "nnmethod"
+    ]
+  },
+  {
+    "id": "N06",
+    "title": "Which genes explain a high rank?",
+    "body": "The most heavily weighted program genes provide a way to audit a ligand’s rank. Study the complete ordering, including genes outside the program, when interpreting early recovery. Receptor eligibility comes from an interaction prior. A gene’s observed expression, its prior weight and its position among targets use three different scales.",
+    "task": "Compare SERPINE1 and TGFBI across the four ligands. Ask which measurements would distinguish shared regulation from ligand specificity.",
+    "case": "D",
+    "sources": [
+      "nncase",
+      "nnv2",
+      "nnexpr"
+    ]
+  },
+  {
+    "id": "N07",
+    "title": "How stable is the result?",
+    "body": "Change one assumption at a time. A broader universe adds negatives and changes prevalence. Highly connected genes can favor multiple ligands. Expression-matched random sets test a narrow alternative explanation and depend on the chosen matching rule. Sensitivity across tumors matters even when the pooled score is stable.",
+    "task": "Compare the sender-focused result with the wider background. Then inspect sample support and the reference distribution for randomized programs.",
+    "case": "E",
+    "sources": [
+      "nnmethod",
+      "nnprotocol",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "N08",
+    "title": "Which NicheNet workflow fits a contrast?",
+    "body": "A single-program ranking asks which ligands fit one response. Sender prioritization adds evidence about sources. A differential workflow adds changes in particular conditions. MultiNicheNet uses several samples and combines ligand activity with sample-level expression, specificity and differential evidence. A priority score does not replace uncertainty on a contrast.",
+    "task": "Choose a paired comparison. Separate the ligand’s RNA effect from its receptor’s RNA effect and the composite priority.",
+    "case": "F",
+    "sources": [
+      "nnprotocol",
+      "multi",
+      "multicase"
+    ]
+  },
+  {
+    "id": "D01",
+    "title": "What is replicated?",
+    "body": "A pool of thousands of cells can still represent a single tissue. Treating every cell as an independent person can make effects look more precise than they are. Start with the biological unit, then identify which samples repeat a unit and which observations share technical processing.",
+    "task": "Compare the eight skin sample labels with the paired carcinoma study. In which one does the supplied metadata support a participant block?",
+    "case": "F",
+    "sources": [
+      "skin",
+      "sccmeta",
+      "replicate"
+    ]
+  },
+  {
+    "id": "D02",
+    "title": "How many matched comparisons survive?",
+    "body": "For a sender and a receiver, check both tissues of every participant. Take the smallest of those four counts. If the rule is strictly greater than a cutoff, a group exactly at the cutoff fails. MultiNicheNet has its own sample and expression rules. The broad-label exercise measures joint availability only.",
+    "task": "Move the slider from 5 to 10 cells. Identify the participants lost and explain why changing the cutoff can also change the target population.",
+    "case": "F",
+    "sources": [
+      "scccounts",
+      "sccmeta",
+      "multiexp"
+    ]
+  },
+  {
+    "id": "D03",
+    "title": "Abundance or state?",
+    "body": "A larger group can supply more ligand in aggregate even if its average expression is unchanged. Within a broad epithelial label the mixture of keratinocyte states may also change by tissue. Distinguish a change in composition from a change within a stable subtype. A subtype restricted to one condition lacks a direct match.",
+    "task": "Read the epithelial label breakdown, then compare raw-cell abundance with a library-normalized expression summary for a selected gene.",
+    "case": "F",
+    "sources": [
+      "ji",
+      "sccmeta",
+      "multicase"
+    ]
+  },
+  {
+    "id": "D04",
+    "title": "What does a participant block estimate?",
+    "body": "Sum raw counts within each sample and cell type to form a pseudobulk. Fit a count model accounting for library size and participant. The tumor coefficient compares tissues within participants. A full-rank design and residual degrees of freedom are necessary for estimation. A log2 ratio of one corresponds to a doubling on the modeled scale.",
+    "task": "Compare the coefficient, adjusted evidence and leave-one-participant-out range. Decide whether the sign is consistent and whether that alone settles statistical uncertainty.",
+    "case": "F",
+    "sources": [
+      "multide",
+      "replicate",
+      "multicase"
+    ]
+  },
+  {
+    "id": "D05",
+    "title": "What earns a high MultiNicheNet priority?",
+    "body": "A ligand–receptor pair can score well through its distribution over samples, its differential expression, its specificity and its compatibility with receiver genes. The regular scenario combines scaled criteria. A gene-level adjusted probability and a composite rank describe different quantities. Examine both before prioritizing a follow-up.",
+    "task": "Select a tumor-prioritized row. Inspect its ligand and receptor separately, then look for the same sender and receiver in normal skin.",
+    "case": "F",
+    "sources": [
+      "multi",
+      "multiscore",
+      "multicase"
+    ]
+  },
+  {
+    "id": "D06",
+    "title": "Why can methods disagree?",
+    "body": "A ligand column is a different unit from a ligand–receptor complex in a directed group pair. Match cells and gene identifiers first. Compare coverage, eligibility and then scores on overlapping candidates. Shared expression or prior information makes agreement dependent. There is no common scale on which averaging the two scores would be meaningful.",
+    "task": "Contrast TGFB2 and CXCL12. Find a row that failed the screen and one that was scored zero. Explain what would be lost by merging them.",
+    "case": "E",
+    "sources": [
+      "benchmark",
+      "nncase",
+      "cccode"
+    ]
+  },
+  {
+    "id": "S01",
+    "title": "What does a spot contain?",
+    "body": "A Visium capture spot can collect transcripts from multiple cells. Annotation assigns a useful label, while deconvolution estimates a mixture. Neither supplies a cell boundary. Coordinates and counts must refer to the same spot on the same section. Registration errors can change who appears adjacent.",
+    "task": "Switch between eight broad identities and fourteen finer labels. Check that the point locations remain fixed.",
+    "case": "G",
+    "sources": [
+      "cortex",
+      "spaceranger"
+    ]
+  },
+  {
+    "id": "S02",
+    "title": "Who is a neighbor?",
+    "body": "The staggered Visium grid uses a row and column convention. A displacement of two columns in one row has the same array distance as one column and one row. Exclude self-pairs. A short edge can still cross a tissue barrier. Converting array steps to micrometers requires verified geometry and calibration.",
+    "task": "Compare one pitch with two. Count candidate pairs first and only then require RNA detection at both ends.",
+    "case": "G",
+    "sources": [
+      "spaceranger",
+      "ccsp",
+      "brainfile"
+    ]
+  },
+  {
+    "id": "S03",
+    "title": "What should a spatial null preserve?",
+    "body": "A global shuffle destroys regional structure. The local shuffle here moves each spot’s label and detection profile together inside its own tile. It preserves the number and types of profiles per tile, while breaking exact placement. A range from randomized layouts describes that null model. One section provides no population-level replication.",
+    "task": "Inspect the interval for a selected direction. Ask how changing the tile size or placing a boundary could alter the reference distribution.",
+    "case": "G",
+    "sources": [
+      "brainfile",
+      "ccsp",
+      "commot"
+    ]
+  },
+  {
+    "id": "S04",
+    "title": "Which spatial question fits the assay?",
+    "body": "A neighborhood count summarizes opportunity. Spatial models can incorporate distance or contact masks. COMMOT uses collective transport with competing signals. CellChat’s spatial example and the separate SpatialCellChat workflow have different inputs and conventions. Choose one only after checking resolution, coordinates and local tissue structure.",
+    "task": "Explain why a wide neighborhood may be useful for a diffusible candidate yet weak evidence for Dll1 contact. Verify that every distance stays within one section.",
+    "case": "G",
+    "sources": [
+      "ccsp",
+      "spatialchat",
+      "commot",
+      "dll"
+    ]
+  },
+  {
+    "id": "V01",
+    "title": "Can the proposed cells meet?",
+    "body": "Imagine ligand RNA in one participant and receptor RNA in a second. A pooled group average can connect them even though they could never meet. A shared stressor could also trigger both signals in the same participant. Require plausible co-occurrence before investigating direction.",
+    "task": "Read the matched sample table. Find a tumor with both cell populations and explain why this still leaves spatial opportunity unresolved.",
+    "case": "E",
+    "sources": [
+      "nnexpr",
+      "puram",
+      "replicate"
+    ]
+  },
+  {
+    "id": "V02",
+    "title": "Which conclusions survive a change of assumptions?",
+    "body": "Change the group average, expression threshold, prior or sample eligibility one at a time. Test plausible label errors and omit one participant at a time. A stable top candidate may share targets with a close alternative. Stability under one perturbation leaves other sources of uncertainty open.",
+    "task": "Compare the trimean with a trimmed mean, then keep the summary fixed and change only abundance weighting. Return to NicheNet to test a different background.",
+    "case": "E",
+    "sources": [
+      "cccode",
+      "nnscores",
+      "benchmark"
+    ]
+  },
+  {
+    "id": "V03",
+    "title": "Which evidence would be independent?",
+    "body": "Protein localization addresses availability at an anatomical site. Receptor occupancy or a proximal pathway readout addresses engagement. A ligand-specific perturbation with a suitable control addresses dependence in that context. Assigning the endogenous sender requires evidence resolving the source as well as the molecule.",
+    "task": "Choose the evidence needed to move from pathway responsiveness to a particular endogenous ligand and source. Flag observations that reuse the same RNA assay.",
+    "case": "H",
+    "sources": [
+      "puramfig",
+      "tgfb",
+      "nnprotocol"
+    ]
+  },
+  {
+    "id": "V04",
+    "title": "Which TGF-β did the experiment test?",
+    "body": "TGFB2 and TGFB3 encode different ligands. TGFBI encodes a response-associated extracellular protein. In the illustrated SCC9 experiment, exposure to TGF-β3 increased the partial EMT score, while pathway inhibition reduced it relative to vehicle. The cell-line context and isoform limit the conclusion.",
+    "task": "Match each gene name to its role. Challenge a claim that the experiment establishes secretion of TGF-β2 by fibroblasts in human tumors.",
+    "case": "H",
+    "sources": [
+      "puram",
+      "puramfig",
+      "nncase"
+    ]
+  },
+  {
+    "id": "V05",
+    "title": "How should a result be written?",
+    "body": "Start with the population, measurement and unit. Specify the comparison, eligibility, resource and numerical endpoint. Name one competing explanation and identify a measurement capable of distinguishing it. Keep observations, model predictions and evidence from other experimental systems in distinct sentences.",
+    "task": "Build an evidence statement. Check whether each clause points to its own study, assay and denominator. Replace a causal verb if the evidence only supports a candidate.",
+    "case": "H",
+    "sources": [
+      "puramfig",
+      "ccprotocol",
+      "nnprotocol",
+      "replicate"
+    ]
+  }
+]

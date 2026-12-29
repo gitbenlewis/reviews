@@ -104,6 +104,10 @@ Reconstruct two mirror-image principal component plots, test a classifier and ch
 
 Find the hidden answer in a bike forecast, refit a regression line and test how well models travel to new people and future dates.
 
+### [Single-cell communication analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/)
+
+Trace a fibroblast signal from a ligand to a tumor cell’s response. Compare CellChat and NicheNet, check paired samples and explore spatial evidence.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

@@ -1,0 +1,381 @@
+{
+  "cases": [
+    {
+      "key": "A",
+      "slug": "signal",
+      "label": "Expression",
+      "title": "Who could send a signal?",
+      "desc": "Count ligand transcripts and find the receivers with both receptor genes.",
+      "study": "Human · Head and neck cancer",
+      "cohort": "GSE103322",
+      "kind": "RNA observations",
+      "sources": [
+        "hnfile",
+        "puram",
+        "nncase"
+      ]
+    },
+    {
+      "key": "B",
+      "slug": "receptors",
+      "label": "Receptors",
+      "title": "What makes one receptor?",
+      "desc": "Open a curated record and inspect each required subunit and modifier.",
+      "study": "Human · Interaction prior",
+      "cohort": "CellChatDB · 75253cd",
+      "kind": "Curated hypotheses",
+      "sources": [
+        "ccdb",
+        "cccode",
+        "ackr3",
+        "tgfb"
+      ]
+    },
+    {
+      "key": "C",
+      "slug": "cellchat",
+      "label": "CellChat",
+      "title": "What does a network edge mean?",
+      "desc": "Rebuild a skin pathway from individual interactions and test a filter.",
+      "study": "Human · Atopic dermatitis",
+      "cohort": "CellChat · skin",
+      "kind": "Saved results and local refits",
+      "sources": [
+        "ccmethod",
+        "skin",
+        "skinfit",
+        "ccprotocol",
+        "cccode",
+        "ccfilter",
+        "cctutorial"
+      ]
+    },
+    {
+      "key": "D",
+      "slug": "nichenet",
+      "label": "NicheNet",
+      "title": "Which ligands fit the response?",
+      "desc": "Rank ligands against a partial EMT program and inspect the genes behind the rank.",
+      "study": "Human · Head and neck cancer",
+      "cohort": "NicheNet v2",
+      "kind": "Published example and local refits",
+      "sources": [
+        "nncase",
+        "nnexpr",
+        "nnv2",
+        "nnsets",
+        "nnscores",
+        "nnmethod",
+        "nnprotocol"
+      ]
+    },
+    {
+      "key": "E",
+      "slug": "compare",
+      "label": "Matched cells",
+      "title": "Why do the methods disagree?",
+      "desc": "Hold the cells fixed and follow one ligand across two distinct questions.",
+      "study": "Human · Head and neck cancer",
+      "cohort": "10 tumor labels",
+      "kind": "Matched refits",
+      "sources": [
+        "nnexpr",
+        "nncase",
+        "ccdb",
+        "cccode",
+        "nnv2",
+        "benchmark"
+      ]
+    },
+    {
+      "key": "F",
+      "slug": "paired",
+      "label": "Paired samples",
+      "title": "Which comparisons are supported?",
+      "desc": "Check tissue pairs, inspect expression effects and follow MultiNicheNet.",
+      "study": "Human · Cutaneous carcinoma",
+      "cohort": "GSE144236",
+      "kind": "Paired analysis",
+      "sources": [
+        "ji",
+        "sccmeta",
+        "scccounts",
+        "replicate",
+        "multicase",
+        "multidata",
+        "multide",
+        "multiexp",
+        "multiscore",
+        "multiact"
+      ]
+    },
+    {
+      "key": "G",
+      "slug": "spatial",
+      "label": "Spatial evidence",
+      "title": "Could the cells meet?",
+      "desc": "Explore the measured spot grid and compare neighborhoods under a local shuffle.",
+      "study": "Mouse · Anterior cortex",
+      "cohort": "Visium · one section",
+      "kind": "Spatial summaries",
+      "sources": [
+        "cortex",
+        "brainfile",
+        "spaceranger",
+        "ccsp",
+        "ptn",
+        "fractalkine",
+        "dll"
+      ]
+    },
+    {
+      "key": "H",
+      "slug": "validation",
+      "label": "Validation",
+      "title": "What does the experiment establish?",
+      "desc": "Choose the strongest claim the evidence supports and identify the missing measurement.",
+      "study": "Human · Tumors and SCC9",
+      "cohort": "Puram et al. · Figure 4",
+      "kind": "Experimental evidence",
+      "sources": [
+        "puram",
+        "puramfig",
+        "nncase",
+        "tgfb"
+      ]
+    }
+  ],
+  "glossary": [
+    [
+      "ACKR3",
+      "Atypical chemokine receptor 3, also called CXCR7. Its alternative name matters when joining gene tables."
+    ],
+    [
+      "Alias",
+      "A different name for a gene. Several input names can map to one symbol."
+    ],
+    [
+      "Autocrine",
+      "A signal acting back on its source. A group-level loop can also connect two cells of one type."
+    ],
+    [
+      "AUPR",
+      "Area under the precision–recall curve. Corrected AUPR subtracts the positive fraction from the area."
+    ],
+    [
+      "AUROC",
+      "Area under the receiver operating characteristic curve. It describes how well a score orders positives above negatives."
+    ],
+    [
+      "CAF",
+      "Cancer-associated fibroblast. The tutorial provides a subtype annotation within the broader fibroblast collection."
+    ],
+    [
+      "CellChat",
+      "An R package that estimates directed, group-level interaction scores using RNA and curated interaction definitions."
+    ],
+    [
+      "Cofactor",
+      "A molecule that can modify a modeled interaction. Modifiers and required receptor members have different roles."
+    ],
+    [
+      "Contact signaling",
+      "A route requiring membrane proximity, also called juxtacrine signaling."
+    ],
+    [
+      "ECM",
+      "Extracellular matrix. This material outside cells can bind signals and interact with receptors."
+    ],
+    [
+      "FDR",
+      "False discovery rate. The expected fraction of false findings among discoveries under the specified testing procedure."
+    ],
+    [
+      "HNSCC",
+      "Head and neck squamous cell carcinoma."
+    ],
+    [
+      "Juxtacrine",
+      "Communication through direct cellular contact."
+    ],
+    [
+      "Ligand",
+      "A molecule capable of binding a receptor. Ligand RNA measures expression of its gene."
+    ],
+    [
+      "MultiNicheNet",
+      "A framework that prioritizes ligand–receptor hypotheses across replicated conditions using sample-level information."
+    ],
+    [
+      "NicheNet",
+      "A method for scoring how well a ligand’s predicted targets explain a receiver gene program."
+    ],
+    [
+      "p-EMT",
+      "Partial epithelial–mesenchymal transition. A cell state with some invasive or mesenchymal features and retained epithelial features."
+    ],
+    [
+      "Paracrine",
+      "A signal acting locally on nearby cells."
+    ],
+    [
+      "Permutation",
+      "A reassignment used to construct a reference distribution under a stated null hypothesis."
+    ],
+    [
+      "Pitch",
+      "Distance between neighboring array centers. One pitch is a relative distance here."
+    ],
+    [
+      "Pseudobulk",
+      "A sum of counts over cells sharing a sample and label. Biological replication is retained at the sample level."
+    ],
+    [
+      "Receptor",
+      "A molecule or complex that recognizes a signal. An active surface protein requires more evidence than its transcript."
+    ],
+    [
+      "Regulatory potential",
+      "A prior-network weight linking a ligand to a downstream gene. It need not be a direct interaction or a signed effect."
+    ],
+    [
+      "TPM",
+      "Transcripts per million. This unit normalizes transcript abundance within a sample or cell."
+    ],
+    [
+      "Trimean",
+      "A robust center calculated as (first quartile + twice the median + third quartile) divided by four."
+    ],
+    [
+      "Visium",
+      "A spatial assay that captures RNA at positions on a tissue section. Multiple cells can contribute to one spot."
+    ]
+  ],
+  "paths": {
+    "B": "Biology of a signal",
+    "R": "Expression and candidate interactions",
+    "C": "CellChat",
+    "N": "NicheNet",
+    "D": "Samples and conditions",
+    "S": "Tissue geometry",
+    "V": "Validation and interpretation"
+  },
+  "methods": [
+    {
+      "name": "CellChat",
+      "q": "Which groups could signal?",
+      "input": "Nonnegative normalized RNA, a species-matched database, labels and aligned metadata.",
+      "output": "Directed scores, pathway summaries and network roles.",
+      "stop": "Recheck rare groups, expression summaries and database coverage. A sparse group can be filtered.",
+      "case": "C",
+      "sources": [
+        "ccmethod",
+        "ccprotocol"
+      ]
+    },
+    {
+      "name": "NicheNet",
+      "q": "Which ligands could explain this program?",
+      "input": "Receiver response genes, eligible background, compatible ligand–target prior and receptor evidence. Optionally define senders.",
+      "output": "One activity ranking per program and background, plus prior-weighted target links.",
+      "stop": "Stop if the background or response cannot be reconstructed. Verify the axes and identifier mapping.",
+      "case": "D",
+      "sources": [
+        "nnmethod",
+        "nnprotocol",
+        "nnpy"
+      ]
+    },
+    {
+      "name": "MultiNicheNet",
+      "q": "What differs across conditions?",
+      "input": "Raw counts, independent samples, labels, condition, participant or covariate terms and suitable priors.",
+      "output": "Sample-level evidence and ranked differential interaction hypotheses.",
+      "stop": "Check design rank, residual degrees of freedom and support for each cell type. One sample per group cannot estimate biological variation.",
+      "case": "F",
+      "sources": [
+        "multi",
+        "multicase"
+      ]
+    },
+    {
+      "name": "CellPhoneDB v5",
+      "q": "Are multisubunit partners expressed?",
+      "input": "Human-compatible gene names, expression and cell groups. Some workflows also use a gene list, microenvironments or transcription factor information.",
+      "output": "Pairs and complexes with method-specific expression or statistical filters.",
+      "stop": "Read complex composition and distinguish expression screens from permutation enrichment.",
+      "case": "B",
+      "sources": [
+        "cpdb"
+      ]
+    },
+    {
+      "name": "LIANA+",
+      "q": "Do methods or resources agree?",
+      "input": "Annotated expression and a declared common resource or comparison set.",
+      "output": "Individual method scores and consensus rankings.",
+      "stop": "Check which methods could test each row. Shared priors can produce correlated errors.",
+      "case": "E",
+      "sources": [
+        "liana",
+        "benchmark"
+      ]
+    },
+    {
+      "name": "OmniPath",
+      "q": "Where did this association come from?",
+      "input": "Gene identifiers, species, direction and source filters.",
+      "output": "Curated interaction records, references and resource provenance.",
+      "stop": "Keep complex membership and deduplicate repeated references before counting supporting evidence.",
+      "case": "B",
+      "sources": [
+        "omni"
+      ]
+    },
+    {
+      "name": "Tensor-cell2cell",
+      "q": "Which patterns recur across contexts?",
+      "input": "Comparable interaction summaries over multiple samples, directions and ligand–receptor pairs.",
+      "output": "Factors describing recurring combinations of contexts, senders, receivers and interactions.",
+      "stop": "Inspect missingness, factor number and stability. A factor label is an interpretation.",
+      "case": "F",
+      "sources": [
+        "tensor"
+      ]
+    },
+    {
+      "name": "CellChat spatial",
+      "q": "Where is a route plausible?",
+      "input": "Aligned expression, cell or spot annotations, section coordinates and appropriate scale factors.",
+      "output": "Group networks conditioned on neighborhood and distance assumptions.",
+      "stop": "Reconcile coordinate units and separate sections. An array pitch alone gives no calibrated micrometer radius.",
+      "case": "G",
+      "sources": [
+        "ccsp",
+        "spaceranger"
+      ]
+    },
+    {
+      "name": "SpatialCellChat",
+      "q": "How should spatial resolution enter a model?",
+      "input": "A spatially resolved assay and metadata appropriate to this separate workflow.",
+      "output": "Spatially constrained communication hypotheses.",
+      "stop": "Check package version, resolution and distance or contact settings independently of older CellChat tutorials.",
+      "case": "G",
+      "sources": [
+        "spatialchat"
+      ]
+    },
+    {
+      "name": "COMMOT",
+      "q": "How might competing signals spread?",
+      "input": "Spatial RNA, coordinates, selected interaction resources and a distance constraint.",
+      "output": "Transport-based communication summaries under a competition model.",
+      "stop": "Inspect distance, tissue boundaries and spot mixtures. A transport estimate cannot establish molecular flux.",
+      "case": "G",
+      "sources": [
+        "commot"
+      ]
+    }
+  ]
+}
