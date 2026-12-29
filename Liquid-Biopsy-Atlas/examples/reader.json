@@ -1,0 +1,46 @@
+{
+  "key": "mrd",
+  "python": "solve.py",
+  "r": "solve.R",
+  "selectOriginal": true,
+  "pythonNote": "Python calculates this fictional example using its standard library and the supplied CSVs.",
+  "rNote": "Base R recalculates this fictional example independently from the CSVs.",
+  "units": [
+    [
+      "1",
+      "Count templates",
+      "count_templates",
+      "At 1,000 independent templates and a fictional fraction of 0.001, the chance of no targets is 36.77%. The chance of at least one is 63.23% and of at least two is 26.42%."
+    ],
+    [
+      "2",
+      "Repeat a read",
+      "repeated_reads",
+      "In the fictional model, 1,000, 5,000 and 20,000 reads from the same 1,000 templates each give a 36.77% chance of sampling no target."
+    ],
+    [
+      "4",
+      "Walk the timeline",
+      "first_signal",
+      "The fictional P01 record has no day 90 collection. Detection on day 150 precedes imaging on day 210 by 60 days. Moving detection to day 90 increases the interval to 120 days."
+    ],
+    [
+      "5",
+      "Rebuild predictive values",
+      "predictive_table",
+      "The fictional positive predictive value is 64% at 10% recurrence and 13.91% at 1%. With 25 outcomes unknown among 875 negatives, negative predictive value lies between 94.86% and 97.71%."
+    ],
+    [
+      "6",
+      "Choose the landmark",
+      "landmark_counts",
+      "Among eight fictional people, day 30 has eight eligible and seven evaluable. At day 150 five are eligible and four are evaluable. Two and one, respectively, have detected signals."
+    ],
+    [
+      "8",
+      "Who was randomized?",
+      "participant_flow",
+      "Both fictional designs start with 100 people. The strategy assigns all 100. The selected design assigns 20 of 24 detected participants, leaving 80 of the original 100 outside randomization."
+    ]
+  ]
+}

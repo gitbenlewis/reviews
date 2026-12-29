@@ -1,0 +1,85 @@
+{
+  "scope": "Fictional teaching inputs. Independent of the published studies and of the eight example timelines.",
+  "populations": [
+    {
+      "id": "base",
+      "label": "10% recurrence",
+      "total": 1000,
+      "tp": 80,
+      "fn": 20,
+      "fp": 45,
+      "tn": 855,
+      "unknownPositive": 0,
+      "unknownNegative": 0
+    },
+    {
+      "id": "low",
+      "label": "1% recurrence",
+      "total": 10000,
+      "tp": 80,
+      "fn": 20,
+      "fp": 495,
+      "tn": 9405,
+      "unknownPositive": 0,
+      "unknownNegative": 0
+    },
+    {
+      "id": "partial",
+      "label": "Incomplete follow-up",
+      "total": 1000,
+      "tp": 80,
+      "fn": 20,
+      "fp": 45,
+      "tn": 830,
+      "unknownPositive": 0,
+      "unknownNegative": 25
+    }
+  ],
+  "origins": [
+    {
+      "id": "tumor",
+      "title": "Tumor match",
+      "tumor": "Same signal",
+      "blood": "Not seen",
+      "meaning": "A tumor contribution is plausible.",
+      "reason": "The sampled tumor shares the plasma signal. Failure to see it in a blood-cell comparison does not exclude a smaller clone, a different source or an error."
+    },
+    {
+      "id": "blood",
+      "title": "Blood-cell match",
+      "tumor": "Not seen",
+      "blood": "Same signal",
+      "meaning": "A blood-cell clone is a plausible source.",
+      "reason": "Some blood cells share acquired changes as they expand. A matched signal can reflect that clone. Tumor sampling may still miss a region or subclone."
+    },
+    {
+      "id": "both",
+      "title": "Both match",
+      "tumor": "Same signal",
+      "blood": "Same signal",
+      "meaning": "Attribution remains unresolved.",
+      "reason": "Both comparison specimens contain the signal. Co-occurrence alone cannot distinguish a shared inherited variant, mixed specimens or independent changes. No germline conclusion follows."
+    },
+    {
+      "id": "none",
+      "title": "No comparison",
+      "tumor": "Unavailable",
+      "blood": "Unavailable",
+      "meaning": "The source is unknown.",
+      "reason": "Missing comparison specimens supply no evidence for or against either origin. A plasma-only finding cannot establish cancer, clonal hematopoiesis or inheritance on its own."
+    }
+  ],
+  "exampleLabs": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8
+  ],
+  "quick": [
+    1,
+    4,
+    8
+  ]
+}

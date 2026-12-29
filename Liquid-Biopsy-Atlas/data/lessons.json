@@ -1,0 +1,588 @@
+[
+  {
+    "id": 1,
+    "unit": 1,
+    "title": "The many meanings of liquid biopsy",
+    "prompt": "Two reports both say “liquid biopsy.” Can they answer the same question?",
+    "idea": "A liquid biopsy looks for biological information in a fluid. One test might count intact circulating tumor cells. Another might look for DNA fragments in plasma, the liquid part of blood. The words on the cover identify neither the material measured nor the intended use.",
+    "example": "Imagine three requests for a blood test. One seeks a signal of an undiagnosed cancer. One looks for a variant in a known cancer. The third asks whether a signal remains after surgery. Even an identical laboratory readout would meet a different prior probability and a different reference in each setting.",
+    "method": "Write a four-part label before looking at performance. Name the population, the specimen, the analyte and the decision under study. For the opening case these are a fictional postsurgical population, plasma, tumor-derived DNA and a question about subsequent surveillance.",
+    "check": "Which detail makes two liquid biopsy reports more comparable?",
+    "options": [
+      "Both used a blood collection tube.",
+      "The same material, clinical setting and intended use."
+    ],
+    "answer": 1,
+    "why": "A shared collection medium leaves the biological target and purpose unresolved. Even after they match, compare the sampling times and reference outcomes.",
+    "refs": [
+      "nci-biopsy",
+      "nci-ctdna",
+      "fda-guidance"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 2,
+    "unit": 1,
+    "title": "Cell-free DNA and the tumor fraction",
+    "prompt": "Does finding DNA in plasma establish residual cancer?",
+    "idea": "Cell-free DNA (cfDNA) consists of fragments outside intact cells. Circulating tumor DNA (ctDNA) is the part that comes from a tumor. Other tissues, including blood-forming cells, can contribute to the same pool. The amount of all cfDNA and the proportion attributed to tumor are different quantities.",
+    "example": "In a fictional pool, suppose two fragments are tumor-derived out of 100. Now add 100 background fragments. There are still two tumor-derived fragments, but their fraction falls from 2% to 1%. A fraction can change because its denominator changed.",
+    "method": "Keep the unobserved origin separate from the feature used to infer it. A variant allele fraction counts particular allele observations at a locus. Copy number, the distribution of that variant across tumor cells and other sources of the variant can all separate it from the overall tumor fraction.",
+    "check": "The fraction halves after the total fragment count doubles. What can you conclude?",
+    "options": [
+      "The ratio changed. Tumor contribution could have stayed constant.",
+      "The number of tumor cells must have halved."
+    ],
+    "answer": 0,
+    "why": "A ratio alone leaves its numerator and denominator underdetermined. The example holds the tumor contribution fixed.",
+    "refs": [
+      "nci-ctdna",
+      "origin"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 3,
+    "unit": 1,
+    "title": "Shedding and competing sources",
+    "prompt": "Why might a real tumor contribute little signal to one draw?",
+    "idea": "The route from a lesion to an observed signal has several steps. Material must reach the circulation, be present at collection and survive the measurement process. The prominence of a circulating signal can vary by disease burden, site and timing. A negative observation does not identify which step limited detection.",
+    "example": "The COSMOS colorectal study reported differences in longitudinal detection across recurrence sites. Separately, Razavi and colleagues compared plasma variants with tumor and white-cell observations in advanced cancers. Some signals were compatible with blood-cell origins. These address different directions of misclassification.",
+    "method": "Clonal hematopoiesis is expansion of a blood-cell lineage carrying an acquired change. A blood-cell match can support this alternative source. A negative comparison can miss small populations, and one tumor sample need not capture every lesion. Keep conflicting evidence unresolved.",
+    "check": "What does a plasma signal also seen in blood cells establish?",
+    "options": [
+      "The plasma result proves tumor recurrence.",
+      "A blood-cell source is plausible and needs consideration."
+    ],
+    "answer": 1,
+    "why": "The marker can be real while the source remains uncertain. A blood-cell match alone also cannot establish inheritance.",
+    "refs": [
+      "origin",
+      "cosmos"
+    ]
+  },
+  {
+    "id": 4,
+    "unit": 1,
+    "title": "A sample has a clock",
+    "prompt": "Are a postoperative sample and a sample at the end of therapy interchangeable?",
+    "idea": "Measurable residual disease (MRD) describes disease detectable by a specified method at levels that may escape routine assessment. Some reports use “minimal” or “molecular.” Always ask whether the report concerns plasma DNA, a cellular blood measurement, marrow or another compartment.",
+    "example": "In the stage II DYNAMIC study, the guided strategy used plasma at weeks 4 and 7 after surgery. A specimen collected after completion of adjuvant therapy addresses a later state. Between those landmarks treatment, recovery and eligibility can all change.",
+    "method": "Save the planned visit and the actual collection date separately. State the time origin and whether the person was observable and free of the outcome then. A day without a collection carries no measured biomarker value.",
+    "check": "Which date determines the timing of a measured signal?",
+    "options": [
+      "The actual collection date relative to the stated time origin.",
+      "The scheduled visit date, including missed visits."
+    ],
+    "answer": 0,
+    "why": "A scheduled date describes the design. A collection date locates the measurement. The distinction matters when a draw is late or absent.",
+    "refs": [
+      "nci-mrd",
+      "dynamic2-2022",
+      "eln"
+    ]
+  },
+  {
+    "id": 5,
+    "unit": 2,
+    "title": "Tumor-informed and tissue-free approaches",
+    "prompt": "What additional information is needed before a result can exist?",
+    "idea": "A tumor-informed test first defines features using a person’s tumor material. A fixed panel instead examines a prespecified set of features. A tissue-free approach can include a fixed panel, a broader classifier or both. Whether a tissue sample is needed and which signal is measured are separate design choices.",
+    "example": "DYNAMIC used tumor-informed measurements. A different colorectal study, COSMOS-CRC-01, evaluated an epigenomic classifier without a prior tumor profile. A person without adequate tissue might be excluded before a tumor-informed blood assessment. A plasma-only analysis can still fail quality checks.",
+    "method": "Begin at enrollment. Count tissue availability, successful profile creation when needed, collected blood specimens and valid calls separately. Compare performance in similar eligible populations with equivalent reference follow-up. Removing early failures from only one test can distort a comparison.",
+    "check": "Is every person with a plasma specimen guaranteed a tumor-informed result?",
+    "options": [
+      "Yes, because the blood sample has already been collected.",
+      "No. A usable tumor profile and a valid plasma result are separate requirements."
+    ],
+    "answer": 1,
+    "why": "The tissue-dependent step changes who can be evaluated. The blood sample alone gives no information about whether this step succeeded.",
+    "refs": [
+      "dynamic2-2022",
+      "cosmos",
+      "imvigor-fda"
+    ]
+  },
+  {
+    "id": 6,
+    "unit": 2,
+    "title": "Sequence and epigenomic evidence",
+    "prompt": "Does a positive call always mean one named DNA variant was found?",
+    "idea": "Some results reflect sequence changes at selected sites. Others integrate features such as methylation, a chemical marking of DNA. A classifier may combine weak contributions over many regions into a single call. The meaning of a score depends on how it was defined and validated.",
+    "example": "In COSMOS, an epigenomic classifier summarized postoperative plasma signals. The final status did not tell the reader which individual cell supplied a fragment. The published study assessed recurrence association, a different question from locating the source of every observed signal.",
+    "method": "Record what is observable to the reader. Is the output a category, a calibrated quantity or a continuous score? A classifier score of 0.8 need not mean 80% recurrence risk. That interpretation requires a specified outcome, horizon and calibration evidence.",
+    "check": "What would support reading a score as an event probability?",
+    "options": [
+      "The fact that the number lies between zero and one.",
+      "Calibration against that outcome in an appropriate population and time window."
+    ],
+    "answer": 1,
+    "why": "A bounded scale may rank observations without estimating their absolute risks. Calibration compares forecasts with observed outcomes.",
+    "refs": [
+      "cosmos",
+      "fda-guidance"
+    ]
+  },
+  {
+    "id": 7,
+    "unit": 2,
+    "title": "Independent templates and repeated reads",
+    "prompt": "Can more observations of the same fragment fix its absence?",
+    "idea": "A template is an original molecule in this teaching model. A read is an observation of a fragment. Repeating the observation can change measurement confidence, but it cannot place another independent molecule in the original sample.",
+    "example": "In the fictional model, 1,000 independent templates with a target probability of 0.001 give an expected count of one. The chance of seeing no target at all is about 36.77%. Reporting 20,000 reads of those same 1,000 templates does not change that sampling probability.",
+    "method": "Let X follow a binomial distribution with N independent trials and the same probability p. P(X = 0) = (1 − p)ᴺ. For N greater than zero, P(X = 1) = Np(1 − p)ᴺ⁻¹. Subtract both from one for P(X ≥ 2). The exercise assumes perfect observation. Assay recovery, errors and validation belong to a different layer.",
+    "check": "Which action changes the number of chances in this ideal model?",
+    "options": [
+      "Drawing more independent templates at fixed p.",
+      "Reading each of the same templates twenty times."
+    ],
+    "answer": 0,
+    "why": "Repeated reads are linked through their original template. Treating them as independent would inflate N and understate the chance of a sampling miss.",
+    "refs": [
+      "limits",
+      "imvigor-fda"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 8,
+    "unit": 2,
+    "title": "Blank, detection and quantification",
+    "prompt": "Can a signal be detected without a trustworthy numerical amount?",
+    "idea": "The limit of blank describes the upper background expected from blanks under a stated rule. A limit of detection describes a low level detectable with specified error properties. A limit of quantification adds a requirement for numerical performance such as acceptable bias and precision.",
+    "example": "The FDA device evidence for Signatera CDx separates background studies from detection studies. The plasma background comparison on page 14 reports 309 assessments across 103 sets and three pooled samples. A blank-study count is neither a count of people followed for recurrence nor a guarantee of perfect clinical specificity.",
+    "method": "Keep a reported category such as detected below the quantifiable range if the assay supports it. Avoid substituting a zero or a reliable amount. Validate claims against that assay version, matrix and study design. A binary assay need not report a numerical amount at all.",
+    "check": "Can “detected below quantification” be entered as a measured zero?",
+    "options": [
+      "Yes. Any unquantifiable amount is zero.",
+      "No. Evidence of detection and evidence about quantity differ."
+    ],
+    "answer": 1,
+    "why": "Zero would impose an amount the observation does not support. An absent specimen and an invalid result are separate states again.",
+    "refs": [
+      "limits",
+      "imvigor-fda"
+    ]
+  },
+  {
+    "id": 9,
+    "unit": 3,
+    "title": "A result needs an observation",
+    "prompt": "A visit has no numeric value. Is the result negative?",
+    "idea": "A missing collection, an unsuccessful measurement and a valid undetected result all leave a plot without a positive number. They encode different evidence. Only the valid test directly informs whether the assay found a signal in the material it examined.",
+    "example": "In the fictional records, P01 missed the day 90 collection. P04 had a failed test at day 30. P02 had an evaluable undetected result at that same visit. All three could disappear from a plot that shows only positive points.",
+    "method": "Preserve the scheduled date, actual collection date, result category, evaluability and reason for missingness. Count people with no valid call in the flow through the study. Never code an unsuccessful test as evidence of absence.",
+    "check": "Which visit supports saying that a target was sought and was undetected?",
+    "options": [
+      "P02’s valid day 30 measurement.",
+      "P04’s unsuccessful day 30 assessment."
+    ],
+    "answer": 0,
+    "why": "P04 has a failed assessment. P02 has a measured category that supports a narrower claim about that specimen.",
+    "refs": [
+      "fda-guidance",
+      "cosmos"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 10,
+    "unit": 3,
+    "title": "What is the reference?",
+    "prompt": "If the reported sensitivity is 80%, sensitivity for what?",
+    "idea": "Analytical performance asks whether a defined signal is found when present under specified conditions. Clinical sensitivity for recurrence asks what fraction of people who experience a defined event by a stated horizon had a positive test. Specificity reverses the focus to people without that event.",
+    "example": "In the fictional one-year group, 100 of 1,000 people recur. Eighty of the 100 test positive. Of 900 without recurrence, 855 test negative. This yields 80% sensitivity and 95% specificity for this outcome, reference process and complete follow-up.",
+    "method": "Write the two conditioning sets. Sensitivity = TP / (TP + FN). Specificity = TN / (TN + FP). Here T and F mean agreement or disagreement with the one-year endpoint. A positive in someone without a recorded one-year event need not be an analytical error.",
+    "check": "What is the denominator for clinical sensitivity here?",
+    "options": [
+      "The 100 people with the reference event.",
+      "The 125 people with a positive test."
+    ],
+    "answer": 0,
+    "why": "Conditioning on the event asks who tested positive among those with the event. Conditioning on the test gives a predictive value.",
+    "refs": [
+      "limits",
+      "fda-guidance",
+      "competing"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 11,
+    "unit": 3,
+    "title": "Predictive values and baseline risk",
+    "prompt": "Why can the same sensitivity and specificity give a different answer to a reader?",
+    "idea": "Positive predictive value (PPV) asks how many people with a positive result had the event. Negative predictive value (NPV) asks how many with a negative result remained event-free over the stated horizon. Both depend on the population in which the test is used.",
+    "example": "In the fictional 10% group, PPV is 80/125 or 64%. NPV is 855/875 or 97.71%. In the 1% group the same 100 events occur among 10,000 people. With 495 false positives, PPV becomes 80/575 or 13.91%.",
+    "method": "For event probability r, sensitivity s and specificity c, PPV = sr / [sr + (1 − c)(1 − r)]. This demonstration fixes s and c to isolate the effect of r. Changes in case mix or testing can also alter those conditional properties in real studies.",
+    "check": "What changed when the fictional event rate fell to 1%?",
+    "options": [
+      "There were more people without an event who could test positive.",
+      "The sensitivity must have fallen."
+    ],
+    "answer": 0,
+    "why": "The event count and the detected event count remained fixed. Even 5% of the much larger event-free group adds 495 positive results.",
+    "refs": [
+      "competing",
+      "censor"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 12,
+    "unit": 3,
+    "title": "When follow-up is incomplete",
+    "prompt": "Can a two-by-two table use everyone who has no recorded recurrence?",
+    "idea": "A reliable reference requires a stated definition and enough follow-up. More frequent imaging after a positive test can change which events are observed. Enrolling mostly people with advanced disease can also change performance when the intended population has low disease burden. These are different problems.",
+    "example": "Suppose 25 of the 875 negative tests now have unknown one-year outcomes. There are 830 known event-free outcomes and 20 known recurrences. The NPV among everyone with a negative result could lie between 830/875 and 855/875. The unobserved outcomes prevent a single fully ascertained value.",
+    "method": "The two extremes put every unresolved negative first in the event group, then in the event-free group. These bounds describe possible binary outcomes. They give no sampling confidence level. A complete-case value answers a narrower question. More formal time-dependent estimates require explicit assumptions about censoring.",
+    "check": "What does 830/850 describe in this example?",
+    "options": [
+      "NPV in every person with a negative test.",
+      "The event-free fraction among negative tests with known one-year outcomes."
+    ],
+    "answer": 1,
+    "why": "Twenty-five outcomes remain unknown. If the chance of missingness relates to recurrence, the observed subset can misrepresent the larger group.",
+    "refs": [
+      "censor",
+      "competing"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 13,
+    "unit": 4,
+    "title": "Landmark and serial questions",
+    "prompt": "Can the final surveillance history classify someone at surgery?",
+    "idea": "A landmark analysis sets a time when eligibility and predictors are assessed, then counts outcomes after that time. A serial analysis updates information as new results arrive. Defining someone as ever positive over the next year uses information that was unavailable on the day of surgery.",
+    "example": "All eight fictional people are under observation and event-free at day 30. By day 150, one recurrence, one loss to follow-up and one competing death leave five eligible. Requiring a valid result leaves four in that analysis. These are different starting groups.",
+    "method": "Use only information available by the landmark. A classification that requires surviving or remaining under observation until a later event can introduce guarantee-time bias. A properly defined time-varying analysis is another option. Its comparison and risk sets must be stated.",
+    "check": "Who can enter the day 150 recurrence-free landmark?",
+    "options": [
+      "Everyone originally observed, even after recurrence.",
+      "People still followed and free of the defining events at day 150."
+    ],
+    "answer": 1,
+    "why": "An earlier recurrence changes eligibility. Loss of observation and death are separate reasons that someone may leave the later risk set.",
+    "refs": [
+      "guarantee",
+      "censor"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 14,
+    "unit": 4,
+    "title": "Clearance and reappearance",
+    "prompt": "What can a sequence of detected and undetected calls actually establish?",
+    "idea": "A study may call a change from detected to undetected “clearance.” This describes observations at two windows under its assay definition. It cannot establish eradication of every malignant cell. A later detected result can reflect a real change or changes around a detection boundary.",
+    "example": "P08 is detected at day 30 and undetected at days 90 and 150. P01 is undetected at day 30, misses day 90 and is detected at day 150. P01 has no measured conversion date between those observations.",
+    "method": "Specify whether a study requires one undetected call, repeated confirmation or a fixed post-treatment window. Count only people eligible for both measurements. Reaching a second test can depend on health and treatment, so a paired subset can differ from the group that entered.",
+    "check": "What does the first detected result at day 150 tell you about P01?",
+    "options": [
+      "It is the earliest observed detection in the recorded sequence.",
+      "The signal must have first appeared on day 150."
+    ],
+    "answer": 0,
+    "why": "An observed first signal marks an assessment date. Sampling gaps leave biological onset uncertain.",
+    "refs": [
+      "cosmos",
+      "dynamic2-2025",
+      "guarantee"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 15,
+    "unit": 4,
+    "title": "Lead time and scan schedules",
+    "prompt": "If a blood test detects a signal 60 days earlier, did the person live 60 days longer?",
+    "idea": "Observed lead time compares two detection dates. In this exercise it is the date of first positive imaging minus the date of first molecular detection. A positive interval means the blood signal came first. It says nothing by itself about whether death or recurrence was delayed.",
+    "example": "P01 has molecular detection at day 150 and a positive scan at day 210. Restoring day 90 as detected extends the interval to 120 days with the same imaging date. Scheduling a scan earlier can shorten the difference without changing the underlying course.",
+    "method": "A summary restricted to people with both detections in that order answers a selected question. People never detected by blood, never imaged again or first detected by imaging need their own accounting. A benefit claim requires an appropriate comparison from a common origin.",
+    "check": "Which change alone can lengthen the measured interval?",
+    "options": [
+      "Obtaining proof of longer survival without changing either detection date.",
+      "Detecting the same signal at an earlier scheduled visit."
+    ],
+    "answer": 1,
+    "why": "Starting the detection clock earlier changes the measured interval even when the outcome time is unchanged.",
+    "refs": [
+      "lead-bias",
+      "cosmos"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 16,
+    "unit": 4,
+    "title": "When follow-up ends",
+    "prompt": "How should a person lost to observation be represented?",
+    "idea": "Right censoring means that follow-up ends before the event time is known. A negative assessment on day 180 supports a statement through that observation. It cannot establish an event-free year. A competing death differs because it can prevent a future recorded recurrence.",
+    "example": "P02 is event-free at last contact on day 180. P07 dies at day 120 without a recorded recurrence. Under a recurrence-only question, P02 has later uncertainty and P07 has a competing event. Under a composite endpoint including death, P07 has an event.",
+    "method": "Write the endpoint first. Specify the role of death, the reference examination schedule, the censoring rule and what happens to observations between examinations. A person can be followed to day 365 while the event onset remains interval-censored between two visits.",
+    "check": "In a recurrence-or-death endpoint, how is P07 counted?",
+    "options": [
+      "As an event on day 120.",
+      "As event-free through the end of the year."
+    ],
+    "answer": 0,
+    "why": "The endpoint includes death. For a recurrence-only analysis the event type and estimand would change.",
+    "refs": [
+      "competing",
+      "censor"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 17,
+    "unit": 5,
+    "title": "Colon cancer after surgery",
+    "prompt": "Did the trial randomize people to a test strategy or to two test results?",
+    "idea": "In stage II DYNAMIC the comparison was between two ways of making an adjuvant treatment decision. The guided group used postoperative ctDNA. The control strategy relied on conventional risk information. A participant’s biomarker status was observed, never assigned.",
+    "example": "The original report describes 455 randomized participants and 441 in the main analysis. Of those analyzed, 294 were in the guided arm and 147 in standard management. The later report follows this same randomized experiment. A longer follow-up does not double the sample size.",
+    "method": "Check the differences between randomization, analysis and having a usable measurement. In the guided group, 291 of 294 had successful postoperative testing. When comparing strategies, preserve the analysis population of the stated endpoint rather than requiring a measured value in both arms.",
+    "check": "How many additional trials does the follow-up report contribute to a count of unique trials?",
+    "options": [
+      "None. Keep two reports under a single study.",
+      "One new trial because follow-up is longer."
+    ],
+    "answer": 0,
+    "why": "Follow-up supplies additional time and endpoints on an existing study population. Link records by the trial identifier before aggregating.",
+    "refs": [
+      "dynamic2-2022",
+      "dynamic2-2025"
+    ]
+  },
+  {
+    "id": 18,
+    "unit": 5,
+    "title": "Molecular recurrence with clear imaging",
+    "prompt": "Does a high-risk marker guarantee that one earlier intervention will help?",
+    "idea": "ALTAIR asked about an intervention in a selected population. Participants had resected colorectal cancer, a molecular signal and no radiological recurrence at enrollment. The trial compared trifluridine/tipiracil with placebo after curative-intent surgery. Postoperative care varied by participant.",
+    "example": "The trial randomized 243 people, 122 and 121 across the two groups. The primary disease-free survival hazard ratio was 0.79 with a 95% confidence interval of 0.60 to 1.05. It did not establish superiority. The interval includes a hazard ratio of one, even though the reported medians differed.",
+    "method": "Distinguish the investigator-assessed primary endpoint from subsequent central reviews and subgroup analyses. An attractive estimate in a subgroup does not replace the prespecified test. Assess toxicity alongside the uncertain benefit and restrict the conclusion to the strategy studied.",
+    "check": "What follows from the primary comparison?",
+    "options": [
+      "Every intervention triggered by ctDNA must fail.",
+      "The trial did not establish improved disease-free survival for this intervention."
+    ],
+    "answer": 1,
+    "why": "One contrast addresses one intervention and clinical setting. A nonsignificant result also does not demonstrate equality.",
+    "refs": [
+      "altair-2026"
+    ]
+  },
+  {
+    "id": 19,
+    "unit": 5,
+    "title": "Bladder cancer and the selected population",
+    "prompt": "Which people provide the randomized evidence in IMvigor011?",
+    "idea": "The surveillance phase followed people after surgery for muscle-invasive bladder cancer. Molecular detection prompted a check for continued absence of radiographic disease and other eligibility conditions. Only the selected randomized population supports the assigned atezolizumab versus placebo comparison.",
+    "example": "Among 761 enrolled, 250 were randomized. In that group the investigator-assessed disease-free survival hazard ratio was 0.64 (95% confidence interval 0.47 to 0.87). The 357 persistently negative participants described in the publication formed a separate observational group. They were never the placebo arm.",
+    "method": "The trial documents and the US indication serve different purposes. More than one trial assay was used. The May 2026 FDA decision specifies an authorized test and identifies a companion diagnostic. Do not extend that indication to all assays or cancers.",
+    "check": "Can the persistently negative participants be used as a randomized no-treatment group?",
+    "options": [
+      "No. Selection and molecular status differ from the randomized population.",
+      "Yes. They also entered surveillance after surgery."
+    ],
+    "answer": 0,
+    "why": "Sharing entry into surveillance does not provide random assignment between negative and positive groups. The actual placebo group included 83 randomized participants.",
+    "refs": [
+      "imvigor011-2025",
+      "fda-label",
+      "fda-action"
+    ]
+  },
+  {
+    "id": 20,
+    "unit": 5,
+    "title": "Leukemia uses different denominators",
+    "prompt": "Can a transcript ratio and an abnormal-cell fraction be read on the same numerical scale?",
+    "idea": "In acute myeloid leukemia (AML), molecular monitoring can track a leukemia-associated signal such as mutated NPM1 transcripts. Multiparameter flow cytometry distinguishes abnormal cell populations by marker patterns. A molecular ratio, a cellular fraction and the proportion of people with a positive test are three different summaries.",
+    "example": "After two induction courses, Othman and colleagues reported 143 positive results among 737 people with valid peripheral blood measurements. Freeman and colleagues reported 303 positive among 806 with marrow flow data after course two. Both reports include AML17 and may share participants. Their selection rules differ.",
+    "method": "For context, the ELN–DAVID update relates mutant NPM1 transcripts to ABL1 reference copies and describes marrow flow using CD45-expressing cells. Keep assay, time point and specimen together. The newer consensus distinguishes low-level states in defined contexts. It cannot retrospectively reassign the study calls.",
+    "check": "Which comparison can these two proportions support?",
+    "options": [
+      "A head-to-head estimate of which method is more sensitive.",
+      "A description of the results in each study’s own eligible population."
+    ],
+    "answer": 1,
+    "why": "A fair accuracy comparison requires a suitable common reference and comparable specimens, timing and participants. The two denominators here do not provide it.",
+    "refs": [
+      "npm1",
+      "flow",
+      "eln"
+    ]
+  },
+  {
+    "id": 21,
+    "unit": 6,
+    "title": "Prognostic or predictive?",
+    "prompt": "If marker-positive people recur more often, do they benefit more from a drug?",
+    "idea": "A prognostic association describes how outcomes vary with a marker in a specified setting. A treatment-predictive claim asks whether the treatment contrast changes with the marker. These questions require different comparisons, even when a paper describes both as prediction.",
+    "example": "The stage II observational cohort reported by Tie in 2016 followed 178 people who did not receive adjuvant chemotherapy in its untreated analysis. Radiological recurrence occurred in 11 of 14 with a positive postoperative result and 16 of 164 with a negative result. There was no randomized treatment contrast between those marker groups.",
+    "method": "Specify an absolute or relative effect scale, then compare treatment effects across subgroups on that scale. A formal interaction analysis addresses a difference between effects. Significance in one subgroup and a lack of significance in another cannot substitute for that comparison.",
+    "check": "Does the untreated cohort estimate a treatment-by-marker interaction?",
+    "options": [
+      "Yes, because there were more recurrences proportionally in one group.",
+      "No. It compares outcomes by marker status within an untreated population."
+    ],
+    "answer": 1,
+    "why": "The recurrence contrast supports association in that cohort. There is no randomized intervention contrast within both marker groups.",
+    "refs": [
+      "tie-2016",
+      "predictive"
+    ]
+  },
+  {
+    "id": 22,
+    "unit": 6,
+    "title": "Strategy versus selected randomization",
+    "prompt": "At what point in the sequence was treatment assigned?",
+    "idea": "A strategy trial allocates different decision rules. Its comparison can incorporate access to testing, invalid results and downstream treatment choices. A selected trial applies eligibility information first, then randomizes people who satisfy the criteria to competing treatments.",
+    "example": "In the fictional exercise, 100 people enter, 80 have evaluable results and 24 have detection. The strategy design assigns all 100 before the result is used. In a different design, 20 of the 24 detected meet selection criteria and are randomized, ten per arm.",
+    "method": "Draw the order of testing, eligibility confirmation, assignment and outcome assessment. A person who never reaches randomization can still inform access and screening yield. Their outcome cannot be added to a randomized control arm. For a real example compare DYNAMIC with IMvigor011.",
+    "check": "Which question does the selected design address directly?",
+    "options": [
+      "The intervention comparison among those who met selection and entered randomization.",
+      "The population benefit of offering testing to everyone."
+    ],
+    "answer": 0,
+    "why": "Testing precedes selection. People outside the randomized group provide no assigned comparison of the full screening strategy.",
+    "refs": [
+      "dynamic2-2022",
+      "imvigor011-2025"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 23,
+    "unit": 6,
+    "title": "The margin matters",
+    "prompt": "Can a statistically nonsignificant difference establish noninferiority?",
+    "idea": "Superiority asks whether evidence supports improvement. Noninferiority asks whether a prespecified loss can be excluded. Identify the effect scale, subtraction order, confidence level and margin before using a figure. A nonsignificant test of equality cannot settle a noninferiority question.",
+    "example": "In stage II DYNAMIC, two-year recurrence-free survival differed by +1.1 percentage points for guided minus standard management. The 95% confidence interval ran from −4.1 to +6.2 points. Its lower bound exceeded the specified −8.5-point margin. The stage III DYNAMIC-III de-escalation analysis did not meet its own criterion.",
+    "method": "A comparison with higher values favoring the new strategy uses the relevant lower confidence bound. Endpoints in which lower is better need different direction conventions. Never carry a margin across trials, move it to a later follow-up or replace a percentage-point difference with a hazard ratio.",
+    "check": "Which fact supports the stage II conclusion on its prespecified scale?",
+    "options": [
+      "The lower bound of −4.1 points is above the −8.5-point margin.",
+      "The interval includes zero."
+    ],
+    "answer": 0,
+    "why": "An interval can include zero and still exclude an unacceptable loss. The margin and direction determine which result answers the design question.",
+    "refs": [
+      "dynamic2-2022",
+      "dynamic3-2025",
+      "dynamic3-esmo",
+      "dynamic3-group"
+    ]
+  },
+  {
+    "id": 24,
+    "unit": 6,
+    "title": "Benefit, toxicity and exposure",
+    "prompt": "Can one denominator describe both efficacy and adverse reactions?",
+    "idea": "An assignment-based efficacy analysis can include people who never started treatment. A safety table may instead cover those who received at least one dose. Check whether the numerator counts affected people or repeated events, the grading scheme, attribution and observation window.",
+    "example": "In the October 2026 US atezolizumab label, the IMvigor011 efficacy table has 167 assigned to atezolizumab and 83 to placebo. The safety summary covers 165 and 83 respectively. It reports serious adverse reactions in 27% of treated atezolizumab recipients. The registry’s all-cause serious events use a different definition. Do not reconstruct counts from rounded label percentages.",
+    "method": "A serious event is defined by its consequences under safety reporting rules. A severe event describes intensity. They can overlap. Record observation duration and attribution before comparing categories. A safety signal and a survival endpoint require separate judgments.",
+    "check": "Which denominator belongs to the cited atezolizumab safety proportion?",
+    "options": [
+      "All 167 assigned to atezolizumab.",
+      "The 165 receiving atezolizumab in the safety analysis."
+    ],
+    "answer": 1,
+    "why": "Using the assigned denominator for a treated-population rate changes the question. A placebo comparison also needs its own observed safety data.",
+    "refs": [
+      "fda-label",
+      "imvigor011-2025",
+      "safety",
+      "imvigor-reg"
+    ]
+  },
+  {
+    "id": 25,
+    "unit": 7,
+    "title": "Transporting a result",
+    "prompt": "Can a laboratory comparison settle how a test will perform in another cancer?",
+    "idea": "A test can agree with an analytical reference in one set of specimens yet have different clinical performance in another population. Changes in residual burden, anatomic site, sample timing, treatment exposure and reference follow-up can each matter. PPV can change even if sensitivity and specificity remain fixed.",
+    "example": "In COSMOS, the report describes the people who entered, samples eligible for analysis and a smaller longitudinal analysis group. The three totals expose selection before any recurrence comparison. Applying its serial observations to a single draw in a different setting changes the target question.",
+    "method": "Before transferring a result, write an eligibility crosswalk covering disease stage, assay version, tissue requirement, sampling calendar, intervention after testing and outcome ascertainment. Unmatched fields are evidence gaps. A new label on the same percentage does not resolve them.",
+    "check": "Which difference in a study definition changes who can enter a negative group?",
+    "options": [
+      "One uses one assessment and the other requires several consecutive negative visits.",
+      "Both studies use a similar chart design."
+    ],
+    "answer": 0,
+    "why": "A series adds observations and conditions on reaching the later visits. The two negative groups need not represent the same people.",
+    "refs": [
+      "cosmos",
+      "fda-guidance"
+    ]
+  },
+  {
+    "id": 26,
+    "unit": 7,
+    "title": "Competing outcomes and uncertainty",
+    "prompt": "What should happen to a recurrence estimate when someone dies first?",
+    "idea": "For the probability of a recorded recurrence before a particular time, death before recurrence prevents that outcome. Treating such deaths as if they were ordinary losses to follow-up can overstate real-world cumulative incidence. A disease-free survival endpoint may instead count recurrence or death, according to its protocol.",
+    "example": "In the fictional eight-person record, P03 has a recurrence before day 150 and P07 dies first. Those are two distinct event histories. Adding them produces a composite endpoint count. Counting recurrence alone and preserving a separate competing-death category answers another question.",
+    "method": "To compare accuracy over time, define which people qualify as controls when competing events occur. Report the chosen estimand, the risk set and an interval from a method suited to the sampling unit. Repeated draws from a person cannot be treated as independent people to narrow uncertainty.",
+    "check": "What does a cumulative recurrence question require?",
+    "options": [
+      "An explicit rule for people who die before recurrence.",
+      "Automatically treating every previous death as event-free follow-up through year one."
+    ],
+    "answer": 0,
+    "why": "The choice affects the target of estimation. A competing death has a known time and consequence that differ from an unobserved outcome.",
+    "refs": [
+      "competing",
+      "censor"
+    ],
+    "fictional": true
+  },
+  {
+    "id": 27,
+    "unit": 7,
+    "title": "One trial, several reports",
+    "prompt": "Which paper belongs in a table of unique participants?",
+    "idea": "Use the study as the parent record. Keep reports, analysis populations, endpoints and observation cutoffs underneath it. A publication year can differ from the date follow-up stopped. A later analysis can revise an estimate without creating a second independent sample.",
+    "example": "Both the original DYNAMIC report and its five-year update refer to the same stage II trial. The follow-up changes the horizon. DYNAMIC-III, despite its similar name, has a different disease stage and design. Keep it separate.",
+    "method": "Make a key from study, report, endpoint, analysis set and time horizon. Check the order of groups. An effect presented as control versus guided can point in the opposite numerical direction to guided minus control. Preserve subgroup and exploratory status when moving between rows.",
+    "check": "How should a new follow-up report be indexed?",
+    "options": [
+      "Give every report its own unrelated study ID.",
+      "Link the new report to its parent and retain its own cutoff and endpoint."
+    ],
+    "answer": 1,
+    "why": "This preserves both time horizons while preventing duplicate people from appearing as independent evidence.",
+    "refs": [
+      "dynamic2-2022",
+      "dynamic2-2025",
+      "dynamic3-2025"
+    ]
+  },
+  {
+    "id": 28,
+    "unit": 7,
+    "title": "What would justify acting?",
+    "prompt": "Which statement survives a change from an observational association to an intervention question?",
+    "idea": "A valid signal can mark a higher-risk group while one particular intervention still fails to demonstrate benefit. Clinical utility depends on the consequences of a specific action compared with an alternative. Outcomes, harms, follow-up and uncertainty belong in the conclusion.",
+    "example": "The November 2024 FDA document addresses ctDNA in curative-intent solid-tumor drug development. The US decision on 15 May 2026 covered adjuvant atezolizumab formulations for adults with muscle-invasive bladder cancer after cystectomy with ctDNA MRD by an FDA-authorized test. It also approved Signatera CDx as a companion diagnostic in that setting.",
+    "method": "End an evidence review with a sentence giving the population, test and window, action, comparison, endpoint and unresolved gap. Guidance, trial results and regulatory decisions serve different purposes. Check the current jurisdiction and revision before citing any authorization.",
+    "check": "Does this bladder cancer decision authorize changing management after every positive plasma test?",
+    "options": [
+      "Yes. All molecular signals answer the same decision question.",
+      "No. It is tied to a specific indication, testing context and treatment."
+    ],
+    "answer": 1,
+    "why": "Generalizing to another disease, assay, time point or intervention requires appropriate evidence in that setting. This atlas is educational and cannot interpret an individual result.",
+    "refs": [
+      "fda-action",
+      "fda-guidance",
+      "fda-label",
+      "altair-2026"
+    ]
+  }
+]

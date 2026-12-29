@@ -116,6 +116,10 @@ Trace a fibroblast signal from a ligand to a tumor cell’s response. Compare Ce
 
 Change a prior, predict the next ten outcomes, spot a misleading simulation and test how often a trial rule gives a false alarm.
 
+### [Liquid biopsy and measurable residual disease](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/)
+
+Follow a blood test from circulating DNA to a scan, rebuild a study population and ask when acting on molecular evidence changes outcomes.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)
