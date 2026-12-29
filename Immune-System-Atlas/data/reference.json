@@ -1,0 +1,109 @@
+[
+  {
+    "title": "Five classes of human antibody",
+    "subtitle": "Find the binding site, then ask where the constant region takes the response.",
+    "icon": "antibody",
+    "refs": [
+      "i-structureab",
+      "i-fx",
+      "i-iga",
+      "i-mast",
+      "a-milk"
+    ],
+    "chapters": [
+      19,
+      21,
+      22
+    ],
+    "headers": [
+      "Class",
+      "Where to look",
+      "A useful distinction"
+    ],
+    "rows": [
+      [
+        "IgM",
+        "On B cells and in blood",
+        "A membrane form acts as a receptor. A secreted pentamer can bind repeatedly across a surface and activate complement."
+      ],
+      [
+        "IgD",
+        "On many mature naive B cells",
+        "A B cell can display IgD alongside IgM with the same antigen specificity. Alternative RNA processing can produce both forms."
+      ],
+      [
+        "IgG",
+        "Blood, tissue fluid and placenta",
+        "Some subclasses engage phagocytes and complement particularly well. Maternal IgG can cross the placenta."
+      ],
+      [
+        "IgA",
+        "Mucosal surfaces, milk and blood",
+        "Secretory IgA often contains two antibody units and a secretory component. Much circulating IgA is a single unit."
+      ],
+      [
+        "IgE",
+        "On mast cells and basophils",
+        "A receptor can hold IgE on the cell surface before allergen arrives. Bridging neighboring molecules can trigger release of mediators."
+      ]
+    ],
+    "takeaway": "Specificity describes what is recognized. Affinity describes one binding interaction. Avidity reflects the combined effect of multiple contacts. The class describes the heavy-chain constant region.",
+    "prompt": "A B cell keeps its binding region and switches from IgM to IgG. Which partner cells and tissues could change even if the target stays the same?",
+    "lab": 7
+  },
+  {
+    "title": "Complement at a glance",
+    "subtitle": "Follow a starting signal into the shared pathway, then choose an outcome.",
+    "icon": "complement",
+    "refs": [
+      "i-complement",
+      "i-paths",
+      "f-complement"
+    ],
+    "chapters": [
+      9,
+      10,
+      22
+    ],
+    "headers": [
+      "Step",
+      "Key event",
+      "What follows"
+    ],
+    "rows": [
+      [
+        "Classical",
+        "C1 can engage antibodies clustered on a surface.",
+        "A suitable arrangement of bound antibodies can start a cascade that reaches C3. Some other recognition molecules can also recruit C1."
+      ],
+      [
+        "Lectin",
+        "Soluble recognition proteins bind patterns of sugars.",
+        "Their associated enzymes feed into the same C3-cleaving complex used by the classical pathway."
+      ],
+      [
+        "Alternative",
+        "Low-level C3 turnover can seed activation.",
+        "Deposited C3b can support amplification, including amplification of the other pathways. Surface control matters."
+      ],
+      [
+        "C3",
+        "Enzymes split C3 into C3a and C3b.",
+        "C3a can promote inflammation. C3b helps tag surfaces, amplify activity and support later C5 cleavage."
+      ],
+      [
+        "C5 and beyond",
+        "C5a promotes inflammation and can attract neutrophils.",
+        "C5b starts a terminal complex with C6 through C9. It can damage susceptible membranes."
+      ],
+      [
+        "Restraint",
+        "Regulators act at several points.",
+        "Host protection includes limiting convertases and preventing terminal pore assembly. These safeguards can fail."
+      ]
+    ],
+    "takeaway": "A target can be removed after complement tags it for uptake even when no pore forms. Antibodies offer one of several starting points.",
+    "prompt": "How could a phagocyte benefit from an antibody response if it never makes a single antibody of its own?",
+    "lab": 4
+  }
+]

@@ -1,0 +1,66 @@
+exercise	group	measure	value	unit	numerator	denominator	basis	origin
+1	First	B cell count	240	cells/uL				simulated
+1	Second	B cell count	240	cells/uL				simulated
+1	Third	B cell count	320	cells/uL				simulated
+2	Blood	Measured samples	2	samples				simulated
+2	Blood	Contributors	2	donors				simulated
+2	Blood	Recovered cells	110	cells				simulated
+2	Blood	B cell pooled fraction	82.7273	%	91	110	recovered immune cells	simulated
+2	Blood	B cell mean of donor fractions	50	%		2	donors	simulated
+2	Blood	T cell pooled fraction	10.9091	%	12	110	recovered immune cells	simulated
+2	Blood	T cell mean of donor fractions	37.5	%		2	donors	simulated
+2	Lung	Measured samples	4	samples				simulated
+2	Lung	Contributors	3	donors				simulated
+2	Lung	Recovered cells	150	cells				simulated
+2	Lung	B cell pooled fraction	13.3333	%	20	150	recovered immune cells	simulated
+2	Lung	B cell mean of donor fractions	14.4444	%		3	donors	simulated
+2	Lung	T cell pooled fraction	54.6667	%	82	150	recovered immune cells	simulated
+2	Lung	T cell mean of donor fractions	56.6667	%		3	donors	simulated
+2	Lymph node	Measured samples	2	samples				simulated
+2	Lymph node	Contributors	2	donors				simulated
+2	Lymph node	Recovered cells	100	cells				simulated
+2	Lymph node	B cell pooled fraction	40	%	40	100	recovered immune cells	simulated
+2	Lymph node	B cell mean of donor fractions	40	%		2	donors	simulated
+2	Lymph node	T cell pooled fraction	50	%	50	100	recovered immune cells	simulated
+2	Lymph node	T cell mean of donor fractions	50	%		2	donors	simulated
+3	Children / PBMC RNA	Coverage	66.6667	%	4	6	eligible people	simulated
+3	Children / PBMC RNA	B cell pooled fraction	10	%	40	400	recovered PBMCs	simulated
+3	Children / Whole blood	Coverage	83.3333	%	5	6	eligible people	simulated
+3	Children / Whole blood	Reported mean B cell count	380	cells/uL		5	measured people	simulated
+3	Younger adults / PBMC RNA	Coverage	100	%	6	6	eligible people	simulated
+3	Younger adults / PBMC RNA	B cell pooled fraction	10	%	60	600	recovered PBMCs	simulated
+3	Younger adults / Whole blood	Coverage	75	%	3	4	eligible people	simulated
+3	Younger adults / Whole blood	Reported mean B cell count	180	cells/uL		3	measured people	simulated
+3	Older adults / PBMC RNA	Coverage	80	%	4	5	eligible people	simulated
+3	Older adults / PBMC RNA	B cell pooled fraction	6	%	24	400	recovered PBMCs	simulated
+3	Older adults / Whole blood	Coverage	0	%	0	2	eligible people	simulated
+3	Older adults / Whole blood	Reported mean B cell count		cells/uL		0	measured people	simulated
+4	A	Antibody change	30	AU				simulated
+4	B	Antibody change	20	AU				simulated
+4	C	Antibody change	15	AU				simulated
+4	F	Antibody change	-10	AU				simulated
+4	Cohort	Antibody pairs	4	people		6	enrolled people	simulated
+4	Cohort	Pairs with RNA	3	people		4	people with antibody pairs	simulated
+4	Cohort	Mean antibody change	13.75	AU		4	people with antibody pairs	simulated
+5	Day 0	Initial contribution	80	AU				simulated
+5	Day 0	Recall contribution	0	AU				simulated
+5	Day 0	Combined signal	80	AU				simulated
+5	Day 20	Initial contribution	40	AU				simulated
+5	Day 20	Recall contribution	0	AU				simulated
+5	Day 20	Combined signal	40	AU				simulated
+5	Day 40	Initial contribution	20	AU				simulated
+5	Day 40	Recall contribution	60	AU				simulated
+5	Day 40	Combined signal	80	AU				simulated
+5	Day 60	Initial contribution	10	AU				simulated
+5	Day 60	Recall contribution	30	AU				simulated
+5	Day 60	Combined signal	40	AU				simulated
+5	Day 80	Initial contribution	5	AU				simulated
+5	Day 80	Recall contribution	15	AU				simulated
+5	Day 80	Combined signal	20	AU				simulated
+5	Day 100	Initial contribution	2.5	AU				simulated
+5	Day 100	Recall contribution	7.5	AU				simulated
+5	Day 100	Combined signal	10	AU				simulated
+6	Control	Risk at 6 months	4	%	40	1000	people followed	simulated
+6	Vaccine	Risk at 6 months	1	%	10	1000	people followed	simulated
+6	Trial	Absolute risk reduction	3	percentage points				simulated
+6	Trial	Relative risk reduction	75	%			control risk	simulated

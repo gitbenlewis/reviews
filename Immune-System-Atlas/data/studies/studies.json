@@ -1,0 +1,593 @@
+{
+  "reviewed": "2026-12-28",
+  "sources": [
+    {
+      "id": "q-tissue",
+      "title": "Cross-tissue immune cell analysis reveals tissue-specific features in humans",
+      "author": "Domínguez Conde C et al.",
+      "year": "2022",
+      "venue": "Science 376, eabl5197",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612735/",
+      "locator": "Abstract, Results opening, Fig. 1A–B and Supplementary Materials p. 32, Fig. S1B and S1D",
+      "kind": "Human tissue study"
+    },
+    {
+      "id": "q-hca",
+      "title": "Cross-tissue immune cell analysis reveals tissue-specific features in humans",
+      "author": "Domínguez Conde C et al.",
+      "year": "2025",
+      "venue": "Human Cell Atlas Data Explorer",
+      "url": "https://explore.data.humancellatlas.org/projects/04e4292c-f62f-4098-ae9b-fd69ae002a90",
+      "locator": "Project Details, Data Access Policy and aggregate index summary by organ. Updated 14 February 2025",
+      "kind": "Human specimen archive"
+    },
+    {
+      "id": "q-age",
+      "title": "Single-cell map of the healthy human immune system across the lifespan reveals unique infant immune signatures",
+      "author": "Nehar-Belaid D et al.",
+      "year": "2026",
+      "venue": "Nature Communications 17, 7545",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13408835/",
+      "locator": "Abstract, Results on infant blood cells, Figs. 1 and 8a, Methods on public cohorts and study limitations",
+      "kind": "Human cross-sectional study"
+    },
+    {
+      "id": "q-vaccine",
+      "title": "Transcriptional atlas of the human immune response to 13 vaccines reveals a common predictor of vaccine-induced antibody responses",
+      "author": "Hagan T et al.",
+      "year": "2022",
+      "venue": "Nature Immunology 23, 1788–1798",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9869360/",
+      "locator": "Abstract, Figs. 1C, 4C–D, Extended Data Figs. 2E and 4A, Methods on antibody responses",
+      "kind": "Human multi-study analysis"
+    },
+    {
+      "id": "q-resource",
+      "title": "The Immune Signatures data resource, a compendium of systems vaccinology datasets",
+      "author": "Diray-Arce J et al.",
+      "year": "2022",
+      "venue": "Scientific Data 9, 635",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584267/",
+      "locator": "Background & Summary, Fig. 2, Tables 1–3 (SDY269) and Technical Validation",
+      "kind": "Human study data resource"
+    },
+    {
+      "id": "q-influenza",
+      "title": "Systems biology of vaccination for seasonal influenza in humans",
+      "author": "Nakaya HI et al.",
+      "year": "2011",
+      "venue": "Nature Immunology 12, 786–795",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3140559/",
+      "locator": "Results on antibody responses, Fig. 1a, PBMC microarrays and Methods on the 2008–2009 groups",
+      "kind": "Human influenza study"
+    }
+  ],
+  "studies": [
+    {
+      "id": "tissue",
+      "lab": 10,
+      "title": "Which tissues came from which donors?",
+      "refs": [
+        "q-tissue",
+        "q-hca"
+      ],
+      "summary": "Researchers profiled cells from 16 sites across 12 deceased adult organ donors. The archive counts specimens from each site. The paper counts cells that passed quality checks and assigns cell types from RNA patterns. One donor can contribute several specimens and thousands of cells.",
+      "limit": "Specimen counts cannot tell us which cells passed filtering. The cell totals below span all sites. Sample handling, cell recovery and classification affect the apparent mix. The portal description mentions six donors, but the final paper and the archive’s donor count agree on 12.",
+      "uncertainty": "Descriptive counts. Cell labels are computational predictions. Biological variation across donors cannot be inferred from these totals.",
+      "permissions": "The archived manuscript and Human Cell Atlas project specify CC BY 4.0. These are selected counts and aggregate query results, with labels rewritten for the atlas.",
+      "rows": [
+        {
+          "id": "tissue-donors",
+          "label": "Organ donors",
+          "value": 12,
+          "unit": "people",
+          "denominator": "Entire tissue study",
+          "locator": "Abstract and Fig. 1A",
+          "ref": "q-tissue"
+        },
+        {
+          "id": "tissue-sites",
+          "label": "Anatomical sites",
+          "value": 16,
+          "unit": "sites",
+          "denominator": "Across all donors",
+          "locator": "Results, Fig. 1A",
+          "ref": "q-tissue"
+        },
+        {
+          "id": "hca-all-specimens",
+          "label": "All sites",
+          "value": 100,
+          "unit": "specimens",
+          "denominator": "12 donors in the archive",
+          "locator": "Project summary",
+          "ref": "q-hca"
+        },
+        {
+          "id": "hca-blood-donors",
+          "label": "Blood contributors",
+          "value": 6,
+          "unit": "donors",
+          "denominator": "12 donors in the archive",
+          "locator": "Summary · blood",
+          "ref": "q-hca"
+        },
+        {
+          "id": "hca-blood-specimens",
+          "label": "Blood",
+          "value": 6,
+          "unit": "specimens",
+          "denominator": "6 contributing donors",
+          "locator": "Summary · blood",
+          "ref": "q-hca"
+        },
+        {
+          "id": "hca-lung-donors",
+          "label": "Lung contributors",
+          "value": 10,
+          "unit": "donors",
+          "denominator": "12 donors in the archive",
+          "locator": "Summary · lung",
+          "ref": "q-hca"
+        },
+        {
+          "id": "hca-lung-specimens",
+          "label": "Lung",
+          "value": 10,
+          "unit": "specimens",
+          "denominator": "10 contributing donors",
+          "locator": "Summary · lung",
+          "ref": "q-hca"
+        },
+        {
+          "id": "hca-node-donors",
+          "label": "Lymph node contributors",
+          "value": 12,
+          "unit": "donors",
+          "denominator": "12 donors in the archive",
+          "locator": "Summary · lymph node",
+          "ref": "q-hca"
+        },
+        {
+          "id": "hca-node-specimens",
+          "label": "Lymph nodes",
+          "value": 21,
+          "unit": "specimens",
+          "denominator": "12 contributing donors",
+          "locator": "Summary · lymph node",
+          "ref": "q-hca"
+        },
+        {
+          "id": "tissue-passed",
+          "label": "Passed quality checks",
+          "value": 357211,
+          "unit": "cells",
+          "denominator": "All sites combined",
+          "locator": "Results, opening paragraph",
+          "ref": "q-tissue"
+        },
+        {
+          "id": "tissue-immune",
+          "label": "Classified as immune",
+          "value": 329762,
+          "unit": "cells",
+          "denominator": "357,211 retained cells",
+          "locator": "Results, Fig. S1",
+          "ref": "q-tissue"
+        },
+        {
+          "id": "tissue-naive-b",
+          "label": "Predicted naïve B cells",
+          "value": 14598,
+          "unit": "cells",
+          "denominator": "329,762 immune cells",
+          "locator": "Fig. S1D, bottom labels",
+          "ref": "q-tissue"
+        },
+        {
+          "id": "tissue-memory-b",
+          "label": "Predicted memory B cells",
+          "value": 31119,
+          "unit": "cells",
+          "denominator": "329,762 immune cells",
+          "locator": "Fig. S1D, bottom labels",
+          "ref": "q-tissue"
+        },
+        {
+          "id": "tissue-plasma",
+          "label": "Predicted plasma cells",
+          "value": 8645,
+          "unit": "cells",
+          "denominator": "329,762 immune cells",
+          "locator": "Fig. S1D, bottom labels",
+          "ref": "q-tissue"
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "lab": 11,
+      "title": "How do the available blood measurements differ by age?",
+      "refs": [
+        "q-age"
+      ],
+      "summary": "The study compared peripheral blood mononuclear cells (PBMCs) from healthy people aged two months to 105 years. RNA profiles show which genes were expressed. A second assay in a subset measured how accessible DNA was in nuclei. The study grouped ages differently for that assay.",
+      "limit": "Different people contributed at different ages. Blood leaves out tissue residents. The seven groups sum to 167. The paper’s source breakdown conflicts internally. It gives 95 in-house and 67 public samples in one passage, then lists 72 public samples in Methods. The atlas uses the reported group counts.",
+      "uncertainty": "The paper describes approximate cell fractions without exact numerators in this passage. These are descriptive group comparisons, without a common cell-count denominator. The study also notes possible confounding by prior infection.",
+      "permissions": "The paper specifies CC BY-NC-ND 4.0. Only a few numerical facts and an original discussion appear here. Visit the paper for its figures, source data and permissions.",
+      "rows": [
+        {
+          "id": "age-rna",
+          "label": "RNA profiles",
+          "value": 167,
+          "unit": "people",
+          "denominator": "Healthy participants",
+          "locator": "Abstract and Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-infants",
+          "label": "RNA · infants",
+          "value": 36,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-children",
+          "label": "RNA · children",
+          "value": 26,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-adolescents",
+          "label": "RNA · adolescents",
+          "value": 20,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-young",
+          "label": "RNA · young adults",
+          "value": 24,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-middle",
+          "label": "RNA · middle-aged adults",
+          "value": 16,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-older",
+          "label": "RNA · older adults",
+          "value": 33,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-rna-oldest",
+          "label": "RNA · oldest group",
+          "value": 12,
+          "unit": "people",
+          "denominator": "167 RNA participants",
+          "locator": "Fig. 1a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-atac",
+          "label": "DNA accessibility",
+          "value": 23,
+          "unit": "people",
+          "denominator": "Subset of 167 participants",
+          "locator": "Fig. 8a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-atac-children",
+          "label": "Accessibility · infants and children",
+          "value": 9,
+          "unit": "people",
+          "denominator": "23 in the subset",
+          "locator": "Fig. 8a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-atac-adolescents",
+          "label": "Accessibility · adolescents",
+          "value": 3,
+          "unit": "people",
+          "denominator": "23 in the subset",
+          "locator": "Fig. 8a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-atac-adults",
+          "label": "Accessibility · young and middle-aged adults",
+          "value": 6,
+          "unit": "people",
+          "denominator": "23 in the subset",
+          "locator": "Fig. 8a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-atac-older",
+          "label": "Accessibility · older adults",
+          "value": 5,
+          "unit": "people",
+          "denominator": "23 in the subset",
+          "locator": "Fig. 8a",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-naive-infants",
+          "label": "Naïve CD4 T cells · infants",
+          "value": 47,
+          "unit": "approx. %",
+          "denominator": "PBMCs in the infant group (36 people)",
+          "locator": "Results, Fig. 1e–g",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-naive-older",
+          "label": "Naïve CD4 T cells · older adults",
+          "value": 20,
+          "unit": "approx. %",
+          "denominator": "PBMCs in the older group (33 people)",
+          "locator": "Results, Fig. 1e–g",
+          "ref": "q-age"
+        },
+        {
+          "id": "age-naive-oldest",
+          "label": "Naïve CD4 T cells · oldest group",
+          "value": 7.5,
+          "unit": "approx. %",
+          "denominator": "PBMCs in the oldest group (12 people)",
+          "locator": "Results, Fig. 1e–g",
+          "ref": "q-age"
+        }
+      ]
+    },
+    {
+      "id": "vaccine",
+      "lab": 12,
+      "title": "Does everyone contribute to every vaccine readout?",
+      "refs": [
+        "q-vaccine"
+      ],
+      "summary": "The main analysis covered healthy adults aged 18–50. Researchers used an algorithm called xCell to estimate changes in B cell frequency from blood gene expression on day 1 relative to each person’s baseline. They also compared antibody titers, a measure of antibody activity, at baseline and about one month later.",
+      "limit": "Day 1 RNA results and later antibody pairs can come from different subsets. Their counts cannot establish the overlap. These measurements do not count illnesses prevented. The 820 adults come from the broader Immune Signatures resource. Never add those populations together.",
+      "uncertainty": "The RNA analysis infers cell composition indirectly. The antibody panel says day 30. Methods allow day 28 ± 7 days. For yellow fever, the abstract and Results place the interferon signal peak at day 7. The archived manuscript’s introduction describes a later peak. Individual timing can vary.",
+      "permissions": "No open redistribution license was identified for this manuscript. Original summaries cite selected reported facts. The scripts use invented measurements.",
+      "rows": [
+        {
+          "id": "vaccine-people",
+          "label": "Initial analysis",
+          "value": 820,
+          "unit": "adults",
+          "denominator": "Ages 18–50",
+          "locator": "Abstract and Fig. 1",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-studies",
+          "label": "Studies represented",
+          "value": 28,
+          "unit": "studies",
+          "denominator": "Initial analysis",
+          "locator": "Abstract",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-products",
+          "label": "Vaccines compared",
+          "value": 13,
+          "unit": "vaccines",
+          "denominator": "Initial analysis",
+          "locator": "Abstract and Table 1",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-paired",
+          "label": "With at least one dataset of paired titers",
+          "value": 10,
+          "unit": "vaccines",
+          "denominator": "13 vaccines",
+          "locator": "Results, Extended Data Fig. 4A",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-flu",
+          "label": "Inactivated influenza",
+          "value": 496,
+          "unit": "people",
+          "denominator": "Initial analysis, influenza group",
+          "locator": "Fig. 1C",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-flu-rna",
+          "label": "Influenza · day 1 B cell estimate from RNA",
+          "value": 298,
+          "unit": "people",
+          "denominator": "496 inactivated vaccine recipients, day 1 vs baseline",
+          "locator": "Extended Data Fig. 2E",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-flu-antibody",
+          "label": "Influenza · antibody pairs",
+          "value": 412,
+          "unit": "people",
+          "denominator": "Inactivated vaccine, baseline and about one month",
+          "locator": "Extended Data Fig. 4A",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-yf",
+          "label": "Yellow fever · live vaccine",
+          "value": 107,
+          "unit": "people",
+          "denominator": "Initial analysis, yellow fever group",
+          "locator": "Fig. 1C",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-yf-rna",
+          "label": "Yellow fever · day 1 B cell estimate from RNA",
+          "value": 11,
+          "unit": "people",
+          "denominator": "107 live attenuated vaccine recipients, day 1 vs baseline",
+          "locator": "Extended Data Fig. 2E",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-yf-antibody",
+          "label": "Yellow fever · antibody pairs",
+          "value": 35,
+          "unit": "people",
+          "denominator": "Live vaccine, baseline and about one month",
+          "locator": "Extended Data Fig. 4A",
+          "ref": "q-vaccine"
+        },
+        {
+          "id": "vaccine-yf-peak",
+          "label": "Yellow fever · peak interferon RNA signal",
+          "value": 7,
+          "unit": "days after vaccination",
+          "denominator": "Group RNA time course for yellow fever vaccine",
+          "locator": "Results, Fig. 4C–D",
+          "ref": "q-vaccine"
+        }
+      ]
+    },
+    {
+      "id": "resource",
+      "lab": 12,
+      "title": "From a large archive to one influenza season",
+      "refs": [
+        "q-resource",
+        "q-influenza"
+      ],
+      "summary": "The Immune Signatures resource also includes older adults. Look inside one study, SDY269. In 2008–2009, healthy adults aged 18–50 received an inactivated or a live attenuated influenza vaccine. Researchers measured gene expression in blood mononuclear cells on days 0, 3 and 7 and compared plasma antibody activity by hemagglutination inhibition on days 0 and 28.",
+      "limit": "The same person can supply several RNA samples. You cannot infer complete RNA visits from their total. A fourfold rise was the study’s antibody response definition. It does not establish a difference in illness risk or capture every kind of immunity.",
+      "uncertainty": "The study reports observed counts for each arm. The antibody response uses each participant’s largest fold change across the three vaccine strains. Sampling uncertainty remains, especially in these small groups.",
+      "permissions": "The resource article specifies CC BY 4.0. The original influenza article is linked for its reported findings. No individual-level data or source graphics are included.",
+      "rows": [
+        {
+          "id": "resource-people",
+          "label": "Resource population",
+          "value": 1405,
+          "unit": "people",
+          "denominator": "All included age groups",
+          "locator": "Background & Summary",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-studies",
+          "label": "Studies in the resource",
+          "value": 30,
+          "unit": "studies",
+          "denominator": "2022 release",
+          "locator": "Background & Summary",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-cohorts",
+          "label": "Cohorts in the resource",
+          "value": 53,
+          "unit": "cohorts",
+          "denominator": "2022 release",
+          "locator": "Abstract and Fig. 2",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-vaccines",
+          "label": "Vaccines represented",
+          "value": 24,
+          "unit": "vaccines",
+          "denominator": "2022 release",
+          "locator": "Abstract",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-samples",
+          "label": "Gene expression profiles",
+          "value": 4795,
+          "unit": "samples",
+          "denominator": "1,405 participants",
+          "locator": "Background & Summary",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-tiv-samples",
+          "label": "Inactivated influenza · RNA",
+          "value": 80,
+          "unit": "samples",
+          "denominator": "28 people, days 0, 3 and 7",
+          "locator": "Tables 1–2, SDY269",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-laiv-samples",
+          "label": "Live attenuated influenza · RNA",
+          "value": 83,
+          "unit": "samples",
+          "denominator": "28 people, days 0, 3 and 7",
+          "locator": "Tables 1–2, SDY269",
+          "ref": "q-resource"
+        },
+        {
+          "id": "resource-tiv-pairs",
+          "label": "Inactivated · paired plasma results",
+          "value": 28,
+          "unit": "people",
+          "denominator": "Fluarix group, days 0 and 28",
+          "locator": "Fig. 1a and Methods",
+          "ref": "q-influenza"
+        },
+        {
+          "id": "resource-laiv-pairs",
+          "label": "Live attenuated · paired plasma results",
+          "value": 28,
+          "unit": "people",
+          "denominator": "FluMist group, days 0 and 28",
+          "locator": "Fig. 1a and Methods",
+          "ref": "q-influenza"
+        },
+        {
+          "id": "resource-tiv-response",
+          "label": "Inactivated · at least fourfold titer rise",
+          "value": 22,
+          "unit": "people",
+          "denominator": "28 paired Fluarix recipients",
+          "locator": "Results, Fig. 1a",
+          "ref": "q-influenza"
+        },
+        {
+          "id": "resource-laiv-response",
+          "label": "Live attenuated · at least fourfold titer rise",
+          "value": 4,
+          "unit": "people",
+          "denominator": "28 paired FluMist recipients",
+          "locator": "Results, Fig. 1a",
+          "ref": "q-influenza"
+        }
+      ]
+    }
+  ]
+}

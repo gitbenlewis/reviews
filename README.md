@@ -68,6 +68,10 @@ Follow a graft from its cell source to a motor exam, a home diary and the eviden
 
 Follow seizures, EEG findings and development over time, then explore KCNT1-related epilepsy from channel biology to clinical trials.
 
+### [The immune system](https://gitbenlewis.github.io/reviews/Immune-System-Atlas/)
+
+Follow a virus, a second encounter and a breath of pollen to see how innate and adaptive immunity work together in health and disease.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

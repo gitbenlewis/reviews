@@ -1,0 +1,241 @@
+[
+  {
+    "icon": "dendritic",
+    "name": "Dendritic cell",
+    "family": "Innate sentinel",
+    "origin": "Bone marrow precursors give rise to conventional dendritic cells. Many settle in barrier tissues.",
+    "signal": "Environmental cues and patterns of damage or infection influence how the cell presents antigen.",
+    "action": "Some travel through lymph to a draining node. There they show peptide and MHC complexes to T cells.",
+    "partners": "A naive T cell receives recognition and context. Other presenters can participate too.",
+    "fate": "Many activated dendritic cells are short-lived. Blood and tissue populations renew at different rates.",
+    "chapters": [
+      4,
+      13,
+      16
+    ],
+    "refs": [
+      "i-drain",
+      "i-dc"
+    ]
+  },
+  {
+    "icon": "neutrophil",
+    "name": "Neutrophil",
+    "family": "Innate phagocyte",
+    "origin": "Bone marrow supplies these abundant circulating white cells.",
+    "signal": "Signals from damaged or infected tissue and coated particles guide recruitment and uptake.",
+    "action": "A neutrophil can leave a small vessel and engulf material in tissue.",
+    "partners": "Macrophages clear many dying neutrophils as inflammation resolves.",
+    "fate": "Often short-lived, with a lifespan that changes in inflamed tissue.",
+    "chapters": [
+      4,
+      10,
+      30
+    ],
+    "refs": [
+      "i-neutrophils",
+      "a-skin"
+    ]
+  },
+  {
+    "icon": "macrophage",
+    "name": "Macrophage",
+    "family": "Innate resident or recruit",
+    "origin": "Some populations are established early in development. Others arise from circulating monocytes.",
+    "signal": "Local growth factors, damage signals and receptors for coated particles shape the response.",
+    "action": "In tissue, a macrophage can engulf debris, release signals and help rebuild an injured site.",
+    "partners": "A helper T cell can alter macrophage activity. Antibody and complement can help it capture a target.",
+    "fate": "Some populations persist and renew locally. Others turn over after an inflammatory episode.",
+    "chapters": [
+      4,
+      10,
+      27,
+      30
+    ],
+    "refs": [
+      "i-resident",
+      "a-tb",
+      "a-skin"
+    ]
+  },
+  {
+    "icon": "nk",
+    "name": "Natural killer cell",
+    "family": "Innate lymphocyte",
+    "origin": "Lymphoid precursors give rise to NK cells in blood and organs.",
+    "signal": "A balance of activating and inhibitory receptors reads stress signals and self molecules, including class I HLA.",
+    "action": "In tissues or blood, an NK cell can release cytokines or kill a stressed target.",
+    "partners": "Antibody bound to a cell can engage the NK cell receptor CD16.",
+    "fate": "Conventional NK cells turn over. Some human populations develop longer-lasting adaptive features.",
+    "chapters": [
+      12,
+      18,
+      24
+    ],
+    "refs": [
+      "i-nk",
+      "i-cyto"
+    ]
+  },
+  {
+    "icon": "tcell",
+    "name": "Cytotoxic T cell",
+    "family": "Adaptive lymphocyte",
+    "origin": "A precursor from marrow develops in the thymus. Naive CD8 T cells then circulate through lymphoid sites.",
+    "signal": "A selected T cell receptor recognizes a peptide together with MHC class I. Priming also requires context.",
+    "action": "After expansion, effectors can reach tissue and cause a recognized target cell to die.",
+    "partners": "A dendritic cell can start the response. Other cells help shape its duration and scale.",
+    "fate": "Many effectors disappear as the response contracts. A subset of descendants can persist as memory.",
+    "chapters": [
+      14,
+      15,
+      18,
+      23
+    ],
+    "refs": [
+      "i-adaptive",
+      "i-granules",
+      "i-priming"
+    ]
+  },
+  {
+    "icon": "helper",
+    "name": "Helper T cell",
+    "family": "Adaptive lymphocyte",
+    "origin": "Many conventional CD4 T cells leave the thymus and pass through lymph nodes and the spleen.",
+    "signal": "The receptor reads a particular peptide in MHC class II. Partner cells provide additional signals.",
+    "action": "Activated cells can work in a tissue or remain in lymphoid follicles to help B cells.",
+    "partners": "Different helper programs can support macrophages, barrier defenses or antibody responses.",
+    "fate": "Short-lived effectors and lasting memory populations can follow the same encounter.",
+    "chapters": [
+      15,
+      16,
+      17,
+      19
+    ],
+    "refs": [
+      "i-adaptive",
+      "i-tfh",
+      "i-loop"
+    ]
+  },
+  {
+    "icon": "bcell",
+    "name": "B cell",
+    "family": "Adaptive lymphocyte",
+    "origin": "B cells develop in marrow and complete additional maturation in peripheral lymphoid organs.",
+    "signal": "A membrane antibody binds an intact antigen. The B cell can process it and display peptides.",
+    "action": "A matching B cell can collect antigen in a follicle and seek T cell help at its edge.",
+    "partners": "Follicular helper T cells can support selection. Some antigens also elicit responses without conventional T cell help.",
+    "fate": "Activated B cells can generate antibody-secreting cells and memory B cells with different lifetimes.",
+    "chapters": [
+      14,
+      19,
+      20,
+      23
+    ],
+    "refs": [
+      "i-adaptive",
+      "i-memory",
+      "i-bcell"
+    ]
+  },
+  {
+    "icon": "plasma",
+    "name": "Plasma cell",
+    "family": "Adaptive antibody producer",
+    "origin": "Activated B cell descendants can become specialized secretory cells.",
+    "signal": "Survival signals in the local niche can sustain antibody production.",
+    "action": "Antibodies leave the cell and act in blood or at surfaces. Some plasma cells reside in marrow or mucosal tissue.",
+    "partners": "Their antibodies can enlist complement and cells carrying Fc receptors.",
+    "fate": "Some antibody producers are transient. Long-lived plasma cells can keep secreting without a new exposure.",
+    "chapters": [
+      19,
+      22,
+      23
+    ],
+    "refs": [
+      "i-iga",
+      "i-niche",
+      "i-fx"
+    ]
+  },
+  {
+    "icon": "mast",
+    "name": "Mast cell",
+    "family": "Innate tissue sentinel",
+    "origin": "Immature precursors enter tissues and mature near surfaces, nerves and small vessels.",
+    "signal": "Allergen can bridge neighboring IgE molecules bound to high-affinity receptors. Other inputs can activate mast cells too.",
+    "action": "Local signals can trigger rapid release of preformed mediators followed by new mediator production.",
+    "partners": "Antibody from a plasma cell can determine which allergen the mast cell detects.",
+    "fate": "These resident cells can persist, replenish granules and participate in later responses.",
+    "chapters": [
+      11,
+      21,
+      37
+    ],
+    "refs": [
+      "i-mast",
+      "i-allergy"
+    ]
+  },
+  {
+    "icon": "memoryB",
+    "name": "Memory B cell",
+    "family": "Adaptive recall",
+    "origin": "Some B cells activated by a previous encounter survive as a memory population.",
+    "signal": "A membrane antibody can recognize a familiar antigen. The kind of help received shapes the outcome.",
+    "action": "Memory B cells can circulate or reside in tissues. On renewed exposure, some divide and give rise to antibody-secreting descendants.",
+    "partners": "Helper T cells can support recall. Existing antibody can come from plasma cells long before those new descendants arrive.",
+    "fate": "A resting memory B cell can persist without continuously secreting antibody.",
+    "chapters": [
+      19,
+      20,
+      23
+    ],
+    "refs": [
+      "i-memory",
+      "f-memory",
+      "i-niche"
+    ]
+  },
+  {
+    "icon": "mait",
+    "name": "MAIT cell",
+    "family": "Innate-like T lymphocyte",
+    "origin": "Mucosal-associated invariant T cells develop through the thymus and are found in blood and tissues such as the liver.",
+    "signal": "A limited repertoire of rearranged T cell receptors can recognize certain microbial metabolites displayed by MR1.",
+    "action": "These cells can respond rapidly by releasing signals or killing targets. Inflammation can also activate them through cytokines.",
+    "partners": "A cell presenting MR1 and nearby cells releasing cytokines can provide different signals.",
+    "fate": "Their location and activation state vary across tissues and life stages. A snapshot in blood cannot establish their lifespan.",
+    "chapters": [
+      18,
+      36
+    ],
+    "refs": [
+      "i-mait",
+      "q-age"
+    ]
+  },
+  {
+    "icon": "eosinophil",
+    "name": "Eosinophil",
+    "family": "Innate granulocyte",
+    "origin": "Eosinophils develop in marrow, briefly pass through blood and can move into tissues.",
+    "signal": "Signals including the cytokine IL-5 support their development and survival. Chemokines can guide their movement into tissue.",
+    "action": "Granule contents and secreted mediators can influence barrier responses and contribute to injury during allergic inflammation.",
+    "partners": "Type 2 helper T cells and innate lymphoid cells can support the response. Eosinophils can act alongside mast cells.",
+    "fate": "Local signals can prolong survival. A blood count cannot reveal how many have reached a particular tissue.",
+    "chapters": [
+      11,
+      17,
+      29,
+      37
+    ],
+    "refs": [
+      "i-ilc",
+      "i-mast",
+      "a-worm"
+    ]
+  }
+]

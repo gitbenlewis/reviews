@@ -1,0 +1,160 @@
+[
+  {
+    "id": 1,
+    "title": "From a surface to a lymph node and back",
+    "refs": [
+      "i-resp",
+      "i-drain",
+      "i-priming",
+      "i-tfh",
+      "i-clear"
+    ],
+    "stages": [
+      [
+        "Airway",
+        "On arrival",
+        "A surface detects a disturbance",
+        "The airway lining moves mucus. If cells become infected, they can release interferons that give neighbors a warning. A dendritic cell gathers material from the tissue.",
+        "airway",
+        "virus",
+        "epithelial",
+        "dendritic"
+      ],
+      [
+        "Lymph",
+        "As information travels",
+        "The cargo travels with the cell",
+        "A dendritic cell carries material from the airway along a lymphatic vessel. Some free antigen can travel separately. The two routes need not deliver the same amount at the same moment.",
+        "lymph",
+        "dendritic",
+        "lymph",
+        "node"
+      ],
+      [
+        "Node",
+        "Over the following days",
+        "Rare matches meet",
+        "T cells scan displayed fragments, while B cells can bind intact antigen. Appropriate additional signals help matching cells expand. Some activated T cells support B cells in the node.",
+        "node",
+        "dendritic",
+        "helper",
+        "bcell"
+      ],
+      [
+        "Return",
+        "As control develops",
+        "The response returns to tissue",
+        "Effector T cells can reach the airway through blood. Antibodies can intercept free virus. Phagocytes clear debris as the tissue repairs, and some antigen-specific cells persist.",
+        "blood",
+        "tcell",
+        "antibody",
+        "airway"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "What was already there?",
+    "refs": [
+      "f-memory",
+      "i-lung",
+      "i-iga",
+      "i-memory",
+      "i-niche"
+    ],
+    "stages": [
+      [
+        "Before",
+        "Before a new exposure",
+        "Two kinds of persistence",
+        "Some plasma cells keep releasing antibody. Memory B cells can wait without continuously secreting it. Some memory T cells remain in tissue. These are separate ways for the past to affect the next encounter.",
+        "marrow",
+        "plasma",
+        "antibody",
+        "memoryB"
+      ],
+      [
+        "Surface",
+        "On arrival",
+        "An earlier interception",
+        "A matching antibody in mucus may bind a particle at the surface. It is already available. Making a new antibody-secreting cell would take longer.",
+        "airway",
+        "antibody",
+        "virus",
+        "epithelial"
+      ],
+      [
+        "Tissue",
+        "If cells become infected",
+        "A local response",
+        "Resident memory T cells can recognize antigen locally. Epithelial and innate responses still contribute. This cooperation can occur before a large wave of cells arrives from the circulation.",
+        "tissue",
+        "epithelial",
+        "memory",
+        "cytokine"
+      ],
+      [
+        "Recall",
+        "As the response develops",
+        "More cells join in",
+        "Memory B cells can produce new antibody-secreting descendants. An increased signal in blood cannot tell us how much antibody was in the airway at the instant of exposure.",
+        "node",
+        "memoryB",
+        "plasma",
+        "antibody"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "How an antibody can direct a mast cell",
+    "refs": [
+      "i-allergy",
+      "i-mast",
+      "a-mast",
+      "i-tfh"
+    ],
+    "stages": [
+      [
+        "Earlier",
+        "An earlier encounter",
+        "The story starts before this walk",
+        "In a sensitized person, earlier recognition and T cell help can support an IgE response to pollen. Other people encounter the same material without developing this response.",
+        "node",
+        "dendritic",
+        "helper",
+        "bcell"
+      ],
+      [
+        "IgE",
+        "Before this exposure",
+        "Antibody waits on the cell",
+        "Plasma cells make IgE. Receptors on tissue mast cells hold that IgE at the surface. Finding pollen-specific IgE in a test does not say how a particular walk will feel.",
+        "tissue",
+        "plasma",
+        "antibody",
+        "mast"
+      ],
+      [
+        "Pollen",
+        "During the walk",
+        "A possible rapid reaction",
+        "When enough matching allergen reaches a sensitized mast cell, it can bridge adjacent IgE molecules. The cell can release mediators such as histamine, contributing to itching and sneezing.",
+        "airway",
+        "pollen",
+        "mast",
+        "molecule"
+      ],
+      [
+        "History",
+        "After the walk",
+        "The two walkers differ",
+        "One reports symptoms in the pollen season and the other feels well. The history adds evidence the IgE test alone could not supply. The diagram shows one possible mechanism and cannot establish an individual diagnosis.",
+        "airway",
+        "pollen",
+        "airway",
+        "test"
+      ]
+    ]
+  }
+]
