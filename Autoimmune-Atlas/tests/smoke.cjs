@@ -161,6 +161,11 @@ function inspectRoutes(){
       throw Error('Broken content '+hash);
     if(document.documentElement.scrollWidth>innerWidth+1)throw Error('Overflow '+hash+' at '+innerWidth);
     if(main.querySelector('svg[role=img]:not([aria-label]),svg[aria-label=undefined]'))throw Error('Figure label '+hash);
+    for(const link of main.querySelectorAll('.files [data-download]')){
+      const style=getComputedStyle(link);
+      if(link.offsetHeight<44||parseFloat(style.paddingLeft)<12||parseFloat(style.paddingRight)<12)
+        throw Error('Download label has too little space at '+innerWidth);
+    }
     for(const group of main.querySelectorAll('.check')){
       if(group.querySelectorAll('[data-answer=true]').length!==1)throw Error('Answer key '+hash);
     }
