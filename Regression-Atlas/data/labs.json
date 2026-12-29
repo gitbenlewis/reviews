@@ -1,0 +1,385 @@
+[
+  {
+    "id": 1,
+    "title": "The perfect forecast",
+    "question": "Which fields would you know before the day begins?",
+    "action": "Choose inputs for a staffing decision, then reveal what happened on 1 January.",
+    "read": "Reconstructing the total after closing can be useful for reconciliation. A forecast must use earlier information.",
+    "limit": "The first day has no lag history in this file. We start matched forecasts after seven days.",
+    "source": "Observed · UCI bikes",
+    "lessons": [
+      1,
+      2,
+      3
+    ],
+    "refs": [
+      "D1",
+      "D5"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Beat last week",
+    "question": "Does a model improve on the same weekday last week?",
+    "action": "Choose a development window and change the available lags, penalty or tree depth. Inspect a day before revealing the final period.",
+    "read": "A negative signed error means too few rentals were forecast. Each day uses the true preceding counts available that morning.",
+    "limit": "The date cutoff protects this demonstration only if you leave the final scores out of every tuning decision. Reloading cannot undo a look.",
+    "source": "Observed · UCI bikes",
+    "lessons": [
+      4,
+      5,
+      28,
+      43,
+      46
+    ],
+    "refs": [
+      "D1",
+      "D5",
+      "D8",
+      "D27"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Fit a line by hand",
+    "question": "Which line minimizes the sum of squared residuals?",
+    "action": "Drag the fitted line, use the arrow keys or adjust the sliders. Move the third response, then find the least squares fit.",
+    "read": "The intercept shifts the whole line. The slope rotates it. At the optimum both the residual sum and the x-weighted residual sum vanish.",
+    "limit": "A duplicate column leaves the fitted values intact but the individual slopes lose a unique solution.",
+    "source": "Constructed · three jobs",
+    "lessons": [
+      6,
+      7,
+      8
+    ],
+    "refs": [
+      "D25",
+      "D6"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "A point with influence",
+    "question": "Would one more observation change the result?",
+    "action": "Add the distant point. Compare the fitted slope with the original and switch between diagnostics.",
+    "read": "Leverage depends on the design. Cook’s distance also uses the residual. A fan suggests changing spread. A bend suggests a missing mean pattern.",
+    "limit": "Check provenance and the scientific reason to retain a point. HC3 changes uncertainty estimates and cannot repair a wrong mean.",
+    "source": "Simulated · jobs",
+    "lessons": [
+      10,
+      11,
+      12,
+      29
+    ],
+    "refs": [
+      "D6",
+      "D23"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Switch the reference",
+    "question": "Which coefficient changes when the reference group changes?",
+    "action": "Swap A and B. Move the comparison point and try removing the product term.",
+    "read": "A main group coefficient describes the difference at the origin of x. An interaction lets that difference change as x changes.",
+    "limit": "A fitted contrast conditions on the included variables. A causal interpretation requires a separate design argument.",
+    "source": "Constructed · two groups",
+    "lessons": [
+      9,
+      13,
+      15
+    ],
+    "refs": [
+      "D25",
+      "D26"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "An unseen category",
+    "question": "What does the encoder do with a level it never saw?",
+    "action": "Set the minimum training frequency. Inspect a familiar level, a rare one and a new one. Then mask the measurement.",
+    "read": "Pool rare levels only when the training data support such a group. Report any fallback for novel values. A reference category is a modeling choice.",
+    "limit": "The new level has no fitted effect of its own. Pooling, declining to score and using an explicit fallback answer different questions.",
+    "source": "Constructed · categories",
+    "lessons": [
+      13,
+      14,
+      15
+    ],
+    "refs": [
+      "D26",
+      "D19"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "From score to probability",
+    "question": "Do equal steps in a fitted score give equal probability changes?",
+    "action": "Move the linear predictor and switch the inverse link. Then compare two starting risks under the same odds ratio.",
+    "read": "The logit inverse maps zero to one half. Probit uses the normal distribution. Complementary log-log has asymmetric tails.",
+    "limit": "An equal numerical score across links is a mathematical comparison. A refit generally changes the coefficients.",
+    "source": "Calculated · binary outcome",
+    "lessons": [
+      16,
+      17,
+      18
+    ],
+    "refs": [
+      "D7",
+      "D21"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Time at risk",
+    "question": "When does doubling a count leave the rate unchanged?",
+    "action": "Change observation time or the group indicator, then try a zero exposure.",
+    "read": "A log offset adds log exposure with a fixed coefficient of one. Doubling observation time doubles the expected count at a constant rate.",
+    "limit": "A positive exposure and a positive fitted mean are required here. Structural zeros and extra variation deserve their own checks.",
+    "source": "Constructed · event counts",
+    "lessons": [
+      19,
+      20,
+      46
+    ],
+    "refs": [
+      "D7",
+      "D27"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Bias and variance",
+    "question": "What moves when a model learns the noise?",
+    "action": "Try the exact four-fit example first. Then hold the sample size fixed, change polynomial degree and inspect the same x across fresh fits.",
+    "read": "Averaging the fitted curves reveals bias. Their spread across training draws estimates variance. Fresh response noise remains even if the true curve is known.",
+    "limit": "This decomposition uses squared error with independent new noise. The fixed training grid isolates response variation. It omits random sampling of x.",
+    "source": "Simulated · known mean",
+    "lessons": [
+      21,
+      26,
+      27,
+      30,
+      45
+    ],
+    "refs": [
+      "D24",
+      "D25"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Follow a penalty path",
+    "question": "How much shrinkage buys useful stability?",
+    "action": "Move along the penalty path. Change the penalty mix and the correlation between the first two predictors.",
+    "read": "Compare the minimum validation error with a rule that selects the strongest eligible penalty within one estimated standard error of that minimum.",
+    "limit": "The fold standard error is a selection heuristic. Correlated folds do not yield a conventional confidence interval. A selected feature has no automatic causal status.",
+    "source": "Simulated · six features",
+    "lessons": [
+      22,
+      23,
+      24
+    ],
+    "refs": [
+      "D8",
+      "D9",
+      "D25"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Hide the signal",
+    "question": "Can a component explain almost all feature variance and miss the outcome?",
+    "action": "Move the signal from the wide axis to the narrow one. Change the number of components without changing the split.",
+    "read": "Principal components regression preserves variation in predictors. Partial least squares also uses the response. Both learn their directions on training rows.",
+    "limit": "These are centered features in original units. Scaling changes the geometry. A second component or a supervised method is no guarantee of improvement.",
+    "source": "Simulated · two axes",
+    "lessons": [
+      25,
+      26,
+      44
+    ],
+    "refs": [
+      "D10",
+      "D25"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "A screen that sees the answers",
+    "question": "Does screening still appear useful after shuffling the outcome?",
+    "action": "Switch between signal and permuted labels. Compare screening before splitting, screening within the fold and nested tuning.",
+    "read": "The fixed and deliberately contaminated fits use ten features. The nested pipeline chooses a count by inner validation. Inspect the identities in each fold.",
+    "limit": "One permutation is a diagnostic example. It cannot by itself establish a null distribution or a p-value.",
+    "source": "Simulated · 500 features",
+    "lessons": [
+      23,
+      25,
+      44
+    ],
+    "refs": [
+      "D11",
+      "D19",
+      "D20"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Borrow strength",
+    "question": "Who benefits most from a shared mean?",
+    "action": "Adjust a group’s sample size and residual variance. Compare the raw group mean with complete and partial pooling.",
+    "read": "With a Gaussian random intercept and independent residuals, each additional visit gives the group’s own mean more weight. The population and group estimates coincide if their means agree.",
+    "limit": "The formula assumes known variance components and independent residuals. Estimated components and correlated visits introduce additional uncertainty.",
+    "source": "Simulated · repeated visits",
+    "lessons": [
+      31,
+      32,
+      33
+    ],
+    "refs": [
+      "D12"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "A new visit or a new person",
+    "question": "Whose information may the model use?",
+    "action": "Contrast known and new visits. Compare the recording splits or inspect a random-slope fit to the growth study.",
+    "read": "Use only past observations to estimate effects for known groups. For an unseen group under an identity link, use the population mean before seeing its outcomes.",
+    "limit": "Interpolated scores, unobserved follow-up and changes of setting limit the claims. Keep people, chicks and simulated visits separate.",
+    "source": "Observed and simulated · groups",
+    "lessons": [
+      31,
+      33,
+      34,
+      35,
+      42
+    ],
+    "refs": [
+      "D2",
+      "D3",
+      "D8",
+      "D12",
+      "D19"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Build the risk set",
+    "question": "Who is still under observation just before each event?",
+    "action": "Step through event times. Move C’s censoring time and change the trial coefficient in the partial likelihood.",
+    "read": "Entry is open on the left and exit is closed on the right. People censored at a tied event time contribute to that risk set. Events precede censoring.",
+    "limit": "The small sample illustrates mechanics. It has very little information for a hazard ratio. Censoring must be conditionally independent for standard interpretations.",
+    "source": "Constructed · ten records",
+    "lessons": [
+      36,
+      37
+    ],
+    "refs": [
+      "D13",
+      "D16"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Beyond a hazard ratio",
+    "question": "What else do you need to predict absolute survival?",
+    "action": "Change the reference survival and hazard ratio. Then inspect the fitted associations, diagnostics, time-varying simulation and assessment horizons.",
+    "read": "A hazard ratio compares instantaneous rates among those still at risk. Under proportional hazards, a matching baseline converts the contrast into survival at a stated time.",
+    "limit": "The historical association is descriptive. Discrimination, calibration and a proportional hazards diagnostic address different questions. No individual care decision follows.",
+    "source": "Observed and simulated · survival",
+    "lessons": [
+      38,
+      39,
+      40
+    ],
+    "refs": [
+      "D4",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Draw the split",
+    "question": "Which rows belong together for your claim?",
+    "action": "Choose the target, then a design and fold. Inspect shared IDs, class counts and the dates on either side of the split.",
+    "read": "Rows are ordered from day 1 through 30. Ten people appear three times each. For the time task, allow two full days for each outcome to become available.",
+    "limit": "Matching class proportions cannot fix person overlap. More folds and more repeats reuse the same independent units.",
+    "source": "Simulated · ordered visits",
+    "lessons": [
+      41,
+      42,
+      43
+    ],
+    "refs": [
+      "D19",
+      "D5"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Tune without peeking",
+    "question": "How good can noise look after a large search?",
+    "action": "Increase the number of unrelated predictors. Inspect the winner on new data. Then trace an outer and inner split for a real selection procedure on simulated genes.",
+    "read": "The search shows why winning validation error is optimistic. In the nested run, every transform and choice is learned before the outer assessment.",
+    "limit": "Even nested estimates become exploratory if you keep changing the procedure after inspecting the outer results.",
+    "source": "Simulated · search and screening",
+    "lessons": [
+      44,
+      45,
+      48
+    ],
+    "refs": [
+      "D11",
+      "D19",
+      "D20"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Same rank, different probabilities",
+    "question": "Could a good ranking produce poor decisions?",
+    "action": "Stretch or compress the log odds. Set the threshold and the relative cost of missing a positive. Inspect the denominators.",
+    "read": "Strictly increasing transformations preserve order. They can change calibration, loss and decisions at a fixed probability threshold.",
+    "limit": "Forty designed outcomes make calibration exact for one setting. Real calibration requires fresh observations and uncertainty. Pick costs and thresholds before assessment.",
+    "source": "Constructed · 40 outcomes",
+    "lessons": [
+      17,
+      47,
+      48
+    ],
+    "refs": [
+      "D21",
+      "D27"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Defend the forecast",
+    "question": "Would you use a perfect historical score to set staffing?",
+    "action": "Audit a flawed analysis, choose a comparison and record your own forecast. Then inspect the locked evidence, weigh next steps and save a report.",
+    "read": "Subgroup errors and their support can change the decision. An attractive mean score can hide a system change, a new setting or an unsupported group.",
+    "limit": "The historical final period is public within this file. Any change informed by its results needs new assessment data. The report grades the reasoning, regardless of the winning model.",
+    "source": "Capstone · UCI bikes",
+    "lessons": [
+      46,
+      48,
+      49,
+      50
+    ],
+    "refs": [
+      "D1",
+      "D5",
+      "D20",
+      "D22",
+      "D23",
+      "D27"
+    ]
+  }
+]

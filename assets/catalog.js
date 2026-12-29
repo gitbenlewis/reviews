@@ -42,16 +42,18 @@ for (const card of cards) {
   const terms = [card.querySelector('h2').textContent, card.querySelector('p').textContent,
     card.querySelector('.kind').textContent, card.dataset.terms, card.dataset.format,
     ...topics.map(btn => btn.textContent)];
-  if (card.querySelector('[data-kind="examples"]')) terms.push('code examples Python R');
+  const examples = card.querySelector('[data-kind="examples"]');
+  if (examples && !examples.dataset.languages) terms.push('code examples Python R');
   const words = tokens(terms.join(' '));
   indexes.set(card.querySelector('h2 a').getAttribute('href'), words);
-  directory.set(card, words);
+  directory.set(card, examples?.dataset.languages ? [...words, ...tokens('code examples ' + examples.dataset.languages)] : words);
 }
 const files = new Map();
 for (const row of releases) {
   const words = indexes.get(row.querySelector('h3 a').getAttribute('href'));
   for (const link of row.querySelectorAll('.file')) {
-    files.set(link, [...words, ...tokens(link.title + ' ' + link.download)]);
+    const code = link.dataset.languages ? ' code examples ' + link.dataset.languages : '';
+    files.set(link, [...words, ...tokens(link.title + ' ' + link.download + code)]);
   }
 }
 

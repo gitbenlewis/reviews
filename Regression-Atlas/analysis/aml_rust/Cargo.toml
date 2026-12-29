@@ -1,0 +1,11 @@
+[package]
+name = "aml-models"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "aml_models"
+crate-type = ["rlib", "cdylib"]
+
+[workspace]

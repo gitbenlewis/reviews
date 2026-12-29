@@ -90,6 +90,10 @@ Compare how immune responses affect different organs, explore 32 disease profile
 
 Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction, then test those ideas against observed relatives in blood.
 
+### [Regression and statistical learning](https://gitbenlewis.github.io/reviews/Regression-Atlas/)
+
+Find the hidden answer in a bike forecast, refit a regression line and test how well models travel to new people and future dates.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

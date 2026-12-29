@@ -1,0 +1,25 @@
+{
+  "key": "regression",
+  "python": "exercises.py",
+  "r": "exercises.R",
+  "selectOriginal": true,
+  "additional": [
+    "rust/src/fit.rs"
+  ],
+  "pythonSetup": "Use Python 3.10 or later with NumPy installed.",
+  "rSetup": "Use R with the survival package for exercise 8 or the complete set.",
+  "pythonNote": "Add --details for row and fold diagnostics. Use --explore when testing altered inputs.",
+  "rNote": "Add --details for row and fold diagnostics. Use --explore when testing altered inputs.",
+  "units": [
+    ["1", "Score saved forecasts", "score_forecasts", "In the final period, saved ridge forecasts reduce mean absolute error by 250.45 rentals per day relative to the seven-day seasonal forecast."],
+    ["2", "Fit a line", "line_intervals", "Raising the last response by two changes the fitted slope from 1.5 to 2.5 response units per x unit."],
+    ["3", "Change the reference level", "category_contrasts", "Both encodings give a B minus A contrast of 3 response units at x = 1 and 6 at x = 4."],
+    ["4", "Odds and rates", "odds_and_rates", "The fitted odds and rate ratios are both 2, while the exposure model predicts 10 and 20 events at 20 weeks."],
+    ["5", "Bias and variance", "bias_variance", "For the first simulated training draw at x = 0, degree eight predicts 0.3161 response units and ridge with λ = 0.05 predicts 1.1890."],
+    ["6", "Components and feature screening", "feature_selection", "Selecting features within folds gives a root mean squared error of 1.208 response units, compared with 0.863 after screening on all labels."],
+    ["7", "Pool repeated visits", "partial_pooling", "With known variances, the later-visit mean absolute error is 1.50 per visit or 1.33 with equal person weights."],
+    ["8", "Delayed entry and tied deaths", "cox_efron", "On day 3, two of eight at risk have events, giving a survival step of 0.75 and an Efron likelihood factor of 1/(8 × 7) at β = 0."],
+    ["9", "Grouped nested validation", "nested_validation", "After tuning on inner folds, the held-out mean absolute errors are 1.168 response units for ridge and 2.966 for the training mean."],
+    ["10", "Ranking and calibration", "calibration", "Sharpening preserves AUC at 0.85 and reduces the calibration slope from 1 to 0.5."]
+  ]
+}

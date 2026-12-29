@@ -1,0 +1,298 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const os = require('node:os');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const root = path.resolve(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root, name));
+
+async function go(page, hash) {
+  await page.evaluate(target => {
+    if (location.hash === '#' + target) return;
+    return new Promise(resolve => {
+      window.addEventListener('hashchange', () => resolve(), {once:true});
+      location.hash = target;
+    });
+  }, hash);
+  assert.doesNotMatch(await page.locator('main h1').first().innerText(), /could not be found/i, hash);
+}
+
+async function download(page, selector, name) {
+  const [file] = await Promise.all([page.waitForEvent('download'), page.locator(selector).first().click()]);
+  assert.equal(file.suggestedFilename(), name);
+  const bytes = fs.readFileSync(await file.path());
+  await file.delete();
+  return bytes;
+}
+
+// Called by the repository's catalog checks when this chapter is listed.
+async function smoke(page) {
+  await page.locator('#sections a[href="#aml"]').click();
+  await page.locator('#c-person').selectOption('003');
+  assert.match(await page.locator('.results').innerText(), /received kit differs/);
+  await page.locator('.case-tabs a[href^="#aml/survival"]').click();
+  await page.locator('#c-day').waitFor();
+  assert.equal(await page.locator('#c-person').inputValue(), '003');
+  assert.match(await page.locator('.results').innerText(), /54\/55/);
+  await page.locator('.case-tabs a[href^="#aml/code"]').click();
+  await page.locator('[data-to="hybrid"]').click();
+  assert.match(await page.locator('.case-source pre').first().textContent(), /ct\.CDLL/);
+  await go(page, 'lab/3');
+  await page.locator('[data-set="fit"]').click();
+  assert.match(await page.locator('.results').innerText(), /Minimum reached/);
+  await page.locator('[data-reset]').click();
+  assert.equal(await page.locator('#c-slope').inputValue(), '1');
+}
+module.exports = smoke;
+
+async function checks(page) {
+  const $ = s => page.locator(s);
+  const click = (k,v) => $('[data-set="' + k + '"][data-to="' + v + '"]').click();
+  const select = (k,v) => $('#c-' + k).selectOption(v);
+  const results = () => $('.results').innerText();
+  await go(page, 'home');
+  const errors = await $('.readout').innerText();
+  await click('degree','12');
+  assert.notEqual(await $('.readout').innerText(), errors);
+  await page.keyboard.press('/');
+  assert.ok(await $('#query').evaluate(el => el === document.activeElement));
+  await $('#query').fill('AML rust');
+  await page.keyboard.press('Enter');
+  await $('.case-source').first().waitFor({state:'attached'});
+  assert.ok(!await $('#search').isVisible());
+  await $('#find').click();
+  await $('#query').fill('PyO3 Cargo');
+  assert.equal(await $('#matches a[href^="#lab/"]').count(), 20);
+  await page.keyboard.press('Escape');
+  await $('#search').waitFor({state:'hidden'});
+  assert.ok(await $('#find').evaluate(el=>el===document.activeElement));
+  await go(page, 'lesson/17');
+  const answer = await page.evaluate(() => JSON.parse(document.querySelector('#records').textContent).lessons[16].quiz[0].answer);
+  await click('q0', answer === 0 ? 1 : 0);
+  assert.match(await $('.quiz .note').innerText(), /Look again/);
+  await click('q0', answer);
+  assert.match(await $('.quiz .note').innerText(), /Correct/);
+  await $('[data-reset]').click();
+  assert.equal(await $('.quiz .note').count(), 0);
+  await $('.crosslink a').click();
+  await $('#c-age').waitFor();
+  await $('#c-age').press('Home');
+  const lower = await $('#c-age').inputValue();
+  await $('#c-age').press('ArrowRight');
+  assert.equal(+await $('#c-age').inputValue(), +lower + 1);
+  await page.reload();
+  assert.equal(+await $('#c-age').inputValue(), +lower + 1);
+  await select('person','003');
+  assert.equal(await $('#c-age').inputValue(), '30');
+  await click('response','CR');
+  assert.match(await results(), /75 \/ 120/);
+  await go(page, 'aml/visits?person=002');
+  assert.match(await results(), /no selected neutrophil visit/);
+  await select('summary','support');
+  assert.match(await results(), /Follow-up thins/);
+  await go(page, 'aml/survival');
+  const risk = $('.table-scroll[aria-label="Risk sets on day 118"] tbody tr').first();
+  assert.deepEqual(await risk.locator('td').allInnerTexts(), ['55','1','1','53','91.55%']);
+  await click('endpoint','EFS');
+  assert.equal(await $('#c-day').inputValue(), '1');
+  assert.match(await results(), /72 \/ 120/);
+  await $('#c-day').press('End');
+  assert.match(await results(), /Day 533/);
+  await click('day',1);
+  assert.match(await results(), /25 induction failures/);
+  await go(page, 'aml/validation');
+  await click('fold',1);
+  assert.match(await results(), /training partition/);
+  await click('fold',5);
+  assert.match(await results(), /excludes this entire fold/);
+  await go(page, 'aml/code');
+  for (const mode of ['rust','hybrid','r','python']) {
+    await click('language',mode);
+    for (const entry of await $('.case-source').all()) {
+      const name = await entry.locator('summary').innerText();
+      assert.equal(await entry.locator('pre').textContent(), read(name).toString());
+      const target = {rust:'logistic',hybrid:'aml_logistic',python:'sm.GLM',r:'glm'}[mode];
+      assert.equal(await entry.locator('mark').textContent(),target);
+    }
+  }
+  await click('language','hybrid');
+  await click('model','cox');
+  assert.deepEqual(await $('.case-source mark').allTextContents(),['aml_cox','aml_cox']);
+  for (const source of await $('.case-source').all()) {
+    await source.locator('summary').click();
+    await page.waitForFunction(el=>{
+      const p=el.querySelector('pre').getBoundingClientRect();
+      const m=el.querySelector('mark').getBoundingClientRect();
+      return m.top>p.top && m.bottom<p.bottom && m.left>=p.left && m.right<=p.right;
+    },await source.elementHandle());
+  }
+  await go(page, 'compare');
+  await select('outcome','time');
+  assert.match(await results(), /Cox/);
+  await select('missing','absent');
+  assert.match(await results(), /Insufficient information/);
+  await $('[data-reset]').click();
+  assert.equal(await $('.method-pair article').count(), 2);
+  await go(page, 'library/glossary');
+  await $('#filter').fill('censoring');
+  assert.ok(await $('[data-filter]:visible').count() > 0);
+  await $('#filter').fill('zxzxzxzx');
+  assert.ok(await $('#empty').isVisible());
+  await go(page, 'library/sources');
+  await $('#filter').fill('LUMEN-301');
+  assert.ok(await $('[data-filter]:visible').count() >= 2);
+  await go(page, 'library/data');
+  const example = $('example-code[exercise="8"]');
+  await example.locator('xpath=..').locator('summary').first().click();
+  for (const [mode,cmd] of [['python','exercises.py 8'],['r','exercises.R 8'],['rust','Cargo.toml -- 8'],['native','python_rust.py 8']]) {
+    await example.locator('[data-mode="' + mode + '"]').click();
+    assert.ok((await example.locator('code.command').textContent()).includes(cmd));
+    assert.ok((await example.locator('code.code').textContent()).length > 100);
+  }
+  for (const kind of ['examples','evidence']) {
+    const zip = 'Regression-' + kind + '.zip';
+    assert.ok((await download(page,'[data-zip="' + zip + '"]',zip)).equals(read('output/data/' + zip)));
+  }
+  await go(page, 'lab/3');
+  await $('[data-drag]').scrollIntoViewIfNeeded();
+  const box = await $('[data-drag]').boundingBox();
+  await page.mouse.move(box.x+box.width*.4,box.y+box.height*.4);
+  await page.mouse.down();
+  await page.mouse.move(box.x+box.width*.4,box.y+box.height*.2,{steps:3});
+  await page.mouse.up();
+  assert.notEqual(await $('#c-intercept').inputValue(), '1');
+  await click('fit',1);
+  await $('#c-y').press('ArrowRight');
+  assert.match(await results(), /Minimum reached/);
+  await go(page, 'lab/14');
+  await select('sample','voice');
+  await click('split','row');
+  assert.match(await results(), /Shared people/);
+  await go(page, 'lab/16');
+  await select('panel','score');
+  await click('horizon',365);
+  assert.match(await results(), /365/);
+  await go(page, 'lab/18');
+  await click('mode','nested');
+  await click('inner',3);
+  assert.match(await results(), /Inner validation/i);
+  await go(page, 'lab/20');
+  for (const id of ['today','shuffle','search','metric']) await $('#c-'+id).check();
+  await select('design','future');
+  await select('baseline','lag');
+  await click('audited',1);
+  assert.match(await results(), /8 \/ 8/);
+  await select('decision','study');
+  await select('reason','limits');
+  const report = (await download(page,'[data-report]','forecast-review.md')).toString();
+  for (const phrase of ['8 of 8 design checks','Study locally before transfer','Ridge MAE','CC BY 4.0']) assert.ok(report.includes(phrase), phrase);
+  await page.reload();
+  await $('[data-reset]').click();
+  assert.match(await $('.controls').innerText(), /already visible/);
+  await go(page, 'lab/2');
+  await select('family','ols');
+  assert.match(await results(), /Exploratory change/);
+}
+
+async function run() {
+  const cached = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+  const {chromium} = require(fs.existsSync(cached) ? cached : 'playwright');
+  const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'chrome'});
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'Atlas offline '));
+  const standalone = path.join(dir,'single file.html');
+  fs.writeFileSync(standalone,read('index.html'));
+  const errors = [];
+  const observe = page => {
+    page.setDefaultTimeout(12000);
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', msg => { if(msg.type()==='error') errors.push(msg.text()); });
+    return page;
+  };
+  const chapter = JSON.parse(read('chapter.json'));
+  const base = '/reviews/Regression-Atlas/';
+  const files = new Map([[base,'index.html'],...Object.values(chapter.resources).map(f=>[base+f,f])]);
+  const server = http.createServer((req,res)=>{
+    const name = files.get(req.url);
+    if(!name) {res.writeHead(404).end();return;}
+    const mime = name.endsWith('pdf') ? 'application/pdf' : name.endsWith('zip') ? 'application/zip' : 'text/html; charset=utf-8';
+    res.writeHead(200,{'Content-Type':mime}).end(read(name));
+  });
+  try {
+    await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+    const host = 'http://127.0.0.1:' + server.address().port + base;
+    const web = observe(await browser.newPage({viewport:{width:1280,height:900}}));
+    await web.goto(host);
+    await smoke(web);
+    for (const file of Object.values(chapter.resources)) {
+      const result = await web.request.get(host+file);
+      assert.equal(result.status(),200);
+      assert.ok((await result.body()).equals(read(file)),file);
+    }
+    await web.close();
+    console.log('Passed chapter interaction and resource checks over HTTP');
+    const url = pathToFileURL(standalone).href;
+    const page = observe(await browser.newPage({offline:true,reducedMotion:'reduce',viewport:{width:1280,height:900}}));
+    page.on('request', req=>{if(req.url().startsWith('http'))errors.push(req.url());});
+    await page.goto(url);
+    await checks(page);
+    console.log('Passed offline interactions, language views, direct source comparisons, ZIPs and report');
+    const routes = await page.evaluate(() => {
+      const d = JSON.parse(document.querySelector('#records').textContent);
+      return ['home','lessons','labs','compare','library','library/sources','library/glossary',
+        ...['records','remission','survival','visits','validation','code'].map(t=>'aml/'+t),
+        ...d.lessons.map(l=>'lesson/'+l.id),...d.labs.map(l=>'lab/'+l.id)];
+    });
+    for (const width of [320,390,768,931,1280]) {
+      const mobile = width<700;
+      const p = observe(await browser.newPage({offline:true,hasTouch:mobile,isMobile:mobile,
+        viewport:{width,height:850},reducedMotion:'reduce'}));
+      await p.goto(url);
+      if(mobile){
+        await p.locator('.case-banner').tap();
+        await p.locator('[data-set="person"][data-to="002"]').tap();
+        assert.match(await p.locator('.results').innerText(),/Without a dose/);
+        await p.locator('[data-reset]').tap();
+        assert.equal(await p.locator('#c-person').inputValue(),'016');
+      }
+      const bad = await p.evaluate(hashes => {
+        const problems = [];
+        for(const a of document.querySelectorAll('#sections a')){
+          if(a.clientHeight>2*parseFloat(getComputedStyle(a).lineHeight)+5) problems.push('wrapped navigation');
+        }
+        for (const name of hashes) {
+          history.replaceState(null,'','#'+name);
+          window.dispatchEvent(new HashChangeEvent('hashchange'));
+          const main = document.querySelector('main');
+          if(!main.querySelector('h1') || /NaN|Infinity|could not be found/.test(main.innerText)) problems.push(name+' content');
+          if(document.documentElement.scrollWidth>innerWidth+1) problems.push(name+' layout');
+          for(const svg of main.querySelectorAll('svg[role="img"]')){
+            const id = svg.getAttribute('aria-labelledby');
+            if (!document.getElementById(id)?.textContent.trim()) problems.push(name+' inaccessible chart');
+          }
+          for (const cell of main.querySelectorAll('thead th')) {
+            if(!cell.clientWidth||!/^\w+$/.test(cell.textContent))continue;
+            const range=document.createRange();
+            range.selectNodeContents(cell);
+            if(range.getClientRects().length>1) problems.push(name+' split heading '+cell.textContent);
+          }
+          if(name.startsWith('lesson/') && main.querySelectorAll('fieldset.quiz').length!==2) problems.push(name+' quiz');
+          if(name.startsWith('lab/') && !main.querySelector('.results')?.innerText.trim()) problems.push(name+' lab');
+        }
+        return problems;
+      },routes);
+      assert.deepEqual(bad,[]);
+      await p.close();
+      console.log(width+'px · '+routes.length+' routes');
+    }
+    assert.deepEqual(errors,[]);
+    console.log('No script errors or unexpected network loads');
+  } finally {
+    server.close();
+    await browser.close();
+    fs.unlinkSync(standalone);
+    fs.rmdirSync(dir);
+  }
+}
+if(require.main===module)run().catch(error=>{console.error(error);process.exitCode=1;});

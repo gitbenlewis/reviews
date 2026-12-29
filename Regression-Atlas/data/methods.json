@@ -1,0 +1,404 @@
+[
+  {
+    "key": "ols",
+    "name": "Ordinary least squares",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "plain",
+    "size": "small",
+    "lesson": 6,
+    "target": "Conditional mean at fixed covariates",
+    "formula": "μ = β₀ + xᵀβ",
+    "loss": "Minimize the sum of squared residuals.",
+    "scale": "A one-unit increase in x adds β units of response, holding other terms fixed in an additive fit.",
+    "assume": "Full column rank for unique coefficients and a credible mean shape. Classical small-sample intervals add assumptions about errors.",
+    "tune": "Specify interactions and basis before assessment.",
+    "check": "Plot residuals against fitted values. Inspect leverage, rank and influence.",
+    "validate": "Use a training-mean or seasonal baseline and matched MAE and RMSE.",
+    "trade": "Start here for a transparent linear contrast. Nearly duplicate columns can destabilize it even when prediction barely moves."
+  },
+  {
+    "key": "ridge",
+    "name": "Ridge",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "plain",
+    "size": "wide",
+    "lesson": 22,
+    "target": "A regularized linear mean predictor",
+    "formula": "RSS/(2n) + λ‖β‖²/2",
+    "loss": "Minimize squared error with a quadratic cost on slopes.",
+    "scale": "A slope gives the fitted change per training standard deviation. Ridge shrinks the vector’s overall length. Individual slopes can increase with correlated predictors.",
+    "assume": "Comparable scales and a useful dense linear approximation. Leave the intercept unpenalized.",
+    "tune": "Tune λ within training. Here Ridge alpha equals nλ.",
+    "check": "Inspect shrinkage, condition and validation loss across λ.",
+    "validate": "Refit scaling in each inner loop. Compare outer prediction error to OLS when estimable.",
+    "trade": "Correlated predictors can share weight. Bias is the price. Ridge does not deliver a short selected list."
+  },
+  {
+    "key": "lasso",
+    "name": "Lasso",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "plain",
+    "size": "wide",
+    "lesson": 23,
+    "target": "A sparse linear predictor",
+    "formula": "RSS/(2n) + λ‖β‖₁",
+    "loss": "Minimize squared error plus absolute coefficient cost.",
+    "scale": "Each retained coefficient is conditional on a selected, shrunken fit.",
+    "assume": "A sparse approximation is plausible and feature scales are comparable.",
+    "tune": "Choose λ or use a prespecified one-standard-error rule.",
+    "check": "Inspect nonzero counts, sign changes and selection frequency.",
+    "validate": "Repeat all selection in training folds. Report outer error and stability separately.",
+    "trade": "Useful for compact scores. Two interchangeable measurements can alternate across samples. Avoid ordinary post-selection p-values."
+  },
+  {
+    "key": "elastic",
+    "name": "Elastic net",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "plain",
+    "size": "wide",
+    "lesson": 24,
+    "target": "A predictor balancing sparsity and sharing",
+    "formula": "RSS/(2n) + λ[(1−α)‖β‖²/2 + α‖β‖₁]",
+    "loss": "Combine absolute and quadratic penalties.",
+    "scale": "Slopes on the training scale contain shrinkage from both penalties.",
+    "assume": "Useful linear structure and enough independent observations to tune two settings.",
+    "tune": "Tune λ and mix α jointly. Here ElasticNet alpha is λ and l1_ratio is α.",
+    "check": "Trace active coefficients together and vary their correlation.",
+    "validate": "Use the same inner partitions for every pair of settings and a separate outer assessment.",
+    "trade": "Often retains correlated groups more readily than lasso. A wider search can overfit noisy validation scores."
+  },
+  {
+    "key": "pcr",
+    "name": "Principal components regression",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "derived",
+    "size": "wide",
+    "lesson": 25,
+    "target": "Mean on a low-dimensional predictor subspace",
+    "formula": "μ = β₀ + (x − x̄)ᵀVₖγ",
+    "loss": "Preserve predictor variance first, then minimize response error in the retained scores.",
+    "scale": "A coefficient weights a direction in feature space. Its sign follows the arbitrary direction sign.",
+    "assume": "High-variance directions carry useful signal. Center and decide whether to scale.",
+    "tune": "Choose the component count for prediction in training.",
+    "check": "Compare variance explained in X with held-out response error.",
+    "validate": "Fit directions anew within each split. Compare predictions or subspaces across implementations.",
+    "trade": "Large compression can denoise many measurements. A narrow direction may hold all useful response information."
+  },
+  {
+    "key": "pls",
+    "name": "Partial least squares",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "derived",
+    "size": "wide",
+    "lesson": 25,
+    "target": "A regression on supervised scores",
+    "formula": "μ = b₀ + t₁b₁ + … + tₖbₖ",
+    "loss": "Construct successive predictor scores using covariance with the response, then regress.",
+    "scale": "Each score combines the original variables. Interpret predictions on the outcome scale.",
+    "assume": "A few linear combinations predict well and training labels can inform directions.",
+    "tune": "Choose scaling and component count.",
+    "check": "Check loadings across resamples and compare held-out errors to PCR and ridge.",
+    "validate": "Keep outcomes of validation rows out of every component fit.",
+    "trade": "Can recover signal PCR discards. Unstable supervised directions can follow noise, even on the first component."
+  },
+  {
+    "key": "logit",
+    "name": "Logistic regression",
+    "outcomes": [
+      "binary"
+    ],
+    "form": "plain",
+    "size": "small",
+    "lesson": 17,
+    "target": "Probability of the defined positive event",
+    "formula": "log[p/(1−p)] = xᵀβ",
+    "loss": "Maximize the Bernoulli or grouped binomial likelihood.",
+    "scale": "exp(β) is the conditional odds multiplier per unit for an additive term.",
+    "assume": "A plausible log-odds shape, correct trial denominator and overlap across outcomes.",
+    "tune": "Specify interaction terms and any regularization. Choose decision thresholds separately.",
+    "check": "Check separation, influential cases and calibration on new observations.",
+    "validate": "Compare Brier and log loss, calibration and discrimination. Report threshold costs.",
+    "trade": "Useful for odds contrasts. Doubling odds has different absolute effects at different starting probabilities."
+  },
+  {
+    "key": "probit",
+    "name": "Probit",
+    "outcomes": [
+      "binary"
+    ],
+    "form": "plain",
+    "size": "small",
+    "lesson": 18,
+    "target": "Event probability via a normal latent scale",
+    "formula": "p = Φ(xᵀβ)",
+    "loss": "Maximize the binomial likelihood with a normal cumulative response.",
+    "scale": "A slope adds standard-normal quantile units. Translate to probability at named inputs.",
+    "assume": "A symmetric response curve and adequate tail data.",
+    "tune": "Specify basis and compare plausible links before assessment.",
+    "check": "Inspect extreme probabilities and observed rates.",
+    "validate": "Compare held-out log loss and calibration to logit on common cases.",
+    "trade": "Useful with a latent threshold interpretation. Exponentiating slopes does not yield odds ratios."
+  },
+  {
+    "key": "cloglog",
+    "name": "Complementary log-log",
+    "outcomes": [
+      "binary"
+    ],
+    "form": "plain",
+    "size": "small",
+    "lesson": 18,
+    "target": "An asymmetric event probability",
+    "formula": "log[−log(1−p)] = xᵀβ",
+    "loss": "Maximize a binomial likelihood with an asymmetric inverse link.",
+    "scale": "exp(β) multiplies −log(1−p) for an additive contrast.",
+    "assume": "An asymmetric response curve is plausible. Interval hazards require correctly defined risk intervals.",
+    "tune": "Check exposure or interval lengths when applicable.",
+    "check": "Compare calibration near each tail and check sparse cells.",
+    "validate": "Use probability loss and calibration in the intended range.",
+    "trade": "Useful for grouped event times under additional assumptions. An arbitrary binary outcome supplies no time origin."
+  },
+  {
+    "key": "poisson",
+    "name": "Poisson rate model",
+    "outcomes": [
+      "count"
+    ],
+    "form": "plain",
+    "size": "small",
+    "lesson": 19,
+    "target": "Expected count over a known exposure",
+    "formula": "log μ = log E + xᵀβ",
+    "loss": "Maximize a Poisson likelihood with coefficient one on log exposure.",
+    "scale": "exp(β) multiplies the event rate at equal exposure.",
+    "assume": "Exposure E is positive and correctly measured. A Poisson variance equals the mean.",
+    "tune": "Define exposure and predictors. Use E = 1 for comparable unit counts.",
+    "check": "Inspect deviance, Pearson dispersion and zeros by exposure.",
+    "validate": "Compare held-out deviance and rate errors with exposure support.",
+    "trade": "A simple rate interpretation can survive a working variance choice. Extra variation invalidates naive Poisson uncertainty."
+  },
+  {
+    "key": "nb",
+    "name": "Negative binomial",
+    "outcomes": [
+      "count"
+    ],
+    "form": "plain",
+    "size": "regular",
+    "lesson": 20,
+    "target": "An overdispersed expected count",
+    "formula": "Var(Y|x) = μ + κμ²",
+    "loss": "Fit an NB2 likelihood, commonly with a log mean and exposure offset.",
+    "scale": "At fixed exposure an exponential slope is a rate ratio for the log link.",
+    "assume": "Positive means and additional variation consistent with this mean–variance shape.",
+    "tune": "Estimate dispersion κ in training. Keep the offset if modeling rates.",
+    "check": "Inspect residual spread against mean and predicted zero frequencies.",
+    "validate": "Compare predictive likelihoods or count error on the same rows and exposures.",
+    "trade": "Allows more variation than Poisson. It cannot explain structural zeros or dependence solely by widening the variance."
+  },
+  {
+    "key": "gamma",
+    "name": "Gamma with log link",
+    "outcomes": [
+      "positive"
+    ],
+    "form": "plain",
+    "size": "regular",
+    "lesson": 20,
+    "target": "Mean of a strictly positive measurement",
+    "formula": "log E(Y|x) = xᵀβ",
+    "loss": "Fit a Gamma likelihood with variance proportional to the squared mean.",
+    "scale": "exp(β) multiplies the arithmetic mean in original units.",
+    "assume": "Positive outcomes with roughly stable relative dispersion.",
+    "tune": "Choose link and terms. Inspect any extreme weights.",
+    "check": "Examine deviance residuals and small values.",
+    "validate": "Check original-scale errors and Gamma deviance on unseen positive outcomes.",
+    "trade": "Keeps a direct mean interpretation. Genuine zeros call for another model. Exponentiating an OLS log prediction targets a different quantity."
+  },
+  {
+    "key": "quantile",
+    "name": "Quantile regression",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "plain",
+    "size": "regular",
+    "lesson": 29,
+    "target": "A conditional percentile of the response",
+    "formula": "Qτ(Y|x) = xᵀβτ",
+    "loss": "Minimize asymmetric absolute loss at the chosen percentile τ.",
+    "scale": "A slope changes that percentile, in outcome units, holding other terms fixed.",
+    "assume": "The conditional percentile is estimable over the range and has a plausible shape.",
+    "tune": "Choose τ from the decision cost before scoring.",
+    "check": "Inspect percentile crossings and empirical coverage across x.",
+    "validate": "Use pinball loss at τ. Assess both ends of any proposed interval.",
+    "trade": "Useful when shortages cost more than surpluses. Tail estimates need more data and a median need not equal the mean."
+  },
+  {
+    "key": "smooth",
+    "name": "Additive splines",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "derived",
+    "size": "regular",
+    "lesson": 27,
+    "target": "A mean made of smooth contributions",
+    "formula": "μ = β₀ + Σⱼ fⱼ(xⱼ)",
+    "loss": "Balance fit against a penalty on roughness.",
+    "scale": "A difference f(x₂) − f(x₁) gives a conditional change with other terms fixed.",
+    "assume": "Smooth additive structure is credible or interactions have been specified.",
+    "tune": "Tune smoothness and basis size entirely in training.",
+    "check": "Inspect edge behavior, residual curvature and correlated smooths.",
+    "validate": "Compare errors near boundaries as well as over all observations.",
+    "trade": "Handles bends while keeping effects visible. Pure additivity can conceal important interactions."
+  },
+  {
+    "key": "boost",
+    "name": "Boosted regression trees",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "derived",
+    "size": "large",
+    "lesson": 28,
+    "target": "A sum of piecewise predictions",
+    "formula": "fₘ(x) = fₘ₋₁(x) + νTₘ(x)",
+    "loss": "Use successive trees to reduce a chosen training loss. The bike model uses squared loss.",
+    "scale": "There is no single global slope. Inspect conditional predictions in well-supported regions.",
+    "assume": "Sufficient coverage of relevant combinations and a credible validation design.",
+    "tune": "Choose depth, step size and number of stages. Choose the stopping point on a validation split inside training.",
+    "check": "Inspect training and validation trajectories and errors after time shifts.",
+    "validate": "Preserve temporal order for forecasting and compare to the seasonal baseline.",
+    "trade": "Learns nonlinear interactions. Piecewise predictions can extrapolate poorly when a trend keeps rising."
+  },
+  {
+    "key": "lmm",
+    "name": "Linear mixed model",
+    "outcomes": [
+      "continuous"
+    ],
+    "form": "group",
+    "size": "regular",
+    "lesson": 32,
+    "target": "A population trend and group deviations",
+    "formula": "Yᵢ = Xᵢβ + Zᵢbᵢ + εᵢ",
+    "loss": "Fit a Gaussian mixed likelihood or REML for variance components.",
+    "scale": "Fixed effects define the population mean under mean-zero random effects. A known group can have its own slope.",
+    "assume": "Independent groups and suitable within-group covariance and missingness assumptions.",
+    "tune": "Choose random slopes with enough groups. Compare different fixed terms under ML.",
+    "check": "Check convergence, covariance eigenvalues, conditional residuals and attrition.",
+    "validate": "Hold out whole groups for new people. Use past information alone for a later visit.",
+    "trade": "Partial pooling stabilizes small groups. Too few groups or visits can leave a slope variance unidentified."
+  },
+  {
+    "key": "glmm",
+    "name": "Generalized mixed model",
+    "outcomes": [
+      "binary",
+      "count"
+    ],
+    "form": "group",
+    "size": "large",
+    "lesson": 35,
+    "target": "A group-conditional mean on a link scale",
+    "formula": "g(E[Yᵢ | Xᵢ,bᵢ]) = Xᵢβ + Zᵢbᵢ",
+    "loss": "Fit a likelihood integrating over a random-effects distribution.",
+    "scale": "For an additive logistic slope with no corresponding random slope, exp(β) is the subject-specific odds ratio per unit.",
+    "assume": "A justified random-effects distribution, adequate independent groups and suitable likelihood.",
+    "tune": "Select random structure and numerical integration method.",
+    "check": "Check quadrature sensitivity, boundary fits and grouped calibration.",
+    "validate": "Integrate over unknown effects for a new group. Respect earlier information for known groups.",
+    "trade": "Supports conditional questions. With a nonlinear inverse link, setting the group effect to zero can miss the population mean."
+  },
+  {
+    "key": "gee",
+    "name": "Generalized estimating equations",
+    "outcomes": [
+      "binary",
+      "count",
+      "continuous"
+    ],
+    "form": "group",
+    "size": "large",
+    "lesson": 35,
+    "target": "Population-average mean with clustered outcomes",
+    "formula": "g(E[Yᵢ | Xᵢ]) = Xᵢβ",
+    "loss": "Solve estimating equations using a working within-group correlation.",
+    "scale": "Slopes act on the marginal link scale. With a logit link they compare population-average odds.",
+    "assume": "Correct mean and enough independent clusters for sandwich inference. Check the missingness mechanism.",
+    "tune": "Choose a plausible working correlation.",
+    "check": "Inspect cluster leverage, small-sample sensitivity and residual association.",
+    "validate": "Evaluate population predictions by holding out entire clusters.",
+    "trade": "Useful for a marginal contrast. It supplies no latent group deviation for personalizing the next visit."
+  },
+  {
+    "key": "cox",
+    "name": "Cox proportional hazards",
+    "outcomes": [
+      "time"
+    ],
+    "form": "survival",
+    "size": "regular",
+    "lesson": 38,
+    "target": "A relative instantaneous event rate among those at risk",
+    "formula": "h(t|x) = h₀(t) exp(xᵀβ)",
+    "loss": "Maximize the partial likelihood over risk sets.",
+    "scale": "exp(Δxᵀβ) compares hazards at a common time, conditional on remaining at risk.",
+    "assume": "Defined time origin, conditional independent censoring, proportional hazards and correct covariate form.",
+    "tune": "Fix event coding, tie handling, terms and horizons.",
+    "check": "Inspect scaled Schoenfeld residuals, time interactions, influence and risk-set sizes.",
+    "validate": "Estimate baseline survival within training. Report comparable pairs and supported horizon scores.",
+    "trade": "Useful for a compact relative contrast. The ratio alone cannot give an absolute event probability."
+  },
+  {
+    "key": "varying",
+    "name": "Cox with a time interaction",
+    "outcomes": [
+      "time"
+    ],
+    "form": "survival",
+    "size": "large",
+    "lesson": 39,
+    "target": "A relative hazard that changes over follow-up",
+    "formula": "log HR(t) = β + γf(t)",
+    "loss": "Use time-indexed risk sets and a prespecified interaction with time.",
+    "scale": "Exponentiate the contrast at a given time. The same baseline feature can change its effect.",
+    "assume": "Enough events across time, aligned entry and follow-up and valid censoring assumptions.",
+    "tune": "Choose the time function or clinical cut points without using the final assessment.",
+    "check": "Inspect residual trends and uncertainty at late times.",
+    "validate": "Integrate the time-dependent hazard and check calibration at supported times.",
+    "trade": "Can describe crossing effects. A predictor updated during follow-up is a different issue and cannot use future values."
+  },
+  {
+    "key": "aft",
+    "name": "Accelerated failure time",
+    "outcomes": [
+      "time"
+    ],
+    "form": "survival",
+    "size": "regular",
+    "lesson": 40,
+    "target": "A multiplicative change in survival time",
+    "formula": "log T = xᵀβ + σε",
+    "loss": "Fit a censored likelihood with a chosen time distribution.",
+    "scale": "exp(β) multiplies time quantiles under the common acceleration assumption.",
+    "assume": "A suitable error distribution, independent censoring given covariates and a shared acceleration factor.",
+    "tune": "Choose the distribution and check sensitivity.",
+    "check": "Compare modeled and empirical survival and inspect tails.",
+    "validate": "Compare time-specific predictions using censoring-adjusted loss.",
+    "trade": "A time ratio can suit planning better than a hazard ratio. Extrapolation depends heavily on the assumed tail."
+  }
+]

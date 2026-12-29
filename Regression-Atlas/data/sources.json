@@ -1,0 +1,250 @@
+[
+  {
+    "id": "D1",
+    "title": "Bike Sharing",
+    "author": "Hadi Fanaee-T · UCI",
+    "year": "2013",
+    "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "locator": "UCI daily file day.csv, dteday, casual, registered and cnt. DOI 10.24432/C5W894. CC BY 4.0. For the split and scores see windows, select and assess in analysis/forecast.py."
+  },
+  {
+    "id": "D2",
+    "title": "Parkinsons Telemonitoring",
+    "author": "A. Tsanas and M. Little · UCI",
+    "year": "2009",
+    "url": "https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring",
+    "locator": "UCI variables and score interpolation. DOI 10.24432/C5ZS3N. CC BY 4.0. See voice in analysis/mixed.py for the derived comparison."
+  },
+  {
+    "id": "D3",
+    "title": "ChickWeight",
+    "author": "R datasets",
+    "year": "4.5.3",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html",
+    "locator": "Format, measurement times and example 5.3 of Crowder and Hand."
+  },
+  {
+    "id": "D4",
+    "title": "NCCTG lung cancer data",
+    "author": "R survival",
+    "year": "3.8-6",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/lung.html",
+    "locator": "Time, status and sex coding. Loprinzi and colleagues, 1994."
+  },
+  {
+    "id": "D5",
+    "title": "Time series cross-validation",
+    "author": "R. Hyndman and G. Athanasopoulos",
+    "year": "2021",
+    "url": "https://otexts.com/fpp3/tscv.html",
+    "locator": "Forecasting, 3rd edition, §5.10. Rolling origin and multiple steps."
+  },
+  {
+    "id": "D6",
+    "title": "OLS influence measures",
+    "author": "statsmodels",
+    "year": "0.14.6",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.OLSInfluence.html",
+    "locator": "Hat diagonal, Cook’s distance and leave-one-out measures."
+  },
+  {
+    "id": "D7",
+    "title": "Generalized linear models",
+    "author": "statsmodels",
+    "year": "0.14.6",
+    "url": "https://www.statsmodels.org/stable/glm.html",
+    "locator": "Model families, links and variance functions."
+  },
+  {
+    "id": "D8",
+    "title": "Ridge",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/modules/generated/sklearn.linear_model.Ridge.html",
+    "locator": "Least squares penalty, alpha and intercept."
+  },
+  {
+    "id": "D9",
+    "title": "ElasticNet",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/modules/generated/sklearn.linear_model.ElasticNet.html",
+    "locator": "Objective, l1_ratio and coordinate descent."
+  },
+  {
+    "id": "D10",
+    "title": "PCR and PLS with two predictors",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/auto_examples/cross_decomposition/plot_pcr_vs_pls.html",
+    "locator": "Predictive information in a small-variance direction."
+  },
+  {
+    "id": "D11",
+    "title": "Selection bias in gene extraction",
+    "author": "C. Ambroise and G. McLachlan",
+    "year": "2002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC124442/",
+    "locator": "Cross-validation external to feature selection."
+  },
+  {
+    "id": "D12",
+    "title": "Linear mixed effects models",
+    "author": "statsmodels",
+    "year": "0.14.6",
+    "url": "https://www.statsmodels.org/stable/mixed_linear.html",
+    "locator": "Population regression, random slopes and covariance."
+  },
+  {
+    "id": "D13",
+    "title": "Cox proportional hazards regression",
+    "author": "R survival",
+    "year": "3.8-6",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html",
+    "locator": "Counting-process data, ties, convergence and singularity."
+  },
+  {
+    "id": "D14",
+    "title": "Proportional hazards diagnostics",
+    "author": "R survival",
+    "year": "3.8-6",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/cox.zph.html",
+    "locator": "Time transformations, score tests and scaled residuals."
+  },
+  {
+    "id": "D15",
+    "title": "Cumulative hazard at a reference profile",
+    "author": "R survival",
+    "year": "3.8-6",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/basehaz.html",
+    "locator": "newdata and the relation between cumulative hazard and survival."
+  },
+  {
+    "id": "D16",
+    "title": "PHReg",
+    "author": "statsmodels",
+    "year": "0.14.6",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.duration.hazard_regression.PHReg.html",
+    "locator": "Event coding, explicit ties and no intercept."
+  },
+  {
+    "id": "D17",
+    "title": "Censoring-adjusted Brier score",
+    "author": "scikit-survival",
+    "year": "0.28.0",
+    "url": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.brier_score.html",
+    "locator": "Equation, training censoring distribution and support."
+  },
+  {
+    "id": "D18",
+    "title": "Cumulative and dynamic AUC",
+    "author": "scikit-survival",
+    "year": "0.28.0",
+    "url": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.cumulative_dynamic_auc.html",
+    "locator": "Horizon cases and controls, censoring weights and assumptions."
+  },
+  {
+    "id": "D19",
+    "title": "Choosing cross-validation iterators",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/modules/cross_validation.html",
+    "locator": "Independent, grouped and ordered data."
+  },
+  {
+    "id": "D20",
+    "title": "Overfitting in model selection",
+    "author": "G. Cawley and N. Talbot",
+    "year": "2010",
+    "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+    "locator": "Journal of Machine Learning Research 11, 2079–2107. Abstract and §§4–4.1 on model selection, bias and variance."
+  },
+  {
+    "id": "D21",
+    "title": "Probability calibration",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/modules/calibration.html",
+    "locator": "Reliability diagrams and proper scoring rules."
+  },
+  {
+    "id": "D22",
+    "title": "TRIPOD+AI statement",
+    "author": "G. Collins and colleagues",
+    "year": "2024",
+    "url": "https://www.bmj.com/content/385/bmj-2023-078378",
+    "locator": "Reporting study design, participants, performance and limitations."
+  },
+  {
+    "id": "D23",
+    "title": "A gentle introduction to conformal prediction",
+    "author": "A. Angelopoulos and S. Bates",
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2107.07511",
+    "locator": "Split conformal quantile, marginal coverage and exchangeability."
+  },
+  {
+    "id": "D24",
+    "title": "Bias and variance of a predictor",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/auto_examples/ensemble/plot_bias_variance.html",
+    "locator": "Repeated training samples and mean squared error."
+  },
+  {
+    "id": "D25",
+    "title": "An Introduction to Statistical Learning",
+    "author": "G. James and colleagues",
+    "year": "2023",
+    "url": "https://www.statlearning.com/",
+    "locator": "Python edition, chapters 2–8. Model flexibility, selection and resampling."
+  },
+  {
+    "id": "D26",
+    "title": "Preprocessing data",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/modules/preprocessing.html",
+    "locator": "Scaling and encoding categorical features."
+  },
+  {
+    "id": "D27",
+    "title": "Estimating predictive accuracy",
+    "author": "scikit-learn",
+    "year": "1.7.2",
+    "url": "https://scikit-learn.org/1.7/modules/model_evaluation.html",
+    "locator": "Regression, classification and deviance metrics."
+  },
+  {
+    "id": "D28",
+    "title": "Clinical Trial Data Fundamentals · LUMEN-301",
+    "author": "Benjamin Lewis",
+    "year": "2026",
+    "url": "https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#columns/ADSL",
+    "locator": "Fictional study and ADaM column lookup. ADSL, ADRS, ADLB and ADTTE use the unmodified course settings."
+  },
+  {
+    "id": "D29",
+    "title": "LUMEN-301 endpoint definitions",
+    "author": "Benjamin Lewis",
+    "year": "2026",
+    "url": "https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#columns/ADTTE",
+    "locator": "ADTTE endpoint fields. Course source src/engine.js, defaults, induction window and tte function. Primary cutoff 30 June 2026."
+  },
+  {
+    "id": "D30",
+    "title": "Fitting linear mixed-effects models using lme4",
+    "author": "D. Bates and colleagues",
+    "year": "2015",
+    "url": "https://www.jstatsoft.org/article/view/v067i01",
+    "locator": "Profiled REML criterion and parameter boundaries. The atlas uses an explicit one-intercept profile."
+  },
+  {
+    "id": "D31",
+    "title": "Kaplan–Meier estimates with right censoring",
+    "author": "R survival",
+    "year": "3.8-6",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.formula.html",
+    "locator": "Formula interface, time origin, survival estimate and risk sets."
+  }
+]

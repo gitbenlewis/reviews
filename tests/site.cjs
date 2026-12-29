@@ -71,7 +71,7 @@ async function checkCatalog(page) {
   });
   assert.deepEqual(covers, catalog.map(c => ['assets/covers/' + encodeURIComponent(c.artwork), true]));
   await search.fill('lUmen 301');
-  assert.deepEqual(await visible(), [course]);
+  assert.deepEqual(await visible(), [course, 'Regression-Atlas/']);
   await page.getByRole('button', {name: 'Hematology'}).click();
   await page.locator('#empty').waitFor();
   assert.deepEqual(await visible(), []);
@@ -96,6 +96,8 @@ async function checkCatalog(page) {
     assert.deepEqual(await visible(), expected, label);
     assert.equal(parseInt(await page.locator('#result-count').textContent()), expected.length);
   }
+  await search.fill('Python + Rust');
+  assert.deepEqual(await visible(), catalog.filter(c => c.exampleLanguages?.includes('Python + Rust')).map(c => c.url));
   await search.fill('ATAC-seq');
   const seq = await visible();
   assert.ok(seq.includes('Chromatin-Atlas/') && seq.includes('GRN-Atlas/'));
@@ -170,6 +172,10 @@ async function checkCatalog(page) {
     await download.delete();
   }
   console.log('PASS', expected.length, 'download files and', kinds.size, 'browser download types');
+  await page.locator('#file-query').fill('Rust');
+  const rustFiles = catalog.filter(c => c.exampleLanguages?.includes('Rust'))
+    .map(c => c.folder + '/' + (c.resources.examples || c.resources.practice)).sort();
+  assert.deepEqual((await links.evaluateAll(list => list.map(a => a.getAttribute('href')))).sort(), rustFiles);
   await page.locator('#file-type').selectOption('examples');
   await page.locator('#file-query').fill('celloracle');
   assert.equal(await links.count(), 1);

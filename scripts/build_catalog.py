@@ -116,6 +116,9 @@ def download_link(c, kind, compact=False):
     url = quote(c["folder"]) + "/" + quote(name)
     filename = c["folder"] + ".html" if path.name == "index.html" else path.name
     ext = path.suffix[1:].upper()
+    languages = c.get("exampleLanguages", []) if kind == "examples" else []
+    if languages:
+        long = "Worked examples · " + ", ".join(languages)
     detail = f"{long} ({ext})" if kind != "guide" else long
     caption = escape(short if compact else long)
     if not compact:
@@ -125,7 +128,11 @@ def download_link(c, kind, compact=False):
     if compact and short.casefold() not in detail.casefold():
         detail = f"{short} · {detail}"
     label = escape(f'Download {detail} for {c["title"]}')
-    return (f'<a class="file" data-kind="{kind}" href="{url}" download="{escape(filename)}" '
+    tags = " ".join(languages)
+    if "Python + Rust" in languages:
+        tags += " PyO3"
+    metadata = f' data-languages="{escape(tags)}"' if tags else ""
+    return (f'<a class="file" data-kind="{kind}"{metadata} href="{url}" download="{escape(filename)}" '
             f'aria-label="{label}" title="{label}">{icon(graphic)}<span>{caption}</span></a>')
 
 
