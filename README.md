@@ -1,8 +1,10 @@
 # Scientific reviews
 
-[Browse the interactive reviews](https://gitbenlewis.github.io/reviews/) · [Project documentation](https://gitbenlewis.github.io/)
+[Browse the library](https://gitbenlewis.github.io/reviews/) · [Reading paths](https://gitbenlewis.github.io/reviews/#paths) · [Downloads](https://gitbenlewis.github.io/reviews/#downloads) · [Editorial methodology](https://gitbenlewis.github.io/reviews/#methodology) · [Project documentation](https://gitbenlewis.github.io/)
 
-These AI-assisted reviews and exercises explore cancer biology and clinical trial data. Each chapter opens independently in your browser.
+Explore interactive atlases, research reviews and a clinical trial data course by Benjamin Lewis. Topics include cancer biology, hematology, immunology, neuroscience, genomics, pharmacology and statistics. These AI-assisted educational materials open in a browser.
+
+Press `/` to search by topic, gene, trial or method. Copy the address to share your search, topic and sort order. The downloads library lists offline readers, PDF guides, evidence tables, trial data and practice files. Chapter references and review dates describe the scope of the evidence.
 
 ## Chapters
 
@@ -94,7 +96,9 @@ Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate pr
 
 ## Add a chapter
 
-Start with the [standalone chapter template](templates/chapter/README.md). From the repository root, use Python 3.10 or later to regenerate both chapter lists with `python -B scripts/build_catalog.py`. Only top-level chapters whose `chapter.json` sets `status` to `published` appear in the lists. Use `python -B scripts/build_catalog.py --check` to detect stale lists without writing files.
+Start with the [standalone chapter template](templates/chapter/README.md). From the repository root, use Python 3.10 or later to regenerate the library and this chapter list with `python -B scripts/build_catalog.py`. Only top-level chapters whose `chapter.json` sets `status` to `published` appear. The generator builds links from each chapter’s declared files. It includes a reading path only when all its chapters are published. Use `python -B scripts/build_catalog.py --check` to detect stale content without writing files.
+
+The library uses `index.html`, `assets/catalog.css` and `assets/catalog.js`. Its filters reflect primary subjects. Search also covers related keywords. The recommended order uses the chapter’s `order` field. Release dates come from the recorded chapter history in UTC. The first nine entries share the earliest preserved release on 22 December 2026. Later edits to catalog artwork and labels leave those dates unchanged.
 
 ## Check the site locally
 
@@ -104,7 +108,7 @@ With Node.js 24, Playwright and Google Chrome available, run this command from t
 node tests/site.cjs
 ```
 
-The test serves the public pages under `/reviews/` on a temporary loopback port. It checks search and filters, follows each chapter link, and exercises interactive content. Missing assets, JavaScript errors and pages stuck loading fail the check. If you use Playwright’s bundled Chromium, set `BROWSER_CHANNEL=chromium`.
+The test serves the public pages under `/reviews/` on a temporary loopback port. It checks shareable searches, filters, reading paths and sorting, compares downloads with the release files, follows each chapter link and exercises interactive content. Missing assets, JavaScript errors and pages stuck loading fail the check. If you use Playwright’s bundled Chromium, set `BROWSER_CHANNEL=chromium`.
 
 The local site test also checks the standalone acute myeloid leukemia and myelodysplastic syndromes atlases without network access and compares the downloaded trial CSV with its companion file. It requires no R installation. [GitHub Actions](.github/workflows/reviews.yml) also runs the [course checks](clinical_trial_data/VALIDATION_REPORT.md), including the Python and R examples, numerical comparisons, PDF checks and offline browser tests.
 

@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,21 @@ def check_links(folder):
     assert len(cards) == len(covers) == len(set(covers)), "Each review needs a distinct cover"
     headings = re.findall(r"^### \[.*\]\((.+)\)$", (folder / "README.md").read_text(encoding="utf-8"), re.M)
     assert headings == [PAGES + url for url in cards]
+    schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+    listing = schema["mainEntity"]
+    assert listing["numberOfItems"] == len(cards)
+    assert [entry["url"] for entry in listing["itemListElement"]] == headings
+    paths = html.split('<!-- BEGIN GENERATED PATHS -->')[1].split('<!-- END GENERATED PATHS -->')[0]
+    assert set(re.findall(r'<li><a href="([^"]+)"', paths)) <= set(cards)
+    library = html.split('<!-- BEGIN GENERATED DOWNLOADS -->')[1].split('<!-- END GENERATED DOWNLOADS -->')[0]
+    downloads = re.findall(r'href="([^"]+)" download=', library)
+    published = [path for path in folder.glob("*/chapter.json") if json.loads(path.read_text())["status"] == "published"]
+    expected = [p.parent.name + "/" + name for p in published
+                for name in json.loads(p.read_text()).get("resources", {}).values()]
+    assert sorted(downloads) == sorted(expected)
+    assert not re.search(r'agent_files|\.PLAN\.md|/Users/|localhost|127\.0\.0\.1', html)
+    for source in re.findall(r'href="([^"]+)" download=', html):
+        assert source in downloads and (folder / source).is_file()
     for url in ("AML-Atlas/", "MDS-Atlas/", "p53-atlas/", "clinical_trial_data/CDISC_Interactive_Masterclass.html",
                 "Ras-atlas/", "FTI-Atlas/"):
         assert url in cards, f"Missing published chapter URL: {url}"
@@ -27,6 +43,19 @@ def check_links(folder):
 
 def main():
     original = check_links(ROOT)
+    for chapter in ROOT.glob("*/chapter.json"):
+        meta = json.loads(chapter.read_text())
+        if meta["status"] != "published":
+            continue
+        for name in meta.get("resources", {}).values():
+            asset = chapter.parent / name
+            if asset.suffix == ".zip":
+                with zipfile.ZipFile(asset) as archive:
+                    assert archive.testzip() is None, name
+                    assert not any("agent_files" in n or n.endswith(".PLAN.md") for n in archive.namelist())
+            elif asset.suffix == ".pdf":
+                with asset.open("rb") as reader:
+                    assert reader.read(5) == b"%PDF-", name
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / "scripts").mkdir()
@@ -43,6 +72,12 @@ def main():
                 target.mkdir()
                 shutil.copyfile(path, target / path.name)
                 (target / Path(data["entry"]).name).touch()
+                for name in data.get("resources", {}).values():
+                    asset = target / name
+                    asset.parent.mkdir(parents=True, exist_ok=True)
+                    # The library lists release sizes. No file contents are needed in this fixture.
+                    with asset.open("wb") as out:
+                        out.truncate((path.parent / name).stat().st_size)
 
         def build(*args, failure=""):
             result = subprocess.run([sys.executable, "-B", "scripts/build_catalog.py", *args],
@@ -75,6 +110,21 @@ def main():
         assert "Review [A] &amp; &lt;B&gt;" in outputs[0].read_text(encoding="utf-8")
         assert r"Review \[A\] &amp; &lt;B&gt;" in outputs[1].read_text(encoding="utf-8")
         build("--check")
+        data["resources"] = {"guide": "agent_files/private.pdf"}
+        metadata.write_text(json.dumps(data), encoding="utf-8")
+        build(failure="invalid guide release path")
+        data["resources"] = {"guide": "Study.pdf"}
+        metadata.write_text(json.dumps(data), encoding="utf-8")
+        (folder / "study.pdf").touch()
+        build(failure="incorrectly capitalized download")
+        (folder / "study.pdf").rename(folder / "Study.pdf")
+        build()
+        assert "Example-Review/Study.pdf" in outputs[0].read_text(encoding="utf-8")
+        data["status"] = "draft"
+        metadata.write_text(json.dumps(data), encoding="utf-8")
+        build()
+        assert [path.read_bytes() for path in outputs] == baseline, "Draft left a published download or schema entry"
+        data["status"] = "published"
         data["entry"] = "Index.html"
         metadata.write_text(json.dumps(data), encoding="utf-8")
         build(failure="incorrectly capitalized entry")

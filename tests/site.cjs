@@ -27,14 +27,22 @@ for (const url of [aml, mds, p53, course]) assert.ok(chapters.includes(url), 'Mi
 const prefix = '/reviews/';
 // Serve only public entry points and their assets, with case-sensitive URLs even on macOS.
 const files = new Map([[prefix, 'index.html']]);
-for (const {folder, entry, url, artwork} of catalog) {
+for (const asset of ['catalog.css', 'catalog.js', 'favicon.svg', 'scientific-reviews.jpg']) {
+  files.set(prefix + 'assets/' + asset, path.join('assets', asset));
+}
+for (const {folder, entry, url, artwork, resources} of catalog) {
   files.set(prefix + url, path.join(folder, entry));
+  for (const name of Object.values(resources || {})) {
+    const file = path.join(folder, name);
+    files.set(prefix + file, file);
+  }
   files.set(prefix + 'assets/covers/' + encodeURIComponent(artwork), path.join('assets', 'covers', artwork));
 }
 for (const dir of [aml, mds]) {
   for (const asset of ['atlas.js', 'atlas.css']) files.set(prefix + dir + asset, dir + asset);
 }
-const types = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webp': 'image/webp'};
+const types = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webp': 'image/webp',
+  '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.zip': 'application/zip', '.pdf': 'application/pdf', '.csv': 'text/csv'};
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost').pathname;
   if (url === '/favicon.ico') return response.writeHead(204).end();
@@ -49,6 +57,7 @@ const server = http.createServer((request, response) => {
 
 async function checkCatalog(page) {
   const visible = () => page.locator('article:visible h2 a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  const home = page.url();
   const search = page.getByRole('searchbox');
   await search.waitFor();
   assert.deepEqual(await visible(), chapters);
@@ -63,24 +72,129 @@ async function checkCatalog(page) {
   assert.deepEqual(covers, catalog.map(c => ['assets/covers/' + encodeURIComponent(c.artwork), true]));
   await search.fill('lUmen 301');
   assert.deepEqual(await visible(), [course]);
-  await page.getByRole('button', {name: 'Hematologic malignancies'}).click();
+  await page.getByRole('button', {name: 'Hematology'}).click();
   await page.locator('#empty').waitFor();
   assert.deepEqual(await visible(), []);
   await page.getByRole('button', {name: 'Clear search and filters'}).click();
   assert.equal(await search.inputValue(), '');
   assert.deepEqual(await visible(), chapters);
   for (const [label, topic] of [
-    ['Hematologic malignancies', 'blood'],
+    ['Hematology', 'blood'],
+    ['Immunology', 'immunity'],
+    ['Neuroscience', 'neuro'],
+    ['Molecular pharmacology', 'pharma'],
+    ['Statistics & ML', 'statistics'],
     ['Cancer biology', 'cancer'],
     ['Clinical research', 'clinical'],
     ['Genetics & genomics', 'genes'],
-    ['All reviews', ''],
+    ['All topics', ''],
   ]) {
     const button = page.getByRole('button', {name: label, exact: true});
     await button.click();
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
     const expected = catalog.filter(chapter => !topic || chapter.topics.includes(topic)).map(chapter => chapter.url);
     assert.deepEqual(await visible(), expected, label);
+    assert.equal(parseInt(await page.locator('#result-count').textContent()), expected.length);
+  }
+  await search.fill('ATAC-seq');
+  const seq = await visible();
+  assert.ok(seq.includes('Chromatin-Atlas/') && seq.includes('GRN-Atlas/'));
+  await search.fill('atacseq');
+  assert.deepEqual(await visible(), seq);
+  await page.locator('#sort').selectOption('added');
+  const addedOrder = catalog.filter(c => seq.includes(c.url)).sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+  assert.deepEqual(await visible(), addedOrder.map(c => c.url));
+  await page.locator('[data-topic="genes"]').click();
+  const sharedMatches = await visible();
+  const shared = new URL(page.url());
+  assert.equal(shared.searchParams.get('q'), 'atacseq');
+  assert.equal(shared.searchParams.get('topic'), 'genes');
+  assert.equal(shared.searchParams.get('sort'), 'added');
+  await page.reload();
+  assert.equal(await search.inputValue(), 'atacseq');
+  assert.deepEqual(await visible(), sharedMatches);
+  await page.locator('#reset').click();
+  for (const order of ['updated', 'added', 'az', 'recommended']) {
+    await page.locator('#sort').selectOption(order);
+    const sorted = catalog.slice();
+    if (order === 'az') sorted.sort((a, b) => a.title.localeCompare(b.title, 'en'));
+    if (order === 'updated' || order === 'added') {
+      sorted.sort((a, b) => (b[order] || b.added || '').localeCompare(a[order] || a.added || ''));
+    }
+    assert.deepEqual(await visible(), sorted.map(c => c.url), order);
+  }
+  await search.fill('R');
+  assert.ok((await visible()).includes(course) && !(await visible()).includes(aml));
+  await search.fill('KIT');
+  assert.ok((await visible()).includes('RTK-Atlas/'));
+  await page.locator('#reset').click();
+  await page.locator('.brand').focus();
+  await page.keyboard.press('/');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'query');
+  await page.keyboard.press('ArrowDown');
+  const suggested = await page.locator('#suggestions button:focus').innerText();
+  await page.keyboard.press('Enter');
+  assert.equal(await search.inputValue(), suggested);
+  assert.ok((await visible()).length);
+  await page.locator('#nav a[href="#paths"]').click();
+  await page.locator('#paths .path').first().waitFor();
+  assert.ok(await page.locator('#paths ol').count());
+  const pathLinks = await page.locator('#paths a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  assert.ok(pathLinks.every(link => chapters.includes(link)));
+  await page.goBack();
+  assert.equal(await search.inputValue(), suggested);
+  await page.locator('footer a[href="#methodology"]').click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'methodology');
+  await page.locator('#nav a[href="#downloads"]').click();
+  const links = page.locator('.release .file:visible');
+  const expected = catalog.flatMap(c => Object.values(c.resources || {}).map(file => c.folder + '/' + file));
+  assert.deepEqual((await links.evaluateAll(list => list.map(a => a.getAttribute('href')))).sort(), expected.sort());
+  // Fetch every file byte-for-byte. Click one of each kind separately to avoid
+  // browser limits on rapid successive downloads from one document.
+  for (const name of expected) {
+    const response = await page.request.get(home + name);
+    assert.equal(response.status(), 200, name);
+    assert.ok((await response.body()).equals(fs.readFileSync(path.join(root, name))), name);
+    await response.dispose();
+  }
+  const kinds = new Set(catalog.flatMap(c => Object.keys(c.resources || {})));
+  for (const kind of kinds) {
+    const link = kind === 'guide'
+      ? page.locator('.release a[href="CRC-Atlas/output/pdf/CRC-reference-guide.pdf"]')
+      : page.locator('.release .file[data-kind="' + kind + '"]').first();
+    const name = await link.getAttribute('href');
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()])
+      .catch(error => { throw new Error('Failed to download ' + name, {cause: error}); });
+    assert.equal(download.suggestedFilename(), await link.getAttribute('download'));
+    assert.ok(fs.readFileSync(await download.path()).equals(fs.readFileSync(path.join(root, name))), name);
+    await download.delete();
+  }
+  console.log('PASS', expected.length, 'download files and', kinds.size, 'browser download types');
+  await page.locator('#file-type').selectOption('examples');
+  await page.locator('#file-query').fill('celloracle');
+  assert.equal(await links.count(), 1);
+  assert.equal(await links.first().getAttribute('href'), 'GRN-Atlas/output/data/GRN-examples.zip');
+  await page.reload();
+  assert.equal(await links.count(), 1);
+  await page.locator('#file-query').fill('no-such-file');
+  await page.locator('#no-files button').click();
+  assert.equal(await links.count(), expected.length);
+  await page.locator('#nav a[href="#catalog"]').click();
+  assert.equal(page.url(), home);
+  assert.deepEqual(await visible(), chapters);
+
+  for (const [route, selector] of [
+    [mds + '#cases', '#quizBody'],
+    [p53 + '#signaling', '#signaling.active'],
+    ['FTI-Atlas/#structures', 'canvas#molecule'],
+    ['RTK-Atlas/#kit', 'h1, h2'],
+  ]) {
+    const shortcut = page.locator('article a.activity[href="' + route + '"]');
+    await shortcut.click();
+    await page.waitForURL(home + route);
+    await page.locator(selector).first().waitFor();
+    if (route.includes('#kit')) await page.getByText('How KIT switches on', {exact: true}).waitFor();
+    await page.goto(home);
   }
 }
 
@@ -137,6 +251,24 @@ async function checkMobile(page, home) {
   ), 'Horizontal page overflow at ' + page.url());
   await page.goto(home);
   await fits();
+  await page.locator('#topic').selectOption('immunity');
+  assert.ok((await page.locator('#grid article:visible h2').allInnerTexts()).includes('The immune system'));
+  await page.locator('#reset').tap();
+  await page.locator('#sort').selectOption('updated');
+  await page.locator('#topic').selectOption('pharma');
+  await fits();
+  await page.locator('#menu').tap();
+  await page.locator('#nav a[href="#downloads"]').tap();
+  await page.locator('#file-type').selectOption('guide');
+  await fits();
+  await page.locator('#file-query').fill('CRC');
+  assert.equal(await page.locator('.release .file:visible').getAttribute('href'), 'CRC-Atlas/output/pdf/CRC-reference-guide.pdf');
+  await page.locator('#menu').tap();
+  await page.locator('#nav a[href="#paths"]').tap();
+  await fits();
+  await page.locator('footer a[href="#about"]').tap();
+  await fits();
+  await page.locator('.brand').tap();
   await page.locator('article h2 a[href="' + aml + '"]').tap();
   await page.waitForURL(home + aml);
   await tabTo(page, '#tabs [data-v="trials"]');
@@ -226,7 +358,19 @@ async function run() {
     await page.goto(home);
     await checkCatalog(page);
     assert.deepEqual(errors, []);
-    console.log('PASS search, filters and reset under ' + prefix);
+    console.log('PASS search, filters, sorting, shortcuts, reading paths and reset under ' + prefix);
+    const staticPage = await browser.newPage({javaScriptEnabled: false, viewport: {width: 320, height: 844}});
+    monitor(staticPage, errors);
+    await staticPage.goto(home);
+    assert.equal(await staticPage.locator('article:visible').count(), catalog.length);
+    assert.equal(await staticPage.locator('input:visible, select:visible, button:visible').count(), 0);
+    await staticPage.locator('#nav a[href="#downloads"]').click();
+    await staticPage.waitForURL(home + '#downloads');
+    assert.ok(await staticPage.locator('#downloads a[download]:visible').count());
+    assert.equal(await staticPage.evaluate(() => document.documentElement.scrollWidth), 320);
+    await staticPage.close();
+    assert.deepEqual(errors, []);
+    console.log('PASS library and downloads without JavaScript');
     for (const chapter of chapters) {
       await page.locator('article h2 a[href="' + chapter + '"]').click();
       await page.waitForURL(home + chapter);

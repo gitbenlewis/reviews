@@ -1,12 +1,20 @@
 {
   "status": "published",
   "order": 40,
+  "format": "course",
+  "added": "2026-12-22T17:12:32Z",
+  "updated": "2026-12-28T19:45:38Z",
+  "resources": {
+    "guide": "output/pdf/CDISC_Cheat_Sheet.pdf",
+    "practice": "data/CDISC_Practice_Files.zip",
+    "offline": "CDISC_Interactive_Masterclass.html"
+  },
   "entry": "CDISC_Interactive_Masterclass.html",
   "title": "Clinical trial data",
   "category": "Clinical research",
   "summary": "Follow a fictional acute myeloid leukemia trial from source records to CDISC datasets, then analyze safety and survival in Python and R.",
-  "topics": ["clinical"],
-  "keywords": "AML SDTM ADaM LUMEN-301 Kaplan Meier statistics course fundamentals",
+  "topics": ["clinical", "statistics"],
+  "keywords": "AML SDTM ADaM LUMEN-301 Kaplan Meier statistics course fundamentals survival analysis CDISC Python R time-to-event biostatistics clinical trials",
   "artwork": "trial-survival.webp",
   "action": "Open course"
 }

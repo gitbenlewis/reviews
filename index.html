@@ -4,318 +4,815 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scientific reviews · Benjamin Lewis</title>
-<meta name="description" content="Interactive reviews of acute myeloid leukemia, myelodysplastic syndromes and p53 in cancer, plus a practical course on clinical trial data.">
-<style>
-*{box-sizing:border-box}
-:root{--green:#103e30;--line:#9aaea4;--paper:#fbf9f2}
-body{margin:auto;padding:0 4%;max-width:1510px;background:var(--paper);color:#172921;font:17px/1.42 Georgia,'Times New Roman',serif}
-a{color:var(--green);text-underline-offset:4px}
-a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #bf641c;outline-offset:4px}
-header,nav,.brand,.intro,footer,.filters{display:flex;align-items:center}
-header,footer,.intro{justify-content:space-between;gap:16px;color:var(--green)}
-header{padding:18px 0;border-bottom:1px solid var(--green)}
-.brand{gap:12px;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em}
-nav{gap:24px}
-nav a,h2 a{text-decoration:none}
-.intro{margin:clamp(26px,3.2vw,48px) 0 24px}
-h1,h2{margin:0;font-weight:400;line-height:1.06;letter-spacing:-.043em}
-h1{font-size:clamp(48px,5.6vw,84px)}
-label{display:flex;align-items:center;gap:12px;padding:0 16px;width:min(35%,400px);border:1px solid var(--green);border-radius:7px}
-label:focus-within{box-shadow:0 0 0 2px var(--green)}
-input{font:inherit;background:transparent;min-width:0;flex:1;padding:12px 0;border:0;color:inherit}
-input:focus{outline:none}
-input::placeholder{color:#54645c;font-style:italic}
-.filters{gap:6px 12px;flex-wrap:wrap;border-bottom:1px solid var(--green);padding-bottom:12px;margin-bottom:28px}
-button{cursor:pointer;border:none;border-radius:6px;color:var(--green);background:transparent;font:inherit;padding:7px 15px}
-button:hover{background:#e7eee6}
-button[aria-pressed=true]{background:var(--green);color:white}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-article{display:grid;grid-template-columns:37% 1fr;position:relative;border:1px solid #60796d;border-radius:7px;padding:5px;background:#fffef9}
-article:hover,article:focus-within{border-color:var(--green);box-shadow:0 3px 13px #123e3014}
-.art{display:block;align-self:center;width:100%;height:auto;aspect-ratio:1;border-radius:3px}
-.copy{padding:clamp(14px,1.55vw,24px);display:flex;flex-direction:column;align-items:flex-start}
-.kind{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
-h2{font-size:clamp(26px,2.23vw,34px);margin-top:12px}
-h2 a{color:#10261d}
-h2 a:after{position:absolute;inset:0;content:""}
-p{margin:12px 0 18px;font-size:clamp(16px,1.25vw,19px);line-height:1.36}
-.cta{margin-top:auto;color:var(--green);font-size:1.06em}
-article:hover .cta{text-decoration:underline;text-underline-offset:4px}
-footer{margin:34px 0 24px;border-top:1px solid var(--green);padding-top:16px;font-size:15px;flex-wrap:wrap}
-footer div{display:flex;gap:18px;flex-wrap:wrap}
-[hidden]{display:none}
-#empty{padding:30px 0}
-#empty button{text-decoration:underline}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:1050px){
- .grid{grid-template-columns:1fr}
- article{grid-template-columns:190px 1fr}
- .copy{padding:18px 22px}
- .filters{gap:4px;font-size:16px}
- button{padding:7px 10px}
+<meta name="description" content="Explore interactive atlases, research reviews and a clinical data course by Benjamin Lewis. Browse cancer biology, immunology, neuroscience, genomics and statistics.">
+<meta name="theme-color" content="#103e30">
+<link rel="canonical" href="https://gitbenlewis.github.io/reviews/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Benjamin Lewis">
+<meta property="og:title" content="Scientific reviews · Benjamin Lewis">
+<meta property="og:description" content="Interactive atlases, scientific reviews and a hands-on clinical trial data course, with downloadable guides, evidence tables and code.">
+<meta property="og:url" content="https://gitbenlewis.github.io/reviews/">
+<meta property="og:image" content="https://gitbenlewis.github.io/reviews/assets/scientific-reviews.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scientific reviews by Benjamin Lewis with illustrations of blood cells, proteins, neurons and DNA.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- BEGIN GENERATED SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Scientific reviews",
+  "url": "https://gitbenlewis.github.io/reviews/",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Benjamin Lewis"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 19,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acute myeloid leukemia",
+        "url": "https://gitbenlewis.github.io/reviews/AML-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/myeloblast.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Myelodysplastic syndromes",
+        "url": "https://gitbenlewis.github.io/reviews/MDS-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/ring-sideroblast.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "p53 in cancer",
+        "url": "https://gitbenlewis.github.io/reviews/p53-atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/p53-dna.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Clinical trial data",
+        "url": "https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/trial-survival.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "RAS signaling in cancer",
+        "url": "https://gitbenlewis.github.io/reviews/Ras-atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/ras-switch.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Farnesyltransferase inhibitors",
+        "url": "https://gitbenlewis.github.io/reviews/FTI-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/farnesyltransferase.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Receptor tyrosine kinases",
+        "url": "https://gitbenlewis.github.io/reviews/RTK-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/kit-receptors.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Gastrointestinal stromal tumors",
+        "url": "https://gitbenlewis.github.io/reviews/GIST-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/gastric-gist.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "Pancreatic ductal adenocarcinoma",
+        "url": "https://gitbenlewis.github.io/reviews/PDAC-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/pancreatic-duct.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "Non-small cell lung cancer",
+        "url": "https://gitbenlewis.github.io/reviews/NSCLC-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/lung-nodule.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "Renal cell carcinoma",
+        "url": "https://gitbenlewis.github.io/reviews/RCC-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/renal-tumor.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "Salivary gland cancer",
+        "url": "https://gitbenlewis.github.io/reviews/SGC-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/parotid-gland.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "Colorectal cancer",
+        "url": "https://gitbenlewis.github.io/reviews/CRC-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/colon-rectum.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "Stem cell therapies for Parkinson’s disease",
+        "url": "https://gitbenlewis.github.io/reviews/Parkinson-Cell-Therapy-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/dopamine-neurons.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "Developmental and epileptic encephalopathies",
+        "url": "https://gitbenlewis.github.io/reviews/DEE-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/eeg-cap.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "name": "The immune system",
+        "url": "https://gitbenlewis.github.io/reviews/Immune-System-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/immune-synapse.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "name": "Gene regulatory networks",
+        "url": "https://gitbenlewis.github.io/reviews/GRN-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/grn-enhancer.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "name": "Chromatin and epigenomics",
+        "url": "https://gitbenlewis.github.io/reviews/Chromatin-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/chromatin-nucleosome.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "Single-cell trajectory analysis",
+        "url": "https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/",
+        "image": "https://gitbenlewis.github.io/reviews/assets/covers/trajectory-branches.webp"
+      }
+    ]
+  }
 }
-@media(max-width:740px){
- .intro{align-items:stretch;flex-direction:column;margin-bottom:15px}
- label{width:100%}
- nav{gap:14px;font-size:15px}
- .brand{gap:6px}
- .filters{margin-bottom:18px}
- article{grid-template-columns:32% 1fr}
- .copy{padding:12px}
- .kind{font-size:10px}
- h2{margin-top:7px}
-}
-@media(max-width:540px){
- header{gap:6px}
- .brand svg{width:21px}
- nav{gap:10px;font-size:14px}
- h1{font-size:clamp(36px,10.6vw,53px)}
- .grid{gap:14px}
- article{display:block;padding:16px}
- .art{float:right;width:32%;margin:0 0 8px 12px}
- .copy{display:block;padding:0}
- p{margin-bottom:12px}
- .cta{font-size:16px}
- .filters{font-size:15px}
- button{padding:6px 8px}
-}
-@media(max-width:370px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between}h2{font-size:23px}}
-</style>
+</script>
+<!-- END GENERATED SCHEMA -->
+<link rel="stylesheet" href="assets/catalog.css">
+<script defer src="assets/catalog.js"></script>
 </head>
 <body>
-<header>
- <div class="brand"><svg width="28" height="36" viewBox="0 0 28 36" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(14 14 18)"><path stroke-width="2.6" d="M5 0C5 18 23 18 23 36M23 0C23 18 5 18 5 36"/><path stroke-width="1.5" d="M6 4H22M7 9H21M10 14H18M10 22H18M7 27H21M6 32H22"/></g></svg>Benjamin Lewis</div>
- <nav aria-label="Project links"><a href="https://gitbenlewis.github.io/">Project docs</a><a href="https://github.com/gitbenlewis/reviews">GitHub ↗</a></nav>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4m-6 6 6-6 6 6"/></symbol>
+ <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol id="i-page" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8M8 17h5"/></symbol>
+ <symbol id="i-exercise" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4-12 12-5 1zM13 7l4 4M13 21h8"/></symbol>
+ <symbol id="i-table" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M2 14.5h20M9 9v11"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v15"/></symbol>
+ <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></symbol>
+ <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 20V4M3 8l4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+ <a href="#catalog" class="brand" aria-label="Benjamin Lewis, reviews home">
+  <svg width="28" height="36" viewBox="0 0 28 36" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(14 14 18)"><path stroke-width="2.6" d="M5 0C5 18 23 18 23 36M23 0C23 18 5 18 5 36"/><path stroke-width="1.5" d="M6 4H22M7 9H21M10 14H18M10 22H18M7 27H21M6 32H22"/></g></svg>
+  Benjamin Lewis
+ </a>
+ <button id="menu" class="enhanced" type="button" aria-expanded="false" aria-controls="nav">Menu <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+ <nav aria-label="Main" id="nav">
+  <a href="#catalog">Library</a>
+  <a href="#paths">Reading paths</a>
+  <a href="#downloads">Downloads</a>
+  <a href="#about">About</a>
+  <a class="github" href="https://github.com/gitbenlewis/reviews">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+ </nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
+<section id="catalog" class="view" aria-labelledby="title">
  <div class="intro">
-  <h1>Scientific reviews</h1>
-  <label hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M16 16L23 23"/></svg><input type="search" aria-label="Search reviews by topic, gene, drug or trial" placeholder="Search reviews, genes, trials…"></label>
+  <div>
+   <h1 id="title" tabindex="-1">Scientific reviews</h1>
+<!-- BEGIN GENERATED STATS -->
+  <p class="subtitle"><span>15 <span class="descriptor">interactive </span>atlases</span> <span>3 <span class="descriptor">research </span>reviews</span> <span>1 <span class="descriptor">practical </span>course</span></p>
+<!-- END GENERATED STATS -->
+  </div>
+  <div class="search enhanced" role="search" aria-label="Library">
+   <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+   <input type="search" id="query" aria-label="Search by topic, gene, drug or trial" placeholder="Search topics, genes, trials…" autocomplete="off" spellcheck="false" aria-controls="grid suggestions" aria-keyshortcuts="/">
+   <kbd aria-hidden="true">/</kbd>
+   <div id="suggestions" role="group" aria-label="Suggested searches" hidden></div>
+  </div>
  </div>
- <div hidden class="filters" role="group" aria-label="Filter reviews">
-  <button aria-pressed="true" data-topic="">All reviews</button>
-  <button aria-pressed="false" data-topic="blood">Hematologic malignancies</button>
-  <button aria-pressed="false" data-topic="cancer">Cancer biology</button>
-  <button aria-pressed="false" data-topic="clinical">Clinical research</button>
-  <button aria-pressed="false" data-topic="genes">Genetics &amp; genomics</button>
+ <div class="tools enhanced">
+<!-- BEGIN GENERATED TOPICS -->
+   <div class="topics" role="group" aria-label="Filter by topic">
+    <button type="button" aria-pressed="true" data-topic="">All topics</button>
+    <button type="button" aria-pressed="false" data-topic="cancer">Cancer biology</button>
+    <button type="button" aria-pressed="false" data-topic="blood">Hematology</button>
+    <button type="button" aria-pressed="false" data-topic="immunity">Immunology</button>
+    <button type="button" aria-pressed="false" data-topic="neuro">Neuroscience</button>
+    <button type="button" aria-pressed="false" data-topic="genes">Genetics &amp; genomics</button>
+    <button type="button" aria-pressed="false" data-topic="pharma">Molecular pharmacology</button>
+    <button type="button" aria-pressed="false" data-topic="clinical">Clinical research</button>
+    <button type="button" aria-pressed="false" data-topic="statistics">Statistics &amp; ML</button>
+   </div>
+   <label class="choice mobile-topic"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><select id="topic" aria-label="Filter by topic"><option value="">All topics</option><option value="cancer">Cancer biology</option><option value="blood">Hematology</option><option value="immunity">Immunology</option><option value="neuro">Neuroscience</option><option value="genes">Genomics</option><option value="pharma">Pharmacology</option><option value="clinical">Clinical research</option><option value="statistics">Statistics &amp; ML</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></label>
+<!-- END GENERATED TOPICS -->
+  <div class="results">
+   <span id="result-count" role="status"></span>
+   <button type="button" class="clear" id="reset" hidden>Clear filters <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <label class="choice sort">
+   <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg>
+   <select aria-label="Sort reviews" id="sort">
+    <option value="recommended">Recommended</option>
+    <option value="added">Recently added</option>
+    <option value="updated">Recently updated</option>
+    <option value="az">Title A–Z</option>
+   </select>
+   <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </label>
  </div>
- <div role="status" class="sr"></div>
- <div class="grid">
+ <div class="grid" id="grid">
 <!-- BEGIN GENERATED CHAPTERS -->
-  <article data-topics="blood cancer clinical genes" data-terms="AML NPM1 menin TP53 FLT3 MRD IDH1 IDH2 KMT2A venetoclax revumenib ziftomenib single cell clonal evolution LACEWING">
+  <article data-topics="blood cancer" data-terms="AML NPM1 menin TP53 FLT3 MRD IDH1 IDH2 KMT2A venetoclax revumenib ziftomenib single cell clonal evolution LACEWING" data-format="review" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/myeloblast.webp" alt="" width="560" height="560" loading="eager">
-   <div class="copy">
-    <span class="kind">Hematologic malignancies</span>
-    <h2><a href="AML-Atlas/">Acute myeloid leukemia</a></h2>
-    <p>Trace AML from disrupted blood cell development to molecular drivers, targeted therapies and trial results.</p>
-    <span class="cta" aria-hidden="true">Read review →</span>
+   <div class="kind">Hematologic malignancies<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="AML-Atlas/">Acute myeloid leukemia</a></h2>
+   <p>Trace AML from disrupted blood cell development to molecular drivers, targeted therapies and trial results.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Read review <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="AML-Atlas/AML-Reference.pdf" download="AML-Reference.pdf" aria-label="Download PDF guide for Acute myeloid leukemia" title="Download PDF guide for Acute myeloid leukemia"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="trials" href="AML-Atlas/AML-Trials.csv" download="AML-Trials.csv" aria-label="Download Trials · Trial data (CSV) for Acute myeloid leukemia" title="Download Trials · Trial data (CSV) for Acute myeloid leukemia"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Trials</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="blood cancer clinical genes" data-terms="MDS TP53 RUNX1 TET2 NRAS SF3B1 clonal evolution marrow trials IPSS">
+  <article data-topics="blood genes" data-terms="MDS TP53 RUNX1 TET2 NRAS SF3B1 clonal evolution marrow trials IPSS" data-format="review" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/ring-sideroblast.webp" alt="" width="560" height="560" loading="eager">
-   <div class="copy">
-    <span class="kind">Hematologic malignancies</span>
-    <h2><a href="MDS-Atlas/">Myelodysplastic syndromes</a></h2>
-    <p>Explore how mutant clones expand in MDS and compare single-cell data, diagnostic criteria and risk models.</p>
-    <span class="cta" aria-hidden="true">Read review →</span>
+   <div class="kind">Hematologic malignancies<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="MDS-Atlas/">Myelodysplastic syndromes</a></h2>
+   <p>Explore how mutant clones expand in MDS and compare single-cell data, diagnostic criteria and risk models.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Read review <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="offline" href="MDS-Atlas/MDS-Atlas.html" download="MDS-Atlas.html" aria-label="Download Offline reader (HTML) for Myelodysplastic syndromes" title="Download Offline reader (HTML) for Myelodysplastic syndromes"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline</span></a>
+     <a class="file activity" href="MDS-Atlas/#cases" aria-label="Cases in Myelodysplastic syndromes"><svg class="icon" aria-hidden="true"><use href="#i-exercise"/></svg>Cases</a>
+    </div>
    </div>
   </article>
-  <article data-topics="cancer genes" data-terms="rezatapopt Y220C MDM2 myeloid apoptosis tumor suppressor">
+  <article data-topics="cancer genes" data-terms="rezatapopt Y220C MDM2 myeloid apoptosis tumor suppressor" data-format="review" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/p53-dna.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Cancer biology</span>
-    <h2><a href="p53-atlas/">p53 in cancer</a></h2>
-    <p>Follow p53 signaling from DNA damage to cell fate and see how TP53 mutations help tumors escape control.</p>
-    <span class="cta" aria-hidden="true">Read review →</span>
+   <div class="kind">Cancer biology<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="p53-atlas/">p53 in cancer</a></h2>
+   <p>Follow p53 signaling from DNA damage to cell fate and see how TP53 mutations help tumors escape control.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Read review <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="offline" href="p53-atlas/index.html" download="p53-atlas.html" aria-label="Download Offline reader (HTML) for p53 in cancer" title="Download Offline reader (HTML) for p53 in cancer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline</span></a>
+     <a class="file activity" href="p53-atlas/#signaling" aria-label="Exercise in p53 in cancer"><svg class="icon" aria-hidden="true"><use href="#i-exercise"/></svg>Exercise</a>
+    </div>
    </div>
   </article>
-  <article data-topics="clinical" data-terms="AML SDTM ADaM LUMEN-301 Kaplan Meier statistics course fundamentals">
+  <article data-topics="clinical statistics" data-terms="AML SDTM ADaM LUMEN-301 Kaplan Meier statistics course fundamentals survival analysis CDISC Python R time-to-event biostatistics clinical trials" data-format="course" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-28T19:45:38Z">
    <img class="art" src="assets/covers/trial-survival.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Clinical research</span>
-    <h2><a href="clinical_trial_data/CDISC_Interactive_Masterclass.html">Clinical trial data</a></h2>
-    <p>Follow a fictional acute myeloid leukemia trial from source records to CDISC datasets, then analyze safety and survival in Python and R.</p>
-    <span class="cta" aria-hidden="true">Open course →</span>
+   <div class="kind">Clinical research<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="clinical_trial_data/CDISC_Interactive_Masterclass.html">Clinical trial data</a></h2>
+   <p>Follow a fictional acute myeloid leukemia trial from source records to CDISC datasets, then analyze safety and survival in Python and R.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Open course <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf" download="CDISC_Cheat_Sheet.pdf" aria-label="Download PDF guide for Clinical trial data" title="Download PDF guide for Clinical trial data"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="practice" href="clinical_trial_data/data/CDISC_Practice_Files.zip" download="CDISC_Practice_Files.zip" aria-label="Download Practice files (ZIP) for Clinical trial data" title="Download Practice files (ZIP) for Clinical trial data"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Practice</span></a>
+     <a class="file" href="https://github.com/gitbenlewis/reviews/tree/main/clinical_trial_data#start-here" aria-label="Clinical trial data course notes on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Notes</a>
+    </div>
    </div>
   </article>
-  <article data-topics="blood cancer clinical genes" data-terms="KRAS NRAS HRAS G12C SOS RAF ERK sotorasib tipifarnib acute myeloid leukemia lung colorectal head neck">
+  <article data-topics="cancer pharma" data-terms="KRAS NRAS HRAS G12C SOS RAF ERK sotorasib tipifarnib acute myeloid leukemia lung colorectal head neck" data-format="atlas" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/ras-switch.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Molecular oncology</span>
-    <h2><a href="Ras-atlas/">RAS signaling in cancer</a></h2>
-    <p>Trace the RAS switch, compare KRAS, NRAS and HRAS, and examine how tumor type and study design shape the evidence.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Molecular oncology<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="Ras-atlas/">RAS signaling in cancer</a></h2>
+   <p>Trace the RAS switch, compare KRAS, NRAS and HRAS, and examine how tumor type and study design shape the evidence.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="Ras-atlas/output/pdf/RAS-reference-guide.pdf" download="RAS-reference-guide.pdf" aria-label="Download PDF guide for RAS signaling in cancer" title="Download PDF guide for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="Ras-atlas/output/data/RAS-evidence.zip" download="RAS-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for RAS signaling in cancer" title="Download Data · Evidence tables (ZIP) for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="Ras-atlas/output/data/RAS-examples.zip" download="RAS-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for RAS signaling in cancer" title="Download Code · Python &amp; R examples (ZIP) for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="blood cancer clinical genes" data-terms="FTI FTase prenylation mevalonate HRAS KRAS NRAS RHEB DNAJA1 progerin tipifarnib lonafarnib darlifarnib">
+  <article data-topics="pharma" data-terms="FTI FTase prenylation mevalonate HRAS KRAS NRAS RHEB DNAJA1 progerin tipifarnib lonafarnib darlifarnib" data-format="atlas" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/farnesyltransferase.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Molecular pharmacology</span>
-    <h2><a href="FTI-Atlas/">Farnesyltransferase inhibitors</a></h2>
-    <p>Trace how blocking a lipid modification affects proteins, compare inhibitor structures and weigh clinical evidence in cancer and progeria.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Molecular pharmacology<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="FTI-Atlas/">Farnesyltransferase inhibitors</a></h2>
+   <p>Trace how blocking a lipid modification affects proteins, compare inhibitor structures and weigh clinical evidence in cancer and progeria.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="FTI-Atlas/output/pdf/FTI-reference-guide.pdf" download="FTI-reference-guide.pdf" aria-label="Download PDF guide for Farnesyltransferase inhibitors" title="Download PDF guide for Farnesyltransferase inhibitors"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="FTI-Atlas/output/data/FTI-evidence.zip" download="FTI-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Farnesyltransferase inhibitors" title="Download Data · Evidence tables (ZIP) for Farnesyltransferase inhibitors"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file activity" href="FTI-Atlas/#structures" aria-label="3D view in Farnesyltransferase inhibitors"><svg class="icon" aria-hidden="true"><use href="#i-exercise"/></svg>3D view</a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes cancer blood clinical" data-terms="RTK receptor tyrosine kinase EGFR ERBB2 HER2 KIT c-KIT CD117 SCF stem cell factor D816V FLT3 FGFR MET RET ALK ROS1 PDGFRA VEGFR NTRK breast lung acute myeloid leukemia gastrointestinal stromal tumor systemic mastocytosis">
+  <article data-topics="pharma cancer" data-terms="RTK receptor tyrosine kinase EGFR ERBB2 HER2 KIT c-KIT CD117 SCF stem cell factor D816V FLT3 FGFR MET RET ALK ROS1 PDGFRA VEGFR NTRK breast lung acute myeloid leukemia gastrointestinal stromal tumor systemic mastocytosis" data-format="atlas" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/kit-receptors.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Molecular oncology</span>
-    <h2><a href="RTK-Atlas/">Receptor tyrosine kinases</a></h2>
-    <p>Follow KIT from stem cell factor binding to clinical studies, compare HER2 tests and explore 20 human receptor families.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Molecular oncology<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="RTK-Atlas/">Receptor tyrosine kinases</a></h2>
+   <p>Follow KIT from stem cell factor binding to clinical studies, compare HER2 tests and explore 20 human receptor families.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="RTK-Atlas/output/pdf/RTK-reference-guide.pdf" download="RTK-reference-guide.pdf" aria-label="Download PDF guide for Receptor tyrosine kinases" title="Download PDF guide for Receptor tyrosine kinases"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="RTK-Atlas/output/data/RTK-evidence.zip" download="RTK-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Receptor tyrosine kinases" title="Download Data · Evidence tables (ZIP) for Receptor tyrosine kinases"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file activity" href="RTK-Atlas/#kit" aria-label="KIT in Receptor tyrosine kinases"><svg class="icon" aria-hidden="true"><use href="#i-exercise"/></svg>KIT</a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes cancer clinical" data-terms="GIST sarcoma KIT c-KIT CD117 DOG1 ANO1 PDGFRA D842V SDHB SDH NF1 imatinib sunitinib regorafenib ripretinib avapritinib bezuclastinib velzatinib ETV1 ctDNA resistance Choi PEAK">
+  <article data-topics="cancer pharma" data-terms="GIST sarcoma KIT c-KIT CD117 DOG1 ANO1 PDGFRA D842V SDHB SDH NF1 imatinib sunitinib regorafenib ripretinib avapritinib bezuclastinib velzatinib ETV1 ctDNA resistance Choi PEAK" data-format="atlas" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/gastric-gist.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Sarcoma biology</span>
-    <h2><a href="GIST-Atlas/">Gastrointestinal stromal tumors</a></h2>
-    <p>Trace a gastrointestinal stromal tumor from its site of origin to a molecular diagnosis, a clinical trial and resistance across lesions.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Sarcoma biology<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="GIST-Atlas/">Gastrointestinal stromal tumors</a></h2>
+   <p>Trace a gastrointestinal stromal tumor from its site of origin to a molecular diagnosis, a clinical trial and resistance across lesions.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="GIST-Atlas/output/pdf/GIST-reference-guide.pdf" download="GIST-reference-guide.pdf" aria-label="Download PDF guide for Gastrointestinal stromal tumors" title="Download PDF guide for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="GIST-Atlas/output/data/GIST-evidence.zip" download="GIST-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Gastrointestinal stromal tumors" title="Download Data · Evidence tables (ZIP) for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="GIST-Atlas/output/data/GIST-examples.zip" download="GIST-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Gastrointestinal stromal tumors" title="Download Code · Python &amp; R examples (ZIP) for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes cancer clinical" data-terms="PDAC pancreas pancreatic adenocarcinoma PanIN IPMN KRAS G12D G12V G12R CDKN2A SMAD4 TP53 NRG1 BRCA PALB2 stroma basal classical purity ctDNA CA19-9 daraxonrasib RASolute">
+  <article data-topics="cancer" data-terms="PDAC pancreas pancreatic adenocarcinoma PanIN IPMN KRAS G12D G12V G12R CDKN2A SMAD4 TP53 NRG1 BRCA PALB2 stroma basal classical purity ctDNA CA19-9 daraxonrasib RASolute" data-format="atlas" data-added="2026-12-22T17:12:32Z" data-updated="2026-12-22T17:12:32Z">
    <img class="art" src="assets/covers/pancreatic-duct.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Pancreatic cancer</span>
-    <h2><a href="PDAC-Atlas/">Pancreatic ductal adenocarcinoma</a></h2>
-    <p>Follow a pancreatic tumor from a duct lesion to a biopsy, a genomic result and a clinical trial. Explore how the cells in a sample shape what we can measure.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Pancreatic cancer<time hidden datetime="2026-12-22T17:12:32Z"></time></div>
+   <h2><a href="PDAC-Atlas/">Pancreatic ductal adenocarcinoma</a></h2>
+   <p>Follow a pancreatic tumor from a duct lesion to a biopsy, a genomic result and a clinical trial. Explore how the cells in a sample shape what we can measure.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="PDAC-Atlas/output/pdf/PDAC-reference-guide.pdf" download="PDAC-reference-guide.pdf" aria-label="Download PDF guide for Pancreatic ductal adenocarcinoma" title="Download PDF guide for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="PDAC-Atlas/output/data/PDAC-evidence.zip" download="PDAC-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Pancreatic ductal adenocarcinoma" title="Download Data · Evidence tables (ZIP) for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="PDAC-Atlas/output/data/PDAC-examples.zip" download="PDAC-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Pancreatic ductal adenocarcinoma" title="Download Code · Python &amp; R examples (ZIP) for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="cancer genes clinical" data-terms="NSCLC lung adenocarcinoma squamous cell carcinoma RNA DNA EGFR ALK KRAS PD-L1 MET fusion TRACERx ADAURA LAURA FLAURA2">
+  <article data-topics="cancer clinical" data-terms="NSCLC lung adenocarcinoma squamous cell carcinoma RNA DNA EGFR ALK KRAS PD-L1 MET fusion TRACERx ADAURA LAURA FLAURA2" data-format="atlas" data-added="2026-12-28T19:12:36Z" data-updated="2026-12-28T19:12:36Z">
    <img class="art" src="assets/covers/lung-nodule.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Thoracic oncology</span>
-    <h2><a href="NSCLC-Atlas/">Non-small cell lung cancer</a></h2>
-    <p>Follow a lung biopsy from the airway to the sequencing lab, then compare trial populations and trace resistance across sites.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Thoracic oncology<time hidden datetime="2026-12-28T19:12:36Z"></time></div>
+   <h2><a href="NSCLC-Atlas/">Non-small cell lung cancer</a></h2>
+   <p>Follow a lung biopsy from the airway to the sequencing lab, then compare trial populations and trace resistance across sites.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="NSCLC-Atlas/output/pdf/NSCLC-reference-guide.pdf" download="NSCLC-reference-guide.pdf" aria-label="Download PDF guide for Non-small cell lung cancer" title="Download PDF guide for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="NSCLC-Atlas/output/data/NSCLC-evidence.zip" download="NSCLC-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Non-small cell lung cancer" title="Download Data · Evidence tables (ZIP) for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="NSCLC-Atlas/output/data/NSCLC-examples.zip" download="NSCLC-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Non-small cell lung cancer" title="Download Code · Python &amp; R examples (ZIP) for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes cancer clinical" data-terms="RCC kidney renal clear cell papillary chromophobe ccRCC nephron VHL HIF2 EPAS1 VEGF MET FH SDH TFE3 TFEB 3p PBRM1 BAP1 SETD2 belzutifan LITESPARK nephrectomy immunotherapy">
+  <article data-topics="cancer" data-terms="RCC kidney renal clear cell papillary chromophobe ccRCC nephron VHL HIF2 EPAS1 VEGF MET FH SDH TFE3 TFEB 3p PBRM1 BAP1 SETD2 belzutifan LITESPARK nephrectomy immunotherapy" data-format="atlas" data-added="2026-12-28T19:51:31Z" data-updated="2026-12-28T19:51:31Z">
    <img class="art" src="assets/covers/renal-tumor.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Kidney cancer</span>
-    <h2><a href="RCC-Atlas/">Renal cell carcinoma</a></h2>
-    <p>Sample three regions of a kidney tumor, trace how the cells evolved and explore why tumor type and prior treatment matter when reading a clinical trial.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Kidney cancer<time hidden datetime="2026-12-28T19:51:31Z"></time></div>
+   <h2><a href="RCC-Atlas/">Renal cell carcinoma</a></h2>
+   <p>Sample three regions of a kidney tumor, trace how the cells evolved and explore why tumor type and prior treatment matter when reading a clinical trial.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="RCC-Atlas/output/pdf/RCC-reference-guide.pdf" download="RCC-reference-guide.pdf" aria-label="Download PDF guide for Renal cell carcinoma" title="Download PDF guide for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="RCC-Atlas/output/data/RCC-evidence.zip" download="RCC-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Renal cell carcinoma" title="Download Data · Evidence tables (ZIP) for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="RCC-Atlas/output/data/RCC-examples.zip" download="RCC-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Renal cell carcinoma" title="Download Code · Python &amp; R examples (ZIP) for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="cancer clinical genes" data-terms="SGC head neck salivary parotid minor glands salivary duct adenoid cystic mucoepidermoid acinic secretory epithelial myoepithelial carcinoma HRAS Q61R PIK3CA tipifarnib darlifarnib NTRK HER2 androgen receptor">
+  <article data-topics="cancer" data-terms="SGC head neck salivary parotid minor glands salivary duct adenoid cystic mucoepidermoid acinic secretory epithelial myoepithelial carcinoma HRAS Q61R PIK3CA tipifarnib darlifarnib NTRK HER2 androgen receptor" data-format="atlas" data-added="2026-12-28T21:08:30Z" data-updated="2026-12-28T21:08:30Z">
    <img class="art" src="assets/covers/parotid-gland.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Head and neck oncology</span>
-    <h2><a href="SGC-Atlas/">Salivary gland cancer</a></h2>
-    <p>Explore how salivary gland anatomy, tumor type and molecular tests shape the evidence, with a close look at HRAS-mutant disease.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Head and neck oncology<time hidden datetime="2026-12-28T21:08:30Z"></time></div>
+   <h2><a href="SGC-Atlas/">Salivary gland cancer</a></h2>
+   <p>Explore how salivary gland anatomy, tumor type and molecular tests shape the evidence, with a close look at HRAS-mutant disease.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="SGC-Atlas/output/pdf/SGC-reference-guide.pdf" download="SGC-reference-guide.pdf" aria-label="Download PDF guide for Salivary gland cancer" title="Download PDF guide for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="SGC-Atlas/output/data/SGC-evidence.zip" download="SGC-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Salivary gland cancer" title="Download Data · Evidence tables (ZIP) for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="SGC-Atlas/output/data/SGC-examples.zip" download="SGC-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Salivary gland cancer" title="Download Code · Python &amp; R examples (ZIP) for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes cancer clinical" data-terms="CRC colon rectal colorectal adenocarcinoma polyp Lynch hereditary screening APC WNT MSI dMMR RAS BRAF EGFR HER2 ctDNA circulating DNA chemotherapy radiotherapy organ preservation immunotherapy">
+  <article data-topics="cancer clinical" data-terms="CRC colon rectal colorectal adenocarcinoma polyp Lynch hereditary screening APC WNT MSI dMMR RAS BRAF EGFR HER2 ctDNA circulating DNA chemotherapy radiotherapy organ preservation immunotherapy" data-format="atlas" data-added="2026-12-28T21:28:56Z" data-updated="2026-12-28T21:28:56Z">
    <img class="art" src="assets/covers/colon-rectum.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Gastrointestinal cancer</span>
-    <h2><a href="CRC-Atlas/">Colorectal cancer</a></h2>
-    <p>Compare two tumors with the same DNA repair defect, trace their origins in the bowel and explore how site, timing and follow-up change the meaning of a response.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Gastrointestinal cancer<time hidden datetime="2026-12-28T21:28:56Z"></time></div>
+   <h2><a href="CRC-Atlas/">Colorectal cancer</a></h2>
+   <p>Compare two tumors with the same DNA repair defect, trace their origins in the bowel and explore how site, timing and follow-up change the meaning of a response.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="CRC-Atlas/output/pdf/CRC-reference-guide.pdf" download="CRC-reference-guide.pdf" aria-label="Download PDF guide for Colorectal cancer" title="Download PDF guide for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="CRC-Atlas/output/data/CRC-evidence.zip" download="CRC-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Colorectal cancer" title="Download Data · Evidence tables (ZIP) for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="CRC-Atlas/output/data/CRC-examples.zip" download="CRC-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Colorectal cancer" title="Download Code · Python &amp; R examples (ZIP) for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="clinical" data-terms="Parkinson Parkinson&#x27;s cell replacement dopamine iPSC hESC Aspen ANPD001 ASPIRO INSPIRE-PD sasineprocel BlueRock bemdaneprocel exPDite STEM-PD Kyoto Sumitomo raguneprocel Amchepry PD MDS-UPDRS PET">
+  <article data-topics="neuro clinical" data-terms="neurology Parkinson Parkinson&#x27;s cell replacement dopamine iPSC hESC Aspen ANPD001 ASPIRO INSPIRE-PD sasineprocel BlueRock bemdaneprocel exPDite STEM-PD Kyoto Sumitomo raguneprocel Amchepry PD MDS-UPDRS PET" data-format="atlas" data-added="2026-12-28T21:31:24Z" data-updated="2026-12-28T21:31:24Z">
    <img class="art" src="assets/covers/dopamine-neurons.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Movement disorders</span>
-    <h2><a href="Parkinson-Cell-Therapy-Atlas/">Stem cell therapies for Parkinson’s disease</a></h2>
-    <p>Follow a graft from its cell source to a motor exam, a home diary and the evidence behind Japan’s conditional approval.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Movement disorders<time hidden datetime="2026-12-28T21:31:24Z"></time></div>
+   <h2><a href="Parkinson-Cell-Therapy-Atlas/">Stem cell therapies for Parkinson’s disease</a></h2>
+   <p>Follow a graft from its cell source to a motor exam, a home diary and the evidence behind Japan’s conditional approval.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="Parkinson-Cell-Therapy-Atlas/output/pdf/PD-cell-reference-guide.pdf" download="PD-cell-reference-guide.pdf" aria-label="Download PDF guide for Stem cell therapies for Parkinson’s disease" title="Download PDF guide for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="Parkinson-Cell-Therapy-Atlas/output/data/PD-cell-evidence.zip" download="PD-cell-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Stem cell therapies for Parkinson’s disease" title="Download Data · Evidence tables (ZIP) for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="Parkinson-Cell-Therapy-Atlas/output/data/PD-cell-examples.zip" download="PD-cell-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Stem cell therapies for Parkinson’s disease" title="Download Code · Python &amp; R examples (ZIP) for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="clinical genes" data-terms="DEE epilepsy epileptic encephalopathy developmental neurology EEG KCNT1 EIMFS migrating focal seizures SHE Dravet Lennox-Gastaut IESS infantile spasms ICISS SWAS KCNQ2 SCN1A SCN2A KNa1.1 Slack quinidine KANDLE S230815 KYRON JZP6979 ABS-1230">
+  <article data-topics="neuro genes" data-terms="DEE epilepsy epileptic encephalopathy developmental neurology EEG KCNT1 EIMFS migrating focal seizures SHE Dravet Lennox-Gastaut IESS infantile spasms ICISS SWAS KCNQ2 SCN1A SCN2A KNa1.1 Slack quinidine KANDLE S230815 KYRON JZP6979 ABS-1230" data-format="atlas" data-added="2026-12-28T22:34:49Z" data-updated="2026-12-28T22:34:49Z">
    <img class="art" src="assets/covers/eeg-cap.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Epilepsy</span>
-    <h2><a href="DEE-Atlas/">Developmental and epileptic encephalopathies</a></h2>
-    <p>Follow seizures, EEG findings and development over time, then explore KCNT1-related epilepsy from channel biology to clinical trials.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Epilepsy<time hidden datetime="2026-12-28T22:34:49Z"></time></div>
+   <h2><a href="DEE-Atlas/">Developmental and epileptic encephalopathies</a></h2>
+   <p>Follow seizures, EEG findings and development over time, then explore KCNT1-related epilepsy from channel biology to clinical trials.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="DEE-Atlas/output/pdf/DEE-reference-guide.pdf" download="DEE-reference-guide.pdf" aria-label="Download PDF guide for Developmental and epileptic encephalopathies" title="Download PDF guide for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="DEE-Atlas/output/data/DEE-evidence.zip" download="DEE-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Developmental and epileptic encephalopathies" title="Download Data · Evidence tables (ZIP) for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="DEE-Atlas/output/data/DEE-examples.zip" download="DEE-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Developmental and epileptic encephalopathies" title="Download Code · Python &amp; R examples (ZIP) for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="clinical genes" data-terms="immunology immune system innate adaptive immunity antibodies lymphocytes dendritic T cells B cells blood complement infection vaccines allergy autoimmune inflammation microbiome tolerance transplant immunodeficiency memory">
+  <article data-topics="immunity" data-terms="immunology immune system innate adaptive immunity antibodies lymphocytes dendritic T cells B cells blood complement infection vaccines allergy autoimmune inflammation microbiome tolerance transplant immunodeficiency memory" data-format="atlas" data-added="2026-12-29T00:19:54Z" data-updated="2026-12-29T00:19:54Z">
    <img class="art" src="assets/covers/immune-synapse.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Immunology</span>
-    <h2><a href="Immune-System-Atlas/">The immune system</a></h2>
-    <p>Follow a virus, a second encounter and a breath of pollen to see how innate and adaptive immunity work together in health and disease.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Immunology<time hidden datetime="2026-12-29T00:19:54Z"></time></div>
+   <h2><a href="Immune-System-Atlas/">The immune system</a></h2>
+   <p>Follow a virus, a second encounter and a breath of pollen to see how innate and adaptive immunity work together in health and disease.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="Immune-System-Atlas/output/pdf/Immune-System-reference-guide.pdf" download="Immune-System-reference-guide.pdf" aria-label="Download PDF guide for The immune system" title="Download PDF guide for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="Immune-System-Atlas/output/data/Immune-System-evidence.zip" download="Immune-System-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for The immune system" title="Download Data · Evidence tables (ZIP) for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="Immune-System-Atlas/output/data/Immune-System-examples.zip" download="Immune-System-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for The immune system" title="Download Code · Python &amp; R examples (ZIP) for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes" data-terms="GRN gene regulatory networks CellOracle Kamimoto Morris transcription factors gene regulation cis trans chromatin enhancers systems biology single-cell RNA-seq multiome ATAC bulk co-expression WGCNA PyWGCNA GENIE3 pySCENIC SCENIC+ Pando regulon Gata1 BCL11A p53 interferon">
+  <article data-topics="genes statistics" data-terms="GRN gene regulatory networks CellOracle Kamimoto Morris transcription factors gene regulation cis trans chromatin enhancers systems biology single-cell scRNA-seq RNA-seq ATAC-seq multiome ATAC bulk co-expression regression statistical learning machine learning tree ensembles WGCNA PyWGCNA GENIE3 pySCENIC SCENIC+ Pando regulon Gata1 BCL11A p53 interferon" data-format="atlas" data-added="2026-12-29T01:21:38Z" data-updated="2026-12-29T01:21:38Z">
    <img class="art" src="assets/covers/grn-enhancer.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Systems biology</span>
-    <h2><a href="GRN-Atlas/">Gene regulatory networks</a></h2>
-    <p>Explore CellOracle through blood cell development, then test what bulk RNA, single-cell RNA and chromatin can tell you about gene regulation.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Systems biology<time hidden datetime="2026-12-29T01:21:38Z"></time></div>
+   <h2><a href="GRN-Atlas/">Gene regulatory networks</a></h2>
+   <p>Explore CellOracle through blood cell development, then test what bulk RNA, single-cell RNA and chromatin can tell you about gene regulation.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="GRN-Atlas/output/pdf/GRN-reference-guide.pdf" download="GRN-reference-guide.pdf" aria-label="Download PDF guide for Gene regulatory networks" title="Download PDF guide for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="GRN-Atlas/output/data/GRN-evidence.zip" download="GRN-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Gene regulatory networks" title="Download Data · Evidence tables (ZIP) for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="GRN-Atlas/output/data/GRN-examples.zip" download="GRN-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Gene regulatory networks" title="Download Code · Python &amp; R examples (ZIP) for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes" data-terms="chromatin epigenetics epigenomics NGS ATAC-seq scATAC chromatin accessibility ChIP-seq CUT&amp;RUN CUT&amp;Tag nucleosome histone PTM methylation 5mC 5hmC WGBS RRBS nanopore genome architecture Hi-C Micro-C Pore-C multiomics K562">
+  <article data-topics="genes" data-terms="chromatin epigenetics epigenomics chromatin profiling NGS ATAC-seq scATAC chromatin accessibility ChIP-seq CUT&amp;RUN CUT&amp;Tag nucleosome histone PTM methylation 5mC 5hmC WGBS RRBS nanopore genome architecture Hi-C Micro-C Pore-C multiomics K562" data-format="atlas" data-added="2026-12-29T01:15:03Z" data-updated="2026-12-29T01:15:03Z">
    <img class="art" src="assets/covers/chromatin-nucleosome.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Genomics</span>
-    <h2><a href="Chromatin-Atlas/">Chromatin and epigenomics</a></h2>
-    <p>Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Genomics<time hidden datetime="2026-12-29T01:15:03Z"></time></div>
+   <h2><a href="Chromatin-Atlas/">Chromatin and epigenomics</a></h2>
+   <p>Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="Chromatin-Atlas/output/pdf/Chromatin-reference-guide.pdf" download="Chromatin-reference-guide.pdf" aria-label="Download PDF guide for Chromatin and epigenomics" title="Download PDF guide for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="Chromatin-Atlas/output/data/Chromatin-evidence.zip" download="Chromatin-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Chromatin and epigenomics" title="Download Data · Evidence tables (ZIP) for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="Chromatin-Atlas/output/data/Chromatin-examples.zip" download="Chromatin-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Chromatin and epigenomics" title="Download Code · Python &amp; R examples (ZIP) for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
-  <article data-topics="genes" data-terms="trajectory single-cell RNA sequencing scRNA-seq pseudotime RNA velocity fate probability Palantir Scanpy Slingshot tradeSeq scVelo CellRank GPCCA diffusion DPT PAGA Monocle 3 differentiation lineage tracing LARRY hematopoiesis pancreas Waddington-OT fate mapping optimal transport FUCCI">
+  <article data-topics="genes" data-terms="trajectory single-cell RNA sequencing scRNA-seq pseudotime RNA velocity fate probability Palantir Scanpy Slingshot tradeSeq scVelo CellRank GPCCA diffusion DPT PAGA Monocle 3 differentiation lineage tracing LARRY hematopoiesis pancreas Waddington-OT fate mapping optimal transport FUCCI" data-format="atlas" data-added="2026-12-29T03:06:31Z" data-updated="2026-12-29T03:06:31Z">
    <img class="art" src="assets/covers/trajectory-branches.webp" alt="" width="560" height="560" loading="lazy">
-   <div class="copy">
-    <span class="kind">Systems biology</span>
-    <h2><a href="Single-Cell-Trajectory-Atlas/">Single-cell trajectory analysis</a></h2>
-    <p>Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction, then test those ideas against observed relatives in blood.</p>
-    <span class="cta" aria-hidden="true">Explore the atlas →</span>
+   <div class="kind">Systems biology<time hidden datetime="2026-12-29T03:06:31Z"></time></div>
+   <h2><a href="Single-Cell-Trajectory-Atlas/">Single-cell trajectory analysis</a></h2>
+   <p>Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction, then test those ideas against observed relatives in blood.</p>
+   <div class="actions">
+    <span class="cta" aria-hidden="true">Explore the atlas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    <div class="files">
+     <a class="file" data-kind="guide" href="Single-Cell-Trajectory-Atlas/output/pdf/Trajectory-reference-guide.pdf" download="Trajectory-reference-guide.pdf" aria-label="Download PDF guide for Single-cell trajectory analysis" title="Download PDF guide for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF</span></a>
+     <a class="file" data-kind="evidence" href="Single-Cell-Trajectory-Atlas/output/data/Trajectory-evidence.zip" download="Trajectory-evidence.zip" aria-label="Download Data · Evidence tables (ZIP) for Single-cell trajectory analysis" title="Download Data · Evidence tables (ZIP) for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Data</span></a>
+     <a class="file" data-kind="examples" href="Single-Cell-Trajectory-Atlas/output/data/Trajectory-examples.zip" download="Trajectory-examples.zip" aria-label="Download Code · Python &amp; R examples (ZIP) for Single-cell trajectory analysis" title="Download Code · Python &amp; R examples (ZIP) for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+    </div>
    </div>
   </article>
 <!-- END GENERATED CHAPTERS -->
  </div>
- <div id="empty" hidden>No matching reviews. <button>Clear search and filters</button></div>
+ <div class="empty" id="empty" hidden>
+  <h2>No matching reviews</h2>
+  <p>Try another term or browse all topics.</p>
+  <button type="button">Clear search and filters</button>
+ </div>
+</section>
+<section id="paths" class="view" aria-labelledby="paths-title">
+ <div class="intro">
+  <div>
+   <h2 id="paths-title" tabindex="-1">Reading paths</h2>
+   <p class="subtitle">Choose a question and follow it across the library. Start at any step.</p>
+  </div>
+ </div>
+ <div class="grid">
+<!-- BEGIN GENERATED PATHS -->
+  <section class="path">
+   <img width="92" height="92" src="assets/covers/kit-receptors.webp" alt="" loading="lazy">
+   <h3>Cell signaling and targeted therapy</h3>
+   <p>Start at a cell surface receptor. Follow the signal into the cell, then ask where a drug could act.</p>
+   <ol>
+    <li><a href="RTK-Atlas/">Receptor tyrosine kinases</a> <span>Start with KIT and its ligand.</span></li>
+    <li><a href="Ras-atlas/">RAS signaling in cancer</a> <span>Trace the RAS molecular switch.</span></li>
+    <li><a href="FTI-Atlas/">Farnesyltransferase inhibitors</a> <span>Compare ways to disrupt protein processing.</span></li>
+    <li><a href="GIST-Atlas/">Gastrointestinal stromal tumors</a> <span>Return to KIT in a tumor that develops resistance.</span></li>
+   </ol>
+  </section>
+  <section class="path">
+   <img width="92" height="92" src="assets/covers/chromatin-nucleosome.webp" alt="" loading="lazy">
+   <h3>From chromatin to single cells</h3>
+   <p>Work from a stretch of DNA to a gene network, then compare what individual blood cells reveal.</p>
+   <ol>
+    <li><a href="Chromatin-Atlas/">Chromatin and epigenomics</a> <span>Read accessibility and histone tracks at one locus.</span></li>
+    <li><a href="GRN-Atlas/">Gene regulatory networks</a> <span>Test how much evidence supports a regulatory link.</span></li>
+    <li><a href="Single-Cell-Trajectory-Atlas/">Single-cell trajectory analysis</a> <span>Compare predicted cell fates with observed lineages.</span></li>
+    <li><a href="MDS-Atlas/">Myelodysplastic syndromes</a> <span>Change the number of sampled cells and watch a clone appear or disappear.</span></li>
+   </ol>
+  </section>
+  <section class="path">
+   <img width="92" height="92" src="assets/covers/myeloblast.webp" alt="" loading="lazy">
+   <h3>How to read a clinical trial</h3>
+   <p>Follow a result back to its study population, source records and analysis.</p>
+   <ol>
+    <li><a href="AML-Atlas/">Acute myeloid leukemia</a> <span>Compare the groups used to report response.</span></li>
+    <li><a href="clinical_trial_data/CDISC_Interactive_Masterclass.html">Clinical trial data</a> <span>Build an analysis dataset from a fictional trial.</span></li>
+    <li><a href="CRC-Atlas/">Colorectal cancer</a> <span>Compare endpoints, timing and follow-up across studies.</span></li>
+   </ol>
+  </section>
+  <section class="path">
+   <img width="92" height="92" src="assets/covers/pancreatic-duct.webp" alt="" loading="lazy">
+   <h3>Where a tumor sample comes from</h3>
+   <p>Explore what changes when a biopsy captures a different cell mixture, tumor region or point in time.</p>
+   <ol>
+    <li><a href="PDAC-Atlas/">Pancreatic ductal adenocarcinoma</a> <span>Examine the mixture of tumor and surrounding cells.</span></li>
+    <li><a href="RCC-Atlas/">Renal cell carcinoma</a> <span>Compare three regions of the same tumor.</span></li>
+    <li><a href="NSCLC-Atlas/">Non-small cell lung cancer</a> <span>Trace resistance across sites and time.</span></li>
+   </ol>
+  </section>
+<!-- END GENERATED PATHS -->
+ </div>
+</section>
+<section id="downloads" class="view" aria-labelledby="downloads-title">
+ <div class="intro">
+  <div>
+   <h2 id="downloads-title" tabindex="-1">Downloads</h2>
+   <p class="subtitle">Save a reader, check its sources or try a worked example.</p>
+  </div>
+  <div class="search enhanced" role="search" aria-label="Downloads">
+   <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+   <input type="search" id="file-query" aria-label="Search downloads" placeholder="Search titles, genes or files…" autocomplete="off" spellcheck="false" aria-controls="releases" aria-keyshortcuts="/">
+   <kbd aria-hidden="true">/</kbd>
+  </div>
+ </div>
+ <div class="download-tools enhanced">
+  <label class="choice">
+   <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>
+   <select id="file-type" aria-label="Resource type">
+    <option value="">All files</option>
+    <option value="guide">PDF guides</option>
+    <option value="evidence">Evidence tables</option>
+    <option value="examples">Python &amp; R examples</option>
+    <option value="practice">Practice files</option>
+    <option value="trials">Trial data</option>
+    <option value="offline">Offline readers</option>
+   </select>
+   <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </label>
+  <span id="file-count" role="status"></span>
+  <button type="button" id="clear-files" class="clear" hidden>Clear filters <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+ </div>
+ <div class="releases" id="releases">
+<!-- BEGIN GENERATED DOWNLOADS -->
+  <div class="release">
+   <h3><a href="AML-Atlas/">Acute myeloid leukemia</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="AML-Atlas/AML-Reference.pdf" download="AML-Reference.pdf" aria-label="Download PDF guide for Acute myeloid leukemia" title="Download PDF guide for Acute myeloid leukemia"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 319 kB</small></span></a>
+    <a class="file" data-kind="trials" href="AML-Atlas/AML-Trials.csv" download="AML-Trials.csv" aria-label="Download Trial data (CSV) for Acute myeloid leukemia" title="Download Trial data (CSV) for Acute myeloid leukemia"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Trial data<small>CSV · 88 kB</small></span></a>
+    <a class="file" data-kind="offline" href="AML-Atlas/AML-Atlas.zip" download="AML-Atlas.zip" aria-label="Download Offline reader (ZIP) for Acute myeloid leukemia" title="Download Offline reader (ZIP) for Acute myeloid leukemia"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>ZIP · 331 kB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="Chromatin-Atlas/">Chromatin and epigenomics</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="Chromatin-Atlas/output/pdf/Chromatin-reference-guide.pdf" download="Chromatin-reference-guide.pdf" aria-label="Download PDF guide for Chromatin and epigenomics" title="Download PDF guide for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 3.0 MB</small></span></a>
+    <a class="file" data-kind="evidence" href="Chromatin-Atlas/output/data/Chromatin-evidence.zip" download="Chromatin-evidence.zip" aria-label="Download Evidence tables (ZIP) for Chromatin and epigenomics" title="Download Evidence tables (ZIP) for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 206 kB</small></span></a>
+    <a class="file" data-kind="examples" href="Chromatin-Atlas/output/data/Chromatin-examples.zip" download="Chromatin-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Chromatin and epigenomics" title="Download Python &amp; R examples (ZIP) for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 102 kB</small></span></a>
+    <a class="file" data-kind="offline" href="Chromatin-Atlas/index.html" download="Chromatin-Atlas.html" aria-label="Download Offline reader (HTML) for Chromatin and epigenomics" title="Download Offline reader (HTML) for Chromatin and epigenomics"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 5.6 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="clinical_trial_data/CDISC_Interactive_Masterclass.html">Clinical trial data</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf" download="CDISC_Cheat_Sheet.pdf" aria-label="Download PDF guide for Clinical trial data" title="Download PDF guide for Clinical trial data"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 270 kB</small></span></a>
+    <a class="file" data-kind="practice" href="clinical_trial_data/data/CDISC_Practice_Files.zip" download="CDISC_Practice_Files.zip" aria-label="Download Practice files (ZIP) for Clinical trial data" title="Download Practice files (ZIP) for Clinical trial data"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Practice files<small>ZIP · 287 kB</small></span></a>
+    <a class="file" data-kind="offline" href="clinical_trial_data/CDISC_Interactive_Masterclass.html" download="CDISC_Interactive_Masterclass.html" aria-label="Download Offline reader (HTML) for Clinical trial data" title="Download Offline reader (HTML) for Clinical trial data"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 2.9 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="CRC-Atlas/">Colorectal cancer</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="CRC-Atlas/output/pdf/CRC-reference-guide.pdf" download="CRC-reference-guide.pdf" aria-label="Download PDF guide for Colorectal cancer" title="Download PDF guide for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 831 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="CRC-Atlas/output/data/CRC-evidence.zip" download="CRC-evidence.zip" aria-label="Download Evidence tables (ZIP) for Colorectal cancer" title="Download Evidence tables (ZIP) for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 247 kB</small></span></a>
+    <a class="file" data-kind="examples" href="CRC-Atlas/output/data/CRC-examples.zip" download="CRC-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Colorectal cancer" title="Download Python &amp; R examples (ZIP) for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 65 kB</small></span></a>
+    <a class="file" data-kind="offline" href="CRC-Atlas/index.html" download="CRC-Atlas.html" aria-label="Download Offline reader (HTML) for Colorectal cancer" title="Download Offline reader (HTML) for Colorectal cancer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 5.6 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="DEE-Atlas/">Developmental and epileptic encephalopathies</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="DEE-Atlas/output/pdf/DEE-reference-guide.pdf" download="DEE-reference-guide.pdf" aria-label="Download PDF guide for Developmental and epileptic encephalopathies" title="Download PDF guide for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 528 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="DEE-Atlas/output/data/DEE-evidence.zip" download="DEE-evidence.zip" aria-label="Download Evidence tables (ZIP) for Developmental and epileptic encephalopathies" title="Download Evidence tables (ZIP) for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 63 kB</small></span></a>
+    <a class="file" data-kind="examples" href="DEE-Atlas/output/data/DEE-examples.zip" download="DEE-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Developmental and epileptic encephalopathies" title="Download Python &amp; R examples (ZIP) for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 31 kB</small></span></a>
+    <a class="file" data-kind="offline" href="DEE-Atlas/index.html" download="DEE-Atlas.html" aria-label="Download Offline reader (HTML) for Developmental and epileptic encephalopathies" title="Download Offline reader (HTML) for Developmental and epileptic encephalopathies"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 1.2 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="FTI-Atlas/">Farnesyltransferase inhibitors</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="FTI-Atlas/output/pdf/FTI-reference-guide.pdf" download="FTI-reference-guide.pdf" aria-label="Download PDF guide for Farnesyltransferase inhibitors" title="Download PDF guide for Farnesyltransferase inhibitors"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 188 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="FTI-Atlas/output/data/FTI-evidence.zip" download="FTI-evidence.zip" aria-label="Download Evidence tables (ZIP) for Farnesyltransferase inhibitors" title="Download Evidence tables (ZIP) for Farnesyltransferase inhibitors"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 156 kB</small></span></a>
+    <a class="file" data-kind="offline" href="FTI-Atlas/index.html" download="FTI-Atlas.html" aria-label="Download Offline reader (HTML) for Farnesyltransferase inhibitors" title="Download Offline reader (HTML) for Farnesyltransferase inhibitors"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 1.3 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="GIST-Atlas/">Gastrointestinal stromal tumors</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="GIST-Atlas/output/pdf/GIST-reference-guide.pdf" download="GIST-reference-guide.pdf" aria-label="Download PDF guide for Gastrointestinal stromal tumors" title="Download PDF guide for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 465 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="GIST-Atlas/output/data/GIST-evidence.zip" download="GIST-evidence.zip" aria-label="Download Evidence tables (ZIP) for Gastrointestinal stromal tumors" title="Download Evidence tables (ZIP) for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 826 kB</small></span></a>
+    <a class="file" data-kind="examples" href="GIST-Atlas/output/data/GIST-examples.zip" download="GIST-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Gastrointestinal stromal tumors" title="Download Python &amp; R examples (ZIP) for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 158 kB</small></span></a>
+    <a class="file" data-kind="offline" href="GIST-Atlas/index.html" download="GIST-Atlas.html" aria-label="Download Offline reader (HTML) for Gastrointestinal stromal tumors" title="Download Offline reader (HTML) for Gastrointestinal stromal tumors"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 3.7 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="GRN-Atlas/">Gene regulatory networks</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="GRN-Atlas/output/pdf/GRN-reference-guide.pdf" download="GRN-reference-guide.pdf" aria-label="Download PDF guide for Gene regulatory networks" title="Download PDF guide for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 654 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="GRN-Atlas/output/data/GRN-evidence.zip" download="GRN-evidence.zip" aria-label="Download Evidence tables (ZIP) for Gene regulatory networks" title="Download Evidence tables (ZIP) for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 279 kB</small></span></a>
+    <a class="file" data-kind="examples" href="GRN-Atlas/output/data/GRN-examples.zip" download="GRN-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Gene regulatory networks" title="Download Python &amp; R examples (ZIP) for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 140 kB</small></span></a>
+    <a class="file" data-kind="offline" href="GRN-Atlas/index.html" download="GRN-Atlas.html" aria-label="Download Offline reader (HTML) for Gene regulatory networks" title="Download Offline reader (HTML) for Gene regulatory networks"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 2.5 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="MDS-Atlas/">Myelodysplastic syndromes</a></h3>
+   <div class="files">
+    <a class="file" data-kind="offline" href="MDS-Atlas/MDS-Atlas.html" download="MDS-Atlas.html" aria-label="Download Offline reader (HTML) for Myelodysplastic syndromes" title="Download Offline reader (HTML) for Myelodysplastic syndromes"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 422 kB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="NSCLC-Atlas/">Non-small cell lung cancer</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="NSCLC-Atlas/output/pdf/NSCLC-reference-guide.pdf" download="NSCLC-reference-guide.pdf" aria-label="Download PDF guide for Non-small cell lung cancer" title="Download PDF guide for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 484 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="NSCLC-Atlas/output/data/NSCLC-evidence.zip" download="NSCLC-evidence.zip" aria-label="Download Evidence tables (ZIP) for Non-small cell lung cancer" title="Download Evidence tables (ZIP) for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 63 kB</small></span></a>
+    <a class="file" data-kind="examples" href="NSCLC-Atlas/output/data/NSCLC-examples.zip" download="NSCLC-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Non-small cell lung cancer" title="Download Python &amp; R examples (ZIP) for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 16 kB</small></span></a>
+    <a class="file" data-kind="offline" href="NSCLC-Atlas/index.html" download="NSCLC-Atlas.html" aria-label="Download Offline reader (HTML) for Non-small cell lung cancer" title="Download Offline reader (HTML) for Non-small cell lung cancer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 1.3 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="p53-atlas/">p53 in cancer</a></h3>
+   <div class="files">
+    <a class="file" data-kind="offline" href="p53-atlas/index.html" download="p53-atlas.html" aria-label="Download Offline reader (HTML) for p53 in cancer" title="Download Offline reader (HTML) for p53 in cancer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 383 kB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="PDAC-Atlas/">Pancreatic ductal adenocarcinoma</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="PDAC-Atlas/output/pdf/PDAC-reference-guide.pdf" download="PDAC-reference-guide.pdf" aria-label="Download PDF guide for Pancreatic ductal adenocarcinoma" title="Download PDF guide for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 585 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="PDAC-Atlas/output/data/PDAC-evidence.zip" download="PDAC-evidence.zip" aria-label="Download Evidence tables (ZIP) for Pancreatic ductal adenocarcinoma" title="Download Evidence tables (ZIP) for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 1.1 MB</small></span></a>
+    <a class="file" data-kind="examples" href="PDAC-Atlas/output/data/PDAC-examples.zip" download="PDAC-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Pancreatic ductal adenocarcinoma" title="Download Python &amp; R examples (ZIP) for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 403 kB</small></span></a>
+    <a class="file" data-kind="offline" href="PDAC-Atlas/index.html" download="PDAC-Atlas.html" aria-label="Download Offline reader (HTML) for Pancreatic ductal adenocarcinoma" title="Download Offline reader (HTML) for Pancreatic ductal adenocarcinoma"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 5.1 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="Ras-atlas/">RAS signaling in cancer</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="Ras-atlas/output/pdf/RAS-reference-guide.pdf" download="RAS-reference-guide.pdf" aria-label="Download PDF guide for RAS signaling in cancer" title="Download PDF guide for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 422 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="Ras-atlas/output/data/RAS-evidence.zip" download="RAS-evidence.zip" aria-label="Download Evidence tables (ZIP) for RAS signaling in cancer" title="Download Evidence tables (ZIP) for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 2.0 MB</small></span></a>
+    <a class="file" data-kind="examples" href="Ras-atlas/output/data/RAS-examples.zip" download="RAS-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for RAS signaling in cancer" title="Download Python &amp; R examples (ZIP) for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 18 kB</small></span></a>
+    <a class="file" data-kind="offline" href="Ras-atlas/index.html" download="Ras-atlas.html" aria-label="Download Offline reader (HTML) for RAS signaling in cancer" title="Download Offline reader (HTML) for RAS signaling in cancer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 8.5 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="RTK-Atlas/">Receptor tyrosine kinases</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="RTK-Atlas/output/pdf/RTK-reference-guide.pdf" download="RTK-reference-guide.pdf" aria-label="Download PDF guide for Receptor tyrosine kinases" title="Download PDF guide for Receptor tyrosine kinases"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 410 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="RTK-Atlas/output/data/RTK-evidence.zip" download="RTK-evidence.zip" aria-label="Download Evidence tables (ZIP) for Receptor tyrosine kinases" title="Download Evidence tables (ZIP) for Receptor tyrosine kinases"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 1.6 MB</small></span></a>
+    <a class="file" data-kind="offline" href="RTK-Atlas/index.html" download="RTK-Atlas.html" aria-label="Download Offline reader (HTML) for Receptor tyrosine kinases" title="Download Offline reader (HTML) for Receptor tyrosine kinases"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 7.3 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="RCC-Atlas/">Renal cell carcinoma</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="RCC-Atlas/output/pdf/RCC-reference-guide.pdf" download="RCC-reference-guide.pdf" aria-label="Download PDF guide for Renal cell carcinoma" title="Download PDF guide for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 881 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="RCC-Atlas/output/data/RCC-evidence.zip" download="RCC-evidence.zip" aria-label="Download Evidence tables (ZIP) for Renal cell carcinoma" title="Download Evidence tables (ZIP) for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 291 kB</small></span></a>
+    <a class="file" data-kind="examples" href="RCC-Atlas/output/data/RCC-examples.zip" download="RCC-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Renal cell carcinoma" title="Download Python &amp; R examples (ZIP) for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 175 kB</small></span></a>
+    <a class="file" data-kind="offline" href="RCC-Atlas/index.html" download="RCC-Atlas.html" aria-label="Download Offline reader (HTML) for Renal cell carcinoma" title="Download Offline reader (HTML) for Renal cell carcinoma"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 5.5 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="SGC-Atlas/">Salivary gland cancer</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="SGC-Atlas/output/pdf/SGC-reference-guide.pdf" download="SGC-reference-guide.pdf" aria-label="Download PDF guide for Salivary gland cancer" title="Download PDF guide for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 542 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="SGC-Atlas/output/data/SGC-evidence.zip" download="SGC-evidence.zip" aria-label="Download Evidence tables (ZIP) for Salivary gland cancer" title="Download Evidence tables (ZIP) for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 61 kB</small></span></a>
+    <a class="file" data-kind="examples" href="SGC-Atlas/output/data/SGC-examples.zip" download="SGC-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Salivary gland cancer" title="Download Python &amp; R examples (ZIP) for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 26 kB</small></span></a>
+    <a class="file" data-kind="offline" href="SGC-Atlas/index.html" download="SGC-Atlas.html" aria-label="Download Offline reader (HTML) for Salivary gland cancer" title="Download Offline reader (HTML) for Salivary gland cancer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 1.3 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="Single-Cell-Trajectory-Atlas/">Single-cell trajectory analysis</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="Single-Cell-Trajectory-Atlas/output/pdf/Trajectory-reference-guide.pdf" download="Trajectory-reference-guide.pdf" aria-label="Download PDF guide for Single-cell trajectory analysis" title="Download PDF guide for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 1.1 MB</small></span></a>
+    <a class="file" data-kind="evidence" href="Single-Cell-Trajectory-Atlas/output/data/Trajectory-evidence.zip" download="Trajectory-evidence.zip" aria-label="Download Evidence tables (ZIP) for Single-cell trajectory analysis" title="Download Evidence tables (ZIP) for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 2.2 MB</small></span></a>
+    <a class="file" data-kind="examples" href="Single-Cell-Trajectory-Atlas/output/data/Trajectory-examples.zip" download="Trajectory-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Single-cell trajectory analysis" title="Download Python &amp; R examples (ZIP) for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 155 kB</small></span></a>
+    <a class="file" data-kind="offline" href="Single-Cell-Trajectory-Atlas/index.html" download="Single-Cell-Trajectory-Atlas.html" aria-label="Download Offline reader (HTML) for Single-cell trajectory analysis" title="Download Offline reader (HTML) for Single-cell trajectory analysis"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 10.0 MB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="Parkinson-Cell-Therapy-Atlas/">Stem cell therapies for Parkinson’s disease</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="Parkinson-Cell-Therapy-Atlas/output/pdf/PD-cell-reference-guide.pdf" download="PD-cell-reference-guide.pdf" aria-label="Download PDF guide for Stem cell therapies for Parkinson’s disease" title="Download PDF guide for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 389 kB</small></span></a>
+    <a class="file" data-kind="evidence" href="Parkinson-Cell-Therapy-Atlas/output/data/PD-cell-evidence.zip" download="PD-cell-evidence.zip" aria-label="Download Evidence tables (ZIP) for Stem cell therapies for Parkinson’s disease" title="Download Evidence tables (ZIP) for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 40 kB</small></span></a>
+    <a class="file" data-kind="examples" href="Parkinson-Cell-Therapy-Atlas/output/data/PD-cell-examples.zip" download="PD-cell-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for Stem cell therapies for Parkinson’s disease" title="Download Python &amp; R examples (ZIP) for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 19 kB</small></span></a>
+    <a class="file" data-kind="offline" href="Parkinson-Cell-Therapy-Atlas/index.html" download="Parkinson-Cell-Therapy-Atlas.html" aria-label="Download Offline reader (HTML) for Stem cell therapies for Parkinson’s disease" title="Download Offline reader (HTML) for Stem cell therapies for Parkinson’s disease"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 822 kB</small></span></a>
+   </div>
+  </div>
+  <div class="release">
+   <h3><a href="Immune-System-Atlas/">The immune system</a></h3>
+   <div class="files">
+    <a class="file" data-kind="guide" href="Immune-System-Atlas/output/pdf/Immune-System-reference-guide.pdf" download="Immune-System-reference-guide.pdf" aria-label="Download PDF guide for The immune system" title="Download PDF guide for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg><span>PDF guide<small>PDF · 8.5 MB</small></span></a>
+    <a class="file" data-kind="evidence" href="Immune-System-Atlas/output/data/Immune-System-evidence.zip" download="Immune-System-evidence.zip" aria-label="Download Evidence tables (ZIP) for The immune system" title="Download Evidence tables (ZIP) for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Evidence tables<small>ZIP · 79 kB</small></span></a>
+    <a class="file" data-kind="examples" href="Immune-System-Atlas/output/data/Immune-System-examples.zip" download="Immune-System-examples.zip" aria-label="Download Python &amp; R examples (ZIP) for The immune system" title="Download Python &amp; R examples (ZIP) for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Python &amp; R examples<small>ZIP · 12 kB</small></span></a>
+    <a class="file" data-kind="offline" href="Immune-System-Atlas/index.html" download="Immune-System-Atlas.html" aria-label="Download Offline reader (HTML) for The immune system" title="Download Offline reader (HTML) for The immune system"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Offline reader<small>HTML · 704 kB</small></span></a>
+   </div>
+  </div>
+<!-- END GENERATED DOWNLOADS -->
+ </div>
+ <div id="no-files" class="empty" hidden>
+  <h3>No matching downloads</h3>
+  <button type="button">Show all files</button>
+ </div>
+ <p class="note">Open downloaded HTML files in your browser with JavaScript enabled. Extract ZIP files before use. External references require an internet connection.</p>
+</section>
+<section id="about" class="view" aria-labelledby="about-title">
+ <div class="intro">
+  <div>
+   <h2 id="about-title" tabindex="-1">About the library</h2>
+   <p class="subtitle">Scientific reviews by Benjamin Lewis</p>
+  </div>
+ </div>
+ <div class="prose">
+  <p>This collection uses interactive models, data and worked examples to explore questions in biology and clinical research. Each review stands on its own. The <a href="#paths">reading paths</a> connect related questions across disciplines.</p>
+  <h3 id="methodology" tabindex="-1">Editorial methodology</h3>
+  <p>Each chapter defines its own scope. Follow its references to the underlying studies, datasets and methods. Check the chapter’s review date and evidence cutoff before applying its conclusions. The catalog dates describe releases, and the earliest entries share the first available release record.</p>
+  <p>When comparing results, check who was studied, which observations were counted, how the outcome was measured and how long people were followed. The <a href="#downloads">downloads library</a> includes evidence tables and analysis examples where available.</p>
+  <p>AI tools assisted with these educational materials and illustrations. The artwork is illustrative. Exercises may use fictional cases, simulations or simplified models. Check primary sources before relying on a result, and consult a qualified clinician for medical decisions.</p>
+  <h3>Corrections and source files</h3>
+  <p>Browse the <a href="https://github.com/gitbenlewis/reviews">project on GitHub</a> or <a href="https://github.com/gitbenlewis/reviews/issues">report a correction</a> with the chapter, section and supporting source.</p>
+ </div>
+</section>
 </main>
 <footer>
- <span>AI-assisted educational reviews · December 2026</span>
- <div><a href="clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf">CDISC field guide (PDF)</a><a href="https://github.com/gitbenlewis/reviews/tree/main/clinical_trial_data#readme">Course notes</a></div>
+ <div class="credit"><strong>Benjamin Lewis</strong><span>AI-assisted educational resources</span></div>
+ <nav aria-label="Footer">
+  <a href="#about">About</a>
+  <a href="#methodology">Editorial methodology</a>
+  <a href="#downloads">Downloads</a>
+  <a href="https://gitbenlewis.github.io/">Project docs</a>
+  <a href="https://github.com/gitbenlewis/reviews">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+ </nav>
+ <div class="end">
+<!-- BEGIN GENERATED UPDATED -->
+  <span>Last updated <time datetime="2026-12-29">December 2026</time></span>
+<!-- END GENERATED UPDATED -->
+  <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+ </div>
 </footer>
-<script>
-const input = document.querySelector('input');
-const buttons = [...document.querySelectorAll('.filters button')];
-const reviews = [...document.querySelectorAll('article')];
-const empty = document.querySelector('#empty');
-const normalize = text => text.toLowerCase().replace(/[-‐‑]/g,' ').trim();
-let topic = '';
-function render() {
-  const words = normalize(input.value).split(/\s+/);
-  let count = 0;
-  for (const review of reviews) {
-    const text = normalize(review.textContent + ' ' + review.dataset.terms);
-    const matches = !topic || review.dataset.topics.split(' ').includes(topic);
-    review.hidden = !matches || !words.every(word => text.includes(word));
-    if (!review.hidden) count++;
-  }
-  for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.topic === topic);
-  empty.hidden = count > 0;
-  document.querySelector('[role=status]').textContent = count + (count === 1 ? ' review' : ' reviews');
-}
-for (const button of buttons) button.onclick = () => {
-  topic = button.dataset.topic;
-  render();
-};
-input.oninput = render;
-empty.querySelector('button').onclick = () => {
-  input.value = topic = '';
-  render();
-  input.focus();
-};
-document.querySelector('label').hidden = document.querySelector('.filters').hidden = false;
-window.addEventListener('pageshow', render);
-render();
-</script>
-
 </body>
 </html>

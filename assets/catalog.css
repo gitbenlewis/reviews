@@ -1,0 +1,286 @@
+* { box-sizing: border-box }
+:root {
+  --paper: #fbf9f2;
+  --card: #fffef9;
+  --green: #103e30;
+  --ink: #142c22;
+  --muted: #50655c;
+  --line: #cad3cd;
+  --tint: #eaf0e9;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 var(--serif);
+}
+body { width: min(91%, 1376px); margin: 0 auto }
+a { color: var(--green); text-decoration: none; text-underline-offset: .2em }
+a:hover, .prose a { text-decoration: underline }
+button, input, select { font: inherit; background: transparent; border: 0; color: inherit }
+button, select { cursor: pointer }
+button { padding: 0 }
+:focus-visible { outline: 3px solid #a45219; outline-offset: 4px }
+[tabindex="-1"]:focus { outline: none }
+[hidden], .symbols, .enhanced, #menu, .mobile-topic { display: none !important }
+.icon { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.skip { position: absolute; left: 1rem; top: -100px; background: var(--green); color: white; padding: 10px 15px; z-index: 9 }
+.skip:focus { top: 1rem }
+header, nav, .brand, .intro, .search, .tools, .topics, .choice, .results, .clear, .actions, .cta,
+.files, .file, .download-tools, .end, nav a, .end a, #menu { display: flex; align-items: center }
+header, .intro, .end, .actions { justify-content: space-between }
+header, nav, .search, .tools, .download-tools, .actions, .file, .kind, footer, .note, .empty button {
+  font: 500 14px/1.45 var(--sans);
+  color: var(--green);
+}
+header { border-bottom: 1px solid #7c998a; gap: 1rem; position: relative; z-index: 4 }
+.brand { font: 400 27px/1.1 var(--serif); letter-spacing: -.04em; gap: 11px; padding: 18px 0 }
+.brand:hover { text-decoration: none }
+nav { gap: clamp(20px,2.4vw,40px) }
+nav a, .end a { gap: .3em }
+nav .icon { width: 1em }
+#nav { align-self: stretch }
+#nav a { align-self: stretch; position: relative }
+#nav a[aria-current]::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px;
+  background: var(--green);
+}
+#nav a:hover { text-decoration: none; color: #457360 }
+#nav .github::before { content: ""; width: 1px; height: 1.2em; background: var(--line); margin-right: clamp(10px,1vw,20px) }
+main { min-height: 58vh }
+h1, h2, h3, p { margin: 0; font-weight: 400 }
+.intro { margin: clamp(28px,3vw,46px) 0 28px; gap: 24px }
+.intro h1, .intro h2 { font: 400 clamp(48px,5vw,74px)/1.05 var(--serif); letter-spacing: -.05em; color: var(--green) }
+.intro h2 { font-size: clamp(42px,4.7vw,68px) }
+.subtitle { margin-top: 10px; font: 400 clamp(15px,1.15vw,17px)/1.5 var(--sans); color: var(--muted) }
+.subtitle > span { white-space: nowrap; display: inline-block }
+.subtitle > span + span::before { content: "·"; margin: 0 10px; color: #618071 }
+.search {
+  position: relative; width: min(38%,420px); gap: 12px; padding: 0 14px 0 17px; min-height: 52px;
+  border: 1px solid #89a196; border-radius: 9px; background: var(--card);
+}
+.search:focus-within { border-color: var(--green); box-shadow: 0 0 0 2px #103e3036 }
+.search > .icon { width: 22px; height: 22px }
+.search input { font-weight: 400; font-size: 16px; width: 0; flex: 1; padding: 12px 0; outline: none }
+input::placeholder { opacity: 1; color: #607168 }
+kbd { color: var(--muted); font: 14px/22px var(--sans); border: 1px solid var(--line); border-radius: 5px; width: 23px; text-align: center }
+.search:focus-within kbd, input:not(:placeholder-shown) + kbd { display: none }
+#suggestions {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 2; padding: 14px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 24px #14372418;
+  border-radius: 9px; display: flex; gap: 7px; flex-wrap: wrap;
+}
+#suggestions span { width: 100%; color: var(--muted); font-weight: 400; margin-bottom: 3px }
+#suggestions button { border-radius: 6px; color: var(--green); background: var(--tint); padding: 7px 10px }
+#suggestions button:hover { background: var(--green); color: white }
+.tools { flex-wrap: wrap; justify-content: space-between }
+.topics { flex-wrap: wrap; width: 100%; gap: clamp(2px,.52vw,12px); padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+.topics button { padding: 9px clamp(8px,.85vw,15px); border-radius: 7px; white-space: nowrap }
+.topics button:hover, .choice:hover, #menu:hover, .file:hover { background: var(--tint); text-decoration: none }
+.topics [aria-pressed="true"], .topics [aria-pressed="true"]:hover, .empty button { background: var(--green); color: white }
+.tools, .download-tools { min-height: 60px }
+.results { gap: 24px; color: var(--muted) }
+.clear { gap: 6px; text-decoration: underline; text-underline-offset: 3px; color: var(--green) }
+.clear .icon { width: 15px; height: 15px }
+.choice { position: relative; border-radius: 6px; min-width: 0 }
+.choice .icon { position: absolute; pointer-events: none; left: 9px }
+.choice .icon:last-child { left: auto; right: 7px; width: 16px; stroke-width: 2.3 }
+.choice select { appearance: none; padding: 10px 29px 10px 34px; text-overflow: ellipsis; border-radius: inherit; max-width: 100%; field-sizing: content }
+.sort { margin-right: -7px }
+.results, .sort { margin-top: 7px; margin-bottom: 9px }
+
+/* The primary link covers each card. Download links sit above that hit area. */
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+article, .path {
+  background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+  padding: clamp(14px,1.22vw,19px);
+}
+article {
+  display: grid; grid-template-columns: min(33%,212px) minmax(0,1fr);
+  grid-template-rows: auto auto 1fr auto; column-gap: clamp(16px,1.55vw,24px);
+  position: relative;
+}
+article:hover, article:focus-within { border-color: #799589; box-shadow: 0 4px 16px #163c2710 }
+.art { width: 100%; height: auto; border-radius: 6px; grid-row: 1 / -1; align-self: center }
+.kind { color: #375b4e; font-size: 10.5px; font-weight: 650; letter-spacing: .115em; text-transform: uppercase; padding-top: 2px }
+.kind time { display: inline-block; font-weight: 500; letter-spacing: .015em; color: var(--muted); text-transform: none; font-size: 12px }
+.kind time::before { content: "·"; padding: 0 8px }
+article h2, .path h3, .prose h3, .empty h2, .empty h3 {
+  font-size: clamp(25px,2.1vw,32px); line-height: 1.09; letter-spacing: -.035em;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+article h2 { margin-top: 8px }
+article h2 a { color: var(--ink) }
+article h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 11px }
+article h2 a:focus-visible { outline: none }
+article h2 a:focus-visible::after { outline: 3px solid #a45219; outline-offset: 3px }
+article p, .path p { font-size: clamp(16px,1.23vw,18px); line-height: 1.42; color: #30443a; text-wrap: pretty; margin: 10px 0 16px }
+.actions { flex-wrap: wrap; gap: 2px 10px; margin: 0 -6px -5px 0; font-size: 13px }
+.cta { gap: 5px; min-height: 34px; font-size: 14px; font-weight: 600 }
+.cta .icon { stroke-width: 2.05 }
+.files { gap: 4px; flex-wrap: wrap }
+.file { position: relative; gap: 5px; padding: 7px 6px; border-radius: 5px; font-size: 13px; color: #38584b }
+.empty { padding: 64px 16px; border-radius: 10px; background: var(--card); border: 1px dashed var(--line); text-align: center }
+.empty p { margin-top: 10px }
+.empty button { border-radius: 7px; margin-top: 20px; padding: 10px 16px }
+
+/* Reading paths, downloads and editorial notes also work as anchor sections without scripts. */
+.path { padding: clamp(20px,2.4vw,36px) }
+.path img { float: right; margin: 0 0 12px 22px; border-radius: 7px }
+.path h3 { color: var(--green) }
+.path ol { clear: both; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: step }
+.path li { padding: 14px 0 14px 40px; position: relative; border-top: 1px solid var(--line); counter-increment: step }
+.path li:last-child { padding-bottom: 0 }
+.path li::before { content: counter(step,decimal-leading-zero); position: absolute; left: 0; top: 19px; font: 600 13px var(--sans); color: #5e776c }
+.path li a { font-size: 21px; letter-spacing: -.022em; line-height: 1.25; text-decoration: underline; text-decoration-color: #a3b9ac; text-decoration-thickness: 1px }
+.path li a:hover { text-decoration-color: var(--green) }
+.path li span { display: block; color: var(--muted); font: 400 15px/1.45 var(--sans); margin-top: 6px }
+.download-tools { gap: 22px; flex-wrap: wrap; border-top: 1px solid var(--line) }
+.download-tools .choice { margin-left: -8px }
+#file-count { color: var(--muted); margin-left: auto }
+.release { display: grid; grid-template-columns: minmax(200px,1fr) 2.15fr; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line) }
+.release h3 { font-size: clamp(20px,1.6vw,24px); letter-spacing: -.025em; line-height: 1.22; overflow-wrap: anywhere }
+.release .files { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: stretch }
+.release .file { gap: 9px; padding: 9px; font-size: 14px; line-height: 1.35; color: var(--green); align-items: flex-start }
+.release .file .icon { margin-top: 1px }
+.file small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--muted) }
+.note { font-weight: 400; color: var(--muted); padding-top: 20px; border-top: 1px solid var(--line) }
+.prose { max-width: 760px; font-size: clamp(18px,1.5vw,21px); line-height: 1.6; text-wrap: pretty }
+.prose h3 { margin: 1.4em 0 .5em; scroll-margin-top: 28px }
+.prose p + p { margin-top: .85em }
+footer {
+  margin: 42px 0 24px; padding-top: 22px; border-top: 1px solid #7c998a;
+  display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+}
+.credit { display: grid; gap: 4px }
+.credit strong { font: 400 23px/1.15 var(--serif); letter-spacing: -.035em }
+.credit span, .end { color: var(--muted); font-size: 13px; font-weight: 400 }
+footer nav { flex-wrap: wrap; gap: 14px 24px }
+.end { width: 100%; border-top: 1px solid var(--line); padding-top: 15px }
+.end a { font-weight: 500 }
+@media (prefers-reduced-motion: no-preference) {
+  article { transition: box-shadow .17s ease, border-color .17s ease }
+  .cta .icon { transition: transform .17s ease }
+  article h2 a:hover, article h2 a:focus-visible { text-decoration: none }
+  article:has(h2 a:is(:hover,:focus-visible)) .cta .icon { transform: translateX(3px) }
+}
+
+@media (max-width: 1350px) {
+  .topics { font-size: 13px; gap: 2px; justify-content: space-between }
+  .topics button { padding: 9px 7px }
+  .grid { gap: 16px }
+  article { grid-template-columns: 31% minmax(0,1fr) }
+  .files { gap: 0 }
+  .file { padding-inline: 5px }
+  .cta { font-size: 13px }
+}
+@media (max-width: 1150px) {
+  .topics { display: none }
+  .tools .mobile-topic { display: flex !important; margin-left: -9px }
+  .tools { justify-content: flex-start; border-top: 1px solid var(--line); gap: 16px }
+  .results { gap: 15px }
+  .sort { margin-left: auto }
+  .release .files { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .release { grid-template-columns: 1fr 1.6fr }
+  .actions { gap: 0 8px }
+  .file { font-size: 12px; padding-inline: 4px }
+}
+@media (min-width: 1041px) and (max-width: 1220px) {
+  .actions .file .icon { display: none }
+  .actions .file { padding-inline: 6px }
+}
+@media (max-width: 1040px) {
+  .grid { grid-template-columns: 1fr }
+  article { padding: 17px; grid-template-columns: 175px minmax(0,1fr); column-gap: 22px }
+  article h2 { font-size: 28px }
+  article p { font-size: 17px }
+  .file { padding-inline: 9px; font-size: 14px }
+  .cta { font-size: 14px }
+  .brand { font-size: 24px; gap: 7px }
+  .subtitle { font-size: 14px }
+  .subtitle > span + span::before { margin: 0 6px }
+  kbd { display: none }
+  .search { padding: 0 12px; gap: 8px }
+}
+@media (max-width: 800px) {
+  .intro { flex-direction: column; align-items: stretch; gap: 18px; margin: 28px 0 18px }
+  .search { width: 100%; min-height: 46px }
+  header { flex-wrap: wrap; gap: 0 }
+  .brand { padding: 13px 0; font-size: 22px }
+  .brand svg { width: 22px; height: 29px }
+  #menu:not(.enhanced) { display: flex !important; gap: 5px; justify-content: center; min-height: 42px; padding: 0 9px; border-radius: 5px; margin-right: -7px }
+  #nav { width: 100%; flex-wrap: wrap; gap: 1px; padding: 6px 0 13px }
+  #nav a { padding: 10px 12px }
+  #nav a[aria-current] { background: var(--tint); border-radius: 6px }
+  #nav a[aria-current]::after, #nav .github::before { display: none }
+  #menu:not(.enhanced)[aria-expanded="false"] + #nav { display: none }
+  #menu[aria-expanded="true"] .icon { transform: rotate(180deg) }
+  article { grid-template-columns: min(27%,158px) minmax(0,1fr); column-gap: 18px; padding: 15px }
+  article h2 { font-size: 26px }
+  .results { font-size: 13px; gap: 12px }
+  .download-tools { gap: 0 12px; padding-block: 8px }
+  .release { grid-template-columns: 1fr; gap: 6px }
+  .release .file { margin-left: -8px; width: fit-content }
+  .release .files { gap: 4px 14px }
+  footer { margin-top: 26px }
+  footer nav { gap: 10px 20px }
+}
+@media (max-width: 620px) {
+  body { width: 92% }
+  .intro h1, .intro h2 { font-size: clamp(34px,10.3vw,48px) }
+  .intro { gap: 15px; margin: 22px 0 14px }
+  .subtitle { font-size: 14px; margin-top: 7px }
+  #catalog .descriptor { display: none }
+  #catalog .subtitle { font-size: 14px }
+  .tools { gap: 0; font-size: 13px; padding: 0 0 10px; border-top: none }
+  .results { width: 100%; order: 3; margin: 0; border-top: 1px solid var(--line); padding: 10px 0 2px; justify-content: space-between }
+  .results, .sort { margin-block: 0 }
+  .mobile-topic { max-width: 53% }
+  .sort { max-width: 48% }
+  .choice select { padding-block: 12px; padding-right: 25px; padding-left: 31px }
+  .sort .icon:first-child { display: none }
+  .sort select { padding-left: 6px }
+  .grid { gap: 14px }
+  article { grid-template-columns: minmax(0,1fr) min(25%,94px); column-gap: 12px; grid-template-rows: auto 1fr auto auto }
+  .art { grid-column: 2; grid-row: 1 / 3; align-self: start }
+  .kind { font-size: 9.7px; letter-spacing: .09em }
+  article h2 { font-size: clamp(22px,6vw,26px); margin-top: 6px }
+  article p, .actions { grid-column: 1 / -1 }
+  article p { margin: 12px 0 10px; font-size: 16px }
+  .actions { padding-top: 5px; border-top: 1px solid #e1e6df; margin: 0 -4px -8px 0 }
+  .file { padding: 10px 5px; min-height: 40px; font-size: 12px; gap: 4px }
+  .cta { font-size: 13px; gap: 4px }
+  .path img { width: 70px; height: 70px; margin-left: 12px }
+  .path li { padding-left: 32px }
+  .release .file { font-size: 13px; gap: 6px; padding: 8px }
+  .download-tools { font-size: 13px }
+  .download-tools .choice { max-width: 65% }
+  .download-tools .clear { flex-basis: 100%; padding-block: 6px }
+  .end { font-size: 12px }
+}
+@media (max-width: 380px) {
+  .subtitle > span + span::before { margin: 0 4px }
+  #catalog .subtitle { font-size: 13px }
+  article { padding: 12px; column-gap: 9px; grid-template-columns: minmax(0,1fr) 66px }
+  .kind { font-size: 9px }
+  article h2 { font-size: 21px }
+  .actions { gap: 0 6px }
+  .file { padding-inline: 4px }
+  .file .icon { width: 14px }
+  .cta { font-size: 12px }
+  .path { padding: 15px }
+  .path h3 { font-size: 23px }
+  .path li a { font-size: 19px }
+}
+@media (max-width: 350px) {
+  .actions .file .icon, .mobile-topic .icon:first-child { display: none }
+  .mobile-topic select { padding-left: 9px }
+  .download-tools .choice { max-width: 62% }
+  .results .clear .icon { display: none }
+  .release .file .icon { display: none }
+  .release .file { padding-inline: 4px; margin-left: -4px }
+}
+@media (pointer: coarse) {
+  .file, .topics button, .choice, .clear, .path li a, footer a, #suggestions button { min-height: 40px }
+  .results:has(.clear:not([hidden])) { padding-top: 0 }
+  kbd { display: none }
+}

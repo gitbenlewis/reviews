@@ -1,14 +1,20 @@
 {
   "status": "published",
   "order": 180,
+  "format": "atlas",
+  "added": "2026-12-29T01:15:03Z",
+  "resources": {
+    "guide": "output/pdf/Chromatin-reference-guide.pdf",
+    "evidence": "output/data/Chromatin-evidence.zip",
+    "examples": "output/data/Chromatin-examples.zip",
+    "offline": "index.html"
+  },
   "entry": "index.html",
   "title": "Chromatin and epigenomics",
   "category": "Genomics",
   "summary": "Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.",
-  "topics": [
-    "genes"
-  ],
-  "keywords": "chromatin epigenetics epigenomics NGS ATAC-seq scATAC chromatin accessibility ChIP-seq CUT&RUN CUT&Tag nucleosome histone PTM methylation 5mC 5hmC WGBS RRBS nanopore genome architecture Hi-C Micro-C Pore-C multiomics K562",
+  "topics": ["genes"],
+  "keywords": "chromatin epigenetics epigenomics chromatin profiling NGS ATAC-seq scATAC chromatin accessibility ChIP-seq CUT&RUN CUT&Tag nucleosome histone PTM methylation 5mC 5hmC WGBS RRBS nanopore genome architecture Hi-C Micro-C Pore-C multiomics K562",
   "artwork": "chromatin-nucleosome.webp",
   "action": "Explore the atlas"
 }

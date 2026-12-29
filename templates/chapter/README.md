@@ -15,13 +15,34 @@ Open `index.html` directly to try the fictional survey exercise. The example use
 | Field | Purpose |
 | --- | --- |
 | `status` | Only `published` chapters appear in the catalog. |
-| `order` | Numeric display order, lowest first. Equal values use folder-name order. |
+| `order` | Recommended reading order, lowest first. Equal values use folder-name order. |
+| `format` | Used for the title counts. Choose `atlas`, `review`, `course` or `exercise`. |
+| `added`, `updated` | Replace the sample `added` value at release. Use UTC in `YYYY-MM-DDTHH:MM:SSZ` format. Set `updated` for a later chapter revision. It defaults to `added`. |
+| `resources` | Optional map of resource types to release files relative to this chapter. Include an offline reader only when it works from disk. |
+| `activity` | Optional pair with a short label and the fragment for a working interaction, such as `["Cases", "cases"]`. |
 | `entry` | Exact HTML filename inside the chapter. `index.html` uses the folder URL. |
 | `title`, `summary` | Plain-text heading and one-sentence description for the homepage and README. Spell out disease names. |
 | `category`, `action` | Homepage label and link prompt. |
-| `topics` | One or more filter keys from `blood`, `cancer`, `clinical`, `genes`. |
+| `topics` | Choose the main subjects from `blood`, `cancer`, `clinical`, `genes`, `immunity`, `neuro`, `pharma` and `statistics`. Use `keywords` for secondary subjects. |
 | `keywords` | Additional searchable terms, separated by spaces. |
 | `artwork` | Filename of a unique square WebP in `assets/covers/` at the repository root. Replace the example `survey.webp` with your own filename before publication. Match capitalization exactly. |
+
+## Downloads
+
+Include only release files you intend to offer. For a standalone chapter with a guide, tables and Python and R examples, the metadata could contain the following object.
+
+```json
+{
+  "resources": {
+    "guide": "output/pdf/Example-reference-guide.pdf",
+    "evidence": "output/data/Example-evidence.zip",
+    "examples": "output/data/Example-examples.zip",
+    "offline": "index.html"
+  }
+}
+```
+
+The generator also supports a chapter-level PDF or trial CSV (`trials`), a practice ZIP in `data/` (`practice`) and a chapter-level offline HTML or ZIP file (`offline`). All paths must match the release filenames exactly. The generator reads file sizes for the download list. Regenerate the catalog after rebuilding those files.
 
 ## Verify the catalog from the repository root
 
