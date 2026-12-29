@@ -1,0 +1,110 @@
+[
+  {
+    "lab": 1,
+    "title": "Updating a rate",
+    "xlabel": "Success probability p",
+    "ylabel": "Density",
+    "first": "Posterior Beta(5, 4)",
+    "second": "Prior Beta(2, 2)",
+    "reading": "The same three passes and two failures give 55.56% for the next pass with prior weight four and 51.11% at weight forty. A 90% equal-tail interval under the first prior runs from 28.92% to 80.71%. Try reversing all five observations."
+  },
+  {
+    "lab": 2,
+    "title": "The flagged group",
+    "xlabel": "Flag status by source",
+    "ylabel": "Items",
+    "first": "Affected",
+    "second": "Unaffected",
+    "reading": "Among 10,000 items, 100 are affected. The 90 flagged affected items share the flagged column with 495 unaffected items. The requested fraction is 90/585, or 15.38%. The prior odds of 1/99 multiplied by 18 give the same result after converting odds to probability."
+  },
+  {
+    "lab": 3,
+    "title": "Forecast before observing",
+    "xlabel": "Successes out of ten",
+    "ylabel": "Probability",
+    "first": "Beta(2, 8)",
+    "second": "Uniform",
+    "reading": "Under Beta(2, 8), the chance of at least eight successes is 0.0044924. Under a uniform prior it is 3/11. The same 8 of 10 then gives posterior means of 0.50 and 0.75. The initial check uses the prior, so its tail has no dependence on a fitted posterior."
+  },
+  {
+    "lab": 4,
+    "title": "Forecast for ten new trials",
+    "xlabel": "Number of successes",
+    "ylabel": "Probability",
+    "first": "Predictive",
+    "second": "Plug-in",
+    "reading": "Both means equal 5.556. The variances are 4.691 and 2.469. The predictive chance of six or more successes is 52.02%. Seven places cover only 79.864% of the forecast, so the first capacity reaching 80% is eight. Its expected loss is three units."
+  },
+  {
+    "lab": 5,
+    "title": "Signals in two future hours",
+    "xlabel": "Signals",
+    "ylabel": "Probability",
+    "first": "Predictive",
+    "second": "Poisson at mean",
+    "reading": "Nine events over three hours update a Gamma(2, rate 1 hour) prior to Gamma(11, rate 4 hours). Predict 5.5 events over two hours with variance 8.25. A fixed intensity would give variance 5.5. The graph shows the first 19 counts. Both laws have a tail beyond 18."
+  },
+  {
+    "lab": 6,
+    "title": "Two kinds of uncertainty",
+    "xlabel": "Input x",
+    "ylabel": "Response",
+    "first": "Posterior mean",
+    "second": "Least squares",
+    "reading": "The observations are dots. The green band covers mean responses, the wider lavender band new observations. Both show pointwise 90% intervals. The fitted slope is 0.5. At x = 2 the two variances are 4/14 and 1 + 4/14."
+  },
+  {
+    "lab": 7,
+    "title": "Six site rates",
+    "xlabel": "Success probability",
+    "ylabel": "Site · y/n",
+    "first": "Hierarchy and 90% interval",
+    "second": "Observed",
+    "reading": "Site A reports 2/2. After all six sites its next-outcome probability is 0.67217. For a seventh site it is 0.60834. Without A, the forecast for one outcome there is 0.56548. Use the latter training data to score the two successes together."
+  },
+  {
+    "lab": 8,
+    "title": "Count adjacent changes",
+    "xlabel": "Switches",
+    "ylabel": "Probability",
+    "first": "Any total",
+    "second": "Given six successes",
+    "reading": "The two blocks have one switch. Its lower tail, including zero, is 0.016699 across all replications and 2/924 among the strings with six successes. The alternating arrangement has eleven switches. Its upper tail among those same 924 strings is also 2/924."
+  },
+  {
+    "lab": 9,
+    "title": "Tiny steps, separated chains",
+    "xlabel": "Retained draw",
+    "ylabel": "Rate",
+    "first": "Chains 1 and 3",
+    "second": "Chains 2 and 4",
+    "reading": "Four chains with proposal standard deviation 0.001 accept more than 98% of their moves, yet their means range from 0.127 to 0.922. The pooled mean is 0.541. With R-hat 3.460 and bulk effective size 4.44, withhold this estimate. All 1,024 post-warmup draws per chain are shown."
+  },
+  {
+    "lab": 10,
+    "title": "Discount or reweight",
+    "xlabel": "Fixed historical power",
+    "ylabel": "Posterior mean",
+    "first": "Fixed power",
+    "second": "Mixture mean",
+    "reading": "After 14/20 in the past and 3/10 now, a fixed power of one half gives a mean of 0.50. The mixture instead shifts its historical weight from 0.50 to 0.22445. Its mean is 0.38477 regardless of the separate power setting. No borrowing gives 0.33333."
+  },
+  {
+    "lab": 11,
+    "title": "How often the rule succeeds",
+    "xlabel": "True success rate",
+    "ylabel": "Probability",
+    "first": "10 and 20",
+    "second": "20 only",
+    "reading": "With a posterior threshold of 95%, the boundary is 8/10 or 14/20. At a true rate of 0.50, adding an early look raises the false-alarm rate from 5.77% to 8.89%. At 0.70, power rises from 60.80% to 64.91%. Compare the rules under a common error budget before judging efficiency."
+  },
+  {
+    "lab": 12,
+    "title": "Different response definitions",
+    "xlabel": "Experimental minus control · pp",
+    "ylabel": "Density per pp",
+    "first": "Broad response",
+    "second": "Strict CR",
+    "reading": "Fictional outcomes by day 60, broad 45/60 versus 40/60 and strict 39/60 versus 36/60. Under independent uniform priors the chance of exceeding five percentage points is 64.79% and 49.36%, respectively. The vertical line marks five points. The plotted range is narrower than the full integration domain of ±100 points."
+  }
+]

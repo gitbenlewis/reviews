@@ -1,0 +1,30 @@
+{
+  "study": "LUMEN-301",
+  "synthetic": true,
+  "studyCutoff": "2026-06-30",
+  "window": "By day 60",
+  "reviewed": "2026-12-29",
+  "inputRevision": "d3ea05a9006b6af86080376d00d66b3ee06b35db",
+  "sha256": {
+    "clinical_trial_data/data/adam/ADSL.csv": "facd5f8cfcf24c11325cf35f4096f59bc88d708496845f421943176a1e69082a",
+    "clinical_trial_data/data/adam/ADRS.csv": "904d4b868a68791cbd0913748cb9383a0b4ec38c3d94105abeccc317b484c33e",
+    "Regression-Atlas/data/inputs/aml/models.csv": "93e9bdcab283b6a4e7c9bd7ee556d98b9a39897d476789f191cfc82b89a0179e"
+  },
+  "randomized": 120,
+  "selected": 240,
+  "regressionMatches": 120,
+  "duplicates": 0,
+  "missing": 0,
+  "arms": {
+    "Experimental": {
+      "n": 60,
+      "RESP": 45,
+      "CR": 39
+    },
+    "Control": {
+      "n": 60,
+      "RESP": 40,
+      "CR": 36
+    }
+  }
+}

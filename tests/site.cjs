@@ -71,7 +71,7 @@ async function checkCatalog(page) {
   });
   assert.deepEqual(covers, catalog.map(c => ['assets/covers/' + encodeURIComponent(c.artwork), true]));
   await search.fill('lUmen 301');
-  assert.deepEqual(await visible(), [course, 'Regression-Atlas/']);
+  assert.deepEqual(await visible(), [course, 'Regression-Atlas/', 'Bayesian-Statistics-Atlas/']);
   await page.getByRole('button', {name: 'Hematology'}).click();
   await page.locator('#empty').waitFor();
   assert.deepEqual(await visible(), []);

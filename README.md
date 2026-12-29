@@ -112,6 +112,10 @@ Find the hidden answer in a bike forecast, refit a regression line and test how 
 
 Trace a fibroblast signal from a ligand to a tumor cell’s response. Compare CellChat and NicheNet, check paired samples and explore spatial evidence.
 
+### [Bayesian statistics](https://gitbenlewis.github.io/reviews/Bayesian-Statistics-Atlas/)
+
+Change a prior, predict the next ten outcomes, spot a misleading simulation and test how often a trial rule gives a false alarm.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

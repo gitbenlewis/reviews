@@ -1,0 +1,470 @@
+[
+  {
+    "id": "S01",
+    "title": "Updating and estimation",
+    "lessons": "1–15",
+    "limit": "The outcomes, cost units and capacity exercise are original. A quantile for a discrete forecast may be nonunique.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S01.1",
+        "claim": "A conditional probability uses the size of the conditioning group in its denominator.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules! An Introduction to Applied Bayesian Modeling",
+        "year": "2021",
+        "locator": "Chapter 2, Bayes’ Rule",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-2.html"
+      },
+      {
+        "id": "S01.2",
+        "claim": "Beta shapes update by adding successes and failures.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 3, Beta prior and Beta–binomial posterior",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-3.html"
+      },
+      {
+        "id": "S01.3",
+        "claim": "Under the same conditional observation model, sequential updating recovers the batch posterior.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 4, balance and sequentiality",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-4.html"
+      },
+      {
+        "id": "S01.4",
+        "claim": "The conjugate Gamma prior adds event counts to shape and exposure to rate.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 5, section 5.2.4 and normal conjugacy",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-5.html"
+      },
+      {
+        "id": "S01.5",
+        "claim": "Posterior summaries and predictions address different quantities.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 8, section 8.1 and posterior prediction",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-8.html"
+      },
+      {
+        "id": "S01.6",
+        "claim": "Linear penalties for over- and underestimation select a predictive quantile when the unknown is a future outcome.",
+        "ref": "Lancaster University. MATH331, Decisions",
+        "year": "undated",
+        "locator": "section 5.3, asymmetric loss and fractile rule",
+        "kind": "Open course",
+        "url": "https://www.lancaster.ac.uk/~prendivs/accessible/math331/lectures.tex/Ch5.S3.html"
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "title": "Prior scale and replicated data",
+    "lessons": "2, 7–9, 16–18, 22–24, 28–30",
+    "limit": "The atlas selects the discrepancy, tail and sample size. Surprise motivates investigation and has no universal cutoff.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S02.1",
+        "claim": "The observation model and units matter to the interpretation of a prior.",
+        "ref": "Gelman, Simpson & Betancourt. The prior can generally only be understood in the context of the likelihood",
+        "year": "2017",
+        "locator": "arXiv 1708.07487v2, abstract",
+        "kind": "Author abstract",
+        "url": "https://arxiv.org/abs/1708.07487"
+      },
+      {
+        "id": "S02.2",
+        "claim": "Draw parameters first and replicate complete observations conditional on each draw.",
+        "ref": "Stan Development Team. Posterior and prior predictive checks",
+        "year": "2026 snapshot",
+        "locator": "Simulating from the posterior predictive distribution and prior predictive checks",
+        "kind": "User’s Guide",
+        "url": "https://mc-stan.org/docs/stan-users-guide/posterior-predictive-checks.html"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "title": "Model odds and prediction scores",
+    "lessons": "10–12, 19–24",
+    "limit": "Both hypotheses here have specified prior probabilities. A score for one held-out count cannot establish general superiority.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S03.1",
+        "claim": "A Bayes factor multiplies prior model odds to produce posterior model odds.",
+        "ref": "Kass & Raftery. Bayes Factors. JASA 90, 773–795",
+        "year": "1995",
+        "locator": "section 2, definition and interpretation. DOI 10.1080/01621459.1995.10476572",
+        "kind": "University-hosted journal PDF",
+        "url": "https://sites.stat.washington.edu/courses/stat527/s14/readings/KassRaftery_jasa1995.pdf"
+      },
+      {
+        "id": "S03.2",
+        "claim": "A log score rewards probability placed on the realized outcome.",
+        "ref": "Gneiting & Raftery. Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359–378",
+        "year": "2007",
+        "locator": "Table 1 and section 7.1, logarithmic score and Bayes factors",
+        "kind": "University-hosted journal PDF",
+        "url": "https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "title": "Regression and links",
+    "lessons": "13–18",
+    "limit": "Lab 6 fixes the intercept and noise, then illustrates a different response family without fitting a new dataset.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S04.1",
+        "claim": "For a normal observation, predicting an individual includes residual variation.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 9, section 9.1 and prediction",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-9.html"
+      },
+      {
+        "id": "S04.2",
+        "claim": "A log link sets the log of the positive conditional mean equal to the predictor. The inverse link exponentiates it.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 12, Poisson and negative binomial regression",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-12.html"
+      },
+      {
+        "id": "S04.3",
+        "claim": "A logit coefficient is on the log odds scale.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 13, sections 13.1–13.2",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-13.html"
+      },
+      {
+        "id": "S04.4",
+        "claim": "Separation can cause problems for logistic regression. A proper coefficient prior constrains large slopes.",
+        "ref": "Stan Development Team. Regression models",
+        "year": "2026 snapshot",
+        "locator": "Logistic and probit regression, separability and fixed priors",
+        "kind": "User’s Guide",
+        "url": "https://mc-stan.org/docs/stan-users-guide/regression.html"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "title": "Hierarchical pooling",
+    "lessons": "19–21",
+    "limit": "The six sites and the nine-point hyperprior are original. The source uses its own examples.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S05.1",
+        "claim": "Pooling assumptions affect predictions for groups of unequal size.",
+        "ref": "Carpenter. Hierarchical Partial Pooling for Repeated Binary Trials",
+        "year": "2016",
+        "locator": "Models 1–3, complete, no and partial pooling",
+        "kind": "Stan case study",
+        "url": "https://mc-stan.org/learn-stan/case-studies/pool-binary-trials.html"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "title": "Iterative checks",
+    "lessons": "8–9, 19–27, 36",
+    "limit": "A discrepancy selected after looking at data needs a fresh check. No plot alone establishes that a model is true.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S06.1",
+        "claim": "Visual checks inform model development at several stages.",
+        "ref": "Gabry et al. Visualization in Bayesian workflow. JRSS A 182, 389–402",
+        "year": "2019",
+        "locator": "Abstract, arXiv 1709.01449v5, DOI 10.1111/rssa.12378",
+        "kind": "Author abstract",
+        "url": "https://arxiv.org/abs/1709.01449"
+      },
+      {
+        "id": "S06.2",
+        "claim": "A report should distinguish computation, model criticism and revision.",
+        "ref": "Gelman et al. Bayesian Workflow",
+        "year": "2020",
+        "locator": "arXiv 2011.01808, abstract and workflow overview",
+        "kind": "Preprint record",
+        "url": "https://arxiv.org/abs/2011.01808"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "title": "Out-of-sample evaluation",
+    "lessons": "12, 19–24, 36",
+    "limit": "The atlas refits each held-out site exactly. It computes no Pareto diagnostic on the six sites.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S07.1",
+        "claim": "Leave-one-out evaluates predictions for omitted observations.",
+        "ref": "Vehtari, Gelman & Gabry. Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing 27, 1413–1432",
+        "year": "2017",
+        "locator": "Abstract, arXiv 1507.04544v5, DOI 10.1007/s11222-016-9696-4",
+        "kind": "Author abstract",
+        "url": "https://arxiv.org/abs/1507.04544"
+      },
+      {
+        "id": "S07.2",
+        "claim": "Evaluate withheld data under a fit that excludes it.",
+        "ref": "Stan Development Team. Held-out evaluation and cross-validation",
+        "year": "2026 snapshot",
+        "locator": "Evaluating posterior predictive densities and cross-validation",
+        "kind": "User’s Guide",
+        "url": "https://mc-stan.org/docs/stan-users-guide/cross-validation.html"
+      },
+      {
+        "id": "S07.3",
+        "claim": "Unstable importance ratios can call for a direct refit.",
+        "ref": "Vehtari et al. Diagnostics for Pareto smoothed importance sampling",
+        "year": "2026 snapshot",
+        "locator": "Diagnostic thresholds and recommendations",
+        "kind": "loo documentation",
+        "url": "https://mc-stan.org/loo/reference/pareto-k-diagnostic.html"
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "title": "Monte Carlo diagnostics",
+    "lessons": "25–27, 36",
+    "limit": "These screens motivate follow-up. A small R-hat cannot rule out a shared missed mode. The saved chains come from this atlas.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S08.1",
+        "claim": "A Markov sampler can explore its target slowly despite accepting many transitions.",
+        "ref": "Johnson, Ott & Dogucu. Bayes Rules!",
+        "year": "2021",
+        "locator": "Chapter 7, MCMC under the hood",
+        "kind": "Open book",
+        "url": "https://www.bayesrulesbook.com/chapter-7.html"
+      },
+      {
+        "id": "S08.2",
+        "claim": "Ranks and folding expose discrepancies in location and scale.",
+        "ref": "Vehtari et al. Rank-Normalization, Folding, and Localization. Bayesian Analysis 16, 667–718",
+        "year": "2021",
+        "locator": "arXiv 1903.08008v5 abstract, DOI 10.1214/20-BA1221",
+        "kind": "Author abstract",
+        "url": "https://arxiv.org/abs/1903.08008"
+      },
+      {
+        "id": "S08.3",
+        "claim": "Investigate R-hat at or above 1.01. Use precision and effective sample size in context.",
+        "ref": "Stan Development Team. How to diagnose and resolve convergence problems",
+        "year": "2026 snapshot",
+        "locator": "R-hat, bulk ESS and tail ESS sections",
+        "kind": "Guidance",
+        "url": "https://mc-stan.org/learn-stan/diagnostics-warnings.html"
+      },
+      {
+        "id": "S08.4",
+        "claim": "Report the larger split statistic on ranks and folded ranks.",
+        "ref": "Stan Development Team. posterior 1.8.1",
+        "year": "2026 snapshot",
+        "locator": "rhat, definition and Details",
+        "kind": "Function reference",
+        "url": "https://mc-stan.org/posterior/reference/rhat.html"
+      },
+      {
+        "id": "S08.5",
+        "claim": "Bulk ESS uses rank-normalized split chains.",
+        "ref": "Stan Development Team. posterior 1.8.1",
+        "year": "2026 snapshot",
+        "locator": "ess_bulk, definition",
+        "kind": "Function reference",
+        "url": "https://mc-stan.org/posterior/reference/ess_bulk.html"
+      },
+      {
+        "id": "S08.6",
+        "claim": "Tail ESS uses the smaller of the 5% and 95% quantile effective sizes.",
+        "ref": "Stan Development Team. posterior 1.8.1",
+        "year": "2026 snapshot",
+        "locator": "ess_tail, definition",
+        "kind": "Function reference",
+        "url": "https://mc-stan.org/posterior/reference/ess_tail.html"
+      },
+      {
+        "id": "S08.7",
+        "claim": "Monte Carlo error of a mean concerns the precision of computation.",
+        "ref": "Stan Development Team. posterior 1.8.1",
+        "year": "2026 snapshot",
+        "locator": "mcse_mean, description and references",
+        "kind": "Function reference",
+        "url": "https://mc-stan.org/posterior/reference/mcse_mean.html"
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "title": "Sampler geometry",
+    "lessons": "26–27",
+    "limit": "The eight-schools example is cited for context. The atlas runs a random walk and reports no Hamiltonian divergences.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S09.1",
+        "claim": "Hamiltonian Monte Carlo uses trajectories through an extended state space.",
+        "ref": "Betancourt. A Conceptual Introduction to Hamiltonian Monte Carlo",
+        "year": "2017, revised 2018",
+        "locator": "arXiv 1701.02434v2, overview",
+        "kind": "Author abstract",
+        "url": "https://arxiv.org/abs/1701.02434"
+      },
+      {
+        "id": "S09.2",
+        "claim": "In a hierarchical model, a change of parameterization can improve exploration of a narrow region.",
+        "ref": "Betancourt. Diagnosing Biased Inference with Divergences",
+        "year": "2017",
+        "locator": "Eight Schools, centered and non-centered implementations",
+        "kind": "Stan case study",
+        "url": "https://mc-stan.org/learn-stan/case-studies/divergences_and_bias.html"
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "title": "Simulation-based calibration",
+    "lessons": "25–27, 36",
+    "limit": "Calibration targets a joint simulation and analysis pipeline. It cannot validate the model for a particular population.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S10.1",
+        "claim": "Repeated ranks of generating values among independent posterior draws should be discrete uniform under matched simulation and inference.",
+        "ref": "Talts et al. Validating Bayesian Inference Algorithms with Simulation-Based Calibration",
+        "year": "2018, revised 2020",
+        "locator": "arXiv 1804.06788v2, abstract",
+        "kind": "Preprint record",
+        "url": "https://arxiv.org/abs/1804.06788"
+      },
+      {
+        "id": "S10.2",
+        "claim": "Posterior dependence can distort the distribution of ranks.",
+        "ref": "Stan Development Team. Simulation-based calibration checking",
+        "year": "2026 snapshot",
+        "locator": "Bayes is calibrated by construction and rank testing",
+        "kind": "User’s Guide",
+        "url": "https://mc-stan.org/docs/stan-users-guide/simulation-based-calibration.html"
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "title": "External information",
+    "lessons": "28–30, 36",
+    "limit": "The fixed discount and the equal-weight robust prior are original toy examples. No historical trial or full meta-analysis is reproduced.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S11.1",
+        "claim": "Power priors incorporate historical information through a likelihood exponent.",
+        "ref": "Ibrahim & Chen. Power prior distributions for regression models. Statistical Science 15, 46–60",
+        "year": "2000",
+        "locator": "DOI 10.1214/ss/1009212673, abstract and bibliographic record",
+        "kind": "Journal record",
+        "url": "https://doi.org/10.1214/ss/1009212673"
+      },
+      {
+        "id": "S11.2",
+        "claim": "With a fixed discount, combine the powered likelihood and an initial prior before adding current data.",
+        "ref": "Ibrahim et al. The Power Prior: Theory and Applications. Statistics in Medicine 34, 3724–3749",
+        "year": "2015",
+        "locator": "section 2, equations 2.1–2.2, indexed extract",
+        "kind": "Indexed excerpt",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4626399/"
+      },
+      {
+        "id": "S11.3",
+        "claim": "A weakly informative mixture component allows less reliance on history under conflict.",
+        "ref": "Schmidli et al. Robust meta-analytic-predictive priors in clinical trials with historical control information. Biometrics 70, 1023–1032",
+        "year": "2014",
+        "locator": "Abstract, DOI 10.1111/biom.12242",
+        "kind": "Publisher abstract",
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/biom.12242"
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "title": "Trial design and reporting",
+    "lessons": "28–36",
+    "limit": "US draft guidance, nonbinding and subject to change. The numerical thresholds and schedules in this atlas are invented, with no regulatory endorsement.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S12.1",
+        "claim": "The FDA identifies this document as draft guidance for drug and biological products.",
+        "ref": "US Food and Drug Administration. Use of Bayesian Methodology in Clinical Trials of Drug and Biological Products",
+        "year": "January 2026",
+        "locator": "Status page, docket FDA-2025-D-3217",
+        "kind": "Official status",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-bayesian-methodology-clinical-trials-drug-and-biological-products"
+      },
+      {
+        "id": "S12.2",
+        "claim": "Review the success criterion together with repeated-study properties, prior justification, estimands, missing data, computation and reporting.",
+        "ref": "US Food and Drug Administration. Draft guidance for industry",
+        "year": "January 2026",
+        "locator": "sections IV–VIII, pp. 5–21, draft for comment",
+        "kind": "Official PDF",
+        "url": "https://www.fda.gov/media/190505/download"
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "title": "Fictional LUMEN-301 study",
+    "lessons": "34–36",
+    "limit": "All records are synthetic. Responses overlap. The examples neither estimate real treatment effects nor compare actual medicines. File hashes are in data/inputs/aml.json.",
+    "reviewed": "2026-12-29",
+    "claims": [
+      {
+        "id": "S13.1",
+        "claim": "Use the planned randomized arm and distinguish broad remission by day 60 from complete remission alone.",
+        "ref": "Lewis. Clinical trial data course, LUMEN-301",
+        "year": "2026",
+        "locator": "ADRS definition and response section of derive.js",
+        "kind": "Local course source",
+        "url": "https://github.com/gitbenlewis/reviews/blob/d3ea05a9006b6af86080376d00d66b3ee06b35db/clinical_trial_data/src/derive.js"
+      },
+      {
+        "id": "S13.2",
+        "claim": "The analysis flags identify day-60 endpoints. An individual assessment is a different record.",
+        "ref": "Lewis. Clinical trial data course, column guide",
+        "year": "2026",
+        "locator": "ADRS, PARAMCD, ANL01FL, AVALC and ITTFL",
+        "kind": "Local data dictionary",
+        "url": "https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#columns/ADRS"
+      },
+      {
+        "id": "S13.3",
+        "claim": "The parallel regression analysis reports age-adjusted odds ratios.",
+        "ref": "Lewis. Regression and statistical learning, AML case",
+        "year": "2026",
+        "locator": "models.csv and response model table, RESP and CR",
+        "kind": "Local methods",
+        "url": "https://github.com/gitbenlewis/reviews/blob/d3ea05a9006b6af86080376d00d66b3ee06b35db/Regression-Atlas/methods/aml.md"
+      }
+    ]
+  }
+]

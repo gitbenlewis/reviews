@@ -1,0 +1,818 @@
+[
+  {
+    "lab": 1,
+    "metric": "mean",
+    "value": 0.5555555555555556,
+    "unit": "probability",
+    "inputs": "3 of 5, Beta(2,2), strong Beta(20,20)",
+    "reference": "SciPy beta moments, survival and quantiles"
+  },
+  {
+    "lab": 1,
+    "metric": "strong",
+    "value": 0.5111111111111111,
+    "unit": "probability",
+    "inputs": "3 of 5, Beta(2,2), strong Beta(20,20)",
+    "reference": "SciPy beta moments, survival and quantiles"
+  },
+  {
+    "lab": 1,
+    "metric": "low90",
+    "value": 0.2892408165018094,
+    "unit": "probability",
+    "inputs": "3 of 5, Beta(2,2), strong Beta(20,20)",
+    "reference": "SciPy beta moments, survival and quantiles"
+  },
+  {
+    "lab": 1,
+    "metric": "high90",
+    "value": 0.8070970500058688,
+    "unit": "probability",
+    "inputs": "3 of 5, Beta(2,2), strong Beta(20,20)",
+    "reference": "SciPy beta moments, survival and quantiles"
+  },
+  {
+    "lab": 1,
+    "metric": "above_half",
+    "value": 0.63671875,
+    "unit": "probability",
+    "inputs": "3 of 5, Beta(2,2), strong Beta(20,20)",
+    "reference": "SciPy beta moments, survival and quantiles"
+  },
+  {
+    "lab": 1,
+    "metric": "majority",
+    "value": 0.5201563142739618,
+    "unit": "probability",
+    "inputs": "3 of 5, Beta(2,2), strong Beta(20,20)",
+    "reference": "SciPy beta moments, survival and quantiles"
+  },
+  {
+    "lab": 2,
+    "metric": "true_flags",
+    "value": 90.0,
+    "unit": "items",
+    "inputs": "100 affected of 10000, hit 90%, false flags 5%",
+    "reference": "Direct count table"
+  },
+  {
+    "lab": 2,
+    "metric": "false_flags",
+    "value": 495.0,
+    "unit": "items",
+    "inputs": "100 affected of 10000, hit 90%, false flags 5%",
+    "reference": "Direct count table"
+  },
+  {
+    "lab": 2,
+    "metric": "affected_given_flag",
+    "value": 0.15384615384615385,
+    "unit": "probability",
+    "inputs": "100 affected of 10000, hit 90%, false flags 5%",
+    "reference": "Direct count table"
+  },
+  {
+    "lab": 2,
+    "metric": "likelihood_ratio",
+    "value": 18.0,
+    "unit": "ratio",
+    "inputs": "100 affected of 10000, hit 90%, false flags 5%",
+    "reference": "Direct count table"
+  },
+  {
+    "lab": 3,
+    "metric": "prior_tail",
+    "value": 0.004492411613155056,
+    "unit": "probability",
+    "inputs": "8 of 10, Beta(2,8)",
+    "reference": "SciPy beta-binomial tail and posterior moment"
+  },
+  {
+    "lab": 3,
+    "metric": "mean",
+    "value": 0.5,
+    "unit": "probability",
+    "inputs": "8 of 10, Beta(2,8)",
+    "reference": "SciPy beta-binomial tail and posterior moment"
+  },
+  {
+    "lab": 3,
+    "metric": "prior_tail",
+    "value": 0.2727272727272728,
+    "unit": "probability",
+    "inputs": "8 of 10, Beta(1,1)",
+    "reference": "SciPy beta-binomial tail and posterior moment"
+  },
+  {
+    "lab": 3,
+    "metric": "mean",
+    "value": 0.75,
+    "unit": "probability",
+    "inputs": "8 of 10, Beta(1,1)",
+    "reference": "SciPy beta-binomial tail and posterior moment"
+  },
+  {
+    "lab": 3,
+    "metric": "prior_tail",
+    "value": 0.6671826625386998,
+    "unit": "probability",
+    "inputs": "8 of 10, Beta(8,2)",
+    "reference": "SciPy beta-binomial tail and posterior moment"
+  },
+  {
+    "lab": 3,
+    "metric": "mean",
+    "value": 0.8,
+    "unit": "probability",
+    "inputs": "8 of 10, Beta(8,2)",
+    "reference": "SciPy beta-binomial tail and posterior moment"
+  },
+  {
+    "lab": 4,
+    "metric": "majority",
+    "value": 0.5201563142739618,
+    "unit": "probability",
+    "inputs": "3 of 5, prior Beta(2,2), batch 10, costs 4 and 1",
+    "reference": "Beta-binomial moments and quantile"
+  },
+  {
+    "lab": 4,
+    "metric": "variance",
+    "value": 4.6913580246913575,
+    "unit": "count squared",
+    "inputs": "3 of 5, prior Beta(2,2), batch 10, costs 4 and 1",
+    "reference": "Beta-binomial moments and quantile"
+  },
+  {
+    "lab": 4,
+    "metric": "plugin_variance",
+    "value": 2.469135802469135,
+    "unit": "count squared",
+    "inputs": "3 of 5, prior Beta(2,2), batch 10, costs 4 and 1",
+    "reference": "Beta-binomial moments and quantile"
+  },
+  {
+    "lab": 4,
+    "metric": "capacity",
+    "value": 8.0,
+    "unit": "places",
+    "inputs": "3 of 5, prior Beta(2,2), batch 10, costs 4 and 1",
+    "reference": "Beta-binomial moments and quantile"
+  },
+  {
+    "lab": 4,
+    "metric": "factor",
+    "value": 1.458333333333333,
+    "unit": "fixed to flexible evidence",
+    "inputs": "3 of 5, prior Beta(2,2), batch 10, costs 4 and 1",
+    "reference": "Beta-binomial moments and quantile"
+  },
+  {
+    "lab": 5,
+    "metric": "rate",
+    "value": 2.75,
+    "unit": "per hour",
+    "inputs": "9 in 3 h, shape 2 rate 1 h, next 2 h",
+    "reference": "SciPy negative binomial with success probability 4/6"
+  },
+  {
+    "lab": 5,
+    "metric": "mean",
+    "value": 5.500000000000001,
+    "unit": "signals",
+    "inputs": "9 in 3 h, shape 2 rate 1 h, next 2 h",
+    "reference": "SciPy negative binomial with success probability 4/6"
+  },
+  {
+    "lab": 5,
+    "metric": "variance",
+    "value": 8.250000000000002,
+    "unit": "count squared",
+    "inputs": "9 in 3 h, shape 2 rate 1 h, next 2 h",
+    "reference": "SciPy negative binomial with success probability 4/6"
+  },
+  {
+    "lab": 6,
+    "metric": "mean",
+    "value": 0.5,
+    "unit": "slope",
+    "inputs": "x=-2...2, y=-1 0 0 1 2, prior SD 0.5, noise SD 1",
+    "reference": "Conditional Gaussian covariance solve"
+  },
+  {
+    "lab": 6,
+    "metric": "variance",
+    "value": 0.07142857142857142,
+    "unit": "slope squared",
+    "inputs": "x=-2...2, y=-1 0 0 1 2, prior SD 0.5, noise SD 1",
+    "reference": "Conditional Gaussian covariance solve"
+  },
+  {
+    "lab": 6,
+    "metric": "at_two",
+    "value": 0.2857142857142857,
+    "unit": "response squared",
+    "inputs": "x=-2...2, y=-1 0 0 1 2, prior SD 0.5, noise SD 1",
+    "reference": "Conditional Gaussian covariance solve"
+  },
+  {
+    "lab": 6,
+    "metric": "future_two",
+    "value": 1.2857142857142856,
+    "unit": "response squared",
+    "inputs": "x=-2...2, y=-1 0 0 1 2, prior SD 0.5, noise SD 1",
+    "reference": "Conditional Gaussian covariance solve"
+  },
+  {
+    "lab": 7,
+    "metric": "known_a",
+    "value": 0.6721700998337465,
+    "unit": "probability",
+    "inputs": "A 2/2, B 8/10, C 15/25, D 31/50, E 3/10, F 6/8",
+    "reference": "Direct products over nine prior pairs"
+  },
+  {
+    "lab": 7,
+    "metric": "new",
+    "value": 0.6083392021546026,
+    "unit": "probability",
+    "inputs": "A 2/2, B 8/10, C 15/25, D 31/50, E 3/10, F 6/8",
+    "reference": "Direct products over nine prior pairs"
+  },
+  {
+    "lab": 7,
+    "metric": "unseen_a",
+    "value": 0.5654842277849599,
+    "unit": "probability",
+    "inputs": "A 2/2, B 8/10, C 15/25, D 31/50, E 3/10, F 6/8",
+    "reference": "Direct products over nine prior pairs"
+  },
+  {
+    "lab": 7,
+    "metric": "omitted_mass",
+    "value": 0.35275348927896255,
+    "unit": "probability",
+    "inputs": "Omit A 2/2",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "log_score",
+    "value": -1.0419857966497656,
+    "unit": "nats",
+    "inputs": "Omit A 2/2",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "omitted_mass",
+    "value": 0.09947341802734717,
+    "unit": "probability",
+    "inputs": "Omit B 8/10",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "log_score",
+    "value": -2.3078648260140273,
+    "unit": "nats",
+    "inputs": "Omit B 8/10",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "omitted_mass",
+    "value": 0.06058569413675782,
+    "unit": "probability",
+    "inputs": "Omit C 15/25",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "log_score",
+    "value": -2.8036964841263905,
+    "unit": "nats",
+    "inputs": "Omit C 15/25",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "omitted_mass",
+    "value": 0.031525205971345505,
+    "unit": "probability",
+    "inputs": "Omit D 31/50",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "log_score",
+    "value": -3.456967863565011,
+    "unit": "nats",
+    "inputs": "Omit D 31/50",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "omitted_mass",
+    "value": 0.027942480912220923,
+    "unit": "probability",
+    "inputs": "Omit E 3/10",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "log_score",
+    "value": -3.57760713481395,
+    "unit": "nats",
+    "inputs": "Omit E 3/10",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "omitted_mass",
+    "value": 0.15351378330815849,
+    "unit": "probability",
+    "inputs": "Omit F 6/8",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 7,
+    "metric": "log_score",
+    "value": -1.8739649224475918,
+    "unit": "nats",
+    "inputs": "Omit F 6/8",
+    "reference": "Five-site refit, whole-count score"
+  },
+  {
+    "lab": 8,
+    "metric": "low",
+    "value": 0.016699036594042652,
+    "unit": "probability",
+    "inputs": "12 binary outcomes, posterior Beta(8,8)",
+    "reference": "Exact rational sequential recursion"
+  },
+  {
+    "lab": 8,
+    "metric": "high",
+    "value": 0.0003666455140408566,
+    "unit": "probability",
+    "inputs": "12 binary outcomes, posterior Beta(8,8)",
+    "reference": "Exact rational sequential recursion"
+  },
+  {
+    "lab": 8,
+    "metric": "low_given_six",
+    "value": 0.0021645021645021645,
+    "unit": "probability",
+    "inputs": "12 binary outcomes, posterior Beta(8,8)",
+    "reference": "Exact rational sequential recursion"
+  },
+  {
+    "lab": 8,
+    "metric": "high_given_six",
+    "value": 0.0021645021645021645,
+    "unit": "probability",
+    "inputs": "12 binary outcomes, posterior Beta(8,8)",
+    "reference": "Exact rational sequential recursion"
+  },
+  {
+    "lab": 9,
+    "metric": "mean",
+    "value": 0.5544660158746006,
+    "unit": "probability",
+    "inputs": "independent 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "rhat",
+    "value": 1.0009091095423948,
+    "unit": "ratio",
+    "inputs": "independent 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "bulk",
+    "value": 4090.355273229777,
+    "unit": "effective draws",
+    "inputs": "independent 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "tail",
+    "value": 3988.294428564865,
+    "unit": "effective draws",
+    "inputs": "independent 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "mcse",
+    "value": 0.0024238327202767296,
+    "unit": "rate scale",
+    "inputs": "independent 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "mean",
+    "value": 0.5588928455424901,
+    "unit": "probability",
+    "inputs": "tuned 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "rhat",
+    "value": 1.0002733463059736,
+    "unit": "ratio",
+    "inputs": "tuned 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "bulk",
+    "value": 928.0001936120681,
+    "unit": "effective draws",
+    "inputs": "tuned 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "tail",
+    "value": 1023.5846645608354,
+    "unit": "effective draws",
+    "inputs": "tuned 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "mcse",
+    "value": 0.00517056006549105,
+    "unit": "rate scale",
+    "inputs": "tuned 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "mean",
+    "value": 0.5412762187345361,
+    "unit": "probability",
+    "inputs": "stuck 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "rhat",
+    "value": 3.4598610154448988,
+    "unit": "ratio",
+    "inputs": "stuck 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "bulk",
+    "value": 4.435530473545009,
+    "unit": "effective draws",
+    "inputs": "stuck 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "tail",
+    "value": 11.603155343861584,
+    "unit": "effective draws",
+    "inputs": "stuck 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 9,
+    "metric": "mcse",
+    "value": 0.14937183761298933,
+    "unit": "rate scale",
+    "inputs": "stuck 4 chains of 1024 draws",
+    "reference": "Saved draws and independent R re-evaluation"
+  },
+  {
+    "lab": 10,
+    "metric": "no_borrow",
+    "value": 0.3333333333333333,
+    "unit": "probability",
+    "inputs": "History 14/20, now 3/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "half",
+    "value": 0.5,
+    "unit": "probability",
+    "inputs": "History 14/20, now 3/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "full",
+    "value": 0.5625,
+    "unit": "probability",
+    "inputs": "History 14/20, now 3/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "weight",
+    "value": 0.2244476951352159,
+    "unit": "probability",
+    "inputs": "History 14/20, now 3/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "mixture",
+    "value": 0.38476926346848694,
+    "unit": "probability",
+    "inputs": "History 14/20, now 3/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "no_borrow",
+    "value": 0.6666666666666666,
+    "unit": "probability",
+    "inputs": "History 14/20, now 7/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "half",
+    "value": 0.6818181818181818,
+    "unit": "probability",
+    "inputs": "History 14/20, now 7/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "full",
+    "value": 0.6875,
+    "unit": "probability",
+    "inputs": "History 14/20, now 7/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "weight",
+    "value": 0.7078151546410801,
+    "unit": "probability",
+    "inputs": "History 14/20, now 7/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 10,
+    "metric": "mixture",
+    "value": 0.6814128157216892,
+    "unit": "probability",
+    "inputs": "History 14/20, now 7/10",
+    "reference": "Predictive mass ratio with uniform count mass 1/11"
+  },
+  {
+    "lab": 11,
+    "metric": "fixed",
+    "value": 0.057659149169921875,
+    "unit": "probability",
+    "inputs": "Pr(p>0.5) >= 0.95, true p=0.5",
+    "reference": "Sequential absorption at 10 and 20"
+  },
+  {
+    "lab": 11,
+    "metric": "both",
+    "value": 0.08888816833496094,
+    "unit": "probability",
+    "inputs": "Pr(p>0.5) >= 0.95, true p=0.5",
+    "reference": "Sequential absorption at 10 and 20"
+  },
+  {
+    "lab": 11,
+    "metric": "expected",
+    "value": 19.453125,
+    "unit": "observations",
+    "inputs": "Pr(p>0.5) >= 0.95, true p=0.5",
+    "reference": "Sequential absorption at 10 and 20"
+  },
+  {
+    "lab": 11,
+    "metric": "fixed",
+    "value": 0.6080098122009238,
+    "unit": "probability",
+    "inputs": "Pr(p>0.5) >= 0.95, true p=0.7",
+    "reference": "Sequential absorption at 10 and 20"
+  },
+  {
+    "lab": 11,
+    "metric": "both",
+    "value": 0.6491249343660861,
+    "unit": "probability",
+    "inputs": "Pr(p>0.5) >= 0.95, true p=0.7",
+    "reference": "Sequential absorption at 10 and 20"
+  },
+  {
+    "lab": 11,
+    "metric": "expected",
+    "value": 16.172172136,
+    "unit": "observations",
+    "inputs": "Pr(p>0.5) >= 0.95, true p=0.7",
+    "reference": "Sequential absorption at 10 and 20"
+  },
+  {
+    "lab": 12,
+    "metric": "mean",
+    "value": 0.08064516129032262,
+    "unit": "rate difference",
+    "inputs": "Day 60 RESP, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "low90",
+    "value": -0.05337503301401314,
+    "unit": "rate difference",
+    "inputs": "Day 60 RESP, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "high90",
+    "value": 0.2138333206056335,
+    "unit": "rate difference",
+    "inputs": "Day 60 RESP, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_zero",
+    "value": 0.8395099635613983,
+    "unit": "probability",
+    "inputs": "Day 60 RESP, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_five",
+    "value": 0.6478751432079424,
+    "unit": "probability",
+    "inputs": "Day 60 RESP, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_ten",
+    "value": 0.4070104432804438,
+    "unit": "probability",
+    "inputs": "Day 60 RESP, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "mean",
+    "value": 0.078125,
+    "unit": "rate difference",
+    "inputs": "Day 60 RESP, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "low90",
+    "value": -0.054642871837839065,
+    "unit": "rate difference",
+    "inputs": "Day 60 RESP, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "high90",
+    "value": 0.21006682324249212,
+    "unit": "rate difference",
+    "inputs": "Day 60 RESP, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_zero",
+    "value": 0.8340825053296256,
+    "unit": "probability",
+    "inputs": "Day 60 RESP, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_five",
+    "value": 0.6375097021431809,
+    "unit": "probability",
+    "inputs": "Day 60 RESP, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_ten",
+    "value": 0.3940602561029992,
+    "unit": "probability",
+    "inputs": "Day 60 RESP, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "mean",
+    "value": 0.048387096774193505,
+    "unit": "rate difference",
+    "inputs": "Day 60 CR, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "low90",
+    "value": -0.0940592948013323,
+    "unit": "rate difference",
+    "inputs": "Day 60 CR, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "high90",
+    "value": 0.1900767560140725,
+    "unit": "rate difference",
+    "inputs": "Day 60 CR, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_zero",
+    "value": 0.7122815257101534,
+    "unit": "probability",
+    "inputs": "Day 60 CR, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_five",
+    "value": 0.4935995963720936,
+    "unit": "probability",
+    "inputs": "Day 60 CR, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_ten",
+    "value": 0.27629103519963855,
+    "unit": "probability",
+    "inputs": "Day 60 CR, Beta(1,1) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "mean",
+    "value": 0.046875,
+    "unit": "rate difference",
+    "inputs": "Day 60 CR, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "low90",
+    "value": -0.09362690396652974,
+    "unit": "rate difference",
+    "inputs": "Day 60 CR, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "high90",
+    "value": 0.18665880642304222,
+    "unit": "rate difference",
+    "inputs": "Day 60 CR, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_zero",
+    "value": 0.7088429513612995,
+    "unit": "probability",
+    "inputs": "Day 60 CR, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_five",
+    "value": 0.4864071417357026,
+    "unit": "probability",
+    "inputs": "Day 60 CR, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  },
+  {
+    "lab": 12,
+    "metric": "above_ten",
+    "value": 0.26764651142967144,
+    "unit": "probability",
+    "inputs": "Day 60 CR, Beta(2,2) per arm",
+    "reference": "Control-density integration and Brent inversion"
+  }
+]

@@ -1,0 +1,68 @@
+"""Audit page destinations, source links, chart keys and every lesson's answer text."""
+import json
+from pathlib import Path
+from pypdf import PdfReader
+
+root=Path(__file__).resolve().parents[1]
+
+
+def load(name):
+    return json.loads((root/name).read_text())
+
+
+def compact(s):
+    return "".join(s.split())
+
+
+def main():
+    doc=PdfReader(root/load("chapter.json")["resources"]["guide"])
+    page_no={page.indirect_reference.idnum:i for i,page in enumerate(doc.pages,1)}
+    targets={}
+    urls=set()
+    links=0
+    text={}
+    for i,page in enumerate(doc.pages,1):
+        text[i]=compact(page.extract_text())
+        assert text[i] and "\ufffd" not in text[i] and "\x00" not in text[i],i
+        assert abs(page.mediabox.width-595.28)<.1 and abs(page.mediabox.height-841.89)<.1
+        targets[i]=set()
+        for link in page.get("/Annots",[]):
+            a=link.get_object()
+            x,y,r,t=a["/Rect"]
+            assert 0<=x<r<=page.mediabox.width and 0<=y<t<=page.mediabox.height,(i,a)
+            if "/Dest" in a:
+                dest=page_no[a["/Dest"][0].idnum]
+                targets[i].add(dest)
+                links+=1
+            else:
+                urls.add(a["/A"]["/URI"])
+    claims={c["url"] for s in load("data/sources.json") for c in s["claims"]}
+    assert claims==urls,(claims-urls,urls-claims)
+    for l in load("data/lessons.json"):
+        i=l["id"]-1
+        src=4+i+i//3
+        key=57+i//2
+        eq=75+i//9
+        lab=7+4*(i//3)
+        assert {key,lab}<=targets[src] and src in targets[key] and src in targets[eq] and src in targets[lab],src
+        assert compact(l["title"]) in text[src],l["id"]
+        assert compact(l["formula"]) in text[eq] and compact(l["formula"]) in text[src],src
+        for q in l["quiz"]:
+            assert compact(q["q"]) in text[src] and compact(q["q"]) in text[key],src
+            for j,option in enumerate(q["choices"]):
+                assert compact(option) in text[src],(src,option)
+                assert compact(q["why"][j]) in text[key],(key,q["why"][j])
+            assert "ABC"[q["answer"]]+"✓Correct."+compact(q["why"][q["answer"]]) in text[key],key
+    for f in load("data/figures.json"):
+        p=3+4*f["lab"]
+        assert all(compact(f[k]) in text[p] for k in ("title","xlabel","ylabel","first","second","reading")),p
+    glossary="".join(text[i] for i in range(79,93))
+    for term in load("data/terms.json"):
+        assert compact(term["term"]) in glossary and compact(term["definition"]) in glossary,term
+    assert all(2 in targets[i] for i in targets if i!=1)
+    assert all(dest in targets[2] for dest in (3,4,12,20,28,36,44,52,56,57,75,79,93))
+    print(f"{len(doc.pages)} A4 pages, {links} internal links, {len(urls)} unique source URLs, all answers and definitions matched")
+
+
+if __name__=="__main__":
+    main()

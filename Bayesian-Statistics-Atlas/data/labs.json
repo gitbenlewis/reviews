@@ -1,0 +1,251 @@
+[
+  {
+    "id": 1,
+    "title": "Five results, two priors",
+    "question": "What would you predict for the next inspection?",
+    "intro": "The order is success, failure, success, success, failure. Change one observation or reveal a shorter prefix. Compare analysts who both start at one half.",
+    "method": "update",
+    "defaults": {
+      "bits": "10110",
+      "n": 5,
+      "concentration": 4,
+      "simulate": 0
+    },
+    "equation": "Beta(a + y, b + n − y)",
+    "derive": "Add y successes to the first shape and n − y failures to the second. The posterior mean is the prior mean and observed fraction weighted by their respective totals. Multiply similarly for each new observation, updating the distribution before the next step.",
+    "limit": "All inspections share the same rate and are independent given that rate. Changing the order changes intermediate beliefs. With the same full data it leaves the final result unchanged.",
+    "reflect": "How much would a single failure move each estimate if there had been no previous observations?",
+    "refs": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "A flag in a large population",
+    "question": "If an item is flagged, how likely is it to be affected?",
+    "intro": "In a population of 10,000, choose how often affected and unaffected items trigger a flag. Watch the denominator move when flags are rare.",
+    "method": "flags",
+    "defaults": {
+      "base": 1,
+      "hit": 90,
+      "falseFlag": 5,
+      "reports": "one"
+    },
+    "equation": "Posterior odds = prior odds × likelihood ratio",
+    "derive": "For a single positive flag, divide the true flag rate by the false flag rate. Multiply by the odds of being affected before the flag. Convert odds o to probability o / (1 + o). When a rate is zero, use the two count cells directly.",
+    "limit": "Two independent reports here means independence conditional on affected status, with the same flag rates for both reports. A duplicated report adds no evidence.",
+    "reflect": "Which conditional probability is still 90% when the prevalence changes at the original flag rates?",
+    "refs": [
+      "S01"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "A surprising count",
+    "question": "Would you have expected eight or more successes?",
+    "intro": "Choose a prior before uncovering ten results. The event was specified in advance. Compare all three prior forecasts, then change the observed count as a sensitivity check.",
+    "method": "conflict",
+    "defaults": {
+      "prior": 0,
+      "y": 8,
+      "level": 90,
+      "reveal": 0
+    },
+    "equation": "Pr(Y = k) = C(n,k) B(a+k,b+n−k) / B(a,b)",
+    "derive": "Integrate each count probability against the Beta prior. B is the beta function. Sum the masses from eight to ten. After observing the data, invert the posterior cumulative distribution at equal tail probabilities to find the interval.",
+    "limit": "A small prior predictive probability invites scrutiny of the instrument, assumptions and population. Changing the prior after seeing the result must be reported.",
+    "reflect": "What was fixed before the observation, and which comparison did you choose afterwards?",
+    "refs": [
+      "S01",
+      "S02",
+      "S06"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Predict a batch",
+    "question": "How many places should you reserve?",
+    "intro": "Return to the original five inspections and their Beta(5, 4) posterior. Each success needs one place. Compare the cost of running out with the cost of an unused place.",
+    "method": "capacity",
+    "defaults": {
+      "size": 10,
+      "loss": "4:1"
+    },
+    "equation": "Loss(d) = cₛ E[(K−d)₊] + cᵤ E[(d−K)₊]",
+    "derive": "Sum the cost at capacity d over every future count K, weighted by its predictive mass. The first d with cumulative probability at least cₛ / (cₛ + cᵤ) minimizes loss. Choose the smaller capacity when exact losses tie.",
+    "limit": "Both forecasts use the same expected rate. The plug-in version ignores uncertainty about that rate. The supplied costs are illustrative and linear.",
+    "reflect": "If you reverse the costs, which quantities change even though the data stay fixed?",
+    "refs": [
+      "S01",
+      "S03"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "A count and its exposure",
+    "question": "How many signals do you expect in the next two hours?",
+    "intro": "Start with nine signals in three hours and a Gamma prior with shape two and rate one hour. Change the observation window, the future window or the unit.",
+    "method": "exposure",
+    "defaults": {
+      "events": 9,
+      "hours": 3,
+      "future": 2,
+      "unit": "hours"
+    },
+    "equation": "λ | y,t ∼ Gamma(2 + y, rate = b₀ + t)",
+    "derive": "Set b₀ to one hour or 60 minutes and t to exposure in the same units. For shape a and rate b, mean intensity is a / b. A count in time h has mean m = ha / b and variance m + h²a / b². Rate b has time units. Scale is its reciprocal. Multiply all time quantities by 60 for minutes.",
+    "limit": "The Poisson process assumes a stable intensity and independent increments conditional on it. Prior uncertainty cannot explain every kind of clustering.",
+    "reflect": "What is learned from no events in three hours that cannot be learned from zero observation time?",
+    "refs": [
+      "S01",
+      "S04"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "A slope with a prior",
+    "question": "How far should five points pull a slope from zero?",
+    "intro": "Fit a line through zero to x = (−2, −1, 0, 1, 2) and y = (−1, 0, 0, 1, 2). The noise standard deviation is fixed at one. Tighten or relax the normal prior.",
+    "method": "slope",
+    "defaults": {
+      "sd": 0.5,
+      "x": 2
+    },
+    "equation": "V = 1 / (1/s² + Σx²),   m = V Σxy",
+    "derive": "Combine prior precision 1/s² with information in the five x values. At a given x, uncertainty about the mean has variance x²V. Add one for a future individual. Multiply each standard deviation by 1.645 for a central 90% interval.",
+    "limit": "The zero intercept and known noise are assumptions. The link illustration changes the outcome family and uses a specified coefficient. It does not refit these five points.",
+    "reflect": "Why is the mean band a point at zero while the prediction band still has width?",
+    "refs": [
+      "S01",
+      "S02",
+      "S04"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Six sites and the next site",
+    "question": "Will a perfect result at a tiny site repeat?",
+    "intro": "Compare six fictional sites. Hold out one whole site, recompute using the others and score the omitted count. The full-data estimates always show the original six rows.",
+    "method": "pooling",
+    "defaults": {
+      "hold": 0,
+      "count": null
+    },
+    "equation": "w(q,κ | y) ∝ ∏ᵢ Pr(Yᵢ = yᵢ | nᵢ,q,κ)",
+    "derive": "Give equal prior mass to nine pairs of q and κ. Each site rate has a Beta(κq, κ(1 − q)) prior conditional on that pair. Multiply beta-binomial count masses in log space. Average predictions using the normalized weights.",
+    "limit": "Exchangeability assumes the labels carry no further information about a site’s rate after accounting for the model. If site E changed the definition of success, harmonize it or model that distinction first.",
+    "reflect": "Why can you change an omitted outcome without changing any training weight?",
+    "refs": [
+      "S03",
+      "S05",
+      "S06",
+      "S07"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "The order matters",
+    "question": "What can the total hide?",
+    "intro": "Both strips contain six successes in twelve attempts. Starting from Beta(2, 2) gives Beta(8, 8) in either order. Count changes between adjacent outcomes.",
+    "method": "switches",
+    "defaults": {
+      "order": "blocks",
+      "conditional": 0
+    },
+    "equation": "T = Σᵢ 1(yᵢ ≠ yᵢ₋₁)",
+    "derive": "For a sequence with k successes its replicated probability is B(8+k, 20−k) / B(8, 8). Sum over all 4,096 strings. Conditioning on six successes instead leaves 924 equally likely arrangements.",
+    "limit": "Draw one rate per replicate, then twelve independent outcomes at that rate. The tail measures how unusual the pattern is for that replication rule. It cannot assign a probability to the model itself.",
+    "reflect": "Could batches, instrument resets or a forced alternation explain this pattern? Name a measurement that would distinguish them.",
+    "refs": [
+      "S02",
+      "S06",
+      "S07"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Find the unreliable chain",
+    "question": "Which answer would you withhold?",
+    "intro": "Compare three saved runs targeting the same Beta(5, 4) distribution. The analytic mean is 5/9. A pooled mean near that number can hide disagreement.",
+    "method": "diagnostics",
+    "defaults": {
+      "run": "tuned",
+      "calibration": "correct"
+    },
+    "equation": "R-hat = max(rank split, folded rank split)",
+    "derive": "Compare between-chain and within-chain variation after splitting and normalizing ranks. Fold deviations about the pooled median to check scale as well. For the mean, divide the sample standard deviation by the square root of the mean-specific effective size.",
+    "limit": "These are saved independent draws and random walks. A high acceptance rate can mean the steps barely move. Always inspect the chains as well as the warnings.",
+    "reflect": "If calibration fails but an individual fit looks good, which calculation would you test first?",
+    "refs": [
+      "S06",
+      "S08",
+      "S09",
+      "S10"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Borrowing from the past",
+    "question": "Should a past study affect this one?",
+    "intro": "An earlier study recorded 14 successes in 20. A new study records three in ten. Consider eligibility, measurement window, definition and setting before borrowing any information.",
+    "method": "borrow",
+    "defaults": {
+      "current": 3,
+      "delta": 0.5,
+      "transfer": "unset"
+    },
+    "equation": "Beta(1 + y + 14δ, 11 − y + 6δ)",
+    "derive": "Power the historical likelihood by a fixed δ, then add the current observations. For the separate mixture calculation, multiply each prior weight by the probability of the current count under that component, then normalize.",
+    "limit": "The current sample always contains ten observations. Here 20δ measures added shape mass. This is one convention for information and does not add participants.",
+    "reflect": "If you changed the outcome definition between studies, which result would you lead with?",
+    "refs": [
+      "S02",
+      "S11",
+      "S12"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "A rule for repeated trials",
+    "question": "Does a 95% threshold mean 5% false alarms?",
+    "intro": "In a separate one-arm example, declare success when the posterior probability that p exceeds one half reaches a threshold. Choose the threshold and timing before evaluating the rule.",
+    "method": "trial",
+    "defaults": {
+      "threshold": 0.95,
+      "truth": 0.7,
+      "schedule": "both",
+      "locked": 0,
+      "compare": 0
+    },
+    "equation": "Stop when Pr(p > 0.5 | y,n) ≥ c",
+    "derive": "With a Beta(1, 1) prior, compute the first crossing count at each look using full precision. Enumerate two independent increments of ten. Each path contributes once, at its earliest success. There is no early futility rule.",
+    "limit": "The repeated-study probability fixes a true rate and varies the data. The posterior tail fixes the data and varies the possible rate. This design is a fictional exercise.",
+    "reflect": "If two designs have different false-positive probabilities, what would you need to match before comparing power?",
+    "refs": [
+      "S01",
+      "S12"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Two readings of LUMEN-301",
+    "question": "How much does the outcome definition change the answer?",
+    "intro": "The study is entirely fictional. Compare broad remission and strict complete remission by day 60 in the same randomized participants. Keep planned assignment and change the probability margin.",
+    "method": "contrast",
+    "defaults": {
+      "endpoint": "RESP",
+      "prior": 1,
+      "margin": 5
+    },
+    "equation": "Pr(Δ > d) = ∫ fᴱ(t) Fᶜ(t − d) dt, from d to 1",
+    "derive": "For independent arm posteriors, integrate the experimental density against the control cumulative probability. Invert the distribution of the difference for its interval. Each simulated difference uses a draw from each arm.",
+    "limit": "The two endpoints overlap. Analyze them separately. This is an unadjusted difference in response probabilities. The Regression Atlas fits age-adjusted odds ratios. Neither exercise supports a treatment recommendation.",
+    "reflect": "Can the probability of any positive difference be high while the interval still includes zero? Explain using both tails.",
+    "refs": [
+      "S01",
+      "S12",
+      "S13"
+    ]
+  }
+]

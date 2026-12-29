@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1",
+    "title": "Five results, two priors",
+    "function": "five_results",
+    "question": "Two people start at one half. Why do they predict different chances for the sixth result?",
+    "method": "Count three successes and two failures. Add them to the two Beta shapes. Use the updated mean for one future trial and the 5th and 95th percentiles for an interval on the rate.",
+    "expected": "Beta(2, 2) becomes Beta(5, 4) and predicts 5/9. Beta(20, 20) predicts 23/45. The first posterior puts 163/256 of its probability above one half.",
+    "limit": "This update assumes a common probability and independent observations given that probability.",
+    "try": "Reverse the observations, then remove every value in the outcomes field. Which changes the final prediction?"
+  },
+  {
+    "id": "2",
+    "title": "A flag in a large population",
+    "function": "flagged_items",
+    "question": "Of the items that trigger a flag, what fraction are affected?",
+    "method": "Compute expected flags in the affected and unaffected populations separately. Divide true flags by all flags. Check by multiplying prior odds by the positive likelihood ratio.",
+    "expected": "The 90 true flags and 495 false flags give 90/585, about 15.38% affected among flagged items. The likelihood ratio is 18.",
+    "limit": "The 90% sensitivity conditions on being affected. Repeating the same report adds no evidence.",
+    "try": "Raise prevalence from 0.01 to 0.10 while holding the two flag rates fixed."
+  },
+  {
+    "id": "3",
+    "title": "A surprising result under the prior",
+    "function": "prior_surprise",
+    "question": "How surprising are eight successes in ten before observing the data?",
+    "method": "Sum the prior predictive count probabilities from eight through ten for each prior. Then update the rate and compare the three 90% equal-tail intervals.",
+    "expected": "Beta(2, 8) gives a prior predictive tail of 0.004492 and a posterior mean of 0.50. The uniform prior gives a posterior mean of 0.75.",
+    "limit": "A small tail area can prompt a review of the assumptions or measurements. It does not identify which assumption failed.",
+    "try": "Set the count to two in ten. Compare the roles of the low and high priors."
+  },
+  {
+    "id": "4",
+    "title": "Predict a batch and choose capacity",
+    "function": "batch_capacity",
+    "question": "If a shortage costs four times as much as an unused place, how many places should you reserve?",
+    "method": "Average the loss at each capacity over the beta-binomial distribution. Select the smallest minimizer. Separately compare the two models on the original five outcomes using equal model odds.",
+    "expected": "Reserve 8 places for an expected loss of 3 units. The probability of a majority in the next ten is 0.520156. The probability the rate exceeds half is 0.636719.",
+    "limit": "The choice depends on the costs and the forecast. The model comparison uses the original count with each model's prior.",
+    "try": "Set both costs to one. Change the batch size to one and compare the two variances."
+  },
+  {
+    "id": "5",
+    "title": "A count and its exposure",
+    "function": "signal_rate",
+    "question": "How many signals should you expect in the next two hours?",
+    "method": "Add the observed count to the Gamma shape and the observed hours to its rate parameter. Include uncertainty about the hourly intensity in the count variance.",
+    "expected": "The posterior intensity averages 2.75 signals per hour. The next two hours have an expected count of 5.5 and count variance of 8.25.",
+    "limit": "The calculation assumes a constant Poisson intensity over the observed and future exposure.",
+    "try": "Double future_hours. Which term in the variance grows fourfold?"
+  },
+  {
+    "id": "6",
+    "title": "A slope with a prior",
+    "function": "normal_slope",
+    "question": "Why is a new response harder to predict than the mean response at the same x?",
+    "method": "Use a normal prior centered at zero and combine precisions in a through-origin Gaussian model. Add the known noise variance for a new observation. Interpret an odds ratio separately.",
+    "expected": "The slope moves from 0.7 to a posterior mean of 0.5. At x = 2 the mean response has variance 4/14 and a new response has variance 1 + 4/14.",
+    "limit": "Fixing the intercept and noise scale removes two sources of uncertainty. The binary calculation uses a different likelihood.",
+    "try": "Increase prior_sd from 0.5 to 5. Compare the slope with least squares."
+  },
+  {
+    "id": "7",
+    "title": "Six sites and the next site",
+    "function": "site_prediction",
+    "question": "What can you predict about site A before seeing its two outcomes?",
+    "method": "Fit a discrete distribution over nine population models. Exclude all observations from A and refit before scoring its count. Use the full fit to predict another outcome at A.",
+    "expected": "With A included, its next outcome has success probability 0.672170. With A held out, two successes in two trials have probability 0.352753 and log score −1.041986.",
+    "limit": "A different outcome definition at one site would challenge the assumption that the sites can share information.",
+    "try": "Replace the first success count with zero. The forecast trained on B through F stays fixed while the full fit and the score for A change."
+  },
+  {
+    "id": "8",
+    "title": "The total and the sequence",
+    "function": "switch_counts",
+    "question": "Could a model reproduce the total and still miss the order of outcomes?",
+    "method": "Enumerate all 4,096 sequences and weight each under one shared posterior rate per sequence. Check the lower switch-count tail for clustering and the upper tail for alternation. Then fix the success total.",
+    "expected": "The clustered sequence switches once. The predictive probability of at most one switch is 0.016699. Conditional on six successes, it is 2/924.",
+    "limit": "A predictive tail area describes replicated data under the model. It gives no posterior probability for the model itself.",
+    "try": "Move one success across the block boundary while keeping six successes. Recalculate the switch count and tail."
+  },
+  {
+    "id": "9",
+    "title": "Find the unreliable chain",
+    "function": "chain_comparison",
+    "question": "Can the run with the closer pooled mean have worse agreement across chains?",
+    "method": "Compare independent draws with four Gaussian random walks at each of two scales. Discard 256 warmup draws per chain and summarize 1,024 retained draws per chain. Use the exact Beta(5, 4) mean as a check.",
+    "expected": "On the exercise stream, narrow proposals give a pooled mean of 0.560046 near 5/9. The four chain means still span 0.188905 to 0.924575.",
+    "limit": "The range of chain means is an informal warning. Lab 9 reports rank diagnostics and effective sample sizes on its own recorded streams.",
+    "try": "Raise narrow_sd to 0.03. Compare the acceptance fraction and range of chain means."
+  },
+  {
+    "id": "10",
+    "title": "When the historical sample disagrees",
+    "function": "historical_weight",
+    "question": "How much weight does the historical component retain after three successes in ten?",
+    "method": "Compare fixed powers of the historical likelihood. Separately update equal prior weights on Beta(15, 7) and Beta(1, 1) using the current count probability under each component.",
+    "expected": "Half borrowing gives a mean of 0.50. The mixture assigns 0.224448 weight to the historical component and gives a mean of 0.384769.",
+    "limit": "Both calculations require a reason to compare the two populations. The current study still contains ten observations.",
+    "try": "Compare the current sample with the aligned sample of seven in ten. Which mixture component gains weight?"
+  },
+  {
+    "id": "11",
+    "title": "A posterior threshold and repeated studies",
+    "function": "stopping_rule",
+    "question": "How often does a study declare success when the true rate is one half?",
+    "method": "Find the first count crossing the 0.95 posterior threshold at each look. Enumerate independent increments, crediting each path at its first success.",
+    "expected": "The boundaries are 8/10 and 14/20. At a true rate of one half the declaration probability rises from 0.057659 with one look to 0.088888 with two.",
+    "limit": "This one-arm design has no early futility rule. Compare power alongside the false-positive rate and the expected number observed.",
+    "try": "Raise the posterior threshold to 0.99. Which integer boundaries and repeated-study probabilities change?"
+  },
+  {
+    "id": "12",
+    "title": "A Bayesian reading of LUMEN-301",
+    "function": "arm_difference",
+    "question": "How much posterior probability lies above a five percentage point difference in each fictional endpoint?",
+    "method": "Update independent uniform priors for the two planned arms. Integrate the distribution of the experimental rate minus the control rate for each day-60 endpoint. Invert its cumulative probability for the 90% interval.",
+    "expected": "The broad response difference exceeds 0.05 with probability 0.647875. The strict complete remission difference exceeds it with probability 0.493600.",
+    "limit": "The endpoints overlap in the same synthetic participants. Neither calculation supports a real treatment decision.",
+    "try": "Set margin to zero. Then use a common Beta(2, 2) prior across arms and compare results."
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "inspections",
+    "title": "Five inspections",
+    "question": "Why do two analysts disagree?",
+    "story": "An inspector finds three successes in five attempts. Both analysts began at an average of one success in two. One was much more certain. Your task is to reserve places for the next ten successes or failures.",
+    "steps": [
+      [
+        1,
+        "Start with three in five. Switch from four to forty prior units. Record both means. Flip the first outcome and check which mean moves more."
+      ],
+      [
+        2,
+        "A colleague repeats a flag from the same report. Compare that with independent confirmation. Explain which denominator changes."
+      ],
+      [
+        3,
+        "Before revealing the observations, choose what would surprise you under each prior. Treat the 8/10 example as a different batch."
+      ],
+      [
+        4,
+        "Return to the original five inspections. Contrast a shortage charge of four with equal costs. Which places would you reserve?"
+      ]
+    ],
+    "reading": "The 90% interval describes a rate. The batch forecast describes ten new outcomes. With four units per shortage, seven places cover about 79.86% of the forecast. That falls short of 80%, even though the rounded percentage may look sufficient.",
+    "prompt": "Record the five outcomes, prior strength, posterior interval, forecast tail, loss and capacity. What breaks if the equipment changes midway?"
+  },
+  {
+    "id": "sites",
+    "title": "Six sites",
+    "question": "What travels from one site to another?",
+    "story": "Site A reports two successes from two attempts. Site D reports 31 from 50. You need a forecast for a new team and a forecast for another attempt at A. The small denominators are part of the evidence.",
+    "steps": [
+      [
+        5,
+        "Warm up with a different unit problem. Keep the event count fixed while converting exposure from hours to minutes."
+      ],
+      [
+        6,
+        "Compare uncertainty about a mean with uncertainty for one new observation. Say which prediction a new team needs."
+      ],
+      [
+        7,
+        "Hide site A. Change only the scoreable count and watch the training weights. Repeat with D. Decide whether information can transfer if E records a different outcome."
+      ],
+      [
+        8,
+        "Check an ordered sample from a separate process. A total alone cannot diagnose a broken independence assumption."
+      ]
+    ],
+    "reading": "A group-level forecast averages over uncertainty in a new rate. At a known site, its own previous results also update its rate. A changed definition may invalidate this exchange even if the model can fit every total.",
+    "prompt": "Name the target site, denominator, holdout unit, score and shared assumptions. State one operational difference that would change your model."
+  },
+  {
+    "id": "chains",
+    "title": "A convincing failure",
+    "question": "Which simulation would you withhold?",
+    "story": "You know the target from the five inspections. Someone presents a reassuring pooled mean and very high acceptance. Check what each chain actually explored before signing off.",
+    "steps": [
+      [
+        1,
+        "Compute the analytic target and compare a fresh batch of independent draws with its Monte Carlo error."
+      ],
+      [
+        8,
+        "Use the switch statistic to explain how the wrong pattern can hide behind a reasonable total."
+      ],
+      [
+        9,
+        "Compare three runs on the same axes. Read the ranks and autocorrelations. Then compare calibration across many simulated datasets."
+      ]
+    ],
+    "reading": "The small proposal can make almost every transition acceptable while leaving the chains near their starting values. A precise-looking average does not repair unexplored regions. Changing a sampler can address exploration. Changing an observation model addresses a different problem.",
+    "prompt": "Record the target, seed, chain means, R-hat, effective sizes and error of the mean. Which problems need a computational change and which need new assumptions?"
+  },
+  {
+    "id": "aml",
+    "title": "Evidence and decisions",
+    "question": "What does a threshold promise?",
+    "story": "This investigation uses three separate fictional datasets. First decide whether two studies are comparable. Then audit a one-arm rule. Finally use the two arms of the fictional acute myeloid leukemia study LUMEN-301 to ask how the outcome definition changes a result.",
+    "steps": [
+      [
+        10,
+        "Compare an aligned and conflicting current study. Keep no borrowing on the page alongside the discounted and mixture estimates."
+      ],
+      [
+        11,
+        "Specify a rule before opening its operating characteristics. At a true rate of one half, count paths that cross for the first time."
+      ],
+      [
+        12,
+        "Keep the planned assignments. Compare both day-60 outcomes at zero and five percentage points. Vary both arms’ priors together."
+      ]
+    ],
+    "reading": "A posterior statement conditions on one dataset. A repeated-study probability depends on the decision schedule. The two-arm comparison uses a different population and a different quantity. Historical results in lab 10 never enter LUMEN-301.",
+    "prompt": "Save the rule, threshold, false-positive probability, power and expected sample size. Then identify the separate AML population, endpoint, margin and sensitivity analysis."
+  }
+]

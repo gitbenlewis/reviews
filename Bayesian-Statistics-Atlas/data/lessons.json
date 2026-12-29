@@ -1,0 +1,2015 @@
+[
+  {
+    "id": 1,
+    "title": "What can vary?",
+    "intro": "Five fictional inspections produced 1 0 1 1 0. A 1 means an item passed and a 0 means it failed. Imagine a sixth item still waiting. You can count the passes already on the page, but the next item could still pass or fail. To make a forecast, suppose every item has the same unknown chance p of passing and the results are independent once we know p. Each inspection then follows a Bernoulli model.",
+    "worked": "Three passes in five give a sample fraction of 0.60. One analyst starts with a Beta(2, 2) prior, a curve describing plausible values of p before inspection. Adding three passes and two failures changes its two shape numbers to 5 and 4. The revised curve, called the posterior, has mean 5/(5 + 4) = 5/9. Averaging the chance of a pass over that curve gives a 55.6% forecast for item six. Choosing how many shipping slots to reserve also requires the costs of empty slots and delays.",
+    "formula": "Observed fraction = y/n     Pr(X₆ = 1 | data) = E(p | data)",
+    "terms": [
+      [
+        "y, n",
+        "The recorded pass count is 3 among 5 inspected items."
+      ],
+      [
+        "p",
+        "The pass probability is unknown. E(p | data) is its updated mean, 5/9."
+      ],
+      [
+        "X₆",
+        "The next result will be 0 or 1. Pr gives its probability and the vertical bar means given the five results."
+      ]
+    ],
+    "pitfall": "If no items have been checked, y/n is undefined. The prior still gives a forecast. Record whether the sixth item comes from the same production process.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "Which value describes the five items already inspected?",
+        "choices": [
+          "55.6% passed.",
+          "60% passed.",
+          "50% passed."
+        ],
+        "answer": 1,
+        "why": [
+          "That is the analyst’s forecast for the next item.",
+          "The three 1s give 3/5, or 60%.",
+          "That was the analyst’s average chance of a pass before inspecting any items."
+        ]
+      },
+      {
+        "q": "Which quantity is an action the inspector controls?",
+        "choices": [
+          "The number of shipping slots to reserve",
+          "The pass probability p",
+          "The result of inspection six"
+        ],
+        "answer": 0,
+        "why": [
+          "Capacity is a choice. Its consequences depend on the coming results.",
+          "The model treats p as an unknown feature of the process.",
+          "The sixth result is an uncertain observation under this model."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "What did we believe before seeing the data?",
+    "intro": "Two analysts both forecast a 50% chance of a pass on the first inspection. One thinks a long-run rate of 80% would be quite plausible. The other expects the process to stay close to 50%. A prior distribution records both the center and the spread of these judgments. A Beta curve with two positive shape parameters puts its mass between zero and one.",
+    "worked": "Beta(2, 2) has concentration 4. Its central 90% runs from about 0.135 to 0.865. For Beta(20, 20) the concentration is 40 and the same area fits between 0.371 and 0.629. Sketch two symmetric curves centered at 0.5. The second has to rise higher near the middle to hold the same total area of one. After three passes and two failures the means are 5/9 and 23/45. The prior with concentration 40 shifts just 1.11 percentage points. The one with concentration 4 shifts 5.56 points.",
+    "formula": "m = a/(a + b)     κ = a + b     Var(p) = m(1 − m)/(κ + 1)",
+    "terms": [
+      [
+        "a, b",
+        "Dimensionless Beta shapes are 2 and 2, or 20 and 20."
+      ],
+      [
+        "m, κ",
+        "Prior mean m is 0.5 for both. Concentration κ is 4 or 40."
+      ],
+      [
+        "Var(p)",
+        "Spread in squared probability units is 0.05 or about 0.00610."
+      ]
+    ],
+    "pitfall": "A high peak can reflect a narrow curve. Compare the area inside the same range for both priors and ask what prior experience justifies that much precision.",
+    "refs": [
+      "S01",
+      "S02"
+    ],
+    "quiz": [
+      {
+        "q": "What concentration does Beta(5, 5) have?",
+        "choices": [
+          "5",
+          "0.5",
+          "10"
+        ],
+        "answer": 2,
+        "why": [
+          "Each shape is 5. Both contribute to concentration.",
+          "Dividing the first shape by their sum gives the mean.",
+          "The concentration adds the two shapes, 5 + 5."
+        ]
+      },
+      {
+        "q": "Which forecast about the first inspection follows from these two priors?",
+        "choices": [
+          "Beta(20, 20) assigns a higher pass probability.",
+          "Both assign 50% to a pass.",
+          "Beta(2, 2) predicts more failures on average."
+        ],
+        "answer": 1,
+        "why": [
+          "A tighter distribution can have the same mean.",
+          "Each averages the possible pass probabilities to 0.5.",
+          "Its extra spread reaches equally toward high and low pass rates."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "How does one result update a belief?",
+    "intro": "At each candidate pass chance p, multiply the current density by p after a pass. A failure multiplies it by 1 − p. Rescale each new curve to have area one. A Beta density is proportional to p raised to a − 1 times (1 − p) raised to b − 1. Each multiplication adds one to the corresponding shape. Each posterior becomes the prior for the next item.",
+    "worked": "Start at Beta(2, 2). For 1 0 1 1 0 the shapes move through (3, 2), (3, 3), (4, 3), (5, 3) and (5, 4). Reversing the order starts at (2, 3) after one result and ends at the same (5, 4). Given one common p, independent results contribute three factors of p and two of 1 − p in either order. The final mean weights the prior mean 0.5 by 4/9 and the observed fraction 0.6 by 5/9. These weights are the prior concentration and sample size as shares of their sum.",
+    "formula": "p | y, n ∼ Beta(a + y, b + n − y)",
+    "terms": [
+      [
+        "p",
+        "The common pass probability has posterior mean 5/9."
+      ],
+      [
+        "a, b",
+        "The prior starts with shape 2 on each side."
+      ],
+      [
+        "y, n",
+        "Three passes in five items leave n − y = 2 failures."
+      ]
+    ],
+    "pitfall": "Order matters if a repair changes the process midway. Keep timestamps so you can examine that possibility. Applying the full batch again after the last update would count each item twice.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "Starting at Beta(2, 2), what is the posterior after just 1 0 1?",
+        "choices": [
+          "Beta(4, 3)",
+          "Beta(3, 4)",
+          "Beta(5, 4)"
+        ],
+        "answer": 0,
+        "why": [
+          "Two passes increase the first shape by two. One failure increases the second by one.",
+          "These shapes count one pass and two failures.",
+          "This uses the full five-item batch."
+        ]
+      },
+      {
+        "q": "Why does reversing all five observations leave the final posterior unchanged?",
+        "choices": [
+          "The starting distribution is symmetric.",
+          "Every intermediate posterior is identical.",
+          "The same success and failure factors multiply in either order."
+        ],
+        "answer": 2,
+        "why": [
+          "An asymmetric Beta prior also gives the same endpoint under reversal.",
+          "One order begins with a pass and the other with a failure. Their first updates differ.",
+          "With one common p and conditional independence, multiplication preserves the product."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Which conditional probability is being asked for?",
+    "intro": "A sorting machine flags some items for review. A flag requests inspection because the machine suspects a fault. In a fictional lot of 10,000, exactly 100 have a fault. The machine flags 90 of those and misses 10. Among the other 9,900 it flags 495 and clears 9,405. To read this table, cover the items outside the condition. For a question about a flagged item only the 90 and the 495 remain visible.",
+    "worked": "Among faulty items the flag rate is 90/100, or 90%. Among flagged items the fault rate is 90/(90 + 495), about 15.38%. Bayes’ rule links the two directions. Both start with the same 90 true flags, which represent 0.009 of all items. The denominator changes from 100 faulty items to 585 flagged items. A team planning a review queue needs all 585 slots, even if it expects only 90 confirmed faults.",
+    "formula": "Pr(A | F) = Pr(F | A) Pr(A) / Pr(F)",
+    "terms": [
+      [
+        "A",
+        "A fault is present in 100 of 10,000 items, so Pr(A) = 0.01."
+      ],
+      [
+        "F",
+        "A flag appears on 585 of 10,000 items, so Pr(F) = 0.0585."
+      ],
+      [
+        "Pr(F | A)",
+        "The chance of a flag given a fault is 0.90. Multiplying by 0.01 gives the joint probability 0.009."
+      ]
+    ],
+    "pitfall": "If a machine flags no items, the observed fraction of faults among flags has denominator zero. Report the fraction as undefined. A zero would suggest a reviewed group with no faults.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "What fraction of the flagged items are free of faults?",
+        "choices": [
+          "495/9,900",
+          "90/585",
+          "495/585"
+        ],
+        "answer": 2,
+        "why": [
+          "This asks how often a fault-free item is flagged.",
+          "These are the flagged items that do have faults.",
+          "Of the 585 flags, 495 occur on fault-free items."
+        ]
+      },
+      {
+        "q": "An engineer asks how often the machine misses a fault among faulty items. Which group belongs in the denominator?",
+        "choices": [
+          "All 100 faulty items",
+          "All 9,415 items the machine clears",
+          "All 585 flagged items"
+        ],
+        "answer": 0,
+        "why": [
+          "Of these, 10 are missed. The miss rate is 10%.",
+          "This would estimate the chance of a fault after clearance.",
+          "Every miss lies outside this group."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "How much does the observation favor one explanation?",
+    "intro": "A flag appears. How far should the balance move toward a fault? Compare how likely this same report is under two explanations. A fault gives a 0.90 chance of a flag. No fault gives a 0.05 chance. Their ratio is 18. This multiplier concerns the odds, which compare the chance of a fault with the chance of no fault.",
+    "worked": "In the lot of 10,000, the starting odds of a fault are 100/9,900 = 1/99. Multiply by 18 to get 18/99 = 2/11. For every two faulty items among the flags there are eleven sound items. The chance of a fault is then 2/(2 + 11) = 2/13. The same result follows from dividing 90 true flags by all 585 flags. In the odds calculation the common probability of a flag cancels between the two explanations.",
+    "formula": "O₁ = O₀ × LR     Pr(A | F) = O₁/(1 + O₁)",
+    "terms": [
+      [
+        "O₀",
+        "Prior odds of a fault are 1/99, a ratio with no units."
+      ],
+      [
+        "LR",
+        "The flag likelihood ratio is 0.90/0.05 = 18."
+      ],
+      [
+        "O₁",
+        "Updated odds are 2/11, equivalent to fault probability 2/13 given a flag F."
+      ]
+    ],
+    "pitfall": "Multiplying the starting probability 0.01 directly by 18 gives 0.18. This shortcut skips normalization. Convert to odds first and convert back once at the end.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "A different lot starts at fault odds 1/9. The flag likelihood ratio is still 18. What is the updated probability?",
+        "choices": [
+          "2/3",
+          "2/11",
+          "1/3"
+        ],
+        "answer": 0,
+        "why": [
+          "The updated odds are 18/9 = 2, so two of three parts are faults.",
+          "Those were updated odds in the original lot with a rarer fault.",
+          "At odds of two to one, one third is the probability of no fault."
+        ]
+      },
+      {
+        "q": "What does a flag likelihood ratio of 18 tell us?",
+        "choices": [
+          "Every flagged item has an 18% chance of a fault.",
+          "The flag is 18 times as likely with a fault as without one.",
+          "A fault becomes 18 times as probable after the flag."
+        ],
+        "answer": 1,
+        "why": [
+          "To interpret a flag you also need the starting odds in the relevant lot.",
+          "The two probabilities condition on different fault states and refer to the same report.",
+          "Odds multiply by 18. The probability changes by a different factor."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "What changes when the base rate changes?",
+    "intro": "Move the same machine to a lot with more faults. If the flag rates given each fault state stay fixed, the new population mix changes how many flags come from each group. The share of faulty items among flags can still shift sharply. This is why a team needs the base rate in its own setting.",
+    "worked": "With 10% faulty among 10,000 items, there are 900 true flags and 450 false flags. The probability of a fault after a flag rises from 15.38% in the 1% lot to 900/1,350 = 2/3. A copy of that report leaves the odds at 2. If a second inspection also flags the item, has the same performance and is independent of the first within each fault state, the odds rise to 2 × 18 = 36. That gives a probability of 36/37, about 97.3%.",
+    "formula": "Pr(A | F) = sr / [sr + f(1 − r)]",
+    "terms": [
+      [
+        "r",
+        "The fault prevalence is 0.10 in the new lot."
+      ],
+      [
+        "s, f",
+        "Flag probabilities are 0.90 for faulty items and 0.05 for sound items."
+      ],
+      [
+        "sr, f(1 − r)",
+        "True and false flags account for 0.09 and 0.045 of all items. Their sum is the flag probability."
+      ]
+    ],
+    "pitfall": "Separate reports can share a sensor or a calibration error. Use the second report’s probabilities conditional on the first and the fault state. An exact duplicate has conditional likelihood ratio one.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "In a lot of 10,000 with 20% faulty items and the same flag rates, how many flags are false?",
+        "choices": [
+          "500",
+          "400",
+          "200"
+        ],
+        "answer": 1,
+        "why": [
+          "This applies the false-flag rate to every item, including faulty ones.",
+          "Apply 5% to the 8,000 sound items.",
+          "These are the misses among the 2,000 faulty items."
+        ]
+      },
+      {
+        "q": "When can the same likelihood ratio of 18 be used again for a second positive report?",
+        "choices": [
+          "The same report has appeared in two inboxes.",
+          "Both inspectors use sensors with a shared error.",
+          "The inspections have the same rates and are independent within each state."
+        ],
+        "answer": 2,
+        "why": [
+          "Both copies describe one measurement. The second adds no evidence.",
+          "A common source of error can make the second flag more likely after the first, even at a fixed fault state.",
+          "Within faulty and sound items, the first report then leaves the second report’s chances unchanged."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "What does a likelihood measure?",
+    "intro": "Eight of ten items pass a new inspection. One log records only that total. Another records the exact order. To compare possible pass probabilities p, hold the observation fixed and vary p. The resulting function is the likelihood. With independent inspections given a common p, each order containing eight passes has the same probability.",
+    "worked": "At p = 0.8, the particular order 1111111100 has probability 0.8⁸ × 0.2² ≈ 0.00671. There are 10 × 9 / 2 = 45 ways to put two failures among ten slots. The probability of the count eight is therefore about 0.302. At p = 0.5, the count probability is 45/1,024. Dividing the two count probabilities favors 0.8 over 0.5 by a factor of 6.87. Using the same exact order at both rates gives the same ratio because 45 cancels.",
+    "formula": "L(count | p) = 45p⁸(1 − p)²",
+    "terms": [
+      [
+        "p",
+        "A trial’s pass probability. The two candidate values are 0.8 and 0.5."
+      ],
+      [
+        "45",
+        "The number of distinct orders with eight passes and two failures."
+      ],
+      [
+        "L",
+        "The likelihood for the observed count, about 0.302 at p = 0.8. Multiplying by a prior and normalizing gives a posterior."
+      ]
+    ],
+    "pitfall": "A relative likelihood curve can have a peak of one by construction. Its area over a range of p values has no direct posterior probability interpretation. Label its scale separately.",
+    "refs": [
+      "S01",
+      "S02"
+    ],
+    "quiz": [
+      {
+        "q": "At p = 0.5, what is the probability of the specific ordered string 1111111100?",
+        "choices": [
+          "1/1,024",
+          "45/1,024",
+          "1/45"
+        ],
+        "answer": 0,
+        "why": [
+          "Each of ten positions contributes a factor of one half.",
+          "This counts all orders with eight passes.",
+          "This conditions on already knowing there were exactly eight passes."
+        ]
+      },
+      {
+        "q": "Why can the factor 45 be dropped in this posterior update?",
+        "choices": [
+          "The observed count has probability one after it is seen.",
+          "Numbers of possible orders never matter in prediction.",
+          "It has the same value for every candidate p."
+        ],
+        "answer": 2,
+        "why": [
+          "Likelihood evaluates the sampling model at the observed count for each p.",
+          "When forecasting a count, probabilities across all its possible orders add.",
+          "Normalization divides the weighted density by its integral, canceling a common positive factor."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "How can a prior be checked before fitting?",
+    "intro": "Before opening the inspection log, ask for a range that should contain the underlying pass chance about nine times out of ten under your prior. Consider a skeptical Beta(2, 8) prior with mean 0.20. Its 5th and 95th percentiles are near 0.041 and 0.429. Would a team that expects occasional very high rates accept those limits? Check an observable consequence as well. Specify in advance that eight or more passes in ten would prompt review.",
+    "worked": "Draw one p from the prior, then draw ten results sharing that p. Repeat and count the fraction of batches reaching eight. Equivalently, integrate each binomial probability over the prior and add the masses at 8, 9 and 10. That sum is 0.0044924 for Beta(2, 8), 0.27273 for Beta(1, 1) and 0.66718 for Beta(8, 2). Now reveal eight passes. The first prior gives Beta(10, 10), centered at 0.50. The uniform prior gives Beta(9, 3), centered at 0.75.",
+    "formula": "Pr(Y ≥ 8) = ∫₀¹ Pr(Y ≥ 8 | p) f(p) dp",
+    "terms": [
+      [
+        "Y",
+        "Pass count in a batch of ten. The observed count is eight."
+      ],
+      [
+        "f(p)",
+        "Prior density per unit of probability. Beta(2, 8) has mean 0.20."
+      ],
+      [
+        "Pr(Y ≥ 8)",
+        "The integral averages the binomial tail over all possible p. This gives about 0.449% under Beta(2, 8)."
+      ]
+    ],
+    "pitfall": "A rare result calls for checking coding, population and prior assumptions. Keep the original analysis visible. Label a replacement prior chosen after seeing the count as a sensitivity analysis.",
+    "refs": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "quiz": [
+      {
+        "q": "For the uniform prior the counts 0 through 10 are equally probable before inspection. What is Pr(Y ≥ 8)?",
+        "choices": [
+          "2/11",
+          "3/10",
+          "3/11"
+        ],
+        "answer": 2,
+        "why": [
+          "This would exclude the observed threshold of eight.",
+          "The possible counts include zero, giving eleven values.",
+          "Three counts qualify out of eleven possible counts."
+        ]
+      },
+      {
+        "q": "Which simulation checks a prior for a common batch probability?",
+        "choices": [
+          "Draw one posterior p per batch after observing eight passes.",
+          "Draw one prior p per batch and ten items at that p.",
+          "Give each item its own independent draw of p."
+        ],
+        "answer": 1,
+        "why": [
+          "That generates replications conditional on the observations, a different check.",
+          "This preserves uncertainty about the shared rate and variation among the items.",
+          "The items would lose the association that comes from sharing an uncertain batch rate."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "What is inside a credible interval?",
+    "intro": "After eight passes in ten and a uniform prior, the pass probability follows Beta(9, 3). To describe its uncertainty, shade the central 90% of the curve. The left edge cuts off 5% of the area and the right edge leaves 5% above it. The shaded area measures probability. A single point on this continuous curve has probability zero, even where the density is tallest.",
+    "worked": "The 90% equal-tail interval runs from 0.5299 to 0.9212. A highest-density region keeps the most densely supported values until their total probability reaches 90%. Here it runs from about 0.5656 to 0.9440, with equal density at the two boundaries. The skewed curve puts the two intervals in different places. For the symmetric Beta(10, 10) posterior from the skeptical prior, both methods give about 0.3201 to 0.6799.",
+    "formula": "Pr(L ≤ p ≤ U | y) = F(U) − F(L) = 0.90",
+    "terms": [
+      [
+        "p, y",
+        "The unknown pass probability is conditioned on eight passes among ten."
+      ],
+      [
+        "F",
+        "Posterior cumulative probability. For equal tails F(L) = 0.05 and F(U) = 0.95."
+      ],
+      [
+        "L, U",
+        "The Beta(9, 3) equal-tail bounds are 0.5299 and 0.9212 on the probability scale."
+      ]
+    ],
+    "pitfall": "Coverage asks what fraction of intervals would contain a fixed true p over repeated samples. Check that property by repeating the procedure at specified rates. Coverage can vary with the true rate even when posterior mass is always 90%.",
+    "refs": [
+      "S01",
+      "S02"
+    ],
+    "quiz": [
+      {
+        "q": "How much posterior probability lies above the upper end of an 80% equal-tail interval for this continuous p?",
+        "choices": [
+          "20%",
+          "10%",
+          "5%"
+        ],
+        "answer": 1,
+        "why": [
+          "That combines both tails.",
+          "The excluded 20% is split equally between the two tails.",
+          "This would match a 90% equal-tail interval."
+        ]
+      },
+      {
+        "q": "What does a 90% credible interval mean here?",
+        "choices": [
+          "Given the model and these outcomes, it contains 90% of the posterior mass.",
+          "Exactly 90% of future batches will have fractions in the interval.",
+          "The construction must cover every fixed true rate in 90% of repeats."
+        ],
+        "answer": 0,
+        "why": [
+          "The probability concerns the unknown pass chance under the specified analysis.",
+          "A batch forecast requires the distribution of future counts.",
+          "That claim concerns repeated-sample coverage, which can vary with the true rate."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Is the next batch as certain as the average?",
+    "intro": "Return to three passes in five inspections with a Beta(2, 2) prior. The posterior for the common pass probability is Beta(5, 4). To forecast ten more items, draw one p from that curve and then a binomial count at p. Averaging those binomial distributions gives a beta-binomial forecast. A high draw makes many passes more likely together. A low draw does the reverse.",
+    "worked": "Both this forecast and a binomial with p fixed at 5/9 expect 50/9 passes. At a known rate the count variance is 10p(1 − p). Its posterior average is 2.22222. The conditional mean 10p also varies across draws, contributing 100 × Var(p) = 2.46914. Together they give 4.69136. Fixing p at 5/9 gives 10 × (5/9) × (4/9) = 2.46914. Its match to the second term is a coincidence for a batch of ten. Summing the predictive bars from six through ten gives 0.520156. The area above 0.5 on the rate curve is larger at 0.636719.",
+    "formula": "Var(K) = m E[p(1 − p)] + m² Var(p)",
+    "terms": [
+      [
+        "K, m",
+        "K counts passes among m = 10 future items. The variance is in passes squared."
+      ],
+      [
+        "E[p(1 − p)]",
+        "Average Bernoulli variance under Beta(5, 4) is 20/90."
+      ],
+      [
+        "Var(p)",
+        "The variance of the unknown probability is 20/810. All expectations condition on the original five results."
+      ]
+    ],
+    "pitfall": "For one future item both forecasts give a Bernoulli result with probability 5/9. Agreement on the next item can conceal a large difference in the chances of extreme batch totals.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "What is the probability of a strict majority of passes among ten new items?",
+        "choices": [
+          "0.520156",
+          "0.636719",
+          "0.555556"
+        ],
+        "answer": 0,
+        "why": [
+          "A majority means six through ten passes. Add the five probabilities for counts 6, 7, 8, 9 and 10.",
+          "This is the probability that p exceeds one half.",
+          "This is the forecast for one pass on one future item."
+        ]
+      },
+      {
+        "q": "Why is the beta-binomial forecast wider for ten items?",
+        "choices": [
+          "The two forecasts have different expected counts.",
+          "One uncertain rate influences all ten future results.",
+          "The sampling variation of a binomial disappears when p is fixed."
+        ],
+        "answer": 1,
+        "why": [
+          "Both center on 50/9 because they use the same mean pass chance.",
+          "Variation across plausible rates changes the expected count of the entire batch.",
+          "Even a known p between zero and one allows random counts."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Which estimate answers which loss?",
+    "intro": "The shipping team pays four fictional units for each pass beyond capacity and one unit for each unused slot. Which integer capacity minimizes expected cost? Adding one slot wastes a unit whenever the count already fits. Otherwise it saves four. This comparison uses the whole forecast and the consequences of being wrong.",
+    "worked": "For the Beta(5, 4) forecast of ten items, capacity seven covers 79.864% of batches. The change in expected cost for an eighth slot is 0.79864 − 4 × 0.20136, a saving of about 0.0068 units. Capacity eight covers 91.176%, so a ninth slot would raise expected cost. The smallest optimum is eight with average cost 3.00. With equal unit costs a median, six, is optimal. For a real-valued estimate under squared error the mean 5.556 is optimal because expected squared error equals variance plus squared distance from the mean.",
+    "formula": "Choose the smallest c with F(c) ≥ u/(u + o)",
+    "terms": [
+      [
+        "c, F(c)",
+        "Capacity is an integer slot count. F(8) ≈ 0.91176 is the chance demand fits in eight slots."
+      ],
+      [
+        "u, o",
+        "Shortage costs u = 4 units per item. Excess capacity costs o = 1 unit per slot."
+      ],
+      [
+        "u/(u + o)",
+        "The target cumulative probability is 4/5 = 0.8. At equality adjacent capacities tie."
+      ]
+    ],
+    "pitfall": "Rounding 0.79864 to 0.80 before comparing it to the target would select seven. Use full precision for choices and report how little the two costs differ.",
+    "refs": [
+      "S01"
+    ],
+    "quiz": [
+      {
+        "q": "If a shortage costs one unit and an unused slot costs four, which cumulative probability sets the capacity?",
+        "choices": [
+          "0.80",
+          "0.20",
+          "0.50"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the original rule when a shortage was more expensive.",
+          "The shortage cost is now one of the five combined units.",
+          "The median solves the equal-cost problem."
+        ]
+      },
+      {
+        "q": "Why can the preferred capacity change with no additional inspections?",
+        "choices": [
+          "Higher shortage costs increase the posterior pass rate.",
+          "The predictive median always equals the cost-minimizing capacity.",
+          "The same errors can carry different costs."
+        ],
+        "answer": 2,
+        "why": [
+          "Changing a consequence supplies no new evidence about the rate.",
+          "A median minimizes absolute error. Unequal costs target another quantile.",
+          "The predictive distribution stays fixed while the expected cost of each action changes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "How should two models be compared?",
+    "intro": "Two models forecast the original five inspections. Model A fixes the pass chance at 0.5. Model B first draws a shared rate from Beta(2, 2). Give the models equal prior odds. Their marginal likelihoods are the probabilities each assigned to the observed count before seeing it. Integrating over the full prior in B gives credit according to how much prior mass supported the result.",
+    "worked": "For exactly three passes, A gives 10 × 0.5⁵ = 5/16. B’s prior has density 6p(1 − p). Integrating 10p³(1 − p)² times that density from zero to one gives 3/14. Dividing gives posterior odds 35/24 for A and probability 35/59 if these are the only two candidates. Now reserve a sixth result for testing. If it passes, A’s natural log score is ln(0.5) ≈ −0.693. B has learned from the first five and scores ln(5/9) ≈ −0.588. B assigns the higher probability to that held-out pass.",
+    "formula": "BF = Pr(y | A) / Pr(y | B)     O₁ = O₀ × BF",
+    "terms": [
+      [
+        "y",
+        "The observed count is three passes among five items."
+      ],
+      [
+        "BF",
+        "The Bayes factor for A over B is 35/24, a unitless evidence ratio."
+      ],
+      [
+        "O₀, O₁",
+        "Prior odds A over B are 1. Posterior odds are about 1.458."
+      ]
+    ],
+    "pitfall": "Use proper priors with known normalizations for this calculation. Decide in advance what to hold out. A single favorable forecast carries little information about long-run performance.",
+    "refs": [
+      "S01",
+      "S03",
+      "S07"
+    ],
+    "quiz": [
+      {
+        "q": "With prior odds A over B of 2 and Bayes factor 35/24, what are the updated odds?",
+        "choices": [
+          "35/24",
+          "35/47",
+          "35/12"
+        ],
+        "answer": 2,
+        "why": [
+          "These would be the updated odds from an even start.",
+          "This is the corresponding posterior probability for A, on a different scale.",
+          "Multiply the odds by the factor, giving 70/24 = 35/12."
+        ]
+      },
+      {
+        "q": "Why can B score higher for a sixth pass even though the first count favored A?",
+        "choices": [
+          "The score uses a new result and B’s updated forecast.",
+          "The smaller count probability always gives a better next prediction.",
+          "A log score rewards the lower probability of a realized event."
+        ],
+        "answer": 0,
+        "why": [
+          "The first comparison averages over the prior. The next forecast conditions on the first batch.",
+          "A smaller initial count probability gives no such guarantee.",
+          "The logarithm increases with the assigned probability, so higher is better here."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "What is conjugacy buying us?",
+    "intro": "A conjugate prior lets us update by changing a few numbers while keeping the same distribution family. The trick is to find which data summaries appear beside the unknown parameter in the likelihood. For a common Bernoulli probability they are the counts of successes and failures. For independent Poisson counts at one intensity they are total count and exposure.",
+    "worked": "Nine signals in three hours contribute a factor proportional to λ⁹ exp(−3λ) when λ is measured per hour. A Gamma prior with shape 2 and rate 1 contributes λ exp(−λ). Multiplying gives λ¹⁰ exp(−4λ). This is the kernel of Gamma(11, 4) because a Gamma density with shape a uses exponent a − 1. Compare the Beta update from (2, 2) to (5, 4) after three passes and two failures. With a normal mean, known noise variance and normal prior, completing the square adds precisions, the reciprocals of variances. One reading of 2 with unit variance and a prior of mean zero and variance one gives mean 1 and variance 1/2.",
+    "formula": "λ | y, T ∼ Gamma(a + y, b + T)",
+    "terms": [
+      [
+        "λ",
+        "Signal intensity has posterior mean 11/4 = 2.75 signals per hour."
+      ],
+      [
+        "a, b",
+        "The shape is 2 and the Gamma rate is 1 hour before observing the process."
+      ],
+      [
+        "y, T",
+        "The observed count is 9 signals over 3 hours. The updated rate parameter is 4 hours."
+      ]
+    ],
+    "pitfall": "A sufficient total can answer the estimation question under a constant-rate model while hiding a burst of activity. Keep the original times for checking whether that model is adequate.",
+    "refs": [
+      "S01",
+      "S04"
+    ],
+    "quiz": [
+      {
+        "q": "Two three-hour windows record 4 and 5 signals. With one Gamma(2, 1 hour) prior, what is the posterior?",
+        "choices": [
+          "Gamma(11, 4)",
+          "Gamma(11, 7)",
+          "Gamma(8, 10)"
+        ],
+        "answer": 1,
+        "why": [
+          "This uses only three hours of the six observed.",
+          "Nine signals add to the shape. Six hours add to the rate.",
+          "This adds exposure to the shape and count to the rate, reversing their roles."
+        ]
+      },
+      {
+        "q": "What does conjugacy guarantee for these examples?",
+        "choices": [
+          "The summaries reveal every departure from the model.",
+          "The prior has no influence once a count is observed.",
+          "The posterior belongs to the same family as the prior."
+        ],
+        "answer": 2,
+        "why": [
+          "A total can hide clustering or changes over time.",
+          "Both prior shape and prior rate remain in the Gamma update.",
+          "The observations update the family’s parameters, which makes some calculations exact."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Does a count have an exposure?",
+    "intro": "A sensor reports nine signals. Did it run for three hours or three minutes? A Poisson model with constant intensity uses exposure, the time actually observed, to turn a rate into an expected count. The Gamma prior’s rate parameter has units of time when the unknown intensity is measured in signals per unit time.",
+    "worked": "Three hours and nine signals update Gamma(2, 1 hour) to Gamma(11, 4 hours). The intensity has posterior mean 2.75 per hour. In minutes, the prior rate is 60 minutes and the observed exposure is 180 minutes. The posterior is Gamma(11, 240 minutes) with mean 11/240 per minute. A two-hour forecast gives 2 × 11/4 = 5.5 signals. The same window in minutes gives 120 × 11/240 = 5.5. In software that expects a scale, enter the reciprocal of the Gamma rate.",
+    "formula": "E(Y | λ, T) = λT     E(λ | data) = a/b",
+    "terms": [
+      [
+        "Y, T",
+        "The future count is unknown. Its exposure is 2 hours or 120 minutes."
+      ],
+      [
+        "λ",
+        "The unknown signal intensity averages 2.75 per hour or about 0.04583 per minute after updating."
+      ],
+      [
+        "a, b",
+        "Posterior shape a = 11. Rate b = 4 hours or 240 minutes. The scale is 0.25 per hour or 1/240 per minute."
+      ]
+    ],
+    "pitfall": "Zero signals during three hours add exposure and reduce the expected rate. Zero time with no signals leaves the prior unchanged. A positive count in zero exposure contradicts this model and needs a data check.",
+    "refs": [
+      "S01",
+      "S04"
+    ],
+    "quiz": [
+      {
+        "q": "After converting all times to minutes, what is the posterior mean count over 60 minutes?",
+        "choices": [
+          "0.04583",
+          "11",
+          "2.75"
+        ],
+        "answer": 2,
+        "why": [
+          "This is the intensity per minute. It still needs the observation time.",
+          "This is the posterior shape, which also equals the mean count over 240 minutes here.",
+          "Multiply the posterior mean intensity 11/240 by 60 minutes."
+        ]
+      },
+      {
+        "q": "Which observation would reduce the mean intensity under Gamma(2, 1 hour)?",
+        "choices": [
+          "No signals in three observed hours",
+          "No signals because the sensor was off",
+          "Three signals recorded in zero exposure"
+        ],
+        "answer": 0,
+        "why": [
+          "The shape stays 2 and the rate becomes 4 hours, reducing the mean to 0.5 per hour.",
+          "With no exposure the likelihood adds no information about intensity.",
+          "A positive count is impossible for a zero Poisson mean. Resolve the inconsistency first."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Why is a forecast more variable than a Poisson count?",
+    "intro": "A fixed-intensity Poisson count has variance equal to its mean. But the observed nine signals in three hours leave uncertainty about the intensity. Averaging the Poisson forecasts over a Gamma posterior gives a negative-binomial count distribution. Its variance exceeds that of a Poisson forecast with the same mean.",
+    "worked": "Under Gamma(11, 4 hours), the intensity has variance 11/16 in squared hourly units. For two more hours the average Poisson variance is 2 × 11/4 = 5.5. The conditional mean 2λ has variance 2² × 11/16 = 2.75. Adding gives 8.25 signals squared. For four hours the mean rises to 11, but the variance reaches 22. Doubling the window doubles the first term and quadruples the second because every minute shares the same uncertain intensity.",
+    "formula": "Var(K | data) = h a/b + h² a/b²",
+    "terms": [
+      [
+        "K, h",
+        "K is the count over a future window h of 2 or 4 hours."
+      ],
+      [
+        "a, b",
+        "Posterior shape a is 11. The rate b is 4 hours."
+      ],
+      [
+        "h a/b",
+        "The mean count is 5.5 or 11. Its numerical value supplies the first variance term."
+      ]
+    ],
+    "pitfall": "The mixture allows uncertainty in a single shared intensity. Events that trigger one another could produce extra short gaps even at a known intensity. Compare replicated gap patterns or short-window counts with the observed ones.",
+    "refs": [
+      "S01",
+      "S04"
+    ],
+    "quiz": [
+      {
+        "q": "For one future hour under Gamma(11, 4 hours), what is the predictive count variance?",
+        "choices": [
+          "3.4375",
+          "2.75",
+          "0.6875"
+        ],
+        "answer": 0,
+        "why": [
+          "Add the average Poisson variance 2.75 and intensity variance contribution 11/16.",
+          "That would fix the intensity at its posterior mean.",
+          "That includes only variation in the conditional mean count."
+        ]
+      },
+      {
+        "q": "Which feature deserves a separate check even if the predictive total looks plausible?",
+        "choices": [
+          "The predictive variance exceeds its mean.",
+          "Signals arrive in bursts immediately after earlier signals.",
+          "The expected count doubles when the observation time doubles."
+        ],
+        "answer": 1,
+        "why": [
+          "That is expected under this Gamma mixture.",
+          "A shared uncertain intensity need not capture event-triggered clustering within a window.",
+          "A constant intensity predicts exactly this scaling."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Why does a slope shrink?",
+    "intro": "Suppose a device has zero response at zero input on average. Fix the intercept at zero and assume independent normal errors with standard deviation one. The synthetic inputs x are −2, −1, 0, 1, 2 and the matching responses y are −1, 0, 0, 1, 2. A normal prior centers the slope at zero with standard deviation 0.5. Precision means reciprocal variance, so this prior contributes precision 1/0.5² = 4.",
+    "worked": "The sum of squared inputs is 10 and the sum of input times response is 7. Least squares gives 7/10 = 0.7. Expanding the error squares gives 10β² − 14β plus a constant. The prior adds 4β² to that expression. Completing the square gives 14(β − 0.5)² plus another constant. The posterior is normal with mean 0.5 and variance 1/14. Minimizing the squared errors plus the penalty 4β² gives the same slope, a ridge estimate.",
+    "formula": "E(β | y) = Σxy / (Σx² + 1/τ²)",
+    "terms": [
+      [
+        "β, y",
+        "The slope is in response units per input unit. Its updated mean is 0.5 for the five responses y."
+      ],
+      [
+        "Σxy, Σx²",
+        "The cross-product sum is 7 and the input square sum is 10 in the chosen units."
+      ],
+      [
+        "τ",
+        "The prior slope standard deviation is 0.5. This formula uses unit noise variance."
+      ]
+    ],
+    "pitfall": "Rescaling the input changes what a slope of 0.5 means. Transform the prior along with the input. Because these inputs sum to zero, adding an independent intercept leaves this slope posterior unchanged. Estimating the noise or using uncentered inputs can change it.",
+    "refs": [
+      "S02",
+      "S04"
+    ],
+    "quiz": [
+      {
+        "q": "With the same data and noise but prior standard deviation 1, what is the posterior mean slope?",
+        "choices": [
+          "7/14",
+          "7/10",
+          "7/11"
+        ],
+        "answer": 2,
+        "why": [
+          "This uses the original prior standard deviation 0.5.",
+          "This leaves out the prior precision.",
+          "The prior precision falls to 1. Add it to the data precision 10."
+        ]
+      },
+      {
+        "q": "What pulls the estimated slope toward zero?",
+        "choices": [
+          "The observations were replaced with values closer to the fitted line.",
+          "The zero-centered prior penalizes larger slopes in either direction.",
+          "Fixing the intercept alone forces a zero slope."
+        ],
+        "answer": 1,
+        "why": [
+          "The data and their cross-product sum stay fixed.",
+          "The prior contributes a positive quadratic term, increasing precision around the weighted mean.",
+          "The least-squares fit through the origin has slope 0.7."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "What is the difference between a line and a future point?",
+    "intro": "At input x = 2, two people ask for a range from the same line through the origin. An engineer wants the average signal from repeated measurements at this setting. A technician wants to know where the next single reading might fall. Both use the posterior slope from the five measurements. Only the technician’s forecast also includes a fresh measurement error.",
+    "worked": "The slope has posterior mean 0.5 and variance 1/14. Multiplying by 2 gives a mean signal of 1 and multiplying variance by 2² gives 4/14. A new reading adds independent noise of variance 1, giving 18/14. Both distributions are normal, so a central 90% interval takes the mean plus or minus about 1.645 standard deviations. For the mean signal that gives 0.121 to 1.879. For one new reading it gives −0.865 to 2.865.",
+    "formula": "Var(xβ | y) = x²V     Var(Ynew | y, x) = x²V + σ²",
+    "terms": [
+      [
+        "x, β",
+        "Input x is 2. The slope β averages 0.5 response units per input unit after observing y."
+      ],
+      [
+        "V",
+        "Posterior slope variance is 1/14 in squared slope units."
+      ],
+      [
+        "σ²",
+        "Independent noise adds 1 squared response unit to the variance of the new reading Ynew."
+      ]
+    ],
+    "pitfall": "The band for the mean pinches to zero width at x = 0 because the intercept is fixed by design. If the baseline is uncertain, estimating it can change the band everywhere.",
+    "refs": [
+      "S04"
+    ],
+    "quiz": [
+      {
+        "q": "At x = 0 in this fixed-intercept example, what is the predictive variance of one new reading?",
+        "choices": [
+          "0",
+          "1",
+          "1/14"
+        ],
+        "answer": 1,
+        "why": [
+          "Only the mean signal is known exactly at zero input.",
+          "The slope contributes zero there, leaving unit noise variance.",
+          "This is slope variance. At zero input the slope is multiplied by zero."
+        ]
+      },
+      {
+        "q": "Which range should the technician use to check one new measurement at input 2?",
+        "choices": [
+          "The predictive interval from −0.865 to 2.865",
+          "The interval from 0.121 to 1.879 for the mean",
+          "A 90% interval for the slope β"
+        ],
+        "answer": 0,
+        "why": [
+          "It contains both slope uncertainty and fresh measurement noise.",
+          "It omits the new measurement’s independent error.",
+          "A slope is measured per input unit. The reading is measured in response units."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "What changes with a logit or log link?",
+    "intro": "Replace the continuous reading with a pass indicator. A linear predictor can take any real value. The logit link sets log[p/(1 − p)] equal to the linear predictor. Its inverse converts that predictor to a probability. A Poisson model with a log link instead uses the predictor as the log of a positive expected count at a fixed exposure.",
+    "worked": "With intercept zero and slope ln(2), moving x from 0 to 1 doubles the odds from 1 to 2. The pass probability rises from 1/2 to 2/3. With a log link, the same move doubles a mean count from 1 to 2. To inspect a slope prior, transform each draw to a probability at x = 1. Compare zero-centered normal priors with standard deviations 1 and 10. One standard deviation above zero implies probability 0.731 for the first prior and 0.99995 for the more diffuse prior.",
+    "formula": "η = βx     p = exp(η)/(1 + exp(η))     μ = exp(η)",
+    "terms": [
+      [
+        "η, β",
+        "The linear predictor goes from 0 to ln(2) as x increases by one. The illustrative slope is ln(2)."
+      ],
+      [
+        "p",
+        "The logit model gives probabilities 0.5 and about 0.667."
+      ],
+      [
+        "μ",
+        "The log link gives expected counts 1 and 2 at the same exposure."
+      ]
+    ],
+    "pitfall": "If all negative inputs fail and all positive inputs pass with no zero inputs, increasing a positive slope keeps improving the logistic likelihood. Under this separation even a weakly informative normal prior produces a proper posterior. Check how strongly its scale determines predictions.",
+    "refs": [
+      "S02",
+      "S04"
+    ],
+    "quiz": [
+      {
+        "q": "With zero intercept and slope ln(2), what probability does the logistic model give at x = 2?",
+        "choices": [
+          "0.80",
+          "0.667",
+          "1.00"
+        ],
+        "answer": 0,
+        "why": [
+          "The odds are exp(2 ln(2)) = 4. Convert to 4/(1 + 4).",
+          "This probability corresponds to x = 1.",
+          "Doubling the starting probability confuses probabilities with odds."
+        ]
+      },
+      {
+        "q": "Why inspect the probability scale under a diffuse slope prior?",
+        "choices": [
+          "A wide normal prior makes all probabilities equally likely.",
+          "A proper prior guarantees that the likelihood has a finite maximizer.",
+          "Even moderate inputs can imply probabilities near zero or one."
+        ],
+        "answer": 2,
+        "why": [
+          "A nonlinear transformation changes how probability mass is distributed.",
+          "Separation can leave the likelihood increasing without a finite maximum despite a proper posterior.",
+          "The inverse logit maps large positive and negative predictors close to the boundaries."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Should all sites have the same rate?",
+    "intro": "Six fictional sites report passes and trials. A has 2/2, B has 8/10, C has 15/25, D has 31/50, E has 3/10 and F has 6/8. Site A tops the list by observed fraction. One more inspection ending in failure would bring that fraction down to 2/3. A failure at D would move 31/50 only to 31/51.",
+    "worked": "Give each site an independent Beta(1, 1) prior. A’s two passes yield Beta(3, 1), with mean 3/4. At D the mean is 32/52. Under complete pooling a single shared probability gets one Beta(1, 1) prior. Adding 65 successes and 40 failures gives Beta(66, 41), so every site has mean 66/107 ≈ 0.617. A third model gives A a Beta(4, 4) prior centered at 0.5. Its mean after two passes is 6/10. With a fixed center and concentration, A still learns nothing from the other sites. The next step is to estimate both from all six sites.",
+    "formula": "E(pᵢ | yᵢ, nᵢ, q, κ) = (κq + yᵢ)/(κ + nᵢ)",
+    "terms": [
+      [
+        "pᵢ, yᵢ, nᵢ",
+        "Site i has an unknown pass probability. At A, yᵢ = 2 successes and nᵢ = 2 trials."
+      ],
+      [
+        "q, κ",
+        "The fixed population center q = 0.5 and concentration κ = 8 give prior shapes 4 and 4."
+      ],
+      [
+        "κ/(κ + nᵢ)",
+        "The population center gets weight 8/10 at A and just 8/58 at D."
+      ]
+    ],
+    "pitfall": "Choosing one shared rate erases real differences if sites have different processes. Separate fits preserve differences but leave small sites sensitive to chance. Show the denominators alongside every estimate.",
+    "refs": [
+      "S05"
+    ],
+    "quiz": [
+      {
+        "q": "Which posterior mean belongs to site E with 3/10 under its own Beta(1, 1) prior?",
+        "choices": [
+          "4/12",
+          "3/10",
+          "66/107"
+        ],
+        "answer": 0,
+        "why": [
+          "One prior shape adds to the three successes and both shapes add to the ten trials.",
+          "That is E’s raw observed fraction.",
+          "That estimate assumes every site shares a single probability."
+        ]
+      },
+      {
+        "q": "Which assumption makes all six fitted probabilities identical here?",
+        "choices": [
+          "Each site receives its own identical Beta prior.",
+          "There is a single common pass probability.",
+          "All sites use a common definition of passing."
+        ],
+        "answer": 1,
+        "why": [
+          "The separate site likelihoods differ and update those priors differently.",
+          "Under complete pooling each trial updates that same parameter.",
+          "A common definition supports comparison but still allows differences in underlying rates."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "How do sites inform one another?",
+    "intro": "Let the six sites teach us both the population center q and how closely site probabilities cluster around it. Given q and κ, draw each site probability independently from Beta(κq, κ(1 − q)). Use a discrete hyperprior with equal mass on the nine pairings of q = 0.25, 0.50, 0.75 and κ = 4, 12, 40. Large κ concentrates site rates near q. Small κ allows wider variation.",
+    "worked": "For each pair, multiply the six beta-binomial probabilities of the observed counts at their actual denominators. To keep small products from rounding to zero, add log probabilities for each pair, subtract the largest sum from every sum, exponentiate and divide by the total. The pair (0.50, 12) gets about 23.57% of the posterior mass. It gives A a conditional mean of (6 + 2)/(12 + 2) = 4/7. Averaging A’s nine conditional means with their updated weights gives 0.67217. The fixed choice (0.50, 8) gave 0.60 and lies outside this grid.",
+    "formula": "E(pₐ | data) = Σⱼ wⱼ (κⱼqⱼ + 2)/(κⱼ + 2)",
+    "terms": [
+      [
+        "pₐ",
+        "A’s pass probability has posterior mean 0.67217 after all six sites contribute."
+      ],
+      [
+        "qⱼ, κⱼ",
+        "Grid point j specifies a unitless mean and concentration. For (0.50, 12) the prior shapes are 6 and 6."
+      ],
+      [
+        "wⱼ",
+        "Each grid point starts at 1/9. The nine posterior weights sum to one."
+      ]
+    ],
+    "pitfall": "The grid limits the possible population distributions. Check wider or finer grids if the results depend on these choices. Keeping only the best pair would discard uncertainty about the population.",
+    "refs": [
+      "S05"
+    ],
+    "quiz": [
+      {
+        "q": "At q = 0.75 and κ = 4, what conditional mean does A have after two passes in two trials?",
+        "choices": [
+          "3/4",
+          "5/6",
+          "4/6"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the prior mean before observing A under this grid point.",
+          "The population prior is Beta(3, 1). Two passes give Beta(5, 1).",
+          "This would start at a center of 0.50 with concentration 4."
+        ]
+      },
+      {
+        "q": "How can site E’s outcomes change the estimate for A in the hierarchy?",
+        "choices": [
+          "E’s passes are entered as extra successes at A.",
+          "The largest site fixes a single population concentration for all sites.",
+          "They change the relative weights on population models used for A."
+        ],
+        "answer": 2,
+        "why": [
+          "A retains its own two successes and denominator of two at every grid point.",
+          "Every site contributes to the weights, which retain multiple concentrations.",
+          "The other sites teach us which population parameters are plausible."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Will the result transfer?",
+    "intro": "An inspector returns to A after observing its two passes. Another travels to a new site with two inspections planned. The first forecast can use what we know about A’s own rate. For the second, assume the new site is exchangeable with the training sites. Before seeing outcomes, exchanging site labels would leave our model for the underlying rates unchanged.",
+    "worked": "The next item at A has pass probability 0.67217 after all six sites. To test transfer, hide both of A’s outcomes and recompute the nine population weights using only B through F. The chance of a pass on the first inspection at that unseen site is 0.56548. The chance that both items pass is 0.35275. At each grid point the second pass becomes more likely after the first because both share a rate. Averaging those joint probabilities gives a log score of ln(0.35275) ≈ −1.042 for A’s actual count.",
+    "formula": "Pr(2 of 2 | B–F) = Σⱼ wⱼ qⱼ(κⱼqⱼ + 1)/(κⱼ + 1)",
+    "terms": [
+      [
+        "wⱼ",
+        "Weights use the five training sites. For q = 0.50 and κ = 12 the weight is about 0.30883."
+      ],
+      [
+        "qⱼ",
+        "First-pass probability at a new site. The weighted average is 0.56548."
+      ],
+      [
+        "κⱼ",
+        "Concentration is 4, 12 or 40. At (0.50, 12), a first pass gives 7/13 for the next pass."
+      ]
+    ],
+    "pitfall": "Holding out just one item leaves site information in training. For a new-site question hide the whole site. Investigate differences such as a stricter pass definition before trusting a transfer estimate.",
+    "refs": [
+      "S03",
+      "S05",
+      "S07"
+    ],
+    "quiz": [
+      {
+        "q": "At (q, κ) = (0.50, 12), what is the chance of two passes at a new site?",
+        "choices": [
+          "1/4",
+          "7/13",
+          "7/26"
+        ],
+        "answer": 2,
+        "why": [
+          "Squaring 1/2 ignores both inspections sharing an uncertain site rate.",
+          "This conditions on already seeing the first pass.",
+          "Multiply the first chance of 1/2 by the updated chance of 7/13."
+        ]
+      },
+      {
+        "q": "With A held out, its recorded count is corrected to 1/2. What should change?",
+        "choices": [
+          "The score for A’s observed count, with training weights unchanged",
+          "The weights fitted to B through F",
+          "The forecast distribution for two trials before observing A"
+        ],
+        "answer": 0,
+        "why": [
+          "The fitted population uses only B through F. A different held-out outcome changes what gets scored.",
+          "If A’s outcome changes training weights, information from the test site has leaked in.",
+          "The number of planned trials and all training data are unchanged."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Can the model reproduce the observations?",
+    "intro": "A machine produced 111111000000. Its pass fraction of one half matches the Beta(2, 2) prior mean. But if inspections were independent given a stable pass chance, would it often produce such long runs? Choose a discrepancy before calculating a tail area. Count adjacent switches and use the lower tail to look for clustering. There are eleven adjacent pairs in twelve positions.",
+    "worked": "The observed string switches once. A Beta(2, 2) prior and six passes give a Beta(8, 8) posterior. For each replication draw a single probability from that posterior, then generate twelve independent results at that probability. Count switches in the complete sequence. Exact enumeration gives two constant strings and 22 strings that switch once. Adding their posterior predictive probabilities among all 4,096 possible strings gives about 0.016699.",
+    "formula": "Pr(Srep ≤ 1 | data) = Σ Pr(sequence | data) over S ≤ 1",
+    "terms": [
+      [
+        "Srep",
+        "The switch count in a twelve-item replication ranges from 0 to 11."
+      ],
+      [
+        "Σ",
+        "Sum only over the 24 sequences with zero or one switch."
+      ],
+      [
+        "Pr(sequence | data)",
+        "For k passes, average the product of k factors p and 12 − k factors (1 − p) over Beta(8, 8). A constant string has k = 0 or 12."
+      ]
+    ],
+    "pitfall": "The strings have different predictive weights. Dividing 24 by 4,096 would fix p at 0.5. Drawing a new independent p for every item would also remove the shared-rate uncertainty. Inspect timestamps and batch changes.",
+    "refs": [
+      "S02",
+      "S06"
+    ],
+    "quiz": [
+      {
+        "q": "How many twelve-item strings switch exactly once?",
+        "choices": [
+          "22",
+          "11",
+          "24"
+        ],
+        "answer": 0,
+        "why": [
+          "Choose any of eleven gaps, then choose the starting symbol in two ways.",
+          "This counts only one starting symbol.",
+          "That also includes the two constant strings."
+        ]
+      },
+      {
+        "q": "How should the predictive tail area 0.016699 be read?",
+        "choices": [
+          "The model has a 1.67% probability of being true.",
+          "There is a 1.67% chance that the next individual item will pass.",
+          "Few replications under this fitted model switch at most once."
+        ],
+        "answer": 2,
+        "why": [
+          "A predictive tail conditions on the model. It does not assign probabilities to competing models.",
+          "That probability concerns one item. The tail event concerns a twelve-item pattern.",
+          "The check asks how the observed pattern compares with replicated patterns."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "What can a sufficient statistic hide?",
+    "intro": "Now compare 111111000000 with 101010101010. Both strings contain six passes and six failures. Under the common-rate Bernoulli model the likelihood for either exact order is p⁶(1 − p)⁶. A Beta(2, 2) prior therefore gives the same Beta(8, 8) posterior for p. For estimating p under this model the total is sufficient. For investigating dependence, order carries important evidence.",
+    "worked": "The first string switches once. The second switches eleven times. Hold the total fixed at six passes. The 924 ways to select six positions out of twelve now have equal probability. Just two strings have one switch and just two alternate completely. Each corresponding conditional tail has probability 2/924 ≈ 0.002165. If the total can vary instead, the fitted model gives about 0.016699 for at most one switch and 0.000367 for eleven switches.",
+    "formula": "Pr(S ≤ 1 | K = 6) = 2 / C(12, 6)",
+    "terms": [
+      [
+        "S",
+        "The switch count is 1 for the clustered sequence and 11 for the alternating one."
+      ],
+      [
+        "K",
+        "Both sequences have K = 6 passes among twelve items."
+      ],
+      [
+        "C(12, 6)",
+        "The number of possible placements of six passes is 924. Only the two block orders reach this lower tail."
+      ]
+    ],
+    "pitfall": "Distinguish a check conditional on the total from one that redraws the total. A process change may create a block. Alternating operators could create a repeating pattern. Neither mechanism can be diagnosed from the total alone.",
+    "refs": [
+      "S02",
+      "S06"
+    ],
+    "quiz": [
+      {
+        "q": "Given exactly six passes, how many orders attain the maximum of eleven switches?",
+        "choices": [
+          "11",
+          "924",
+          "2"
+        ],
+        "answer": 2,
+        "why": [
+          "There are eleven adjacent gaps, all of which must switch.",
+          "That counts every possible six-pass order, most of which repeat adjacent symbols.",
+          "An alternating string can start with a pass or a failure. Each first symbol fixes the rest."
+        ]
+      },
+      {
+        "q": "What conclusion follows from the matching Beta(8, 8) posteriors?",
+        "choices": [
+          "Both sequences show that independence holds.",
+          "Both sequences give the same information about p within this model.",
+          "The conditional tail must equal the unconditional predictive tail."
+        ],
+        "answer": 1,
+        "why": [
+          "An assumed likelihood can give an answer even when the ordering challenges its assumptions.",
+          "The independent common-rate likelihood uses counts to update p, while a sequence check can still reveal dependence.",
+          "Fixing the total changes which replications are eligible and their probabilities."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Does good fit guarantee good prediction?",
+    "intro": "A posterior predictive check asks whether the fitted model can reproduce a chosen feature. To test forecasts at unseen sites, give each model a harder task. Remove one complete site, learn from the remaining five, then score the probability of that site’s observed count at its known denominator. Do this six times and add the natural log scores. Higher is better.",
+    "worked": "With E held out, the nine-point hierarchy assigns probability 0.02794 to its three passes in ten trials. Complete pooling gives 0.02557. The separate forecast gives 1/11 = 0.09091. For E it beats both, with the hierarchy second. Across all six held-out sites, complete pooling scores −12.741 and the hierarchy −15.062. Giving each unseen site an independent Beta(1, 1) prior scores −15.282. These totals describe six predictions. They offer limited evidence for choosing a model in another setting.",
+    "formula": "Score = Σᵢ ln Pr(yᵢ | nᵢ, all sites except i)",
+    "terms": [
+      [
+        "i",
+        "The omitted unit is a whole site, A through F."
+      ],
+      [
+        "yᵢ, nᵢ",
+        "Site E has three passes in ten trials. Only its denominator enters the forecast."
+      ],
+      [
+        "ln",
+        "The natural logarithm turns E’s probability of 0.02794 into a score near −3.578 for the hierarchy."
+      ]
+    ],
+    "pitfall": "Pareto-smoothed importance sampling can approximate leave-one-out forecasts by reweighting draws from a single full fit. A large Pareto k warns of unstable weights. Refit directly when unreliable. Omitting one row still answers a different question from omitting a site.",
+    "refs": [
+      "S02",
+      "S03",
+      "S06",
+      "S07"
+    ],
+    "quiz": [
+      {
+        "q": "Which approach has the highest sum of held-out site log scores here?",
+        "choices": [
+          "The hierarchy at −15.062",
+          "Complete pooling at −12.741",
+          "Independent priors at −15.282"
+        ],
+        "answer": 1,
+        "why": [
+          "It gives a higher score for E than complete pooling, but trails it across all six sites.",
+          "This is the least negative total on the log probability scale.",
+          "This is the lowest total. We are maximizing log probability."
+        ]
+      },
+      {
+        "q": "A site has an unreliable importance-sampling diagnostic. What directly tests prediction for that unseen site?",
+        "choices": [
+          "Remove the whole site, refit, then score its count.",
+          "Refit after dropping one row from that site.",
+          "Generate more replicates from the fit that included the site."
+        ],
+        "answer": 0,
+        "why": [
+          "Direct refitting avoids the unstable weights and keeps the prediction target intact.",
+          "Other rows would reveal information about that site’s own rate.",
+          "Replications can check fit, but the site still helped train the model."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Why simulate a posterior we can solve?",
+    "intro": "Three passes in five inspections and a Beta(2, 2) prior give a Beta(5, 4) posterior. Its exact mean 5/9 and probability 163/256 above one half provide benchmarks. A numerical grid replaces the integral with a weighted sum. Independent Beta draws replace it with a random average. Markov chain Monte Carlo (MCMC) uses dependent draws and can work when an independent sampler is unavailable.",
+    "worked": "Divide the unit interval into 200 equal cells. Weight each midpoint p by p⁴(1 − p)³ and normalize. The weighted mean is 0.555555555 to nine decimals. In the saved run, 4,096 independent draws averaged 0.55447. Four random-walk Metropolis chains with proposal standard deviation 0.30 averaged 0.55889 after warmup. A proposal from 0.50 to 0.25 has relative density (0.25/0.50)⁴ × (0.75/0.50)³ = 27/128. Accept it with that probability.",
+    "formula": "g(p) = p⁴(1 − p)³     α = min(1, g(q)/g(p))",
+    "terms": [
+      [
+        "p, q",
+        "The current probability p is 0.50. A symmetric proposal suggests q = 0.25."
+      ],
+      [
+        "g",
+        "The target density up to a constant. Set it to zero outside the open unit interval."
+      ],
+      [
+        "α",
+        "The acceptance chance is about 0.211. A rejected move records the current state again."
+      ]
+    ],
+    "pitfall": "Clipping a proposal to a boundary changes the transition rule. Reject outside proposals and retain repeated states. Refining the grid checks numerical approximation. Repeating simulations checks random error.",
+    "refs": [
+      "S06",
+      "S08"
+    ],
+    "quiz": [
+      {
+        "q": "With symmetric proposals, what is the acceptance chance for the reverse move from 0.25 to 0.50?",
+        "choices": [
+          "27/128",
+          "0.50",
+          "1"
+        ],
+        "answer": 2,
+        "why": [
+          "This is the ratio for the original downward move.",
+          "The new parameter value alone does not determine acceptance.",
+          "The density ratio is 128/27. A move to higher density is always accepted here."
+        ]
+      },
+      {
+        "q": "Why start with a target whose exact answers are known?",
+        "choices": [
+          "A correct Markov chain must return exactly 5/9 in a finite run.",
+          "It allows direct checks of approximations and sampler behavior.",
+          "It proves that an algorithm will sample every future model correctly."
+        ],
+        "answer": 1,
+        "why": [
+          "Even draws from the exact distribution have Monte Carlo variation.",
+          "Disagreement with an analytic benchmark can reveal an algorithmic error or inadequate exploration.",
+          "A simple target tests only the conditions represented by this example."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "What makes a chain misleading?",
+    "intro": "With proposal standard deviation 0.001, each chain accepts over 98% of moves. Yet its pooled mean of 0.541 hides four chain means near 0.127, 0.413, 0.704 and 0.922. Their traces stay near separate starting regions. Their ranks concentrate in different parts of the pooled sample. Tiny moves lead to poor mixing and strong autocorrelation. Successive draws add little new information.",
+    "worked": "Each Metropolis run starts four chains at 0.15, 0.40, 0.70 and 0.95. Discard 256 warmup steps per chain and retain 1,024 each. Split each chain in half, transform pooled ranks to normal scores and compare variation between and within the resulting half-chains. Repeat on distances from the pooled median to detect scale differences. For tiny steps the larger R-hat is 3.460. With proposal scale 0.30 it is 1.00027, with bulk and tail effective sample sizes near 928 and 1,024.",
+    "formula": "R-hat = max(rank split, folded split)     MCSE ≈ s/√ESSmean",
+    "terms": [
+      [
+        "R-hat",
+        "The tiny-step rank statistic is 3.460 and its folded value is 2.579. Investigate values at or above 1.01."
+      ],
+      [
+        "s, ESSmean",
+        "For larger steps the draw standard deviation is 0.158 and effective size for the mean is about 934 draws."
+      ],
+      [
+        "MCSE",
+        "Monte Carlo standard error of that mean is about 0.00517 in probability units."
+      ]
+    ],
+    "pitfall": "Withhold the tiny-step result. Bulk effective size uses ranked draws. Tail effective size takes the smaller estimate for the 5th and 95th percentiles. Constant chains and undefined diagnostics cannot clear a fit. Good R-hat alone cannot certify convergence.",
+    "refs": [
+      "S06",
+      "S08"
+    ],
+    "quiz": [
+      {
+        "q": "For s = 0.158 and effective size for the mean of 934, what is the approximate Monte Carlo standard error?",
+        "choices": [
+          "0.158",
+          "0.00517",
+          "0.00247"
+        ],
+        "answer": 1,
+        "why": [
+          "This is the spread of parameter draws, before calculating error in their average.",
+          "Divide 0.158 by the square root of 934.",
+          "This counts all 4,096 dependent draws as independent."
+        ]
+      },
+      {
+        "q": "What warrants withholding the tiny-step estimate?",
+        "choices": [
+          "The chains occupy different regions and R-hat is far above 1.01.",
+          "High acceptance guarantees the chains have explored the target.",
+          "There are fewer than 4,096 participants."
+        ],
+        "answer": 0,
+        "why": [
+          "Their average hides strong disagreement and inadequate movement across the target.",
+          "Nearly every very short move can be accepted while each chain stays local.",
+          "The 4,096 values are retained simulations. The original data contain five inspections."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "What can diagnostics miss?",
+    "intro": "Several chains can miss the same region. In Betancourt’s Eight Schools example, small between-school variation confines school effects to a narrow part of the posterior. Hamiltonian Monte Carlo follows numerical trajectories. Divergences warn that the calculation may fail to resolve such regions. Sampling standardized offsets, multiplying by the group spread and adding the population mean can ease this problem. This non-centered form preserves the model. The random-walk sampler in our lab has no Hamiltonian trajectories.",
+    "worked": "Test the Beta update separately by simulation-based calibration. Draw a true p from Beta(2, 2), generate five outcomes and take 99 independent draws from the fitted posterior. Count draws below the truth. With matched simulation and inference, ranks 0 through 99 are equally likely across replicated datasets. In the saved 2,000 simulations, 211 correct ranks fell below 10. Omitting failures gave 704 such ranks. For 3/5 that bug fits Beta(5, 2) in place of Beta(5, 4), shifting p upward.",
+    "formula": "Expected ranks below 10 = N × 10/(M + 1)",
+    "terms": [
+      [
+        "N",
+        "The exercise generated 2,000 datasets from the specified prior and observation model."
+      ],
+      [
+        "M",
+        "There are 99 posterior draws per dataset, so 100 possible ranks."
+      ],
+      [
+        "10/(M + 1)",
+        "Ten of 100 ranks are below 10. We expect 200 datasets in that bin under calibration."
+      ]
+    ],
+    "pitfall": "Correlated posterior draws can distort rank counts. Check simulation independence and use multiple quantities. Uniform ranks alone cannot establish that the model describes a particular observed dataset. Examine predictive checks as well.",
+    "refs": [
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "quiz": [
+      {
+        "q": "With 99 independent continuous posterior draws, what is the expected mean rank under calibration?",
+        "choices": [
+          "49.5",
+          "50.5",
+          "24.738"
+        ],
+        "answer": 0,
+        "why": [
+          "The 100 equally likely integer ranks run from zero through 99, with midpoint 49.5.",
+          "That is the midpoint if ranks start at one and end at 100.",
+          "This was the mean rank in the deliberately faulty run."
+        ]
+      },
+      {
+        "q": "What can excess low ranks indicate in this exercise?",
+        "choices": [
+          "The observed inspection sequence must have too many switches.",
+          "The Metropolis chains produced Hamiltonian divergences.",
+          "Many posterior draws exceed the truth because failures were omitted."
+        ],
+        "answer": 2,
+        "why": [
+          "Ranks are computed across generated datasets. Order in one observed string is a separate issue.",
+          "The calibration draws here are independent. Hamiltonian divergences concern another sampler.",
+          "Leaving out failures tilts the posterior toward higher rates, so fewer draws lie below the generating rate."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "When is historical information relevant?",
+    "intro": "Two fictional studies use the word success. The historical study records 14 successes among 20 people and the current study records three among ten. Before combining them, specify what counts as success, when the clock starts, the assessment window, who was eligible and where care took place. A broader definition or a later assessment could change the chance of recording success even for otherwise similar people.",
+    "worked": "The observed fractions are 0.70 and 0.30, a gap of 40 percentage points. This alone cannot distinguish random variation from a population change. Start the current analysis with Beta(1, 1). Three successes and seven failures give Beta(4, 8), with mean 1/3. If all 30 outcomes were comparable observations of one probability, 17 successes and 13 failures would give Beta(18, 14), with mean 0.5625. The difference between these analyses shows how much the comparability judgment matters.",
+    "formula": "Current = (1 + y)/(2 + n)     Pooled = (1 + y + h)/(2 + n + m)",
+    "terms": [
+      [
+        "y, n",
+        "The current count y is 3 among n = 10 participants."
+      ],
+      [
+        "h, m",
+        "The historical count h is 14 among m = 20 other participants."
+      ],
+      [
+        "1, 2",
+        "The initial Beta(1, 1) prior supplies first shape 1 and total concentration 2. Both expressions estimate a probability."
+      ]
+    ],
+    "pitfall": "Similar percentages would still leave the design question open. Inspect eligibility, measurement and missing outcomes first. Report a current-only analysis even when the study histories appear comparable.",
+    "refs": [
+      "S02",
+      "S11",
+      "S12"
+    ],
+    "quiz": [
+      {
+        "q": "What would the current posterior be if all historical information were excluded?",
+        "choices": [
+          "Beta(15, 7)",
+          "Beta(4, 8)",
+          "Beta(18, 14)"
+        ],
+        "answer": 1,
+        "why": [
+          "These shapes use only the historical results and the initial prior.",
+          "Add the current three successes and seven failures to the two initial shapes of one.",
+          "These shapes assume all thirty observations inform the same rate."
+        ]
+      },
+      {
+        "q": "Which discovery directly weakens a claim of comparable success probabilities?",
+        "choices": [
+          "The historical study enrolled twice as many people.",
+          "The reports express their rates as percentages and fractions.",
+          "Only the historical study counts partial recoveries as successes."
+        ],
+        "answer": 2,
+        "why": [
+          "Different denominators change precision. They alone do not establish a population difference.",
+          "Those forms can be converted to the same scale without changing any outcome.",
+          "The two outcome definitions can give different flags to the same participant."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "How much information did we borrow?",
+    "intro": "A fixed power prior discounts each historical contribution to the log likelihood by the same factor δ. With a Beta(1, 1) baseline, raising the historical likelihood p¹⁴(1 − p)⁶ to power δ adds 14δ and 6δ to the two shapes. The ten current observations always enter at full weight. Here we measure borrowed information by the increase in Beta concentration over the baseline.",
+    "worked": "At δ = 0.5, history contributes seven success units and three failure units. Combining these with the baseline and the current 3/10 gives Beta(11, 11) and mean 0.5. A different model starts with equal prior weights on a historical Beta(15, 7) and a weak Beta(1, 1). The probabilities of exactly three current successes are 0.02631 and 0.09091. The historical component’s updated weight is 0.02631/(0.02631 + 0.09091) ≈ 0.22445.",
+    "formula": "p | data, δ ∼ Beta(4 + 14δ, 8 + 6δ)",
+    "terms": [
+      [
+        "p",
+        "The current success chance averages 0.5 with half power."
+      ],
+      [
+        "δ",
+        "The fixed historical power is 0.5. Zero discards history and one retains its full likelihood."
+      ],
+      [
+        "20δ",
+        "The borrowed concentration is 10 units. The initial prior adds two more and the current study contributes ten observations."
+      ]
+    ],
+    "pitfall": "A 50% initial mixture weight is a probability assigned to one of two components. Half power scales one likelihood. They give different posteriors. Specify your information convention because there is no single effective sample size for all priors.",
+    "refs": [
+      "S11",
+      "S12"
+    ],
+    "quiz": [
+      {
+        "q": "Under power δ = 0.25, how much concentration does the historical likelihood add?",
+        "choices": [
+          "7 units",
+          "10 units",
+          "5 units"
+        ],
+        "answer": 2,
+        "why": [
+          "This includes the two units in the initial Beta prior along with the five borrowed units.",
+          "Ten is the current sample size or the borrowed amount at half power.",
+          "The starting historical sample has 20 outcomes and each has weight one quarter."
+        ]
+      },
+      {
+        "q": "Why does the historical mixture weight fall from 0.5 to about 0.22445?",
+        "choices": [
+          "The historical component assigned less probability to the observed count.",
+          "The fixed power δ automatically equals the new mixture weight.",
+          "The analyst removed current participants whose outcomes conflicted."
+        ],
+        "answer": 0,
+        "why": [
+          "Updating component weights uses each component’s predictive probability for the current data.",
+          "A fixed exponent and a posterior component probability belong to different models.",
+          "All three successes and seven failures contribute under both mixture components."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "What if the populations differ?",
+    "intro": "A robust mixture gives the current data a way to shift weight toward a less informative component. It still relies on judgments about which populations can reasonably be linked. To see what that choice does, compare the same historical 14/20 with two possible current results, 3/10 and 7/10. Keep the baseline prior and the initial mixture weights fixed.",
+    "worked": "With 3/10, the updated components are Beta(18, 14) and Beta(4, 8). Weight their means 0.5625 and 1/3 by about 0.22445 and 0.77555. The mixture mean is 0.38477. The current-only, half-power and full-power means are 0.33333, 0.50000 and 0.56250. With 7/10, the historical component predicts the count with probability 0.22023 compared with 0.09091 under the weak prior. Its weight rises to 0.70782. The mixture mean becomes 0.68141, close to the current-only 8/12.",
+    "formula": "E(p | data) = w mₕ + (1 − w) m₀",
+    "terms": [
+      [
+        "w",
+        "The historical component’s updated weight is 0.22445 for three current successes."
+      ],
+      [
+        "mₕ",
+        "Its updated mean is 18/32 = 0.5625, a probability."
+      ],
+      [
+        "m₀",
+        "The weak component’s updated mean is 4/12 = 1/3. The full mixture mean is 0.38477."
+      ]
+    ],
+    "pitfall": "The mixture can still borrow under conflict. Compare the result with a prespecified analysis that excludes history. Record which conclusions depend on borrowing and keep the ten current participants visible.",
+    "refs": [
+      "S02",
+      "S11",
+      "S12"
+    ],
+    "quiz": [
+      {
+        "q": "For 7/10 current successes, what is the mean of the updated historical component alone?",
+        "choices": [
+          "22/32",
+          "0.70782",
+          "0.68141"
+        ],
+        "answer": 0,
+        "why": [
+          "The prior Beta(15, 7) gains seven successes and three failures to become Beta(22, 10).",
+          "This is the updated weight assigned to the component.",
+          "This averages the two updated component means."
+        ]
+      },
+      {
+        "q": "What is the most informative report when 3/10 conflicts with 14/20?",
+        "choices": [
+          "Report only the mixture result because it eliminates conflict.",
+          "Show the current-only estimate alongside borrowing alternatives.",
+          "Choose the discount producing the largest current mean."
+        ],
+        "answer": 1,
+        "why": [
+          "The historical component still has positive weight, and comparability remains an assumption.",
+          "The size and direction of changes reveal dependence on the relevance assumptions.",
+          "Selecting a model by its favorable result hides the effect of the borrowing choice."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "What makes a trial decision rule complete?",
+    "intro": "Start a separate fictional one-arm study. Each participant has one pass or failure at a fixed assessment. Assume independent results with a common pass probability p, complete ascertainment and a Beta(1, 1) prior. Take p ≤ 0.50 as the null and 0.70 as a planning alternative. Record the schedule and possible actions before observing any outcomes.",
+    "worked": "The final-only rule declares success after 20 outcomes if the posterior chance that p exceeds 0.50 reaches 0.95. Otherwise it closes without declaring success. A second design also checks at ten. Seven passes in ten give Beta(8, 4) with tail 0.88672, so that design continues. Eight give Beta(9, 3) with tail 0.96729 and stop the study for success. At the final look 13 passes give 0.90538 and 14 give 0.96082. There is no early stop for poor results.",
+    "formula": "Stop for success if Pr(p > 0.50 | y, n) ≥ 0.95",
+    "terms": [
+      [
+        "p",
+        "The unknown pass probability has posterior Beta(1 + y, 1 + n − y)."
+      ],
+      [
+        "y, n",
+        "The first passing counts are y = 8 at n = 10 and y = 14 at n = 20."
+      ],
+      [
+        "0.95",
+        "This is the chosen decision threshold. The design compares the unrounded posterior probability to it."
+      ]
+    ],
+    "pitfall": "A threshold alone leaves the design incomplete. Specify how pending or missing outcomes would be handled before using a rule in another setting. The cutoff here is a teaching choice with no clinical authority.",
+    "refs": [
+      "S12"
+    ],
+    "quiz": [
+      {
+        "q": "At the early look, 7 of 10 participants pass. What does the rule require?",
+        "choices": [
+          "Stop because 70% exceeds the null rate.",
+          "End the study without a success declaration.",
+          "Continue to the final look at 20."
+        ],
+        "answer": 2,
+        "why": [
+          "The observed fraction clears 0.50, yet the posterior tail remains below the required 0.95.",
+          "That action applies at the final look if the threshold has not been reached.",
+          "The posterior tail is about 0.887, below 0.95. The rule has no early futility stop."
+        ]
+      },
+      {
+        "q": "What role does p = 0.70 play in this design?",
+        "choices": [
+          "It is a fixed planning alternative for evaluating power.",
+          "It is the prior mean for the one-arm study.",
+          "It is the posterior probability required for early success."
+        ],
+        "answer": 0,
+        "why": [
+          "We can repeat the whole rule with data generated at 0.70 to evaluate its sensitivity to that alternative.",
+          "The uniform Beta(1, 1) prior has mean 0.50.",
+          "The decision threshold is 0.95 at each scheduled look."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "How often does the procedure cross the threshold?",
+    "intro": "Imagine one study finishes with 14 passes among 20 participants. A uniform prior gives Beta(15, 7) and a posterior chance of 0.960823 that p exceeds 0.5. Now imagine the study has yet to begin and the true pass probability is fixed at 0.5. The changing quantity is the count the study will observe. How often will that count trigger a declaration?",
+    "worked": "Under the final-only rule, every count from 14 through 20 succeeds. At p = 0.5 there are 60,460 qualifying binary sequences out of 1,048,576 equally likely ones. The false-positive probability at that null boundary is 0.057659. At p = 0.70, weighting those same sequences by their new probabilities gives power 0.608010. For this count rule the crossing probability rises as p increases, so p = 0.5 gives the largest false-positive rate in the null set.",
+    "formula": "Pr(declare | p) = Σ Pr(Y = k | p) for k = 14 to 20",
+    "terms": [
+      [
+        "Y",
+        "The random count follows a binomial distribution with 20 trials at true rate p."
+      ],
+      [
+        "k",
+        "The sum runs over k = 14 through 20 inclusive. The example observed 14."
+      ],
+      [
+        "p",
+        "The fixed rates 0.50 and 0.70 yield declaration probabilities about 5.77% and 60.80%."
+      ]
+    ],
+    "pitfall": "The remaining 3.92% posterior probability concerns p at or below 0.5 after 14 passes. A false-positive rate averages actions over possible samples at a specified null rate. Recalculate it when the prior, threshold or schedule changes.",
+    "refs": [
+      "S12"
+    ],
+    "quiz": [
+      {
+        "q": "Across 1,000 repetitions at the null boundary with one final look, how many success declarations are expected?",
+        "choices": [
+          "About 58",
+          "About 39",
+          "About 608"
+        ],
+        "answer": 0,
+        "why": [
+          "Multiply 1,000 by the exact crossing probability 0.057659.",
+          "This uses the posterior probability at or below 0.5 after exactly 14 passes.",
+          "That is the expected count at the planning alternative 0.70."
+        ]
+      },
+      {
+        "q": "Which statement refers to an observed sample?",
+        "choices": [
+          "At a true rate of 0.5, the procedure declares success about 5.77% of the time.",
+          "After 14/20, the posterior probability above 0.5 is about 96.08%.",
+          "At a true rate of 0.7, power is about 60.80%."
+        ],
+        "answer": 1,
+        "why": [
+          "This averages over possible studies generated at the null boundary.",
+          "The probability conditions on a particular result and the prior.",
+          "This is another repeated-study quantity at a different fixed rate."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "What does another look cost?",
+    "intro": "Add an early opportunity for success at 8/10. An early winner never reaches the final look. Write a path as two independent ten-person counts at a fixed p. For an early count below eight, the second count must bring the combined total to at least fourteen. This partitions successful paths into two disjoint sets.",
+    "worked": "At p = 0.50 there are 45 first blocks with eight passes, ten with nine and one with ten. The chance of early success is 56/1,024 = 0.0546875. Summing the remaining qualifying paths adds 0.034201. The total false-positive probability rises from 0.057659 for a single look to 0.088888, while mean enrollment falls from 20 to 19.453125. At p = 0.70 the two-look power is 0.649125 compared with 0.608010 at a single look. Average enrollment falls to 16.172172 because early success is more common.",
+    "formula": "Pr(declare) = Pr(X ≥ 8) + Pr(X ≤ 7, X + Z ≥ 14)",
+    "terms": [
+      [
+        "X, Z",
+        "Each potential block has ten binary outcomes. At the null boundary, each count follows Binomial(10, 0.5)."
+      ],
+      [
+        "X ≥ 8",
+        "An early success saves ten observations. Its chance is 0.0546875 at the null boundary."
+      ],
+      [
+        "E(N)",
+        "Expected enrollment is 20 − 10 Pr(X ≥ 8), using the probability of stopping early at the chosen true rate."
+      ]
+    ],
+    "pitfall": "Adding the early crossing probability to the unrestricted final probability counts some paths twice. Compare power at a common false-positive target before favoring one design. A new threshold changes the integer boundaries and needs a fresh calculation.",
+    "refs": [
+      "S12"
+    ],
+    "quiz": [
+      {
+        "q": "A simulated path has eight passes in the first block and seven in a potential second block. How is it counted?",
+        "choices": [
+          "One success at twenty participants",
+          "One success at ten participants",
+          "Two successes, one at each look"
+        ],
+        "answer": 1,
+        "why": [
+          "That would describe the final-only design, which ignores early stopping.",
+          "Eight passes cross early. The second block is never recruited on this path.",
+          "Each repetition has just one decision at its first crossing."
+        ]
+      },
+      {
+        "q": "What trade-off appears when adding the early look at the same 0.95 cutoff?",
+        "choices": [
+          "Power rises while the null crossing rate stays fixed.",
+          "Expected enrollment rises because the study has two looks.",
+          "Higher power and fewer expected observations, with more false alarms"
+        ],
+        "answer": 2,
+        "why": [
+          "The null probability rises from about 5.77% to 8.89%.",
+          "The extra opportunity can end a study at ten. The maximum remains twenty.",
+          "The chance of declaring success rises under both the null and the planning alternative."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Who contributes to the fictional AML result?",
+    "intro": "LUMEN-301 is a fictional two-arm study of acute myeloid leukemia (AML). Begin with the participant table ADSL. Select ITTFL = Y and keep the planned arm TRT01P. In the response table ADRS, select one ANL01FL = Y row per participant and endpoint, matching STUDYID and USUBJID. Read the Y or N value in AVALC. The course has already applied its inclusive day-60 rule to these records.",
+    "worked": "Broad response (RESP) includes complete remission (CR), CR with partial hematologic recovery (CRh) and CR with incomplete hematologic recovery (CRi). The strict endpoint counts only CR. Participant 011 has CRh on day 56 and reaches CR on day 84, so RESP is Y and CR is N. Broad successes total 45/60 experimental and 40/60 control. Strict successes total 39/60 and 36/60. The ten broad-only successes consist of six experimental and four control participants.",
+    "formula": "Broad only = RESP count − CR count",
+    "terms": [
+      [
+        "RESP",
+        "The broad endpoint includes 85 successes among the 120 randomized fictional participants."
+      ],
+      [
+        "CR",
+        "All 75 strict successes are included in the broad endpoint."
+      ],
+      [
+        "Broad only",
+        "The difference is 85 − 75 = 10 people, each counted once for the chosen endpoint."
+      ]
+    ],
+    "pitfall": "Repeated assessments can give one person extra weight. Check for duplicate or missing selected flags and resolve them against the derivation before analysis. The two endpoints overlap, so their counts cannot be added as if they came from different people.",
+    "refs": [
+      "S12",
+      "S13"
+    ],
+    "quiz": [
+      {
+        "q": "How many control participants have broad remission without strict CR by day 60?",
+        "choices": [
+          "6",
+          "4",
+          "10"
+        ],
+        "answer": 1,
+        "why": [
+          "Six is the corresponding number in the experimental arm.",
+          "Subtract the 36 strict control successes from the 40 broad control successes.",
+          "Ten combines broad-only successes across both arms."
+        ]
+      },
+      {
+        "q": "A participant received a different treatment from the one assigned. Where does that person enter this analysis?",
+        "choices": [
+          "The planned randomized arm recorded in TRT01P",
+          "The treatment actually received",
+          "Neither arm, because the assignment changed"
+        ],
+        "answer": 0,
+        "why": [
+          "The estimand compares planned assignments and retains randomized participants.",
+          "Grouping by actual treatment would answer a different question and could change comparability.",
+          "Excluding the participant would remove someone from the defined randomized population."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Which difference matters?",
+    "intro": "In each fictional endpoint analysis give the two arm probabilities independent Beta(1, 1) priors and use binomial counts. Define Δ as the experimental probability minus the control probability. A positive value favors the experimental arm on this outcome. Compare two prespecified teaching margins, zero and five percentage points.",
+    "worked": "Broad response yields Beta(46, 16) and Beta(41, 21). The posterior mean difference is 46/62 − 41/62 = 5/62, or 8.06 percentage points. For each possible experimental rate t, the control rate must be below t − d to clear margin d. Averaging that control probability over the experimental density gives 0.83951 above zero and 0.64788 above five points. For strict CR the two means differ by 3/62, or 4.84 points. The corresponding tail probabilities fall to 0.71228 and 0.49360.",
+    "formula": "Pr(Δ > d) = ∫ fᴱ(t) Fᶜ(t − d) dt   from d to 1",
+    "terms": [
+      [
+        "d",
+        "A nonnegative margin on the probability scale. Five percentage points means d = 0.05."
+      ],
+      [
+        "fᴱ, Fᶜ",
+        "For RESP use the Beta(46, 16) experimental density and the Beta(41, 21) control cumulative probability."
+      ],
+      [
+        "Δ",
+        "The central 90% interval is −5.34 to 21.38 points for RESP and −9.41 to 19.01 for strict CR."
+      ]
+    ],
+    "pitfall": "To simulate the difference, draw from both arm posteriors for each pair, subtract control from experimental and take quantiles of those differences. Subtracting two separately reported interval endpoints ignores the distribution of the difference.",
+    "refs": [
+      "S12",
+      "S13"
+    ],
+    "quiz": [
+      {
+        "q": "What is the posterior mean broad response difference in percentage points?",
+        "choices": [
+          "About 8.06",
+          "About 8.33",
+          "About 64.79"
+        ],
+        "answer": 0,
+        "why": [
+          "With the same prior in each arm, the difference of means is 5/62. Multiply by 100.",
+          "This is the observed fraction difference 5/60 before the prior update.",
+          "This confuses the probability of exceeding five points with the size of the difference."
+        ]
+      },
+      {
+        "q": "Which statement describes the strict CR comparison?",
+        "choices": [
+          "The mean difference is the probability of exceeding five points.",
+          "The strict endpoint provides an independent replication of RESP.",
+          "A positive difference is more probable than one above five points."
+        ],
+        "answer": 2,
+        "why": [
+          "The mean is 4.84 percentage points. The tail is a separate probability.",
+          "The same participants contribute to both endpoints and strict successes count in both.",
+          "The corresponding posterior probabilities are about 0.712 and 0.494."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Can someone else defend this conclusion?",
+    "intro": "An audit should let a second analyst reconstruct the claim. For synthetic LUMEN-301, record the randomized arms, day-60 definition, selected flags, denominators, independent binomial sampling and independent uniform priors. Report the broad response difference as a marginal probability contrast. The parallel regression’s age-adjusted odds ratio of 1.427 compares odds at the same age and answers a different question.",
+    "worked": "For 45/60 versus 40/60 broad responses, the posterior mean difference is 8.06 points with a 90% interval from −5.34 to 21.38. Numerical integration gives 0.64788 above five points. Using Beta(2, 2) in both arms gives 0.63751. Under the original fit the 5th to 95th beta-binomial count percentiles for another 60 per arm are 36 to 52 and 31 to 48. The observed totals lie inside these ranges. This check reuses the observations and says little about transfer. A second analyst can verify the integral with paired posterior draws.",
+    "formula": "Pr(Δ > 0.05 | RESP) ≈ 0.64788",
+    "terms": [
+      [
+        "Δ",
+        "Experimental minus control response probability. The sensitivity prior gives mean 5/64 or 7.81 points."
+      ],
+      [
+        "RESP",
+        "The broad day-60 flags come from 60 participants per arm. Strict CR gives probability 0.49360 above the same margin."
+      ],
+      [
+        "0.05",
+        "The five-point margin is a teaching choice. This fictional example supports no real treatment recommendation."
+      ]
+    ],
+    "pitfall": "A 95% posterior cutoff alone cannot promise a 5% false-alarm rate. In the separate one-arm example, two looks give 8.89% false alarms at p = 0.5. Report the repeated-study results for the actual rule before making an error-rate claim.",
+    "refs": [
+      "S06",
+      "S07",
+      "S12",
+      "S13"
+    ],
+    "quiz": [
+      {
+        "q": "How much does the broad tail above five points change under the alternative prior?",
+        "choices": [
+          "It drops by about 10.4 percentage points.",
+          "It drops by about 15.43 percentage points.",
+          "It drops by about 1.04 percentage points."
+        ],
+        "answer": 2,
+        "why": [
+          "The probability change is 0.01037. Moving to percentage points multiplies by 100.",
+          "That larger change compares broad response with strict CR under the original priors.",
+          "Subtract 0.63751 from 0.64788 and multiply by 100 to get about 1.04 points."
+        ]
+      },
+      {
+        "q": "What evidence is needed to support a claim about false declarations in future repetitions?",
+        "choices": [
+          "A single posterior probability above 95%",
+          "A repeated-study calculation for the complete rule under a defined null",
+          "A replicated count interval containing both original totals"
+        ],
+        "answer": 1,
+        "why": [
+          "That probability conditions on one dataset and model. It does not average decisions across trials.",
+          "Include the prior, analysis schedule, endpoints and stopping conditions in that evaluation.",
+          "A check of the count model does not estimate the chance of crossing a decision threshold."
+        ]
+      }
+    ]
+  }
+]

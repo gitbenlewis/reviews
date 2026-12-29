@@ -1,0 +1,682 @@
+[
+  {
+    "term": "Observation",
+    "definition": "A recorded measurement or outcome, such as one item passing inspection.",
+    "lesson": 1
+  },
+  {
+    "term": "Parameter",
+    "definition": "A quantity in a model that describes how outcomes arise. Its value may be unknown.",
+    "lesson": 1
+  },
+  {
+    "term": "Bernoulli trial",
+    "definition": "One binary outcome with probability p of success and 1 − p of failure.",
+    "lesson": 1
+  },
+  {
+    "term": "Decision",
+    "definition": "An action selected using the available evidence and the consequences of possible outcomes.",
+    "lesson": 1
+  },
+  {
+    "term": "Expected value",
+    "definition": "The probability-weighted average of possible values. For a continuous distribution the average is computed by integrating against its density.",
+    "lesson": 1
+  },
+  {
+    "term": "Prior distribution",
+    "definition": "A probability distribution for an unknown quantity before using the current observations.",
+    "lesson": 2
+  },
+  {
+    "term": "Beta distribution",
+    "definition": "A family of continuous distributions on the unit interval indexed by two positive shapes.",
+    "lesson": 2
+  },
+  {
+    "term": "Concentration",
+    "definition": "For a Beta prior, the sum of the shapes. At a fixed mean, increasing it reduces variance.",
+    "lesson": 2
+  },
+  {
+    "term": "Variance",
+    "definition": "The expected squared distance from the mean, expressed in squared units of the quantity.",
+    "lesson": 2
+  },
+  {
+    "term": "Standard deviation",
+    "definition": "The square root of variance. It measures spread in the same units as the quantity being described.",
+    "lesson": 2
+  },
+  {
+    "term": "Posterior distribution",
+    "definition": "The probability distribution for an unknown quantity after conditioning on the observations under a model.",
+    "lesson": 3
+  },
+  {
+    "term": "Conditional independence",
+    "definition": "Once specified information is given, learning one outcome leaves the probabilities of the others unchanged.",
+    "lesson": 3
+  },
+  {
+    "term": "Sequential updating",
+    "definition": "Using the posterior from one set of observations as the starting distribution for the next set.",
+    "lesson": 3
+  },
+  {
+    "term": "Conditional probability",
+    "definition": "The probability of an event within the cases satisfying a stated condition, when that condition has positive probability.",
+    "lesson": 4
+  },
+  {
+    "term": "Joint probability",
+    "definition": "The probability that two or more events occur together.",
+    "lesson": 4
+  },
+  {
+    "term": "Sensitivity",
+    "definition": "The probability of a positive flag among items that truly have the condition.",
+    "lesson": 4
+  },
+  {
+    "term": "Positive predictive value",
+    "definition": "The probability that an item has the condition given that it was flagged.",
+    "lesson": 4
+  },
+  {
+    "term": "Bayes’ rule",
+    "definition": "A way to reverse conditioning. For events A and F with positive probabilities, multiply Pr(F | A) by Pr(A) and divide by Pr(F) to obtain Pr(A | F).",
+    "lesson": 4
+  },
+  {
+    "term": "Odds",
+    "definition": "For an event with probability p below one, the ratio p/(1 − p) compares its chance with the chance of its complement.",
+    "lesson": 5
+  },
+  {
+    "term": "Likelihood ratio",
+    "definition": "The likelihood of the same observation under one specified explanation divided by its likelihood under another.",
+    "lesson": 5
+  },
+  {
+    "term": "Posterior odds",
+    "definition": "The odds after updating. For two explanations they equal the prior odds times their ratio of evidence probabilities.",
+    "lesson": 5
+  },
+  {
+    "term": "Base rate",
+    "definition": "The prevalence of a condition in the target population before observing an individual report.",
+    "lesson": 6
+  },
+  {
+    "term": "False-positive rate",
+    "definition": "The probability of a positive report among cases without the target condition.",
+    "lesson": 6
+  },
+  {
+    "term": "Double counting",
+    "definition": "Giving one piece of evidence extra influence by using it repeatedly as if it came from independent observations.",
+    "lesson": 6
+  },
+  {
+    "term": "Likelihood",
+    "definition": "The probability or density assigned to the observed data, viewed as a function of the model parameters.",
+    "lesson": 7
+  },
+  {
+    "term": "Binomial distribution",
+    "definition": "The distribution of the number of successes in a fixed number of independent Bernoulli trials with a common success probability.",
+    "lesson": 7
+  },
+  {
+    "term": "Normalization",
+    "definition": "Converting nonnegative weights into a distribution by dividing by their finite positive sum or integral.",
+    "lesson": 7
+  },
+  {
+    "term": "Binomial coefficient",
+    "definition": "The number of ways to place a specified count of successes among a fixed number of trials. For eight successes in ten trials it is 45.",
+    "lesson": 7
+  },
+  {
+    "term": "Prior predictive distribution",
+    "definition": "The distribution of possible observations after averaging the sampling model over the prior.",
+    "lesson": 8
+  },
+  {
+    "term": "Elicitation",
+    "definition": "Turning stated judgments about meaningful quantities, such as a plausible upper limit, into a probability model.",
+    "lesson": 8
+  },
+  {
+    "term": "Quantile",
+    "definition": "For probability u, the smallest value where cumulative probability reaches or exceeds u, when such a value exists.",
+    "lesson": 8
+  },
+  {
+    "term": "Prior-data conflict",
+    "definition": "A mismatch in which the observed data are surprising under the assumptions encoded by the prior and the sampling model.",
+    "lesson": 8
+  },
+  {
+    "term": "Credible interval",
+    "definition": "A range containing a specified amount of posterior probability.",
+    "lesson": 9
+  },
+  {
+    "term": "Equal-tail interval",
+    "definition": "A central interval that leaves the same probability below its lower bound and above its upper bound for a continuous distribution.",
+    "lesson": 9
+  },
+  {
+    "term": "Highest-density region",
+    "definition": "A set formed by including values in decreasing order of density until the requested probability is reached. It can be disconnected.",
+    "lesson": 9
+  },
+  {
+    "term": "Coverage",
+    "definition": "The probability that an interval procedure includes the true value under a specified repeated-sampling process.",
+    "lesson": 9
+  },
+  {
+    "term": "Probability density",
+    "definition": "Probability per unit of a continuous quantity. Integrating density over a range gives the probability of that range.",
+    "lesson": 9
+  },
+  {
+    "term": "Posterior predictive distribution",
+    "definition": "The distribution of future or replicated observations averaged over the posterior uncertainty in the model parameters.",
+    "lesson": 10
+  },
+  {
+    "term": "Beta-binomial distribution",
+    "definition": "The count distribution obtained by drawing one Beta probability and using it for all the trials in a binomial count.",
+    "lesson": 10
+  },
+  {
+    "term": "Plug-in forecast",
+    "definition": "A prediction obtained by replacing unknown parameters with estimates and treating those estimates as fixed.",
+    "lesson": 10
+  },
+  {
+    "term": "Law of total variance",
+    "definition": "Total variance equals the average conditional variance plus the variance of the conditional mean.",
+    "lesson": 10
+  },
+  {
+    "term": "Loss function",
+    "definition": "A rule assigning a numerical cost to an action and the outcome or parameter value that turns out to matter.",
+    "lesson": 11
+  },
+  {
+    "term": "Posterior expected loss",
+    "definition": "The average loss of an action over posterior or posterior predictive possibilities, weighted by their probabilities.",
+    "lesson": 11
+  },
+  {
+    "term": "Bayes action",
+    "definition": "An available action that minimizes posterior expected loss for the chosen decision problem.",
+    "lesson": 11
+  },
+  {
+    "term": "Median",
+    "definition": "A value with at least half the probability on each side when the value itself is included on both sides.",
+    "lesson": 11
+  },
+  {
+    "term": "Marginal likelihood",
+    "definition": "The probability or density of observed data after integrating the sampling model over its parameter prior.",
+    "lesson": 12
+  },
+  {
+    "term": "Bayes factor",
+    "definition": "The ratio of two models’ marginal likelihoods for the same observed data. Its direction depends on which model is in the numerator.",
+    "lesson": 12
+  },
+  {
+    "term": "Proper prior",
+    "definition": "A prior probability distribution with total probability one.",
+    "lesson": 12
+  },
+  {
+    "term": "Log score",
+    "definition": "The natural logarithm of the probability or density given to the observed outcome. Under this convention a higher value is better.",
+    "lesson": 12
+  },
+  {
+    "term": "Natural logarithm",
+    "definition": "The inverse of the exponential function with base e. Taking natural logs turns multiplication into addition.",
+    "lesson": 12
+  },
+  {
+    "term": "Conjugate prior",
+    "definition": "A prior that produces a posterior in the same distribution family for a specified likelihood.",
+    "lesson": 13
+  },
+  {
+    "term": "Sufficient statistic",
+    "definition": "A summary that retains all the information about a parameter in the sample under the assumed model.",
+    "lesson": 13
+  },
+  {
+    "term": "Kernel of a density",
+    "definition": "The part of a density that depends on the variable of interest, leaving aside a multiplicative normalization constant.",
+    "lesson": 13
+  },
+  {
+    "term": "Gamma distribution",
+    "definition": "A distribution for a positive quantity. With shape a and rate b its mean is a/b and its variance is a/b².",
+    "lesson": 13
+  },
+  {
+    "term": "Normal distribution",
+    "definition": "A continuous, symmetric bell-shaped distribution described by its mean and positive variance.",
+    "lesson": 13
+  },
+  {
+    "term": "Exposure",
+    "definition": "The amount of time, area or other opportunity over which events could have been recorded.",
+    "lesson": 14
+  },
+  {
+    "term": "Intensity",
+    "definition": "The expected event count per unit of exposure under a rate model.",
+    "lesson": 14
+  },
+  {
+    "term": "Gamma rate",
+    "definition": "The positive parameter multiplying the random variable in the negative exponent of a Gamma density. It is the reciprocal of scale.",
+    "lesson": 14
+  },
+  {
+    "term": "Gamma scale",
+    "definition": "The reciprocal of a Gamma rate. Multiplying shape by scale gives the mean.",
+    "lesson": 14
+  },
+  {
+    "term": "Poisson distribution",
+    "definition": "A count distribution with one nonnegative parameter equal to both its mean and variance.",
+    "lesson": 15
+  },
+  {
+    "term": "Negative-binomial prediction",
+    "definition": "The distribution of a future Poisson count after averaging over a Gamma intensity. Its variance exceeds its mean when intensity is uncertain and exposure is positive.",
+    "lesson": 15
+  },
+  {
+    "term": "Overdispersion",
+    "definition": "Variation greater than a reference model predicts, such as count variance above the Poisson mean under comparable conditions.",
+    "lesson": 15
+  },
+  {
+    "term": "Precision",
+    "definition": "The reciprocal of variance. Independent normal information about the same scalar mean adds on this scale when the variances are known.",
+    "lesson": 16
+  },
+  {
+    "term": "Shrinkage",
+    "definition": "Movement of an estimate toward a reference value, such as a prior mean or a population average.",
+    "lesson": 16
+  },
+  {
+    "term": "Ridge regression",
+    "definition": "Least squares with a penalty proportional to a sum of squared coefficients. With suitable normal priors its solution matches a posterior mode.",
+    "lesson": 16
+  },
+  {
+    "term": "Conditional mean",
+    "definition": "The expected response at specified predictor values. It may remain uncertain after fitting a model.",
+    "lesson": 17
+  },
+  {
+    "term": "Prediction interval",
+    "definition": "A range for a future observation. A Bayesian predictive interval contains a specified probability under the posterior predictive distribution.",
+    "lesson": 17
+  },
+  {
+    "term": "Measurement noise",
+    "definition": "Variation in a reading around its underlying signal, modeled here as an independent normal error.",
+    "lesson": 17
+  },
+  {
+    "term": "Link function",
+    "definition": "A transformation of a conditional mean that places it on the scale of a linear predictor.",
+    "lesson": 18
+  },
+  {
+    "term": "Logit",
+    "definition": "The natural logarithm of the odds, ln[p/(1 − p)], for a probability strictly between zero and one.",
+    "lesson": 18
+  },
+  {
+    "term": "Separation",
+    "definition": "A predictor pattern that classifies all outcomes perfectly in logistic regression. Coefficient magnitudes can then grow indefinitely as likelihood increases.",
+    "lesson": 18
+  },
+  {
+    "term": "Linear predictor",
+    "definition": "The sum of an intercept and predictor values multiplied by their coefficients, before conversion to the response scale.",
+    "lesson": 18
+  },
+  {
+    "term": "Complete pooling",
+    "definition": "Combining all groups under a single shared parameter for the quantity of interest.",
+    "lesson": 19
+  },
+  {
+    "term": "No pooling",
+    "definition": "Estimating each group separately so one group’s outcomes cannot update the estimates for another.",
+    "lesson": 19
+  },
+  {
+    "term": "Partial pooling",
+    "definition": "Estimating distinct group parameters with a shared population model that pulls estimates toward a common distribution.",
+    "lesson": 19
+  },
+  {
+    "term": "Hierarchical model",
+    "definition": "A model in which group-specific parameters are themselves drawn from a population distribution whose parameters may be unknown.",
+    "lesson": 20
+  },
+  {
+    "term": "Hyperprior",
+    "definition": "A prior distribution for parameters of another prior, such as a population mean and concentration for site probabilities.",
+    "lesson": 20
+  },
+  {
+    "term": "Model averaging",
+    "definition": "Combining conditional inferences or predictions from several possible models using specified weights, here their posterior probabilities.",
+    "lesson": 20
+  },
+  {
+    "term": "Exchangeability",
+    "definition": "A joint distribution is exchangeable if permuting the relevant labels leaves it unchanged, possibly after conditioning on covariates.",
+    "lesson": 21
+  },
+  {
+    "term": "Holdout unit",
+    "definition": "The observation or entire group excluded from fitting to reflect what will be unknown at prediction time.",
+    "lesson": 21
+  },
+  {
+    "term": "Data leakage",
+    "definition": "Use of information in training or model selection that would be unavailable when making the intended prediction.",
+    "lesson": 21
+  },
+  {
+    "term": "Posterior predictive check",
+    "definition": "A comparison between a feature of observed data and the same feature in replications generated from the fitted model.",
+    "lesson": 22
+  },
+  {
+    "term": "Discrepancy",
+    "definition": "A feature chosen to reveal a potential model failure, such as too few changes between successive binary outcomes.",
+    "lesson": 22
+  },
+  {
+    "term": "Tail area",
+    "definition": "The probability of a statistic at least as extreme as a reference value in a specified direction under a stated distribution.",
+    "lesson": 22
+  },
+  {
+    "term": "Switch count",
+    "definition": "The number of neighboring pairs in an ordered sequence whose values differ.",
+    "lesson": 23
+  },
+  {
+    "term": "Conditional check",
+    "definition": "An assessment restricted to replications sharing a specified feature of the observed data, such as their total number of passes.",
+    "lesson": 23
+  },
+  {
+    "term": "Serial dependence",
+    "definition": "Association between successive observations that remains after accounting for the modeled conditions.",
+    "lesson": 23
+  },
+  {
+    "term": "Cross-validation",
+    "definition": "Repeatedly fitting on part of the data and evaluating predictions for excluded units to assess performance on a chosen target.",
+    "lesson": 24
+  },
+  {
+    "term": "Leave-one-out evaluation",
+    "definition": "Cross-validation that excludes each chosen unit in turn, fits to the rest and evaluates the omitted unit.",
+    "lesson": 24
+  },
+  {
+    "term": "Pareto-smoothed importance sampling",
+    "definition": "A method that smooths the largest importance weights when reusing draws to approximate expectations under a different distribution.",
+    "lesson": 24
+  },
+  {
+    "term": "Pareto k",
+    "definition": "An estimated tail shape for importance weights. Larger values signal that a few extreme weights may make an approximation unreliable.",
+    "lesson": 24
+  },
+  {
+    "term": "Quadrature",
+    "definition": "Numerical integration by combining values at selected points with appropriate weights.",
+    "lesson": 25
+  },
+  {
+    "term": "Monte Carlo estimate",
+    "definition": "An approximation based on random draws, such as the average of simulated parameter values.",
+    "lesson": 25
+  },
+  {
+    "term": "Markov chain",
+    "definition": "A sequence of states in which the next state depends on the past through the current state.",
+    "lesson": 25
+  },
+  {
+    "term": "Metropolis algorithm",
+    "definition": "A sampler that proposes a move, accepts with a probability based on a target density ratio for symmetric proposals and otherwise repeats the current state.",
+    "lesson": 25
+  },
+  {
+    "term": "Markov chain Monte Carlo",
+    "definition": "A group of simulation methods that construct Markov chains with the target distribution as a stationary distribution and use the draws to approximate quantities of interest.",
+    "lesson": 25
+  },
+  {
+    "term": "Warmup",
+    "definition": "Initial simulation steps set aside before computing posterior summaries. They may also be used for tuning.",
+    "lesson": 26
+  },
+  {
+    "term": "Autocorrelation",
+    "definition": "Correlation of a sequence with itself at a specified lag, such as the association of consecutive draws.",
+    "lesson": 26
+  },
+  {
+    "term": "R-hat",
+    "definition": "A diagnostic comparing variation within and between split chains. Take the larger of the rank-normalized and folded rank statistics to check for differences in location or spread.",
+    "lesson": 26
+  },
+  {
+    "term": "Effective sample size",
+    "definition": "An estimate of how many independent draws give similar precision for a specified calculation. It can differ for means, ranks and tails.",
+    "lesson": 26
+  },
+  {
+    "term": "Monte Carlo standard error",
+    "definition": "Estimated standard deviation of a numerical estimate across repeated simulations targeting the same distribution.",
+    "lesson": 26
+  },
+  {
+    "term": "Trace plot",
+    "definition": "A graph of successive simulated values against iteration, usually showing each chain separately.",
+    "lesson": 26
+  },
+  {
+    "term": "Mixing",
+    "definition": "How readily a Markov chain moves among the regions of its target distribution. Slow mixing leaves successive draws strongly related.",
+    "lesson": 26
+  },
+  {
+    "term": "Hamiltonian Monte Carlo",
+    "definition": "A sampling method using gradients and simulated motion through parameter and momentum space to propose moves.",
+    "lesson": 27
+  },
+  {
+    "term": "Divergence",
+    "definition": "A numerical failure along a Hamiltonian trajectory that can signal poor exploration of a difficult posterior region.",
+    "lesson": 27
+  },
+  {
+    "term": "Non-centered parameterization",
+    "definition": "A way to express group effects through standardized offsets and population parameters. It can improve sampling when individual groups provide little information.",
+    "lesson": 27
+  },
+  {
+    "term": "Simulation-based calibration",
+    "definition": "A check that repeatedly simulates parameters and data from a model, fits the model and studies the ranks of generating values among posterior draws.",
+    "lesson": 27
+  },
+  {
+    "term": "Historical borrowing",
+    "definition": "Using earlier information to inform a current analysis under stated assumptions about the relevance of the earlier observations.",
+    "lesson": 28
+  },
+  {
+    "term": "Estimand",
+    "definition": "The precise quantity an analysis aims to estimate, including the target population, outcome, timing and relevant comparison.",
+    "lesson": 28
+  },
+  {
+    "term": "Time origin",
+    "definition": "The event or date from which a follow-up window is measured, such as randomization.",
+    "lesson": 28
+  },
+  {
+    "term": "Power prior",
+    "definition": "A prior formed by multiplying a baseline prior by a historical likelihood raised to a chosen power, then normalizing.",
+    "lesson": 29
+  },
+  {
+    "term": "Mixture prior",
+    "definition": "A weighted combination of prior distributions. The initial weights sum to one and update through each component’s predictive evidence.",
+    "lesson": 29
+  },
+  {
+    "term": "Prior effective sample size",
+    "definition": "An information measure expressed in observation units under an explicit convention. This example counts the change in Beta concentration due to borrowing.",
+    "lesson": 29
+  },
+  {
+    "term": "Sensitivity analysis",
+    "definition": "A comparison that changes one or more defensible assumptions and records how the result changes.",
+    "lesson": 30
+  },
+  {
+    "term": "Robust mixture",
+    "definition": "A mixture that includes a less informative component so surprising current data can reduce the influence of historical information.",
+    "lesson": 30
+  },
+  {
+    "term": "Component weight",
+    "definition": "The probability assigned to one distribution within a mixture. An updated weight depends on the component’s ability to predict the data.",
+    "lesson": 30
+  },
+  {
+    "term": "Null hypothesis",
+    "definition": "A set of parameter values against which a decision rule is evaluated. Here it contains pass rates at or below one half.",
+    "lesson": 31
+  },
+  {
+    "term": "Planning alternative",
+    "definition": "A specified value or scenario used to evaluate a design’s ability to declare success when a relevant improvement is present.",
+    "lesson": 31
+  },
+  {
+    "term": "Decision threshold",
+    "definition": "The cutoff at which a specified statistic or probability triggers an action.",
+    "lesson": 31
+  },
+  {
+    "term": "Interim analysis",
+    "definition": "A planned examination of accumulating results before the final analysis.",
+    "lesson": 31
+  },
+  {
+    "term": "Operating characteristic",
+    "definition": "A property of a procedure across repeated studies under a specified scenario, such as its power or expected sample size.",
+    "lesson": 32
+  },
+  {
+    "term": "Type I error probability",
+    "definition": "The chance of declaring success when the data are generated under a specified null condition.",
+    "lesson": 32
+  },
+  {
+    "term": "Power",
+    "definition": "The probability of declaring success under a specified alternative data-generating scenario.",
+    "lesson": 32
+  },
+  {
+    "term": "Stopping boundary",
+    "definition": "A value or set of values for the accumulated data that triggers a decision at a specified analysis time.",
+    "lesson": 33
+  },
+  {
+    "term": "First crossing",
+    "definition": "The earliest scheduled analysis at which a path meets a stopping condition.",
+    "lesson": 33
+  },
+  {
+    "term": "Expected sample size",
+    "definition": "The average number of observations collected if a design is repeated under a stated data-generating scenario.",
+    "lesson": 33
+  },
+  {
+    "term": "Endpoint",
+    "definition": "A precisely defined study outcome, including its measurement rule and assessment window.",
+    "lesson": 34
+  },
+  {
+    "term": "Intention-to-treat population",
+    "definition": "The randomized participants analyzed according to their assigned groups for the intended comparison.",
+    "lesson": 34
+  },
+  {
+    "term": "Analysis flag",
+    "definition": "A field indicating whether a record belongs in a particular analysis. Its meaning depends on the table and endpoint.",
+    "lesson": 34
+  },
+  {
+    "term": "Nested outcomes",
+    "definition": "Two outcomes where meeting the narrower definition also satisfies the broader one. Their counts overlap.",
+    "lesson": 34
+  },
+  {
+    "term": "Absolute rate difference",
+    "definition": "One probability minus another on the original scale, retaining the sign of the prespecified comparison.",
+    "lesson": 35
+  },
+  {
+    "term": "Percentage point",
+    "definition": "A unit for differences in percentages. Moving from 60% to 65% is a five-percentage-point increase.",
+    "lesson": 35
+  },
+  {
+    "term": "Margin",
+    "definition": "A prespecified difference that a contrast must exceed to count as relevant for a stated analysis.",
+    "lesson": 35
+  },
+  {
+    "term": "Marginal contrast",
+    "definition": "A comparison defined for populations without conditioning on a specific value of another predictor, such as age.",
+    "lesson": 36
+  },
+  {
+    "term": "Adjusted odds ratio",
+    "definition": "A comparison of outcome odds between groups at specified common covariate values in a fitted model.",
+    "lesson": 36
+  },
+  {
+    "term": "Reproducibility",
+    "definition": "The ability to recover reported calculations from the same inputs, definitions, code and recorded computational settings.",
+    "lesson": 36
+  }
+]
