@@ -1,0 +1,182 @@
+[
+  {
+    "caseId": "kidney",
+    "id": "granular",
+    "tab": "Granular",
+    "title": "Complexes in a filter",
+    "body": "In a typical example of immune-complex lupus nephritis, immunoglobulins and complement can collect in clusters. Here the green marks show irregular patches along and between capillary loops.",
+    "limit": "Serum anti-DNA antibody and complement results give context. Urine protein and filtration describe consequences. A granular appearance also occurs in other diseases.",
+    "refs": [
+      "renal",
+      "complement",
+      "monitor"
+    ]
+  },
+  {
+    "caseId": "kidney",
+    "id": "linear",
+    "tab": "Linear",
+    "title": "An antibody follows a surface",
+    "body": "In anti-GBM disease, antibody can bind a structural component of the glomerular basement membrane. The continuous green lines follow a capillary wall.",
+    "limit": "Circulating antibody and deposits in tissue are distinct findings. Lung involvement is possible. The signal gives no direct measurement of remaining filtration.",
+    "refs": [
+      "gbm",
+      "renal"
+    ]
+  },
+  {
+    "caseId": "kidney",
+    "id": "sparse",
+    "tab": "Sparse",
+    "title": "Few deposits, substantial injury",
+    "body": "A pauci-immune lesion can show very little immunoglobulin staining. ANCA-associated inflammation can still injure small vessels and kidney filters.",
+    "limit": "A blood test for MPO or PR3 and an assessment of tissue injury add different evidence. Sparse staining cannot establish mild disease.",
+    "refs": [
+      "renal",
+      "anca",
+      "vasc"
+    ]
+  },
+  {
+    "caseId": "kidney",
+    "id": "overlap",
+    "tab": "Overlap",
+    "title": "Two antibody findings can coexist",
+    "body": "Some patients have both circulating ANCA and anti-GBM antibodies. The linear tissue signal here represents an anti-GBM component. The second finding comes from a blood test.",
+    "limit": "Two serum markers do not require two visible staining patterns. Overlap is one reason to keep a mechanism diagram separate from a diagnostic rule.",
+    "refs": [
+      "gbm"
+    ]
+  },
+  {
+    "caseId": "gut",
+    "id": "gluten",
+    "tab": "Exposure",
+    "title": "A protein from outside the body",
+    "body": "Gluten provides peptides that can be presented to T cells in a susceptible setting. An inherited HLA type helps explain recognition.",
+    "limit": "Exposure is widespread. Neither exposure nor an HLA result establishes injury to a particular tissue.",
+    "refs": [
+      "gluten",
+      "celiac"
+    ]
+  },
+  {
+    "caseId": "gut",
+    "id": "serum",
+    "tab": "Serum",
+    "title": "Recognition of a human enzyme",
+    "body": "An antibody to tissue transglutaminase is evidence about immune recognition. The enzyme helps modify gluten peptides but is itself a human protein.",
+    "limit": "The immunoglobulin class, exposure at the time of testing and other clinical evidence affect interpretation. An antibody assay cannot show the surface of the intestine.",
+    "refs": [
+      "celiac",
+      "gluten"
+    ]
+  },
+  {
+    "caseId": "gut",
+    "id": "bowel",
+    "tab": "Intestine",
+    "title": "A change in the absorptive surface",
+    "body": "The projections lining the small bowel are called villi. Biopsy can reveal flattening of these structures and inflammatory changes.",
+    "limit": "A small piece of tissue has a sampling location. Similar changes can have other causes. A villus measurement cannot describe itch or quality of life.",
+    "refs": [
+      "celiac",
+      "gluten"
+    ]
+  },
+  {
+    "caseId": "gut",
+    "id": "rash",
+    "tab": "Skin",
+    "title": "The same immune setting, another site",
+    "body": "In dermatitis herpetiformis, an itchy rash can accompany gluten-sensitive disease. A sample of skin next to a lesion may reveal granular IgA deposits.",
+    "limit": "Few intestinal symptoms do not determine the appearance of a small-bowel biopsy. Compare this selected pattern with other blistering disorders.",
+    "refs": [
+      "dh",
+      "blister"
+    ]
+  },
+  {
+    "caseId": "targets",
+    "id": "b-cells",
+    "tab": "B cells",
+    "title": "Reduce a population of cells",
+    "body": "CD20-targeted depletion affects many B cells. This changes more than antibody supply because B cells can also present antigen and communicate with other cells.",
+    "limit": "A reduction in circulating B cells cannot establish complete depletion in tissue or loss of long-lived plasma cells. Immune suppression can also affect protection from infection.",
+    "refs": [
+      "bcells"
+    ]
+  },
+  {
+    "caseId": "targets",
+    "id": "plasma",
+    "tab": "Plasma cells",
+    "title": "Separate ongoing production from the cell count",
+    "body": "Plasma cells secrete antibodies. Long-lived plasma cells may remain when a treatment removes CD20-bearing cells. An antibody level reflects both production and clearance.",
+    "limit": "The duration of a circulating antibody response need not match the time until B cells return. Counting one lineage stage cannot measure all the others.",
+    "refs": [
+      "bcells",
+      "mg2"
+    ]
+  },
+  {
+    "caseId": "targets",
+    "id": "igg",
+    "tab": "IgG recycling",
+    "title": "Change the lifetime of circulating protein",
+    "body": "FcRn is a receptor that rescues IgG from degradation. Blocking that recycling pathway can reduce circulating IgG, including some antibodies that contribute to disease.",
+    "limit": "The effect is broader than a single self-antibody. In generalized myasthenia gravis, a trial assessed sustained improvement in daily activities as well as safety.",
+    "refs": [
+      "mg2",
+      "adapt"
+    ]
+  },
+  {
+    "caseId": "targets",
+    "id": "complement",
+    "tab": "Complement",
+    "title": "Interrupt injury downstream",
+    "body": "Some antibodies recruit complement at the nerve–muscle junction. A downstream blockade can affect this route while the original antibody remains measurable.",
+    "limit": "MuSK-associated disease can involve receptor organization through another route. The evidence for an intervention depends on the mechanism represented in the study.",
+    "refs": [
+      "mg2"
+    ]
+  },
+  {
+    "caseId": "targets",
+    "id": "messages",
+    "tab": "Cytokines",
+    "title": "Change the signals cells receive",
+    "body": "Anifrolumab acts at the type I interferon receptor. Other interventions can target a single cytokine or a signaling protein shared by several receptors.",
+    "limit": "Blocking a signal and demonstrating a meaningful response in a clinical study are separate claims. Follow the two lupus trials to see how response was defined.",
+    "refs": [
+      "jak",
+      "t1",
+      "t2"
+    ]
+  },
+  {
+    "caseId": "targets",
+    "id": "trial",
+    "tab": "ADAPT trial",
+    "title": "Daily activity was the primary question",
+    "body": "ADAPT measured sustained improvement in daily activity in the first cycle among adults with generalized myasthenia gravis and acetylcholine receptor antibodies.",
+    "limit": "The response required improvement maintained for at least four weeks. Safety included 84 and 83 treated participants respectively. A result for an antibody-defined subgroup cannot stand for all forms of myasthenia.",
+    "refs": [
+      "adapt",
+      "adaptreg"
+    ],
+    "result": {
+      "study": "ADAPT",
+      "outcome": "Cycle 1 MG-ADL response",
+      "population": "AChR-positive generalized myasthenia gravis",
+      "active": 44,
+      "activeTotal": 65,
+      "control": 19,
+      "controlTotal": 64,
+      "odds": 4.95,
+      "low": 2.21,
+      "high": 11.53
+    }
+  }
+]

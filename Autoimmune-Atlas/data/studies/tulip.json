@@ -1,0 +1,80 @@
+[
+  {
+    "trial": "TULIP-1",
+    "measure": "SRI-4",
+    "role": "Primary",
+    "analysis": "Original medication rules",
+    "active": 65,
+    "total": 180,
+    "control": 74,
+    "placebo": 184,
+    "difference": -4.2,
+    "low": -14.2,
+    "high": 5.8,
+    "detail": "The original comparison did not establish a benefit on this endpoint. There was a third, 150 mg arm with 93 participants. It is outside the comparison shown.",
+    "refs": [
+      "t1",
+      "tr1"
+    ]
+  },
+  {
+    "trial": "TULIP-2",
+    "measure": "BICLA",
+    "role": "Primary",
+    "analysis": "Amended before unblinding",
+    "active": 86,
+    "total": 180,
+    "control": 57,
+    "placebo": 182,
+    "difference": 16.3,
+    "low": 6.3,
+    "high": 26.3,
+    "detail": "After TULIP-1, the primary endpoint changed from SRI-4 to BICLA before TULIP-2 was unblinded. The result met that endpoint. The two trials do not isolate the effect of changing a score.",
+    "refs": [
+      "t2",
+      "tr2",
+      "tulip",
+      "saph"
+    ],
+    "adjustedActive": 47.8,
+    "adjustedControl": 31.5
+  },
+  {
+    "trial": "TULIP-1",
+    "measure": "BICLA",
+    "role": "Additional",
+    "analysis": "Original medication rules",
+    "active": 67,
+    "total": 180,
+    "control": 49,
+    "placebo": 184,
+    "difference": 10.1,
+    "low": 0.6,
+    "high": 19.7,
+    "detail": "This was a different comparison in the same people. A favorable additional endpoint cannot replace the missed primary endpoint.",
+    "refs": [
+      "t1",
+      "tr1"
+    ]
+  },
+  {
+    "trial": "TULIP-1",
+    "measure": "BICLA",
+    "role": "Post hoc",
+    "analysis": "Reapplied TULIP-2 medication rules",
+    "active": 85,
+    "total": 180,
+    "control": 55,
+    "placebo": 184,
+    "difference": 17,
+    "low": 7.2,
+    "high": 26.8,
+    "detail": "The label’s Trial 2 table reapplies Trial 3 restrictions on other medication. It reclassifies some responses in the very same participants. This is a retrospective analysis.",
+    "refs": [
+      "saph",
+      "tulip"
+    ],
+    "adjustedActive": 47.1,
+    "adjustedControl": 30.2
+  }
+]

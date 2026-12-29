@@ -1,0 +1,93 @@
+[
+  {
+    "study": "TN-10",
+    "population": "High-risk relatives before clinical disease",
+    "window": "Original report",
+    "measure": "Clinical diagnoses",
+    "active": 19,
+    "control": 23,
+    "activeTotal": 44,
+    "controlTotal": 32,
+    "unit": "people",
+    "effect": 0.41,
+    "low": 0.22,
+    "high": 0.78,
+    "effectType": "Adjusted hazard ratio",
+    "refs": [
+      "tn"
+    ]
+  },
+  {
+    "study": "TN-10",
+    "population": "Same randomized participants",
+    "window": "Original report",
+    "measure": "Median time to diagnosis",
+    "active": 48.4,
+    "control": 24.4,
+    "activeTotal": 44,
+    "controlTotal": 32,
+    "unit": "months",
+    "effect": null,
+    "low": null,
+    "high": null,
+    "effectType": null,
+    "refs": [
+      "tn"
+    ]
+  },
+  {
+    "study": "TN-10",
+    "population": "Same randomized participants",
+    "window": "Original report",
+    "measure": "Annualized diagnosis rate",
+    "active": 14.9,
+    "control": 35.9,
+    "activeTotal": 44,
+    "controlTotal": 32,
+    "unit": "% per year",
+    "effect": null,
+    "low": null,
+    "high": null,
+    "effectType": null,
+    "refs": [
+      "tn"
+    ]
+  },
+  {
+    "study": "TN-10",
+    "population": "Same trial, registry display",
+    "window": "Median follow-up 745 days",
+    "measure": "Registry primary field",
+    "active": 43,
+    "control": 72,
+    "activeTotal": 44,
+    "controlTotal": 32,
+    "unit": "per 100 participant-years as labeled",
+    "effect": null,
+    "low": null,
+    "high": null,
+    "effectType": "Disputed unit, do not calculate",
+    "refs": [
+      "tnreg"
+    ]
+  },
+  {
+    "study": "PROTECT",
+    "population": "Children and adolescents with recent-onset disease",
+    "window": "Week 78",
+    "measure": "Change in standardized stimulated C-peptide, ln(AUC + 1)",
+    "active": -0.0859,
+    "control": -0.2112,
+    "activeTotal": 217,
+    "controlTotal": 111,
+    "unit": "transformed scale",
+    "effect": 0.1253,
+    "low": 0.0852,
+    "high": 0.1653,
+    "effectType": "Registry mean difference",
+    "refs": [
+      "proreg",
+      "protect"
+    ]
+  }
+]

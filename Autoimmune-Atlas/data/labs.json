@@ -1,0 +1,273 @@
+[
+  {
+    "id": "antibody",
+    "title": "What happens when an antibody binds?",
+    "intro": "Compare a thyroid receptor, a nerve–muscle junction and a laboratory slide.",
+    "organ": "thyroid",
+    "profiles": [
+      10,
+      21,
+      1
+    ],
+    "refs": [
+      "graves",
+      "mg",
+      "ana"
+    ],
+    "exercise": 2
+  },
+  {
+    "id": "kidney",
+    "title": "Three patterns in one kidney filter",
+    "intro": "Inspect the position of immune deposits and compare tissue, blood and kidney function.",
+    "organ": "kidney",
+    "profiles": [
+      1,
+      7,
+      8
+    ],
+    "refs": [
+      "renal",
+      "gbm",
+      "anca"
+    ],
+    "exercise": 0,
+    "check": {
+      "prompt": "A filter has sparse immune staining. Can it still be badly injured?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 0,
+      "answer": "A pauci-immune lesion can contain intense inflammation despite few immune deposits."
+    }
+  },
+  {
+    "id": "tulip",
+    "title": "Two lupus trials, two endpoints",
+    "intro": "Recalculate response rates and see what changes when the rules change.",
+    "organ": "people",
+    "profiles": [
+      1
+    ],
+    "refs": [
+      "t1",
+      "t2",
+      "saph"
+    ],
+    "exercise": 6
+  },
+  {
+    "id": "tn10",
+    "title": "Before and after a diabetes diagnosis",
+    "intro": "Compare time to diagnosis with the amount of insulin a pancreas still makes.",
+    "organ": "pancreas",
+    "profiles": [
+      9
+    ],
+    "refs": [
+      "tn",
+      "protect"
+    ],
+    "exercise": 7,
+    "check": {
+      "prompt": "Would delaying the first clinical diagnosis establish recovery of insulin production after diagnosis?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "answer": "The two questions begin at different times and require different outcomes."
+    }
+  },
+  {
+    "id": "map",
+    "title": "Where can one disease appear?",
+    "intro": "Select a site, narrow the mechanism and compare the profiles that remain.",
+    "organ": "skin",
+    "profiles": [
+      1,
+      5
+    ],
+    "refs": [
+      "path",
+      "spectrum"
+    ],
+    "exercise": 0
+  },
+  {
+    "id": "population",
+    "title": "Who counts as a case?",
+    "intro": "Unpack two population estimates and see how diagnoses overlap.",
+    "organ": "people",
+    "profiles": [
+      9,
+      13
+    ],
+    "refs": [
+      "conrad",
+      "abend"
+    ],
+    "exercise": 1,
+    "check": {
+      "prompt": "Does a rate ratio of 28.4 mean 28.4% of people were affected?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "answer": "It compares two rates. Neither absolute probability can be read from the ratio alone."
+    }
+  },
+  {
+    "id": "blood",
+    "title": "People, visits and repeat measurements",
+    "intro": "Reconcile a pediatric lupus study with its deposited microarray records.",
+    "organ": "blood",
+    "profiles": [
+      1
+    ],
+    "refs": [
+      "blood",
+      "ped",
+      "kidney"
+    ],
+    "exercise": 3,
+    "check": {
+      "prompt": "Which quantity represents independent people with lupus?",
+      "options": [
+        "924 biological samples",
+        "158 participants"
+      ],
+      "correct": 1,
+      "answer": "Repeated visits contribute information about the same people. Healthy technical repeats are another kind of record."
+    }
+  },
+  {
+    "id": "joint",
+    "title": "A closer look at the joint",
+    "intro": "Read an aggregate map of recovered T cells and check which samples were reused.",
+    "organ": "joint",
+    "profiles": [
+      5
+    ],
+    "refs": [
+      "joint",
+      "amp",
+      "granzyme"
+    ],
+    "exercise": 4,
+    "check": {
+      "prompt": "Can a tile be labeled as a granzyme K-positive subtype using these coordinates alone?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "correct": 0,
+      "answer": "The coordinate table lacks subtype annotations. The paper used other evidence."
+    }
+  },
+  {
+    "id": "genes",
+    "title": "One locus, several diseases",
+    "intro": "Follow a genetic marker across studies. Test what is known about the underlying mechanism.",
+    "organ": "gene",
+    "profiles": [
+      1,
+      5,
+      9
+    ],
+    "refs": [
+      "stat",
+      "ins",
+      "aps1"
+    ],
+    "exercise": 5,
+    "check": {
+      "prompt": "Does a shared marker establish a shared causal mechanism?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "answer": "The marker may tag linked changes. A causal chain needs evidence about gene function, cell type and phenotype."
+    }
+  },
+  {
+    "id": "gut",
+    "title": "A gut trigger and a skin finding",
+    "intro": "Change the site sampled and see which evidence accompanies celiac disease.",
+    "organ": "gut",
+    "profiles": [
+      13,
+      27,
+      28
+    ],
+    "refs": [
+      "gluten",
+      "celiac",
+      "dh"
+    ],
+    "exercise": 0,
+    "check": {
+      "prompt": "Is gluten the same molecule as tissue transglutaminase?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "correct": 0,
+      "answer": "One is a dietary exposure. The other is an enzyme in the body that can be recognized by antibodies."
+    }
+  },
+  {
+    "id": "targets",
+    "title": "Where does a therapy act?",
+    "intro": "Move from B cells to circulating antibody and tissue damage. Check one clinical endpoint.",
+    "organ": "muscle",
+    "profiles": [
+      21,
+      17
+    ],
+    "refs": [
+      "bcells",
+      "mg2",
+      "adapt"
+    ],
+    "exercise": 0,
+    "check": {
+      "prompt": "Does a decrease in blood B cells establish that every disease-related antibody is gone?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "answer": "Antibody-secreting cells can remain. Existing proteins also take time to clear."
+    }
+  },
+  {
+    "id": "cart",
+    "title": "What counts as a lasting response?",
+    "intro": "Compare a case series with a prospective trial of CD19-directed cell therapy.",
+    "organ": "immune",
+    "profiles": [
+      1,
+      3,
+      4
+    ],
+    "refs": [
+      "series",
+      "castle",
+      "basket"
+    ],
+    "exercise": 8,
+    "check": {
+      "prompt": "Is absence of lung disease progression the same endpoint as lupus remission?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "correct": 0,
+      "answer": "They measure different outcomes. Neither is a uniform measure of durable cure."
+    }
+  }
+]

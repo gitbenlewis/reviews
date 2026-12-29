@@ -1,0 +1,68 @@
+@page {size: A4; margin: 0}
+* {box-sizing:border-box}
+body {margin:0;color:#1d3c3c;font:16px/1.45 Arial,sans-serif;print-color-adjust:exact}
+.sheet {position:relative;width:210mm;height:296.7mm;padding:12mm 16mm 10mm;break-after:page}
+.sheet:last-child {break-after:auto}
+.running,.folio,.pair,.axis,.toc,.values,.process>div,.target {display:flex;justify-content:space-between;align-items:center;gap:1em}
+.running,.folio {height:10mm;font-size:13px;letter-spacing:.02em;color:#3c6260}
+.running {border-bottom:2px solid #155951}
+.running strong,.eyebrow {color:#a04521;letter-spacing:.08em;text-transform:uppercase;font-size:.85em;font-weight:700}
+.folio {position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #b7cbc3}
+.paper {display:flow-root;height:249mm;padding-top:6mm;font-size:18px;overflow-wrap:anywhere}
+h1,h2,h3,.big {color:#113d3e;font-weight:500;font-family:Georgia,serif}
+h1 {font-size:2.22em;line-height:1.09;margin:0 0 .62em;letter-spacing:-.035em}
+h2,h3 {font-size:1.35em;line-height:1.14;margin:.8em 0 .28em}
+h3 {font-size:1.14em}
+p {margin:.3em 0 .72em}
+a {color:#075f5b;text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:.05em}
+.refs {font:700 .79em Arial;vertical-align:.1em;white-space:normal}
+.refs a {text-decoration:none;display:inline-block;margin-right:.16em}
+.lead {font-size:1.12em;line-height:1.42;color:#244c4b}
+.callout,.problem,.note,.related,.target,figure,.plot {padding:.75em 1em;border-radius:.6em;margin:.8em 0;background:#edf5ee}
+.problem,.note,.callout,.related,.target {border-left:3px solid #489080}
+.callout {background:#fbf2e7;border-color:#bd6036}
+.problem,.related,.refline {font-size:.92em}
+.problem p,.callout p,.target p,.plot p {margin-bottom:0}
+.related {background:#f2f6f5}
+.toc,.listing {margin:0;padding:.45em 0;border-bottom:1px solid #c4d7d1}
+.toc {font:1.22em Georgia,serif;padding:.65em 0;text-decoration:none}
+.toc b {color:#9f4624}
+.listing {padding:.35em 0}
+.blurb {color:#3b5d59;font-size:.87em;margin:.15em 0 .38em}
+#investigations .listing {font-weight:bold;border:0;padding:.23em 0 0}
+.bib {padding:.4em 0 .7em;border-bottom:1px solid #c4d7d1}
+.entry {border-bottom:1px solid #c4d7d1;margin:.5em 0;font-size:.94em}
+.entry h3 {margin:.15em 0;font-size:1.2em}
+.entry small {color:#934326;font-weight:bold}
+.bib h3 {margin:.3em 0}
+.bib p {font-size:.9em;margin-bottom:0}
+.organ {width:3.5em;height:3.5em;flex:none}
+.target,.process>div {justify-content:flex-start}
+.process>div {color:#2b6261;font-weight:bold}
+.process ol {display:flex;gap:1.5em;list-style:none;margin:.5em 0;padding:0}
+.process li {flex:1;position:relative;border-top:2px solid #91b6a6;padding:.5em 0;font-size:.95em}
+.process li+li:before {content:"→";position:absolute;left:-1.18em;color:#9a4625}
+figcaption,small,.axis {font-size:.8em;color:#3d6262}
+figure svg,.bodymap,.plate {display:block;width:100%;max-height:16em;margin:.5em auto}
+figure .organ {width:3.3em;height:3.3em;margin:0}
+.bodymap {height:29em;max-height:29em}
+.plate {height:19.8em;max-height:20em}
+#front h1 {font-size:3.2em;margin:.35em 0}
+#front .lead {font:1.5em/1.3 Georgia,serif}
+#front .plate {max-height:24em;height:24em;margin:1em auto}
+#front .callout {margin-bottom:1.5em}
+.plot h3 {margin:.35em 0}
+.pair {margin-top:.7em}
+.track {height:.7em;border-radius:.3em;background:#d7dfd8;margin:.25em 0;overflow:hidden}
+.track span {display:block;height:100%;background:#126e64}
+.values {justify-content:flex-start;gap:2em;margin:.68em 0}
+.values strong {display:block;font-size:1.45em}
+.big {font-size:3em}
+table {width:100%;font-size:.87em;border-collapse:collapse}
+caption {text-align:left;color:#8b4325;font-weight:bold;margin:.35em 0}
+td,th {text-align:left;padding:.4em .5em;border-bottom:1px solid #c4d7d1;vertical-align:top}
+thead {background:#174a49;color:white}
+.safety,details {font-size:.91em}
+summary {display:block;font-weight:bold;color:#075f5b;margin:.85em 0 .3em}
+pre {font: .85em/1.5 Menlo,monospace;white-space:pre-wrap;background:#123f43;color:#f6fbf7;border-radius:.55em;padding:.9em}
+.callout pre {margin-bottom:0}

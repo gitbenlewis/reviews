@@ -82,6 +82,10 @@ Explore CellOracle through blood cell development, then test what bulk RNA, sing
 
 Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.
 
+### [Autoimmune diseases](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/)
+
+Compare how immune responses affect different organs, explore 32 disease profiles and check the evidence behind antibody tests and clinical trials.
+
 ### [Single-cell trajectory analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/)
 
 Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction, then test those ideas against observed relatives in blood.

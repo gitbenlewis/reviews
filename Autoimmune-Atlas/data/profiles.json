@@ -1,0 +1,960 @@
+[
+  {
+    "id": 1,
+    "name": "Systemic lupus erythematosus",
+    "aliases": [
+      "SLE",
+      "lupus",
+      "lupus nephritis",
+      "ANA",
+      "anti-dsDNA"
+    ],
+    "organs": [
+      "skin",
+      "joint",
+      "kidney",
+      "blood",
+      "brain"
+    ],
+    "mechanism": "Immune complexes",
+    "target": "Nuclear material, antibodies and inflammatory signals",
+    "life": "Joint pain, skin changes and fatigue can come and go. In the same illness, inflammation of kidney filters can change urine findings before it changes how someone feels.",
+    "biology": "Antibodies can bind material from cell nuclei. Complexes of antibody and antigen can collect in tissue, engage complement and recruit inflammatory cells. Type I interferon signaling is another part of the response.",
+    "readout": "Antinuclear antibodies help identify an immune pattern. Antibodies against double-stranded DNA and complement levels supply additional context. Urine protein, filtration and a biopsy ask different questions about a kidney.",
+    "outcome": "A flare measures renewed activity. Damage can remain when activity subsides. In a trial, a composite response across organs and the experience of fatigue deserve separate reports.",
+    "limit": "A positive ANA alone cannot identify lupus or kidney involvement. Research classification rules serve a different purpose from a clinical assessment.",
+    "peer": 2,
+    "lesson": 16,
+    "lab": "tulip",
+    "refs": [
+      "sle",
+      "criteria",
+      "monitor",
+      "renal",
+      "t2",
+      "kidney"
+    ],
+    "evidence": "Kidney tissue can show granular immune deposits. The pattern supports local deposition but does not identify every antigen involved."
+  },
+  {
+    "id": 2,
+    "name": "Sjögren’s disease",
+    "aliases": [
+      "Sjögren syndrome",
+      "Sjogren",
+      "sicca",
+      "anti-Ro",
+      "SSA",
+      "SSB"
+    ],
+    "organs": [
+      "gland",
+      "eye",
+      "joint",
+      "nerve"
+    ],
+    "mechanism": "Gland inflammation",
+    "target": "Tear and salivary glands",
+    "life": "Dry eyes can make reading uncomfortable. Low saliva can interfere with chewing and oral health. Fatigue, pain and involvement beyond the glands can add substantial burden.",
+    "biology": "Lymphocytes can accumulate in gland tissue and disrupt secretion. Anti-Ro (SSA) is a useful immune marker. Its presence alone cannot quantify the remaining secretory capacity of a gland.",
+    "readout": "Reported dryness, objective tear tests, salivary flow and inflammation in a small gland biopsy sample different aspects of disease. Medicines and other conditions can also cause dryness.",
+    "outcome": "Compare secretion, systemic organ activity and how a person feels as separate outcomes. During pregnancy, transfer of certain antibodies raises a different question about the fetus.",
+    "limit": "The amount of dryness may not parallel the amount of inflammation. An antibody can occur in more than one connective tissue disease.",
+    "peer": 1,
+    "lesson": 18,
+    "lab": "antibody",
+    "refs": [
+      "sjogren",
+      "sjogren2",
+      "ro"
+    ],
+    "evidence": "Small salivary gland samples can show clusters of lymphocytes. This local finding cannot explain the full burden of fatigue."
+  },
+  {
+    "id": 3,
+    "name": "Systemic sclerosis",
+    "aliases": [
+      "Scleroderma",
+      "SSc",
+      "CREST",
+      "Raynaud",
+      "interstitial lung disease"
+    ],
+    "organs": [
+      "skin",
+      "lung",
+      "vessel",
+      "gut"
+    ],
+    "mechanism": "Vascular injury and fibrosis",
+    "target": "Small blood vessels and connective tissue",
+    "life": "Cold fingers that change color, tightening skin and reduced hand movement can precede or accompany difficulty swallowing or shortness of breath. Patterns differ across people.",
+    "biology": "Small-vessel dysfunction, immune activation and excess deposition of connective tissue can reinforce each other. Fibrosis means a buildup of scar-like tissue that can change how an organ works.",
+    "readout": "Skin extent helps describe limited and diffuse patterns. Lung imaging identifies structural changes while a breathing test measures function. Neither can stand in for the other.",
+    "outcome": "A lower disease activity score and no progression of lung disease were distinct outcomes in two cell therapy reports. Preserve the assessment window and the features counted.",
+    "limit": "Stable lung measurements over a short interval do not show reversal of fibrosis. Localized scleroderma has a different scope.",
+    "peer": 4,
+    "lesson": 19,
+    "lab": "cart",
+    "refs": [
+      "ssc",
+      "series",
+      "castle",
+      "ild"
+    ],
+    "evidence": "Skin thickening and structural lung changes provide human evidence of remodeling. The initiating immune event remains less clear."
+  },
+  {
+    "id": 4,
+    "name": "Dermatomyositis",
+    "aliases": [
+      "DM",
+      "juvenile dermatomyositis",
+      "inflammatory myopathy",
+      "myositis",
+      "antisynthetase"
+    ],
+    "organs": [
+      "muscle",
+      "skin",
+      "lung"
+    ],
+    "mechanism": "Tissue inflammation",
+    "target": "Muscle, skin and sometimes lung",
+    "life": "A rash may be visible before weakness is recognized. Trouble climbing stairs or lifting objects often reflects weakness near the hips or shoulders. Skin and muscle involvement can differ.",
+    "biology": "Dermatomyositis lies within a family of inflammatory myopathies. Immune injury affects muscle and skin. Some antibody-defined groups have particular patterns of lung involvement.",
+    "readout": "Strength testing describes function. Muscle enzyme levels describe injury. Autoantibodies, imaging and a tissue specimen can help distinguish subgroups and overlapping disease.",
+    "outcome": "Follow strength, rash, breathing and daily function separately. An idiopathic inflammatory myopathy trial may include people with several distinct subtypes.",
+    "limit": "A composite response in a mixed myositis group cannot establish a subtype-specific result. Limited weakness does not rule out important disease elsewhere.",
+    "peer": 3,
+    "lesson": 20,
+    "lab": "cart",
+    "refs": [
+      "myositis",
+      "ild",
+      "castle"
+    ],
+    "evidence": "Biopsy findings can locate inflammation and injury. The pattern is variable across the inflammatory myopathies."
+  },
+  {
+    "id": 5,
+    "name": "Rheumatoid arthritis",
+    "aliases": [
+      "RA",
+      "synovitis",
+      "rheumatoid factor",
+      "ACPA",
+      "anti-CCP"
+    ],
+    "organs": [
+      "joint",
+      "lung"
+    ],
+    "mechanism": "Synovial inflammation",
+    "target": "The synovium lining a joint",
+    "life": "Pain, prolonged stiffness and swelling can make getting dressed or gripping a cup difficult. Inflammation can settle while previously damaged joints still limit movement.",
+    "biology": "Immune cells and resident fibroblasts change the joint lining. They produce signals that sustain inflammation and contribute to cartilage and bone damage. The mixture of cells differs between samples.",
+    "readout": "Rheumatoid factor and antibodies to citrullinated proteins (ACPA) identify overlapping groups. A joint exam, blood inflammation marker and structural image answer different questions.",
+    "outcome": "Separate swollen joint counts, patient-reported pain, hand function and progression of erosions. In tissue research, count sampled people independently from the cells they supplied.",
+    "limit": "A blood antibody cannot specify which cell state dominates a particular joint. A tissue sample represents one place and time.",
+    "peer": 1,
+    "lesson": 17,
+    "lab": "joint",
+    "refs": [
+      "ra",
+      "amp",
+      "granzyme",
+      "stat"
+    ],
+    "evidence": "Single-cell studies recover distinct immune and stromal populations from human synovium. Presence alone cannot establish which cell started the process."
+  },
+  {
+    "id": 6,
+    "name": "Granulomatosis with polyangiitis",
+    "aliases": [
+      "GPA",
+      "Wegener",
+      "PR3",
+      "ANCA"
+    ],
+    "organs": [
+      "vessel",
+      "lung",
+      "kidney",
+      "ear"
+    ],
+    "mechanism": "Small-vessel inflammation",
+    "target": "Small vessels, respiratory tract and kidney filters",
+    "life": "Persistent upper airway or ear symptoms can occur alongside lung inflammation. Kidney disease may first be apparent from urine or blood results.",
+    "biology": "Granulomas are organized collections of inflammatory cells. Granulomatous inflammation in the respiratory tract can accompany vessel injury. Antibodies against proteinase 3 (PR3) are common in this pattern.",
+    "readout": "An antineutrophil cytoplasmic antibody (ANCA) test identifies a target. A tissue sample can show vessel injury and kidney filters with few immune deposits. These levels of evidence complement each other.",
+    "outcome": "Follow activity, relapse, filtration, damage and treatment harms. Separate a new inflammatory lung finding from a scar left by previous disease.",
+    "limit": "PR3 and myeloperoxidase antibody patterns overlap across vasculitides. A positive result alone cannot assign a clinical subtype.",
+    "peer": 7,
+    "lesson": 26,
+    "lab": "kidney",
+    "refs": [
+      "gpa",
+      "anca",
+      "vasc",
+      "renal",
+      "chapel"
+    ],
+    "evidence": "Inflamed vessels and respiratory granulomas link immune activity to tissue damage. A biopsy may capture only part of that pattern."
+  },
+  {
+    "id": 7,
+    "name": "Microscopic polyangiitis",
+    "aliases": [
+      "MPA",
+      "MPO",
+      "ANCA",
+      "pauci-immune glomerulonephritis"
+    ],
+    "organs": [
+      "vessel",
+      "kidney",
+      "lung",
+      "nerve"
+    ],
+    "mechanism": "Small-vessel inflammation",
+    "target": "Small vessels in the kidney, lung and other tissues",
+    "life": "A fall in kidney function, lung bleeding or nerve symptoms can arise from inflammation of small vessels. The mix of organs involved varies.",
+    "biology": "Activated neutrophils can injure vessel walls. Myeloperoxidase (MPO) is a frequent ANCA target. Kidney inflammation can be intense even when antibody deposits are sparse in the biopsy.",
+    "readout": "Compare blood tests for MPO or PR3 with a tissue pattern and with kidney function. The characteristic respiratory granulomas of granulomatosis with polyangiitis are not a defining feature here.",
+    "outcome": "Trials distinguish control of inflammation, freedom from relapse, lasting kidney impairment and adverse events. A stable creatinine result addresses only one outcome.",
+    "limit": "Pauci-immune means few deposits are seen. It says little about the amount of inflammation or the extent of permanent damage.",
+    "peer": 8,
+    "lesson": 26,
+    "lab": "kidney",
+    "refs": [
+      "mpa",
+      "vasc",
+      "anca",
+      "renal",
+      "chapel"
+    ],
+    "evidence": "Small-vessel injury can occur with little antibody deposited in tissue. A blood autoantibody can still be relevant."
+  },
+  {
+    "id": 8,
+    "name": "Anti-GBM disease",
+    "aliases": [
+      "Anti-glomerular basement membrane disease",
+      "Goodpasture",
+      "pulmonary renal syndrome"
+    ],
+    "organs": [
+      "kidney",
+      "lung"
+    ],
+    "mechanism": "Tissue-bound antibody",
+    "target": "Type IV collagen in basement membranes",
+    "life": "The kidney filters can lose function rapidly. Some people also develop bleeding into the air sacs of the lungs. Kidney involvement can occur without lung bleeding.",
+    "biology": "Antibodies recognize a component of type IV collagen in basement membranes. Binding along a continuous structure can produce a smooth linear pattern of immunoglobulin in kidney tissue.",
+    "readout": "Serum antibody measurements and kidney immunofluorescence sample different compartments. Filtration and the need for kidney support measure consequences of injury.",
+    "outcome": "Loss of measurable circulating antibody, recovery of kidney function and the course of lung disease are distinct outcomes. Established scarring may persist after immune activity changes.",
+    "limit": "Some people also have ANCA. Double positivity complicates any rule that forces these patterns into mutually exclusive groups.",
+    "peer": 7,
+    "lesson": 26,
+    "lab": "kidney",
+    "refs": [
+      "gbm",
+      "renal"
+    ],
+    "evidence": "Linear binding along the filter wall in kidney tissue matches the distribution of the antibody’s target."
+  },
+  {
+    "id": 9,
+    "name": "Type 1 diabetes",
+    "aliases": [
+      "T1D",
+      "T1DM",
+      "islet autoantibodies",
+      "beta cells",
+      "C-peptide"
+    ],
+    "organs": [
+      "pancreas"
+    ],
+    "mechanism": "Cell-mediated injury",
+    "target": "Insulin-producing beta cells in pancreatic islets",
+    "life": "Immune changes can precede symptoms. As insulin production becomes insufficient, thirst, frequent urination and weight loss may appear. Glucose management becomes a daily task.",
+    "biology": "T cells are involved in beta-cell destruction. Islet antibodies mark an immune response and help researchers define earlier stages. They cannot directly count the remaining beta cells.",
+    "readout": "Islet antibodies, glucose patterns and C-peptide measure recognition, regulation of blood sugar and endogenous insulin secretion respectively. C-peptide is released during production of insulin.",
+    "outcome": "TN-10 measured time to clinical diagnosis in relatives at high risk. PROTECT studied preservation of secretion after diagnosis. Glucose control and episodes of low glucose deserve separate attention.",
+    "limit": "A delay in reaching a clinical endpoint cannot establish prevention for life. Trial eligibility and later regulatory indications may differ.",
+    "peer": 10,
+    "lesson": 22,
+    "lab": "tn10",
+    "refs": [
+      "diabetes",
+      "stages",
+      "tn",
+      "protect",
+      "tz"
+    ],
+    "evidence": "Islet antibodies can precede clinical diabetes. Intervening in T-cell signaling can change the time to diagnosis in a selected group."
+  },
+  {
+    "id": 10,
+    "name": "Graves’ disease",
+    "aliases": [
+      "Graves",
+      "Basedow disease",
+      "thyroid eye disease"
+    ],
+    "organs": [
+      "thyroid",
+      "eye"
+    ],
+    "mechanism": "Receptor stimulation",
+    "target": "Thyroid-stimulating hormone receptor (TSHR)",
+    "life": "A racing heart, tremor or feeling overheated can reflect excess thyroid hormone. Eye symptoms can follow a different course from changes in the blood.",
+    "biology": "The thyroid normally responds to a signal from the pituitary. Stimulating antibodies can activate the same receptor, keeping hormone production high even when that pituitary signal falls.",
+    "readout": "A receptor antibody test asks about immune recognition. Free thyroid hormones and thyroid-stimulating hormone (TSH) describe different parts of the feedback loop.",
+    "outcome": "A study can track hormone control, recurrence, heart symptoms and eye function separately. A hormone result cannot capture double vision or the burden of eye discomfort.",
+    "limit": "Receptor binding assays and functional stimulation assays answer different questions. A thyroid antibody alone does not establish the cause of every symptom.",
+    "peer": 11,
+    "lesson": 21,
+    "lab": "antibody",
+    "refs": [
+      "graves",
+      "hashi",
+      "preg"
+    ],
+    "evidence": "Stimulation of the receptor supplies a functional link between binding and excess hormone output."
+  },
+  {
+    "id": 11,
+    "name": "Hashimoto’s thyroiditis",
+    "aliases": [
+      "Hashimoto",
+      "chronic lymphocytic thyroiditis",
+      "autoimmune hypothyroidism",
+      "TPO"
+    ],
+    "organs": [
+      "thyroid"
+    ],
+    "mechanism": "Cell-mediated injury",
+    "target": "Thyroid follicles and thyroid peroxidase (TPO)",
+    "life": "A gland can maintain hormone output for a time despite inflammation. When production falls, fatigue, cold sensitivity and slowed activity can affect everyday tasks.",
+    "biology": "Immune cells enter thyroid tissue and can progressively damage hormone-producing follicles. Antibodies to TPO are common markers of thyroid autoimmunity. This differs from stimulating the TSH receptor.",
+    "readout": "TSH reflects the pituitary response and free T4 measures circulating thyroid hormone. Anti-TPO describes a different feature. Follow the measurements over time.",
+    "outcome": "Hormone replacement studies can examine circulating hormone, energy and symptoms. Restored hormone supply by itself tells little about the persistence of immune recognition.",
+    "limit": "A positive anti-TPO test can coexist with normal thyroid function. A transient period of hormone release from damaged tissue can complicate the picture.",
+    "peer": 10,
+    "lesson": 21,
+    "lab": "antibody",
+    "refs": [
+      "hashi",
+      "graves",
+      "preg"
+    ],
+    "evidence": "Immune infiltration and progressive loss of functioning thyroid tissue support injury. The enzyme antibody alone cannot explain the loss."
+  },
+  {
+    "id": 12,
+    "name": "Autoimmune adrenalitis",
+    "aliases": [
+      "Autoimmune Addison disease",
+      "adrenal insufficiency",
+      "21-hydroxylase"
+    ],
+    "organs": [
+      "adrenal"
+    ],
+    "mechanism": "Cell-mediated injury",
+    "target": "Hormone-producing adrenal cortex",
+    "life": "Fatigue, weakness, weight loss or dizziness can reflect insufficient adrenal hormones. Autoimmune disease of another endocrine organ can occur in the same person.",
+    "biology": "Immune injury removes cells from the outer adrenal gland. Loss of cortisol and sometimes aldosterone affects stress responses and salt balance. Antibodies to 21-hydroxylase can mark this process.",
+    "readout": "An antibody result concerns the cause. Measurements of cortisol and the pituitary hormone ACTH address the function of the adrenal axis. The distinction matters in studies of organ reserve.",
+    "outcome": "Track hormone insufficiency, function, quality of life and acute complications. Replacing a missing hormone addresses its effects even if the immune process persists.",
+    "limit": "Primary adrenal failure has causes beyond autoimmunity. Shared endocrine disease does not imply that every person has a single-gene syndrome.",
+    "peer": 11,
+    "lesson": 21,
+    "lab": "targets",
+    "refs": [
+      "adrenal",
+      "aps1"
+    ],
+    "evidence": "In autoimmune forms, adrenal antibodies support an immune origin. Cortisol deficiency can also arise by other routes."
+  },
+  {
+    "id": 13,
+    "name": "Celiac disease",
+    "aliases": [
+      "Coeliac disease",
+      "gluten enteropathy",
+      "tTG",
+      "dermatitis herpetiformis",
+      "HLA-DQ2",
+      "HLA-DQ8"
+    ],
+    "organs": [
+      "gut",
+      "skin"
+    ],
+    "mechanism": "Antigen presentation",
+    "target": "Gluten peptides and tissue transglutaminase",
+    "life": "Abdominal symptoms, impaired nutrient absorption or anemia may occur. Some people have few intestinal symptoms, even when there is tissue injury or an itchy blistering rash.",
+    "biology": "In susceptible people, tissue transglutaminase modifies gluten peptides. Certain HLA proteins present them to T cells. Antibodies can also target the body’s own transglutaminase. Trigger and self-target differ.",
+    "readout": "Serology samples antibodies. Small-bowel biopsy samples the intestinal projections called villi. A skin biopsy can show IgA deposition in dermatitis herpetiformis. The exposure context affects interpretation.",
+    "outcome": "Study reports may focus on symptoms, antibody decline, healing of villi or nutrient status. A change in one need not occur at the same time as the others.",
+    "limit": "Susceptibility HLA variants occur in people who never develop disease. A positive genetic test alone does not establish intestinal damage.",
+    "peer": 14,
+    "lesson": 23,
+    "lab": "gut",
+    "refs": [
+      "celiac",
+      "gluten",
+      "dh"
+    ],
+    "evidence": "HLA-linked recognition of gluten helps connect an external exposure with a tissue-specific immune response."
+  },
+  {
+    "id": 14,
+    "name": "Autoimmune hepatitis",
+    "aliases": [
+      "AIH",
+      "smooth muscle antibody",
+      "SMA",
+      "liver inflammation"
+    ],
+    "organs": [
+      "liver"
+    ],
+    "mechanism": "Tissue inflammation",
+    "target": "Liver cells and the interface with portal tracts",
+    "life": "Some people first have abnormal blood tests. Fatigue, jaundice and progressive scarring can also occur. The course can include relapses.",
+    "biology": "Immune inflammation can damage hepatocytes, the working cells of the liver. Several autoantibodies can accompany this process. No single blood antibody describes the complete tissue pattern.",
+    "readout": "Aminotransferases reflect liver-cell injury. Immunoglobulin G and serology add immune context. Biopsy can show inflammation and fibrosis. Viral and medication-related injury can resemble aspects of the picture.",
+    "outcome": "Biochemical improvement, improvement on biopsy, symptom relief and avoiding advanced scarring are distinct goals over different time frames.",
+    "limit": "A positive antinuclear antibody is shared across diseases. A marker of liver-cell injury does not identify the underlying cause by itself.",
+    "peer": 15,
+    "lesson": 23,
+    "lab": "gut",
+    "refs": [
+      "aih",
+      "ana"
+    ],
+    "evidence": "Inflammation around the portal tracts supports a pattern of injury. No individual laboratory marker establishes its cause."
+  },
+  {
+    "id": 15,
+    "name": "Primary biliary cholangitis",
+    "aliases": [
+      "PBC",
+      "primary biliary cirrhosis",
+      "AMA",
+      "cholestasis"
+    ],
+    "organs": [
+      "liver"
+    ],
+    "mechanism": "Bile duct injury",
+    "target": "Small bile ducts inside the liver",
+    "life": "Itching or fatigue can disrupt sleep and daily activity. A person may also have abnormal blood tests before prominent symptoms. Long-term injury can lead to scarring.",
+    "biology": "The immune response damages small bile ducts, impairing the movement of bile. Antimitochondrial antibodies are common markers. The tissue affected differs from the principal target in autoimmune hepatitis.",
+    "readout": "Alkaline phosphatase can reflect impaired bile flow. Antibody results give context. Imaging helps evaluate obstruction and other explanations. Histology can add evidence where patterns overlap.",
+    "outcome": "Assess bile-flow markers, symptoms and longer-term outcomes separately. A fall in a laboratory marker cannot directly measure relief of itching.",
+    "limit": "The older name included cirrhosis, although advanced scarring is not required. Overlap with other liver disease can complicate a simple two-column comparison.",
+    "peer": 14,
+    "lesson": 23,
+    "lab": "gut",
+    "refs": [
+      "pbc",
+      "aih"
+    ],
+    "evidence": "The distribution of small duct injury and a characteristic antibody pattern point to a specific clinical syndrome."
+  },
+  {
+    "id": 16,
+    "name": "Autoimmune gastritis",
+    "aliases": [
+      "AIG",
+      "atrophic gastritis",
+      "pernicious anemia",
+      "intrinsic factor"
+    ],
+    "organs": [
+      "gut",
+      "blood"
+    ],
+    "mechanism": "Cell-mediated injury",
+    "target": "Acid-producing parietal cells in the stomach",
+    "life": "Loss of iron or vitamin B12 can present as fatigue or anemia. The effects of vitamin B12 deficiency may also involve nerves. Stomach symptoms may be limited.",
+    "biology": "Loss of parietal cells reduces acid and intrinsic factor, a protein needed to absorb vitamin B12. Nutrient deficiency can thus emerge far from the original site of immune injury.",
+    "readout": "Parietal cell and intrinsic factor antibodies support the immune hypothesis. Gastric tissue shows the distribution of gland loss. Blood counts and nutrient studies measure downstream consequences.",
+    "outcome": "Changes in iron status, B12, blood counts and gastric histology follow different timelines. Improvement of anemia need not imply recovery of gastric glands.",
+    "limit": "Pernicious anemia is a later manifestation. Other causes of anemia or gastric atrophy, including infection, require separate consideration.",
+    "peer": 13,
+    "lesson": 23,
+    "lab": "gut",
+    "refs": [
+      "gastritis"
+    ],
+    "evidence": "The distribution of gland loss in stomach tissue helps distinguish this process from a general nutritional deficiency."
+  },
+  {
+    "id": 17,
+    "name": "Multiple sclerosis",
+    "aliases": [
+      "MS",
+      "demyelination",
+      "relapsing MS",
+      "progressive MS"
+    ],
+    "organs": [
+      "brain",
+      "eye"
+    ],
+    "mechanism": "Central nervous system inflammation",
+    "target": "Myelin and axons in the brain, spinal cord and optic pathways",
+    "life": "Vision, sensation, movement or fatigue can change during attacks. Some people accumulate disability gradually, including between recognizable attacks.",
+    "biology": "Immune activity in the central nervous system damages myelin, the insulation around nerve fibers. Axonal damage can impair function even after inflammation settles. B and T cells both contribute.",
+    "readout": "MRI can locate lesions over space and time. Cerebrospinal fluid can show local antibody production. Neither a lesion nor an antibody band identifies a universal self-antigen.",
+    "outcome": "Attack frequency, new lesions, disability progression and lived fatigue capture different dimensions. Suppressing new lesions cannot demonstrate repair of old axonal damage.",
+    "limit": "A longitudinal link with prior Epstein–Barr virus infection strengthens a timing argument. Exposure alone cannot establish an individual outcome or the exact mechanism.",
+    "peer": 18,
+    "lesson": 28,
+    "lab": "genes",
+    "refs": [
+      "ms",
+      "bcells",
+      "ebv",
+      "nmo"
+    ],
+    "evidence": "Changing B-cell populations can alter disease activity. This implicates an immune pathway without identifying one universal antigen."
+  },
+  {
+    "id": 18,
+    "name": "AQP4-positive neuromyelitis optica spectrum disorder",
+    "aliases": [
+      "NMOSD",
+      "NMO",
+      "Devic disease",
+      "aquaporin-4",
+      "AQP4-IgG"
+    ],
+    "organs": [
+      "eye",
+      "brain"
+    ],
+    "mechanism": "Tissue-bound antibody",
+    "target": "Aquaporin-4 water channels on astrocytes",
+    "life": "Attacks may impair vision or spinal cord function. A single episode can leave substantial disability. The anatomical pattern can overlap with other inflammatory disorders.",
+    "biology": "In the antibody-positive form, immunoglobulin G recognizes a water channel on supportive cells called astrocytes. Injury to these cells can also affect myelin and nerve fibers.",
+    "readout": "Antibody specificity, attack pattern and MRI location supply complementary evidence. Distinguish the antibody-defined group from a broader historical label based on optic and spinal involvement.",
+    "outcome": "Relapse prevention addresses future attacks. Recovery of vision, mobility or bladder function reflects the effects of damage already sustained.",
+    "limit": "An attack affecting the optic nerve does not by itself identify aquaporin-4 as a target. MOG-associated disease has a separate definition.",
+    "peer": 19,
+    "lesson": 28,
+    "lab": "antibody",
+    "refs": [
+      "nmo",
+      "mog"
+    ],
+    "evidence": "Recognition of a defined water channel and the distribution of astrocyte injury connect the antibody to a particular cell type."
+  },
+  {
+    "id": 19,
+    "name": "MOG antibody-associated disease",
+    "aliases": [
+      "MOGAD",
+      "myelin oligodendrocyte glycoprotein",
+      "optic neuritis"
+    ],
+    "organs": [
+      "eye",
+      "brain"
+    ],
+    "mechanism": "Antibody-associated inflammation",
+    "target": "Myelin oligodendrocyte glycoprotein (MOG)",
+    "life": "Optic neuritis, spinal inflammation and broader brain syndromes occur in different patterns. Some courses involve a single attack while others relapse.",
+    "biology": "MOG is displayed on the surface of central nervous system myelin. Antibodies to this target define a different association from antibodies to an astrocyte water channel.",
+    "readout": "The international panel links a compatible clinical event with a suitable antibody assay and assessment of alternative diagnoses. The strength and context of the laboratory finding matter.",
+    "outcome": "Recovery after an attack and prevention of recurrence answer different questions. Assess vision, mobility or cognition according to the sites involved.",
+    "limit": "Testing a broad low-probability population can produce misleading positives. The presence of a marker alone cannot predict a relapsing course.",
+    "peer": 18,
+    "lesson": 28,
+    "lab": "antibody",
+    "refs": [
+      "mog",
+      "nmo"
+    ],
+    "evidence": "Antibody detection in defined clinical syndromes supports a distinct disease group. The exact route to injury may vary."
+  },
+  {
+    "id": 20,
+    "name": "Anti-NMDA receptor encephalitis",
+    "aliases": [
+      "NMDAR encephalitis",
+      "autoimmune encephalitis",
+      "GluN1"
+    ],
+    "organs": [
+      "brain"
+    ],
+    "mechanism": "Receptor interference",
+    "target": "NMDA receptors at neuronal synapses",
+    "life": "Changes in behavior, thinking, speech or movement can develop alongside seizures. Recovery can be prolonged, with cognition and return to usual activities lagging behind other improvements.",
+    "biology": "Antibodies against a receptor involved in communication between neurons can reduce receptor availability at the cell surface. This is one form of autoimmune encephalitis.",
+    "readout": "Antibody evidence in cerebrospinal fluid is especially important. Brain imaging, electrical recordings and the evolving clinical syndrome contribute other information. Infection is an important alternative explanation.",
+    "outcome": "Study results should identify when function was measured and whether cognition, recurrence or participation in school or work was assessed.",
+    "limit": "An isolated serum result or a single symptom is insufficient. Other types of autoimmune encephalitis have different targets and associations.",
+    "peer": 21,
+    "lesson": 30,
+    "lab": "antibody",
+    "refs": [
+      "nmda"
+    ],
+    "evidence": "Receptor-directed antibodies link the clinical syndrome to a specific signaling system in the brain."
+  },
+  {
+    "id": 21,
+    "name": "Myasthenia gravis",
+    "aliases": [
+      "MG",
+      "generalized myasthenia",
+      "AChR",
+      "MuSK"
+    ],
+    "organs": [
+      "muscle",
+      "nerve",
+      "eye"
+    ],
+    "mechanism": "Receptor interference",
+    "target": "Acetylcholine receptor (AChR) or muscle-specific kinase (MuSK)",
+    "life": "Drooping eyelids, double vision, difficulty chewing or limb weakness can fluctuate. Repeated activity can expose reduced transmission at the nerve–muscle junction.",
+    "biology": "AChR antibodies can promote receptor loss, impair binding or recruit complement at the muscle surface. MuSK antibodies can disrupt the organization of receptor clusters by a different route.",
+    "readout": "Antibody specificity helps distinguish mechanisms. Electrical tests probe transmission. A report of tiring while chewing describes a consequence neither test directly measures.",
+    "outcome": "The ADAPT study used sustained improvement on a daily-activities scale in an AChR-positive subgroup. Adverse events were assessed in a wider treated group.",
+    "limit": "An absent AChR antibody does not exclude other immune targets. Do not apply results from an antibody-defined trial population to every form of weakness.",
+    "peer": 22,
+    "lesson": 29,
+    "lab": "targets",
+    "refs": [
+      "mg",
+      "mg2",
+      "adapt"
+    ],
+    "evidence": "Antibodies can interfere directly with receptor availability or with the signals keeping receptors clustered at the synapse."
+  },
+  {
+    "id": 22,
+    "name": "Lambert–Eaton myasthenic syndrome",
+    "aliases": [
+      "LEMS",
+      "Lambert-Eaton",
+      "voltage-gated calcium channels",
+      "VGCC"
+    ],
+    "organs": [
+      "nerve",
+      "muscle"
+    ],
+    "mechanism": "Calcium channel interference",
+    "target": "Presynaptic P/Q-type calcium channels",
+    "life": "Leg weakness may make rising from a chair difficult. Dry mouth and reduced reflexes can occur. Strength may improve briefly after activation.",
+    "biology": "Antibodies can impair calcium entry at a nerve ending. Less acetylcholine is released. The problem lies upstream of the muscle receptors usually affected in myasthenia gravis.",
+    "readout": "A change in the electrical muscle response after activation provides functional evidence. A calcium-channel antibody identifies an immune association. Some cases accompany small-cell lung cancer.",
+    "outcome": "Distinguish short-lived facilitation, sustained daily function and outcomes related to an associated tumor. They have different time scales and causes.",
+    "limit": "A similar complaint of weakness can arise from either side of the synapse. The paraneoplastic association does not mean all cases involve cancer.",
+    "peer": 21,
+    "lesson": 29,
+    "lab": "antibody",
+    "refs": [
+      "lems",
+      "mg"
+    ],
+    "evidence": "Antibody specificity and an electrical response that changes after activation support failure on the nerve side of the junction."
+  },
+  {
+    "id": 23,
+    "name": "Guillain–Barré syndrome",
+    "aliases": [
+      "GBS",
+      "acute inflammatory demyelinating polyneuropathy",
+      "AIDP",
+      "AMAN"
+    ],
+    "organs": [
+      "nerve"
+    ],
+    "mechanism": "Peripheral nerve inflammation",
+    "target": "Peripheral nerve myelin or axons, depending on subtype",
+    "life": "Rapidly changing weakness, altered sensation or pain can follow an infection. Recovery may take much longer than the initial progression, and fatigue or weakness can persist.",
+    "biology": "Immune-associated damage can predominantly affect myelin or the axon. In certain variants, a response to a microbial structure can also recognize a nerve component.",
+    "readout": "The timing of progression, examination, nerve conduction and cerebrospinal fluid provide different evidence. A recent infection alone does not identify a specific immune target.",
+    "outcome": "Time to regain independent walking, breathing support and long-term fatigue are different outcomes. Discharge from hospital does not imply full recovery.",
+    "limit": "Subtypes and time courses vary. A chronic relapsing neuropathy can resemble the acute syndrome near onset.",
+    "peer": 24,
+    "lesson": 29,
+    "lab": "antibody",
+    "refs": [
+      "gbs",
+      "cidp"
+    ],
+    "evidence": "Some subgroups have antibodies to nerve-associated molecules. The same antibody mechanism cannot be assigned to every subtype."
+  },
+  {
+    "id": 24,
+    "name": "Chronic inflammatory demyelinating polyneuropathy",
+    "aliases": [
+      "CIDP",
+      "chronic inflammatory demyelinating polyradiculoneuropathy",
+      "nodopathy"
+    ],
+    "organs": [
+      "nerve"
+    ],
+    "mechanism": "Peripheral nerve inflammation",
+    "target": "Myelin of peripheral nerves and roots",
+    "life": "Typical disease causes progressive or relapsing weakness and sensory loss over at least eight weeks. Poor balance or hand weakness can restrict ordinary tasks. Variants differ.",
+    "biology": "Immune-mediated injury affects conduction along peripheral nerves. A single universal antibody target has not been established. Antibody-defined nodal disorders are now considered separately in major criteria.",
+    "readout": "Nerve conduction studies test for a pattern of demyelination. The clinical distribution, tempo and assessment of alternative neuropathies remain important.",
+    "outcome": "Follow strength, sensation, walking and disability over time. A change in nerve conduction need not capture how far someone can walk.",
+    "limit": "A report of feeling better alone cannot confirm the diagnosis. Comparing studies requires checking the diagnostic criteria and whether nodopathies were included.",
+    "peer": 23,
+    "lesson": 29,
+    "lab": "antibody",
+    "refs": [
+      "cidp",
+      "nodes",
+      "gbs"
+    ],
+    "evidence": "Slowed or blocked conduction can localize peripheral nerve dysfunction. It cannot identify a shared immune target across all cases."
+  },
+  {
+    "id": 25,
+    "name": "Vitiligo",
+    "aliases": [
+      "Nonsegmental vitiligo",
+      "melanocytes",
+      "depigmentation"
+    ],
+    "organs": [
+      "skin"
+    ],
+    "mechanism": "Cell-mediated injury",
+    "target": "Pigment-producing melanocytes",
+    "life": "Areas of skin lose pigment. How visible the change is, where it occurs and how it affects social life may matter as much to a person as the total area affected.",
+    "biology": "In common autoimmune forms, immune cells target melanocytes. Pigment loss follows a change in these specialized cells. This is a different tissue process from a break in skin adhesion.",
+    "readout": "Distribution, evolution and examination of pigment loss help describe a pattern. An associated autoimmune condition can coexist without explaining the extent of the skin findings.",
+    "outcome": "Track spread, stability, return of pigment in defined regions and quality of life. Improvement on the face need not represent the rest of the body.",
+    "limit": "An area measure can conceal how much a small change in a conspicuous site matters. Different causes of pale skin require different explanations.",
+    "peer": 26,
+    "lesson": 24,
+    "lab": "gut",
+    "refs": [
+      "vit",
+      "skin"
+    ],
+    "evidence": "The distribution of lost pigment cells and the immune response against them link local tissue change to the visible finding."
+  },
+  {
+    "id": 26,
+    "name": "Alopecia areata",
+    "aliases": [
+      "AA",
+      "alopecia totalis",
+      "alopecia universalis"
+    ],
+    "organs": [
+      "skin"
+    ],
+    "mechanism": "Cell-mediated injury",
+    "target": "The growing hair follicle",
+    "life": "Hair loss can be patchy or extensive and can involve eyebrows or eyelashes. Regrowth and recurrence affect how people experience the condition over time.",
+    "biology": "Immune cells disrupt normal growth in hair follicles. The follicle can retain the potential to produce hair, helping explain why growth can resume.",
+    "readout": "The pattern of hair loss and the presence or absence of scarring matter. A scalp assessment misses eyebrow, eyelash and body hair changes.",
+    "outcome": "A study can report how much scalp hair returned, when it returned and whether the benefit persisted. Each result needs a baseline and a time point.",
+    "limit": "A single photograph cannot determine the trajectory. Coexisting thyroid autoimmunity does not establish why an individual lost hair.",
+    "peer": 25,
+    "lesson": 24,
+    "lab": "targets",
+    "refs": [
+      "alopecia",
+      "skin"
+    ],
+    "evidence": "Immune activity around the hair follicle can disrupt growth even when the follicle retains the capacity for regrowth."
+  },
+  {
+    "id": 27,
+    "name": "Pemphigus vulgaris",
+    "aliases": [
+      "PV",
+      "desmoglein",
+      "mucosal pemphigus"
+    ],
+    "organs": [
+      "skin",
+      "gland"
+    ],
+    "mechanism": "Adhesion failure",
+    "target": "Desmogleins in junctions between epidermal cells",
+    "life": "Painful mouth erosions can make eating difficult. Fragile blisters may break quickly and leave exposed areas of skin. Mucosal and skin involvement vary.",
+    "biology": "Antibodies directed against desmoglein 3, sometimes also desmoglein 1, disrupt connections between neighboring cells. A split forms within the epithelium.",
+    "readout": "The level of separation on histology and the intercellular antibody pattern on immunofluorescence add information to circulating antibody specificity.",
+    "outcome": "Follow new erosions, healing, oral function, remission and the burden of immunosuppression. A lower antibody signal alone cannot show that mucosa has healed.",
+    "limit": "Different pemphigus subtypes recognize different combinations of adhesion proteins. A blister is a shared sign across multiple tissue mechanisms.",
+    "peer": 28,
+    "lesson": 24,
+    "lab": "gut",
+    "refs": [
+      "blister",
+      "bull"
+    ],
+    "evidence": "Antibody binding between skin cells matches the location where the cells detach."
+  },
+  {
+    "id": 28,
+    "name": "Bullous pemphigoid",
+    "aliases": [
+      "BP",
+      "BP180",
+      "collagen XVII",
+      "BP230",
+      "pemphigoid"
+    ],
+    "organs": [
+      "skin"
+    ],
+    "mechanism": "Adhesion failure",
+    "target": "Anchoring proteins at the epidermal basement membrane",
+    "life": "Itching may precede tense blisters. Sleep disruption and fragile skin can be important even when the number of blisters is small. Disease is more common later in life.",
+    "biology": "The immune response recognizes proteins including BP180 at the junction between the epidermis and underlying tissue. Inflammation helps create separation beneath the epidermis.",
+    "readout": "Linear immune staining along the basement membrane is a tissue observation. Antibody assays and the level of blistering give related evidence. The tissue location distinguishes this from pemphigus.",
+    "outcome": "New blister formation, itch, time to control and adverse effects can move differently. Studies need to describe age, other illness and follow-up.",
+    "limit": "Linear staining in skin and linear staining in kidney occur in different tissues with different targets. The adjective alone cannot identify a disease.",
+    "peer": 27,
+    "lesson": 24,
+    "lab": "kidney",
+    "refs": [
+      "blister",
+      "bull",
+      "gbm"
+    ],
+    "evidence": "Staining at the junction beneath the epidermis matches a different plane of separation from that in pemphigus."
+  },
+  {
+    "id": 29,
+    "name": "Immune thrombocytopenia",
+    "aliases": [
+      "ITP",
+      "immune thrombocytopenic purpura",
+      "platelets"
+    ],
+    "organs": [
+      "blood"
+    ],
+    "mechanism": "Blood cell loss",
+    "target": "Circulating platelets and their production",
+    "life": "Bruising, tiny skin hemorrhages or mucosal bleeding may occur. A low platelet count can also be discovered without obvious bleeding. Course varies with age and time.",
+    "biology": "Immune mechanisms can shorten platelet survival and interfere with platelet production. The balance between loss and replacement helps determine the circulating count.",
+    "readout": "A blood count establishes the reduction. Other blood cells, the blood film and competing causes provide context. A count alone does not establish immune destruction.",
+    "outcome": "Separate a platelet response from important bleeding, need for rescue therapy, fatigue and duration of benefit. Define any response threshold within its own study.",
+    "limit": "Low platelets occur in more than one disorder. Destruction of platelets in isolation differs from consumption in small-vessel clots.",
+    "peer": 32,
+    "lesson": 25,
+    "lab": "targets",
+    "refs": [
+      "itp",
+      "ttp"
+    ],
+    "evidence": "Accelerated platelet clearance and reduced supply can contribute together. Their individual contributions are hard to infer from a count."
+  },
+  {
+    "id": 30,
+    "name": "Warm autoimmune hemolytic anemia",
+    "aliases": [
+      "wAIHA",
+      "AIHA",
+      "warm antibody hemolysis",
+      "direct antiglobulin test"
+    ],
+    "organs": [
+      "blood"
+    ],
+    "mechanism": "Blood cell loss",
+    "target": "Antibody-coated red cells",
+    "life": "Rapid loss of red cells can cause fatigue, breathlessness or jaundice. The effect on daily function depends in part on how quickly the loss occurs and how well marrow compensates.",
+    "biology": "Antibodies that react at body temperature, usually IgG, coat red cells. Phagocytes can remove these cells from circulation, particularly in the spleen. Complement can also participate.",
+    "readout": "The direct antiglobulin test detects material bound to red cells. Reticulocytes, bilirubin, lactate dehydrogenase and haptoglobin help evaluate actual hemolysis and compensation.",
+    "outcome": "Hemoglobin recovery, resolution of hemolysis, transfusion needs and treatment-related harms are distinct measures. A persistent positive antibody test can outlast active anemia.",
+    "limit": "Red-cell coating alone does not establish ongoing destruction. Cold-reactive disease has a different pattern and requires its own interpretation.",
+    "peer": 29,
+    "lesson": 25,
+    "lab": "targets",
+    "refs": [
+      "warm",
+      "aiha"
+    ],
+    "evidence": "Red-cell coating together with evidence of increased destruction links binding to cell loss more closely than either finding alone."
+  },
+  {
+    "id": 31,
+    "name": "Antiphospholipid syndrome",
+    "aliases": [
+      "APS",
+      "antiphospholipid antibodies",
+      "lupus anticoagulant",
+      "anticardiolipin"
+    ],
+    "organs": [
+      "blood",
+      "vessel",
+      "pregnancy"
+    ],
+    "mechanism": "Thromboinflammation",
+    "target": "Phospholipid-binding proteins and clotting pathways",
+    "life": "Blood clots can affect veins or arteries. Certain pregnancy complications are another manifestation. Events can occur separately or alongside systemic lupus.",
+    "biology": "Antibodies recognize phospholipid-associated targets. Interactions with vascular cells and coagulation can favor clotting. Placental complications involve additional pathways.",
+    "readout": "Antibody type, persistence and the nature of clinical events matter. The name lupus anticoagulant describes a laboratory effect that can accompany a tendency toward thrombosis.",
+    "outcome": "Track recurrent thrombosis, bleeding and specified pregnancy outcomes using their own denominators. Pregnancies can recur within the same participant.",
+    "limit": "A positive antibody result alone cannot establish the syndrome. A prolonged clotting test in the laboratory does not predict a single direction of clinical risk.",
+    "peer": 32,
+    "lesson": 27,
+    "lab": "antibody",
+    "refs": [
+      "aps",
+      "ro"
+    ],
+    "evidence": "Persistent antibody findings combined with defined clinical events support a syndrome. Their coexistence does not reveal every trigger for a clot."
+  },
+  {
+    "id": 32,
+    "name": "Immune thrombotic thrombocytopenic purpura",
+    "aliases": [
+      "iTTP",
+      "acquired TTP",
+      "ADAMTS13",
+      "thrombotic microangiopathy"
+    ],
+    "organs": [
+      "blood",
+      "vessel",
+      "kidney",
+      "brain"
+    ],
+    "mechanism": "Enzyme inhibition",
+    "target": "The enzyme ADAMTS13 and von Willebrand factor",
+    "life": "Small-vessel clots consume platelets and can disrupt blood flow to organs. Red cells can fragment as they pass through affected vessels. Organ symptoms can vary widely.",
+    "biology": "An immune response can severely reduce ADAMTS13 activity. Very large von Willebrand factor assemblies persist and encourage platelets to collect in small vessels.",
+    "readout": "Enzyme activity addresses a mechanism. Platelet counts, fragmented red cells and markers of hemolysis show consequences. Antibody findings help separate acquired and inherited deficiency.",
+    "outcome": "Clinical recovery, platelet recovery, restoration of enzyme activity and later relapse are different outcomes. State the definition and timing when comparing studies.",
+    "limit": "A low platelet count also occurs in immune thrombocytopenia. The pattern of red-cell injury and enzyme deficiency changes the biological explanation.",
+    "peer": 29,
+    "lesson": 25,
+    "lab": "targets",
+    "refs": [
+      "ttp",
+      "itp",
+      "warm"
+    ],
+    "evidence": "In the immune form, antibodies can interfere with the enzyme or reduce its availability. Loss of enzyme activity links this finding to small-vessel clotting."
+  }
+]
