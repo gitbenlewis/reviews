@@ -80,6 +80,10 @@ Explore CellOracle through blood cell development, then test what bulk RNA, sing
 
 Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.
 
+### [Single-cell trajectory analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/)
+
+Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction, then test those ideas against observed relatives in blood.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)
