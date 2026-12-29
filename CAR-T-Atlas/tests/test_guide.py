@@ -1,0 +1,56 @@
+"""Check the links, destinations and reading text inside the shipped guide."""
+
+import csv
+from pathlib import Path
+import unittest
+
+from pypdf import PdfReader
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+class Guide(unittest.TestCase):
+    def test_pdf(self):
+        path=ROOT/'output/pdf/CAR-T-reference-guide.pdf'
+        self.assertNotIn(b'/Users/',path.read_bytes())
+        pdf=PdfReader(path)
+        with (ROOT/'data/sources.csv').open(encoding='utf-8') as stream:
+            sources={row['id']:row['url'] for row in csv.DictReader(stream)}
+        pages=pdf.pages
+        targets={name:pdf.get_destination_page_number(dest)
+                 for name,dest in pdf.named_destinations.items()}
+        self.assertIn('/contents',targets)
+        self.assertIn('/early',targets)
+        self.assertTrue(all(0<=n<len(pages) for n in targets.values()))
+        seen=set()
+        online=set()
+        for page in pages:
+            size=page.mediabox
+            self.assertGreater(float(size.height),float(size.width))
+            self.assertIn('CAR-T',page.extract_text().replace('\n',' '))
+            for item in page.get('/Annots',[]):
+                link=item.get_object()
+                if link['/Subtype']!='/Link':
+                    continue
+                left,bottom,right,top=map(float,link['/Rect'])
+                self.assertTrue(-1<=left<right<=float(size.width)+1)
+                self.assertTrue(-1<=bottom<top<=float(size.height)+1)
+                if '/Dest' in link:
+                    name=link['/Dest']
+                    self.assertIn(name,targets)
+                    if name.startswith('/source-'):
+                        seen.add(name.removeprefix('/source-'))
+                else:
+                    action=link['/A']
+                    self.assertEqual(action['/S'],'/URI')
+                    self.assertTrue(action['/URI'].startswith('https://'))
+                    online.add(str(action['/URI']))
+        self.assertTrue(seen)
+        self.assertTrue(seen<=sources.keys())
+        self.assertEqual(online,{sources[k]for k in seen})
+        self.assertIn('CARTITUDE-4',pages[targets['/early']].extract_text())
+        self.assertTrue(pdf.trailer['/Root']['/StructTreeRoot'])
+
+
+if __name__=='__main__':
+    unittest.main()

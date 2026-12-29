@@ -1,0 +1,294 @@
+[
+  {
+    "part": 1,
+    "title": "Mina’s wait for an infusion",
+    "refs": [
+      "C1",
+      "C2",
+      "R33",
+      "S1"
+    ],
+    "story": "Mina, a fictional 19-year-old, has recurrent B-cell leukemia. Her family reads that 81% of patients in ELIANA achieved remission. At referral, which people does that percentage describe?",
+    "current": "One possible path takes Mina through collection and infusion. Among 75 infused participants, 45 had complete remission and 16 had remission with incomplete blood count recovery within three months.",
+    "alt": "A different path ends during the wait. In ELIANA, 17 people enrolled but never received cells. They remain relevant when asking what happened after enrollment.",
+    "decision": "Track the starting population. Neither result gives Mina a personal probability. The trial also omitted some people before enrollment.",
+    "quiz": [
+      {
+        "question": "Which starting group produced the widely quoted 81%?",
+        "options": [
+          "92 enrollees",
+          "107 screened people",
+          "75 infused participants"
+        ],
+        "correct": 2,
+        "why": "Sixty-one of 75 achieved the defined response. Using enrollment gives 61/92."
+      },
+      {
+        "question": "Can the US label’s 52 of 63 be added to the 61 of 75?",
+        "options": [
+          "No, the reports overlap",
+          "Yes, the dates differ",
+          "Yes, because only one used a regulator"
+        ],
+        "correct": 0,
+        "why": "Both analyses concern the same trial. Their analysis sets differ."
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Two recurrences, different clues",
+    "refs": [
+      "C36",
+      "G5",
+      "C67"
+    ],
+    "story": "Two fictional participants have recurrent leukemia after a CD19-directed treatment. Both initially had a remission. The marrow laboratory reports different CD19 results.",
+    "current": "In the first sample, CD19 remains detectable. The finding raises questions about ongoing cell activity, access and recognition. It does not identify a single cause.",
+    "alt": "In the second sample, the laboratory cannot detect CD19. Review the earlier sample, disease lineage, assay and timing before attributing the change to therapy.",
+    "decision": "A comparison of the two samples can organize competing explanations. It cannot choose a treatment for either person.",
+    "quiz": [
+      {
+        "question": "Which measurement addresses persistence most directly?",
+        "options": [
+          "The number of earlier treatment lines",
+          "Serial measurements of CAR T cells",
+          "The baseline CD19 stain alone"
+        ],
+        "correct": 1,
+        "why": "Serial measurements can establish whether cells remained detectable in a sampled compartment."
+      },
+      {
+        "question": "What would strengthen a claim of antigen loss?",
+        "options": [
+          "A single negative stain with no earlier test",
+          "A shorter manufacturing time",
+          "Comparable pre-treatment and recurrence measurements"
+        ],
+        "correct": 2,
+        "why": "A documented change in a comparable assay provides stronger evidence than an isolated result."
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Five papers and a misleading label",
+    "refs": [
+      "T1",
+      "T13",
+      "T15",
+      "T16",
+      "T17",
+      "C70"
+    ],
+    "story": "A fictional journal club places five designs in a column labeled “dual.” A participant suggests summarizing them as five tests of the same idea.",
+    "current": "Start with the BCMA example. Both binding domains point to BCMA. Place it beside a CD19 and CD22 receptor. The number of binding regions alone misses a difference in target count.",
+    "alt": "Now place AUTO3 beside pooled and sequential products. In one case two receptor types belong to a cell product. In another two populations share a delivery. In the last, a second treatment depends on what happens first.",
+    "decision": "Build one row per reported configuration and one column per feature. Do not add the number of rows in overlapping columns to count distinct designs.",
+    "quiz": [
+      {
+        "question": "Which example requires checking a second treatment milestone?",
+        "options": [
+          "The sequential study",
+          "The two BCMA-binding domains",
+          "The two receptors in AUTO3"
+        ],
+        "correct": 0,
+        "why": "A planned later treatment may not occur in everyone."
+      },
+      {
+        "question": "Which pair shares two target names but differs in receptor number?",
+        "options": [
+          "An interim and updated analysis of one arm",
+          "CD19-22.BB.z and AUTO3",
+          "Cilta-cel and a BCMA-only comparator"
+        ],
+        "correct": 1,
+        "why": "One uses two recognition regions in one receptor, the other two receptor proteins."
+      }
+    ]
+  },
+  {
+    "part": 4,
+    "title": "Three clocks on one chart",
+    "refs": [
+      "T18",
+      "C9",
+      "C23",
+      "C24",
+      "C25",
+      "C66"
+    ],
+    "story": "A fictional analyst compares a patient's own product, a banked donor product and an in vivo platform. The spreadsheet has only one column for days to treatment.",
+    "current": "A delivery interval from collection to arrival at a center omits time before collection and the interval from arrival to infusion. An available donor lot may have been made before a particular patient was screened.",
+    "alt": "For the in vivo platform the person receives a delivery product. Generation of modified cells follows exposure. Assigning a zero-day personal manufacturing time would create a spurious advantage.",
+    "decision": "Give each clock a start, an end and a population. A common eligibility-to-exposure measure could be compared only if the groups and rules for people who never receive treatment are also compatible.",
+    "quiz": [
+      {
+        "question": "Which interval belongs to the same clinical question across these platforms?",
+        "options": [
+          "Comparable enrollment to first exposure",
+          "Donor collection to cell detection in every person",
+          "Product release to blood count recovery alone"
+        ],
+        "correct": 0,
+        "why": "A shared start and a shared clinical event can align the question, subject to differences in eligibility."
+      },
+      {
+        "question": "Is a missing date equivalent to a milestone that never applies?",
+        "options": [
+          "No, preserve both states",
+          "Yes, replace both with zero",
+          "Yes, omit both studies"
+        ],
+        "correct": 0,
+        "why": "An unreported interval might be measured later. An inapplicable interval has no corresponding event."
+      }
+    ]
+  },
+  {
+    "part": 5,
+    "title": "Stable disease at week ten",
+    "refs": [
+      "C4",
+      "C5",
+      "C8",
+      "C9",
+      "C12",
+      "C13"
+    ],
+    "story": "Imagine a participant with stable lymphoma at week nine and no earlier progression, new treatment or death. A fictional data manager checks the status on day 70, exactly ten weeks after randomization.",
+    "current": "TRANSFORM’s response deadline has passed. Lack of a partial or complete response by week nine counts under that definition. BELINDA’s week-12 window opens the next day, on day 71.",
+    "alt": "ZUMA-7’s rule concerning a best response of stable disease extends to day 150. The person could still have a later response or another qualifying event.",
+    "decision": "These are different definitions applied to a teaching example. The trial data cannot be reclassified from their published survival curves alone.",
+    "quiz": [
+      {
+        "question": "How many definitions have reached the stated response deadline by week ten?",
+        "options": [
+          "Two",
+          "Three",
+          "One"
+        ],
+        "correct": 2,
+        "why": "Only the week-nine deadline has passed. This example holds all other events absent."
+      },
+      {
+        "question": "Would a treatment switch after a qualifying event erase the event?",
+        "options": [
+          "No",
+          "Yes, if a later response occurred",
+          "Yes, if the treatment was CAR-T"
+        ],
+        "correct": 0,
+        "why": "A later switch can affect survival. It cannot erase the earlier event in the primary time-to-first-event analysis."
+      }
+    ]
+  },
+  {
+    "part": 6,
+    "title": "A headline about five years",
+    "refs": [
+      "C28",
+      "C29",
+      "C3"
+    ],
+    "story": "A fictional editor sees “five years” in a trial update and proposes that a third of all people referred remained well at five years.",
+    "current": "The source follows 97 infused people in CARTITUDE-1. Of those, 32 met the observed long-remission definition. The trial enrolled 113 people and cannot tell us how many potential referrals never reached enrollment.",
+    "alt": "A separate time-to-event figure uses a changing risk set. A figure caption must describe the event, time origin and rules for incomplete follow-up. It cannot be rebuilt from the 32 alone.",
+    "decision": "A faithful headline would identify 32 of 97 recipients, the named trial, five or more years and the condition of no additional myeloma therapy.",
+    "quiz": [
+      {
+        "question": "Which extra group did the proposed headline silently introduce?",
+        "options": [
+          "People in the trial report",
+          "People referred but never enrolled",
+          "Long-term recipients"
+        ],
+        "correct": 1,
+        "why": "Referral has a wider scope than infusion, and the source lacks that full group."
+      },
+      {
+        "question": "Does five years of median follow-up mean everyone completed five years?",
+        "options": [
+          "Yes, if the study recruited adults",
+          "Yes, if the trial was single-arm",
+          "No"
+        ],
+        "correct": 2,
+        "why": "A median is a summary of a distribution. Some observation times can be shorter."
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "title": "A safety slide with two percentages",
+    "refs": [
+      "C8",
+      "C9",
+      "C75",
+      "R31"
+    ],
+    "story": "A fictional presenter labels two bars “ICANS” and enters 21% and 25% from two reports of ZUMA-7. They describe a rise in toxicity over time.",
+    "current": "The first paper reports grade three or worse neurologic events. The regulatory analysis includes additional diagnoses and specifies a conforming product population.",
+    "alt": "The reports use overlapping data. Recheck event terms, severity definitions, who was exposed and the reporting window. Do not treat publication date as the time of toxicity.",
+    "decision": "The corrected slide displays two dated assessments of a shared trial with their original terms and uncertainty. The data do not support a temporal trend.",
+    "quiz": [
+      {
+        "question": "Is a four-point rise over time established?",
+        "options": [
+          "No",
+          "Yes, because 25 is higher than 21",
+          "Yes, because a regulator reported it"
+        ],
+        "correct": 0,
+        "why": "Different ascertainment and populations can change a percentage without any temporal change."
+      },
+      {
+        "question": "What should the corrected slide retain?",
+        "options": [
+          "A sum of the two rates",
+          "The original terms and analysis populations",
+          "One preferred percentage without a source"
+        ],
+        "correct": 1,
+        "why": "Separate labels preserve the definitions and help the audience recognize overlapping reports."
+      }
+    ]
+  },
+  {
+    "part": 8,
+    "title": "Three different definitions of benefit",
+    "refs": [
+      "C6",
+      "C33",
+      "C35",
+      "C22"
+    ],
+    "story": "A fictional review committee is asked to create one success rate for a gastric cancer trial, the CASTLE autoimmune cohort and a kidney transplant safety study.",
+    "current": "The gastric cancer study measured time to progression or death. The autoimmune study included remission, lung stability and muscle response. STEADFAST reported early adverse events after transplantation.",
+    "alt": "Even a difference expressed as a percentage has a different meaning in each setting. A safety observation in eight treated kidney recipients does not measure freedom from long-term medication.",
+    "decision": "Write three separate conclusions. For each name the people, outcome, comparison and observation window. Identify the tolerance question as unresolved.",
+    "quiz": [
+      {
+        "question": "Which endpoint could be met by stable lung function?",
+        "options": [
+          "The systemic sclerosis endpoint in CASTLE",
+          "The gastric cancer response definition",
+          "The transplant safety endpoint"
+        ],
+        "correct": 0,
+        "why": "The study counted avoidance of worsening interstitial lung disease in that group."
+      },
+      {
+        "question": "What is a defensible overall summary?",
+        "options": [
+          "Report each question and its limitations separately",
+          "Pool the three numerators",
+          "Count every participant without toxicity as a responder"
+        ],
+        "correct": 0,
+        "why": "These studies differ in purpose and in what a favorable result means."
+      }
+    ]
+  }
+]

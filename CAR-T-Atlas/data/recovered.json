@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "id": "D8",
+      "author": "Jacobson et al.",
+      "title": "Long-Term (≥4 Year and ≥5 Year) Overall Survival (OS) By 12- and 24-Month Event-Free Survival (EFS): An Updated Analysis of ZUMA-1, the Pivotal Study of Axicabtagene Ciloleucel (Axi-Cel) in Patients (Pts) with Refractory Large B-Cell Lymphoma (LBCL)",
+      "url": "https://doi.org/10.1182/blood-2021-148078",
+      "year": "2021",
+      "pmid": "",
+      "kind": "Conference abstract · publisher abstract via Crossref",
+      "eligibility": "B",
+      "reason": "Cohort updates overlap with subsequent journal analyses.",
+      "locator": "PMID 34891224, reference 11 · Crossref DOI record · Results. Earlier cut of the linked program."
+    },
+    {
+      "id": "D9",
+      "author": "Locke et al.",
+      "title": "Preliminary Results of Prophylactic Tocilizumab after Axicabtageneciloleucel (axi-cel; KTE-C19) Treatment for Patients with Refractory,Aggressive Non-Hodgkin Lymphoma (NHL)",
+      "url": "https://doi.org/10.1182/blood.V130.Suppl_1.1547.1547",
+      "year": "2017",
+      "pmid": "",
+      "kind": "Conference abstract · publisher abstract via Crossref",
+      "eligibility": "B",
+      "reason": "Earlier interim count in the safety cohort. Keep apart from pivotal efficacy cohorts.",
+      "locator": "PMID 34891224, reference 27 · Crossref DOI record · Results. Earlier cut of the linked program."
+    },
+    {
+      "id": "D10",
+      "author": "Neelapu et al.",
+      "title": "Interim Analysis of ZUMA-12: A Phase 2 Study of Axicabtagene Ciloleucel (Axi-Cel) as First-Line Therapy in Patients (Pts) With High-Risk Large B Cell Lymphoma (LBCL)",
+      "url": "https://doi.org/10.1182/blood-2020-134449",
+      "year": "2020",
+      "pmid": "",
+      "kind": "Conference abstract · publisher abstract via Crossref",
+      "eligibility": "B",
+      "reason": "First-line trial interim report, linked to the subsequent paper.",
+      "locator": "PMID 34891224, reference 28 · Crossref DOI record · Results. Earlier cut of the linked program."
+    },
+    {
+      "id": "D11",
+      "author": "Anderson, Jr et al.",
+      "title": "Idecabtagene vicleucel (ide-cel, bb2121), a BCMA-directed CAR T cell therapy, in relapsed and refractory multiple myeloma: Updated KarMMa results.",
+      "url": "https://doi.org/10.1200/JCO.2021.39.15_suppl.8016",
+      "year": "2021",
+      "pmid": "",
+      "kind": "Conference abstract · publisher abstract via Crossref",
+      "eligibility": "B",
+      "reason": "The 128 treated participants overlap the KarMMa journal report.",
+      "locator": "PMID 36762851, reference 22 · Crossref DOI record · Results. Earlier cut of the linked program."
+    },
+    {
+      "id": "D12",
+      "author": "Chen et al.",
+      "title": "1482 In-vivo CAR-T cells produced by specific virus in refractory B cell lymphoma",
+      "url": "https://doi.org/10.1136/jitc-2024-SITC2024.1482",
+      "year": "2024",
+      "pmid": "",
+      "kind": "Conference abstract · published Results excerpt",
+      "eligibility": "A+B",
+      "reason": "Early CD19-directed report in lymphoma. Distinct from the myeloma letter citing it.",
+      "locator": "PMID 40617243, reference 5 · SITC abstract 1482, Results and Figure 1. JITC A1712."
+    }
+  ],
+  "updates": {
+    "zuma-1": {
+      "refs": [
+        "D8"
+      ],
+      "outcomes": [
+        {
+          "ref": "D8",
+          "measure": "Estimated overall survival",
+          "group": "Recipients in the conference update",
+          "origin": "Infusion",
+          "time": "Four years",
+          "n": null,
+          "N": 101,
+          "result": "44%",
+          "interval": "No interval extracted",
+          "cutoff": "11 Aug 2020 · median follow-up 51.1 months",
+          "note": "Abstract Results. The 111 enrollees include these 101 recipients. This is an earlier cut of ZUMA-1.",
+          "type": "follow-up"
+        }
+      ]
+    },
+    "karmma": {
+      "refs": [
+        "D11"
+      ],
+      "outcomes": [
+        {
+          "ref": "D11",
+          "measure": "Overall response rate",
+          "group": "All recipients in the ASCO update",
+          "origin": "Infusion",
+          "time": "Updated analysis",
+          "n": null,
+          "N": 128,
+          "result": "73%",
+          "interval": "No interval extracted",
+          "cutoff": "ASCO 2021 interim update",
+          "note": "ASCO abstract 8016 reports 140 enrolled and 128 treated. No count reconstructed from the rounded rate.",
+          "type": "benefit"
+        }
+      ]
+    }
+  }
+}

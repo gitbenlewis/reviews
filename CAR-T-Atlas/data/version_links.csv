@@ -1,0 +1,46 @@
+first,second,relationship,scope,interpretation,refs
+v-allo501,v-cema-cel,Predecessor and successor,distinct,Two versions in a combined clinical analysis. A recognition region differs. Shared reporting does not identify the effect of the change.,T18
+v-ramos-2g,v-ramos-3g,Paired cellular exposures,distinct,The same participants received both. Observed cell kinetics cannot allocate a person’s clinical outcome to one version.,T60
+v-ho-ef1a19,v-ho-mnd19,Clinical pilot,distinct,Two product versions with the same CD19 receptor. Distinguish assignment from infusion.,T202 | T203 | C135
+v-gpc3-first,v-gpc3-il15,Separate cohorts,distinct,The later approach adds a function. Cohort and protocol differences prevent a clean feature comparison.,T109
+v-il13-tcm,v-il13-tnmem,Cell populations,distinct,Two starting populations in one local treatment program. Outcomes may reflect further differences between cohorts.,T114 | T115
+v-strive02-a,v-strive02-b,Different targeting approaches,distinct,Two approaches in separate arms of one trial. A single registration can describe both.,T204 | T205 | T206
+v-strive02-b,v-strive02-c,Additional treatment,course,Arm C adds a partner to the product described for arm B. It is a separate course without evidence for a new receptor.,T205 | T206 | T207
+v-eque-cel,v-eque-cel-fumanba2,Earlier line,course,An established product moved into an earlier treatment setting. Simple counts of receptor types should not count these twice.,T26 | T222
+v-eque-cel,v-ct103a-nmosd,Shared CT103A designation,possible,A common research designation links the studies. Verify version identity before combining records across diseases.,T26 | T155
+v-axi-cel,v-axi-cel-outpatient,Outpatient care,course,The same named therapy has a different care setting. Compare selection and monitoring.,T2 | T228
+v-axi-cel,v-axi-itacitinib,Adjunct,course,The clinical question concerns a separate drug during axi-cel therapy.,T2 | T231 | T232
+v-tisa-cel,v-tisagen-infant-access,Access population,course,Requests for treatment at a younger age describe access to a named product.,T4 | T230
+v-tisa-cel,v-tisagen-japan-oos,Release exception,possible,The study concerns batches outside a release requirement. The clinical consequences of grouping these with standard batches are unclear.,T4 | T229
+v-brexu-cel,v-brexu-carman,Earlier line,course,The protocol changes the place of a named therapy within a treatment sequence.,T3 | T236
+v-descartes-08,v-descartes-retreatment,Another course,course,One registration covers several parts. The small retreatment series is distinct from the randomized comparison.,T64 | T237 | T238
+v-obe-cel,v-carpall,Related recognition program,possible,The clinical development reports are related. A shared binder does not demonstrate identical cell composition or manufacture.,T187 | T188
+v-tisa-cel,v-ctl019-cll,Historical research name,possible,Long follow-up of an early research program. Equivalent product specifications across eras are unconfirmed.,T4 | T161 | T162
+v-cart22-penn-pilots,v-cart22-65s,Revised recognition,distinct,An early CD22 version and its successor. Do not combine the pilot response denominator with later recipients.,T275 | T276
+v-cheng-28z,v-cheng-bbz,Paired cell populations,distinct,Seven recipients received both populations. The study can compare cell behavior within a participant. The clinical outcome belongs to the participant.,T279
+v-li-28z,v-li-bbz,Successive cohorts,distinct,Each version had a separate group of recipients. The two cohorts were not randomly assigned.,T280
+v-encit01-a,v-encit01-b,ENCIT01 arms,distinct,The shared clinical trial evaluates several receptor designs in different arms.,T285 | T306
+v-encit01-b,v-encit01-c,ENCIT01 arms,distinct,Separate arms must remain visible even in a study with no observed objective response.,T285 | T306
+v-cart72-systemic,v-cart72-liver,Routes in separate protocols,course,Systemic and liver-directed treatment in related studies. A different route alone does not identify a different receptor.,T289
+v-gd2-atc,v-gd2-ebv-ctl,Separate cell populations,distinct,Transfer of two populations in the same program means that a person may appear in both exposure groups.,T290
+v-gd2-before-c7r,v-gd2-c7r,Additional cell function,distinct,Compare the separate cohorts in their actual enrollment order. A later cohort can benefit from earlier clinical experience.,T301 | T302
+v-mb20-lymphoma,v-mb20-melanoma,Different disease settings,possible,Closely related CD20 programs in two distinct clinical populations. Shared names alone do not establish identical products.,T354 | T355
+v-meta1019-leukemia,v-meta1019-lymphoma,Separate indications,possible,The named approach appears across two diagnoses. No assumption of fully interchangeable production.,T376 | T377 | T378
+v-loop,v-cd1922-nktr255,Combination,course,The additional study intervention accompanies CAR-T. The same registration can cover distinct clinical courses.,T15 | T382
+v-bcma-ox40-tradition,v-bcma-ox40-instan,Production changes,distinct,The two production histories remain separate even where recognition is shared.,T390
+v-hbi0101-myeloma,v-hbi0101-al,Indication expansion,course,Two related indications under one registration. Count the protocol once and preserve disease-specific results.,T393 | T394 | T399
+v-cilta-cel,v-cilta-prism,Smoldering myeloma,course,Earlier disease setting in CAR-PRISM. This study does not establish an authorization for prevention.,T1 | T396
+v-tan-conventional19,v-tan-fast19,Different production times,distinct,"Retrospective comparisons may also reflect center, patient selection and treatment era.",T398
+v-hitm,v-hitm-sir,Regional combination,course,A subsequent study added a distinct treatment. Do not assign any clinical difference to the receptor.,T404 | T405
+v-plat02-v1,v-plat02-v2,Revised production,distinct,The PLAT-02 reports document a change in preparation. These are product versions with overlapping program history.,T417 | T418 | T420
+v-plat02-v2,v-plat03-tapc,Companion cell strategy,course,A separate cell product accompanies the receptor-bearing population. This introduces an intervention without establishing a new CAR.,T418 | T419 | T420
+v-axi-cel,v-axi-utomilumab,Utomilumab,course,This profile records a separate treatment strategy involving the same named cellular product.,T2 | T414
+v-axi-cel,v-axi-rituximab,Rituximab,course,This profile records a separate treatment strategy involving the same named cellular product.,T2 | T415
+v-axi-cel,v-axi-atezolizumab,Atezolizumab,course,This profile records a separate treatment strategy involving the same named cellular product.,T2 | T416
+v-axi-cel,v-axi-toci,Toxicity prevention,course,This profile records a separate treatment strategy involving the same named cellular product.,T2 | C162
+v-axi-cel,v-axi-zuma12,First-line treatment,course,This profile records a separate treatment strategy involving the same named cellular product.,T2 | C159
+v-chen-lymphoma,v-jy231,Separate in vivo reports,possible,These reports describe CD19-directed treatment in lymphoma. The conference excerpt does not establish that the programs share a product or participants. Do not add the clinical counts.,D12 | C240
+v-miv-cel-ra,v-miv-sps,Different autoimmune indications,course,The same named therapy appears in two disorders. Results on walking and arthritis cannot be combined.,C245 | T134
+v-ide-cel,v-ide-karmma2,New treatment setting,course,The same product appears after initial transplant in cohort 2c. Distinguish drug identity from clinical indication.,T6 | C246
+v-trovo-asct,v-ide-karmma2,Two post-transplant approaches,distinct,"The products, populations and intervals relative to transplantation differ. These reports do not compare the products directly.",C241 | C246
+v-axi-cel,v-axi-emapalumab,Study of toxicity prevention,course,The added medicine changes the treatment course. Distinguish this study from ZUMA-1 cohort 3.,T2 | C251

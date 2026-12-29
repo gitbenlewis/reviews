@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "id": "D1",
+      "title": "Department of Error · TRANSFORM interim analysis",
+      "author": "The Lancet",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9270055/pdf/#page=2",
+      "pmid": "35843242",
+      "kind": "Correction · printed notice",
+      "locator": "Lancet volume 400, page 160. Notice for the Kamdar et al. interim report, PMID 35717989. Page shared with correspondence.",
+      "eligibility": "context",
+      "reason": "The notice corrects the four-month censored count for liso-cel to 14 in Figure 3B and prolonged cytopenia to 43% in the Discussion. Figure 1 was updated. This does not add a study."
+    },
+    {
+      "id": "D2",
+      "title": "ZUMA-7 · B-cell receptor clonality and residual disease monitoring",
+      "author": "Miles B et al.",
+      "year": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13176533/",
+      "pmid": "41735224",
+      "kind": "Article · full text checked",
+      "locator": "Opening Results and Figure 1. Conditioning on available samples selects 65 and 48 trial participants.",
+      "eligibility": "B",
+      "reason": "Tissue and blood availability selected a subgroup with a different event-free survival distribution from the full trial."
+    },
+    {
+      "id": "D3",
+      "pmid": "41067707",
+      "title": "Erratum to 'Immune Effector Cell-Associated Hemophagocytic Lymphohistiocytosis-Like Syndrome'[Transplant Cell Ther. 2023 Jul;29(7):438.e1-438.e16. Epub 2023 Mar 9]",
+      "year": "2026",
+      "author": "Hines MR et al.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677140/",
+      "kind": "Correction · notice reviewed",
+      "locator": "Erratum for G15. A medication unit in Table 3 was corrected. The definition used here is unaffected.",
+      "eligibility": "context",
+      "reason": "Keep this notice linked. Use G13 for newer consensus scope and avoid regrading a historical event."
+    },
+    {
+      "id": "D4",
+      "pmid": "38062078",
+      "title": "Antigen-induced chimeric antigen receptor multimerization amplifies on-tumor cytotoxicity",
+      "year": "2023",
+      "author": "Sun Y et al.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703879/",
+      "kind": "Primary mechanistic paper",
+      "locator": "Abstract and Figure 4. Binding regions and their target.",
+      "eligibility": "A",
+      "reason": "The receptor carries two BCMA-binding domains. Do not infer simultaneous occupancy of the same molecule from a diagram."
+    },
+    {
+      "id": "D5",
+      "pmid": "",
+      "author": "Kite, a Gilead company",
+      "year": "2025",
+      "title": "ZUMA-7 · ClinicalTrials.gov results for NCT03391466",
+      "url": "https://clinicaltrials.gov/study/NCT03391466?tab=results",
+      "kind": "Registry · posted results",
+      "eligibility": "B",
+      "locator": "Overall Survival results and analysis notes. Record updated 1 December 2025. The result fields match the earlier estimate in D6. A note gives the later testing boundary.",
+      "reason": "The estimate matches the 153-death interim analysis. The separate note about a boundary at 177 deaths belongs to a later look. Use C10 for that analysis."
+    },
+    {
+      "id": "D6",
+      "pmid": "",
+      "author": "FDA",
+      "year": "2022",
+      "title": "Yescarta · FDA multidisciplinary review of second-line use in large B-cell lymphoma",
+      "url": "https://www.fda.gov/media/157687/download#page=96",
+      "kind": "Regulatory review of trial results",
+      "eligibility": "B",
+      "locator": "Overall Survival, Table 18 and Figure 8. Applicant interim analysis with 72 and 81 deaths, reported in the 2022 FDA review.",
+      "reason": "The interval, P value and control median distinguish this analysis from the later 177-death report."
+    },
+    {
+      "id": "D7",
+      "title": "Yescarta · FDA statistical review of second-line large B-cell lymphoma",
+      "author": "Lin X, FDA",
+      "year": "2022",
+      "pmid": "",
+      "kind": "Regulatory statistical review",
+      "eligibility": "B",
+      "url": "https://www.fda.gov/media/157680/download#page=17",
+      "locator": "Primary analysis, Table 6. PDF pages 16–17, printed pages 15–16. Distinguish Table 6 from the later sensitivity analyses.",
+      "reason": "The primary event breakdown lists new lymphoma treatment and retreatment separately. Compare with C9, Table 1."
+    }
+  ],
+  "updates": {
+    "transform": {
+      "refs": [
+        "D1"
+      ],
+      "outcomes": []
+    },
+    "zuma-7": {
+      "refs": [
+        "D2",
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "outcomes": [
+        {
+          "measure": "Overall survival · interim look",
+          "group": "Axi-cel vs standard care by assignment",
+          "time": "Interim analysis",
+          "n": null,
+          "N": 359,
+          "result": "HR 0.730 · one-sided P = 0.027",
+          "interval": "Two-sided 95% CI 0.530–1.007",
+          "cutoff": "153 deaths · 72 vs 81",
+          "origin": "Randomization",
+          "note": "FDA Table 18. The allocated one-sided significance level was 0.004. The registry result fields in D5 match these figures. Its note about 177 deaths describes a later boundary, which cannot be applied to this interim estimate. See C10 for the later analysis.",
+          "ref": "D6",
+          "type": "follow-up"
+        },
+        {
+          "ref": "D7",
+          "measure": "New lymphoma therapy as the first event, separate classification",
+          "group": "Assigned axi-cel",
+          "time": "Primary event-free survival analysis",
+          "origin": "Randomization",
+          "type": "follow-up",
+          "n": 9,
+          "N": 180,
+          "result": "5%",
+          "interval": "No interval extracted",
+          "cutoff": "18 Mar 2021",
+          "note": "Table 6 separates nine new-therapy events and two retreatments. Compare with the combined 11 in C9. These are the same overall events, not additional patients."
+        },
+        {
+          "ref": "D7",
+          "measure": "Retreatment with axi-cel as the first event, separate classification",
+          "group": "Assigned axi-cel",
+          "time": "Primary event-free survival analysis",
+          "origin": "Randomization",
+          "type": "follow-up",
+          "n": 2,
+          "N": 180,
+          "result": "1%",
+          "interval": "No interval extracted",
+          "cutoff": "18 Mar 2021",
+          "note": "Table 6 separates nine new-therapy events and two retreatments. Compare with the combined 11 in C9. These are the same overall events, not additional patients."
+        }
+      ]
+    }
+  }
+}

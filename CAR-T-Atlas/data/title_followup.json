@@ -1,0 +1,582 @@
+{
+  "sources": [
+    {
+      "id": "C258",
+      "title": "Heterogeneous responses of IM19 anti-CD19 CAR T-cell therapy in refractory systemic lupus erythematosus: an open-label pilot study and a mini-review",
+      "year": "2026",
+      "author": "Zhao J et al.",
+      "pmid": "41644365",
+      "kind": "Clinical report · indexed abstract and publisher preview",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0003496725046084",
+      "eligibility": "A+B",
+      "reason": "The single-arm pilot identifies autologous CD19-directed IM19 and reports clinical outcomes alongside a separate literature review.",
+      "locator": "Abstract, Methods and Results. Publisher preview, Study design and Patients. Trial identifier from the article preview. Full tables unavailable."
+    },
+    {
+      "id": "C259",
+      "title": "Histopathologic Features of Chimeric Antigen Receptor (CAR) T-cell Therapy-associated Gastrointestinal Mucosal Injury: A Case Series and Review of Literature",
+      "year": "2026",
+      "author": "Baroudi I et al.",
+      "pmid": "41968413",
+      "kind": "Clinical series · indexed abstract only",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41968413/",
+      "eligibility": "B",
+      "reason": "The institutional pathology series contributes six original cases with gastrointestinal symptoms. A separate review describes published cases.",
+      "locator": "Abstract, institutional case selection, symptom timing, biopsy findings and literature summary. PubMed affiliation lists University of Pittsburgh Medical Center."
+    },
+    {
+      "id": "C260",
+      "title": "Non-ICANS Neurologic Events in Patients With Relapsed/Refractory Multiple Myeloma Treated With Ciltacabtagene Autoleucel: Clinical Presentation and Management in CARTITUDE Studies",
+      "year": "2026",
+      "author": "Rodríguez-Otero P et al.",
+      "pmid": "42161729",
+      "kind": "Secondary analysis · selected full text checked",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2152265026001138",
+      "eligibility": "B",
+      "reason": "A review includes a pooled clinical biomarker analysis. It reuses CARTITUDE participants and adds no independent trial cohort.",
+      "locator": "Summary of Included CARTITUDE Studies. CNP, Clinical Presentation and Treatment. IEC-Parkinsonism, Clinical Presentation. Pooled Biomarker Analysis, opening paragraphs and reference 56 citation. Prior companion report not checked separately."
+    },
+    {
+      "id": "C261",
+      "title": "Steroid-resistant bilateral facial nerve palsies, ophthalmoparesis, and multilevel thoracic radiculopathy as immune effector cell-associated late-onset neurotoxicity after cilta-cel CAR-T therapy: a case report and review of similar cases",
+      "year": "2026",
+      "author": "Johnson JR et al.",
+      "pmid": "42444648",
+      "kind": "Clinical case · selected full text checked",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13360426/",
+      "eligibility": "B",
+      "reason": "One person with refractory myeloma developed suspected delayed nerve injury after cilta-cel, distinct from the acute syndrome known as ICANS.",
+      "locator": "CAR-T treatment and initial symptoms, Outcome and follow-up, and opening of Discussion. Days measured from cilta-cel infusion."
+    },
+    {
+      "id": "C262",
+      "title": "[CD19-targeted in vivo CAR-T cell therapy for high-risk/refractory B-acute lymphoblastic leukemia: a case report and literature review]",
+      "year": "2026",
+      "author": "Li Y et al.",
+      "pmid": "42851178",
+      "kind": "Clinical case · Chinese case chronology and abstract checked",
+      "url": "https://cs.medjournals.cn/article/en/doi/full/10.3760/cma.j.cn121090-20260510-00234",
+      "eligibility": "A+B",
+      "reason": "One participant with B-cell acute lymphoblastic leukemia received an investigational in vivo CD19 therapy. Other products appear in the literature discussion only.",
+      "locator": "病例资料 (case history), day 0 through week two and marrow follow-up paragraph immediately after Figure 1. Compare English abstract Results and 讨论及文献复习 (discussion and literature review)."
+    },
+    {
+      "id": "C263",
+      "title": "Impact of Complete Response on Long-Term Survival in Patients with Relapsed or Refractory Large B-cell Lymphoma: A Center for International Blood and Marrow Transplant Research Prospective Study and Systematic Literature Review/Meta-Analysis",
+      "year": "2026",
+      "author": "Ghobadi A et al.",
+      "pmid": "41525947",
+      "kind": "Registry analysis · selected full text checked",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13419683/",
+      "eligibility": "B",
+      "reason": "A secondary registry analysis of adults with relapsed or refractory large B-cell lymphoma accompanies a review of 82 articles.",
+      "locator": "CIBMTR analysis methods, landmark eligibility. Results, full population and landmark populations. Table 2 and text citing Figure 4A–B. Abstract gives reciprocal contrast. Literature studies were not re-extracted."
+    }
+  ],
+  "studies": [
+    {
+      "id": "im19-sle",
+      "name": "IM19 · lupus and kidney response",
+      "registry": "NCT06513429",
+      "disease": "Refractory systemic lupus erythematosus with kidney involvement",
+      "design": "Open-label single-arm pilot with a separate literature review",
+      "intervention": "Autologous anti-CD19 IM19",
+      "population": "Six participants with active kidney disease. Kidney involvement was present in all six, although it was not required for entry.",
+      "comparator": "No concurrent comparator",
+      "summary": "Systemic disease activity declined. Two participants had a complete kidney response, two a partial response and two no response. Four had mild cytokine release syndrome.",
+      "limits": "The 72.4% figure in the article is a separate literature estimate. It is not the response rate in these six people.",
+      "bias": "Small uncontrolled sample. The abstract does not specify the exact renal response window. Repeat biopsy and systemic disease scores measure different outcomes.",
+      "confidence": "Organ-specific responses varied. The average change in systemic disease activity cannot predict individual kidney recovery.",
+      "refs": [
+        "C258"
+      ],
+      "outcomes": [
+        {
+          "measure": "Complete kidney response",
+          "group": "Six trial participants",
+          "time": "Assessment window unspecified in abstract",
+          "n": 2,
+          "N": 6,
+          "result": "2 participants",
+          "note": "The three categories refer to the same six participants.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        },
+        {
+          "measure": "Partial kidney response",
+          "group": "Six trial participants",
+          "time": "Assessment window unspecified in abstract",
+          "n": 2,
+          "N": 6,
+          "result": "2 participants",
+          "note": "The three categories refer to the same six participants.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        },
+        {
+          "measure": "No kidney response",
+          "group": "Six trial participants",
+          "time": "Assessment window unspecified in abstract",
+          "n": 2,
+          "N": 6,
+          "result": "2 participants",
+          "note": "The three categories refer to the same six participants.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        },
+        {
+          "measure": "Systemic lupus activity score (SLEDAI-2K)",
+          "group": "Trial group",
+          "time": "Baseline",
+          "n": null,
+          "N": null,
+          "result": "Median 12",
+          "note": "Lower scores indicate less disease activity. The abstract gives no visit-specific denominator.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        },
+        {
+          "measure": "Systemic lupus activity score (SLEDAI-2K)",
+          "group": "Trial group",
+          "time": "Day 90",
+          "n": null,
+          "N": null,
+          "result": "Median 4",
+          "note": "Lower scores indicate less disease activity. The abstract gives no visit-specific denominator.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        },
+        {
+          "measure": "Systemic lupus activity score (SLEDAI-2K)",
+          "group": "Trial group",
+          "time": "Day 180",
+          "n": null,
+          "N": null,
+          "result": "Median 5",
+          "note": "Lower scores indicate less disease activity. The abstract gives no visit-specific denominator.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        },
+        {
+          "measure": "Mild cytokine release syndrome",
+          "group": "Trial group",
+          "time": "Safety follow-up",
+          "n": 4,
+          "N": 6,
+          "result": "Four participants",
+          "note": "Grade definition unavailable in the abstract.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C258"
+        }
+      ]
+    },
+    {
+      "id": "gi-biopsy",
+      "name": "Gastrointestinal injury · biopsy series",
+      "registry": "Institutional case series, see C259",
+      "disease": "Gastrointestinal symptoms after CAR-T",
+      "design": "Single-center pathology case series and separate literature review",
+      "intervention": "CAR T-cell therapy, product not resolved in the abstract",
+      "population": "Six selected patients over five years. Investigators assessed 21 biopsies.",
+      "comparator": "No concurrent comparator",
+      "summary": "Symptoms began a median of 107 days after infusion. Multiple tissue samples from one person can show different patterns of injury.",
+      "limits": "Do not add the 22 published cases from the literature review. Overlap with other series remains possible. The abstract cannot identify a specific target or product.",
+      "bias": "Selection depends on symptoms, tissue sampling and referral. The total number of recipients at risk is unknown.",
+      "confidence": "These clinical observations cannot establish how often injury occurs or its cause.",
+      "refs": [
+        "C259"
+      ],
+      "outcomes": [
+        {
+          "measure": "Time until gastrointestinal symptoms",
+          "group": "Selected symptomatic patients",
+          "time": "Reported follow-up",
+          "n": null,
+          "N": 6,
+          "result": "Median 107 days",
+          "note": "Case selection required gastrointestinal illness. This is not a frequency estimate.",
+          "type": "harm",
+          "interval": "Range 19–236 days",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C259"
+        },
+        {
+          "measure": "Abnormal histology",
+          "group": "Biopsies from six selected people",
+          "time": "Diagnostic assessment",
+          "n": 15,
+          "N": 21,
+          "result": "71% of specimens",
+          "note": "The denominator counts biopsies. Some people contributed several samples.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C259"
+        }
+      ]
+    },
+    {
+      "id": "cartitude-neuro",
+      "name": "CARTITUDE · neurologic events beyond ICANS",
+      "registry": "CARTITUDE-1, CARTITUDE-2 and CARTITUDE-4",
+      "disease": "Relapsed or refractory multiple myeloma",
+      "design": "Review with secondary analyses of trial participants",
+      "intervention": "Ciltacabtagene autoleucel",
+      "population": "Cranial nerve palsy was assessed in 97 recipients from CARTITUDE-1, 59 from CARTITUDE-2 cohorts A–C and 176 initial recipients from CARTITUDE-4.",
+      "comparator": "No concurrent comparator",
+      "summary": "The review counted 21 cranial nerve palsies with median onset on day 22. Parkinsonism and biomarker analyses used different groups.",
+      "limits": "These are participants in existing trials. The 20 additional CARTITUDE-4 recipients treated later are outside the 176 used for this specific analysis. Do not add the groups again.",
+      "bias": "Secondary analysis of selected exposures. Treatment history, reporting and follow-up differ across trials. Clinical syndromes can overlap.",
+      "confidence": "The reports describe a safety signal. Cross-trial percentages cannot identify a treatment-line effect.",
+      "refs": [
+        "C260"
+      ],
+      "outcomes": [
+        {
+          "measure": "Cranial nerve palsy",
+          "group": "CARTITUDE-1",
+          "time": "Reported follow-up",
+          "n": 3,
+          "N": 97,
+          "result": "3 affected",
+          "note": "The denominator is specific to cranial palsy. The analysis of parkinsonism uses different eligibility.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C260"
+        },
+        {
+          "measure": "Cranial nerve palsy",
+          "group": "CARTITUDE-2 cohorts A–C",
+          "time": "Reported follow-up",
+          "n": 2,
+          "N": 59,
+          "result": "2 affected",
+          "note": "The denominator is specific to cranial palsy. The analysis of parkinsonism uses different eligibility.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C260"
+        },
+        {
+          "measure": "Cranial nerve palsy",
+          "group": "CARTITUDE-4 initial recipients",
+          "time": "Reported follow-up",
+          "n": 16,
+          "N": 176,
+          "result": "16 affected",
+          "note": "The denominator is specific to cranial palsy. The analysis of parkinsonism uses different eligibility.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C260"
+        },
+        {
+          "measure": "Isolated cranial nerve palsy in biomarker analysis",
+          "group": "Pooled biomarker set",
+          "time": "Secondary analysis",
+          "n": 20,
+          "N": 355,
+          "result": "20 isolated cases",
+          "note": "Eight with parkinsonism, 288 controls and 39 outside these groups complete this separate biomarker set. These are overlapping participants across analyses.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C260"
+        }
+      ]
+    },
+    {
+      "id": "cilta-neuropathy",
+      "name": "Cilta-cel · delayed nerve symptoms",
+      "registry": "Individual case, see C261",
+      "disease": "Refractory multiple myeloma",
+      "design": "Report of one clinical course",
+      "intervention": "Ciltacabtagene autoleucel",
+      "population": "One recipient with facial weakness, double vision and sensory symptoms.",
+      "comparator": "No concurrent comparator",
+      "summary": "Facial symptoms began on day 18. Double vision had nearly resolved by day 106 while bilateral facial weakness persisted at day 338.",
+      "limits": "This clinical course concerns a different type of neurologic event from the acute syndrome called ICANS. Trial membership was not established.",
+      "bias": "Selected unusual presentation with several interventions and no untreated comparison.",
+      "confidence": "Neither a population rate nor the effect of any intervention can be inferred.",
+      "refs": [
+        "C261"
+      ],
+      "outcomes": [
+        {
+          "measure": "Persistent bilateral facial weakness",
+          "group": "One reported case",
+          "time": "Day 338",
+          "n": 1,
+          "N": null,
+          "result": "Grade 2",
+          "note": "One person with several neurologic findings. No source population for estimating risk.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C261"
+        }
+      ]
+    },
+    {
+      "id": "cd19-inbody-all",
+      "name": "In vivo CD19 · adult B-ALL case",
+      "registry": "Individual case, see C262",
+      "disease": "High-risk refractory B-cell acute lymphoblastic leukemia",
+      "design": "Case report and separate literature discussion",
+      "intervention": "Investigational in vivo CD19 CAR-T strategy",
+      "population": "One adult with high-risk leukemia after several treatment lines.",
+      "comparator": "No concurrent comparator",
+      "summary": "The patient achieved early remission. A molecular signal returned on day 35 and the day 50 marrow test was positive before a subsequent transplant.",
+      "limits": "The abstract can be read as describing negative residual disease through day 50. The clinical chronology after Figure 1 explicitly records a positive day 50 result. A later test followed transplantation.",
+      "bias": "One selected clinical course, short observation and a subsequent transplant. Do not attribute later disease control to CAR-T alone.",
+      "confidence": "The report demonstrates an early clinical observation. It cannot establish a durable effect or a response rate.",
+      "refs": [
+        "C262"
+      ],
+      "outcomes": [
+        {
+          "measure": "Marrow remission",
+          "group": "Individual case",
+          "time": "Day 16",
+          "n": null,
+          "N": null,
+          "result": "No measurable disease by flow cytometry",
+          "note": "Remission was also reported at day 28.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Administration of the investigational agent",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C262"
+        },
+        {
+          "measure": "Marrow assessment",
+          "group": "Individual case",
+          "time": "Day 50",
+          "n": null,
+          "N": null,
+          "result": "1.7% abnormal B cells",
+          "note": "Detectable residual disease by flow cytometry after a molecular warning at day 35. This alone does not establish overt morphologic relapse.",
+          "type": "follow-up",
+          "interval": "No interval extracted",
+          "origin": "Administration of the investigational agent",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C262"
+        },
+        {
+          "measure": "Inflammatory symptoms",
+          "group": "Individual case",
+          "time": "First 24 hours and second week",
+          "n": null,
+          "N": null,
+          "result": "Early reaction and later cytokine release syndrome",
+          "note": "Two observations in one person.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Administration of the investigational agent",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C262"
+        }
+      ]
+    },
+    {
+      "id": "cibmtr-axi-response",
+      "name": "CIBMTR · response at a fixed time",
+      "registry": "CIBMTR postmarketing cohort",
+      "disease": "Relapsed or refractory large B-cell lymphoma",
+      "design": "Observational registry analysis with two survival landmarks and a separate literature review",
+      "intervention": "Axicabtagene ciloleucel",
+      "population": "Axi-cel recipients treated between October 2017 and August 2020 at 77 centers. The 1,251 recipients contributed to different follow-up groups.",
+      "comparator": "People with versus without complete response at each landmark",
+      "summary": "A complete response by a given visit was associated with longer subsequent survival. A landmark selects people alive at that time.",
+      "limits": "The groups at day 100 and six months overlap. The abstract reverses the reference group. The results text and Figure 4 identify higher mortality in those without a complete response.",
+      "bias": "Response depends on disease and treatment history. Selection on survival and residual confounding preclude causal attribution. Overlap with other registry reports is possible.",
+      "confidence": "A prognostic association alone cannot show that improving a response rate will improve survival.",
+      "refs": [
+        "C263"
+      ],
+      "outcomes": [
+        {
+          "measure": "Best complete response",
+          "group": "All recipients",
+          "time": "Any time in follow-up",
+          "n": 754,
+          "N": 1251,
+          "result": "60%",
+          "note": "Best recorded response differs from status at a later visit.",
+          "type": "benefit",
+          "interval": "95% CI 57–63%",
+          "origin": "Infusion",
+          "cutoff": "25 Sep 2023 · median follow-up 36.9 months",
+          "ref": "C263"
+        },
+        {
+          "measure": "Complete response at the landmark",
+          "group": "Survivors at day 100",
+          "time": "Day 100",
+          "n": 501,
+          "N": 1094,
+          "result": "501 in complete response",
+          "note": "Table 2. The denominator requires survival to this visit.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Sep 2023 · median follow-up 36.9 months",
+          "ref": "C263"
+        },
+        {
+          "measure": "Death after the landmark",
+          "group": "Without versus with complete response",
+          "time": "Subsequent survival",
+          "n": null,
+          "N": 1094,
+          "result": "Adjusted HR 3.05",
+          "note": "Results and Figure 4. A larger hazard applies to the group without complete response. The HR is an adjusted association.",
+          "type": "follow-up",
+          "interval": "95% CI 2.52–3.70",
+          "origin": "Day 100 after infusion",
+          "cutoff": "25 Sep 2023 · median follow-up 36.9 months",
+          "ref": "C263"
+        },
+        {
+          "measure": "Complete response at the landmark",
+          "group": "Survivors at month 6",
+          "time": "Month 6",
+          "n": 518,
+          "N": 951,
+          "result": "518 in complete response",
+          "note": "Table 2. The denominator requires survival to this visit.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Sep 2023 · median follow-up 36.9 months",
+          "ref": "C263"
+        },
+        {
+          "measure": "Death after the landmark",
+          "group": "Without versus with complete response",
+          "time": "Subsequent survival",
+          "n": null,
+          "N": 951,
+          "result": "Adjusted HR 4.11",
+          "note": "Results and Figure 4. A larger hazard applies to the group without complete response. The HR is an adjusted association.",
+          "type": "follow-up",
+          "interval": "95% CI 3.32–5.09",
+          "origin": "Month 6 after infusion",
+          "cutoff": "25 Sep 2023 · median follow-up 36.9 months",
+          "ref": "C263"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "v-im19-sle",
+      "name": "IM19 in refractory lupus",
+      "aliases": [
+        "IM19",
+        "NCT06513429"
+      ],
+      "stage": "Treated humans",
+      "indication": "Refractory systemic lupus erythematosus",
+      "target": "CD19",
+      "origin": "Patient’s own T cells",
+      "format": "Anti-CD19 receptor, architecture unconfirmed",
+      "change": "This pilot used a patient-derived CD19 product for a systemic autoimmune disease.",
+      "purpose": "Investigators examined systemic activity and kidney disease separately.",
+      "observed": "In the six-person pilot, kidney response was complete in two, partial in two and absent in two.",
+      "limit": "The pooled mini-review estimate concerns a different denominator. The pilot cannot compare receptor designs.",
+      "refs": [
+        "C258"
+      ],
+      "features": [
+        {
+          "axis": 1,
+          "term": "Autologous",
+          "note": "The trial report identifies IM19 as autologous.",
+          "ref": "C258"
+        },
+        {
+          "axis": 3,
+          "term": "CD19",
+          "note": "The article identifies a CD19-directed therapy.",
+          "ref": "C258"
+        },
+        {
+          "axis": 16,
+          "term": "Autoimmune disease",
+          "note": "The clinical focus was refractory lupus with kidney involvement.",
+          "ref": "C258"
+        }
+      ]
+    },
+    {
+      "id": "v-cd19-inbody-all",
+      "name": "In vivo CD19 therapy in adult B-ALL",
+      "aliases": [
+        "In vivo CD19 B-ALL case",
+        "Li 2026"
+      ],
+      "stage": "Treated humans",
+      "indication": "High-risk B-cell acute lymphoblastic leukemia",
+      "target": "CD19",
+      "origin": "T cells in the patient",
+      "format": "CD19 recognition, precise arrangement unconfirmed",
+      "change": "The report describes expression in the body in a leukemia setting.",
+      "purpose": "The investigators assessed marrow disease before a subsequent transplant.",
+      "observed": "An early remission was followed by a positive marrow test before transplantation.",
+      "limit": "This single case cannot establish a response rate. It cannot establish product identity with other in vivo reports.",
+      "refs": [
+        "C262"
+      ],
+      "features": [
+        {
+          "axis": 3,
+          "term": "CD19",
+          "note": "The report identifies CD19 as the clinical target.",
+          "ref": "C262"
+        },
+        {
+          "axis": 13,
+          "term": "In vivo",
+          "note": "The reported strategy acts on T cells within the patient.",
+          "ref": "C262"
+        },
+        {
+          "axis": 16,
+          "term": "Leukemia control",
+          "note": "The outcome assessments examined marrow disease.",
+          "ref": "C262"
+        }
+      ]
+    }
+  ]
+}

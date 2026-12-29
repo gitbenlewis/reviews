@@ -1,0 +1,159 @@
+{
+  "variants": [
+    {
+      "id": "v-chen-lymphoma",
+      "name": "In vivo CD19 therapy in lymphoma",
+      "aliases": [
+        "SITC 1482",
+        "Chen lymphoma report"
+      ],
+      "stage": "Treated humans",
+      "indication": "Relapsed or refractory diffuse large B-cell lymphoma",
+      "target": "CD19",
+      "origin": "T cells in the recipient",
+      "format": "Binding format not established from this excerpt",
+      "change": "The treatment delivers a means for the patient’s T cells to express a CD19-directed receptor in the body.",
+      "purpose": "Look for early tumor response and adverse effects after an in vivo treatment.",
+      "observed": "A conference report describes a single participant who had partial remission on day 35.",
+      "limit": "The case does not define the trial denominator. It cannot establish population-level safety or comparative benefit.",
+      "refs": [
+        "D12"
+      ],
+      "features": [
+        {
+          "axis": 3,
+          "term": "CD19",
+          "note": "The conference report concerns B-cell lymphoma.",
+          "ref": "D12"
+        },
+        {
+          "axis": 11,
+          "term": "Viral delivery",
+          "note": "A delivery agent is the administered intervention.",
+          "ref": "D12"
+        },
+        {
+          "axis": 13,
+          "term": "In vivo",
+          "note": "The target cells acquire the receptor inside the body.",
+          "ref": "D12"
+        },
+        {
+          "axis": 16,
+          "term": "Tumor killing",
+          "note": "The early observation concerns a lymphoma response.",
+          "ref": "D12"
+        }
+      ]
+    },
+    {
+      "id": "v-axi-zuma12",
+      "name": "Axi-cel in first-line care",
+      "aliases": [
+        "ZUMA-12",
+        "NCT03761056"
+      ],
+      "stage": "Treated humans",
+      "indication": "High-risk large B-cell lymphoma",
+      "target": "CD19",
+      "origin": "Patient’s own T cells",
+      "format": "Single-chain antibody fragment",
+      "change": "The treatment strategy moves the same named cellular product into the first line after initial chemoimmunotherapy.",
+      "purpose": "Study response in a selected high-risk population.",
+      "observed": "The primary paper distinguishes 42 people who underwent collection, 40 treated and 37 in the primary efficacy analysis.",
+      "limit": "This is a treatment strategy. It adds no evidence for a change in the receptor. Its use in this trial does not establish a first-line authorization.",
+      "refs": [
+        "C159",
+        "T2",
+        "D10"
+      ],
+      "features": [
+        {
+          "axis": 1,
+          "term": "Autologous",
+          "note": "Each patient provided cells.",
+          "ref": "C159"
+        },
+        {
+          "axis": 3,
+          "term": "CD19",
+          "note": "The study used axi-cel in large B-cell lymphoma.",
+          "ref": "C159"
+        },
+        {
+          "axis": 13,
+          "term": "Ex vivo",
+          "note": "The product was manufactured before administration.",
+          "ref": "C159"
+        },
+        {
+          "axis": 14,
+          "term": "Collection to delivery",
+          "note": "The interval ends at delivery to the facility. Do not call it time to infusion.",
+          "ref": "C159"
+        },
+        {
+          "axis": 15,
+          "term": "First-line strategy",
+          "note": "The study followed initial chemoimmunotherapy with axi-cel.",
+          "ref": "C159"
+        },
+        {
+          "axis": 16,
+          "term": "Tumor killing",
+          "note": "The primary endpoint was complete response.",
+          "ref": "C159"
+        }
+      ]
+    },
+    {
+      "id": "v-axi-toci",
+      "name": "Axi-cel with preventive therapy",
+      "aliases": [
+        "ZUMA-1 cohort 3",
+        "NCT02348216",
+        "Tocilizumab and levetiracetam"
+      ],
+      "stage": "Treated humans",
+      "indication": "Relapsed or refractory large B-cell lymphoma",
+      "target": "CD19",
+      "origin": "Patient’s own T cells",
+      "format": "Single-chain antibody fragment",
+      "change": "The safety cohort examined additional medicines to prevent cytokine and neurologic toxicity around the time of therapy.",
+      "purpose": "Describe toxicity during a distinct supportive care strategy.",
+      "observed": "The expanded safety report covers 38 recipients and includes a fatal neurologic event.",
+      "limit": "This is a separate cohort under the ZUMA-1 registration. The historical comparison cannot prove a reduction or increase in risk.",
+      "refs": [
+        "C162",
+        "D9",
+        "T2"
+      ],
+      "features": [
+        {
+          "axis": 1,
+          "term": "Autologous",
+          "note": "The named product uses the intended recipient’s own cells.",
+          "ref": "T2"
+        },
+        {
+          "axis": 3,
+          "term": "CD19",
+          "note": "Axi-cel is directed against CD19.",
+          "ref": "C162"
+        },
+        {
+          "axis": 15,
+          "term": "Supportive care",
+          "note": "The study tested prophylaxis in a safety expansion.",
+          "ref": "C162"
+        },
+        {
+          "axis": 16,
+          "term": "Tumor killing",
+          "note": "The cell product targets the lymphoma. The companion drugs were intended to limit toxicity.",
+          "ref": "C162"
+        }
+      ]
+    }
+  ]
+}

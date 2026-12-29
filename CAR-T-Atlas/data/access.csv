@@ -1,0 +1,27 @@
+source,date_utc,surface_or_query,status,examples
+bvs,2026-12-29,https://pesquisa.bvsalud.org/portal/?lang=en&q=tw%3A%28%22CAR-T%22%20OR%20%22chimeric%20antigen%20receptor%22%29&filter%5Bdb%5D%5B%5D=LILACS,LILACS portal returned HTTP 403. No export.,
+who,2026-12-29,https://trialsearch.who.int/?TrialID=&q=CAR-T,WHO ICTRP search form only. No complete export.,
+ctis,2026-12-29,https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=CAR-T,CTIS public search page. No full export.,
+central,2026-12-29,https://www.cochranelibrary.com/search?searchBy=title&searchText=CAR-T,Cochrane Library landing page. No CENTRAL export.,
+chictr,2026-12-29,https://www.chictr.org.cn/searchproj.html?title=CAR-T,ChiCTR search request returned HTTP 405. No export.,
+jrct,2026-12-29,https://jrct.mhlw.go.jp/en-publication-search/jRCT,jRCT search request returned HTTP 503. No export.,
+patents,2026-12-29,https://patents.google.com/?q=%22chimeric+antigen+receptor%22+%22T+cells%22,Google Patents dynamic search page. No complete export.,
+scopus,2026-12-29,https://www.scopus.com/,Scopus redirect. No licensed search run.,
+embase,2026-12-29,https://www.embase.com/,Embase landing page. No licensed search run.,
+wos,2026-12-29,https://www.webofscience.com/,Web of Science landing page. No licensed search run.,
+sinomed,2026-12-29,https://www.sinomed.ac.cn/,SinoMed redirect. No export.,
+cnki,2026-12-29,https://www.cnki.net/,CNKI loading page. No export.,
+espacenet,2026-12-29,https://worldwide.espacenet.com/patent/search?q=%22chimeric%20antigen%20receptor%22,Espacenet returned HTTP 403. No export.,
+patentscope,2026-12-29,https://patentscope.wipo.int/search/en/search.jsf,PATENTSCOPE dynamic page. No export.,
+anzctr,2026-12-29,https://www.anzctr.org.au/TrialSearch.aspx#&&searchTxt=CAR-T,ANZCTR dynamic form. No complete export.,
+Targeted web search,2026-12-29,site:pesquisa.bvsalud.org CAR-T linfócitos antígeno quimérico CAR-T pacientes Brasil estudo SUS,No usable LILACS results returned by web index.,
+Targeted web search,2026-12-29,site:jrct.mhlw.go.jp CAR-T 細胞  再発 臨床 研究,JPCAR019 and a post-treatment study. Japanese results require verification.,https://jrct.mhlw.go.jp/latest-detail/jRCT2043240206 | https://jrct.mhlw.go.jp/latest-detail/jRCTs011260001
+Targeted web search,2026-12-29,site:chictr.org.cn 嵌合抗原受体 T细胞 淋巴瘤 CAR-T,ChiCTR help pages. No usable set.,
+Targeted web search,2026-12-29,site:euclinicaltrials.eu trial CAR-T CD19 autologous relapsed phase EUCT clinical trial,CURE-cGvHD and an investigational CD19 program. Verify status and cross-registry identity.,https://euclinicaltrials.eu/ctis-public/view/2025-524468-40-00 | https://euclinicaltrials.eu/ctis-public/view/2025-520653-37-00
+Targeted web search,2026-12-29,site:ashpublications.org/blood CAR-T therapy randomised 2026 clinical trial CD19 CAR T abstract 2026,Primary papers including CRC01-01. Meeting abstract coverage incomplete.,https://ashpublications.org/blood/article/148/17/2132/569111/Anbalcabtagene-autoleucel-PD-1-and-TIGIT-knockdown | https://ashpublications.org/bloodadvances/article/doi/10.1182/bloodadvances.2026021280/572551/Non-gene-editing-allogeneic-anti-CD19-CAR-T
+Targeted web search,2026-12-29,site:ascopubs.org CAR T phase III 2026 abstract CARTITUDE-4 KarMMa-3 results clinical trials,CARTITUDE-4 conference report overlaps later trial paper. No count added.,https://ascopubs.org/doi/full/10.1200/JCO.2023.41.17_suppl.LBA106 | https://ascopubs.org/doi/full/10.1200/OP-26-01126
+Targeted web search,2026-12-29,site:nature.com EBMT 2026 abstracts cellular therapies CAR T 2026 EBMT lymphoma,Proceedings are collections. Individual abstracts await screening.,https://www.nature.com/articles/s41409-026-02884-3 | https://www.nature.com/articles/s41409-026-02885-2
+Targeted web search,2026-12-29,site:trialsearch.who.int CAR T cells CD19 CAR-T Clinical Trial,No usable indexed WHO ICTRP results.,
+Targeted web search,2026-12-29,site:anzctr.org.au CAR T cell therapy CD19 phase CAR-T trial Australia ACTRN,Two CD19 studies for cross-registry checks.,https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381591 | https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=376754
+Targeted web search,2026-12-29,site:scielo.org CAR-T células antígeno receptores quiméricos linfocitos Brasil ensaio pacientes,No usable SciELO set from this search.,
+Publisher notice,2026-12-29,https://www.sciencedirect.com/science/article/pii/S0006497125018130,"A separate check recorded the correction to Figure 3 of the ZUMA-12 follow-up. Repeat publisher access was blocked. Avoid subgroup event counts.",C161 | MED:40932739

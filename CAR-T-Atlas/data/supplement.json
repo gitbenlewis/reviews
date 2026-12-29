@@ -1,0 +1,491 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Patient-reported quality of life after tisagenlecleucel infusion in children and young adults with relapsed or refractory B-cell acute lymphoblastic leukaemia: a global, single-arm, phase 2 trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7480957/",
+      "year": "2019",
+      "author": "Laetsch TW et al.",
+      "locator": "Statistical analysis, results on meaningful differences and discussion of missing surveys. Quality of life was prespecified. Threshold analyses were post hoc.",
+      "kind": "Article · full text checked",
+      "pmid": "31606419",
+      "eligibility": "B",
+      "reason": "Patient-reported outcomes within ELIANA."
+    },
+    {
+      "id": "S2",
+      "title": "Pilot Randomized Controlled Trial of an Educational Video for CAR T-Cell Therapy Recipients",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38412605/",
+      "year": "2024",
+      "author": "Johnson PC et al.",
+      "locator": "Abstract, enrollment, video acceptability and month-one differences.",
+      "kind": "Article · indexed abstract",
+      "pmid": "38412605",
+      "eligibility": "B",
+      "reason": "Randomized feasibility comparison during CAR-T care."
+    },
+    {
+      "id": "S3",
+      "title": "Effectiveness of online mindfulness-based interventions on perceived stress, depression, anxiety, and fatigue of hematological malignancies patients after chimeric antigen receptor T-cell therapy: A randomized controlled trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844152/",
+      "year": "2026",
+      "author": "Xu T et al.",
+      "locator": "Results 3.1–3.2, flow diagram and Tables 3–4, perceived stress and fatigue.",
+      "kind": "Article · full text checked",
+      "pmid": "43150531",
+      "eligibility": "B",
+      "reason": "Supportive care comparison after infusion."
+    },
+    {
+      "id": "S4",
+      "title": "Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13863457/",
+      "year": "2026",
+      "author": "Mikkilineni L et al.",
+      "locator": "Results, Methods and abstract. Case classification and incidence through September 2025.",
+      "kind": "Article · abstract and selected text",
+      "pmid": "43058222",
+      "eligibility": "B",
+      "reason": "Retrospective multicenter adjudication of suspected enterocolitis."
+    },
+    {
+      "id": "S5",
+      "title": "Decade-long safety and function of retroviral-modified chimeric antigen receptor T cells",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4368443/",
+      "year": "2012",
+      "author": "Scholler J et al.",
+      "locator": "Abstract, Figure 1B–D and Table 1. Linkage across three trials.",
+      "kind": "Article · follow-up and linkage checked",
+      "pmid": "22553251",
+      "eligibility": "B",
+      "reason": "Persistence in serial samples. Trial participants may overlap the earlier study."
+    }
+  ],
+  "studies": [
+    {
+      "id": "video",
+      "name": "Education before CAR-T",
+      "registry": "Probable match to NCT04280133 by study features. The abstract has no explicit link.",
+      "disease": "Hematologic malignancies",
+      "design": "Randomized single-center feasibility study at Massachusetts General Hospital.",
+      "intervention": "An educational video about the treatment journey",
+      "comparator": "Usual care",
+      "population": "Adults receiving CAR-T for a blood cancer.",
+      "summary": "The investigators could enroll enough participants to meet the feasibility target. Satisfaction and confidence were secondary outcomes.",
+      "limits": "The intervention was information. It did not test different cell therapies. One-month arm sizes require the full report.",
+      "refs": [
+        "S2"
+      ],
+      "bias": "Self-report and knowledge of assignment can influence answers. A subgroup rated the video. The abstract does not resolve all missing questionnaires.",
+      "confidence": "Good evidence for feasibility at one site. Small secondary comparisons leave benefits for other patients uncertain.",
+      "outcomes": [
+        {
+          "type": "experience",
+          "measure": "Enrollment",
+          "group": "Eligible adults",
+          "time": "Recruitment",
+          "n": 80,
+          "N": 101,
+          "result": "79%",
+          "interval": "No interval extracted",
+          "origin": "Study enrollment",
+          "cutoff": "2024 publication. Cutoff not extracted.",
+          "note": "The feasibility threshold was 60%.",
+          "ref": "S2"
+        },
+        {
+          "type": "experience",
+          "measure": "Somewhat or very comfortable watching",
+          "group": "People rating the video",
+          "time": "After viewing",
+          "n": 30,
+          "N": 33,
+          "result": "91%",
+          "interval": "No interval extracted",
+          "origin": "Study enrollment",
+          "cutoff": "2024 publication. Cutoff not extracted.",
+          "note": "Only respondents contribute.",
+          "ref": "S2"
+        },
+        {
+          "type": "experience",
+          "measure": "Difference in decision satisfaction",
+          "group": "Video minus usual care",
+          "time": "Month 1",
+          "n": null,
+          "N": null,
+          "result": "+2.5 points",
+          "interval": "95% CI 0.7 to 4.2",
+          "origin": "Study enrollment",
+          "cutoff": "2024 publication. Cutoff not extracted.",
+          "note": "Secondary outcome. A precisely measured difference and its importance to an individual are different questions.",
+          "ref": "S2"
+        },
+        {
+          "type": "experience",
+          "measure": "Difference in self-efficacy",
+          "group": "Video minus usual care",
+          "time": "Month 1",
+          "n": null,
+          "N": null,
+          "result": "+9.2 points",
+          "interval": "95% CI −4.0 to 22.3",
+          "origin": "Study enrollment",
+          "cutoff": "2024 publication. Cutoff not extracted.",
+          "note": "The interval includes zero.",
+          "ref": "S2"
+        },
+        {
+          "type": "experience",
+          "measure": "Difference in anxiety",
+          "group": "Video minus usual care",
+          "time": "Month 1",
+          "n": null,
+          "N": null,
+          "result": "−0.8 points",
+          "interval": "95% CI −2.5 to 0.7",
+          "origin": "Study enrollment",
+          "cutoff": "2024 publication. Cutoff not extracted.",
+          "note": "A lower score reflects less anxiety. The interval includes zero.",
+          "ref": "S2"
+        }
+      ]
+    },
+    {
+      "id": "mindfulness",
+      "name": "Online support after infusion",
+      "registry": "ChiCTR2100049639 per article. Registry history inaccessible.",
+      "disease": "Hematologic malignancies",
+      "design": "Single-center randomized study in Hebei, China. Questionnaire collectors were masked.",
+      "intervention": "Eight weeks of online mindfulness support",
+      "comparator": "Eight weeks of weekly nurse-led education and psychological support through WeChat",
+      "population": "Forty-one people after CAR-T. Twenty joined the program arm and 21 received usual care.",
+      "summary": "People assigned to mindfulness reported less stress at follow-up. The trial did not establish a difference in fatigue between groups at month one. The trajectory over visits is a separate comparison.",
+      "limits": "The outcome depends on the scale. PFS means Piper Fatigue Scale here. It usually means progression-free survival in an oncology trial.",
+      "refs": [
+        "S3"
+      ],
+      "bias": "Participants knew their activity. Three people lacked follow-up. Carrying their last result forward may understate differences or variation.",
+      "confidence": "The primary stress result applies to a small selected group. Self-report, missing observations and one center limit generalization.",
+      "outcomes": [
+        {
+          "type": "experience",
+          "measure": "Observed follow-up",
+          "group": "All randomized",
+          "time": "Month 1 after program",
+          "n": 38,
+          "N": 41,
+          "result": "38 completed",
+          "interval": "No interval extracted",
+          "origin": "End of support program",
+          "cutoff": "Recruitment Jun 2021 to Oct 2022",
+          "note": "Two control participants lost contact. One intervention participant left for health reasons.",
+          "ref": "S3"
+        },
+        {
+          "type": "experience",
+          "measure": "Perceived Stress Scale difference",
+          "group": "Usual care minus mindfulness",
+          "time": "Month 1 after program",
+          "n": null,
+          "N": 41,
+          "result": "+7.971 points",
+          "interval": "95% CI 3.839 to 12.104",
+          "origin": "End of support program",
+          "cutoff": "Recruitment Jun 2021 to Oct 2022",
+          "note": "Reported group coefficient at follow-up from a repeated-measures model. The paper describes last observation carried forward. Higher indicates more stress.",
+          "ref": "S3"
+        },
+        {
+          "type": "experience",
+          "measure": "Piper Fatigue Scale medians",
+          "group": "Mindfulness versus usual care",
+          "time": "Month 1 after program",
+          "n": null,
+          "N": 38,
+          "result": "2.62 versus 4.00",
+          "interval": "Interquartile ranges 0–4.86 and 0–5.64",
+          "origin": "End of support program",
+          "cutoff": "Recruitment Jun 2021 to Oct 2022",
+          "note": "Table 3 labels the visit N = 38. The text describes carrying the last observation forward for the full group. The exact analysis set for these medians needs clarification. The month-one comparison and group-by-time interaction are different tests.",
+          "ref": "S3"
+        }
+      ]
+    },
+    {
+      "id": "iec-ec",
+      "name": "US Myeloma Immunotherapy Consortium",
+      "registry": "Eight US institutions · retrospective series",
+      "disease": "Multiple myeloma",
+      "design": "Retrospective adjudication of suspected immune effector cell-associated enterocolitis.",
+      "intervention": "Ciltacabtagene autoleucel",
+      "comparator": "No concurrent product comparison",
+      "population": "People treated at eight institutions. Investigators separately reviewed suspected bowel inflammation and estimated incidence using a defined treatment period.",
+      "summary": "Of 54 suspected cases, 41 met the study criteria. The incidence analysis counted 39 of those cases among 1,308 recipients.",
+      "limits": "Two cases fell outside the incidence cutoff. Fifteen suspected cases appeared in prior publications. Other cases appear in companion studies. These groups must not be added.",
+      "refs": [
+        "S4",
+        "R28"
+      ],
+      "bias": "Retrospective recognition and referral can miss cases. Adjudication improves consistency but does not establish causation. Missing pathology and changing awareness may affect detection.",
+      "confidence": "The study describes a serious safety signal. Incidence outside the contributing centers and relative risk across products are unresolved.",
+      "outcomes": [
+        {
+          "type": "harm",
+          "measure": "Adjudicated enterocolitis",
+          "group": "Suspected cases",
+          "time": "Case review",
+          "n": 41,
+          "N": 54,
+          "result": "31 confirmed and 10 probable",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Case series follow-up varies",
+          "note": "The denominator is suspected cases. This is not incidence among recipients.",
+          "ref": "S4"
+        },
+        {
+          "type": "harm",
+          "measure": "Enterocolitis occurrence",
+          "group": "1,308 cilta-cel recipients in the incidence window",
+          "time": "Through Sep 2025",
+          "n": 39,
+          "N": 1308,
+          "result": "3.0%",
+          "interval": "95% CI 2.1 to 4.1%",
+          "origin": "Infusion",
+          "cutoff": "Sep 2025",
+          "note": "Two later infusions contribute to the case descriptions only.",
+          "ref": "S4"
+        },
+        {
+          "type": "harm",
+          "measure": "Cumulative incidence of enterocolitis",
+          "group": "Cilta-cel recipients in incidence window",
+          "time": "12 months",
+          "n": null,
+          "N": 1308,
+          "result": "3.0%",
+          "interval": "95% CI 2.1 to 4.1%",
+          "origin": "Infusion",
+          "cutoff": "Sep 2025",
+          "note": "Competing-risk estimate accounts for death. Rounded agreement with the raw rate does not make these the same estimator.",
+          "ref": "S4"
+        },
+        {
+          "type": "harm",
+          "measure": "Time to symptom onset",
+          "group": "Adjudicated cases",
+          "time": "After infusion",
+          "n": null,
+          "N": 41,
+          "result": "Median 75 days",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Case series follow-up varies",
+          "note": "Time to onset among cases, not a deadline for risk.",
+          "ref": "S4"
+        },
+        {
+          "type": "harm",
+          "measure": "Grade 3 or higher diarrhea",
+          "group": "Cases with diarrhea",
+          "time": "Clinical course",
+          "n": 34,
+          "N": 40,
+          "result": "85%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Case series follow-up varies",
+          "note": "Of 40 people with diarrhea, 34 had documented grade 3 or higher, two had lower grades and four had no recorded grade. The numerator requires documented severity.",
+          "ref": "S4"
+        },
+        {
+          "type": "harm",
+          "measure": "Death with active enterocolitis",
+          "group": "Adjudicated cases",
+          "time": "Last follow-up",
+          "n": 17,
+          "N": 41,
+          "result": "41%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Case series follow-up varies",
+          "note": "Death with active illness does not necessarily mean that enterocolitis caused death. Another 13 had resolution and 11 had ongoing symptoms.",
+          "ref": "S4"
+        }
+      ]
+    },
+    {
+      "id": "early-hiv",
+      "name": "Early receptor therapy · long follow-up",
+      "registry": "Mitsuyasu (C133), Deeks (C100) and Aronson (NCT01013415)",
+      "disease": "HIV infection",
+      "design": "Follow-up of treated participants from three earlier trials.",
+      "intervention": "Receptor-modified T cells",
+      "comparator": "No new randomized comparison",
+      "population": "43 people with HIV from three trials. The initial groups differed in viral suppression.",
+      "summary": "The follow-up detected modified cells in many samples. Of 43 participants, 17 came from Mitsuyasu, 17 from Deeks and nine from Aronson. These are returning participants.",
+      "limits": "The presence of cells years later cannot establish that therapy cleared a viral reservoir. The three-study follow-up cannot be attributed to just one trial.",
+      "refs": [
+        "S5",
+        "C100",
+        "C133"
+      ],
+      "bias": "Availability of late samples can select survivors. Multiple observations per person make a sample-based fraction different from a participant-level outcome.",
+      "confidence": "Direct evidence of long-term detection in samples. Effects on clinical outcomes remain uncertain.",
+      "outcomes": [
+        {
+          "type": "follow-up",
+          "measure": "Detectable modified cells",
+          "group": "Samples from three studies",
+          "time": "At least 11 years of observation",
+          "n": null,
+          "N": null,
+          "result": "98% of samples tested",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "2012 publication",
+          "note": "The unit is a sample. People can contribute repeatedly. This is not a person-level success rate.",
+          "ref": "S5"
+        }
+      ]
+    }
+  ],
+  "updates": {
+    "eliana": {
+      "refs": [
+        "S1",
+        "R33"
+      ],
+      "outcomes": [
+        {
+          "type": "experience",
+          "measure": "Age group in quality-of-life analysis",
+          "group": "Infused participants",
+          "time": "At analysis",
+          "n": 58,
+          "N": 75,
+          "result": "58 aged 8–23",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "The analysis did not cover everyone who received cells.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "PedsQL completion",
+          "group": "Quality-of-life analysis",
+          "time": "Baseline",
+          "n": 50,
+          "N": 58,
+          "result": "86%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "PedsQL is the Pediatric Quality of Life Inventory.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "EQ-5D visual scale completion",
+          "group": "Quality-of-life analysis",
+          "time": "Baseline",
+          "n": 48,
+          "N": 58,
+          "result": "83%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "These are self-ratings of health.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "Mean change in PedsQL total",
+          "group": "Available PedsQL responses",
+          "time": "Month 3",
+          "n": null,
+          "N": null,
+          "result": "+13.3 points",
+          "interval": "95% CI 8.9 to 17.6",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "A change from baseline without a control group. The threshold analysis is a separate summary.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "Meaningful improvement in PedsQL total",
+          "group": "PedsQL threshold analysis",
+          "time": "Month 3",
+          "n": 30,
+          "N": 37,
+          "result": "81%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "The 37 had usable observations for this analysis. Missing surveys could change interpretation.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "Meaningful improvement in EQ-5D visual scale",
+          "group": "EQ-5D threshold analysis",
+          "time": "Month 3",
+          "n": 24,
+          "N": 36,
+          "result": "67%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "The eligible group depends on the questionnaire.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "Meaningful improvement in PedsQL total",
+          "group": "Baseline respondents to PedsQL",
+          "time": "Month 3",
+          "n": 30,
+          "N": 50,
+          "result": "60%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "Published sensitivity analysis. People with missing follow-up count as not meeting the threshold. This is an assumption about missing values.",
+          "ref": "S1"
+        },
+        {
+          "type": "experience",
+          "measure": "Meaningful improvement in EQ-5D visual scale",
+          "group": "Baseline respondents to EQ-5D",
+          "time": "Month 3",
+          "n": 24,
+          "N": 48,
+          "result": "50%",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "25 Apr 2017",
+          "note": "Published sensitivity analysis using 10 points as the threshold. Missing changes counted as below threshold.",
+          "ref": "S1"
+        },
+        {
+          "type": "benefit",
+          "measure": "Complete remission with or without full count recovery",
+          "group": "US label efficacy set",
+          "time": "Within 3 months",
+          "n": 52,
+          "N": 63,
+          "result": "83%",
+          "interval": "95% CI 71 to 91%",
+          "origin": "Infusion",
+          "cutoff": "US insert revised Dec 2025. Analysis cutoff not specified here.",
+          "note": "Study 1, Table 11. Of 107 screened, 88 enrolled, 68 received cells and 63 were evaluable. This analysis differs from the paper. Do not add the populations.",
+          "ref": "R33"
+        }
+      ]
+    }
+  }
+}

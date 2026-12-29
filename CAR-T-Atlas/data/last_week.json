@@ -1,0 +1,542 @@
+{
+  "sources": [
+    {
+      "id": "C253",
+      "title": "Phase 1/2a trial of IMC002, VHH-based anti-CLDN18.2 CAR-T in advanced gastric/gastroesophageal junction adenocarcinoma and pancreatic cancers",
+      "year": "2026",
+      "author": "Li C et al.",
+      "pmid": "43233967",
+      "kind": "Article · indexed abstract only",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43233967/",
+      "eligibility": "B",
+      "reason": "Early noncomparative evidence for IMC002 in two disease groups. Shared paper with T200.",
+      "locator": "Abstract, Methods and Findings. The primary safety window was 28 days. See T200 for technology."
+    },
+    {
+      "id": "C254",
+      "title": "Allogeneic chimeric antigen receptor (CAR) T cell therapy targeting B7-H3 or IL-13Rα2 in recurrent high-grade glioma: a preclinical and phase I clinical study",
+      "year": "2026",
+      "author": "Chen Y et al.",
+      "pmid": "43241116",
+      "kind": "Article · indexed abstract only",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43241116/",
+      "eligibility": "B",
+      "reason": "Outcomes combine two donor-derived products. Participant overlap with C117 remains unresolved.",
+      "locator": "Abstract, clinical Results. Separate the laboratory observations from the combined trial outcomes. See T361."
+    },
+    {
+      "id": "C255",
+      "title": "Efficacy and safety of CD19/CD22 CAR-T cell therapy for pediatric relapsed/refractory B-ALL with  ZNF384  rearrangement",
+      "year": "2026",
+      "author": "Zhou G et al.",
+      "pmid": "43247904",
+      "kind": "Article · selected full text checked",
+      "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2036483/full",
+      "eligibility": "B",
+      "reason": "Genetically defined subgroup from C69 and C118. No new independent cohort.",
+      "locator": "Methods, references 16 and 17, Figures 2–3, treatment history and Table 2."
+    },
+    {
+      "id": "C256",
+      "title": "Early Clinical and Exceptional Later Imaging CAR T-Cell Induced Pseudoprogression Events in Relapsed-Refractory Multiple Myeloma: A Case Report",
+      "year": "2026",
+      "author": "Talarico M et al.",
+      "pmid": "43238006",
+      "kind": "Article · selected full text checked",
+      "url": "https://www.mdpi.com/1718-7729/33/12/735",
+      "eligibility": "B",
+      "reason": "Two episodes of apparent progression in one patient with myeloma.",
+      "locator": "Clinical history and Figures 1 and 2."
+    },
+    {
+      "id": "C257",
+      "title": "Five-Year Follow-Up of ZUMA-3: A Phase 1/2 Study of Brexucabtagene Autoleucel for the Treatment of Patients with Relapsed/Refractory B-Cell Acute Lymphoblastic Leukemia",
+      "year": "2026",
+      "author": "Oluwole OO et al.",
+      "pmid": "42988007",
+      "kind": "Article · indexed abstract and selected survival results",
+      "url": "https://doi.org/10.1016/j.jtct.2026.11.003",
+      "eligibility": "B",
+      "reason": "Extended ZUMA-3 follow-up in 78 phase 1 and 2 recipients. The initial phase 2 group is nested within it.",
+      "locator": "Abstract, survival results and Figure 3A for the five-year interval. See C38 for earlier follow-up in this same cohort."
+    }
+  ],
+  "studies": [
+    {
+      "id": "imc002",
+      "name": "IMC002 · gastric and pancreatic cancers",
+      "registry": "NCT05946226",
+      "disease": "Advanced gastric, gastroesophageal junction or pancreatic cancer",
+      "design": "Multicenter open-label phase 1/2a",
+      "intervention": "CLDN18.2-directed IMC002",
+      "population": "Twenty-nine treated adults with previously treated CLDN18.2-positive disease in China. Eighteen had gastric or junctional cancer and eleven had pancreatic cancer.",
+      "comparator": "No concurrent comparator",
+      "summary": "The overall response estimate was 48.3%. The gastric and junctional subgroup is part of the same 29. Severe treatment-related events were mainly blood disorders.",
+      "limits": "The pancreatic subgroup has no separate estimate extracted here. This is a different trial and product from satri-cel.",
+      "bias": "Small treated sample, selected biomarker, short follow-up and no randomized control. The sponsor was Shenzhen Immunofoco Biotechnology.",
+      "confidence": "Preliminary evidence of activity. Durability and relative benefit remain uncertain.",
+      "refs": [
+        "C253"
+      ],
+      "outcomes": [
+        {
+          "measure": "Objective response",
+          "group": "All recipients",
+          "time": "Available follow-up",
+          "n": null,
+          "N": 29,
+          "result": "48.3%",
+          "note": "Source percentage. The subgroup overlaps the overall series.",
+          "type": "benefit",
+          "interval": "95% CI 29.4–67.5%",
+          "origin": "Infusion",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Disease control",
+          "group": "All recipients",
+          "time": "Available follow-up",
+          "n": null,
+          "N": 29,
+          "result": "93.1%",
+          "note": "Source percentage. The subgroup overlaps the overall series.",
+          "type": "benefit",
+          "interval": "95% CI 77.2–99.2%",
+          "origin": "Infusion",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Objective response",
+          "group": "Gastric or junctional cancer",
+          "time": "Available follow-up",
+          "n": null,
+          "N": 18,
+          "result": "66.7%",
+          "note": "Source percentage. The subgroup overlaps the overall series.",
+          "type": "benefit",
+          "interval": "95% CI 41.0–86.7%",
+          "origin": "Infusion",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Progression-free survival",
+          "group": "All recipients",
+          "time": "Available follow-up",
+          "n": null,
+          "N": 29,
+          "result": "Median 4.3 months",
+          "note": "An uncontrolled estimate for both cancer types.",
+          "type": "benefit",
+          "interval": "95% CI 3.9–5.8 months",
+          "origin": "Exact clock not specified in abstract",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Overall survival",
+          "group": "All recipients",
+          "time": "Available follow-up",
+          "n": null,
+          "N": 29,
+          "result": "Median 10.3 months",
+          "note": "The upper confidence limit could not be estimated.",
+          "type": "follow-up",
+          "interval": "95% CI 6.6 months to not estimable",
+          "origin": "Exact clock not specified in abstract",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Dose-limiting toxicity",
+          "group": "All recipients",
+          "time": "First 28 days",
+          "n": 0,
+          "N": 29,
+          "result": "None reported",
+          "note": "The absence of a limiting toxicity in this window allows other serious events.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Grade 3 or higher cytokine release syndrome",
+          "group": "All recipients",
+          "time": "Reported safety follow-up",
+          "n": 0,
+          "N": 29,
+          "result": "None reported",
+          "note": "The investigators also reported severe treatment-related toxicities, mainly hematologic. This small sample cannot exclude rare events.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        },
+        {
+          "measure": "Treatment-related death",
+          "group": "All recipients",
+          "time": "Reported safety follow-up",
+          "n": 0,
+          "N": 29,
+          "result": "None reported",
+          "note": "The investigators also reported severe treatment-related toxicities, mainly hematologic. This small sample cannot exclude rare events.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Dec 2025 · median follow-up 7.1 months",
+          "ref": "C253"
+        }
+      ]
+    },
+    {
+      "id": "mt026-mt027",
+      "name": "MT026 and MT027 · high-grade glioma",
+      "registry": "Trial identifier not confirmed in abstract",
+      "disease": "Recurrent high-grade glioma",
+      "design": "Phase 1 series with parallel laboratory studies",
+      "intervention": "Donor-derived CAR T cells directed against IL-13Rα2 or B7-H3",
+      "population": "Eighty-one assessed, twenty enrolled. The published abstract combines recipients of two distinct products.",
+      "comparator": "No concurrent comparator",
+      "summary": "Eleven had an objective response. Median progression-free survival was 9.7 weeks. Reported adverse events included low lymphocyte counts, pain and intracranial infection.",
+      "limits": "Do not combine this cohort with the five MT026 recipients described in C117. The abstract does not establish whether they overlap.",
+      "bias": "Repeat administration depended on clinical course. Three people also received antiangiogenic therapy. Their responses cannot establish a combination effect.",
+      "confidence": "The pooled signal cannot be assigned to a specific product or used for a comparison.",
+      "refs": [
+        "C254",
+        "C117"
+      ],
+      "outcomes": [
+        {
+          "measure": "Enrollment",
+          "group": "Assessed for eligibility",
+          "time": "Trial entry",
+          "n": 20,
+          "N": 81,
+          "result": "20 enrolled",
+          "note": "Screened patients are a different denominator from the response population.",
+          "type": "access",
+          "interval": "No interval extracted",
+          "origin": "Eligibility assessment",
+          "cutoff": "Mean follow-up 68.8 weeks. Calendar cutoff not given in abstract.",
+          "ref": "C254"
+        },
+        {
+          "measure": "Objective response",
+          "group": "Combined enrolled group",
+          "time": "Available follow-up",
+          "n": 11,
+          "N": 20,
+          "result": "55.0%",
+          "note": "Both products are represented in this one group.",
+          "type": "benefit",
+          "interval": "95% CI 34.2–74.2%",
+          "origin": "Clinical follow-up, exact clock not confirmed",
+          "cutoff": "Mean follow-up 68.8 weeks. Calendar cutoff not given in abstract.",
+          "ref": "C254"
+        },
+        {
+          "measure": "Disease control",
+          "group": "Combined enrolled group",
+          "time": "Available follow-up",
+          "n": 15,
+          "N": 20,
+          "result": "75.0%",
+          "note": "Both products are represented in this one group.",
+          "type": "benefit",
+          "interval": "95% CI 53.1–88.8%",
+          "origin": "Clinical follow-up, exact clock not confirmed",
+          "cutoff": "Mean follow-up 68.8 weeks. Calendar cutoff not given in abstract.",
+          "ref": "C254"
+        },
+        {
+          "measure": "Progression-free survival",
+          "group": "Combined enrolled group",
+          "time": "Available follow-up",
+          "n": null,
+          "N": 20,
+          "result": "Median 9.7 weeks",
+          "note": "Time in weeks. The mean follow-up of 68.8 weeks is a different quantity.",
+          "type": "benefit",
+          "interval": "95% CI 4.5–31.0 weeks",
+          "origin": "Exact clock not specified in abstract",
+          "cutoff": "Mean follow-up 68.8 weeks. Calendar cutoff not given in abstract.",
+          "ref": "C254"
+        }
+      ]
+    },
+    {
+      "id": "znf384",
+      "name": "ZNF384-rearranged pediatric B-ALL",
+      "registry": "ChiCTR2000032211",
+      "disease": "Relapsed or refractory B-cell acute lymphoblastic leukemia",
+      "design": "Retrospective subgroup from two earlier studies",
+      "intervention": "Two separate CD19 and CD22 products or one bicistronic product",
+      "population": "Eleven children with a ZNF384 rearrangement. Four came from the co-infusion study C69 and seven from the bicistronic study C118.",
+      "comparator": "No concurrent comparator",
+      "summary": "All eleven had a remission without detectable residual disease by day 28. Nine were alive at the data cutoff. Eight received a subsequent transplant and four received salvage CAR-T.",
+      "limits": "Each child already belongs to a parent report. Later treatments can overlap. Do not add the patients or compare formats as randomized arms.",
+      "bias": "Tiny retrospective subgroup, different calendar periods and substantial treatment after remission.",
+      "confidence": "The early response is descriptive. Later survival cannot be attributed solely to the initial receptor design.",
+      "refs": [
+        "C255",
+        "C69",
+        "C118"
+      ],
+      "outcomes": [
+        {
+          "measure": "Complete remission without measurable residual disease",
+          "group": "Nested ZNF384 subgroup",
+          "time": "By day 28",
+          "n": 11,
+          "N": 11,
+          "result": "All 11",
+          "note": "This early marrow result cannot establish long-term disease control.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        },
+        {
+          "measure": "Subsequent allogeneic transplant",
+          "group": "Nested ZNF384 subgroup",
+          "time": "During follow-up",
+          "n": 8,
+          "N": 11,
+          "result": "8 recipients",
+          "note": "Transplant occurred after study entry.",
+          "type": "follow-up",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        },
+        {
+          "measure": "Salvage CAR-T",
+          "group": "Nested ZNF384 subgroup",
+          "time": "During follow-up",
+          "n": 4,
+          "N": 11,
+          "result": "4 recipients",
+          "note": "A later treatment is a new episode in the same child.",
+          "type": "follow-up",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        },
+        {
+          "measure": "Alive at cutoff",
+          "group": "Nested ZNF384 subgroup",
+          "time": "Last follow-up",
+          "n": 9,
+          "N": 11,
+          "result": "9 alive",
+          "note": "Crude status at varying follow-up times differs from a timed survival estimate.",
+          "type": "follow-up",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        },
+        {
+          "measure": "Grade 4 cytokine release syndrome",
+          "group": "Nested ZNF384 subgroup",
+          "time": "Initial treatment",
+          "n": 1,
+          "N": 11,
+          "result": "1 child",
+          "note": "Table 2. Do not sum toxicity categories as unique affected patients.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        },
+        {
+          "measure": "Grade 3 neurotoxicity (ICANS)",
+          "group": "Nested ZNF384 subgroup",
+          "time": "Initial treatment",
+          "n": 1,
+          "N": 11,
+          "result": "1 child",
+          "note": "Table 2. Neurologic events and cytokine release syndrome can overlap.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        },
+        {
+          "measure": "Treatment-related deaths",
+          "group": "Nested ZNF384 subgroup",
+          "time": "During follow-up",
+          "n": 0,
+          "N": 11,
+          "result": "None attributed",
+          "note": "Two children died during follow-up. The investigators distinguish attribution from all-cause mortality.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "31 Mar 2026 · median follow-up 26.5 months",
+          "ref": "C255"
+        }
+      ]
+    },
+    {
+      "id": "cilta-flare",
+      "name": "Cilta-cel · two episodes of apparent progression",
+      "registry": "Single case, see C256",
+      "disease": "Relapsed or refractory multiple myeloma",
+      "design": "Individual clinical report",
+      "intervention": "Ciltacabtagene autoleucel",
+      "population": "One person in Italy treated with commercial cilta-cel. An earlier trial concerned first-line therapy.",
+      "comparator": "No concurrent comparator",
+      "summary": "An early flare and later imaging changes occurred in the same patient. The new imaging findings resolved by six months.",
+      "limits": "The reported clinical course cannot be used to classify a new lesion in another person.",
+      "bias": "Selected unusual presentation with no population at risk and no comparator.",
+      "confidence": "A case can raise an interpretation problem but cannot estimate its frequency.",
+      "refs": [
+        "C256"
+      ],
+      "outcomes": [
+        {
+          "measure": "Apparent progression with subsequent improvement",
+          "group": "Individual case",
+          "time": "Day 8 and month 3, reassessed by month 6",
+          "n": 1,
+          "N": null,
+          "result": "One patient with two episodes",
+          "note": "The three imaging abnormalities at month three belong to the same episode. No incidence denominator.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "Study report. Calendar cutoff not extracted.",
+          "ref": "C256"
+        }
+      ]
+    }
+  ],
+  "updates": {
+    "zuma-3": {
+      "outcomes": [
+        {
+          "measure": "Overall survival",
+          "group": "Combined phase 1 and 2 recipients",
+          "time": "Five years",
+          "n": null,
+          "N": 78,
+          "result": "40%",
+          "note": "Same group as C38. The initial phase 2 cohort of 55 is part of the 78. This is a survival estimate, not a crude fraction.",
+          "type": "follow-up",
+          "interval": "95% CI 28.4–51.3%",
+          "origin": "Infusion",
+          "cutoff": "23 Jul 2024 · median survival follow-up 65.7 months",
+          "ref": "C257"
+        },
+        {
+          "measure": "Overall survival",
+          "group": "Investigator-assessed responders",
+          "time": "Five years",
+          "n": null,
+          "N": 58,
+          "result": "49%",
+          "note": "Response was assessed after infusion. This subgroup differs from the 57 centrally assessed responders. Postresponse transplantation was not randomized.",
+          "type": "follow-up",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "23 Jul 2024 · median survival follow-up 65.7 months",
+          "ref": "C257"
+        },
+        {
+          "measure": "Subsequent T-cell malignancy",
+          "group": "Combined phase 1 and 2 recipients",
+          "time": "Reported long-term follow-up",
+          "n": 0,
+          "N": 78,
+          "result": "None reported",
+          "note": "Observation in a small study cannot exclude rare delayed events.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Infusion",
+          "cutoff": "23 Jul 2024 · median survival follow-up 65.7 months",
+          "ref": "C257"
+        }
+      ],
+      "refs": [
+        "C257"
+      ]
+    },
+    "karmma-3": {
+      "refs": [],
+      "outcomes": [
+        {
+          "measure": "Deaths within nine months",
+          "group": "Ide-cel assignment",
+          "time": "First 9 months",
+          "n": 45,
+          "N": 254,
+          "result": "18%",
+          "note": "Deaths in the intention-to-treat analysis. Same events as the early percentage comparison. Includes time waiting for treatment.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Randomization",
+          "cutoff": "Second interim survival analysis · FDA reports median follow-up 29.7 months",
+          "ref": "C16"
+        },
+        {
+          "measure": "Deaths within nine months",
+          "group": "Standard regimens assignment",
+          "time": "First 9 months",
+          "n": 15,
+          "N": 132,
+          "result": "11%",
+          "note": "Deaths in the intention-to-treat analysis. Same events as the early percentage comparison. Includes time waiting for treatment.",
+          "type": "harm",
+          "interval": "No interval extracted",
+          "origin": "Randomization",
+          "cutoff": "Second interim survival analysis · FDA reports median follow-up 29.7 months",
+          "ref": "C16"
+        }
+      ]
+    },
+    "cartitude-4": {
+      "refs": [],
+      "outcomes": [
+        {
+          "measure": "Progression or death within eight weeks",
+          "group": "Cilta-cel assignment",
+          "time": "First 8 weeks",
+          "n": 22,
+          "N": 208,
+          "result": "22 events",
+          "note": "Early events in the progression-free analysis occurred before cilta-cel infusion. The primary weighted test gave these events zero weight. These events overlap the overall analysis.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Randomization",
+          "cutoff": "1 Nov 2022 · primary analysis date from linked survey report",
+          "ref": "C18"
+        },
+        {
+          "measure": "Progression or death within eight weeks",
+          "group": "Standard care assignment",
+          "time": "First 8 weeks",
+          "n": 8,
+          "N": 211,
+          "result": "8 events",
+          "note": "Early events in the progression-free analysis occurred before cilta-cel infusion. The primary weighted test gave these events zero weight. These events overlap the overall analysis.",
+          "type": "benefit",
+          "interval": "No interval extracted",
+          "origin": "Randomization",
+          "cutoff": "1 Nov 2022 · primary analysis date from linked survey report",
+          "ref": "C18"
+        }
+      ]
+    }
+  }
+}
