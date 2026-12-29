@@ -1,0 +1,118 @@
+[
+  {
+    "id": "O1",
+    "title": "Identify the release",
+    "explain": "Work in an isolated environment. Use the three input files named in the example. Their byte-level checksums are recorded in the script.",
+    "code": "from importlib.metadata import version\nimport celloracle as co\nimport scanpy as sc\nprint(version('celloracle'))",
+    "check": "The atlas uses PyPI 0.20.0 with Python 3.10.20. Saved model objects from another release may have incompatible internals.",
+    "refs": [
+      21,
+      22,
+      23,
+      27,
+      28
+    ]
+  },
+  {
+    "id": "O2",
+    "title": "Read the count layer",
+    "explain": "Use the public mouse AnnData. The original labels and force-directed coordinates are part of this release. Avoid using scaled coordinates as expression.",
+    "code": "adata = sc.read_h5ad(folder / H5)\nadata.X = adata.layers['raw_count'].copy()\nmodel = co.Oracle()\nmodel.import_anndata_as_raw_count(\n    adata=adata, cluster_column_name='louvain_annot',\n    embedding_name='X_draw_graph_fa')",
+    "check": "The count layer has 2,671 cells and 1,999 genes. There are 24 annotated groups. These are the tutorial denominators.",
+    "refs": [
+      19,
+      21,
+      23
+    ]
+  },
+  {
+    "id": "O3",
+    "title": "Declare the candidate network",
+    "explain": "The mm9 prior links candidate factors to regions assigned to genes. Add the Paul dictionary in target-to-factor orientation. No new motif scan is required.",
+    "code": "model.import_TF_data(TF_info_matrix=pd.read_parquet(folder / PRIOR))\nextra = pd.read_csv(folder / EXTRA)\ntargets = {r.TF: r.Target_genes.replace(' ', '').split(',')\n           for r in extra.itertuples()}\nmodel.addTFinfo_dictionary(co.utility.inverse_dictionary(targets))",
+    "check": "The region table and the supplementary list are different evidence sources. Check the Cebpa–Hp example on the fitted links tab.",
+    "refs": [
+      20,
+      21,
+      23,
+      83
+    ]
+  },
+  {
+    "id": "O4",
+    "title": "Smooth neighboring cells",
+    "explain": "The notebook chooses principal components from the cumulative variance curve. Its first transition in the incremental variance test gives 45 components here. The smoothing neighborhood is 2.5% of the cells, rounded down.",
+    "code": "model.perform_PCA()\nk = int(0.025 * adata.n_obs)\nmodel.knn_imputation(n_pca_dims=pcs, k=k, balanced=True,\n    b_sight=k*8, b_maxl=k*4, n_jobs=1)",
+    "check": "The local setting uses k = 66. Smoothing changes the expression matrix and can induce associations among genes.",
+    "refs": [
+      18,
+      21,
+      23
+    ]
+  },
+  {
+    "id": "O5",
+    "title": "Estimate regulatory links",
+    "explain": "Within each group, fit bagged ridge regression with 20 estimators. Compare weights after applying the tutorial’s discovery filter.",
+    "code": "links = model.get_links(cluster_name_for_GRN_unit=GROUP,\n    alpha=10, bagging_number=20,\n    model_method='bagging_ridge', n_jobs=1)\nlinks.filter_links(p=0.001, weight='coef_abs', threshold_number=2000)",
+    "check": "Rank by absolute coefficient and keep the sign separately. The p-value cutoff and cap are selection rules. The original release and the local fit may disagree.",
+    "refs": [
+      18,
+      21,
+      23,
+      28
+    ]
+  },
+  {
+    "id": "O6",
+    "title": "Refit for a virtual change",
+    "explain": "The simulation example calls the filter with its default cap. Version 0.20.0 sets that cap to 10,000. The walkthrough repeats the fit at 2,000 as a sensitivity analysis.",
+    "code": "links.filter_links(p=0.001, weight='coef_abs', threshold_number=10000)\nmodel.get_cluster_specific_TFdict_from_Links(links_object=links)\nmodel.fit_GRN_for_simulation(alpha=10, use_cluster_specific_TFdict=True)\nmodel.simulate_shift(perturb_condition={'Gata1': 0.0}, n_propagation=3)",
+    "check": "This condition changes a model input. One versus three propagation steps tests model sensitivity. Neither setting represents measured time.",
+    "refs": [
+      18,
+      21,
+      22,
+      28,
+      89
+    ]
+  },
+  {
+    "id": "O7",
+    "title": "Project within observed states",
+    "explain": "The model compares predicted expression changes with nearby observed differences. Project the resulting transition weights on the original layout.",
+    "code": "model.estimate_transition_prob(n_neighbors=200, knn_random=True,\n    sampled_fraction=1, n_jobs=1, threads=1,\n    calculate_randomized=True, random_seed=15071990)\nmodel.calculate_embedding_shift(sigma_corr=0.05)",
+    "check": "The software’s comparison shuffles the change matrix within each row and randomly switches signs. The paper also describes a different randomized-network experiment.",
+    "refs": [
+      18,
+      22,
+      28,
+      89
+    ]
+  },
+  {
+    "id": "O8",
+    "title": "Construct a reference gradient",
+    "explain": "Use dpt_pseudotime from the count file. The lab’s simulation notebook loads a separate object with a field named Pseudotime. Keep the grid and masks aligned.",
+    "code": "grad = Gradient_calculator(oracle_object=model,\n    pseudotime_key='dpt_pseudotime')\ngrad.calculate_p_mass(smooth=0.8, n_grid=40, n_neighbors=200, n_jobs=1)\ngrad.calculate_mass_filter(min_mass=0.01, plot=False)\ngrad.transfer_data_into_grid(args={'method':'polynomial','n_poly':3})\ngrad.calculate_gradient()",
+    "check": "These are fitted ordering values in a 2D map. Smoothing can mix neighboring branches. Reversing an ordering can reverse the sign.",
+    "refs": [
+      22,
+      23,
+      81
+    ]
+  },
+  {
+    "id": "O9",
+    "title": "Compare directions",
+    "explain": "Use the same sufficiently populated grid positions for the reference, prediction and control. Compute the inner product of local vectors at each position.",
+    "code": "dev = Oracle_development_module()\ndev.load_differentiation_reference_data(gradient_object=grad)\ndev.load_perturb_simulation_data(oracle_object=model)\ndev.calculate_inner_product()\nkeep = ~(dev.mass_filter_simulation | dev.mass_filter_reference)",
+    "check": "Use the example tables to recompute both scores. The masked locations are missing and correlated grid positions cannot serve as replicates.",
+    "refs": [
+      18,
+      22,
+      28,
+      89
+    ]
+  }
+]

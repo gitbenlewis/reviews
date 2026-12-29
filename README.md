@@ -72,6 +72,10 @@ Follow seizures, EEG findings and development over time, then explore KCNT1-rela
 
 Follow a virus, a second encounter and a breath of pollen to see how innate and adaptive immunity work together in health and disease.
 
+### [Gene regulatory networks](https://gitbenlewis.github.io/reviews/GRN-Atlas/)
+
+Explore CellOracle through blood cell development, then test what bulk RNA, single-cell RNA and chromatin can tell you about gene regulation.
+
 ### [Chromatin and epigenomics](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/)
 
 Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.

@@ -1,0 +1,18 @@
+id,measure,context,population,value,denominator,unit,locator,meaning,refs
+bind,GATA1 and TAL1 occupancy,rs1427407,Heterozygous primary erythroblast samples,5,,samples,Fig. 2B,The alleles differ in binding. This assay does not measure HbF.,[1]
+rna,Allelic BCL11A RNA,rs7569946,Informative samples with an allelic RNA marker,3,,samples,Fig. 2C,The expression marker differs from the enhancer variant.,[1]
+ratio,BCL11A allelic expression imbalance,rs7569946,Three informative erythroblast samples,1.7,,fold,Fig. 2C,Higher expression of the allele associated with lower HbF.,[1]
+motif,Motif occurrences in peaks,β-globin locus,TGACCA sites in the defined locus,12,35,sites,Fig. 5 and Table S2,A locus-specific overlap. An occupied promoter requires additional evidence.,[2]
+WT,Cuts at distal motif,Wild type,"Cuts in the γ-globin promoter window, −146 to −67",2,412,cuts,Fig. 6E,Rare local cuts are consistent with local protection.,[2]
+D3,Cuts at altered distal motif,HUDEP-2 clone D3,"Cuts in the γ-globin promoter window, −146 to −67",89,840,cuts,Fig. 6E,More cuts within the motif indicate less local protection.,[2]
+hbf,HbF-positive cells,HUDEP-2 clone D3,Cells examined by flow cytometry,97,,percent of cells,Fig. 6B,The published percentage does not provide an absolute cell count here.,[2]
+hbg,γ-globin share,HUDEP-2 clone D3,Total β-like globin RNA,77,,percent of RNA,Fig. 6C,RNA composition is a different denominator from cell prevalence.,[2]
+p53fit,CDKN1A model fit,MCF7,Fit to the authors’ time series,0.92,,R²,Fig. 4A,A within-series fit with a one-hour lag. Held-out prediction was not assessed by this value.,[6]
+p53lag,Input lag,MCF7,p53 protein input in the original model,1,,hour,Fig. 4A and model description,Distinguish protein signal from TP53 RNA.,[6]
+paul,Paul cells in the paper,Mouse,Published force-directed graph,2730,,cells,Extended Data Fig. 1a,Retain the denominator used by the paper.,"[18,19]"
+tutorial,Cells in the tutorial,Mouse,Paul_etal_v202204.h5ad,2671,,cells,"Network example, AnnData shape",The tutorial dimensions are specific to this processed object.,"[21,23]"
+expr,Features in the tutorial,Mouse,Processed AnnData columns,1999,,features,"Network example, AnnData shape",The eligible features depend on preprocessing.,"[21,23]"
+neg,Sampled reference negatives per positive,BEAR-GRN,Design for the precision–recall exercise,10,1,ratio,Fig. 3,A sampling rule changes the positive fraction.,[24]
+kang,People in paired contrast,Human blood,Matched control and interferon-β conditions,8,,donors,Interferon comparison,Both conditions contribute observations for each person.,"[13,15]"
+qc,Samples after separate quality control,GEUVADIS,eQTL Catalogue processing,445,462,samples,Sample retention,The bulk examples use the GD462 file and its manifest.,"[9,10,11]"
+brain,Regulons and starting modules,Published SCENIC mouse brain example,Regulons retained relative to the number of starting co-expression modules,151,1046,counts,Fig. 1b–e and associated results,The ratio uses counts of regulons and modules. The fraction of transcription factors has a different denominator.,[30]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "co_local",
+    "name": "CellOracle 0.20.0 · mouse blood",
+    "status": "Independent local run",
+    "method": "Python 3.10.20, Scanpy 1.9.8, NumPy 1.26.4, pandas 1.5.3 and scikit-learn 1.3.2. Imported verified raw counts and two priors. Fit bagged ridge models by group, refit for simulation, and compared Gata1 changes, randomized controls and reference gradients.",
+    "limit": "The local workflow uses diffusion pseudotime from the count object. It does not reproduce the original paper’s figure or validate a physical fate change.",
+    "refs": [
+      18,
+      21,
+      22,
+      23,
+      27,
+      28,
+      83
+    ]
+  },
+  {
+    "id": "co_release",
+    "name": "CellOracle release · archived links",
+    "status": "Reanalyzed supplied results",
+    "method": "Read numeric and text fields from the checksum-verified filtered model snapshot without deserializing Python objects. Reconciled candidate regions and the supplementary target dictionary.",
+    "limit": "The reader shows all retained targets for five selected factors. Missing links have no estimated coefficient in this export.",
+    "refs": [
+      19,
+      20,
+      21,
+      23,
+      83
+    ]
+  },
+  {
+    "id": "sc",
+    "name": "Donor summaries and target programs",
+    "status": "Independent local run",
+    "method": "Grouped raw counts by donor, condition and public label. Calculated descriptive paired changes, fixed signed means, per-cell quantiles and a donor holdout exercise.",
+    "limit": "No formal differential expression testing, enrichment significance, network rewiring test or new SCENIC inference was performed.",
+    "refs": [
+      13,
+      14,
+      44,
+      45,
+      59,
+      60,
+      90
+    ]
+  },
+  {
+    "id": "net",
+    "name": "Bulk correlation and prediction",
+    "status": "Independent local run",
+    "method": "Python with scikit-learn 1.7.2. Calculated signed adjacency, overlap, a fixed hierarchical cut, bootstrap co-assignment, target scores and fitted Extra Trees regressions.",
+    "limit": "These illustrate network concepts. WGCNA, PyWGCNA, GENIE3, VIPER and decoupleR were not run.",
+    "refs": [
+      9,
+      10,
+      35,
+      37,
+      38,
+      44,
+      75,
+      90
+    ]
+  },
+  {
+    "id": "series",
+    "name": "Sorted populations and time courses",
+    "status": "Independent calculations",
+    "method": "Calculated donor-weighted RNA summaries and replicate means. Aligned normalized p53 ChIP and measured RNA by time and condition. Used published loss terms in an hourly calculation with production switched off.",
+    "limit": "The binding, control and RNA series have separate sampling schedules. The original and sustained-condition R² values come from the authors. No kinetic model was refitted.",
+    "refs": [
+      3,
+      4,
+      6,
+      7,
+      91,
+      92,
+      93
+    ]
+  },
+  {
+    "id": "bench",
+    "name": "K562 reference agreement",
+    "status": "Reanalyzed supplied results",
+    "method": "Recomputed hits, precision at selected ranks and average precision across distinct thresholds for both lists and their intersection.",
+    "limit": "This differs from rerunning BEAR-GRN or training new K562 models. Candidate lists and measurement coverage constrain interpretation.",
+    "refs": [
+      24,
+      25,
+      26,
+      77
+    ]
+  },
+  {
+    "id": "reading",
+    "name": "Other illustrated methods",
+    "status": "Literature and documentation",
+    "method": "Examples include motif support, enhancer assignment, activity inference and temporal models. Check each method entry for its implementation status.",
+    "limit": "The descriptions do not certify installation or performance of other packages. Third-party data and software retain their terms.",
+    "refs": [
+      30,
+      31,
+      32,
+      34,
+      42,
+      45,
+      47,
+      68,
+      79
+    ]
+  }
+]

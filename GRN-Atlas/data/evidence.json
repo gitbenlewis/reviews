@@ -1,0 +1,246 @@
+[
+  {
+    "id": "bind",
+    "measure": "GATA1 and TAL1 occupancy",
+    "context": "rs1427407",
+    "population": "Heterozygous primary erythroblast samples",
+    "value": 5,
+    "denominator": null,
+    "unit": "samples",
+    "locator": "Fig. 2B",
+    "meaning": "The alleles differ in binding. This assay does not measure HbF.",
+    "refs": [
+      1
+    ]
+  },
+  {
+    "id": "rna",
+    "measure": "Allelic BCL11A RNA",
+    "context": "rs7569946",
+    "population": "Informative samples with an allelic RNA marker",
+    "value": 3,
+    "denominator": null,
+    "unit": "samples",
+    "locator": "Fig. 2C",
+    "meaning": "The expression marker differs from the enhancer variant.",
+    "refs": [
+      1
+    ]
+  },
+  {
+    "id": "ratio",
+    "measure": "BCL11A allelic expression imbalance",
+    "context": "rs7569946",
+    "population": "Three informative erythroblast samples",
+    "value": 1.7,
+    "denominator": null,
+    "unit": "fold",
+    "locator": "Fig. 2C",
+    "meaning": "Higher expression of the allele associated with lower HbF.",
+    "refs": [
+      1
+    ]
+  },
+  {
+    "id": "motif",
+    "measure": "Motif occurrences in peaks",
+    "context": "β-globin locus",
+    "population": "TGACCA sites in the defined locus",
+    "value": 12,
+    "denominator": 35,
+    "unit": "sites",
+    "locator": "Fig. 5 and Table S2",
+    "meaning": "A locus-specific overlap. An occupied promoter requires additional evidence.",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "WT",
+    "measure": "Cuts at distal motif",
+    "context": "Wild type",
+    "population": "Cuts in the γ-globin promoter window, −146 to −67",
+    "value": 2,
+    "denominator": 412,
+    "unit": "cuts",
+    "locator": "Fig. 6E",
+    "meaning": "Rare local cuts are consistent with local protection.",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "D3",
+    "measure": "Cuts at altered distal motif",
+    "context": "HUDEP-2 clone D3",
+    "population": "Cuts in the γ-globin promoter window, −146 to −67",
+    "value": 89,
+    "denominator": 840,
+    "unit": "cuts",
+    "locator": "Fig. 6E",
+    "meaning": "More cuts within the motif indicate less local protection.",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "hbf",
+    "measure": "HbF-positive cells",
+    "context": "HUDEP-2 clone D3",
+    "population": "Cells examined by flow cytometry",
+    "value": 97,
+    "denominator": null,
+    "unit": "percent of cells",
+    "locator": "Fig. 6B",
+    "meaning": "The published percentage does not provide an absolute cell count here.",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "hbg",
+    "measure": "γ-globin share",
+    "context": "HUDEP-2 clone D3",
+    "population": "Total β-like globin RNA",
+    "value": 77,
+    "denominator": null,
+    "unit": "percent of RNA",
+    "locator": "Fig. 6C",
+    "meaning": "RNA composition is a different denominator from cell prevalence.",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "p53fit",
+    "measure": "CDKN1A model fit",
+    "context": "MCF7",
+    "population": "Fit to the authors’ time series",
+    "value": 0.92,
+    "denominator": null,
+    "unit": "R²",
+    "locator": "Fig. 4A",
+    "meaning": "A within-series fit with a one-hour lag. Held-out prediction was not assessed by this value.",
+    "refs": [
+      6
+    ]
+  },
+  {
+    "id": "p53lag",
+    "measure": "Input lag",
+    "context": "MCF7",
+    "population": "p53 protein input in the original model",
+    "value": 1,
+    "denominator": null,
+    "unit": "hour",
+    "locator": "Fig. 4A and model description",
+    "meaning": "Distinguish protein signal from TP53 RNA.",
+    "refs": [
+      6
+    ]
+  },
+  {
+    "id": "paul",
+    "measure": "Paul cells in the paper",
+    "context": "Mouse",
+    "population": "Published force-directed graph",
+    "value": 2730,
+    "denominator": null,
+    "unit": "cells",
+    "locator": "Extended Data Fig. 1a",
+    "meaning": "Retain the denominator used by the paper.",
+    "refs": [
+      18,
+      19
+    ]
+  },
+  {
+    "id": "tutorial",
+    "measure": "Cells in the tutorial",
+    "context": "Mouse",
+    "population": "Paul_etal_v202204.h5ad",
+    "value": 2671,
+    "denominator": null,
+    "unit": "cells",
+    "locator": "Network example, AnnData shape",
+    "meaning": "The tutorial dimensions are specific to this processed object.",
+    "refs": [
+      21,
+      23
+    ]
+  },
+  {
+    "id": "expr",
+    "measure": "Features in the tutorial",
+    "context": "Mouse",
+    "population": "Processed AnnData columns",
+    "value": 1999,
+    "denominator": null,
+    "unit": "features",
+    "locator": "Network example, AnnData shape",
+    "meaning": "The eligible features depend on preprocessing.",
+    "refs": [
+      21,
+      23
+    ]
+  },
+  {
+    "id": "neg",
+    "measure": "Sampled reference negatives per positive",
+    "context": "BEAR-GRN",
+    "population": "Design for the precision–recall exercise",
+    "value": 10,
+    "denominator": 1,
+    "unit": "ratio",
+    "locator": "Fig. 3",
+    "meaning": "A sampling rule changes the positive fraction.",
+    "refs": [
+      24
+    ]
+  },
+  {
+    "id": "kang",
+    "measure": "People in paired contrast",
+    "context": "Human blood",
+    "population": "Matched control and interferon-β conditions",
+    "value": 8,
+    "denominator": null,
+    "unit": "donors",
+    "locator": "Interferon comparison",
+    "meaning": "Both conditions contribute observations for each person.",
+    "refs": [
+      13,
+      15
+    ]
+  },
+  {
+    "id": "qc",
+    "measure": "Samples after separate quality control",
+    "context": "GEUVADIS",
+    "population": "eQTL Catalogue processing",
+    "value": 445,
+    "denominator": 462,
+    "unit": "samples",
+    "locator": "Sample retention",
+    "meaning": "The bulk examples use the GD462 file and its manifest.",
+    "refs": [
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "id": "brain",
+    "measure": "Regulons and starting modules",
+    "context": "Published SCENIC mouse brain example",
+    "population": "Regulons retained relative to the number of starting co-expression modules",
+    "value": 151,
+    "denominator": 1046,
+    "unit": "counts",
+    "locator": "Fig. 1b–e and associated results",
+    "meaning": "The ratio uses counts of regulons and modules. The fraction of transcription factors has a different denominator.",
+    "refs": [
+      30
+    ]
+  }
+]

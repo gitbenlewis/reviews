@@ -1,0 +1,807 @@
+[
+  {
+    "id": "accessibility",
+    "name": "Accessibility",
+    "meaning": "How readily a region of chromatin can be probed. Several proteins can occupy or expose the same sequence.",
+    "lesson": "X01",
+    "refs": [
+      33,
+      55
+    ]
+  },
+  {
+    "id": "activation",
+    "name": "Activation",
+    "meaning": "An increase in a target process attributable to a regulator in a defined context. A positive association alone cannot assign this role.",
+    "lesson": "M01",
+    "refs": [
+      1,
+      52
+    ]
+  },
+  {
+    "id": "adjacency",
+    "name": "Adjacency",
+    "meaning": "A matrix entry describing whether two nodes connect, or the weight assigned to their link. A diagonal entry concerns the node itself.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "allele",
+    "name": "Allele",
+    "meaning": "One DNA sequence version at a locus. Allele-specific measurements compare versions within the same biological setting.",
+    "lesson": "M03",
+    "refs": [
+      1,
+      88
+    ]
+  },
+  {
+    "id": "anndata",
+    "name": "AnnData",
+    "meaning": "A matrix container with observations in rows and variables in columns. Layers can hold different versions of expression. Embeddings and labels have separate locations.",
+    "lesson": "O01",
+    "refs": [
+      21,
+      66
+    ]
+  },
+  {
+    "id": "atac-seq",
+    "name": "ATAC-seq",
+    "meaning": "An assay that measures accessible chromatin using transposase insertion. A peak marks regional accessibility in the assayed material.",
+    "lesson": "X01",
+    "refs": [
+      20,
+      33
+    ]
+  },
+  {
+    "id": "attractor",
+    "name": "Attractor",
+    "meaning": "A state or pattern approached by a dynamical system from a range of initial conditions. A dense cell cluster alone cannot establish one.",
+    "lesson": "S06",
+    "refs": [
+      51
+    ]
+  },
+  {
+    "id": "aucell",
+    "name": "AUCell",
+    "meaning": "A score for how rapidly a gene set appears near the top of a cell’s ranked expression list. It depends on the rank cutoff and detected genes.",
+    "lesson": "C04",
+    "refs": [
+      30,
+      68
+    ]
+  },
+  {
+    "id": "average-precision",
+    "name": "Average precision",
+    "meaning": "Precision averaged across successive score thresholds with each increase in recall as its weight. It needs at least one eligible positive here.",
+    "lesson": "V02",
+    "refs": [
+      77
+    ]
+  },
+  {
+    "id": "bagging",
+    "name": "Bagging",
+    "meaning": "Fitting related models to resampled data, then combining their results to reduce sensitivity to any one fit.",
+    "lesson": "O03",
+    "refs": [
+      18,
+      21
+    ]
+  },
+  {
+    "id": "batch-effect",
+    "name": "Batch effect",
+    "meaning": "Systematic variation introduced by processing or measurement. If every condition has its own batch, the two effects may be inseparable.",
+    "lesson": "B01",
+    "refs": [
+      9,
+      59
+    ]
+  },
+  {
+    "id": "binding-site",
+    "name": "Binding site",
+    "meaning": "A DNA position or interval occupied by a protein under stated conditions. A sequence match alone identifies a candidate.",
+    "lesson": "M02",
+    "refs": [
+      2,
+      71
+    ]
+  },
+  {
+    "id": "boolean-model",
+    "name": "Boolean model",
+    "meaning": "A system that updates binary variables using rules such as AND and OR. The timing depends on the chosen update convention.",
+    "lesson": "S05",
+    "refs": [
+      49
+    ]
+  },
+  {
+    "id": "bootstrap",
+    "name": "Bootstrap",
+    "meaning": "Resample independent units with replacement and repeat an estimate. For a paired design, keep observations from a donor together.",
+    "lesson": "B03",
+    "refs": [
+      35,
+      37
+    ]
+  },
+  {
+    "id": "candidate-universe",
+    "name": "Candidate universe",
+    "meaning": "All regulator–target pairs eligible for a comparison after applying direction, gene, prior and coverage rules.",
+    "lesson": "V01",
+    "refs": [
+      24,
+      62
+    ]
+  },
+  {
+    "id": "celloracle",
+    "name": "CellOracle",
+    "meaning": "A Python package that combines a regulatory prior with single-cell expression to infer context-specific networks and simulate expression changes.",
+    "lesson": "O01",
+    "refs": [
+      18,
+      21,
+      22
+    ]
+  },
+  {
+    "id": "chip-seq",
+    "name": "ChIP-seq",
+    "meaning": "An assay for enrichment of DNA associated with an immunoprecipitated protein. Peaks have finite resolution and can reflect indirect occupancy.",
+    "lesson": "X01",
+    "refs": [
+      55
+    ]
+  },
+  {
+    "id": "chromatin",
+    "name": "Chromatin",
+    "meaning": "DNA together with its associated proteins. Its organization helps determine which regulatory sequences are available to a factor.",
+    "lesson": "M03",
+    "refs": [
+      52,
+      86
+    ]
+  },
+  {
+    "id": "cis-regulation",
+    "name": "Cis regulation",
+    "meaning": "Regulation through a DNA element acting on a linked copy of a gene. Allele-specific effects can offer evidence.",
+    "lesson": "M01",
+    "refs": [
+      1,
+      52
+    ]
+  },
+  {
+    "id": "co-accessibility",
+    "name": "Co-accessibility",
+    "meaning": "Correlated accessibility across regions. It suggests a potential relationship, while leaving physical contact and function unresolved.",
+    "lesson": "O02",
+    "refs": [
+      18,
+      21
+    ]
+  },
+  {
+    "id": "co-expression",
+    "name": "Co-expression",
+    "meaning": "Coordinated variation of gene expression across observations. It can arise from common inputs, mixture or direct regulation.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "coefficient",
+    "name": "Coefficient",
+    "meaning": "A fitted contribution of a predictor in the units of a particular model. Scaling, regularization and covariates can change it.",
+    "lesson": "O03",
+    "refs": [
+      18,
+      42
+    ]
+  },
+  {
+    "id": "collider",
+    "name": "Collider",
+    "meaning": "A common outcome of two inputs. Selecting or conditioning on that outcome can create an association between the inputs.",
+    "lesson": "S02",
+    "refs": [
+      84
+    ]
+  },
+  {
+    "id": "confounder",
+    "name": "Confounder",
+    "meaning": "A variable affecting two quantities of interest that can make their relationship look stronger, weaker or reversed.",
+    "lesson": "S02",
+    "refs": [
+      61,
+      84
+    ]
+  },
+  {
+    "id": "connectivity",
+    "name": "Connectivity",
+    "meaning": "The sum of edge weights adjacent to a node in a specified network. State whether the sum covers all nodes or one module.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "counterfactual",
+    "name": "Counterfactual",
+    "meaning": "A proposed outcome under an alternative intervention. A model can estimate it, but a baseline snapshot cannot show both outcomes for the same cell.",
+    "lesson": "X04",
+    "refs": [
+      18,
+      57
+    ]
+  },
+  {
+    "id": "cpm",
+    "name": "CPM",
+    "meaning": "Counts per million. Divide the gene count by the relevant library total, then multiply by one million. The atlas applies log₂ after adding one.",
+    "lesson": "C02",
+    "refs": [
+      60
+    ]
+  },
+  {
+    "id": "cut-run",
+    "name": "CUT&RUN",
+    "meaning": "An antibody-guided cleavage assay that maps protein-associated DNA. Regional enrichment and the pattern inside a motif can differ.",
+    "lesson": "M02",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "degradation-rate",
+    "name": "Degradation rate",
+    "meaning": "The rate of loss of a molecular species. A continuous rate and the fraction removed in an hourly update use distinct conventions.",
+    "lesson": "S05",
+    "refs": [
+      6,
+      91
+    ]
+  },
+  {
+    "id": "degree",
+    "name": "Degree",
+    "meaning": "The number of edges touching a node. In-degree counts incoming links and out-degree counts outgoing links in a directed graph.",
+    "lesson": "S01",
+    "refs": [
+      18,
+      48
+    ]
+  },
+  {
+    "id": "diffusion-pseudotime",
+    "name": "Diffusion pseudotime",
+    "meaning": "An ordering relative to a root based on connectivity through cell neighborhoods. It has no direct conversion to elapsed hours.",
+    "lesson": "C06",
+    "refs": [
+      81,
+      23
+    ]
+  },
+  {
+    "id": "directed-edge",
+    "name": "Directed edge",
+    "meaning": "A relation with a source and a target. Direction may encode prediction, an assumed mechanism or an intervention depending on the evidence.",
+    "lesson": "S01",
+    "refs": [
+      38,
+      48
+    ]
+  },
+  {
+    "id": "eigengene",
+    "name": "Eigengene",
+    "meaning": "The first principal component of a module’s expression profiles. Its orientation is arbitrary until a convention is chosen.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "embedding",
+    "name": "Embedding",
+    "meaning": "A lower-dimensional representation of a high-dimensional dataset. Neighbor relationships and projected directions depend on the map.",
+    "lesson": "O05",
+    "refs": [
+      18,
+      22
+    ]
+  },
+  {
+    "id": "enhancer",
+    "name": "Enhancer",
+    "meaning": "A regulatory DNA region that can increase transcription from a compatible promoter. The nearest gene is not always the target.",
+    "lesson": "M05",
+    "refs": [
+      1,
+      54
+    ]
+  },
+  {
+    "id": "feed-forward-loop",
+    "name": "Feed-forward loop",
+    "meaning": "A regulator reaches the same target both directly and through an intermediate. The signs and promoter logic determine how the paths combine.",
+    "lesson": "S03",
+    "refs": [
+      48
+    ]
+  },
+  {
+    "id": "feedback",
+    "name": "Feedback",
+    "meaning": "A path that returns to its starting node. Net sign, delay, gain and turnover together influence system behavior.",
+    "lesson": "S04",
+    "refs": [
+      8,
+      50
+    ]
+  },
+  {
+    "id": "footprint",
+    "name": "Footprint",
+    "meaning": "A local pattern of protection or cleavage within a region. Interpretation depends on the assay, sequence bias and appropriate controls.",
+    "lesson": "M02",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "fpkm",
+    "name": "FPKM",
+    "meaning": "Fragments per kilobase of transcript per million mapped fragments. This expression scale accounts for length and sequencing depth.",
+    "lesson": "M06",
+    "refs": [
+      6,
+      7
+    ]
+  },
+  {
+    "id": "gene-regulatory-network",
+    "name": "Gene regulatory network",
+    "meaning": "A graph relating regulators, genes and sometimes regulatory elements. The meaning of an edge follows from its assay or model.",
+    "lesson": "M01",
+    "refs": [
+      18,
+      48,
+      52
+    ]
+  },
+  {
+    "id": "half-life",
+    "name": "Half-life",
+    "meaning": "Time for an amount to fall to half its starting value without further production under a stated loss model.",
+    "lesson": "S05",
+    "refs": [
+      6,
+      91
+    ]
+  },
+  {
+    "id": "hill-function",
+    "name": "Hill function",
+    "meaning": "A graded response with a half-maximal input and a parameter controlling steepness. Its exponent need not count binding partners.",
+    "lesson": "S05",
+    "refs": [
+      85
+    ]
+  },
+  {
+    "id": "hub",
+    "name": "Hub",
+    "meaning": "A highly connected node in a particular graph. A hub can be a downstream reporter of a shared signal.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "imputation",
+    "name": "Imputation",
+    "meaning": "Estimation of values from other observations. Neighborhood smoothing reduces sparsity and can induce dependence between cells.",
+    "lesson": "O01",
+    "refs": [
+      21
+    ]
+  },
+  {
+    "id": "inner-product",
+    "name": "Inner product",
+    "meaning": "Multiply corresponding vector components and add. Its sign describes directional agreement and its size also depends on both vector lengths.",
+    "lesson": "O05",
+    "refs": [
+      18,
+      22
+    ]
+  },
+  {
+    "id": "jaccard-overlap",
+    "name": "Jaccard overlap",
+    "meaning": "The size of the intersection of two sets divided by the size of their union. The atlas leaves it undefined when both sets are empty.",
+    "lesson": "O03",
+    "refs": [
+      21,
+      23
+    ]
+  },
+  {
+    "id": "library-size",
+    "name": "Library size",
+    "meaning": "The total counts used as a normalization denominator for one profile. Recompute it after aggregating raw counts.",
+    "lesson": "C02",
+    "refs": [
+      14,
+      60
+    ]
+  },
+  {
+    "id": "link-prediction",
+    "name": "Link prediction",
+    "meaning": "Ranking or estimating the presence of network edges. Performance depends on the candidate universe and the reference definition.",
+    "lesson": "V01",
+    "refs": [
+      62,
+      63
+    ]
+  },
+  {
+    "id": "metacell",
+    "name": "Metacell",
+    "meaning": "A pooled representation of similar cells. Overlapping neighborhoods can share measurements and preserve dependence within donors.",
+    "lesson": "C02",
+    "refs": [
+      34
+    ]
+  },
+  {
+    "id": "module",
+    "name": "Module",
+    "meaning": "A group of features showing related patterns under a defined clustering rule. Color names identify groups without giving them an order.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "motif",
+    "name": "Motif",
+    "meaning": "A recurring sequence preference, often represented by base probabilities at successive positions. Several TFs can recognize similar motifs.",
+    "lesson": "M02",
+    "refs": [
+      71
+    ]
+  },
+  {
+    "id": "mutual-information",
+    "name": "Mutual information",
+    "meaning": "A measure of statistical dependence that can capture nonlinear relationships. It is symmetric and does not supply a regulatory sign.",
+    "lesson": "S02",
+    "refs": [
+      41
+    ]
+  },
+  {
+    "id": "negative-control",
+    "name": "Negative control",
+    "meaning": "A comparison designed to remove a particular source of structure. Its interpretation depends on exactly what was randomized or left out.",
+    "lesson": "O06",
+    "refs": [
+      18,
+      22
+    ]
+  },
+  {
+    "id": "network-prior",
+    "name": "Network prior",
+    "meaning": "Information supplied before fitting. It can define which candidate relationships the model is allowed to consider.",
+    "lesson": "O02",
+    "refs": [
+      18,
+      20,
+      83
+    ]
+  },
+  {
+    "id": "occupancy",
+    "name": "Occupancy",
+    "meaning": "The presence of a factor at a region in a given population or condition. Occupancy and functional necessity require different evidence.",
+    "lesson": "M02",
+    "refs": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "overfitting",
+    "name": "Overfitting",
+    "meaning": "Learning details specific to the discovery data that do not transfer to independent observations.",
+    "lesson": "V03",
+    "refs": [
+      62,
+      63
+    ]
+  },
+  {
+    "id": "peak",
+    "name": "Peak",
+    "meaning": "A region enriched for reads or signal under an assay-specific calling rule. A single region may contain multiple candidate sites.",
+    "lesson": "X01",
+    "refs": [
+      2,
+      55
+    ]
+  },
+  {
+    "id": "perturb-seq",
+    "name": "Perturb-seq",
+    "meaning": "A method that links perturbation identities to single-cell RNA readouts. Observed responses can include indirect effects.",
+    "lesson": "X03",
+    "refs": [
+      57,
+      64
+    ]
+  },
+  {
+    "id": "precision",
+    "name": "Precision",
+    "meaning": "The fraction of selected predictions matching the specified positive reference. Unlabeled pairs need an explicit treatment.",
+    "lesson": "V02",
+    "refs": [
+      24,
+      77
+    ]
+  },
+  {
+    "id": "principal-component",
+    "name": "Principal component",
+    "meaning": "An axis chosen to capture variation. The first captures the largest variance under the selected scaling and subsequent axes are orthogonal.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "promoter",
+    "name": "Promoter",
+    "meaning": "A region near a transcription start site where transcription machinery assembles and regulatory factors can influence initiation.",
+    "lesson": "M01",
+    "refs": [
+      2,
+      52
+    ]
+  },
+  {
+    "id": "propagation",
+    "name": "Propagation",
+    "meaning": "Applying a fitted network repeatedly to pass a modeled change through connected genes. A step is not an elapsed hour.",
+    "lesson": "O04",
+    "refs": [
+      18,
+      22
+    ]
+  },
+  {
+    "id": "pseudobulk",
+    "name": "Pseudobulk",
+    "meaning": "Counts summed over cells sharing a donor, condition and population. For paired analysis each donor contributes both observations.",
+    "lesson": "C02",
+    "refs": [
+      59,
+      60
+    ]
+  },
+  {
+    "id": "pseudoreplication",
+    "name": "Pseudoreplication",
+    "meaning": "Treating related measurements as independent biological replicates. More cells from one person do not create more independently sampled people.",
+    "lesson": "C01",
+    "refs": [
+      59
+    ]
+  },
+  {
+    "id": "pseudotime",
+    "name": "Pseudotime",
+    "meaning": "An inferred ordering along a state continuum. Its orientation and branch structure depend on the data and the chosen starting point.",
+    "lesson": "C06",
+    "refs": [
+      81
+    ]
+  },
+  {
+    "id": "recall",
+    "name": "Recall",
+    "meaning": "Recovered reference positives divided by all eligible positives. With none eligible the denominator is zero.",
+    "lesson": "V02",
+    "refs": [
+      77
+    ]
+  },
+  {
+    "id": "regulon",
+    "name": "Regulon",
+    "meaning": "A group of genes associated with a regulator. Specify which links are curated, inferred, signed or motif-supported.",
+    "lesson": "B05",
+    "refs": [
+      30,
+      45
+    ]
+  },
+  {
+    "id": "repression",
+    "name": "Repression",
+    "meaning": "A causal reduction in a target process in a given context. A negative regression coefficient alone is insufficient evidence.",
+    "lesson": "M01",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "rewiring",
+    "name": "Rewiring",
+    "meaning": "A change in network relationships across contexts. A changed expression level or score alone cannot establish an altered relationship.",
+    "lesson": "B06",
+    "refs": [
+      37,
+      60
+    ]
+  },
+  {
+    "id": "ridge-regression",
+    "name": "Ridge regression",
+    "meaning": "A linear model with a penalty on squared coefficient size. This can stabilize estimates when predictors are correlated.",
+    "lesson": "O03",
+    "refs": [
+      18,
+      21
+    ]
+  },
+  {
+    "id": "rna-velocity",
+    "name": "RNA velocity",
+    "meaning": "An estimated local direction of transcript change under assumptions about production, splicing and loss. It describes a different input from a CellOracle intervention.",
+    "lesson": "C06",
+    "refs": [
+      87
+    ]
+  },
+  {
+    "id": "scenic",
+    "name": "SCENIC",
+    "meaning": "A workflow for proposing co-expressed targets, checking motif enrichment and scoring regulons in individual cells.",
+    "lesson": "C04",
+    "refs": [
+      30,
+      68
+    ]
+  },
+  {
+    "id": "scenicplus",
+    "name": "SCENIC+",
+    "meaning": "A multiomic approach that links TFs to candidate regions and genes using chromatin and expression information.",
+    "lesson": "X02",
+    "refs": [
+      31,
+      79
+    ]
+  },
+  {
+    "id": "signed-network",
+    "name": "Signed network",
+    "meaning": "A network retaining some information about direction of association. In signed WGCNA, negative correlations get small nonnegative weights.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "singlet",
+    "name": "Singlet",
+    "meaning": "A barcode assigned to one cell by the selected procedure. Residual multiplets or misclassification may remain.",
+    "lesson": "C01",
+    "refs": [
+      13,
+      14
+    ]
+  },
+  {
+    "id": "soft-threshold",
+    "name": "Soft threshold",
+    "meaning": "A power transformation that changes the relative contribution of weaker and stronger associations without discarding every weak edge.",
+    "lesson": "B03",
+    "refs": [
+      35,
+      36
+    ]
+  },
+  {
+    "id": "topological-overlap",
+    "name": "Topological overlap",
+    "meaning": "A similarity combining a direct connection and shared neighbors relative to their connectivity. It can drive module clustering.",
+    "lesson": "B03",
+    "refs": [
+      35
+    ]
+  },
+  {
+    "id": "trans-regulation",
+    "name": "Trans regulation",
+    "meaning": "Action by a diffusible regulator, such as a TF, that can reach target loci beyond the DNA copy encoding it.",
+    "lesson": "M01",
+    "refs": [
+      2,
+      52
+    ]
+  },
+  {
+    "id": "transcription-factor",
+    "name": "Transcription factor",
+    "meaning": "A protein that influences transcription, often abbreviated TF. Its RNA abundance can be a poor proxy for protein activity.",
+    "lesson": "M01",
+    "refs": [
+      52,
+      71
+    ]
+  },
+  {
+    "id": "transition-probability",
+    "name": "Transition probability",
+    "meaning": "A model weight assigned to a neighboring state according to agreement with a predicted molecular change. It is conditional on the neighborhood.",
+    "lesson": "O05",
+    "refs": [
+      18,
+      22
+    ]
+  },
+  {
+    "id": "triplet",
+    "name": "Triplet",
+    "meaning": "A proposed TF–region–gene relationship. Each of the two component links can have different evidence and uncertainty.",
+    "lesson": "X02",
+    "refs": [
+      31,
+      32
+    ]
+  },
+  {
+    "id": "umi",
+    "name": "UMI",
+    "meaning": "A unique molecular identifier used to group reads derived from the same captured molecule. Counts remain sensitive to capture efficiency.",
+    "lesson": "C01",
+    "refs": [
+      13,
+      14
+    ]
+  },
+  {
+    "id": "wgcna",
+    "name": "WGCNA",
+    "meaning": "Weighted gene co-expression network analysis. It groups genes using patterns of association and can summarize a module by its eigengene.",
+    "lesson": "B03",
+    "refs": [
+      35,
+      36
+    ]
+  }
+]

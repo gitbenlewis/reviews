@@ -1,0 +1,52 @@
+# Gene regulatory networks
+
+[Open the live atlas](https://gitbenlewis.github.io/reviews/GRN-Atlas/) · [Offline reader](index.html) · [Explore CellOracle](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle) · [Choose a tool](https://gitbenlewis.github.io/reviews/GRN-Atlas/#tools) · [Read the illustrated guide](output/pdf/GRN-reference-guide.pdf)
+
+What would convince you that one gene regulates another? This field guide follows the evidence from a DNA sequence to a fitted network and a prediction about a cell. It contains 38 lessons across seven learning paths, six interactive cases, 23 analysis tools and 12 exercises. Each case links results to the underlying paper, data or software.
+
+**Reviewed 28 December 2026.** To read offline, save `index.html` and open it in a browser with JavaScript enabled. The reader, figures, summaries and three downloads work offline from this one file. Follow external citations when connected. Press `/` to search and Escape to return from a citation.
+
+## Start with CellOracle
+
+1. Open the [mouse cell map](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle). Select **Ery_4** and **Gata1**. Switch the color scale from cell group to RNA detection and then to outgoing links. The tutorial contains 2,671 cells in 24 groups. Each color answers a different question.
+2. In [Fitted links](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/network), select **Ube2c**. Trace its prior evidence, coefficient and rank. Compare the retained targets with **MEP_0**. Change the factor or group to see selections where no outgoing links survive.
+3. Compare the [published controls](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/shift) with the [independent local fit](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/projection). Keep the same location selected while changing the link limit or propagation length. Read the randomized comparison alongside the model. A predicted displacement cannot establish that a cell changed fate.
+4. Use [Scores](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/score) to understand the sign of a projection. Follow the [Python guide](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/python) or the [six CellOracle lessons](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lessons/O). Recalculate [target overlap](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lab/E11) and a [projection score](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lab/E12) from the example tables.
+
+## Choose another starting point
+
+| Question | Investigation | What to compare |
+| --- | --- | --- |
+| How can a larger peak coexist with less protection at one site? | [Fetal globin](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/globin) | The BCL11A enhancer, γ-globin promoters, local cuts, cellular HbF and RNA fractions |
+| How does feedback affect timing? | [p53](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/p53/binding) | Binding and RNA on a common time axis, a second p53 input condition and a separate zero-input calculation |
+| Is the best connected gene a regulator? | [Bulk expression](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/bulk) | Co-expression, weighted connectivity, resampling and a tree-based prediction across 462 profiles |
+| How much independent evidence is there? | [Interferon response](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/paired) | Detection in cells, pooled counts and paired responses in eight donors |
+| How does the reference change a ranking? | [K562 evaluation](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/benchmark) | CellOracle and SCENIC+ on their full lists and on the same directed pairs |
+
+The [tool selector](https://gitbenlewis.github.io/reviews/GRN-Atlas/#tools) filters by question, input data, study design, prior information, language and computational load. Compare two methods side by side. Consult the [glossary](https://gitbenlewis.github.io/reviews/GRN-Atlas/#glossary) for definitions and [methods and scope](https://gitbenlewis.github.io/reviews/GRN-Atlas/#about) for the status of each analysis.
+
+## Read, calculate or audit
+
+| Resource | What it contains |
+| --- | --- |
+| [78-page PDF](output/pdf/GRN-reference-guide.pdf) | Illustrated guide, linked contents, methods, questions, answers and source register |
+| [Examples ZIP](output/data/GRN-examples.zip) | Small CSVs, standard-library Python and base R answer checks, plus a separate CellOracle 0.20.0 walkthrough |
+| [Evidence ZIP](output/data/GRN-evidence.zip) | Network tables, study summaries, model coefficients, projections, rankings, sources and a [field dictionary](data/dictionary.md) |
+| [93 sources](REFERENCES.md) | Numbered sources with data accessions, figure and table locations, documentation and interpretation notes |
+| [Analysis notes](analysis/README.md) · [Example instructions](examples/README.md) · [Validation report](VALIDATION_REPORT.md) | Input hashes, analytical choices, executed checks and limitations |
+
+Only public sources were used. The reader distinguishes reported results, reanalysis of released estimates, independent calculations and explanatory examples. A fitted sign describes a model. A direct regulatory mechanism needs additional evidence. Check [the source terms](REFERENCES.md) before reuse, especially the [CellOracle license](https://github.com/morris-lab/CellOracle/blob/7948870a3b70f7d228e54734e1fa9ed3291fc23b/LICENSE). The K562 tables adapt [BEAR-GRN](https://doi.org/10.5281/zenodo.20704929) by Karamveer K and colleagues under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dictionary describes the filtering and recalculation.
+
+## Rebuild the reader
+
+5. Work from this folder. The build reads the reviewed records in `data/` and templates in `src/`. It requires Python with ReportLab and the fonts selected in `build_guide.py`. The checks also use pypdf, Node.js, Playwright and Chrome. Put `Rscript` on the path to check both languages. The [validation report](VALIDATION_REPORT.md) gives the tested versions. Rebuilding the reader does not require raw data, CellOracle or network access.
+6. Run the following commands. The first writes derived files when needed. The second compares all generated bytes without writing. The remaining commands check the science, archives, PDF and browser interactions.
+
+```sh
+python3 -B build.py
+python3 -B build.py --check
+python3 -B -m unittest discover -s tests -v
+node tests/smoke.cjs
+```
+
+7. To check the answers without the build tools, run `python3 examples/answers.py` or `Rscript --vanilla examples/answers.R`. Both read the same CSVs and compare their results with [expected.txt](examples/expected.txt).

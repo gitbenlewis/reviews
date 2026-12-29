@@ -1,0 +1,123 @@
+[
+  {
+    "id": "globin",
+    "name": "BCL11A and γ-globin",
+    "design": "Three related questions concern different assays. Compare allele-specific binding in human erythroblasts, local protection at a γ-globin promoter and RNA and cell outcomes in HUDEP-2.",
+    "use": "Extracted reported denominators, readouts and their study locations.",
+    "limit": "The peak height, local cut fraction, RNA fraction and fraction of cells expressing fetal hemoglobin have different units.",
+    "refs": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "ludwig",
+    "name": "Erythroid maturation · GSE115678",
+    "design": "Human erythroid profiles from eight sorted populations with repeated donor keys. The broader study pairs chromatin accessibility with RNA.",
+    "use": "Calculated log₂(1 + CPM) for ten genes from the public RNA counts. Average repeated profiles within donor before averaging donors at a stage.",
+    "limit": "These are population summaries. An ordered sequence of samples cannot track individual cells.",
+    "refs": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "p53",
+    "name": "p53 time course · GSE100099",
+    "design": "MCF7 time courses under pulsed and sustained p53 inputs. The pulsed series includes p53 ChIP. Separate imaging studies follow individual cells.",
+    "use": "Two pulse-condition RNA replicates per hour for five genes at selected times. The supplements supply normalized binding counts, parameters and a sustained-condition series.",
+    "limit": "Sampling times differ. ChIP measures a regional enrichment and TP53 RNA measures a transcript. Neither is the protein input used by the model.",
+    "refs": [
+      6,
+      7,
+      8,
+      17,
+      91,
+      92,
+      93
+    ]
+  },
+  {
+    "id": "geuv",
+    "name": "GEUVADIS · E-GEUV-1",
+    "design": "Human lymphoblastoid cell lines. The GD462 expression matrix matches 462 distinct individuals in its manifest.",
+    "use": "Used the released continuous measurements without another log transformation. Reviewed a small preselected panel of regulators and responses.",
+    "limit": "Processed data limit read-level quality checks. Co-expression, predictor importance and target-based scores cannot establish causation.",
+    "refs": [
+      9,
+      10,
+      11,
+      14,
+      76
+    ]
+  },
+  {
+    "id": "kang",
+    "name": "Interferon response · GSE96583",
+    "design": "Batch 2 control and stimulated PBMC libraries, with eight donor labels represented in both conditions. PBMCs are mononuclear cells from peripheral blood.",
+    "use": "Verified sparse count columns against annotation order. Analyzed the public cell labels and the captured mixture. No participant keys or cell barcodes are exported.",
+    "limit": "Paired within-study comparisons cannot disentangle a shared condition effect from differences between the two libraries.",
+    "refs": [
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  {
+    "id": "prior",
+    "name": "CollecTRI · OmniPath",
+    "design": "Public human interactions with regulator and target symbols, evidence sources and direction and sign flags.",
+    "use": "Keep directed, non-self pairs with one consistent sign. Resolve target symbols against the expression feature list. Keep mapped zero-count targets in the denominator.",
+    "limit": "The query can change. Terms vary by resource. Limited coverage or shared targets can distort interpretation.",
+    "refs": [
+      44,
+      45,
+      80,
+      90
+    ]
+  },
+  {
+    "id": "paul",
+    "name": "Mouse blood · CellOracle tutorial",
+    "design": "Paul hematopoietic cells in a 202204 expression snapshot, a mouse mm9 accessibility prior and supplementary target assignments.",
+    "use": "The reader shows 2,671 processed cells, their supplied labels and the fitted links released in 2026. It separately reports a local refit.",
+    "limit": "The paper shows 2,730 cells in one graph. Different snapshots and processing steps can change the network. The prior spans contexts beyond this population.",
+    "refs": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      83
+    ]
+  },
+  {
+    "id": "bear",
+    "name": "BEAR-GRN · K562",
+    "design": "Two archived rankings and binding, perturbation and joint reference lists for a human cell line.",
+    "use": "Used absolute weights, removed self-links, kept the largest value for repeated pairs and compared both full and shared ranked universes.",
+    "limit": "The CellOracle file has an E7.5 tag under K562. Its assignment follows the public script. Reference absence is not a verified negative.",
+    "refs": [
+      24,
+      25,
+      26,
+      77
+    ]
+  },
+  {
+    "id": "scenic",
+    "name": "SCENIC and SCENIC+ examples",
+    "design": "Separate published cases in mouse brain, human melanoma and the HepG2 cell line.",
+    "use": "The reader traces the reported module and regulon counts and inspects a proposed TF–region–gene link.",
+    "limit": "Bone marrow GSE194122 provides design context only. No HepG2 link has been transferred to the marrow data.",
+    "refs": [
+      30,
+      31,
+      69,
+      79
+    ]
+  }
+]

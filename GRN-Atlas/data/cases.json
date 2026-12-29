@@ -1,0 +1,107 @@
+[
+  {
+    "id": "A",
+    "slug": "globin",
+    "title": "Fetal globin",
+    "question": "Can a stronger peak mean less binding?",
+    "detail": "Follow two loci from an enhancer variant to a local footprint. Then change the denominator for a cell line measurement.",
+    "lesson": "M02",
+    "lab": "E01",
+    "icon": "helix",
+    "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "B",
+    "slug": "p53",
+    "title": "p53 feedback",
+    "question": "Why do target genes peak at different times?",
+    "detail": "Compare p53 binding with RNA under two input conditions. Separate measured signals from model predictions and examine what a population average hides.",
+    "lesson": "S04",
+    "lab": "E04",
+    "icon": "wave",
+    "refs": [
+      6,
+      7,
+      8,
+      17,
+      91,
+      92,
+      93
+    ]
+  },
+  {
+    "id": "C",
+    "slug": "bulk",
+    "title": "Bulk expression",
+    "question": "Is a hub a regulator?",
+    "detail": "Compare 28 genes across 462 profiles. Choose a target, switch network definitions and inspect a predictive ranking.",
+    "lesson": "B03",
+    "lab": "E06",
+    "icon": "matrix",
+    "refs": [
+      9,
+      10,
+      35,
+      36,
+      38,
+      75
+    ]
+  },
+  {
+    "id": "D",
+    "slug": "paired",
+    "title": "Interferon response",
+    "question": "How many independent comparisons are there?",
+    "detail": "Switch from a pooled cell summary to paired evidence in a single cell type. Inspect how sensitive the estimate is to one person.",
+    "lesson": "C02",
+    "lab": "E07",
+    "icon": "cells",
+    "refs": [
+      13,
+      14,
+      15,
+      16,
+      59,
+      60
+    ]
+  },
+  {
+    "id": "E",
+    "slug": "benchmark",
+    "title": "K562 benchmark",
+    "question": "Which reference changes the answer?",
+    "detail": "Compare CellOracle and SCENIC+ on the same candidate pairs or on each complete list. Look for a missing denominator.",
+    "lesson": "V02",
+    "lab": "E10",
+    "icon": "rank",
+    "refs": [
+      24,
+      25,
+      26
+    ]
+  },
+  {
+    "id": "F",
+    "slug": "celloracle",
+    "title": "CellOracle",
+    "question": "What would change if Gata1 activity fell?",
+    "detail": "Explore mouse blood development. Follow a real CellOracle link and read the predicted change in cell state alongside its controls.",
+    "lesson": "O01",
+    "lab": "E11",
+    "icon": "net",
+    "refs": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  }
+]

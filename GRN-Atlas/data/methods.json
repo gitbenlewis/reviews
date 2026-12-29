@@ -1,0 +1,623 @@
+[
+  {
+    "id": "celloracle",
+    "name": "CellOracle",
+    "task": "simulate",
+    "modalities": [
+      "single",
+      "joint"
+    ],
+    "language": "Python",
+    "prior": "required",
+    "load": "large",
+    "lesson": "O01",
+    "refs": [
+      18,
+      19,
+      21,
+      22,
+      23,
+      27,
+      28
+    ],
+    "goal": "Predict how a modeled transcription factor change shifts cell states.",
+    "input": "An AnnData count matrix with cells in rows, genes in columns, group labels and an embedding. Supply a species-matched base network.",
+    "choices": "Declare the prior, neighborhood, regularization, link filter, propagation length and reference ordering. Fit separately within groups.",
+    "output": "Links lists source, target and signed coefficient. The second fit yields expression changes, projected vectors and alignment with pseudotime.",
+    "risk": "The prior can exclude a real regulator. Smoothing and the existing manifold can make an unsupported fate look plausible.",
+    "example": "Compare Gata1 in erythroid and progenitor neighborhoods. Contrast the shift with a randomized control.",
+    "license": "Morris lab terms for noncommercial academic use. Other uses require contacting the lab.",
+    "status": "0.20.0 · independent Python fit and projection",
+    "url": "https://morris-lab.github.io/CellOracle.documentation/notebooks/04_Network_analysis/Network_analysis_with_Paul_etal_2015_data.html"
+  },
+  {
+    "id": "wgcna",
+    "name": "WGCNA",
+    "task": "modules",
+    "modalities": [
+      "bulk",
+      "pseudo"
+    ],
+    "language": "R",
+    "prior": "none",
+    "load": "large",
+    "lesson": "B03",
+    "refs": [
+      35,
+      36,
+      37
+    ],
+    "goal": "Find groups of genes that co-vary across independent profiles.",
+    "input": "Transformed expression, samples in rows and genes in columns. Align traits by sample key.",
+    "choices": "Check sample outliers and variance. Choose a signed or unsigned adjacency and power. Review overlap, module boundaries and preservation. Dense gene pairs may require blocks.",
+    "output": "Module label, eigengene, gene membership and intramodular connectivity.",
+    "risk": "A hub can reflect cell composition. Relabel modules by overlap and orient eigengenes before comparing cohorts.",
+    "example": "Compare the leading connected gene with the candidate TF list in GEUVADIS. The atlas uses a small fixed cut.",
+    "license": "GPL 2 or later.",
+    "status": "Package not run. Adjacency and overlap calculated independently.",
+    "url": "https://cran.r-project.org/package=WGCNA"
+  },
+  {
+    "id": "pywgcna",
+    "name": "PyWGCNA",
+    "task": "modules",
+    "modalities": [
+      "bulk",
+      "pseudo"
+    ],
+    "language": "Python",
+    "prior": "none",
+    "load": "large",
+    "lesson": "B03",
+    "refs": [
+      39,
+      35,
+      37
+    ],
+    "goal": "Build and compare Python co-expression modules.",
+    "input": "A comparable sample-by-gene expression matrix with correctly indexed feature and phenotype tables.",
+    "choices": "Match preprocessing, correlation, network type, power and gene universe before inspecting overlap. Dense matrices can dominate memory.",
+    "output": "Module assignments, eigengenes and module–trait associations.",
+    "risk": "Color names do not establish matching modules. A shared method family does not ensure identical assignments.",
+    "example": "Compare the genes that stay together across bootstrap resamples of the panel.",
+    "license": "MIT.",
+    "status": "Not run here",
+    "url": "https://github.com/mortazavilab/PyWGCNA"
+  },
+  {
+    "id": "genie3",
+    "name": "GENIE3",
+    "task": "edges",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single"
+    ],
+    "language": "R",
+    "prior": "optional",
+    "load": "large",
+    "lesson": "B04",
+    "refs": [
+      38,
+      78
+    ],
+    "goal": "Rank regulators by their usefulness in predicting each target.",
+    "input": "The R interface expects genes in rows and profiles in columns. Supply gene names and preferably an eligible TF list.",
+    "choices": "Set the tree method, number of trees, candidate subset, seed and threads. Separate evaluation samples before selecting features.",
+    "output": "A regulator-by-target weight matrix and a ranked regulator, target, weight table.",
+    "risk": "Importance lacks a biochemical sign. Related predictors can substitute for each other.",
+    "example": "Transpose the GEUVADIS matrix and check that ISG15 still refers to the same vector. Compare the separate Extra Trees illustration.",
+    "license": "GPL 2 or later.",
+    "status": "Not run here",
+    "url": "https://bioconductor.org/packages/release/bioc/html/GENIE3.html"
+  },
+  {
+    "id": "extratrees",
+    "name": "Extra Trees",
+    "task": "edges",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single"
+    ],
+    "language": "Python",
+    "prior": "optional",
+    "load": "moderate",
+    "lesson": "B04",
+    "refs": [
+      75,
+      38,
+      9,
+      10
+    ],
+    "goal": "Construct a transparent predictor-ranking baseline for a fixed response.",
+    "input": "A sample-by-predictor matrix X and one continuous target vector y. Exclude that target from its predictors.",
+    "choices": "The illustrated fits use 256 trees, square-root candidate sampling, minimum leaf size 3, seed 91 and one worker.",
+    "output": "One nonnegative feature importance per eligible predictor. Contributions are normalized for each response.",
+    "risk": "An in-sample ranking measures the fitted model. Evaluation on unseen donors is a separate task.",
+    "example": "Inspect the first-ranked TF for ISG15, then compare it with the network hub.",
+    "license": "BSD 3-Clause.",
+    "status": "scikit-learn 1.7.2 · fitted on the GD462 panel",
+    "url": "https://github.com/scikit-learn/scikit-learn"
+  },
+  {
+    "id": "grnboost",
+    "name": "GRNBoost2",
+    "task": "edges",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single"
+    ],
+    "language": "Python",
+    "prior": "optional",
+    "load": "large",
+    "lesson": "B04",
+    "refs": [
+      40,
+      30,
+      68
+    ],
+    "goal": "Use gradient boosting to rank candidate regulators across many targets.",
+    "input": "Arboreto accepts expression with observations in rows and genes in columns, plus TF names.",
+    "choices": "Align identifiers, bound worker memory and record seeds. Check rank stability across donor subsets.",
+    "output": "A table of TF, target and importance. Motif pruning is a separate operation.",
+    "risk": "Sparse counts, depth and repeated cells from the same person can dominate importance.",
+    "example": "Fix a regulator universe before comparing an Arboreto ranking with GENIE3.",
+    "license": "Arboreto uses BSD 3-Clause.",
+    "status": "Not run here",
+    "url": "https://github.com/aertslab/arboreto"
+  },
+  {
+    "id": "aracne",
+    "name": "ARACNe-AP",
+    "task": "edges",
+    "modalities": [
+      "bulk",
+      "pseudo"
+    ],
+    "language": "Java",
+    "prior": "optional",
+    "load": "large",
+    "lesson": "S02",
+    "refs": [
+      41,
+      62
+    ],
+    "goal": "Detect nonlinear dependence and prune plausible indirect connections.",
+    "input": "A matrix with gene identifiers in rows and profiles in columns, plus eligible TF names.",
+    "choices": "Use the same preprocessing for threshold estimation and bootstrap networks. Review assumptions behind data processing inequality pruning.",
+    "output": "TF, target, mutual information and evidence from network consolidation.",
+    "risk": "Dependence does not identify a causal direction. Latent common causes and feed-forward paths can defeat pruning.",
+    "example": "Ask whether an interferon-associated TF and gene depend on the same unobserved state.",
+    "license": "Columbia evaluation terms restrict use. Check LICENSE.md before use.",
+    "status": "Not run here",
+    "url": "https://github.com/califano-lab/ARACNe-AP"
+  },
+  {
+    "id": "inferelator",
+    "name": "Inferelator",
+    "task": "edges",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single",
+      "time"
+    ],
+    "language": "Python",
+    "prior": "required",
+    "load": "large",
+    "lesson": "B04",
+    "refs": [
+      42,
+      62
+    ],
+    "goal": "Fit interpretable regression networks with prior information.",
+    "input": "Align expression samples and features, metadata and a target-by-regulator prior. Specify the file orientation explicitly.",
+    "choices": "Choose the regression and activity strategy. Separate gold-standard edges from priors and keep related cell states together.",
+    "output": "Ranked network with regulator, target, confidence and coefficient information that depends on the workflow.",
+    "risk": "A test set overlapping the prior creates circular evaluation. Signed coefficients are conditional on the model.",
+    "example": "Remove a set of prior edges before evaluating recovery and compare to a data-only baseline.",
+    "license": "BSD 2-Clause.",
+    "status": "Not run here",
+    "url": "https://github.com/flatironinstitute/inferelator"
+  },
+  {
+    "id": "panda",
+    "name": "PANDA · netZooPy",
+    "task": "edges",
+    "modalities": [
+      "bulk",
+      "pseudo"
+    ],
+    "language": "Python",
+    "prior": "required",
+    "load": "large",
+    "lesson": "B04",
+    "refs": [
+      43,
+      55
+    ],
+    "goal": "Integrate regulatory motifs, TF partnerships and co-expression.",
+    "input": "Expression with genes by samples, a TF–gene motif edge table and TF–TF interaction weights.",
+    "choices": "Reconcile feature sets and scaling. Compare the integrated network to its input prior. Account for dense matrices.",
+    "output": "A TF-by-gene network of integrated edge scores.",
+    "risk": "A large score reflects agreement between inputs. It does not establish activation, repression or binding in this sample.",
+    "example": "Ask whether evidence for an erythroid target was already present in the motif prior.",
+    "license": "netZooPy uses GPL 3.",
+    "status": "Not run here",
+    "url": "https://github.com/netZoo/netZooPy"
+  },
+  {
+    "id": "decoupler",
+    "name": "decoupler",
+    "task": "activity",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single"
+    ],
+    "language": "Python",
+    "prior": "required",
+    "load": "moderate",
+    "lesson": "B05",
+    "refs": [
+      44,
+      45,
+      80,
+      90
+    ],
+    "goal": "Estimate activity from a fixed collection of signed targets.",
+    "input": "Observations by genes, or compatible AnnData, and a network with source, target and weight.",
+    "choices": "Choose a scoring statistic and minimum coverage. Check the matrix layer, sign conventions, duplicate links and resource terms.",
+    "output": "Regulator scores per observation. Statistics and significance outputs vary by method.",
+    "risk": "A shift may reflect overlapping targets or another regulator. Coverage can vary sharply between panels.",
+    "example": "Compare STAT1 RNA with the target-set illustration, which uses a simple signed mean.",
+    "license": "BSD 3-Clause. Resource licenses are separate.",
+    "status": "Not run here",
+    "url": "https://github.com/scverse/decoupler"
+  },
+  {
+    "id": "decouplerR",
+    "name": "decoupleR",
+    "task": "activity",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single"
+    ],
+    "language": "R",
+    "prior": "required",
+    "load": "moderate",
+    "lesson": "B05",
+    "refs": [
+      44,
+      45,
+      80,
+      90
+    ],
+    "goal": "Estimate regulator activity in samples or contrasts from a fixed network.",
+    "input": "Expression or statistics, features as rows and observations or contrasts as columns. Match target IDs to network rows.",
+    "choices": "State the method and minimum overlap. Keep the feature universe and sign coding fixed between conditions.",
+    "output": "Long-format regulator, condition and score columns with method-specific statistics.",
+    "risk": "A score for a single contrast cannot be treated as a set of independent donor measurements.",
+    "example": "Inspect how losing target coverage on a small panel changes the information supporting STAT1.",
+    "license": "GPL 3 with a license file. Check each knowledge resource separately.",
+    "status": "Not run here",
+    "url": "https://bioconductor.org/packages/release/bioc/html/decoupleR.html"
+  },
+  {
+    "id": "viper",
+    "name": "VIPER",
+    "task": "activity",
+    "modalities": [
+      "bulk",
+      "pseudo",
+      "single"
+    ],
+    "language": "R",
+    "prior": "required",
+    "load": "moderate",
+    "lesson": "B05",
+    "refs": [
+      46,
+      45,
+      65
+    ],
+    "goal": "Infer regulator activity using a ranked response and a regulon.",
+    "input": "Gene-by-sample signatures or a contrast with a network encoding mode of regulation and confidence.",
+    "choices": "Specify the background, overlap correction, target coverage and how signatures were made.",
+    "output": "Enrichment-based activity for each regulator in each signature.",
+    "risk": "Scores depend on prior quality and tissue relevance. They are indirect measures of protein function.",
+    "example": "Ask why TF abundance can be stable when its target-based estimate changes.",
+    "license": "Consult the Columbia VIPER license linked from Bioconductor.",
+    "status": "Not run here",
+    "url": "https://bioconductor.org/packages/release/bioc/html/viper.html"
+  },
+  {
+    "id": "scanpy",
+    "name": "Scanpy",
+    "task": "prepare",
+    "modalities": [
+      "single",
+      "joint"
+    ],
+    "language": "Python",
+    "prior": "none",
+    "load": "moderate",
+    "lesson": "C02",
+    "refs": [
+      66,
+      59,
+      60
+    ],
+    "goal": "Sum counts into independent donor profiles.",
+    "input": "An AnnData matrix with cells by genes, a raw count layer and donor, condition and cell-type fields in obs.",
+    "choices": "Choose sum and name the count layer explicitly. Check missing groups, retained-cell totals and the output layer before normalization.",
+    "output": "An aggregate matrix with group keys and a sum layer. Each row represents one observed combination.",
+    "risk": "Normalized values, integrated features and a raw count matrix answer different questions. Empty groups are missing.",
+    "example": "Reconcile the paired donor totals for one cell type before interpreting the change.",
+    "license": "BSD 3-Clause.",
+    "status": "1.9.8 read the tutorial H5AD. The separate aggregate API was not run.",
+    "url": "https://github.com/scverse/scanpy"
+  },
+  {
+    "id": "seurat",
+    "name": "Seurat · AggregateExpression",
+    "task": "prepare",
+    "modalities": [
+      "single",
+      "joint"
+    ],
+    "language": "R",
+    "prior": "none",
+    "load": "moderate",
+    "lesson": "C02",
+    "refs": [
+      67,
+      59,
+      60
+    ],
+    "goal": "Sum RNA counts by the identities that define a pseudobulk.",
+    "input": "An RNA assay with genes by cells and validated donor, condition and cell-type labels.",
+    "choices": "Specify grouping keys and the RNA assay. Check summed counts before using any normalized layer from a returned object.",
+    "output": "A gene-by-group count matrix for each requested assay or an object with the aggregated assays.",
+    "risk": "The number of pseudo-samples may exceed the number of independent donors. Retain the pairing.",
+    "example": "Compare summed ISG15 counts with the totals from the independently calculated Kang example.",
+    "license": "MIT.",
+    "status": "Not run here",
+    "url": "https://github.com/satijalab/seurat"
+  },
+  {
+    "id": "deseq",
+    "name": "DESeq2",
+    "task": "contrast",
+    "modalities": [
+      "bulk",
+      "pseudo"
+    ],
+    "language": "R",
+    "prior": "none",
+    "load": "moderate",
+    "lesson": "B06",
+    "refs": [
+      73,
+      59,
+      60
+    ],
+    "goal": "Estimate expression differences across replicated samples.",
+    "input": "Nonnegative gene-by-sample counts and matching sample metadata. Pseudobulks retain independent donor labels.",
+    "choices": "For a paired design, check the rank of the donor plus condition design and choose the reference level explicitly. Inspect size factors and dispersion.",
+    "output": "Log₂ fold change, standard error and adjusted significance by gene.",
+    "risk": "A gene-level difference cannot establish a change in a regulatory edge. A donor block cannot separate condition from a perfectly confounded batch.",
+    "example": "Contrast control with stimulation within one annotated population after summing counts.",
+    "license": "LGPL 3 or later.",
+    "status": "Not run here",
+    "url": "https://bioconductor.org/packages/release/bioc/html/DESeq2.html"
+  },
+  {
+    "id": "hdwgcna",
+    "name": "hdWGCNA",
+    "task": "modules",
+    "modalities": [
+      "single"
+    ],
+    "language": "R",
+    "prior": "none",
+    "load": "large",
+    "lesson": "C02",
+    "refs": [
+      34,
+      35,
+      59
+    ],
+    "goal": "Find co-expression modules within a single-cell population.",
+    "input": "A Seurat object with a defined population, normalized expression, an embedding for neighborhoods and sample IDs.",
+    "choices": "Build metacells within sample and population. Document overlap, network power and which profiles enter scoring.",
+    "output": "Modules, eigengenes, membership and hub rankings.",
+    "risk": "Overlapping metacells share observations. Confirm biological comparisons using independent donors.",
+    "example": "Compare network stability within one cell type to a network learned from the pooled mixture.",
+    "license": "GPL 3. Review the repository license files.",
+    "status": "Not run here",
+    "url": "https://github.com/smorabit/hdWGCNA"
+  },
+  {
+    "id": "scenic",
+    "name": "SCENIC",
+    "task": "regulons",
+    "modalities": [
+      "single"
+    ],
+    "language": "R",
+    "prior": "required",
+    "load": "large",
+    "lesson": "C04",
+    "refs": [
+      30,
+      68
+    ],
+    "goal": "Move from co-expression candidates to motif-supported regulons and cell scores.",
+    "input": "A genes-by-cells expression matrix, TF list and compatible cisTarget motif rankings and annotations.",
+    "choices": "Separate candidate construction, pruning and AUCell scoring. Match ID space, genome build, database release and cell quality.",
+    "output": "Candidate weights, retained target sets and a regulon-by-cell enrichment matrix.",
+    "risk": "Motif similarity blurs TF identity. Enrichment alone cannot identify direct targets or the sign of an edge.",
+    "example": "Inspect the published mouse-brain denominator. Keep the melanoma results separate.",
+    "license": "GPL 3. Check database terms separately.",
+    "status": "Published figures interpreted. Package not run.",
+    "url": "https://github.com/aertslab/SCENIC"
+  },
+  {
+    "id": "pyscenic",
+    "name": "pySCENIC",
+    "task": "regulons",
+    "modalities": [
+      "single"
+    ],
+    "language": "Python",
+    "prior": "required",
+    "load": "large",
+    "lesson": "C04",
+    "refs": [
+      30,
+      40,
+      68
+    ],
+    "goal": "Build a SCENIC analysis with Python tools.",
+    "input": "A cells-by-genes expression table for the Python workflow, candidate TFs, compatible ranking files and motif annotations. Check orientation for loom files.",
+    "choices": "Record versions and database checksums for grn, ctx and aucell. Plan disk and worker memory around the rankings.",
+    "output": "Candidate adjacency table, motif-supported regulons and cell-by-regulon activity scores.",
+    "risk": "Integrated coordinates are unsuitable as gene features. A low score can result from shallow capture.",
+    "example": "Freeze target sets before scoring cells from new donors and compare coverage across groups.",
+    "license": "GPL 3. Database terms vary.",
+    "status": "Not run here",
+    "url": "https://github.com/aertslab/pySCENIC"
+  },
+  {
+    "id": "chromvar",
+    "name": "chromVAR",
+    "task": "access",
+    "modalities": [
+      "access",
+      "joint"
+    ],
+    "language": "R",
+    "prior": "required",
+    "load": "moderate",
+    "lesson": "X01",
+    "refs": [
+      33,
+      71
+    ],
+    "goal": "Ask whose motifs are unusually accessible.",
+    "input": "Peak-by-cell or peak-by-sample fragment counts, matching genomic intervals, genome sequence and motif annotations.",
+    "choices": "Match the genome assembly. Control GC content and mean accessibility with background regions.",
+    "output": "Motif deviations and standardized deviations for each observation.",
+    "risk": "Related TFs can recognize similar motifs. Accessibility is one piece of evidence for occupancy.",
+    "example": "Inspect the GATA motif family before naming a specific bound TF.",
+    "license": "MIT with a license file. Verify genome and motif resource terms.",
+    "status": "Not run here",
+    "url": "https://bioconductor.org/packages/release/bioc/html/chromVAR.html"
+  },
+  {
+    "id": "scenicplus",
+    "name": "SCENIC+",
+    "task": "triplets",
+    "modalities": [
+      "joint"
+    ],
+    "language": "Python",
+    "prior": "required",
+    "load": "large",
+    "lesson": "X02",
+    "refs": [
+      31,
+      69,
+      79
+    ],
+    "goal": "Build enhancer-linked regulons from RNA and accessible chromatin.",
+    "input": "Matched cells or justified linked populations, region accessibility, expression, motif information and genome annotation.",
+    "choices": "Specify alignment, search space and motif enrichment. Track each TF–region and region–gene score separately. Budget memory and storage for ranking resources.",
+    "output": "Enhancer regulons with TF, region, gene, association and importance fields.",
+    "risk": "Assignment of a region to multiple genes remains possible. Reusing motif information to validate a triplet inflates confidence.",
+    "example": "Inspect the HepG2 SPP1 example, then remove each evidence layer.",
+    "license": "VIB academic noncommercial terms. Consult the agreement before use.",
+    "status": "Published example and archived predictions interpreted. Package not run.",
+    "url": "https://github.com/aertslab/scenicplus"
+  },
+  {
+    "id": "pando",
+    "name": "Pando",
+    "task": "triplets",
+    "modalities": [
+      "joint"
+    ],
+    "language": "R",
+    "prior": "required",
+    "load": "large",
+    "lesson": "X02",
+    "refs": [
+      29,
+      74
+    ],
+    "goal": "Model transcription with TF and accessible-region information.",
+    "input": "Aligned expression and accessibility assays in the same cells, linked genome annotation and motif matches.",
+    "choices": "Define candidate regions, peak-to-gene scope, feature aggregation and regression model. Track regularization and covariates.",
+    "output": "Candidate TF–region–gene links and model-specific coefficients.",
+    "risk": "A conditional coefficient can change sign with a correlated predictor. A motif does not assign a unique TF.",
+    "example": "Check which term disappears if the predicted region loses motif support.",
+    "license": "MIT.",
+    "status": "Not run here",
+    "url": "https://github.com/quadbio/Pando"
+  },
+  {
+    "id": "granie",
+    "name": "GRaNIE",
+    "task": "triplets",
+    "modalities": [
+      "matched"
+    ],
+    "language": "R",
+    "prior": "required",
+    "load": "large",
+    "lesson": "X02",
+    "refs": [
+      32,
+      54
+    ],
+    "goal": "Connect TFs, accessible enhancers and genes across matched samples.",
+    "input": "Region-by-sample counts and gene-by-sample counts from comparable populations with paired sample identifiers and genomic annotations.",
+    "choices": "Check sample overlap, motif annotations, distance windows and correlation background. Use an independent evaluation resource.",
+    "output": "TF–enhancer and enhancer–gene associations, with statistics for each layer.",
+    "risk": "Matched sample correlation can reflect composition. The nearest promoter need not be the regulated gene.",
+    "example": "Contrast a putative region assignment with orthogonal evidence in the same cell type.",
+    "license": "Artistic 2.0.",
+    "status": "Not run here",
+    "url": "https://bioconductor.org/packages/release/bioc/html/GRaNIE.html"
+  },
+  {
+    "id": "dyn",
+    "name": "dynGENIE3",
+    "task": "dynamics",
+    "modalities": [
+      "time"
+    ],
+    "language": "R / Python",
+    "prior": "optional",
+    "load": "large",
+    "lesson": "S05",
+    "refs": [
+      47,
+      6,
+      7
+    ],
+    "goal": "Rank regulatory predictors from measured time courses.",
+    "input": "Ordered time-by-gene matrices, actual times for each trajectory and, where applicable, degradation rates. Check the implementation’s orientation.",
+    "choices": "Keep replicate series separate. Specify degradation assumptions and how rates of change are approximated. Compare sensitivity to irregular sampling.",
+    "output": "Directed predictive weights for candidate TF–gene relationships across a time series.",
+    "risk": "A sparse set of snapshots can miss pulses. Pseudotime cannot supply physical time intervals.",
+    "example": "Use measured hours in the p53 example and ask which protein measurements remain missing.",
+    "license": "Check the selected implementation with the authors before reuse.",
+    "status": "Not run here",
+    "url": "https://github.com/vahuynh/dynGENIE3"
+  }
+]

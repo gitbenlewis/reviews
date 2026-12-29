@@ -1,0 +1,125 @@
+[
+  {
+    "id": "R1",
+    "source": "tf",
+    "target": "enh",
+    "relation": "occupancy",
+    "sign": "unknown",
+    "claim": "GATA1 and TAL1 binding differs between alleles at rs1427407. Binding and transcription are separate observations.",
+    "observation": "Five heterozygous erythroblast samples · allele-specific binding",
+    "refs": [
+      1
+    ]
+  },
+  {
+    "id": "R2",
+    "source": "enh",
+    "target": "bcl",
+    "relation": "cis regulation",
+    "sign": "positive",
+    "claim": "The erythroid enhancer supports BCL11A expression. The allele-specific transcript result is read at a linked marker.",
+    "observation": "Allelic expression and enhancer disruption · erythroid context",
+    "refs": [
+      1
+    ]
+  },
+  {
+    "id": "R3",
+    "source": "bcl",
+    "target": "prot",
+    "relation": "translation",
+    "sign": "positive",
+    "claim": "Making BCL11A protein requires an RNA intermediate. The graph compresses transcription, processing and translation into one path.",
+    "observation": "Molecular interpretation · no numeric gain assumed",
+    "refs": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "R4",
+    "source": "prot",
+    "target": "prom",
+    "relation": "trans repression",
+    "sign": "negative",
+    "claim": "Promoter occupancy and functional changes support direct repression. A larger regional peak can coexist with reduced local protection.",
+    "observation": "Human erythroid cells · CUT&RUN and promoter perturbation",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "R5",
+    "source": "prom",
+    "target": "rna",
+    "relation": "transcription",
+    "sign": "positive",
+    "claim": "Greater transcription contributes more γ-globin RNA if processing and decay are held fixed. The reported fraction also depends on the other globins.",
+    "observation": "Promoter function and RNA composition · D3",
+    "refs": [
+      2
+    ]
+  },
+  {
+    "id": "P1",
+    "source": "p53",
+    "target": "mdm",
+    "relation": "transcription",
+    "sign": "positive",
+    "claim": "p53 activates the feedback arm. Transcription and translation take time, so the response need not be immediate.",
+    "observation": "p53 target dynamics in human cells",
+    "refs": [
+      6,
+      8
+    ]
+  },
+  {
+    "id": "P2",
+    "source": "mdm",
+    "target": "lig",
+    "relation": "translation",
+    "sign": "positive",
+    "claim": "The transcript encodes MDM2. Its protein concentration also depends on degradation.",
+    "observation": "Molecular interpretation of the feedback loop",
+    "refs": [
+      8
+    ]
+  },
+  {
+    "id": "P3",
+    "source": "lig",
+    "target": "p53",
+    "relation": "turnover",
+    "sign": "negative",
+    "claim": "MDM2 promotes p53 degradation. The negative sign is a protein-level effect. This is the returning link in the loop.",
+    "observation": "Protein feedback in single-cell measurements",
+    "refs": [
+      8
+    ]
+  },
+  {
+    "id": "P4",
+    "source": "p53",
+    "target": "p21r",
+    "relation": "transcription",
+    "sign": "positive",
+    "claim": "CDKN1A responds to p53. The measured time series is mature RNA abundance and the model input is a separate protein signal.",
+    "observation": "MCF7 time series and input model",
+    "refs": [
+      6,
+      7
+    ]
+  },
+  {
+    "id": "P5",
+    "source": "p21r",
+    "target": "p21",
+    "relation": "translation",
+    "sign": "positive",
+    "claim": "The protein can accumulate while transcription pulses. Turnover at each step shapes the final curve.",
+    "observation": "Live-cell studies of the p53 and p21 pathways",
+    "refs": [
+      17
+    ]
+  }
+]

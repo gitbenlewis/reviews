@@ -1,0 +1,11 @@
+id,source,target,relation,sign,claim,observation,refs
+R1,tf,enh,occupancy,unknown,GATA1 and TAL1 binding differs between alleles at rs1427407. Binding and transcription are separate observations.,Five heterozygous erythroblast samples · allele-specific binding,[1]
+R2,enh,bcl,cis regulation,positive,The erythroid enhancer supports BCL11A expression. The allele-specific transcript result is read at a linked marker.,Allelic expression and enhancer disruption · erythroid context,[1]
+R3,bcl,prot,translation,positive,"Making BCL11A protein requires an RNA intermediate. The graph compresses transcription, processing and translation into one path.",Molecular interpretation · no numeric gain assumed,"[1,2]"
+R4,prot,prom,trans repression,negative,Promoter occupancy and functional changes support direct repression. A larger regional peak can coexist with reduced local protection.,Human erythroid cells · CUT&RUN and promoter perturbation,[2]
+R5,prom,rna,transcription,positive,Greater transcription contributes more γ-globin RNA if processing and decay are held fixed. The reported fraction also depends on the other globins.,Promoter function and RNA composition · D3,[2]
+P1,p53,mdm,transcription,positive,"p53 activates the feedback arm. Transcription and translation take time, so the response need not be immediate.",p53 target dynamics in human cells,"[6,8]"
+P2,mdm,lig,translation,positive,The transcript encodes MDM2. Its protein concentration also depends on degradation.,Molecular interpretation of the feedback loop,[8]
+P3,lig,p53,turnover,negative,MDM2 promotes p53 degradation. The negative sign is a protein-level effect. This is the returning link in the loop.,Protein feedback in single-cell measurements,[8]
+P4,p53,p21r,transcription,positive,CDKN1A responds to p53. The measured time series is mature RNA abundance and the model input is a separate protein signal.,MCF7 time series and input model,"[6,7]"
+P5,p21r,p21,translation,positive,The protein can accumulate while transcription pulses. Turnover at each step shapes the final curve.,Live-cell studies of the p53 and p21 pathways,[17]

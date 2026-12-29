@@ -1,0 +1,150 @@
+[
+  {
+    "id": "B1",
+    "title": "Which samples are independent?",
+    "step": "Match each GD462 column with a unique individual in the E-GEUV-1 sample and data relationship file. The 924 manifest rows describe 462 people across seven laboratories and five ancestry categories.",
+    "check": "Use 462 as the denominator for the selected file. The catalog’s 465 lines and another processing’s 445 samples answer different questions.",
+    "refs": [
+      9,
+      10,
+      11,
+      76
+    ]
+  },
+  {
+    "id": "B2",
+    "title": "Choose an expression scale",
+    "step": "Use the distributed GD462 values directly. This is a processed release. No raw-library QC or second normalization was applied. Align Ensembl identifiers after removing version suffixes and check for multiple symbols before restricting the example to 14 predictors and 14 responses.",
+    "check": "Working matrix X has 462 rows and 28 genes. For R GENIE3, X transposed has 28 genes and 462 columns. The same ISG15 values become a row. Preserve input counts for count-based inference when available.",
+    "refs": [
+      9,
+      10,
+      14,
+      36,
+      78
+    ]
+  },
+  {
+    "id": "B3",
+    "title": "Check structure before learning",
+    "step": "Screen the panel for nonfinite or constant features. Review its standardized principal components. Compare the ISG15–IFIT1 correlation with the values after separately centering each laboratory or ancestry group.",
+    "check": "A group mean can contain biology or technical variation. Retain the original estimate. These descriptive checks do not establish independence from other covariates. Fit learned transformations only on discovery profiles for a prediction study.",
+    "refs": [
+      9,
+      10,
+      36,
+      37
+    ]
+  },
+  {
+    "id": "B4",
+    "title": "Follow a module",
+    "step": "Calculate Pearson r for each pair. Raise (1 + r)/2 to power 4 and remove self-links. Convert shared neighbors to topological overlap. Use average linkage on one minus overlap with a three-group cut. Orient each module’s first principal component toward its average standardized pattern.",
+    "check": "Compare the sum of weights with the correlation to the module component. Count co-assignment in 100 resamples of people. A fixed three-group cut illustrates a choice. It produces two singletons here.",
+    "refs": [
+      35,
+      36,
+      37
+    ]
+  },
+  {
+    "id": "B5",
+    "title": "Fit a different question",
+    "step": "Predict each response using only the 14 preselected regulators with 256 extremely randomized trees, square-root feature sampling, minimum leaf size 3 and seed 91. Fit one model per target. Order predictors by their share of impurity reduction.",
+    "check": "Check that the target is ineligible as its own predictor. IRF7 ranks first for ISG15. The panel hub IFI44L is outside the regulator list. No held-out predictive performance is claimed.",
+    "refs": [
+      38,
+      75
+    ]
+  },
+  {
+    "id": "B6",
+    "title": "Compare with a fixed prior",
+    "step": "For each of four factors, intersect eligible signed CollecTRI targets with the 14 response genes. Multiply each available standardized response by its prior sign and average across targets for each profile. Compare this proxy with factor RNA.",
+    "check": "The measured response genes all carry positive signs in these intersections. A one-target score reduces to that target’s expression. The archive contains the summary table, with no redistributed prior database.",
+    "refs": [
+      44,
+      45,
+      80,
+      90
+    ]
+  },
+  {
+    "id": "C1",
+    "title": "Verify cells before pooling",
+    "step": "Use batch 2 of GSE96583. Match the original 16-base barcode within each control or stimulated library and check the full order against the public annotation. Verify nonnegative integer counts. Keep singlets with both donor and cell label.",
+    "check": "Cell indices need the library as well as the barcode. The displayed groups are the public labels. 29,065 input cells become 24,679 singlets and 24,673 labeled profiles.",
+    "refs": [
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "id": "C2",
+    "title": "Create paired libraries",
+    "step": "Within each donor, condition and cell label, sum counts for each gene and all genes. Keep a separate raw matrix. Normalize the sums by their own library sizes, multiply by one million and take log₂(1 + CPM). Subtract control from stimulation within each complete donor pair.",
+    "check": "Check that cell-type totals reconcile with the full captured mixture. Missing combinations stay missing. The display uses descriptive changes. A paired count model would use raw sums and an identifiable design.",
+    "refs": [
+      13,
+      14,
+      59,
+      60,
+      66,
+      67,
+      73
+    ]
+  },
+  {
+    "id": "C3",
+    "title": "Separate mixture from response",
+    "step": "Compare the fraction of cells with a nonzero count, the change in one pooled library and the mean of within-donor changes. Restrict the analysis to CD14+ monocytes, then repeat for the mixture.",
+    "check": "Equal weighting of people and weighting by library size are different. Even within a broad cell label, changes in subtype capture may affect the estimate. Library and stimulation are tied in this subset.",
+    "refs": [
+      13,
+      14,
+      59,
+      60,
+      61
+    ]
+  },
+  {
+    "id": "C4",
+    "title": "Score a fixed regulatory program",
+    "step": "Select signed, directed human CollecTRI entries for one factor. Exclude self-links, ambiguous signs and nonunique target symbols. Average signed log₂(1 + CPM) across the same mapped targets for each cell and separately for each summed library.",
+    "check": "Inspect the number of mapped and detected targets. Averaging a nonlinear transformation of cells need not agree with transforming a library. This transparent score differs from AUCell and model-based activity estimates.",
+    "refs": [
+      44,
+      45,
+      65,
+      80,
+      90
+    ]
+  },
+  {
+    "id": "C5",
+    "title": "Leave a whole donor out",
+    "step": "Within a cell type, keep all cells from one donor out. In the other seven control pseudobulks, order variable positive-prior targets by decreasing Pearson correlation with STAT1 RNA. Keep ten, then measure their mean log-expression change in the withheld pair. Repeat for each donor.",
+    "check": "Features are selected anew for each fold. Count the union and intersection of shortlists. This tests a selection procedure in one study. It cannot establish direct regulation, external replication or stability of any one edge.",
+    "refs": [
+      13,
+      14,
+      45,
+      59,
+      60,
+      90
+    ]
+  },
+  {
+    "id": "C6",
+    "title": "Decide what to test next",
+    "step": "To learn a motif-supported regulon, prepare compatible rankings and motif annotations. Inspect the published SCENIC example, separate pruning from cell scoring and freeze target membership before testing new donors. For a mechanistic hypothesis, seek independent perturbation evidence.",
+    "check": "No new SCENIC regulon was inferred for these donors. A target-set score can change when every regulatory link is held fixed. A comparison of network edges needs a different analysis.",
+    "refs": [
+      30,
+      45,
+      57,
+      68
+    ]
+  }
+]
