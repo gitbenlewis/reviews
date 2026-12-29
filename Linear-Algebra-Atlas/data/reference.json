@@ -1,0 +1,212 @@
+[
+  {
+    "term": "X · n × p",
+    "symptom": "Swapped axes",
+    "meaning": "Rows are observations, columns are features. If a gene is down each row, match columns to sample IDs before transposing.",
+    "lesson": 3,
+    "lab": 1
+  },
+  {
+    "term": "Xᵢⱼ · Xᵀ",
+    "symptom": "Unexpected dimensions",
+    "meaning": "Entry i,j uses row i and column j. Transposition swaps the axes. A vector with no second axis may need reshaping.",
+    "lesson": 3,
+    "lab": 2
+  },
+  {
+    "term": "μ · Xc · s",
+    "symptom": "Constant feature",
+    "meaning": "μ is the row of column means, Xc the deviations and s a sample standard deviation. Keep constants unscaled or omit them explicitly before division.",
+    "lesson": 10,
+    "lab": 4
+  },
+  {
+    "term": "⊙ · XW",
+    "symptom": "Weights out of order",
+    "meaning": "⊙ multiplies entries in matching positions. A matrix product sums over a shared index. Reindex the weights against the feature list first.",
+    "lesson": 5,
+    "lab": 2
+  },
+  {
+    "term": "‖v‖₂ · uᵀv",
+    "symptom": "Zero norm",
+    "meaning": "Euclidean length is √(vᵀv). A zero vector has no direction. A centered constant has no defined correlation.",
+    "lesson": 7,
+    "lab": 3
+  },
+  {
+    "term": "d₁ · d₂ · cosine",
+    "symptom": "Neighbor reversal",
+    "meaning": "Manhattan sums absolute differences. Euclidean uses the square root of summed squares. Cosine compares directions. Inspect units and centering.",
+    "lesson": 9,
+    "lab": 4
+  },
+  {
+    "term": "B · span · basis",
+    "symptom": "Coordinates unavailable",
+    "meaning": "The span contains all linear combinations. A basis spans with independent columns, so solving Bc=p gives unique coordinates there.",
+    "lesson": 12,
+    "lab": 5
+  },
+  {
+    "term": "det B · I",
+    "symptom": "Collapsed or reflected grid",
+    "meaning": "The determinant is the signed area factor in 2D. Zero collapses a dimension. I is the identity, with ones on its main diagonal and zeros elsewhere.",
+    "lesson": 15,
+    "lab": 5
+  },
+  {
+    "term": "rank · ker D",
+    "symptom": "Singular fit",
+    "meaning": "Rank counts independent directions. ker D is the null space of vectors h with Dh=0. Check design duplication and estimability before interpreting coefficients.",
+    "lesson": 17,
+    "lab": 7
+  },
+  {
+    "term": "Q · R · e",
+    "symptom": "Large residual",
+    "meaning": "QR uses orthogonal unit columns and a triangular factor. The residual e is observed minus fitted. Test Aᵀe≈0 for ordinary least squares with a free fit.",
+    "lesson": 19,
+    "lab": 8
+  },
+  {
+    "term": "κ₂ · ε · τ",
+    "symptom": "Unstable coefficients",
+    "meaning": "The singular value ratio measures conditioning for full rank inputs. ε is machine precision. A numerical rank cutoff τ can distinguish roundoff from a usable direction.",
+    "lesson": 20,
+    "lab": 8
+  },
+  {
+    "term": "λ · PSD",
+    "symptom": "Negative variance from roundoff",
+    "meaning": "An eigenvalue scales its eigenvector. Positive semidefinite matrices have nonnegative quadratic forms. Inspect symmetry, units and error scale before accepting a tiny negative result.",
+    "lesson": 23,
+    "lab": 9
+  },
+  {
+    "term": "G · covariance",
+    "symptom": "Unexpected divisor",
+    "meaning": "A Gram matrix stores inner products. Here covariance is XcᵀXc/(n−1). The sample Gram XcXcᵀ compares rows.",
+    "lesson": 24,
+    "lab": 10
+  },
+  {
+    "term": "PCA · T · V",
+    "symptom": "Mirrored axes",
+    "meaning": "Principal components give scores T=XcV along orthonormal loading columns V. Match sample IDs and verify both factors flip together.",
+    "lesson": 25,
+    "lab": 10
+  },
+  {
+    "term": "UΣVᵀ · σ",
+    "symptom": "Different singular vectors",
+    "meaning": "SVD separates left and right directions with nonnegative singular values σ. Compare the spectrum, product and full tied subspace projector VVᵀ.",
+    "lesson": 26,
+    "lab": 10
+  },
+  {
+    "term": "k · ‖E‖F²",
+    "symptom": "Rank cuts a tie",
+    "meaning": "The retained rank k sets a compression target. Squared Frobenius error adds all squared residuals. Equal singular values can permit several optimal truncations.",
+    "lesson": 27,
+    "lab": 11
+  },
+  {
+    "term": "D⁺ · projection",
+    "symptom": "Arbitrary coefficient split",
+    "meaning": "The pseudoinverse gives a minimum-norm least-squares solution. DD⁺ projects onto the column space. Neither identifies effects hidden by dependence.",
+    "lesson": 28,
+    "lab": 7
+  },
+  {
+    "term": "NMF · WH",
+    "symptom": "Changing factor labels",
+    "meaning": "Nonnegative factors allow reciprocal scaling and paired permutation. Check WH and component contributions before comparing raw coefficients.",
+    "lesson": 30,
+    "lab": 12
+  },
+  {
+    "term": "λ · ridge",
+    "symptom": "Overfitting",
+    "meaning": "In ridge, λ sets the squared slope penalty. Here the intercept is free. Check held-out error separately from the training residual.",
+    "lesson": 31,
+    "lab": 13
+  },
+  {
+    "term": "∇L · tanh",
+    "symptom": "Gradient mismatch",
+    "meaning": "A gradient stores local slopes. tanh is a smooth bounded activation. Perturb each parameter symmetrically in the same loss and vary the step size.",
+    "lesson": 33,
+    "lab": 13
+  },
+  {
+    "term": "QKᵀ/√d",
+    "symptom": "Empty mask",
+    "meaning": "Q contains queries and K keys of width d. A softmax assigns nonnegative weights summing to one over the allowed keys. An empty set needs a policy.",
+    "lesson": 35,
+    "lab": 14
+  },
+  {
+    "term": "CPM · run ID",
+    "symptom": "Missing sample",
+    "meaning": "Counts per million use each run’s full assigned total here. SRR labels identify runs, GSM labels GEO samples. Match by key before pairing.",
+    "lesson": 36,
+    "lab": 1
+  },
+  {
+    "term": "D · β · contrast",
+    "symptom": "Condition equals batch",
+    "meaning": "D lists design columns and β their weights. A contrast cᵀβ is estimable if every null direction is perpendicular to c. Try a crossed design.",
+    "lesson": 38,
+    "lab": 15
+  },
+  {
+    "term": "Training · validation · test",
+    "symptom": "Data leakage",
+    "meaning": "Fit on training observations. Use validation to choose settings and hold a test partition aside for the frozen comparison. Group related observations.",
+    "lesson": 40,
+    "lab": 16
+  },
+  {
+    "term": "CSR · nnz",
+    "symptom": "Excessive memory",
+    "meaning": "Compressed sparse row stores values, column indices and row offsets. nnz counts stored entries. Compute centered products without materializing centered zeros.",
+    "lesson": 41,
+    "lab": 17
+  },
+  {
+    "term": "A · D · L",
+    "symptom": "Disconnected graph",
+    "meaning": "Here A is adjacency, D the diagonal degree matrix and L=D−A. Nullity counts connected components for this undirected construction.",
+    "lesson": 43,
+    "lab": 18
+  },
+  {
+    "term": "πP · diffusion",
+    "symptom": "Lost probability",
+    "meaning": "P is a row transition matrix. The probability row π advances by right multiplication. Give isolates a self-loop in P before propagating mass.",
+    "lesson": 44,
+    "lab": 18
+  },
+  {
+    "term": "MSE · validation",
+    "symptom": "Low variance, high signal",
+    "meaning": "Mean squared error averages squared response errors. Choose representation quality against the stated objective, then assess it on separate observations.",
+    "lesson": 48,
+    "lab": 19
+  },
+  {
+    "term": "Balanced accuracy",
+    "symptom": "Class imbalance",
+    "meaning": "Mean recall gives each true class equal weight. Read the confusion matrix by true row, then by predicted column.",
+    "lesson": 49,
+    "lab": 19
+  },
+  {
+    "term": "~ cell + dex",
+    "symptom": "Paired design",
+    "meaning": "One baseline per line and a common treated-minus-untreated shift. The full paired summary and held-out projection answer separate questions.",
+    "lesson": 50,
+    "lab": 20
+  }
+]

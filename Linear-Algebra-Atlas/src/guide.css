@@ -1,0 +1,78 @@
+@page{size:A4;margin:0}
+:root{--ink:#13353b;--teal:#08665f;--muted:#48606b;--rust:#ac4225;--rule:#c4d5d3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.41 Arial,sans-serif;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+.sheet{position:relative;width:210mm;height:296.7mm;break-after:page;padding:11mm 16mm}
+.sheet:last-child{break-after:auto}
+.paper{display:flow-root;height:249mm;padding-top:6mm;font-size:18px;overflow-wrap:anywhere}
+.running,.folio,.contents,.jumpbar,.duo,.plots,.flow{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.running,.folio{height:10mm;font-size:13px;color:var(--muted)}
+.running{border-bottom:2px solid var(--teal)}
+.running strong,.eyebrow,.number{font:bold .85em/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--rust)}
+.folio{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid var(--rule)}
+a{color:#045b57;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.13em}
+h1,h2,h3,.question{font-family:Georgia,serif;font-weight:500;color:#10383d}
+h1{font-size:2.03em;line-height:1.1;letter-spacing:-.025em;margin:0 0 .52em}
+h2{font-size:1.33em;line-height:1.17;margin:.88em 0 .3em}
+h3{font-size:1.16em;margin:.6em 0 .25em}
+p,dl,dd,figure{margin:0}
+p{margin:.36em 0 .72em}
+.question{font-size:1.22em;line-height:1.29;margin:.57em 0}
+.tip,.warning,.shape,.formula,.jumpbar,.panel,pre{padding:.74em .93em;margin:.68em 0;border-radius:.42em;background:#eaf4f0;border-left:3px solid var(--teal)}
+.shape,.jumpbar{background:#eff3f4;border-color:#87a3a4;font-size:.88em}
+.formula{font:1.06em/1.59 Georgia,serif;color:#fff;background:var(--ink);border-color:var(--ink)}
+.warning{background:#fff2e2;border-color:var(--rust)}
+.tip p,.warning p,.panel p{margin:0}
+.refs,.cite,.caption,small{font-size:.83em}
+.cite{margin-right:.38em}
+.inputs{font-size:.87em;line-height:1.5;color:var(--muted)}
+.quizitem{margin:.91em 0}
+.quizitem p{margin:.3em 0}
+.choice{font-size:.9em;padding:.23em .55em;background:#f3f6f4;border-left:2px solid #acbfbb;margin:.16em 0}
+.small,.tip,.warning,.quizitem,.entry{font-size:.93em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.84em/1.45 Menlo,monospace;background:#f4f5f1}
+tt,code{font-family:Menlo,monospace}
+.jumpbar{margin-top:1em;font-size:.85em}
+.contents{border-bottom:1px solid var(--rule);text-decoration:none;padding:.48em 0;line-height:1.18}
+.contents b{color:var(--rust)}
+.entry,.source,.refentry{border-bottom:1px solid var(--rule);padding:.6em 0}
+.source h2,.refentry h2{font-size:1.16em;margin:.1em 0}
+.source p,.refentry p{margin:.35em 0}
+table{width:100%;font-size:.84em;border-collapse:collapse;margin:.88em 0;overflow-wrap:normal}
+caption{text-align:left;color:#385e60;font-weight:650;margin:.22em 0 .45em}
+th,td{padding:.39em .47em;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+thead th{background:#dfede8}
+tbody tr:nth-child(even){background:#f6f8f7}
+.words td,.words th{text-align:left}
+.metrics{display:flex;gap:.6em;margin:.9em 0;font-size:.94em}
+.metrics div{flex:1;min-width:0;padding:.58em .67em;background:#edf5f2;border-radius:.38em}
+.metrics dt{font-size:.79em;color:var(--muted)}
+.metrics dd{font-weight:bold}
+.duo>div,.plots figure{flex:1;min-width:0}
+.heat{display:block;padding:.15em .38em}
+figure{background:#f3f7f5;padding:.65em;border-radius:.5em}
+figcaption{text-align:center;font-weight:650}
+.diagram{display:block;margin:0 auto;max-width:100%;max-height:16em;width:24em}
+.diagram text{font-family:Arial,sans-serif}
+.plots .diagram{max-height:13.6em}
+#cover{background:#fbfaf5}
+#cover h1{margin-top:.18em;font-size:3.58em;line-height:1.04;letter-spacing:-.04em}
+#cover .question{font-size:1.45em}
+#cover .plots{margin:1.6em 0}
+#cover .plots figure{background:white;border:1px solid var(--rule)}
+#cover .eyebrow{margin-top:.9em}
+#lab-10 .plots .diagram{max-height:9.5em}
+#lab-05 .diagram,#lab-06 .diagram{max-height:14.5em}
+#lab-08 table,#airway-01 table,#lab-14 table{font-size:.79em}
+#airway-03 .duo{font-size:.93em}
+#airway-03 .diagram{max-height:13em}
+#lab-18 td,#lab-18 th{padding:.33em .45em}
+#lab-10 table{font-size:.8em}
+#lab-11 table{margin:.58em 0}
+#lab-17 .formula{font-size:.93em}
+#answers-10 .entry{padding:.47em 0}
+#answers-10 p{margin:.38em 0}
+#answers-10 .paper{line-height:1.36}
+
+.audit-plots .diagram{max-height:8.5em}

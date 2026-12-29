@@ -1,0 +1,2666 @@
+[
+  {
+    "part": 1,
+    "title": "Read a matrix",
+    "outcome": "Read each axis, align the labels and calculate a weighted score.",
+    "lessons": [
+      {
+        "id": 1,
+        "title": "Scalars, vectors and matrices",
+        "lab": 2,
+        "question": "How much of the table does one number describe?",
+        "shape": "X has 4 samples × 3 genes. Entries use invented expression units.",
+        "idea": "A scalar is one amount. A vector keeps an ordered list. A matrix adds a second index, so both a sample and a feature identify a measurement.",
+        "work": [
+          "X₁₁ = 12",
+          "row S1 = (12, 8, 5)",
+          "column C = (5, 3, 5, 3)ᵀ"
+        ],
+        "read": "Read across S1 for a profile. Read down C for the same measurement across samples. The raised T turns the displayed list into a column.",
+        "experiment": "In L02 select S2. Compare its third entry with S1 while A and B stay fixed.",
+        "trap": "Calling 12 a sample loses two other values and the identity of the feature.",
+        "derive": "Write e₁ as a column with a one in position 1 and zeros elsewhere. Left multiplication by e₁ᵀ selects the first row of X because every other row gets weight zero.",
+        "python": "np.array([[12,8,5],[12,8,3]])[0,0]",
+        "r": "matrix(c(12,8,5,12,8,3),2,byrow=TRUE)[1,1]",
+        "refs": [
+          [
+            1,
+            "§1.1 and Ch 6"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the sum across S1?",
+            "options": [
+              "20",
+              "25",
+              "12"
+            ],
+            "answer": 1,
+            "why": "12 + 8 + 5 = 25. Stopping after B leaves out C. The sum is a teaching calculation in common units."
+          },
+          {
+            "q": "Which object compares A across samples?",
+            "options": [
+              "The first sample row",
+              "A single entry",
+              "The four-entry A column"
+            ],
+            "answer": 2,
+            "why": "A stays fixed while the sample index varies. Reading a row would mix three different features."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Samples, features and labels",
+        "lab": 1,
+        "question": "Could a correct matrix have the wrong condition labels?",
+        "shape": "Four assay IDs, four metadata records and two separate design columns with 0/1 codes.",
+        "idea": "Join by a stable key. Check uniqueness on each side and require the same ID set. Only then put metadata in assay order.",
+        "work": [
+          "assay = S1, S2, S3, S4",
+          "metadata = S3, S1, S4, S2",
+          "aligned condition = (0, 0, 1, 1)ᵀ"
+        ],
+        "read": "The third metadata record belongs to S4. Matching its position to the third assay row looks plausible because two samples share a condition.",
+        "experiment": "Try duplicate and missing IDs in L01. Notice when the reader refuses to attach a label.",
+        "trap": "A matching row count cannot detect a permutation or a duplicate. Treatment belongs in metadata for this PCA.",
+        "derive": "A reordering is a permutation matrix P. When both data and labels move together, (PX)ᵀ(Py) = Xᵀy because PᵀP = I. Moving just one side breaks that identity.",
+        "python": "[{'S3':1,'S1':0,'S4':1,'S2':0}[k] for k in ('S1','S2','S3','S4')]",
+        "r": "c(S3=1,S1=0,S4=1,S2=0)[c('S1','S2','S3','S4')]",
+        "refs": [
+          [
+            22,
+            "Count matrix input"
+          ],
+          [
+            3,
+            "Lecture 5"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "If labels are copied by position, which code reaches S1?",
+            "options": [
+              "0",
+              "No code",
+              "1"
+            ],
+            "answer": 2,
+            "why": "S3 is first in the shuffled table. Its code 1 would move to S1, whose true code is 0."
+          },
+          {
+            "q": "Two rows have ID S3. What preserves a one-to-one join?",
+            "options": [
+              "Stop and resolve the duplicate",
+              "Use whichever appears first",
+              "Average their labels"
+            ],
+            "answer": 0,
+            "why": "An ID must point to one record. Neither row order nor averaging establishes which sample was measured."
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Shape, indexing and transpose",
+        "lab": 2,
+        "question": "How can we read a gene-by-sample assay with samples down rows?",
+        "shape": "G is 3 genes × 4 samples. X = Gᵀ is 4 × 3. Use one-based subscripts in equations.",
+        "idea": "A transpose exchanges the two positions of every index. Its entries, units and sample identities are preserved.",
+        "work": [
+          "G₃₂ = 3",
+          "X₂₃ = G₃₂ = 3",
+          "shape(XᵀX) = 3 × 3"
+        ],
+        "read": "Locate C and S2 in either table. Transposing swaps vertical and horizontal travel to that value.",
+        "experiment": "Choose S2 in L02. Follow 3 into the product and check its weight.",
+        "trap": "Python starts at zero, R at one. In NumPy a one-dimensional array has no row or column orientation even after .T.",
+        "derive": "The identity (AB)ᵀ = BᵀAᵀ follows by writing entry j,i as the sum of AᵢₖBₖⱼ. Reversing the order also makes the inner dimensions agree.",
+        "python": "np.array([[5,3,5,3]]).T[1,0]",
+        "r": "t(matrix(c(5,3,5,3),nrow=1))[2,1]",
+        "refs": [
+          [
+            1,
+            "§6.3"
+          ],
+          [
+            3,
+            "Lecture 5"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How many entries does XXᵀ have?",
+            "options": [
+              "16",
+              "12",
+              "9"
+            ],
+            "answer": 0,
+            "why": "A 4 × 3 times a 3 × 4 gives 4 × 4. Each cell compares two samples."
+          },
+          {
+            "q": "How does transposition affect the value at S2, C?",
+            "options": [
+              "It becomes a mean",
+              "It stays 3 and swaps index positions",
+              "It changes sign"
+            ],
+            "answer": 1,
+            "why": "Only the axis order changes. Transposition performs no arithmetic on the entry."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Elementwise operations and broadcasting",
+        "lab": 2,
+        "question": "How can one list of means center all four samples?",
+        "shape": "X is 4 × 3. The mean row is 1 × 3. Differences keep the expression units.",
+        "idea": "Broadcasting reuses a compatible smaller array across an axis. Here every row subtracts the same three feature means.",
+        "work": [
+          "μ = (10, 10, 4)",
+          "S1 − μ = (2, −2, 1)",
+          "S2 − μ = (2, −2, −1)"
+        ],
+        "read": "Reading down each centered column now gives a sum of zero. A row sum need not vanish.",
+        "experiment": "Switch L02 to centered input. Find the two summands that keep the same sign even though one entry is negative.",
+        "trap": "NumPy compares trailing dimensions. R recycles vectors through a matrix by columns. Use sweep with margin 2 to subtract one value per feature.",
+        "derive": "Let 1 denote a column of four ones. The explicit operation is X − 1μ. Since 1ᵀX = 4μ, left multiplication by 1ᵀ gives the zero row.",
+        "python": "np.array([[12,8,5],[12,8,3]]) - [10,10,4]",
+        "r": "sweep(rbind(c(12,8,5),c(12,8,3)),2,c(10,10,4),'-')",
+        "refs": [
+          [
+            4,
+            "General rules"
+          ],
+          [
+            1,
+            "§6.3"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the centered S3 row?",
+            "options": [
+              "(−2, 2, 5)",
+              "(2, −2, 1)",
+              "(−2, 2, 1)"
+            ],
+            "answer": 2,
+            "why": "S3 is (8,12,5). Subtracting (10,10,4) changes all three entries."
+          },
+          {
+            "q": "Which check detects accidental row centering here?",
+            "options": [
+              "Inspect the column sums",
+              "Check the output shape alone",
+              "Count the nonzero entries"
+            ],
+            "answer": 0,
+            "why": "Feature centering forces each column sum to zero. Both choices of centering can preserve the shape and leave all entries nonzero."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Matrix products as weighted sums",
+        "lab": 2,
+        "question": "What contributes to the score for S1?",
+        "shape": "X is 4 × 3 and W is 3 × 2. XW has one row per sample and two weighted scores per row.",
+        "idea": "A product cell is a row paired with a column. Match A, B and C in the same order before multiplying and summing.",
+        "work": [
+          "w₁ = (1, −1, 2)ᵀ",
+          "(XW)₁₁ = 12×1 + 8×(−1) + 5×2",
+          "= 12 − 8 + 10 = 14"
+        ],
+        "read": "Each summand is one gene’s contribution. A negative weight subtracts even when the input is positive.",
+        "experiment": "Select the second weight column in L02. Predict the sign of each term before reading their sum.",
+        "trap": "A 4 × 3 table cannot multiply a 2 × 3 table on the right. Matching outer dimensions does not fix the missing third weight.",
+        "derive": "For matrices of size n × p and p × q, (XW)ᵢⱼ sums XᵢₖWₖⱼ over p values of k. There are n choices of i and q of j.",
+        "python": "np.array([12,8,5]) @ [1,-1,2]",
+        "r": "drop(c(12,8,5) %*% c(1,-1,2))",
+        "refs": [
+          [
+            1,
+            "§§6.4, 10.1"
+          ],
+          [
+            3,
+            "Lecture 3"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the score for S4 with w₁?",
+            "options": [
+              "−4",
+              "14",
+              "2"
+            ],
+            "answer": 2,
+            "why": "S4 contributes 8 − 12 + 2×3 = 2. Ignoring C leaves −4."
+          },
+          {
+            "q": "Why can a product with permuted weights still run?",
+            "options": [
+              "Shapes agree even if feature identities differ",
+              "Multiplication sorts features",
+              "Weights are exchangeable"
+            ],
+            "answer": 0,
+            "why": "Matrix multiplication uses positions. The labels must be reconciled separately, just as sample IDs must be."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 2,
+    "title": "Measure similarity",
+    "outcome": "Predict when a neighbor changes and when a comparison is undefined.",
+    "lessons": [
+      {
+        "id": 6,
+        "title": "Vector addition and length",
+        "lab": 3,
+        "question": "Can two long changes cancel?",
+        "shape": "Two arrows in a two-dimensional plane. Each coordinate uses the same length unit.",
+        "idea": "Add corresponding coordinates. The Euclidean length is the nonnegative square root of the sum of squared coordinates.",
+        "work": [
+          "a = (2, 0), b = (0, 3)",
+          "a + b = (2, 3)",
+          "‖a + b‖₂ = √(4 + 9) = √13"
+        ],
+        "read": "Put the tail of b at the head of a. The direct arrow from the start to the finish is shorter than the five-unit trip along both arrows.",
+        "experiment": "Set b to length 2 and angle 180° in L03. The end returns to the origin.",
+        "trap": "Adding lengths first misses cancellation. Unlike a signed coordinate, a length cannot be negative.",
+        "derive": "Expanding (a+b)ᵀ(a+b) gives ‖a‖² + 2aᵀb + ‖b‖². Opposite directions make the middle term negative.",
+        "python": "np.linalg.norm(np.array([2,0])+[0,3])",
+        "r": "sqrt(sum((c(2,0)+c(0,3))^2))",
+        "refs": [
+          [
+            1,
+            "§§1.2, 3.1"
+          ],
+          [
+            2,
+            "§3.3"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the length of (−3, 4)?",
+            "options": [
+              "5",
+              "1",
+              "7"
+            ],
+            "answer": 0,
+            "why": "Squaring removes the sign. The square root of 9 + 16 is 5. The value 7 uses the sum of absolute coordinates."
+          },
+          {
+            "q": "When does ‖a+b‖ equal zero?",
+            "options": [
+              "The arrows are perpendicular",
+              "b is exactly −a",
+              "Their lengths are equal"
+            ],
+            "answer": 1,
+            "why": "Every coordinate must cancel. Arrows of equal length can also point the same way."
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Dot products and angles",
+        "lab": 3,
+        "question": "Which change is invisible to a horizontal arrow?",
+        "shape": "a and b are two-entry vectors. The dot product has squared units. Cosine is dimensionless.",
+        "idea": "Multiply matching coordinates and add. For nonzero arrows divide by both lengths to isolate orientation.",
+        "work": [
+          "a = (2, 0), b = (1, √3)",
+          "aᵀb = 2, ‖a‖ ‖b‖ = 4",
+          "cos θ = 1/2, θ = 60°"
+        ],
+        "read": "The vertical component of b contributes zero because the second entry of a is zero. A right angle makes the whole dot product zero.",
+        "experiment": "Rotate b from 60° to 120° in L03, then set its length to zero. Compare the dot product and cosine.",
+        "trap": "A zero-vector dot product is zero. Its angle is undefined because the cosine divides by zero.",
+        "derive": "Expand ‖a−b‖² and compare it with the cosine rule for a triangle. The cross term gives aᵀb = ‖a‖‖b‖ cos θ.",
+        "python": "np.dot([2,0],[1,np.sqrt(3)])/4",
+        "r": "sum(c(2,0)*c(1,sqrt(3)))/4",
+        "refs": [
+          [
+            2,
+            "§§3.2–3.4"
+          ],
+          [
+            24,
+            "Cosine similarity"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "At 120° with lengths 2 and 2, what is the dot product?",
+            "options": [
+              "2",
+              "−2",
+              "−0.5"
+            ],
+            "answer": 1,
+            "why": "Cosine is −1/2. Multiply it by 4 to recover the signed dot product."
+          },
+          {
+            "q": "If b doubles in length but keeps its direction, what stays fixed?",
+            "options": [
+              "Dot product for these arrows",
+              "Length of b",
+              "Cosine"
+            ],
+            "answer": 2,
+            "why": "For nonzero arrows the positive scale cancels between numerator and denominator. The raw dot product doubles."
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Euclidean and Manhattan distances",
+        "lab": 4,
+        "question": "Which neighbor wins when distance means a city-block walk?",
+        "shape": "Two profiles with three measurements in common teaching units. Both distances retain those units.",
+        "idea": "Euclidean distance uses the straight line. Manhattan distance adds absolute coordinate changes. They can rank candidates differently.",
+        "work": [
+          "relative change u = (3, 0, 0), v = (2, 2, 0)",
+          "Euclidean lengths 3 and √8",
+          "Manhattan lengths 3 and 4"
+        ],
+        "read": "A diagonal cuts the corner on the way to v. The axis-by-axis walk pays for both changes, so u is closer under that rule.",
+        "experiment": "In L04 compare both metrics on Q, U and V. Adjust the first unit and note a case where they agree.",
+        "trap": "Mixing features with different physical units without specifying a scale can make the largest numerical range dominate.",
+        "derive": "For a difference d, (Σ|dᵢ|)² equals Σdᵢ² plus nonnegative cross terms. Thus the Manhattan length is at least the Euclidean length. This comparison within one vector does not preserve rankings across vectors.",
+        "python": "np.linalg.norm([2,2,0],ord=1)",
+        "r": "sum(abs(c(2,2,0)))",
+        "refs": [
+          [
+            1,
+            "§3.2"
+          ],
+          [
+            2,
+            "§§3.1, 3.3"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "For Q=(1,2,3) and U=(2,2,3), what is their Euclidean distance?",
+            "options": [
+              "1",
+              "2",
+              "√14"
+            ],
+            "answer": 0,
+            "why": "The difference is (−1,0,0). Its length is 1. √14 is Q’s distance from the origin."
+          },
+          {
+            "q": "Which metric prefers v in the diagonal example?",
+            "options": [
+              "Manhattan",
+              "Euclidean",
+              "Both tie"
+            ],
+            "answer": 1,
+            "why": "√8 is less than 3, yet 4 exceeds 3. A metric encodes which changes cost more."
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Cosine and centered correlation",
+        "lab": 4,
+        "question": "Does adding the same offset to every entry of a profile matter?",
+        "shape": "Each profile contains three coordinates. Compare across the coordinates of two profiles. Both similarities are unitless.",
+        "idea": "Cosine compares angles from the origin. Pearson correlation first subtracts each profile’s own mean, then takes a cosine of those centered profiles.",
+        "work": [
+          "q = (1, 2, 3), u = (2, 3, 4)",
+          "centered q = centered u = (−1, 0, 1)",
+          "r = 1, cosine = 20 / √406 ≈ 0.993"
+        ],
+        "read": "The profiles trace the same rising shape. Their raw arrows differ slightly in direction because their starting levels differ.",
+        "experiment": "Make U constant in L04. Inspect the raw length and the centered length separately.",
+        "trap": "A constant nonzero profile can have a cosine. Its centered length is zero, so correlation is undefined. Missing measurements are a separate problem.",
+        "derive": "After centering both lists the common sample divisor cancels from covariance divided by two standard deviations. The remaining ratio is a cosine.",
+        "python": "np.corrcoef([1,2,3],[2,3,4])[0,1]",
+        "r": "cor(c(1,2,3),c(2,3,4))",
+        "refs": [
+          [
+            1,
+            "Ch 3, angle and statistics"
+          ],
+          [
+            24,
+            "Cosine similarity"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the centered form of (4,4,4)?",
+            "options": [
+              "(0,0,0)",
+              "(1,1,1)",
+              "(−1,0,1)"
+            ],
+            "answer": 0,
+            "why": "Every entry equals the mean. The denominator of a centered cosine vanishes."
+          },
+          {
+            "q": "What happens if a nonconstant profile is multiplied by −1?",
+            "options": [
+              "Its correlation is 1",
+              "Its correlation with the original is −1",
+              "Its centered length vanishes"
+            ],
+            "answer": 1,
+            "why": "The centered vector reverses while its length stays positive. Pearson correlation retains the sign."
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Centering, units and standardization",
+        "lab": 4,
+        "question": "Will a change of units change the nearest neighbor?",
+        "shape": "Rows Q, U and V share three columns. Scaling by a sample SD yields dimensionless features.",
+        "idea": "A change along one axis can carry more weight than a change along another. Subtracting the same feature offset from every sample leaves pairwise Euclidean distances fixed. Scaling the feature changes its contribution.",
+        "work": [
+          "Q=(1,2,3), U=(2,2,3), V=(1,2,5)",
+          "d(Q,U)=1 and d(Q,V)=2",
+          "triple column 1 → distances 3 and 2"
+        ],
+        "read": "U differs only on the rescaled coordinate. V now becomes nearest. Standardizing the opening table also changes the variance shares.",
+        "experiment": "In L04 shift the first coordinate of every row together, then change its scale. Compare distance with cosine.",
+        "trap": "Sample standard deviation uses n−1 here. A constant feature has zero scale. Learn both mean and scale inside each training split.",
+        "derive": "For positive multiplier c, (cx−cμ)/(cs) = (x−μ)/s. Standardization removes that unit change when s is positive, while also giving low-variance features more weight.",
+        "python": "np.std([12,12,8,8],ddof=1)",
+        "r": "sd(c(12,12,8,8))",
+        "refs": [
+          [
+            1,
+            "Ch 3, statistics"
+          ],
+          [
+            8,
+            "Centering and scaling"
+          ],
+          [
+            14,
+            "Data leakage"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the sample SD of A?",
+            "options": [
+              "2",
+              "4/√3",
+              "16"
+            ],
+            "answer": 1,
+            "why": "Centered A has squared length 16. Divide by 4−1 and take a square root."
+          },
+          {
+            "q": "Can you learn a scaler from the whole dataset before validation?",
+            "options": [
+              "Yes, because it ignores labels",
+              "Yes, if the mean looks small",
+              "No, fit it on each training fold"
+            ],
+            "answer": 2,
+            "why": "Validation inputs would change the reference distribution. Even an unsupervised preprocessing step can leak information."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "title": "Transform coordinates",
+    "outcome": "Distinguish moving a point from describing the same point in a new basis.",
+    "lessons": [
+      {
+        "id": 11,
+        "title": "Linear combinations and span",
+        "lab": 5,
+        "question": "Can two arrows reach every point in the plane?",
+        "shape": "Two columns b₁ and b₂ in ℝ². The weights are scalars. The result is another two-entry point.",
+        "idea": "A linear combination adds scaled arrows. Their span is the set of all reachable points when the weights range over real numbers.",
+        "work": [
+          "b₁=(2,1), b₂=(0,1)",
+          "2b₁+b₂ = (4,3)",
+          "replace b₂ by 2b₁ → all results lie on y=x/2"
+        ],
+        "read": "The second arrow can adjust height independently until the arrows line up. The target (4,3) then lies off their line.",
+        "experiment": "Drag the second arrow in L05 onto (4,2). Try to reach (4,3) with the collapsed pair.",
+        "trap": "Two arrows can contain only one independent direction. Counting vectors alone overstates the reachable space.",
+        "derive": "If b₂ = cb₁, then αb₁ + βb₂ = (α+cβ)b₁. Every combination is still a multiple of b₁.",
+        "python": "2*np.array([2,1])+[0,1]",
+        "r": "2*c(2,1)+c(0,1)",
+        "refs": [
+          [
+            1,
+            "§1.3 and Ch 5"
+          ],
+          [
+            2,
+            "§§2.4–2.6"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What does −b₁ + 3b₂ give for the original pair?",
+            "options": [
+              "(2, 4)",
+              "(−2, 3)",
+              "(−2, 2)"
+            ],
+            "answer": 2,
+            "why": "The first arrow contributes (−2,−1). The second adds (0,3)."
+          },
+          {
+            "q": "If b₂ = 2b₁, which target remains reachable?",
+            "options": [
+              "(6, 3)",
+              "(6, 4)",
+              "(0, 1)"
+            ],
+            "answer": 0,
+            "why": "Every reachable y is half of x. Three copies of b₁ give (6,3)."
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Basis and coordinates",
+        "lab": 5,
+        "question": "Why can (4,3) also have coordinates (2,1)?",
+        "shape": "B is a 2 × 2 matrix of basis columns. Point p and coordinates c both have two entries.",
+        "idea": "A basis spans the space and has independent columns. To express a fixed point in it, solve Bc = p. Multiplying by B converts back.",
+        "work": [
+          "B = [(2,1)ᵀ, (0,1)ᵀ]",
+          "2c₁=4, c₁+c₂=3",
+          "c=(2,1)ᵀ, Bc=(4,3)ᵀ"
+        ],
+        "read": "The target sits still. Move a basis arrow and the weights needed to reach it change.",
+        "experiment": "In L05 replace b₁ with (1,0) while keeping b₂=(0,1). Read the ordinary coordinates again.",
+        "trap": "Multiplying the original point by B applies a map. Solving Bc=p answers the coordinate question.",
+        "derive": "If Bc=Bd, then B(c−d)=0. Independence forces c−d=0, which proves uniqueness.",
+        "python": "np.linalg.solve([[2,0],[1,1]],[4,3])",
+        "r": "solve(rbind(c(2,0),c(1,1)),c(4,3))",
+        "refs": [
+          [
+            2,
+            "§§2.6–2.7"
+          ],
+          [
+            28,
+            "Full-rank solve"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "In the identity basis, what are the coordinates of p?",
+            "options": [
+              "(2, 1)",
+              "(4, 3)",
+              "(8, 7)"
+            ],
+            "answer": 1,
+            "why": "The identity returns its input unchanged. Its two axes measure horizontal and vertical displacement directly."
+          },
+          {
+            "q": "Does every spanning list give unique coordinates?",
+            "options": [
+              "Always",
+              "Only if each vector has length one",
+              "Only if it is also independent"
+            ],
+            "answer": 2,
+            "why": "A redundant vector permits a nonzero combination equal to zero. Adding it changes weights without moving the point."
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Linear and affine maps",
+        "lab": 6,
+        "question": "Does subtracting a feature mean count as a linear map?",
+        "shape": "For a single column point x, A is 2 × 2 and b has length 2. Treat the learned offset as fixed.",
+        "idea": "A linear map preserves addition and scaling. An affine map also allows a translation. A nonzero translation moves the origin.",
+        "work": [
+          "f(x) = Ax + b, A = I, b=(−1,−2)ᵀ",
+          "f(0) = (−1,−2)ᵀ",
+          "f((3,5)ᵀ) = (2,3)ᵀ"
+        ],
+        "read": "The whole grid shifts. Differences of two points cancel the shift and still transform by A.",
+        "experiment": "Set L06 to zero shear. Watch the origin under rotation, then include the offset. Check whether it moves.",
+        "trap": "Centering a new observation at a fixed training mean is affine. Centering a whole matrix using its own mean is linear in that matrix.",
+        "derive": "For all n samples together, H = I − 11ᵀ/n satisfies HX = X − 1μ. Because H is fixed for a given n, multiplying any input matrix by H is linear.",
+        "python": "np.eye(2) @ [3,5] + [-1,-2]",
+        "r": "drop(diag(2) %*% c(3,5)) + c(-1,-2)",
+        "refs": [
+          [
+            1,
+            "§8.1"
+          ],
+          [
+            2,
+            "§2.8"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is f((1,2)ᵀ) in the example?",
+            "options": [
+              "(1,2)ᵀ",
+              "(0,0)ᵀ",
+              "(2,4)ᵀ"
+            ],
+            "answer": 1,
+            "why": "Subtract one horizontal and two vertical units. The old point (1,2) maps to the origin."
+          },
+          {
+            "q": "What immediately rules out linearity?",
+            "options": [
+              "The output has negative entries",
+              "The map changes length",
+              "The origin moves"
+            ],
+            "answer": 2,
+            "why": "A linear map must send zero to zero. A reflection or scaling may change signs or length and still be linear."
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Composition, rotation and shear",
+        "lab": 6,
+        "question": "Can reversing the same two steps move a point somewhere else?",
+        "shape": "Column points in ℝ². Both maps are 2 × 2. Read the rightmost factor first.",
+        "idea": "A horizontal shear adds a multiple of height to the horizontal coordinate. A quarter-turn counterclockwise sends (x,y) to (−y,x).",
+        "work": [
+          "p=(2,1)ᵀ, S(x,y)=(x+y,y)",
+          "RSp = R(3,1)ᵀ = (−1,3)ᵀ",
+          "SRp = S(−1,2)ᵀ = (1,2)ᵀ"
+        ],
+        "read": "The second operation sees different intermediate coordinates. Reversing the two factors changes which height the shear uses.",
+        "experiment": "Reverse the operation order in L06. Set shear to zero to find a case where order does not matter.",
+        "trap": "Associativity lets you move parentheses. It gives no permission to swap factors.",
+        "derive": "The columns of RS are the images of the two standard basis vectors under S followed by R. They are (0,1)ᵀ and (−1,1)ᵀ for this shear.",
+        "python": "np.array([[0,-1],[1,0]]) @ np.array([[1,1],[0,1]]) @ [2,1]",
+        "r": "rbind(c(0,-1),c(1,0)) %*% rbind(c(1,1),c(0,1)) %*% c(2,1)",
+        "refs": [
+          [
+            1,
+            "§10.2"
+          ],
+          [
+            2,
+            "Ch 3, rotations"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What does RS do first to p?",
+            "options": [
+              "Rotate to (−1,2)",
+              "Rotate to (1,−2)",
+              "Shear to (3,1)"
+            ],
+            "answer": 2,
+            "why": "With column points the rightmost matrix acts first. The left factor acts on its output."
+          },
+          {
+            "q": "Why do the two orders agree when shear is zero?",
+            "options": [
+              "S becomes the identity",
+              "R becomes singular",
+              "Rotation ceases to preserve length"
+            ],
+            "answer": 0,
+            "why": "The identity commutes with every compatible square matrix. R still rotates by 90°."
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Determinant, area and orientation",
+        "lab": 5,
+        "question": "What does a negative determinant tell you about a picture?",
+        "shape": "A 2 × 2 matrix maps a unit square into a parallelogram. Determinant is a signed area multiplier.",
+        "idea": "The absolute determinant measures the area scale. Its sign records whether the order of the two arrows preserves orientation.",
+        "work": [
+          "det [[a,b],[c,d]] = ad − bc",
+          "det [[2,0],[1,1]] = 2",
+          "swap columns → 0×1 − 2×1 = −2"
+        ],
+        "read": "The reflected parallelogram still covers two square units. When its edges become parallel the area falls to zero.",
+        "experiment": "Reflect the basis in L05. Compare the signed readout and area, then collapse both arrows onto one line.",
+        "trap": "A small determinant by itself is a poor conditioning test. Shrinking both axes equally makes area tiny while the ratio of their lengths stays one.",
+        "derive": "Applying two maps multiplies their area factors, so det(AB) = det(A)det(B). For an invertible map the inverse must undo the area change.",
+        "python": "np.linalg.det([[0,2],[1,1]])",
+        "r": "det(rbind(c(0,2),c(1,1)))",
+        "refs": [
+          [
+            2,
+            "§4.1"
+          ],
+          [
+            3,
+            "Lectures 18–20"
+          ],
+          [
+            23,
+            "Sensitivity"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the area multiplier of diag(−3,2) in absolute value?",
+            "options": [
+              "6",
+              "−6",
+              "1"
+            ],
+            "answer": 0,
+            "why": "The determinant is −6. Its magnitude is 6 and the minus sign reports an orientation change."
+          },
+          {
+            "q": "What fails when the determinant is zero?",
+            "options": [
+              "Multiplication by the matrix",
+              "Unique recovery of every input",
+              "Existence of any output"
+            ],
+            "answer": 1,
+            "why": "A nonzero input direction collapses to zero. Multiple points can therefore produce the same output."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 4,
+    "title": "Solve and project",
+    "outcome": "Diagnose a system by testing the fit, rank, residual and sensitivity.",
+    "lessons": [
+      {
+        "id": 16,
+        "title": "Systems and elimination",
+        "lab": 7,
+        "question": "How can two equations determine two unknowns?",
+        "shape": "A square 2 × 2 design, two coefficients and two measured responses in the same units.",
+        "idea": "Use one equation to remove a variable from the other. A pivot is a nonzero coefficient used for that elimination. A zero pivot may require a row swap.",
+        "work": [
+          "x+y=5, 2x−y=1",
+          "add the equations → 3x=6",
+          "x=2, y=3. Check 4−3=1."
+        ],
+        "read": "The two lines cross once. Agreement in both rows verifies the proposed solution.",
+        "experiment": "In L07 start with an independent batch column and then duplicate condition. Count independent constraints after the change.",
+        "trap": "A square shape alone gives no guarantee of a solution. Parallel, distinct lines never meet.",
+        "derive": "A row swap or adding a multiple of one equation to another is reversible. These steps preserve solutions. A final row 0=1 instead certifies inconsistency.",
+        "python": "np.linalg.solve([[1,1],[2,-1]],[5,1])",
+        "r": "solve(rbind(c(1,1),c(2,-1)),c(5,1))",
+        "refs": [
+          [
+            3,
+            "Lectures 1–4"
+          ],
+          [
+            28,
+            "Solve"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is x+y if x=2, y=3?",
+            "options": [
+              "1",
+              "6",
+              "5"
+            ],
+            "answer": 2,
+            "why": "Add the coordinates to check the first row. The second row uses different weights."
+          },
+          {
+            "q": "If the first pivot is zero but a nonzero entry is below, what can help?",
+            "options": [
+              "Exchange the two equations",
+              "Divide by zero",
+              "Delete the column"
+            ],
+            "answer": 0,
+            "why": "Reordering rows can bring a usable pivot into place without changing the equations’ joint solution."
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "title": "Independence, rank and null space",
+        "lab": 7,
+        "question": "Can condition and batch receive distinct effects here?",
+        "shape": "D has 4 observations × 3 columns for intercept, condition and batch. Coefficients have units of A per code step.",
+        "idea": "Rank counts independent columns. The null space contains changes to the coefficients that leave every fitted value fixed.",
+        "work": [
+          "D(0,1,−1)ᵀ = 0",
+          "D(12,−4,0)ᵀ = D(12,−1,−3)ᵀ",
+          "both give (12,12,8,8)ᵀ"
+        ],
+        "read": "The condition and batch columns coincide. Sliding one coefficient up and the other down leaves the total change at −4.",
+        "experiment": "Move the slider in L07 by three units. Watch the coefficients change beside the unchanged fitted values.",
+        "trap": "Choosing a particular solution with software cannot identify a separate condition effect from identical columns.",
+        "derive": "For three columns and rank two, rank-nullity leaves one free direction. All solutions have form (12,−4+t,−t)ᵀ.",
+        "python": "np.array([[1,0,0],[1,1,1]]) @ [0,1,-1]",
+        "r": "rbind(c(1,0,0),c(1,1,1)) %*% c(0,1,-1)",
+        "refs": [
+          [
+            3,
+            "Lectures 6–10"
+          ],
+          [
+            22,
+            "Model matrix not full rank"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "If the condition coefficient is +1, what must batch be?",
+            "options": [
+              "−3",
+              "+5",
+              "−5"
+            ],
+            "answer": 2,
+            "why": "The sum must remain −4. Adding 1 to −5 gives that observed difference."
+          },
+          {
+            "q": "Which quantity is uniquely determined?",
+            "options": [
+              "The fitted A vector",
+              "The separate batch effect",
+              "The separate condition effect"
+            ],
+            "answer": 0,
+            "why": "Null-space changes leave Dβ fixed. They change the two separate coefficients."
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "title": "Orthogonality and projection",
+        "lab": 8,
+        "question": "Where does the closest fitted point lie on a line?",
+        "shape": "A response y in ℝ² and a nonzero direction u. The projection and residual have the units of y.",
+        "idea": "A projection keeps the part parallel to a direction. The residual is what remains. At the shortest distance the residual meets that line at a right angle.",
+        "work": [
+          "y=(3,1), u=(1,1)",
+          "α = (uᵀy)/(uᵀu) = 4/2 = 2",
+          "fit=(2,2), e=(1,−1), uᵀe=0"
+        ],
+        "read": "The diagonal reaches (2,2) before the perpendicular step to the observation. Neither coordinate alone matches the target.",
+        "experiment": "Move the response in L08. Trace the change in the residual and check its dot product with each fitted direction.",
+        "trap": "The formula uᵀy alone gives the coefficient only for a unit direction. A zero direction cannot be normalized.",
+        "derive": "Write y = αu + e with uᵀe=0. For any b, ‖y−bu‖² = ‖e‖² + (α−b)²‖u‖². The second term vanishes only at b=α.",
+        "python": "np.dot([1,1],[3,1])/np.dot([1,1],[1,1])",
+        "r": "sum(c(1,1)*c(3,1))/sum(c(1,1)^2)",
+        "refs": [
+          [
+            2,
+            "§3.8"
+          ],
+          [
+            3,
+            "Lectures 14–16"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the squared residual length?",
+            "options": [
+              "2",
+              "√2",
+              "0"
+            ],
+            "answer": 0,
+            "why": "Square 1 and −1 and add. Orthogonality does not force the residual itself to vanish."
+          },
+          {
+            "q": "If u doubles, what stays fixed?",
+            "options": [
+              "The coefficient α",
+              "The projected point",
+              "The length of u"
+            ],
+            "answer": 1,
+            "why": "The coefficient halves and the direction doubles. Their product is the same point on the same line."
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "title": "Least squares and QR factorization",
+        "lab": 8,
+        "question": "What if no coefficient vector fits every row?",
+        "shape": "A has n rows and p independent columns with n ≥ p. Thin Q is n × p and R is p × p.",
+        "idea": "Least squares minimizes the sum of squared residuals. QR writes the columns as combinations of perpendicular unit columns. Solve the triangular system Rβ=Qᵀy.",
+        "work": [
+          "A=(1,1)ᵀ, y=(3,1)ᵀ",
+          "Q=A/√2, R=[√2]",
+          "Qᵀy=4/√2, β=2"
+        ],
+        "read": "A constant fit splits the error equally. QR reaches the same projected point as the geometric calculation.",
+        "experiment": "In L08 compare the computed fit with its projection. Move the final observation until the residual changes direction.",
+        "trap": "Forming AᵀA can square the condition number. With dependent columns use a rank-aware solver such as SVD or pivoted QR.",
+        "derive": "For orthonormal Q, projection is QQᵀy. Since Aβ=QRβ, setting Rβ=Qᵀy makes the fitted values equal that projection.",
+        "python": "np.linalg.lstsq([[1],[1]],[3,1],rcond=None)[0]",
+        "r": "qr.solve(matrix(1,2,1),c(3,1))",
+        "refs": [
+          [
+            1,
+            "§§10.4, 12.3"
+          ],
+          [
+            5,
+            "Residuals"
+          ],
+          [
+            25,
+            "Driver choice"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the least-squares constant for (1,5,6)?",
+            "options": [
+              "5",
+              "4",
+              "6"
+            ],
+            "answer": 1,
+            "why": "The residuals sum to zero at the mean. The mean is (1+5+6)/3 = 4."
+          },
+          {
+            "q": "Can an inconsistent system still have a unique fitted vector?",
+            "options": [
+              "No, residuals must be zero",
+              "Only when all columns are identical",
+              "Yes, the projection is unique"
+            ],
+            "answer": 2,
+            "why": "A linear subspace has a unique closest point. Dependent columns may describe that point with multiple coefficient vectors."
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "title": "Conditioning, pivots and residual checks",
+        "lab": 8,
+        "question": "Can a tiny residual hide an unstable solution?",
+        "shape": "A = [x, x+δz] with perpendicular four-entry x and z. Both have squared norm 4. δ controls separation.",
+        "idea": "Nearly parallel columns require large opposite weights to isolate a small difference. The condition number σmax/σmin measures sensitivity for a full-rank matrix.",
+        "work": [
+          "fit = 2x + z = (2−1/δ)x + (x+δz)/δ",
+          "δ=0.001 → slopes (−998, 1000)",
+          "δ=10⁻⁷ → slopes (−9999998, 10000000)"
+        ],
+        "read": "Both fits leave the same orthogonal noise of length 1 in exact arithmetic. Small changes in data can now move the slopes a great deal.",
+        "experiment": "Reduce δ in L08 and perturb one observation slightly. Compare coefficients, fitted values, residual norm and numerical rank.",
+        "trap": "A small residual measures fit to the equations. It cannot establish coefficient accuracy. Prefer a direct solve for nonsingular square systems over forming an explicit inverse.",
+        "derive": "For two scaled columns, AᵀA has eigenvalues σᵢ², so κ₂(AᵀA)=κ₂(A)². Pivoting helps the algorithm use safer intermediate steps. It cannot create missing information.",
+        "python": "np.linalg.cond(np.array([[1,1.001],[1,.999]]))",
+        "r": "kappa(rbind(c(1,1.001),c(1,.999)),exact=TRUE)",
+        "refs": [
+          [
+            23,
+            "Relative sensitivity"
+          ],
+          [
+            25,
+            "Rank deficiency"
+          ],
+          [
+            7,
+            "Tolerance"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "For δ=0.01, what is the second slope?",
+            "options": [
+              "100",
+              "0.01",
+              "−98"
+            ],
+            "answer": 0,
+            "why": "The second column supplies δ times the second slope along z. That contribution must be 1."
+          },
+          {
+            "q": "Which change exposes instability directly?",
+            "options": [
+              "Round the slopes for display",
+              "Perturb y and compare slopes and fitted values",
+              "Check the number of rows"
+            ],
+            "answer": 1,
+            "why": "Sensitivity concerns changes to outputs under small input changes. A residual at just one input cannot demonstrate it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 5,
+    "title": "Find directions",
+    "outcome": "Connect a covariance ellipse to loadings, scores and variance.",
+    "lessons": [
+      {
+        "id": 21,
+        "title": "Eigenvectors and eigenvalues",
+        "lab": 9,
+        "question": "Which arrows keep their line under a transformation?",
+        "shape": "A square 2 × 2 matrix acts on a nonzero column v. An eigenvalue λ is a scalar multiplier.",
+        "idea": "An eigenvector obeys Av=λv. Its length can change and it may reverse. At λ=0 it collapses to the origin.",
+        "work": [
+          "A = [[2,1],[1,2]]",
+          "A(1,1)ᵀ = (3,3)ᵀ",
+          "A(1,−1)ᵀ = (1,−1)ᵀ"
+        ],
+        "read": "The diagonal direction is stretched by 3 while the opposite diagonal keeps its length. Drawing their sum usually produces a new angle.",
+        "experiment": "Set both variances to 2 and covariance to 1 in L09. Find the longer axis and compare its direction with (1,1).",
+        "trap": "The zero vector always satisfies the equation. It cannot specify a direction and is excluded.",
+        "derive": "A nonzero solution to (A−λI)v=0 requires a singular matrix. Here det(A−λI)=(2−λ)²−1, with roots 1 and 3.",
+        "python": "np.linalg.eigvalsh([[2,1],[1,2]])",
+        "r": "sort(eigen(rbind(c(2,1),c(1,2)),symmetric=TRUE)$values)",
+        "refs": [
+          [
+            2,
+            "§4.2"
+          ],
+          [
+            3,
+            "Lecture 21"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is A(2,2)ᵀ?",
+            "options": [
+              "(6,6)ᵀ",
+              "(3,3)ᵀ",
+              "(2,2)ᵀ"
+            ],
+            "answer": 0,
+            "why": "The vector points along the eigenline with λ=3. Both entries triple."
+          },
+          {
+            "q": "Can a valid eigenvalue be zero?",
+            "options": [
+              "No, it would require v=0",
+              "Yes, a nonzero vector may be in the null space",
+              "Only if A is the identity"
+            ],
+            "answer": 1,
+            "why": "Av=0 defines a null vector. A singular square matrix has at least one nonzero such vector."
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "title": "Symmetric matrices and orthogonal bases",
+        "lab": 9,
+        "question": "Why do covariance axes meet at right angles?",
+        "shape": "A real symmetric matrix equals its transpose. Its eigenvectors can be chosen as perpendicular unit columns in Q.",
+        "idea": "The spectral theorem writes A = QΛQᵀ. First express a point in the eigenbasis, then scale each coordinate and rotate back.",
+        "work": [
+          "q₁=(1,1)ᵀ/√2, q₂=(1,−1)ᵀ/√2",
+          "q₁ᵀq₂=(1−1)/2=0",
+          "A=3q₁q₁ᵀ+q₂q₂ᵀ"
+        ],
+        "read": "Each outer product projects onto one axis. Equal eigenvalues make every direction in their shared plane equally good.",
+        "experiment": "Set covariance to zero and both variances equal in L09. The ellipse becomes a circle. Try a different axis choice in the tied PCA lab.",
+        "trap": "Orthogonal eigenvectors are guaranteed here by symmetry. A general square matrix may lack enough independent eigenvectors.",
+        "derive": "For Au=λu and Av=γv, symmetry gives λuᵀv = (Au)ᵀv = uᵀAv = γuᵀv. If λ and γ differ, uᵀv must vanish.",
+        "python": "np.dot([1,1],[1,-1])/2",
+        "r": "sum(c(1,1)*c(1,-1))/2",
+        "refs": [
+          [
+            2,
+            "§§3.5, 4.4"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is QᵀQ for these two columns?",
+            "options": [
+              "The zero matrix",
+              "The identity",
+              "diag(3,1)"
+            ],
+            "answer": 1,
+            "why": "Self-products equal one and cross-products equal zero. Eigenvalues belong to Λ."
+          },
+          {
+            "q": "If the eigenvalues tie, is the first axis unique?",
+            "options": [
+              "Yes, the longer arrow wins",
+              "Yes, symmetry fixes its sign",
+              "No, any orthonormal basis of that plane works"
+            ],
+            "answer": 2,
+            "why": "Equal scaling leaves a circle unchanged under rotation. The tied subspace has meaning even when its individual axes are arbitrary."
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "title": "Quadratic forms and positive semidefiniteness",
+        "lab": 9,
+        "question": "Can a proposed covariance imply negative variance?",
+        "shape": "C is 2 × 2 in squared feature units. For weights w, the scalar wᵀCw is the variance of the weighted sum.",
+        "idea": "A real covariance is positive semidefinite, abbreviated PSD. Every weighted variance must be nonnegative, including the variance of a difference.",
+        "work": [
+          "C = [[2,3],[3,2]], w=(1,−1)ᵀ",
+          "wᵀCw = 2+2−2×3 = −2",
+          "smallest eigenvalue = −1"
+        ],
+        "read": "Both diagonal entries are positive, yet the difference has impossible variance. For the valid ellipse, semi-axis lengths are square roots of the eigenvalues.",
+        "experiment": "In L09 raise covariance from 1 to 2 and then 3 with both variances equal to 2. Watch the ellipse flatten before the invalid state.",
+        "trap": "Do not discard a materially negative eigenvalue as rounding. Compare its magnitude with scale and machine precision.",
+        "derive": "For a centered matrix Xc, wᵀXcᵀXcw/(n−1) = ‖Xcw‖²/(n−1) ≥ 0. A covariance of two features requires |c₁₂| ≤ √(c₁₁c₂₂).",
+        "python": "np.array([1,-1]) @ np.array([[2,3],[3,2]]) @ [1,-1]",
+        "r": "drop(t(c(1,-1)) %*% rbind(c(2,3),c(3,2)) %*% c(1,-1))",
+        "refs": [
+          [
+            2,
+            "§§3.2, 4.4 and Ch 10"
+          ],
+          [
+            7,
+            "Roundoff scale"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "If both variances are 2, what is the largest possible positive covariance?",
+            "options": [
+              "4",
+              "√2",
+              "2"
+            ],
+            "answer": 2,
+            "why": "The bound is √(2×2)=2. At the boundary one direction has zero variance."
+          },
+          {
+            "q": "Does a zero eigenvalue alone rule out a covariance matrix?",
+            "options": [
+              "No, a direction can be constant",
+              "Yes, covariance must be invertible",
+              "Yes, it implies a negative variance"
+            ],
+            "answer": 0,
+            "why": "Linearly dependent centered columns produce exact zeros. PSD permits zero weighted variance."
+          }
+        ]
+      },
+      {
+        "id": 24,
+        "title": "Sample covariance and Gram matrices",
+        "lab": 10,
+        "question": "Why does the same table give a 3 × 3 and a 4 × 4 matrix?",
+        "shape": "Xc has 4 rows × 3 features. Inner products have squared expression units.",
+        "idea": "The feature Gram matrix compares columns. The sample Gram matrix compares rows. For sample covariance divide the feature Gram by n−1 after centering.",
+        "work": [
+          "XcᵀXc = [[16,−16,0],[−16,16,0],[0,0,4]]",
+          "S1·S2 = 2×2 + (−2)×(−2) + 1×(−1) = 7",
+          "feature covariance AB = −16/3"
+        ],
+        "read": "The two Gram matrices have the same nonzero eigenvalues 32 and 4. Dividing the feature matrix by 3 changes its eigenvalues to 32/3 and 4/3.",
+        "experiment": "Open L10’s numeric table. Rescale C and inspect which entries of the feature Gram change.",
+        "trap": "Dividing by the feature count here gives 3 by coincidence. The sample divisor comes from four centered observations.",
+        "derive": "If XcᵀXcv=λv with λ>0, left multiplication gives XcXcᵀ(Xcv)=λ(Xcv). This maps a nonzero feature eigenvector into sample space.",
+        "python": "np.cov([[12,12,8,8],[8,8,12,12],[5,3,5,3]],ddof=1)",
+        "r": "cov(cbind(c(12,12,8,8),c(8,8,12,12),c(5,3,5,3)))",
+        "refs": [
+          [
+            2,
+            "§§4.5, 10.2–10.5"
+          ],
+          [
+            8,
+            "explained_variance_"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the variance of C?",
+            "options": [
+              "4",
+              "4/3",
+              "1/3"
+            ],
+            "answer": 1,
+            "why": "The four deviations ±1 square to 4 in total. The sample divisor is 3."
+          },
+          {
+            "q": "Why does the 4 × 4 Gram matrix have two zero eigenvalues?",
+            "options": [
+              "All row lengths are zero",
+              "There are four features",
+              "Xc has rank two"
+            ],
+            "answer": 2,
+            "why": "Only two independent directions remain. The sample-space matrix has two more dimensions than that rank."
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "title": "PCA directions, scores and variance",
+        "lab": 10,
+        "question": "What does a dot on a principal component plot measure?",
+        "shape": "Each loading is a unit vector in three-feature space. Xc times that vector gives four scores in expression units.",
+        "idea": "Principal component analysis (PCA) chooses perpendicular directions that capture as much remaining squared variation as possible. Here a loading means an unscaled right singular vector.",
+        "work": [
+          "v₁=(1,−1,0)ᵀ/√2",
+          "S1 score = (2+2)/√2 = 2√2",
+          "share = 32/(32+4) = 8/9"
+        ],
+        "read": "S1 and S2 share their first coordinate. The second coordinate separates them by 2 units. The loading is a direction and the score is a sample coordinate.",
+        "experiment": "Mirror the first component in L10. Then triple C and refit. Compare 36/(36+32)=9/17 with the original share.",
+        "trap": "The direction capturing most variance can describe a batch or a unit choice. It need not predict the response.",
+        "derive": "For a unit v, projected sum of squares is vᵀXcᵀXcv. In the eigenbasis this is a weighted average of eigenvalues, maximized by a leading eigenvector.",
+        "python": "np.array([2,-2,1]) @ np.array([1,-1,0])/np.sqrt(2)",
+        "r": "sum(c(2,-2,1)*c(1,-1,0))/sqrt(2)",
+        "refs": [
+          [
+            2,
+            "§§10.2–10.4"
+          ],
+          [
+            8,
+            "Components and variance"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the S3 score on v₁?",
+            "options": [
+              "2√2",
+              "−2√2",
+              "−4"
+            ],
+            "answer": 1,
+            "why": "The centered row is (−2,2,1). Its first two contributions add to −4 before division by √2."
+          },
+          {
+            "q": "A program returns all PC1 scores and their loading with reversed signs. What changed?",
+            "options": [
+              "The fitted matrix",
+              "Every sample distance",
+              "The coordinate convention"
+            ],
+            "answer": 2,
+            "why": "Multiplying both factors by −1 cancels in their outer product. Reflecting an axis also preserves Euclidean distance."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 6,
+    "title": "Compress and recover",
+    "outcome": "Choose a rank, measure the loss and identify equivalent factorizations.",
+    "lessons": [
+      {
+        "id": 26,
+        "title": "Singular value decomposition",
+        "lab": 10,
+        "question": "How can one decomposition describe sample and feature directions?",
+        "shape": "For 4 × 3 Xc the thin factors U, Σ, Vᵀ have shapes 4 × 3, 3 × 3 and 3 × 3. Only two singular values are positive.",
+        "idea": "The singular value decomposition (SVD) writes Xc = UΣVᵀ. Right directions are in feature space, left directions in sample space. Scores equal UΣ.",
+        "work": [
+          "σ₁=√32=4√2, σ₂=2, σ₃=0",
+          "u₁=(1,1,−1,−1)ᵀ/2",
+          "σ₁u₁ = (2√2,2√2,−2√2,−2√2)ᵀ"
+        ],
+        "read": "A column of U has unit length. Multiplying by its singular value restores the spread of the sample coordinates.",
+        "experiment": "Use the tie option in L10. Rotate both factors inside the tied plane. Inspect its feature projector and the product.",
+        "trap": "NumPy returns Vᵀ as the third result for real data. R’s svd gives V. Using a row in place of a column can silently change a projection.",
+        "derive": "Multiplying the factorization by its transpose gives UΣ²Uᵀ. Reversing the product gives VΣ²Vᵀ. Nonzero eigenvalues are squared singular values.",
+        "python": "np.linalg.svd([[2,-2,1],[2,-2,-1],[-2,2,1],[-2,2,-1]],compute_uv=False)",
+        "r": "svd(cbind(c(2,2,-2,-2),c(-2,-2,2,2),c(1,-1,1,-1)))$d",
+        "refs": [
+          [
+            6,
+            "Returns and notes"
+          ],
+          [
+            2,
+            "§4.5"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How long is the first score column?",
+            "options": [
+              "1",
+              "32",
+              "4√2"
+            ],
+            "answer": 2,
+            "why": "Four entries of magnitude 2√2 give squared length 32. Its square root is the singular value."
+          },
+          {
+            "q": "Can a rectangular matrix have an SVD?",
+            "options": [
+              "Yes, left and right directions inhabit different spaces",
+              "Only if square",
+              "Only after appending zeros"
+            ],
+            "answer": 0,
+            "why": "SVD handles rectangular matrices directly. The two orthogonal factors need different row counts."
+          }
+        ]
+      },
+      {
+        "id": 27,
+        "title": "Rank-k reconstruction and error",
+        "lab": 11,
+        "question": "What gets lost if we keep only PC1?",
+        "shape": "Scores Tₖ have shape n × k. Loadings Vₖ have shape p × k. The fitted matrix TₖVₖᵀ + 1μ returns to n × p.",
+        "idea": "Keep the largest k singular values for minimum squared entrywise error at rank at most k. Add the mean back to recover original units.",
+        "work": [
+          "S1 centered fit = 2√2 × (1,−1,0)/√2 = (2,−2,0)",
+          "S1 restored = (12,8,4), residual = (0,0,1)",
+          "four C residuals of ±1 → squared error 4"
+        ],
+        "read": "The residual heat map shows only C at rank one. The sum of squared entries equals the sum of discarded squared singular values.",
+        "experiment": "In L11 compare ranks zero, one and two. Then slice a tied pair at rank one and rotate the retained direction.",
+        "trap": "The Frobenius norm is the square root of the squared error. Here the norm is 2. A close reconstruction offers no guarantee about validation loss.",
+        "derive": "Orthogonal rank-one terms have zero Frobenius inner product, so discarded energies add. If σₖ = σₖ₊₁ > 0, multiple rank-k fits can minimize the same error.",
+        "python": "np.sum(np.square([1,-1,1,-1]))",
+        "r": "sum(c(1,-1,1,-1)^2)",
+        "refs": [
+          [
+            2,
+            "§§4.6, 10.3–10.4"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the rank-zero squared error after adding back μ?",
+            "options": [
+              "36",
+              "4",
+              "0"
+            ],
+            "answer": 0,
+            "why": "The prediction is the mean for every sample. Both nonzero components are discarded, costing 32+4."
+          },
+          {
+            "q": "At a tie of 32 and 32 in squared singular values, what stays fixed for optimal rank one?",
+            "options": [
+              "The selected line",
+              "Squared error 32",
+              "The residual in each cell"
+            ],
+            "answer": 1,
+            "why": "Every line in the tied plane keeps 32 and discards 32. Individual predictions can differ."
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "title": "Pseudoinverse and minimum norm",
+        "lab": 7,
+        "question": "Which fit does a minimum-norm solver choose among infinitely many?",
+        "shape": "D is 4 × 3 with rank 2. D⁺ maps a four-entry response to three coefficients.",
+        "idea": "The pseudoinverse reciprocates retained singular values and assigns zero to discarded directions. It selects the shortest coefficient vector among least-squares fits.",
+        "work": [
+          "β=(12,−4+t,−t)",
+          "‖β‖²=144+(t−4)²+t²=152+2(t−2)²",
+          "minimum at t=2 gives (12,−2,−2)"
+        ],
+        "read": "The shortest solution is perpendicular to the free direction (0,1,−1). Its equal split follows from the chosen coordinate scale.",
+        "experiment": "Set t to 2 in L07. Compare its coefficient norm with t=0 and t=3 while holding the fitted vector fixed.",
+        "trap": "A numerical choice of shortest length does not supply evidence of two equal biological effects.",
+        "derive": "With D=UΣVᵀ, D⁺=VΣ⁺Uᵀ. Multiplication by DD⁺ projects the response onto the column space, even for an inconsistent system.",
+        "python": "np.linalg.pinv([[1,0,0],[1,1,1]]) @ [12,8]",
+        "r": "s <- svd(rbind(c(1,0,0),c(1,1,1)))\ns$v %*% (crossprod(s$u,c(12,8))/s$d)",
+        "refs": [
+          [
+            29,
+            "Singular reciprocals"
+          ],
+          [
+            5,
+            "Minimum-norm solution"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the minimum squared coefficient norm?",
+            "options": [
+              "144",
+              "160",
+              "152"
+            ],
+            "answer": 2,
+            "why": "At t=2 the intercept contributes 144 and the two slopes add 8. The t=0 solution costs 160."
+          },
+          {
+            "q": "Why can rescaling one design column change the selected split?",
+            "options": [
+              "Coefficient length depends on the coordinate units",
+              "The observations changed",
+              "Rescaling creates a new independent direction"
+            ],
+            "answer": 0,
+            "why": "A compensating inverse scale on its coefficient preserves a product. The relative cost of that coefficient changes."
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "title": "Truncated and randomized decompositions",
+        "lab": 11,
+        "question": "Can an approximate rank-one fit beat the best exact rank-one fit?",
+        "shape": "Xc is 4 × 3. A single three-entry probe produces a four-entry direction q in sample space.",
+        "idea": "A truncated SVD keeps leading terms. A randomized range finder first samples the column space. One probe illustrates the idea and can miss important directions.",
+        "work": [
+          "ω=(1,0,1)ᵀ → y=Xcω=(3,1,−1,−3)ᵀ",
+          "q=y/√20, ‖qᵀXc‖²=(256+256+16)/20 = 26.4",
+          "squared error = 36−26.4 = 9.6"
+        ],
+        "read": "This mixed probe loses more than the optimal error 4. E06 repeats the comparison with the fixed seed 17 and a different probe.",
+        "experiment": "In L11 compare the exact choice to the hand probe and seeded sketch. Read squared residuals in the same units.",
+        "trap": "One random draw gives no universal error guarantee. Report the seed, retained dimension and actual residual against a reference.",
+        "derive": "With unit q, qqᵀ is an orthogonal projector. The squared residual is ‖Xc‖²F−‖qᵀXc‖². Wider sketches can capture additional directions before a smaller exact SVD.",
+        "python": "36 - (16**2 + 16**2 + 4**2)/20",
+        "r": "36 - (16^2 + 16^2 + 4^2)/20",
+        "refs": [
+          [
+            9,
+            "§4.1"
+          ],
+          [
+            2,
+            "§4.6"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How many units of squared error separate this probe from optimal rank one?",
+            "options": [
+              "9.6",
+              "4",
+              "5.6"
+            ],
+            "answer": 2,
+            "why": "Subtract the minimum 4 from 9.6. A good approximation should be compared at the same rank."
+          },
+          {
+            "q": "A purported rank-one result has error 2 on this exact Xc. What should you check?",
+            "options": [
+              "The actual rank, centering and error definition",
+              "Whether the seed is especially good",
+              "Whether signs were mirrored together"
+            ],
+            "answer": 0,
+            "why": "The exact SVD already attains the lower bound 4 for squared error. A different norm, scale or rank can change the comparison."
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "title": "Nonnegative factorization and ambiguity",
+        "lab": 12,
+        "question": "Can two nonnegative decompositions explain the same entries?",
+        "shape": "W is 2 × 2 and H is 2 × 3. Each product entry is a sum of nonnegative contributions.",
+        "idea": "Nonnegative matrix factorization (NMF) seeks X≈WH with both factors nonnegative. Rescaling one column of W and inversely scaling the corresponding row of H preserves the product.",
+        "work": [
+          "W=[[1,2],[3,1]], H=[[2,1,0],[1,0,2]]",
+          "(WH)₁₁=1×2+2×1=4",
+          "double W column 1 and halve H row 1 → 2×1+2×1=4"
+        ],
+        "read": "A component’s contribution is the product of its two factors. A component number or its absolute scaling alone has no unique meaning.",
+        "experiment": "In L12 rescale one component and exchange both component labels. Then deliberately change only one side.",
+        "trap": "Ordinary centering creates negative entries. Standard NMF expects nonnegative inputs. Even a perfect fit cannot establish a unique biological program.",
+        "derive": "For positive diagonal S, (WS)(S⁻¹H)=WH. A permutation P similarly gives (WP)(PᵀH). More complicated non-uniqueness is possible.",
+        "python": "np.array([[1,2],[3,1]]) @ [[2,1,0],[1,0,2]]",
+        "r": "rbind(c(1,2),c(3,1)) %*% rbind(c(2,1,0),c(1,0,2))",
+        "refs": [
+          [
+            10,
+            "Factors and objective"
+          ],
+          [
+            1,
+            "§10.1"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is entry (2,3) of WH?",
+            "options": [
+              "2",
+              "6",
+              "0"
+            ],
+            "answer": 0,
+            "why": "Row (3,1) times column (0,2) gives 0 + 2."
+          },
+          {
+            "q": "Which transformation is guaranteed to preserve the product?",
+            "options": [
+              "Swap W rows only",
+              "Swap W columns and the matching H rows",
+              "Double both factors"
+            ],
+            "answer": 1,
+            "why": "The paired permutation cancels. Swapping W rows rearranges samples, and doubling both factors multiplies the product by four."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "title": "Build a learner",
+    "outcome": "Trace a model forward, check its gradient and evaluate what its outputs mean.",
+    "lessons": [
+      {
+        "id": 31,
+        "title": "Design matrices, intercepts and ridge shrinkage",
+        "lab": 13,
+        "question": "When does accepting a worse training fit improve validation error?",
+        "shape": "The design has a constant and two predictors. The response has one value per row. λ ≥ 0 penalizes the slopes.",
+        "idea": "Ridge minimizes training squared error plus λ times the sum of squared slopes. Centering predictors and response before fitting lets the intercept follow the mean without penalty.",
+        "work": [
+          "one centered predictor xᵀx=4, xᵀy=8",
+          "slope = 8/(4+λ)",
+          "λ=0 gives 2, λ=4 gives 1"
+        ],
+        "read": "The same added λ matters most along directions with little information. In the two-feature lab, two large opposing coefficients can shrink together.",
+        "experiment": "In L13 increase λ from 0 to 1. Compare training residual with error against separate simulated responses at the same inputs. Watch the intercept stay at 3.",
+        "trap": "A low coefficient norm alone cannot choose λ. A validation result also depends on how future cases were represented.",
+        "derive": "Along a singular direction with value σ, the ridge solution multiplies the projected response by σ/(σ²+λ). Relative to least squares the shrinkage multiplier is σ²/(σ²+λ).",
+        "python": "8/(4+4)",
+        "r": "8/(4+4)",
+        "refs": [
+          [
+            26,
+            "Objective and intercept"
+          ],
+          [
+            1,
+            "Ch 15"
+          ],
+          [
+            14,
+            "Training and validation"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the one-feature slope at λ=12?",
+            "options": [
+              "2",
+              "0.5",
+              "1.5"
+            ],
+            "answer": 1,
+            "why": "Divide 8 by 4+12. This example uses a sum of squares with no sample-count normalization."
+          },
+          {
+            "q": "Which quantity should remain unpenalized here?",
+            "options": [
+              "The least stable slope",
+              "All coefficients",
+              "The intercept"
+            ],
+            "answer": 2,
+            "why": "The intercept sets the response baseline. Penalizing it would shrink the origin as well as the feature effects."
+          }
+        ]
+      },
+      {
+        "id": 32,
+        "title": "Gradients and matrix shapes",
+        "lab": 13,
+        "question": "Which way should a weight move to reduce loss?",
+        "shape": "For X of size n × p and a p-entry w, residual e=Xw−y has n entries. The gradient has p entries.",
+        "idea": "A derivative is the local change in a number per small input change. A gradient gathers one derivative per parameter. For half squared loss the gradient is Xᵀe.",
+        "work": [
+          "x=(1,2)ᵀ, y=(2,4)ᵀ, w=1",
+          "e=(−1,−2)ᵀ, loss=(1+4)/2=2.5",
+          "gradient = 1×(−1)+2×(−2)=−5"
+        ],
+        "read": "A negative slope means increasing w slightly lowers the loss. Subtracting 0.1 times the gradient moves w to 1.5.",
+        "experiment": "In L13 inspect the added penalty. E07 uses a small positive and negative step to check a derivative without relying on the formula.",
+        "trap": "A step that is too large can leap over the minimum. A numerical check with a tiny step can lose precision through subtraction.",
+        "derive": "Expand L(w+h)−L(w)=hᵀXᵀe+‖Xh‖²/2. The first term is linear in h and gives the gradient. The second shrinks faster as h approaches zero.",
+        "python": "np.dot([1,2],[-1,-2])",
+        "r": "sum(c(1,2)*c(-1,-2))",
+        "refs": [
+          [
+            2,
+            "§§5.1–5.5, 7.1"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the half squared loss at w=1.5?",
+            "options": [
+              "0.625",
+              "1.25",
+              "2.5"
+            ],
+            "answer": 0,
+            "why": "The residual becomes (−0.5,−1). Divide 0.25+1 by two."
+          },
+          {
+            "q": "Why multiply by Xᵀ in the gradient?",
+            "options": [
+              "It makes all values positive",
+              "It collects one weighted residual sum per feature",
+              "It creates class probabilities"
+            ],
+            "answer": 1,
+            "why": "Column j contains each observation’s sensitivity to weight j. Its dot product with e is the derivative for that weight."
+          }
+        ]
+      },
+      {
+        "id": 33,
+        "title": "Affine layers, activations and backpropagation",
+        "lab": 13,
+        "question": "How does an output error reach a weight in the first layer?",
+        "shape": "One input row x=(1,−2), a 2 × 2 weight matrix W, two hidden units and a single output. Biases are zero.",
+        "idea": "An affine layer computes xW+b. A nonlinear activation bends each entry. Backpropagation applies the chain rule in reverse, carrying a small change in loss back through each step.",
+        "work": [
+          "W=[[0.1,0.2],[−0.2,0.1]], v=(1,−0.5)ᵀ",
+          "xW=(0.5,0), h=tanh(xW)≈(0.4621,0)",
+          "ŷ=hv≈0.4621, target=0.3"
+        ],
+        "read": "Each hidden derivative multiplies the output error by its outgoing weight and local tanh slope. The first entry of the gradient of half squared loss is about 0.1275.",
+        "experiment": "In E07 change the step h₀ for a central difference and compare all four entries. L13 shows how a linear output alone can already be sensitive.",
+        "trap": "Without a nonlinear activation a chain of affine maps collapses into one affine map. Layer count alone cannot make it nonlinear.",
+        "derive": "Here dL/dW=xᵀ[(ŷ−0.3)vᵀ ⊙ (1−h²)]. The symbol ⊙ multiplies entries in matching positions. Check with [L(W+h₀E)−L(W−h₀E)]/(2h₀) for a one-entry E.",
+        "python": "np.tanh(np.array([1,-2]) @ [[.1,.2],[-.2,.1]]) @ [1,-.5]",
+        "r": "tanh(c(1,-2) %*% rbind(c(.1,.2),c(-.2,.1))) %*% c(1,-.5)",
+        "refs": [
+          [
+            2,
+            "§§5.4–5.6"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the second pre-activation?",
+            "options": [
+              "0",
+              "0.2",
+              "−0.2"
+            ],
+            "answer": 0,
+            "why": "The second weight column gives 1×0.2 + (−2)×0.1 = 0."
+          },
+          {
+            "q": "Which comparison is a credible local gradient check?",
+            "options": [
+              "Raw output against target alone",
+              "Analytic derivatives against symmetric differences of the same smooth loss",
+              "One gradient against a different loss"
+            ],
+            "answer": 1,
+            "why": "The two evaluations must perturb the same parameter and hold other inputs fixed. Small error supports this local calculation only."
+          }
+        ]
+      },
+      {
+        "id": 34,
+        "title": "Embeddings and kernel similarities",
+        "lab": 14,
+        "question": "What does a large inner product between two learned vectors say?",
+        "shape": "E has one row per item and d learned coordinates. K=EEᵀ is an item-by-item similarity matrix.",
+        "idea": "An embedding assigns coordinates to an item. A linear kernel pairs them by dot product. Normalization changes the comparison from magnitude and angle to angle alone.",
+        "work": [
+          "u=(2,0), v=(1,1), w=(0.9,0)",
+          "uᵀv=2, uᵀw=1.8",
+          "cos(u,v)≈0.707, cos(u,w)=1"
+        ],
+        "read": "Raw inner product places v ahead while w points exactly the same way as u. The metric changes the ranking.",
+        "experiment": "In L14 change query magnitude but keep its direction. Compare the raw logits and normalized probabilities.",
+        "trap": "Kernel entries can be negative. A high score does not by itself mean an interaction, a probability or shared mechanism.",
+        "derive": "For any item weights a, aᵀKa=‖Eᵀa‖²≥0. Right multiplication of E by an orthogonal matrix preserves K even when individual coordinates change.",
+        "python": "np.array([[2,0],[1,1],[.9,0]]) @ [2,0]",
+        "r": "rbind(c(2,0),c(1,1),c(.9,0)) %*% c(2,0)",
+        "refs": [
+          [
+            24,
+            "Cosine similarity and linear kernel"
+          ],
+          [
+            2,
+            "§3.2"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is Kᵤᵤ?",
+            "options": [
+              "2",
+              "4",
+              "1"
+            ],
+            "answer": 1,
+            "why": "The diagonal of an unnormalized linear kernel holds squared lengths. For u this is 2²+0²."
+          },
+          {
+            "q": "What preserves every dot product?",
+            "options": [
+              "Scaling a single row",
+              "Removing an arbitrary coordinate",
+              "One common orthogonal rotation"
+            ],
+            "answer": 2,
+            "why": "For orthogonal Q the product EQQᵀEᵀ reduces to EEᵀ. Scaling a row changes its norm."
+          }
+        ]
+      },
+      {
+        "id": 35,
+        "title": "Scaled dot-product attention",
+        "lab": 14,
+        "question": "How does one query combine several values?",
+        "shape": "One query has width 2. K is 3 × 2 with keys (1,0), (0,1), (1,1). The values are 2, 4 and 8.",
+        "idea": "Divide each query–key dot product by √2. Apply softmax, which exponentiates and normalizes the allowed entries. Then take a weighted sum of values.",
+        "work": [
+          "q=(1,0) → logits=(1/√2, 0, 1/√2)",
+          "weights ≈ (0.4011, 0.1978, 0.4011)",
+          "output ≈ 2×0.4011+4×0.1978+8×0.4011 ≈ 4.8022"
+        ],
+        "read": "Two equal logits get equal weights. The largest value can contribute most even when it ties another item for attention.",
+        "experiment": "Mask the middle key in L14. Then mask every key. Compare the denominator in each case.",
+        "trap": "An empty mask leaves no valid distribution. These weights sum to one over the allowed keys. They provide no causal account of a prediction.",
+        "derive": "Subtracting the maximum allowed logit from every allowed entry leaves all softmax ratios fixed and reduces overflow. Excluded positions receive zero weight.",
+        "python": "p=np.exp([0,-1/np.sqrt(2),0])\np @ [2,4,8]/p.sum()",
+        "r": "p <- exp(c(0,-1/sqrt(2),0))\nsum(p*c(2,4,8))/sum(p)",
+        "refs": [
+          [
+            11,
+            "§3.2.1 and equation 1"
+          ],
+          [
+            27,
+            "Interpretation"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What happens when only the first and last keys are allowed?",
+            "options": [
+              "Output 10",
+              "Output 4",
+              "Output 5"
+            ],
+            "answer": 2,
+            "why": "The remaining logits tie. Equal weights give half of 2 plus half of 8."
+          },
+          {
+            "q": "Why does masking every key cause an error here?",
+            "options": [
+              "The normalizing sum has no allowed terms",
+              "The output must be zero",
+              "The remaining weights must be uniform"
+            ],
+            "answer": 0,
+            "why": "There is no support on which to distribute probability. A fallback would require a separate explicit model rule."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 8,
+    "title": "Read an expression study",
+    "outcome": "Match a count table to a design, check estimability and transfer a fixed representation.",
+    "lessons": [
+      {
+        "id": 36,
+        "title": "Count tables and transformed values",
+        "lab": 16,
+        "question": "How do 679 assigned fragments become a coordinate in a plot?",
+        "shape": "The airway extract is 32 gene rows × 8 runs. Transposition produces 8 × 32. Each run has a total across all original assay rows.",
+        "idea": "Counts reflect sequencing depth as well as composition. For this descriptive example scale by the full assigned total for the run, multiply by one million and take log₂ after adding one.",
+        "work": [
+          "ENSG00000000003, SRR1039508 → 679",
+          "10⁶×679/20637971 ≈ 32.90 per million",
+          "log₂(1+32.90) ≈ 5.0832"
+        ],
+        "read": "The plot uses a transformed value. The denominator still covers all 63,677 source genes. The example keeps the first 32 in package order, including observed zeros.",
+        "experiment": "Open the airway capstone and select ENSG00000000005. Contrast an observed zero with a missing run ID in L01.",
+        "trap": "Values divided by the panel sum would depend on which genes were displayed. These transformations are for geometry. Count-based inference needs a separate model.",
+        "derive": "The logarithm compresses large values. The added one makes a recorded zero map to zero. A missing count has no assigned coordinate and must be resolved separately.",
+        "python": "np.log2(1+1e6*679/20637971)",
+        "r": "log2(1+1e6*679/20637971)",
+        "refs": [
+          [
+            18,
+            "Original airway object"
+          ],
+          [
+            19,
+            "Counting and sample selection"
+          ],
+          [
+            22,
+            "Count matrix input"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What does a measured count of zero map to with positive depth?",
+            "options": [
+              "1",
+              "0",
+              "An undefined logarithm"
+            ],
+            "answer": 1,
+            "why": "The value inside log₂ is 1. An absent observation must still be flagged as missing."
+          },
+          {
+            "q": "Why retain the full assigned total?",
+            "options": [
+              "It turns these values into test statistics",
+              "It removes every source of bias",
+              "A fixed denominator preserves the meaning when the displayed panel changes"
+            ],
+            "answer": 2,
+            "why": "The full total avoids renormalizing a selected panel. It cannot remove composition effects or establish differential expression."
+          }
+        ]
+      },
+      {
+        "id": 37,
+        "title": "Pairing, batches and contrasts",
+        "lab": 15,
+        "question": "How do four pairs answer a different question from eight independent observations?",
+        "shape": "Each line has an untreated and a dexamethasone run. The design ~ cell + dex has 8 rows and 5 columns.",
+        "idea": "A contrast is a specified combination of fitted coefficients. Pairing gives each line a baseline and estimates a common treated-minus-untreated shift. Reference levels are N61311 and untrt.",
+        "work": [
+          "first gene, N61311 → 4.6333−5.0832 ≈ −0.4499",
+          "four shifts ≈ −0.4499, −0.3447, −0.4431, −0.5579",
+          "equal-weight average ≈ −0.4489 log₂(1+CPM)"
+        ],
+        "read": "Each difference compares treatments within a cell line. Here CPM means counts per million assigned fragments. This descriptive contrast uses no significance test.",
+        "experiment": "Compare the observed design in the airway case with the duplicated batch column in L15. Check which rows supply comparisons within a group.",
+        "trap": "Eight runs represent four paired lines. Counting them as eight independent biological units ignores the shared line baselines.",
+        "derive": "For one untreated and one treated observation per line, eliminating line intercepts from ordinary least squares leaves half the sum of squared deviations of pair differences from the common shift. The minimizing shift is their mean.",
+        "python": "np.mean([-.44993363,-.34474641,-.44309559,-.55789940])",
+        "r": "mean(c(-.44993363,-.34474641,-.44309559,-.55789940))",
+        "refs": [
+          [
+            20,
+            "Study design"
+          ],
+          [
+            19,
+            "Untreated and dex groups"
+          ],
+          [
+            22,
+            "Paired samples"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How many line indicator columns accompany the intercept?",
+            "options": [
+              "4",
+              "3",
+              "8"
+            ],
+            "answer": 1,
+            "why": "One of four lines is the reference. Adding a column for every line alongside the intercept creates a dependence."
+          },
+          {
+            "q": "What makes the equality to the simple mean work here?",
+            "options": [
+              "The treatment always lowers expression",
+              "Removal of all observed zeros",
+              "Balanced pairs with equal weight and an additive fit"
+            ],
+            "answer": 2,
+            "why": "One of each treatment in every line gives the same weight to each within-line difference. Missing partners or unequal weights can change the result."
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "title": "Estimability and nuisance projections",
+        "lab": 15,
+        "question": "Can adjusting for batch erase every trace of the condition column?",
+        "shape": "A nuisance matrix Z contains intercept and batch. A target t encodes condition. Both have the same four rows.",
+        "idea": "A coefficient contrast is estimable when it is the same for every solution with the same fit. Remove the component of t explained by Z to see what remains available for condition.",
+        "work": [
+          "t=batch=(0,0,1,1)ᵀ",
+          "t⊥ = (I−ZZ⁺)t = 0",
+          "estimable sum βcondition+βbatch = −4"
+        ],
+        "read": "With no residual condition variation, the data cannot separate two effects. Add measurements crossing batch and condition to make comparisons possible.",
+        "experiment": "In L15 add simulated (1,0) and (0,1) designs. Inspect the rank and the length of t⊥ before asking for a contrast.",
+        "trap": "A full-rank design permits a unique additive fit. It does not, on its own, eliminate confounding by unmeasured factors.",
+        "derive": "If h is in the null space of D, then D(β+h)=Dβ. A contrast cᵀβ is invariant exactly when cᵀh=0 for every such h. This places c in the row space of D.",
+        "python": "z=np.array([[1,0],[1,0],[1,1],[1,1]])\nz[:,1]-z@np.linalg.lstsq(z,z[:,1],rcond=None)[0]",
+        "r": "z <- cbind(1,c(0,0,1,1))\nqr.resid(qr(z),z[,2])",
+        "refs": [
+          [
+            2,
+            "§3.8"
+          ],
+          [
+            3,
+            "Lecture 10"
+          ],
+          [
+            22,
+            "Model matrix not full rank"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "Which contrast is orthogonal to (0,1,−1)?",
+            "options": [
+              "(0,1,0)",
+              "(0,1,−1)",
+              "(0,1,1)"
+            ],
+            "answer": 2,
+            "why": "The first dot product is 1−1=0. It selects the sum of the two coefficients, which survives null-space shifts."
+          },
+          {
+            "q": "What does one crossed design row add in this example?",
+            "options": [
+              "An independent constraint on the additive effects",
+              "Proof of causality",
+              "An extra measured expression value by definition"
+            ],
+            "answer": 0,
+            "why": "The new row breaks column duplication. The lab augments design rows only. Actual effect estimates still require real responses."
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "title": "Many more features than samples",
+        "lab": 16,
+        "question": "Can eight centered samples support 32 independent principal directions?",
+        "shape": "Xc is 8 × 32 in the full panel. Training on three lines alone yields 6 × 32.",
+        "idea": "Centering makes each column sum to zero. That one sample-space constraint caps rank at the smaller of p and n−1. More measured genes cannot lift that bound.",
+        "work": [
+          "full panel → rank ≤ min(32,7)=7",
+          "training panel → rank ≤ min(32,5)=5",
+          "sample Gram sizes 8 × 8 and 6 × 6"
+        ],
+        "read": "Feature covariance may have many zero directions even when all samples differ. A smaller sample Gram matrix can recover the nonzero spectrum.",
+        "experiment": "Switch the fit set in L16. Count the observations setting the origin. Then compare the two fit sets in the airway case.",
+        "trap": "A zero eigenvalue in this setting can follow from shape and centering alone. It carries no conclusion about a gene’s biological role.",
+        "derive": "For a positive sample eigenvalue λ with unit eigenvector u of XcXcᵀ, v=Xcᵀu/√λ has length one and is the matching feature direction. Avoid this division for λ near zero.",
+        "python": "min(32,8-1), min(32,6-1)",
+        "r": "c(min(32,8-1),min(32,6-1))",
+        "refs": [
+          [
+            2,
+            "§10.5"
+          ],
+          [
+            6,
+            "Nonzero spectra"
+          ],
+          [
+            18,
+            "Assay orientation"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "With six centered samples, how many nonzero singular values can there be at most?",
+            "options": [
+              "5",
+              "6",
+              "32"
+            ],
+            "answer": 0,
+            "why": "All feature columns live in the five-dimensional subspace perpendicular to six ones."
+          },
+          {
+            "q": "Should a 32 × 32 centered feature covariance here be inverted directly?",
+            "options": [
+              "Yes, because it is square",
+              "No, its rank is bounded by seven",
+              "Yes, after printing more digits"
+            ],
+            "answer": 1,
+            "why": "Its null space is unavoidable. Factorizations can focus on retained directions without inventing information."
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "title": "Fitting and transferring a representation",
+        "lab": 16,
+        "question": "Where should an unseen sample be placed on a training plot?",
+        "shape": "Training mean μ has p entries and Vₖ has p rows. A new 1 × p row produces k coordinates.",
+        "idea": "Freeze feature order, preprocessing, mean and axes in training. Center a new row with that training mean and multiply by the stored loadings. Keep related samples in the same split.",
+        "work": [
+          "train S1–S3 → μ=(32/3,28/3,13/3)",
+          "S4−μ=(−8/3,8/3,−4/3)",
+          "refit on all four → μ=(10,10,4)"
+        ],
+        "read": "Including S4 changes the reference used for S1–S3. Even unlabeled inputs can move a fitted representation. In the airway case an entire line stays out.",
+        "experiment": "Add an offset to S4 in L16. Under training-only projection the training mean and first-axis projector stay fixed. Try the contaminated alternative.",
+        "trap": "Recentering the held-out pair on its own mean loses the common origin. An all-sample plot is useful for exploration when clearly labeled.",
+        "derive": "For a fixed training basis V, a change Δ in a test row changes its score by ΔV. If training scores also move, a fitted step has seen that row or the comparison changed coordinates.",
+        "python": "np.array([8,12,3])-np.mean([[12,8,5],[12,8,3],[8,12,5]],axis=0)",
+        "r": "c(8,12,3)-colMeans(rbind(c(12,8,5),c(12,8,3),c(8,12,5)))",
+        "refs": [
+          [
+            14,
+            "Data leakage"
+          ],
+          [
+            8,
+            "Transform"
+          ],
+          [
+            19,
+            "Cell lines"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "Which mean of C belongs to the S1–S3 training fit?",
+            "options": [
+              "4",
+              "3",
+              "13/3"
+            ],
+            "answer": 2,
+            "why": "The training values are 5,3,5. Using 4 would include S4."
+          },
+          {
+            "q": "Why hold out a complete cell line?",
+            "options": [
+              "Both observations share a line-specific background",
+              "PCA requires pairs of rows",
+              "It forces better test performance"
+            ],
+            "answer": 0,
+            "why": "Splitting related runs across partitions can make a new-line task easier than intended. Grouping addresses that shared identity."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 9,
+    "title": "Work with cells and networks",
+    "outcome": "Estimate storage, trace a neighborhood and test a graph’s sensitivity.",
+    "lessons": [
+      {
+        "id": 41,
+        "title": "Sparse storage and implicit centering",
+        "lab": 17,
+        "question": "Can you center a sparse matrix without turning every zero into a stored value?",
+        "shape": "A 3 × 3 toy table has three stored entries. A length-three vector v gives one product per row.",
+        "idea": "Compressed sparse row storage (CSR) keeps values, column indices and offsets to row starts. Subtracting a nonzero mean from implicit zeros would fill many cells. Instead subtract one correction from the product.",
+        "work": [
+          "X=[[0,2,0],[3,0,0],[0,0,1]], v=(1,2,−1)ᵀ",
+          "Xv=(4,3,−1)ᵀ, μᵀv=2",
+          "Xcv = Xv − 1(μᵀv) = (2,1,−3)ᵀ"
+        ],
+        "read": "Each row visits just its stored entries. The mean correction applies to every output row. An implicit zero means an observed zero under this convention.",
+        "experiment": "In L17 change a component of v. Inspect dense and implicit products, then estimate memory for the much larger matrix without building it.",
+        "trap": "A sparse zero cannot encode a missing measurement unless a separate missingness mask defines that meaning. CSR may also store explicit zeros.",
+        "derive": "Distribute the product (X−1μᵀ)v. The scalar μᵀv can also be found as the mean of Xv, so a centered matrix never has to be materialized.",
+        "python": "y=np.array([4.,3.,-1.])\ny-y.mean()",
+        "r": "y <- c(4,3,-1)\ny-mean(y)",
+        "refs": [
+          [
+            12,
+            "data, indices and indptr"
+          ],
+          [
+            1,
+            "§6.4"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What are the zero-based CSR row pointers here?",
+            "options": [
+              "(1,0,2)",
+              "(2,3,1)",
+              "(0,1,2,3)"
+            ],
+            "answer": 2,
+            "why": "Each of three rows stores one entry. Four boundaries delimit those groups. (1,0,2) are the column indices."
+          },
+          {
+            "q": "Why does explicitly centering threaten sparsity?",
+            "options": [
+              "An original zero can become a nonzero deviation",
+              "Every row becomes identical",
+              "Means cannot be calculated from sparse data"
+            ],
+            "answer": 0,
+            "why": "Subtracting a nonzero column mean changes every implicit zero in that column. A product correction avoids storing those deviations."
+          }
+        ]
+      },
+      {
+        "id": 42,
+        "title": "Nearest-neighbor graphs",
+        "lab": 18,
+        "question": "How can a list of positions become an undirected graph?",
+        "shape": "The active simulated cells A–F lie at 0,1,2,6,7,8. I at 12 is deliberately outside the search and stays isolated.",
+        "idea": "For each active point choose k other points by absolute distance. Break ties by alphabetical ID. Add an undirected edge if either endpoint chose the other. A separate bridge can join C and D.",
+        "work": [
+          "k=1 → B chooses A over C in a tie",
+          "C chooses B, so edge B–C is kept",
+          "B has degree 2 although k=1"
+        ],
+        "read": "Each row of the adjacency table lists one node’s neighbors. A union of directed choices can give a node more than k incident edges.",
+        "experiment": "Set k to 1 in L18 with the bridge off. Select B, then increase k to 2 and inspect the new edges.",
+        "trap": "Mutual-neighbor graphs keep an edge only when both directions agree. Changing that rule can change connectivity.",
+        "derive": "If M is a zero-diagonal binary directed choice matrix, union adjacency Aᵢⱼ=max(Mᵢⱼ,Mⱼᵢ). Symmetry follows directly. Use the minimum for mutual choices.",
+        "python": "np.maximum([[0,1],[0,0]],[[0,0],[1,0]])",
+        "r": "m <- rbind(c(0,1),c(0,0))\npmax(m,t(m))",
+        "refs": [
+          [
+            13,
+            "§2.2"
+          ],
+          [
+            31,
+            "Connectivity"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "At k=1 which nearest neighbor does E choose?",
+            "options": [
+              "D",
+              "F",
+              "C"
+            ],
+            "answer": 0,
+            "why": "D and F are each one unit away. The alphabetical tie rule chooses D."
+          },
+          {
+            "q": "Why can B have two neighbors at k=1?",
+            "options": [
+              "Self-loops count twice",
+              "It receives choices as well as making one",
+              "Distances were standardized"
+            ],
+            "answer": 1,
+            "why": "C chooses B. Union symmetrization keeps that edge even though B chose A."
+          }
+        ]
+      },
+      {
+        "id": 43,
+        "title": "Degree matrices and graph Laplacians",
+        "lab": 18,
+        "question": "Why does a locally constant signal give a zero Laplacian?",
+        "shape": "For seven nodes, adjacency A, degree matrix D and Laplacian L are each 7 × 7. L=D−A is unnormalized.",
+        "idea": "Degree is the row sum of adjacency. On a node signal f, Lf adds the differences from that node to each neighbor. A constant cancels on every edge.",
+        "work": [
+          "path A–B–C, f=(1,4,2)ᵀ",
+          "degree(B)=2",
+          "(Lf)B=2×4−1−2=5"
+        ],
+        "read": "A row has its degree on the diagonal and −1 at adjacent nodes. It sums to zero. An isolate gives a row of zeros.",
+        "experiment": "Toggle the C–D bridge in L18. Compare component count with the number of independent component-wise constant signals.",
+        "trap": "A zero row sum is a structural check. It does not tell you the graph is connected.",
+        "derive": "For an undirected unweighted graph fᵀLf is the sum of (fᵢ−fⱼ)² over unordered edges. It vanishes exactly when f is constant on each component. The number of components is the nullity of L.",
+        "python": "np.dot([-1,2,-1],[1,4,2])",
+        "r": "sum(c(-1,2,-1)*c(1,4,2))",
+        "refs": [
+          [
+            13,
+            "§3.1"
+          ],
+          [
+            3,
+            "Lecture 12"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "With two disconnected active groups plus I, what is the nullity?",
+            "options": [
+              "2",
+              "3",
+              "1"
+            ],
+            "answer": 1,
+            "why": "Each group supplies a separate indicator vector. The isolated node is its own component too."
+          },
+          {
+            "q": "What does a negative value of fᵀLf suggest for this graph?",
+            "options": [
+              "A new kind of lineage",
+              "Exactly one isolated node",
+              "Check signs, symmetry and roundoff"
+            ],
+            "answer": 2,
+            "why": "The edge-square identity gives a nonnegative value. A substantial negative result violates this construction."
+          }
+        ]
+      },
+      {
+        "id": 44,
+        "title": "Random walks and diffusion",
+        "lab": 18,
+        "question": "Where does one unit of probability go after a step?",
+        "shape": "P is row-stochastic. A nonnegative probability row π has one entry per node and sum one. Advance with πP.",
+        "idea": "Split each non-isolated node’s mass equally among its neighbors. Give an isolate a self-loop for the walk only. Repeated steps propagate mass along available paths.",
+        "work": [
+          "k=2, bridge on. C has neighbors A, B and D",
+          "start with 0.75 at C and 0.25 at I",
+          "after one step A=B=D=I=0.25"
+        ],
+        "read": "The isolated quarter never leaves. The remaining mass divides three ways. Each row of P sums to one even though the isolate’s adjacency row is empty.",
+        "experiment": "Start from C in L18. Remove the bridge and compare the receiving nodes. Switch the starting state to I.",
+        "trap": "Multiplying a column probability by P instead of Pᵀ can lose total mass. This lab consistently uses row probabilities.",
+        "derive": "P1=1 implies (πP)1=π1. With positive degrees P=D⁻¹A on active rows. The explicit rule for a zero degree prevents division by zero.",
+        "python": "np.array([.75,.25]) @ [[1/3,1/3,1/3,0],[0,0,0,1]]",
+        "r": "c(.75,.25) %*% rbind(c(1/3,1/3,1/3,0),c(0,0,0,1))",
+        "refs": [
+          [
+            13,
+            "§6, random walks"
+          ],
+          [
+            1,
+            "§10.3"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "With the bridge removed, how much mass reaches D in one step?",
+            "options": [
+              "0",
+              "0.25",
+              "0.75"
+            ],
+            "answer": 0,
+            "why": "The only connection from the left group to D is gone. The isolate keeps its own mass."
+          },
+          {
+            "q": "Why give I a self-loop in P?",
+            "options": [
+              "To make the graph connected",
+              "To retain its probability mass",
+              "To give I a nearest neighbor elsewhere"
+            ],
+            "answer": 1,
+            "why": "A row of zeros would remove probability at the next multiplication. A self-loop keeps mass at the same node."
+          }
+        ]
+      },
+      {
+        "id": 45,
+        "title": "Graph sensitivity and limits of biological interpretation",
+        "lab": 18,
+        "question": "Does a bridge prove one cell state develops into another?",
+        "shape": "Six simulated active positions, one isolate and an optional undirected bridge. Connectivity is a property of this chosen graph.",
+        "idea": "A graph records proximity under a metric and a construction rule. An edge can shorten many paths. Evidence about time, ancestry or regulation requires information beyond this graph.",
+        "work": [
+          "k=2, bridge off → {A,B,C}, {D,E,F}, {I}",
+          "bridge on → {A,B,C,D,E,F}, {I}",
+          "A reaches F along A–C–D–F in 3 steps"
+        ],
+        "read": "The bridge is an explicit modeling choice between points four units apart. Its presence changes reachability without changing a single input coordinate.",
+        "experiment": "Compare components with both k settings and both bridge choices in L18. Name one stable fact and one conclusion sensitive to the bridge.",
+        "trap": "An undirected connection carries no arrow of time. A random-walk transition is a modeled movement of probability.",
+        "derive": "Pᵗ sums products of step probabilities along paths of length t. A positive entry shows that a path is allowed by the model. Removing the only connecting edge removes every cross-group path.",
+        "python": "np.linalg.matrix_power(np.array([[0,1],[1,0]]),2)",
+        "r": "p <- rbind(c(0,1),c(1,0))\np %*% p",
+        "refs": [
+          [
+            13,
+            "§§2, 6 and 8"
+          ],
+          [
+            1,
+            "§10.3"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How many components remain after adding the bridge?",
+            "options": [
+              "2",
+              "1",
+              "3"
+            ],
+            "answer": 0,
+            "why": "The two active groups merge. I still sits alone, so one component remains separate."
+          },
+          {
+            "q": "Which conclusion is supported?",
+            "options": [
+              "A is the ancestor of F",
+              "Connectivity depends on the bridge rule",
+              "C directly regulates D"
+            ],
+            "answer": 1,
+            "why": "The graph encodes a construction on simulated positions. There is no temporal or intervention evidence to support either biological claim."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": 10,
+    "title": "Audit the result",
+    "outcome": "Defend a prediction or a contrast with reproducible splits, checks and limits.",
+    "lessons": [
+      {
+        "id": 46,
+        "title": "Precision and numerical rank",
+        "lab": 11,
+        "question": "Is a tiny computed singular value a real direction?",
+        "shape": "Use binary64 arithmetic. ε ≈ 2.22×10⁻¹⁶ is the gap above 1. For this rank rule compare each σ with τ=max(n,p)εσ₁.",
+        "idea": "Numerical rank counts singular values above a scale-aware cutoff. A mathematically zero value can receive a tiny positive estimate from floating-point arithmetic.",
+        "work": [
+          "opening σ₁ = 4√2",
+          "τ = 4×ε×4√2 ≈ 5.02×10⁻¹⁵",
+          "a computed σ₃ of 10⁻¹⁶ would be discarded"
+        ],
+        "read": "The cutoff scales with the matrix and the largest singular value. Measurement uncertainty may call for a different, explicitly justified threshold.",
+        "experiment": "In L11 compare the retained approximation rank to the numerical rank of the input. A choice of one component is a modeling decision.",
+        "trap": "A small negative covariance eigenvalue near roundoff can reflect computation. A sizeable negative value calls for checking inputs and symmetry before interpreting a variance.",
+        "derive": "Multiplying the entire matrix by 100 multiplies both σ and τ by 100. Report the rule, scale, precision and residual. A near tie also calls for comparing whole subspaces.",
+        "python": "4*np.finfo(float).eps*np.sqrt(32)",
+        "r": "4*.Machine$double.eps*sqrt(32)",
+        "refs": [
+          [
+            7,
+            "Default rank tolerance"
+          ],
+          [
+            30,
+            "eps"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "Under this rule, which is retained when τ≈5×10⁻¹⁵?",
+            "options": [
+              "10⁻¹⁶",
+              "10⁻¹²",
+              "0"
+            ],
+            "answer": 1,
+            "why": "10⁻¹² exceeds the threshold. Retaining it numerically still says nothing about its scientific importance."
+          },
+          {
+            "q": "Why avoid a single absolute cutoff for all matrices?",
+            "options": [
+              "It forces a negative eigenvalue",
+              "It always doubles rank",
+              "Rescaling changes the singular values"
+            ],
+            "answer": 2,
+            "why": "Changing units can cross a fixed threshold even when relative information is unchanged."
+          }
+        ]
+      },
+      {
+        "id": 47,
+        "title": "Runtime, approximation and memory",
+        "lab": 17,
+        "question": "Will a proposed matrix fit before any factorization starts?",
+        "shape": "100,000 rows × 20,000 columns. Count bytes with 8-byte values, 4-byte column indices and 4-byte row pointers. Use decimal GB.",
+        "idea": "Dense storage pays for every entry. CSR pays for stored entries plus the pointer array. Solvers and temporary copies require extra memory beyond either estimate.",
+        "work": [
+          "dense = 100000×20000×8 = 16000000000 bytes",
+          "1% stored → 20000000 entries",
+          "CSR = 20000000×12 + 100001×4 = 240400004 bytes"
+        ],
+        "read": "One dense matrix alone needs 16 GB. Forming a 20,000 × 20,000 double precision Gram matrix adds 3.2 GB before factorization workspace.",
+        "experiment": "In L17 increase density until the CSR advantage disappears. No large matrix is allocated.",
+        "trap": "Use the actual index width and include explicit zeros. A smaller representation does not guarantee faster multiplication for every shape or implementation.",
+        "derive": "A dense n × p product by a vector visits np entries. CSR can visit stored entries plus row boundaries. A randomized sketch of width ℓ uses repeated thin products and a smaller factorization.",
+        "python": "100000*20000*8, 20000000*12+100001*4",
+        "r": "c(100000*20000*8,20000000*12+100001*4)",
+        "refs": [
+          [
+            12,
+            "CSR arrays"
+          ],
+          [
+            9,
+            "Range finder"
+          ],
+          [
+            1,
+            "§1.5"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How many row pointers are needed?",
+            "options": [
+              "100000",
+              "20001",
+              "100001"
+            ],
+            "answer": 2,
+            "why": "One start per row and one final end offset delimit all row slices."
+          },
+          {
+            "q": "What makes the calculation a lower bound on working memory?",
+            "options": [
+              "Additional arrays, copies and solver workspace",
+              "GB always means 1024 bytes",
+              "CSR stores no row offsets"
+            ],
+            "answer": 0,
+            "why": "The estimate includes the named arrays only. It omits auxiliary storage and object overhead."
+          }
+        ]
+      },
+      {
+        "id": 48,
+        "title": "Low variance and predictive signal",
+        "lab": 19,
+        "question": "Can the best reconstruction miss the entire response?",
+        "shape": "Four invented training rows combine x=±10 with z=±1. Four held-out rows replace 10 by 8. The target is y=z.",
+        "idea": "Unscaled centered PCA orders variation. A supervised evaluation orders predictions by an error criterion. The two objectives can disagree.",
+        "work": [
+          "training column energies 400 and 4",
+          "rank one keeps 400/404 ≈ 99.01%",
+          "mean and rank-one test MSE = 1, rank-two MSE = 0"
+        ],
+        "read": "The high-variance column takes both signs for each response. Its least-squares slope is zero. The second coordinate predicts the target exactly by construction.",
+        "experiment": "Change retained rank in L19. Read the training reconstruction error and the held-out mean squared prediction error separately.",
+        "trap": "A variance threshold cannot certify predictive accuracy. The synthetic counterexample isolates this failure without saying how often it occurs.",
+        "derive": "The centered cross-product xᵀy vanishes, so the least-squares solution on x is zero. Adding z permits coefficient one and zero residual for every constructed row.",
+        "python": "np.dot([10,10,-10,-10],[1,-1,1,-1])",
+        "r": "sum(c(10,10,-10,-10)*c(1,-1,1,-1))",
+        "refs": [
+          [
+            2,
+            "Chs 9–10"
+          ],
+          [
+            14,
+            "Evaluation on unseen data"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "What is the rank-one training reconstruction error in squared units?",
+            "options": [
+              "1",
+              "4",
+              "400"
+            ],
+            "answer": 1,
+            "why": "The omitted z column has four entries of magnitude one. The held-out response MSE has a different denominator."
+          },
+          {
+            "q": "Which metric should guide rank if prediction is the goal?",
+            "options": [
+              "Training variance alone",
+              "Repeated looks at the final test error",
+              "Validation prediction error under the planned split"
+            ],
+            "answer": 2,
+            "why": "Validation can assess the target objective. Reserving a separate test split protects the final comparison."
+          }
+        ]
+      },
+      {
+        "id": 49,
+        "title": "Machine learning capstone",
+        "lab": 19,
+        "question": "Can fewer dimensions classify a new wine as well as all measurements?",
+        "shape": "Wine has 178 rows, 13 inputs and three cultivar labels. Hold out 36 rows. Use five inner folds among the other 142.",
+        "idea": "In each fold learn feature means, sample SDs, PCA axes and class centroids on the fit rows. Compare Euclidean distance to the three centroids. Pool held-out fold predictions to score each rank.",
+        "work": [
+          "one training fit uses μ and s for 13 measurements",
+          "example scaling with μ=13, s=0.8 → (13.4−13)/0.8 = 0.5",
+          "balanced accuracy = (recall₁ + recall₂ + recall₃)/3"
+        ],
+        "read": "The scaling numbers above are illustrative. The capstone uses the saved Wine rows and exposes the actual means and scales. Rank ties go to the smallest candidate.",
+        "experiment": "Open the Wine case. Pick a tentative rank before reading the validation table. Freeze the selection rule, then reveal the fixed test comparison.",
+        "trap": "Keep class, ID and fold out of the input matrix. Changing the rank after viewing test mistakes would spend the test set as another validation set.",
+        "derive": "With orthonormal loadings the squared distance between two projected rows is (x−c)ᵀVₖVₖᵀ(x−c) in standardized coordinates. A sign change leaves the decision unchanged.",
+        "python": "np.mean([1,.8,.9])",
+        "r": "mean(c(1,.8,.9))",
+        "refs": [
+          [
+            15,
+            "Wine metadata"
+          ],
+          [
+            14,
+            "Leakage"
+          ],
+          [
+            16,
+            "Centroids"
+          ],
+          [
+            17,
+            "Mean recall"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "For class recalls 1, 0.8 and 0.9, what is balanced accuracy?",
+            "options": [
+              "0.8",
+              "0.9",
+              "2.7"
+            ],
+            "answer": 1,
+            "why": "Each class receives equal weight. Divide the sum 2.7 by three."
+          },
+          {
+            "q": "When should the final 36 test rows be used?",
+            "options": [
+              "When choosing the best fold mean",
+              "To estimate scaling before splitting",
+              "After the pipeline and rank rule are fixed"
+            ],
+            "answer": 2,
+            "why": "Final scoring follows model selection. Transform test data with the fitted training steps and leave the choices fixed."
+          }
+        ]
+      },
+      {
+        "id": 50,
+        "title": "Bioinformatics capstone",
+        "lab": 20,
+        "question": "What can the paired expression plot support?",
+        "shape": "The original airway count object supplies eight selected runs from four lines. Use the 32-gene extract for descriptive geometry. The synthetic confounded design is a separate example.",
+        "idea": "Reconcile metadata by run. Compare a paired descriptive contrast with a model fit. Keep all-run exploration separate from projecting two unseen runs from N061011.",
+        "work": [
+          "first gene → mean paired difference ≈ −0.4489",
+          "full fit ~ cell + dex → rank 5",
+          "transfer fit → 6 rows set μ and the two retained axes"
+        ],
+        "read": "Plot orientation may change by sign. A fitted feature projector can change if the training lines change. These are distinct from mislabeling a point.",
+        "experiment": "Audit the simulated plot in L20, then use the airway case to inspect an actual pair and its projected scores. Compare within-line differences with the fitted coefficient.",
+        "trap": "One panel, four lines and an exploratory transformation cannot establish clinical response, significance or a general biological program.",
+        "derive": "To compare bases V and W use the distance ‖VVᵀ−WWᵀ‖F for the same retained dimension in a common feature order. Compare projections on the same input scale, and verify centering separately.",
+        "python": "v=np.array([[1.],[0.]])\nnp.linalg.norm(v@v.T-(-v)@(-v).T)",
+        "r": "v <- matrix(c(1,0),2)\nnorm(tcrossprod(v)-tcrossprod(-v),'F')",
+        "refs": [
+          [
+            18,
+            "airway"
+          ],
+          [
+            19,
+            "Selection"
+          ],
+          [
+            20,
+            "Experiment"
+          ],
+          [
+            21,
+            "Accession"
+          ],
+          [
+            22,
+            "Paired design"
+          ]
+        ],
+        "checks": [
+          {
+            "q": "How many independent line baselines and shared treatment terms enter the paired design?",
+            "options": [
+              "Eight independent baselines",
+              "One baseline and four batch effects",
+              "Four baselines and one shared treatment term"
+            ],
+            "answer": 2,
+            "why": "An intercept plus three indicators encode four line baselines. One additional coefficient describes the common within-line shift."
+          },
+          {
+            "q": "Which observation should trigger a label audit first?",
+            "options": [
+              "A point has a run ID inconsistent with its metadata",
+              "All scores and loadings mirror together",
+              "A variance share is less than one"
+            ],
+            "answer": 0,
+            "why": "A key mismatch is a data-integrity problem. A paired sign flip is equivalent and a partial variance share is expected."
+          }
+        ]
+      }
+    ]
+  }
+]

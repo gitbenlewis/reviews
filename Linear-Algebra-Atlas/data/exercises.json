@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Rebuild the weighted score",
+    "task": "Join labels.csv to teaching.csv by id. Multiply rows in A, B, C order by (1, −1, 2)ᵀ and sum the scores whose condition is 1.",
+    "result": "S1 and S4 score 14 and 2. The two condition-1 rows sum to 8. Shuffle the file again and confirm a stable result.",
+    "q": "Why could a positional join still look reasonable?",
+    "why": "A permutation preserves sample counts and the label frequencies. Verify correspondence by key."
+  },
+  {
+    "id": 2,
+    "title": "Reverse the neighbor",
+    "task": "Use Q, U and V in vectors.csv. Compare Euclidean distances before and after multiplying the first coordinate of every row by 3.",
+    "result": "U is one unit away and V two. After scaling, U is three units away and V stays two units away.",
+    "q": "Would a common shift alone do this?",
+    "why": "No. The common shift cancels in each difference, although it may change an uncentered cosine."
+  },
+  {
+    "id": 3,
+    "title": "Recover coordinates",
+    "task": "Solve Bc=(4,3)ᵀ with columns (2,1)ᵀ and (0,1)ᵀ. Test rank again with (4,2)ᵀ in place of column two.",
+    "result": "Coordinates are (2,1) and signed area is 2. The altered basis has rank one and misses the target.",
+    "q": "Why avoid solving the second case with an inverse?",
+    "why": "It has no inverse. All outputs lie on the line y=x/2."
+  },
+  {
+    "id": 4,
+    "title": "Inspect the residual",
+    "task": "In fit.csv form [x, x+δz], use QR at δ=10⁻³ and 10⁻⁷, and compare e=y−Aβ, Aᵀe and the fitted vectors.",
+    "result": "The second slope changes from about 1,000 to 10,000,000. Both residual norms are about one. Fitted values agree within a conditioning-aware tolerance.",
+    "q": "Why compare fitted values as well as coefficients?",
+    "why": "Near dependence amplifies coefficient sensitivity while large opposite terms may cancel in a prediction."
+  },
+  {
+    "id": 5,
+    "title": "Two routes to PCA",
+    "task": "Center A–C. Diagonalize XcᵀXc/3 and separately compute an SVD. Compare the leading projectors and the magnitude of the first score.",
+    "result": "The leading covariance eigenvalue is 32/3, the singular value is 4√2, the share is 8/9 and the score magnitude is 2√2.",
+    "q": "What should you compare for a tied block?",
+    "why": "Compare the projector for the full block. A single vector or a line chosen inside a tie need not agree."
+  },
+  {
+    "id": 6,
+    "title": "Approximate a rank-one fit",
+    "task": "Use the centered table. Compare exact ranks two and one with a single random probe. Start at seed 17, update s=48271s mod 2147483647 and use 2s/2147483647−1 for each entry.",
+    "result": "Squared errors are approximately 0, 4 and 6.471144. The probe has no oversampling or extra passes. Project onto the normalized sampled column direction.",
+    "q": "Does the seeded result guarantee the error of the next sketch?",
+    "why": "No. It reproduces one probe. Use a separate error check when the matrix or sketch changes."
+  },
+  {
+    "id": 7,
+    "title": "Differentiate and attend",
+    "task": "For x=(1,−2), W=[[0.1,0.2],[−0.2,0.1]], v=(1,−0.5)ᵀ, target 0.3 and tanh hidden units, check half squared loss with step 10⁻⁵. Then use query (1,0) and the three token rows in vectors.csv.",
+    "result": "The first derivative is about 0.127497. The maximum difference should be below 10⁻⁸. The separate attention calculation gives about 4.802224.",
+    "q": "Does agreement prove the entire model correct?",
+    "why": "It checks a local derivative at chosen values. It does not test generalization or the scientific meaning of a weight."
+  },
+  {
+    "id": 8,
+    "title": "Transfer a paired representation",
+    "task": "Match airway counts and samples. Fit ~ cell + dex on log₂(1+CPM), then fit a separate centered PCA excluding N061011. Project both held-out runs onto two training axes.",
+    "result": "Rank is five. Paired and fitted contrasts agree. The last held-out point has radius about 1.587932. A radius allows either sign convention.",
+    "q": "Why not re-center the held-out pair?",
+    "why": "The new mean would define a different origin. A projection onto an existing map must preserve the training origin."
+  },
+  {
+    "id": 9,
+    "title": "Multiply and diffuse",
+    "task": "Compare dense and sparse centered products with probe (1,2,−1)ᵀ. Build the k=2 union graph with C–D. Place 0.75 on C and 0.25 on I and propagate one step.",
+    "result": "The centered product is (2,1,−3)ᵀ. The Laplacian rows sum to zero. D and I each receive 0.25 and the walk retains total mass one.",
+    "q": "How would an all-zero transition row for I fail?",
+    "why": "The quarter assigned to I would disappear. The self-loop preserves this mass."
+  },
+  {
+    "id": 10,
+    "title": "Write the two audits",
+    "task": "Rebuild Wine from its saved stratified folds. Refit airway on the designated lines. State a baseline, a numerical diagnostic and a misleading claim for each study.",
+    "result": "Use the fixed test comparison and the four paired differences in the two case files. Report the split, metric, feature panel, transformation and limitation alongside each result.",
+    "q": "Which two tempting conclusions should the audit reject?",
+    "why": "A tied Wine score gives no evidence of superiority. A paired panel difference does not establish an individual clinical effect. See the worked audits after making your own judgment."
+  }
+]
