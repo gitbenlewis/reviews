@@ -1078,7 +1078,7 @@
       "year": "2026",
       "kind": "Circulating tumor DNA analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41571046/",
-      "locator": "Abstract, 28 treated participants and the subgroup of 16 without prior FGFR inhibition."
+      "locator": "Abstract, 28 treated participants and the subgroup of 16 without prior FGFR inhibition. A subsequent erratum is indexed as PMID 43212148. This account follows the indexed abstract."
     },
     {
       "id": "p41632446",
@@ -1151,6 +1151,87 @@
       "kind": "Experimental structure",
       "url": "https://www.rcsb.org/structure/2E9W",
       "locator": "Human KIT A/B and ligand C/D. mmCIF assembly 1, identity operation, atom_site, struct_ref_seq and struct_ref_seq_dif. Ligand alignment to UniProt P21583. Selected coordinates from wwPDB, CC0 1.0."
+    },
+    {
+      "id": "p29174542",
+      "author": "Vasta JD et al.",
+      "year": "2017",
+      "title": "Quantitative, Wide-Spectrum Kinase Profiling in Live Cells for Assessing the Effect of Cellular ATP on Target Engagement",
+      "kind": "Cellular target engagement",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29174542/",
+      "locator": "Abstract and live-cell profiling figures, intracellular ATP and occupancy versus biochemical binding."
+    },
+    {
+      "id": "p36040645",
+      "author": "Ren T et al.",
+      "year": "2022",
+      "title": "Pharmacodynamic model of slow reversible binding and its applications in pharmacokinetic/pharmacodynamic modeling: review and tutorial",
+      "kind": "Binding model",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36040645/",
+      "locator": "Reversible binding and dissociation equations, association rate, dissociation rate and occupancy."
+    },
+    {
+      "id": "p31030171",
+      "author": "Daryaee F et al.",
+      "year": "2019",
+      "title": "Pharmacokinetic-pharmacodynamic models that incorporate drug-target binding kinetics",
+      "kind": "Pharmacology review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31030171/",
+      "locator": "Binding kinetics, free concentration over time and assumptions for interpreting target occupancy."
+    },
+    {
+      "id": "p31266753",
+      "author": "Zhang D et al.",
+      "year": "2019",
+      "title": "Drug Concentration Asymmetry in Tissues and Plasma for Small Molecule-Related Therapeutic Modalities",
+      "kind": "Pharmacokinetics review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31266753/",
+      "locator": "Abstract, unbound tissue-to-plasma partition and mechanisms of concentration asymmetry."
+    },
+    {
+      "id": "p31006308",
+      "author": "Varrone A et al.",
+      "year": "2019",
+      "title": "A PET study in healthy subjects of brain exposure of 11C-labelled osimertinib - A drug intended for treatment of brain metastases in non-small cell lung cancer",
+      "kind": "Human tracer study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31006308/",
+      "locator": "Abstract, healthy participants, carbon-11 osimertinib imaging and the analysis of brain distribution."
+    },
+    {
+      "id": "p43233924",
+      "author": "Abelman RO et al.",
+      "year": "2026",
+      "title": "Sequencing ADC after ADC (A3) in metastatic breast cancer: a multi-institutional experience",
+      "kind": "Retrospective multicenter study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43233924/",
+      "locator": "Online 23 December 2026. Abstract, selection for receipt of at least two conjugates and limits of comparing sequences."
+    },
+    {
+      "id": "p21146124",
+      "author": "Robinson ES et al.",
+      "year": "2010",
+      "title": "Hypertension induced by vascular endothelial growth factor signaling pathway inhibition: mechanisms and potential use as a biomarker",
+      "kind": "Mechanism review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21146124/",
+      "locator": "Abstract, vascular effects of VEGF pathway inhibition and hypertension as a candidate pharmacodynamic readout."
+    },
+    {
+      "id": "p20956731",
+      "author": "Robinson ES et al.",
+      "year": "2010",
+      "title": "Suppression of the nitric oxide pathway in metastatic renal cell carcinoma patients receiving vascular endothelial growth factor-signaling inhibitors",
+      "kind": "Observational biomarker study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20956731/",
+      "locator": "Abstract, comparison of nitric oxide pathway biomarkers during VEGF pathway inhibition."
+    },
+    {
+      "id": "p33048459",
+      "author": "Goldstein MJ et al.",
+      "year": "2020",
+      "title": "Optimizing the Therapeutic Window of Targeted Drugs in Oncology: Potency-Guided First-in-Human Studies",
+      "kind": "Clinical pharmacology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33048459/",
+      "locator": "Abstract, potency, exposure and tolerability in early oncology trials. A proposed design approach."
     }
   ],
   "chapters": [
@@ -1571,6 +1652,289 @@
           "refs": [
             "c-fda-bezuclastinib",
             "p42929693"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "title": "What does potency mean?",
+      "question": "Why might an inhibitor bind tightly in a purified system yet have little effect on a cell?",
+      "takeaway": "Record the molecule, system, time, substrate and measured endpoint with every number. Equal units do not make two measurements interchangeable.",
+      "sections": [
+        {
+          "title": "Start at equilibrium",
+          "text": "Imagine one reversible binding site for an inhibitor. At equilibrium half the sites are occupied when the free concentration equals the dissociation constant Kd. In this simple model the occupied fraction is free concentration divided by the sum of free concentration and Kd. A smaller Kd means tighter binding under the same conditions. Living cells add competitors, transport and changing target abundance.",
+          "refs": [
+            "t-binding-manual",
+            "p36040645",
+            "p29174542"
+          ]
+        },
+        {
+          "title": "Name the half-maximum",
+          "text": "Ki is an inhibition constant defined by a kinetic model. For simple competitive inhibition it describes binding to free enzyme. IC50 is the concentration giving half-inhibition in a specified assay. EC50 locates the midpoint of a concentration–response curve between its baseline and maximum. Two agents can reach their midpoints at the same concentration and have different maximal effects. Inspect the top, bottom and timing of each curve.",
+          "refs": [
+            "t-enzyme-manual",
+            "t-binding-manual",
+            "p33048459"
+          ]
+        },
+        {
+          "title": "Let ATP compete",
+          "text": "For a reversible competitive inhibitor in a simple Michaelis–Menten system, IC50 is approximately Ki × (1 + [ATP]/Km) under the usual initial-rate and negligible-depletion assumptions. A higher ATP concentration or a smaller ATP Km can shift the apparent potency. Applying this equation to a cell viability curve or to an irreversible inhibitor would change the question.",
+          "refs": [
+            "t-enzyme-manual",
+            "p18227510",
+            "p29174542"
+          ]
+        },
+        {
+          "title": "Pair quantities from one experiment",
+          "text": "Gefitinib bound purified EGFR L858R and L858R/T790M with Kd values of 2.4 and 10.9 nM, respectively. The apparent ATP Km fell from 148 to 8.4 µM. ATP can therefore compete more effectively in the double mutant. Keep the nanomolar binding measurement and the micromolar substrate measurement in separate columns. Neither alone predicts clinical response.",
+          "refs": [
+            "p18227510"
+          ]
+        },
+        {
+          "title": "Change the cellular context",
+          "text": "In a three-day MOLM-13 viability assay, the quizartinib growth IC50 was 1.6 nM without added FLT3 ligand and 5.6 nM with added ligand. The ratio of point estimates is 3.5. A changed growth endpoint can reflect how the cell uses its receptors. Selectivity panels also depend on which kinases, concentrations and readouts were included. Repeat the comparison in cells before assuming a biochemical profile holds there.",
+          "refs": [
+            "p31692922",
+            "p32241871",
+            "p39248702",
+            "p29174542"
+          ]
+        },
+        {
+          "title": "Hold affinity constant and wash out",
+          "text": "In a single reversible step, Kd equals the dissociation rate divided by the association rate. Slow both rates tenfold and Kd stays fixed. After complete washout with no rebinding, residence time is the reciprocal of the dissociation rate. The time to lose half the bound molecules is shorter, at ln(2) times that residence time. This model assumes equilibrium before washout and ignores new receptor synthesis.",
+          "refs": [
+            "p36040645",
+            "p31030171"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "A free concentration of 10 nM equals Kd at a single reversible site. What is the equilibrium occupancy in this model?",
+          "choices": [
+            "Ten percent",
+            "Fifty percent",
+            "All sites"
+          ],
+          "correct": 1,
+          "explanation": "The fraction is 10 divided by 10 + 10. This result requires equilibrium and the free concentration.",
+          "refs": [
+            "t-binding-manual",
+            "p36040645"
+          ]
+        },
+        {
+          "question": "Which conclusion follows from the two MOLM-13 growth IC50 estimates?",
+          "choices": [
+            "The drug dissociated 3.5 times faster.",
+            "Each patient requires 3.5 times the exposure.",
+            "The midpoint of the measured growth response shifted under added ligand."
+          ],
+          "correct": 2,
+          "explanation": "The endpoint is a three-day cellular response. No dissociation rate or individual treatment exposure was measured.",
+          "refs": [
+            "p31692922"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "title": "Where does an intervention act?",
+      "question": "A receptor has lost its extracellular epitope but retains its kinase. Which mechanisms can still be proposed?",
+      "takeaway": "Track the physical contact, the machinery the intervention needs and the endpoint that would verify its action. A retained site establishes a possibility.",
+      "sections": [
+        {
+          "title": "Enter the ATP cleft",
+          "text": "Reversible competitors can favor different kinase arrangements. Compare erlotinib-bound EGFR with lapatinib-bound EGFR. Look at the αC helix as well as the activation segment. Type I binding generally accommodates a DFG-in kinase, while a type II inhibitor such as quizartinib can extend into a pocket exposed by DFG-out. Several inactive arrangements exist. One label cannot specify every contact.",
+          "refs": [
+            "p12196540",
+            "p15374980",
+            "p25837374",
+            "pdb1M17",
+            "pdb1XKK",
+            "pdb4XUF"
+          ]
+        },
+        {
+          "title": "Change the chemistry or location",
+          "text": "Osimertinib first recognizes EGFR and can then form a covalent bond at Cys797. Both recognition and reaction matter. An allosteric inhibitor uses a distinct pocket. In 5D41, EAI001 and a nucleotide analogue are visible together. Functional experiments with the related EAI045 concern another molecule. Preserve compound identity when connecting a structural image to an assay.",
+          "refs": [
+            "p24893891",
+            "p32672461",
+            "pdb6JXT",
+            "p27251290",
+            "pdb5D41"
+          ]
+        },
+        {
+          "title": "Separate broad targeting from variant coverage",
+          "text": "Sunitinib can act on several receptor kinases. Within KIT, susceptibility depends on the initiating change and the later resistance allele. A kinase panel addresses breadth across targets. A panel of KIT variants addresses coverage within a target. A response to a multikinase agent alone cannot identify which cell type or receptor contributed most.",
+          "refs": [
+            "p19164557",
+            "p30792533",
+            "p22988103",
+            "pdb3G0E"
+          ]
+        },
+        {
+          "title": "Block the receptor or capture its ligand",
+          "text": "Cetuximab recognizes an external EGFR surface. Removing the relevant epitope prevents that contact in a schematic even when an intracellular ATP pocket remains. Aflibercept instead uses receptor-derived domains to capture extracellular ligands. Its direct binding partner can be soluble VEGF. Tracking ligand availability and tracking a receptor pocket require different experiments.",
+          "refs": [
+            "p15837620",
+            "pdb1YY9",
+            "p22270724",
+            "p12177445",
+            "p22302382"
+          ]
+        },
+        {
+          "title": "Count arms, epitopes and cells",
+          "text": "A bispecific antibody can recognize two antigens. Amivantamab engages EGFR and MET. A biparatopic antibody can recognize two distinct sites on one target. Surface downregulation and immune-cell-mediated removal can contribute alongside interference with receptor signaling. A purified kinase assay omits those cell-surface and immune functions.",
+          "refs": [
+            "p32747419",
+            "p27216193",
+            "p36914633",
+            "p35135829"
+          ]
+        },
+        {
+          "title": "Deliver a payload",
+          "text": "An antibody–drug conjugate joins a targeting antibody, a linker and a cytotoxic payload. For trastuzumab deruxtecan, examine access to HER2, internalization, release and sensitivity to the topoisomerase I payload. A released compound can also reach neighboring cells. A recent retrospective series included people who received at least two conjugates. Its selected population cannot establish which sequence is best for everyone starting a first agent.",
+          "refs": [
+            "p27166974",
+            "p37488289",
+            "p43063936",
+            "p39745368",
+            "p43233924"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "A hypothetical EGFR lacks its entire ectodomain. Which interaction is directly lost?",
+          "choices": [
+            "Cetuximab binding to the receptor surface",
+            "Every possible interaction with the kinase",
+            "Aflibercept binding to soluble VEGF"
+          ],
+          "correct": 0,
+          "explanation": "The cetuximab footprint lies in the removed region. The retained kinase still needs a binding and activity test.",
+          "refs": [
+            "p15837620",
+            "pdb1YY9",
+            "p12177445"
+          ]
+        },
+        {
+          "question": "A tumor retains antigen after progression on a conjugate. Which question remains open?",
+          "choices": [
+            "Did the stain prove that the payload reached every cell?",
+            "Did uptake, processing or payload susceptibility change?",
+            "Does antigen retention guarantee that retreatment will work?"
+          ],
+          "correct": 1,
+          "explanation": "An antigen measurement cannot verify the later steps in payload delivery and action.",
+          "refs": [
+            "p37488289",
+            "p39745368",
+            "p43063936"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "title": "From exposure to effect",
+      "question": "Two samples contain the same total concentration of a kinase inhibitor. How different could the responses be?",
+      "takeaway": "Separate pharmacokinetics, the course of drug concentration, from pharmacodynamics, the course of its effects. Measure each in the relevant cells and tissue.",
+      "sections": [
+        {
+          "title": "Reconstruct the concentration curve",
+          "text": "Absorption determines how much drug reaches the circulation and how quickly. Distribution, metabolism and elimination then shape the curve. A peak, the area under that curve and the time above a specified level summarize different features. A single plasma value can come from the rising or falling part of the profile. Specify the compound and time relative to administration.",
+          "refs": [
+            "p31030171",
+            "p31266753",
+            "p33048459"
+          ]
+        },
+        {
+          "title": "Move from total to free",
+          "text": "If a sample contains 100 nM total drug and 10% is unbound, the free concentration is 10 nM. At 2% unbound it is 2 nM. These are synthetic examples. For a small molecule the unbound concentration near the target is often the useful starting point. Membrane transport, binding, metabolism and incomplete equilibration can separate tissue exposure from free plasma concentration.",
+          "refs": [
+            "p31266753"
+          ]
+        },
+        {
+          "title": "Ask what the brain scan sees",
+          "text": "Eight healthy men underwent positron emission tomography with carbon-11-labeled osimertinib. The mean ratio of brain to blood tracer area under the curve over 90 minutes was 3.8, with a range of 3.3–4.1. The scan supports brain entry of tracer in that setting. It cannot quantify free drug in a metastasis, the fraction of mutant EGFR occupied or a clinical benefit.",
+          "refs": [
+            "p31006308",
+            "p31266753"
+          ]
+        },
+        {
+          "title": "Observe the target directly",
+          "text": "A live-cell competition assay can follow displacement of a labeled tracer from a kinase. Intracellular ATP can change the apparent engagement of different targets. Next ask whether a substrate loses phosphorylation. Finally measure a cell behavior. A parallel route can restore ERK or AKT even while a receptor remains inhibited.",
+          "refs": [
+            "p29174542",
+            "p17463250",
+            "p22763448"
+          ]
+        },
+        {
+          "title": "Explain a lag",
+          "text": "A reversible inhibitor can remain bound after free concentration falls. A covalent inhibitor may leave modified protein behind until it is replaced. Signal turnover and feedback can delay a biomarker, and a cellular effect may follow later still. Rising and falling exposure can therefore give different responses at the same concentration. The shape of a curve alone does not identify the cause.",
+          "refs": [
+            "p31030171",
+            "p36040645",
+            "p24893891",
+            "p12234920"
+          ]
+        },
+        {
+          "title": "Place toxicity on a separate curve",
+          "text": "The therapeutic window depends on the exposures associated with benefit and with unacceptable harm. On-target toxicity can arise when a normal tissue needs the inhibited pathway. Elevated blood pressure with VEGF pathway inhibition illustrates the vascular concern. Lower urinary cyclic GMP in a cross-sectional study is consistent with reduced nitric oxide signaling. Inhibition of other targets is a separate possibility for a multikinase drug. A blood pressure change is insufficient evidence of tumor benefit.",
+          "refs": [
+            "p21146124",
+            "p20956731",
+            "p33048459",
+            "p32241871"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "At the same total concentration of 100 nM, which sample has more free drug?",
+          "choices": [
+            "Both are necessarily equal.",
+            "The sample with 2% unbound",
+            "The sample with 10% unbound"
+          ],
+          "correct": 2,
+          "explanation": "Ten percent yields 10 nM and two percent yields 2 nM. Tissue exposure is still unknown.",
+          "refs": [
+            "p31266753"
+          ]
+        },
+        {
+          "question": "What did the carbon-11 osimertinib scan directly support?",
+          "choices": [
+            "Brain distribution of tracer in healthy volunteers",
+            "Sustained occupancy of EGFR in every brain metastasis",
+            "An improvement in overall survival"
+          ],
+          "correct": 0,
+          "explanation": "A tracer distribution study in healthy participants and a clinical outcome study in people with cancer answer separate questions.",
+          "refs": [
+            "p31006308"
           ]
         }
       ]
@@ -3490,6 +3854,113 @@
       "refs": [
         "p32034073",
         "p35690785"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "t-measure-egfr-kd-single",
+      "gene": "EGFR",
+      "drugId": "t-drug-gefitinib",
+      "system": "EGFR L858R",
+      "metric": "Gefitinib Kd",
+      "value": 2.4,
+      "unit": "nM",
+      "conditions": "Purified kinase, equilibrium binding. Reported uncertainty ±0.1 nM.",
+      "interpretation": "Low Kd indicates tight binding in this preparation.",
+      "limitation": "ATP competition and intracellular free concentration need separate evidence.",
+      "refs": [
+        "p18227510"
+      ]
+    },
+    {
+      "id": "t-measure-egfr-kd-double",
+      "gene": "EGFR",
+      "drugId": "t-drug-gefitinib",
+      "system": "EGFR L858R/T790M",
+      "metric": "Gefitinib Kd",
+      "value": 10.9,
+      "unit": "nM",
+      "conditions": "Purified kinase, matched binding assay. Reported uncertainty ±0.6 nM.",
+      "interpretation": "The double mutant still binds the inhibitor despite resistance.",
+      "limitation": "Binding alone does not measure pathway inhibition in a tumor.",
+      "refs": [
+        "p18227510"
+      ]
+    },
+    {
+      "id": "t-measure-egfr-km-single",
+      "gene": "EGFR",
+      "drugId": "t-drug-gefitinib",
+      "system": "EGFR L858R",
+      "metric": "ATP Km",
+      "value": 148,
+      "unit": "µM",
+      "conditions": "ATP as substrate. Reported uncertainty ±4 µM.",
+      "interpretation": "This is a substrate parameter in the gefitinib resistance analysis.",
+      "limitation": "An apparent Michaelis constant is not an inhibitor dissociation constant.",
+      "refs": [
+        "p18227510"
+      ]
+    },
+    {
+      "id": "t-measure-egfr-km-double",
+      "gene": "EGFR",
+      "drugId": "t-drug-gefitinib",
+      "system": "EGFR L858R/T790M",
+      "metric": "ATP Km",
+      "value": 8.4,
+      "unit": "µM",
+      "conditions": "ATP as substrate. Reported uncertainty ±0.3 µM.",
+      "interpretation": "The lower ATP Km helps explain competition in the double mutant.",
+      "limitation": "This result alone cannot quantify inhibition at an unknown intracellular exposure.",
+      "refs": [
+        "p18227510"
+      ]
+    },
+    {
+      "id": "t-measure-flt3-no-ligand",
+      "gene": "FLT3",
+      "drugId": "t-drug-quizartinib",
+      "system": "MOLM-13 cells",
+      "metric": "Growth IC50",
+      "value": 1.6,
+      "unit": "nM",
+      "conditions": "Three-day viability assay without added FLT3 ligand. 95% CI 1.2–2.0 nM.",
+      "interpretation": "Half-maximal growth inhibition was measured in this cell line.",
+      "limitation": "A cell growth endpoint is distinct from kinase binding.",
+      "refs": [
+        "p31692922"
+      ]
+    },
+    {
+      "id": "t-measure-flt3-plus-ligand",
+      "gene": "FLT3",
+      "drugId": "t-drug-quizartinib",
+      "system": "MOLM-13 cells",
+      "metric": "Growth IC50",
+      "value": 5.6,
+      "unit": "nM",
+      "conditions": "Three-day viability assay with 25 ng/mL FLT3 ligand. 95% CI 3.8–8.1 nM.",
+      "interpretation": "Growth inhibition shifted with the extracellular context.",
+      "limitation": "This cell line contains both mutant and reference FLT3. The change cannot be assigned to a new binding constant.",
+      "refs": [
+        "p31692922"
+      ]
+    },
+    {
+      "id": "t-measure-osim-brain",
+      "gene": "EGFR",
+      "drugId": "t-drug-osimertinib",
+      "system": "Eight healthy men",
+      "metric": "Brain to blood tracer AUC ratio",
+      "value": 3.8,
+      "unit": "ratio",
+      "conditions": "Carbon-11 osimertinib PET over 0–90 minutes, mean with range 3.3–4.1.",
+      "interpretation": "Tracer signal reached the brain in volunteers with an intact blood–brain barrier.",
+      "limitation": "The ratio is neither unbound drug at the tumor nor an EGFR occupancy measurement.",
+      "refs": [
+        "p31006308"
       ]
     }
   ]

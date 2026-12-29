@@ -49,14 +49,14 @@ function renderKIT(view,cite,state) {
   const link = (route,label) => '<a class="arrow" href="#'+route+'">'+label+'</a>';
   const examples = [
     ['S0033','Which groups differed on imatinib?',
-      'Investigators randomized the imatinib dose and measured tumor genotype in 428 participants. Median time to progression was 24.7 months for 283 people with KIT exon 11 changes and 16.7 months for 32 with exon 9 changes.',
-      'Genotype was observed. The comparison cannot isolate the benefit of imatinib over no treatment.'],
+      'Dose was randomized. The main analysis included 397 of the 428 genotyped participants. Compare time to progression by observed genotype.',
+      'This comparison cannot isolate the benefit of imatinib over no treatment.'],
     ['PEAK','What did the added drug change?',
-      'After imatinib, the trial randomly assigned 204 participants to bezuclastinib with sunitinib and 209 to sunitinib alone. Median progression-free survival was 16.5 versus 9.2 months. The hazard ratio was 0.50 (95% confidence interval 0.39–0.65).',
-      'KIT exon 9 status helped balance the groups. The trial compared regimens. Overall survival was immature at this analysis.'],
+      'After imatinib, investigators compared progression-free survival on bezuclastinib plus sunitinib with sunitinib alone.',
+      'KIT exon 9 status helped balance the groups. Overall survival was immature at this analysis.'],
     ['PIONEER','Did patients report symptom relief?',
-      'At week 24, the mean symptom score had fallen by 15.6 points with avapritinib (141 participants) and 9.2 with placebo (71 participants). Both arms received supportive care. Lower scores meant less severe symptoms.',
-      'The primary outcome was symptom change. KIT D816V allele burden and serum tryptase were separate laboratory outcomes.']
+      'At week 24, compare symptom scores on avapritinib and placebo, each with supportive care. Lower scores mean less severe symptoms.',
+      'These are the published changes. The US label reports a separate analysis. Serum tryptase and symptom relief measure different outcomes.']
   ];
   view.innerHTML=`<div class="subnav"><nav aria-label="Starting points"><a href="#home">Home</a><a href="#chapters">Chapters</a><span aria-current="page">KIT example</span></nav>
     <div>Read <a href="#chapter/2">Ch. 2</a><a href="#chapter/12">Ch. 12</a><a href="#chapter/19">Ch. 19</a></div></div>
@@ -78,13 +78,14 @@ function renderKIT(view,cite,state) {
       <div class="kicker">Clinical evidence</div><h2 id="kit-studies">One receptor, three study questions</h2>
       <p>Check the disease, the treatment comparison and the outcome in each study. The outcome units differ across these examples.</p>
       <div class="kit-studies">${kitTrials.map((trial,i)=>{
-        const [name,title,observation,limit]=examples[i];
+        const [name,title,context,limit]=examples[i];
+        const observation=[context,trial.estimate,trial.uncertainty].join(' ');
         return `<article><div class="kit-study">${name}</div><strong>${trial.disease}</strong>
           <h3>${title}</h3><p>${observation} ${cite(trial.refs)}</p>
           <p class="kit-interpret">${limit}</p>
           ${link('trials/'+trial.id,'Inspect '+name)}</article>`;
       }).join('')}</div>
-      <div class="kit-more">${link('chapter/19','Read KIT and PDGFRA in two diseases')}${link('resistance/t-res-kit-pair','Compare inhibitor coverage')}${link('authorizations/c-action-bezuclastinib','Check the 2026 US action')}</div>
+      <div class="kit-more">${link('lab/D4','Match a claim to a study')}${link('chapter/19','Read KIT and PDGFRA in two diseases')}${link('resistance/t-res-kit-pair','Compare inhibitor coverage')}${link('authorizations/c-action-bezuclastinib','Check the 2026 US action')}</div>
     </section>`;
 
   const buttons=view.querySelectorAll('[data-kit-mode]');

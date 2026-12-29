@@ -1,6 +1,6 @@
 # RTK Atlas methods and validation
 
-**RTK Atlas · 22 December 2026**
+**Original review through 22 December 2026 · Focused update on 29 December 2026**
 
 [Start with KIT](index.html#kit) · [Read the review](index.html) · [Check a reference](REFERENCES.md) · [Reproduce the build](README.md#rebuild-and-check)
 
@@ -8,16 +8,33 @@
 
 This narrative review follows selected receptor tyrosine kinases (RTKs) from normal physiology through altered signaling, measurements, drug binding and clinical studies. The 20-family directory gives readers a broad protein reference. The experimental examples, tumor cohorts, indications and US actions focus on comparisons that teach a specific distinction. The review has no systematic search protocol, pooled efficacy estimate or claim of complete trial coverage. It cannot determine an individual diagnosis or treatment.
 
-We used evidence publicly available through 22 December 2026. Database release, study import, trial cutoff, first online publication, journal issue and regulatory action dates can differ. A source year can identify an online report or a database snapshot. Use the [clinical analysis cutoff](output/data/trials.csv) and the [dated US action](output/data/authorizations.csv) for their respective questions. Regulatory records describe selected historical decisions. Check the current indication and prescribing information before clinical use.
+The original review used evidence available through 22 December 2026. The focused update added selected primary sources, checked corrections and compared reports with registry and regulatory records. Database release, study import, trial cutoff, first online publication, journal issue and regulatory action dates can differ. A source year can identify an online report or a database snapshot. Use the [clinical analysis cutoff](output/data/trials.csv) and the [dated US action](output/data/authorizations.csv) for their respective questions. Regulatory records describe selected historical decisions. Check the current indication and prescribing information before clinical use.
 
 | Material | Included in this edition | What the reader can verify |
 | --- | --- | --- |
-| [Chapters](index.html#chapters) | 20 chapters, 131 sections, 40 questions | Each section and explanation links to sources. |
+| [Chapters](index.html#chapters) | 36 chapters, 228 sections, 72 questions | Each section and explanation links to sources. |
+| [Four paths](index.html#paths) | 16 [investigations](output/data/investigations.csv), four per path | Each investigation links to one of chapters 21–36, an example, an interpretation and its limits. |
 | [Proteins](index.html#receptors) | 58 proteins, 20 historical families, 965 features | Sequence, accession, version, position and available evidence codes. |
-| [Mechanisms](index.html#pathways) | 30 signaling routes, 37 experiments, 30 alterations | The stimulus, model, comparison, result and limits of the inference. |
-| [Measurements](index.html#assays) | 10 assay examples, eight tumor studies, 928 specimen partitions | Which specimens qualified and which events could be measured together. |
+| [Mechanisms](index.html#pathways) | 36 signaling routes, 43 experiments, 30 alterations | The stimulus, model, comparison, result and limits of the inference. |
+| [Measurements](index.html#assays) | 13 assay examples, eight tumor studies, 928 specimen partitions | Which specimens qualified and which events could be measured together. |
+| [Tissue contexts](output/data/tissues.csv) | 24 records across 20 families | Which cell sends a signal, which receives it and what the study measured or left open. |
+| [Pharmacology](output/data/measurements.csv) | Seven experimental measurements | System, units, conditions and interpretive limits for each value. |
 | [Interventions](index.html#drugs) | 38 profiles, 27 drawings, 20 structures, 19 resistance examples | The molecular target, experimental construct, binding geometry and selection context. |
 | [Clinical evidence](index.html#trials) | 49 analyses across 42 registry identifiers, 10 cases, 27 US action records | Population, endpoint, comparator, uncertainty and how multiple reports relate to one another. |
+
+## How we selected the update
+
+On 29 December we searched [Europe PMC](https://europepmc.org/) once per family for recent MED records. For `TERMS` we joined the quoted gene symbols from the [receptor directory](output/data/receptors.csv) with `OR`. We added HER2 and HER3 for ERBB, c-KIT and CD117 for PDGFR, VEGFR2 and VEGFR1 for VEGFR, TRKA for TRK, c-Met for MET and ephrin for Eph.
+
+```text
+SRC:MED AND FIRST_PDATE:[2026-12-23 TO 2026-12-29]
+AND TITLE_ABS:(TERMS)
+AND TITLE_ABS:(kinase OR receptor OR resistance OR signaling OR inhibitor OR mutation OR fusion)
+```
+
+The 20 queries returned 74 distinct PubMed identifiers. We screened titles and selected records that illustrated a mechanism, an assay limitation or a clinical comparison in the new chapters. We set aside ambiguous symbol matches, isolated cases and topics outside those questions. Five examples came from this search. They cover [VEGFR2 recycling](https://pubmed.ncbi.nlm.nih.gov/43237630/), [B cells in the tumor microenvironment](https://pubmed.ncbi.nlm.nih.gov/43231584/), [RNA testing in a selected sarcoma series](https://pubmed.ncbi.nlm.nih.gov/43243094/), [retrospective treatment sequences](https://pubmed.ncbi.nlm.nih.gov/43233924/) and a [review of KIT inhibition in mastocytosis](https://pubmed.ncbi.nlm.nih.gov/43007045/). Publication dates and indexing can change after a search.
+
+We also looked up earlier studies by topic, identifier and structure accession without a lower date limit. The update adds linked experiments and pathways for DDR1, RET, PTK7, ROR2, ROS1 and KDR. Eighteen families now have a pathway and an experiment. The tissue directory states the limits of the selected evidence for LMR and STYK1. We checked [FDA oncology notifications](https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications) for the update interval and found no additional action within scope. This targeted process can miss recent, unindexed or differently named work.
 
 ## What the KIT example shows
 
@@ -29,6 +46,8 @@ The [four views](index.html#kit) use a schematic to locate regions on [human KIT
 | What is the regulatory segment doing? | [3G0E](index.html#structures/3G0E/557) includes Trp557 in the region next to the membrane. In [1T46](index.html#structures/1T46/557) the first mapped receptor position is Gly565. Compare the studies of [imatinib](https://pubmed.ncbi.nlm.nih.gov/15123710/) and [sunitinib](https://pubmed.ncbi.nlm.nih.gov/19164557/). | A gap in the experimental construct cannot establish loss of the segment in a tumor. |
 | Where does an inhibitor sit? | [1T46](index.html#structures/1T46/670) places the Thr670 side-chain oxygen 2.950 Å from imatinib N13. [3G0E](index.html#structures/3G0E/670) shows the same position with sunitinib. | A static contact alone cannot explain the response of a resistant lesion. See the [surgical series](https://pubmed.ncbi.nlm.nih.gov/15930355/) and [model comparisons](https://pubmed.ncbi.nlm.nih.gov/30792533/). |
 | Which variant did the investigators test? | Both drug-bound structures contain aspartate at position 816. [D816V](index.html#alterations/b-alt-kit-d816v) replaces it with valine. The [ROSA mast cell study](https://pubmed.ncbi.nlm.nih.gov/24677542/) distinguished factor-independent growth from mediator release. | A reference residue locates a change. A cell model cannot measure clinical symptom relief. |
+
+For the expanded [residue exercise](index.html#lab/B1/2E9W/446) we compared all 1,822 displayed Cα positions with independent copies of [2E9W](https://www.rcsb.org/structure/2E9W), [1T46](https://www.rcsb.org/structure/1T46) and [3G0E](https://www.rcsb.org/structure/3G0E). All three file hashes matched. On 2E9W chain A, residue 381 has coordinates, 446 lies within the construct but lacks coordinates and 530 lies beyond the construct. A gap in the model therefore has more than one possible explanation.
 
 In advanced gastrointestinal stromal tumor, [S0033](https://pubmed.ncbi.nlm.nih.gov/18955451/) randomized imatinib dose. The genotype comparison was observational. The [PEAK analysis](index.html#trials/c-peak) estimated the effect of adding bezuclastinib to sunitinib. The [US action of 24 November 2026](https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors) did not require a particular KIT mutation. In indolent systemic mastocytosis, [PIONEER](https://pubmed.ncbi.nlm.nih.gov/38320129/) used the change in symptom score at week 24. Serum tryptase and KIT D816V allele burden address different outcomes.
 
@@ -71,6 +90,8 @@ The [cohorts](output/data/cohorts.csv) use data generated by [The Cancer Genome 
 
 The reason for the differences between these lists is undetermined. In invasive breast carcinoma, the intersection gave 23 ERBB2 variant only, 116 amplification only, 6 both and 907 neither. The combined list gave 23, 112, 6 and 855. The shared count of six answers two different questions. Among the 29 variant-positive specimens in the intersection, 6/29 also had amplification. Among the 122 with amplification, 6/122 also had a variant.
 
+The update repeated both partitions for ERBB2, EPHA8 and MST1R in the breast study using public sample lists and discrete copy calls. For ERBB2, switching to the combined list gives 6/29 and 6/118. For EPHA8 in the intersection the fraction among sequence-positive specimens is undefined (0/0), while the fraction among amplified specimens is zero (0/1). [Change the condition](index.html#lab/C3) to see the difference.
+
 A separate calculation retrieved specimen IDs from the individual sample-ID endpoints, queried explicit specimen sets with detailed mutation records and retrieved discrete amplification events. All four cells matched for each of the 928 gene, study and membership combinations. Repeat collection is optional. The ordinary build runs entirely offline.
 
 ## Structural and chemical evidence
@@ -93,12 +114,14 @@ We compared the chemical component identifiers in the 15 small-molecule complexe
 
 ## Source and result checks
 
-The [source index](REFERENCES.md) has 439 distinct entries. Reference numbers follow first use in chapter sections and questions, then the remaining records in the tables. Use stable IDs for joins. Adding an earlier citation can change the numbers. The printed bibliography keeps the master numbers for the subset cited in the guide.
+The [source index](REFERENCES.md) has 493 distinct entries. Reference numbers follow first use in chapter sections and questions, then the remaining records in the tables. Use stable IDs for joins. Adding an earlier citation can change the numbers. The printed bibliography keeps the master numbers for the subset cited in the guide.
 
-1. We compared the titles and identifiers of 250 biomedical literature records with Europe PMC metadata, including the 15 PubMed Central links. We reviewed first online and issue dates when they differed. The chapter sources include the published corrections to the [HER2–HER3 structural study](https://pubmed.ncbi.nlm.nih.gov/35132240/) and the [EGFR transformation study](https://pubmed.ncbi.nlm.nih.gov/39284164/). The literature set includes 19 records dated 2026.
-2. We checked 42 [ClinicalTrials.gov](https://clinicaltrials.gov/) identifiers against the registry, including the study title, phase and last update. One report can combine several trials. A registry can also have separate analyses of different endpoints, populations or follow-up times. The primary report or regulatory analysis supplies the reported result. A registry listing alone cannot establish efficacy.
-3. We matched numbers in the estimate and uncertainty fields of all 49 rows to the combined text of their cited abstracts, available full reports or regulator records. This screen included leading-zero and decimal-symbol variants. It tests transcription only. The checks below reviewed the population, denominator, endpoint and interpretation as well. We did not reanalyze participant-level data or recalculate the trials’ confidence intervals.
-4. For 27 selected US action records, including 13 in 2026, the evidence set includes 24 US Food and Drug Administration (FDA) notices or letters and seven prescribing information documents. One decision can cover several indications. An indication can have more than one action over time. For example, the [infigratinib record](https://www.fda.gov/drugs/cancer-approvals/withdrawn-fda-grants-accelerated-approval-infigratinib-metastatic-cholangiocarcinoma) documents the accelerated approval and the later withdrawal.
+1. We checked 303 PubMed identifiers against literature metadata, including the records linked via 15 PubMed Central URLs. We reviewed first online and issue dates when they differed. The chapter sources include the published corrections to the [HER2–HER3 structural study](https://pubmed.ncbi.nlm.nih.gov/35132240/) and the [EGFR transformation study](https://pubmed.ncbi.nlm.nih.gov/39284164/). The literature set includes 25 records dated 2026.
+2. We checked the 51 registry links from the 49 analyses against 42 distinct [ClinicalTrials.gov](https://clinicaltrials.gov/) records, including the study title, phase and last update. One report can combine several trials. A registry can also have separate analyses of different endpoints, populations or follow-up times. The primary report or regulatory analysis supplies the reported result. A registry listing alone cannot establish efficacy.
+3. For the original edition we matched numbers in the estimate and uncertainty fields of all 49 rows to the combined text of their cited abstracts, available full reports or regulator records. This screen included leading-zero and decimal-symbol variants. It tests transcription only. The checks below reviewed the population, denominator, endpoint and interpretation as well. We did not reanalyze participant-level data or recalculate the trials’ confidence intervals.
+4. The atlas describes 27 selected US actions, including 13 in 2026. Its sources include 24 FDA notices or letters and eight prescribing information documents. The additional avapritinib label supports a trial comparison. One decision can cover several indications. An indication can have more than one action over time. For example, the [infigratinib record](https://www.fda.gov/drugs/cancer-approvals/withdrawn-fda-grants-accelerated-approval-infigratinib-metastatic-cholangiocarcinoma) documents the accelerated approval and the later withdrawal.
+
+PubMed metadata linked 13 original records to errata and flagged no retractions or expressions of concern. We reviewed selected corrections, including [ADMIRAL](https://www.nejm.org/doi/10.1056/NEJMx220003) on previous inhibitor exposure and withdrawal, [DESTINY-Breast05](https://www.nejm.org/doi/full/10.1056/NEJMx260006) on a subgroup and distant recurrence, a [KIT disclosure](https://pubmed.ncbi.nlm.nih.gov/31123346/) and [HER2 consensus affiliations](https://pubmed.ncbi.nlm.nih.gov/35461023/). The metadata check cannot rule out all problems. We lacked full text for some corrections, including those linked to the [EGFR report](https://pubmed.ncbi.nlm.nih.gov/24353160/) and the [FGFR correction record](https://pubmed.ncbi.nlm.nih.gov/43212148/).
 
 | Check | What changed the interpretation |
 | --- | --- |
@@ -108,6 +131,23 @@ The [source index](REFERENCES.md) has 439 distinct entries. Reference numbers fo
 | [HERIZON-GEA-01](https://pubmed.ncbi.nlm.nih.gov/42202319/) | Both comparisons use the same 308 controls. The study total is 302 + 304 + 308, or 914. The regimens differ in more than one treatment component. |
 | [RATIFY](https://pmc.ncbi.nlm.nih.gov/articles/PMC5754190/) and [MORPHO](https://pmc.ncbi.nlm.nih.gov/articles/PMC11095884/) | RATIFY reported a one-sided survival test. In MORPHO, 356 of 488 registered participants reached randomization. The overall relapse-free survival result had a two-sided P value of 0.0518. The subgroup finding has a separate interpretation. The Results give 180/356, which rounds to 50.6%, while the abstract states 50.5%. |
 | [NAVIGATOR](https://pmc.ncbi.nlm.nih.gov/articles/PMC9518931/) and [THOR](https://pubmed.ncbi.nlm.nih.gov/42815410/) | NAVIGATOR reported 51 responses among 56 people with PDGFRA D842V. THOR’s full-enrollment update includes 12 more people than its primary cohort 1 analysis. An update can change who contributes to the estimate. |
+| [S0033, Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2651078/) and [registry](https://clinicaltrials.gov/study/NCT00009906) | The paper traces 746 enrolled participants to 447 with tumor samples, 428 genotyped and 397 in the main analysis. Death from any cause counted as an event for time to progression. The registry lists 748 enrolled. We could not resolve the difference. |
+| [PEAK, FDA analysis](https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors) and [registry](https://clinicaltrials.gov/study/NCT05208047) | The randomized comparison included 413 participants. The registry estimated 482 across study parts. |
+| [PIONEER report](https://pubmed.ncbi.nlm.nih.gov/38320129/), [registry](https://clinicaltrials.gov/study/NCT03731260) and [October 2026 label, Table 12](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/212608s021lbl.pdf#page=31) | Part 2 randomized 212 people. The registry covers 251 across parts. Changes in mean symptom score at week 24 were −15.6 and −9.2 in the paper. The label reports −15.33 and −9.64 with missing scores imputed. Its difference of −5.69 points (95% CI −10.16 to −1.23) belongs to that analysis of the same trial. |
+| [METLung report](https://pubmed.ncbi.nlm.nih.gov/27937096/) and [registry](https://clinicaltrials.gov/study/NCT01456325) | The analysis follows the 499 randomized participants in the paper. The registry lists 494. The reason for this difference remains unclear. |
+
+## Checks on the investigations
+
+| Evidence | Calculation or check |
+| --- | --- |
+| [C2 · GIST series](https://pubmed.ncbi.nlm.nih.gov/14606094/) | Among 94 specimens, 91 stained for KIT and 38 had an exon 11 mutation. The two totals alone allow an overlap from 91 + 38 − 94 = 35 up to 38. |
+| [EGFR, Tables 1–2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2538882/) | For L858R and L858R/T790M respectively, gefitinib dissociation constants were 2.4 and 10.9 nM. The ATP Michaelis constants were 148 and 8.4 µM. Each pair describes a different quantity. |
+| [FLT3, Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6817455/) | For MOLM-13 cells, the three-day quizartinib growth IC50 was 1.6 nM without added FLT3 ligand and 5.6 nM with ligand. A change in cell growth cannot establish a change in binding affinity. |
+| [Osimertinib tracer study](https://pubmed.ncbi.nlm.nih.gov/31006308/) | In eight healthy men the mean brain-to-blood ratio of integrated tracer signal was 3.8 (range 3.3–4.1). The study did not measure tumor target occupancy. |
+
+In [B4](index.html#lab/B4) both synthetic curves reach 1. At 0, 5, 10 and 15 minutes the pulse has values 0, 1, 0, 0 and the sustained response has values 0, 1, 1, 1. Summing trapezoids gives 5 and 12.5 activity units × minutes. [C4](index.html#lab/C4) uses fictional lesions to illustrate how the time and site of sampling limit an inference about evolution.
+
+In [D1](index.html#lab/D1/10/10/0.01) a free ligand concentration and an equilibrium dissociation constant of 10 nM give 50% occupancy. With complete washout and no rebinding, the remaining fraction is `0.5 × exp(−koff × minutes)`. At ten minutes, rates of 0.1 and 0.01 per minute give 18.39% and 45.24% occupancy. In [D3](index.html#lab/D3), 100 nM total plasma concentration with 10% or 2% unbound gives 10 or 2 nM free. Tissue concentrations are unknown. These simulated quantities cannot establish clinical doses.
 
 ## Offline build and review
 
@@ -115,14 +155,14 @@ The [rebuild commands](README.md#rebuild-and-check) document the software and de
 
 | Check | Outcome |
 | --- | --- |
-| Clean build | An isolated copy without generated outputs detected the missing files in check mode. After a rebuild, all 22 generated outputs matched the originals byte for byte. |
-| Data integrity | All 12 Python tests passed. Coverage includes primary gene symbols, sequence coordinates, specimen membership, missing calls, duplicate events, invalid joins, archive selection, source accessions, model geometry and embedded download bytes. |
-| Evidence exports | All 2,859 rows across the 18 tables matched the selected records and ordered references. Every archive member matched its individual CSV. A missing count remained blank. Measured zero remained numeric. |
-| Reader in Chrome | The local file ran alone with the network disabled at 320, 390, 768 and 1,280 CSS pixels. Tests exercised the menu, search, keyboard, simulated touch, citations, KIT views, all chapter sections and all 120 answer choices. They checked 928 aggregate rows, all 965 features, all 20 structures and 255 displayed distances. Each of the 20 downloads matched its file on disk. |
-| Reader in macOS WebKit | At the same four widths, the isolated document passed tests for navigation, search, citations, all 40 questions, all 20 structures, all 30 pathways, the four KIT views, specimen counts, compound comparison, zoom and embedded links. Actual download bytes were checked in Chrome. |
-| Layout | We inspected desktop and phone layouts and tested 19 representative states at 20 widths from 320 through 1,920 CSS pixels. Checks included readable matrix numbers and diagram text within bounds. Long distance tables have their own scroll area. |
-| [Print companion](output/pdf/RTK-reference-guide.pdf) | All 40 pages were rendered and inspected. The 40 bookmarks, 507 internal links and 130 external links resolved to the corresponding pages or source URLs. All 192 citation markers led to the correct numbered entry. Every entry linked back to the first page on which it was cited. |
-| Catalog | The seven published reviews passed the local navigation, search, filter, keyboard and mobile checks. |
+| Clean build | An isolated copy without generated outputs detected the missing files in check mode. After a rebuild, all 26 generated outputs matched the originals byte for byte. |
+| Data integrity | All 15 Python tests passed. Coverage includes primary gene symbols, sequence coordinates, specimen membership, missing calls, duplicate events, invalid joins, archive selection, source accessions, model geometry, chapter and investigation links, measurement conditions and embedded download bytes. |
+| Evidence exports | All 3,104 rows across the 21 tables matched the selected records and ordered references. Every archive member matched its individual CSV. A missing count remained blank. Measured zero remained numeric. |
+| Reader in Chrome | The local file ran alone with the network disabled at 320, 390, 768 and 1,280 CSS pixels. Tests exercised the menu, search, keyboard, simulated touch, citations, KIT views, all chapter sections, all 16 investigations and all 216 answer choices. They checked 928 aggregate rows, all 965 features, all 20 structures and 255 displayed distances. Each of the 24 downloads matched its file on disk. |
+| Reader in macOS WebKit | An isolated WKWebView loaded the reader at 320, 375, 390, 620, 768, 1,041, 1,280 and 1,440 CSS pixels. Checks covered KIT and HER2, the path links to all 36 chapters, all 16 exercises, resets and 24 embedded file links. We checked actual downloads in Chrome. |
+| Layout | We inspected desktop and narrow layouts. The browser checks included diagram bounds and page overflow. Separate tests of the individual components exercised 242 biology settings, 224 binding comparisons, 30 modality combinations and 48 trial comparisons. Long distance tables have their own scroll area. |
+| [Print companion](output/pdf/RTK-reference-guide.pdf) | We rendered all 66 pages and inspected their layout. The 66 bookmarks, 997 internal links and 176 external links pointed to the expected pages or source URLs. All 396 citation markers led to the correct numbered entry. Every entry linked back to the first page on which it was cited. |
+| Catalog | The local catalog checks covered 23 published entries and 83 downloads, including navigation, search, filters, keyboard and mobile layouts. |
 
 ### Standalone Rust and Python + Rust
 
@@ -134,9 +174,9 @@ From the repository root, `python3 -B tests/example_coverage.py RTK-Atlas` check
 
 | Release artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Standalone atlas](index.html) | 8,086,495 | `c92196a9597d425d801c5b3aa1148af3ad2b9fd0be31a3e7673f84d638f77842` |
-| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 409,749 | `f3bc6148ec049b3c4315d1a21529872b70a0b9efbd101f4ae9f952e6b87956f3` |
-| [Evidence archive](output/data/RTK-evidence.zip) | 1,648,071 | `9e72850fa9075bcd2851acb75602cc0ae008be9943b0bdf22699d1da2f01581c` |
+| [Standalone atlas](index.html) | 9,118,059 | `abb146eed86146e4a5a9696c9bbf9073541c367ef61b0bdae81605ac1a2c19d5` |
+| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 582,747 | `304bde55b5302cdc52ee9ffcefdedb3055b5ed494d5116f3737c59cc2782977c` |
+| [Evidence archive](output/data/RTK-evidence.zip) | 1,860,447 | `80680ed151e4f6438131ad88f55b86aa420403f689ea682846578289607f2c1c` |
 | [ERBB2 examples](output/data/RTK-examples.zip) | 545,116 | `17e3f121f0985898a004a6a10ebdb2802dbecda7a6f9eeb52f5b8b84954638c9` |
 
 ### Credits and limits

@@ -679,6 +679,103 @@
           ]
         }
       ]
+    },
+    {
+      "number": 36,
+      "title": "What did the trial establish?",
+      "question": "If four studies all involve an RTK, can a result in one answer the primary question of another?",
+      "takeaway": "Write the population, selection rule, assigned intervention, comparator, endpoint and time together. Keep a study’s registry, analysis report and regulatory label distinguishable.",
+      "sections": [
+        {
+          "title": "Begin with who was compared",
+          "text": "S0033 randomized imatinib dose in advanced GIST. The report starts with 746 people, then 447 who provided tumor tissue, 428 successfully genotyped and 397 in the main genotype analysis. The registry lists 748. The reason for that difference is not resolved here. Use the report’s population for its estimates and keep the participants without usable specimens visible.",
+          "refs": [
+            "p18955451",
+            "nct00009906"
+          ]
+        },
+        {
+          "title": "Identify the nonrandomized contrast",
+          "text": "For KIT exon 11, exon 9 and the study-defined wild-type group, median time to progression was 24.7, 16.7 and 12.8 months, respectively. The study counted death from any cause as an event. Genotype was observed among people receiving imatinib. This association could reflect prognosis or treatment sensitivity. An untreated comparison cannot be reconstructed from the three medians.",
+          "refs": [
+            "p18955451"
+          ]
+        },
+        {
+          "title": "Change the assigned regimen",
+          "text": "PEAK compared bezuclastinib plus sunitinib with sunitinib alone after imatinib in advanced GIST. In 413 randomized participants, median progression-free survival was 16.5 versus 9.2 months by blinded central review. The hazard ratio was 0.50 with a 95% confidence interval of 0.39–0.65. This compares event hazards over follow-up. It does not promise a particular extra duration for an individual.",
+          "refs": [
+            "c-fda-bezuclastinib",
+            "c-fda-bezuclastinib-label",
+            "nct05208047"
+          ]
+        },
+        {
+          "title": "Read beyond the first endpoint",
+          "text": "Overall survival was immature at the PEAK progression analysis. After confirmed progression, 61% of the control group crossed over. Later treatment complicates interpretation of survival. The US prescribing information includes a boxed warning for hepatotoxicity. KIT exon 9 status helped balance the groups, whereas the US indication does not require that mutation.",
+          "refs": [
+            "c-fda-bezuclastinib",
+            "c-fda-bezuclastinib-label"
+          ]
+        },
+        {
+          "title": "Ask about the symptom the participant felt",
+          "text": "PIONEER Part 2 randomized 212 people with symptomatic indolent systemic mastocytosis to avapritinib or placebo, both with supportive care. At week 24 the publication reported mean symptom score changes of −15.6 and −9.2 points. Lower scores indicate less burden. Edema and increased alkaline phosphatase were more frequent with avapritinib. A tryptase reduction and relief of symptoms should be assessed separately.",
+          "refs": [
+            "p38320129",
+            "nct03731260",
+            "p43007045"
+          ]
+        },
+        {
+          "title": "Keep the analyses intact",
+          "text": "The October 2026 US label gives week 24 mean changes of −15.33 and −9.64. Its difference from placebo is −5.69 points with a 95% confidence interval of −10.16 to −1.23. Table 12 describes imputation of missing values. The publication gives intervals for changes within each arm. Do not attach the label’s interval to a subtraction of the publication’s means or count these reports as independent trials.",
+          "refs": [
+            "p38320129",
+            "c-fda-ava-ism-label"
+          ]
+        },
+        {
+          "title": "Test a conclusion against a negative study",
+          "text": "METLung enrolled people with previously treated lung cancer selected by MET staining. With erlotinib in both arms, onartuzumab versus placebo gave an overall survival hazard ratio of 1.27 with a 95% confidence interval of 0.98–1.65. The publication reports 499 randomized and the registry lists 494. Follow the publication for this estimate. No survival advantage was demonstrated. This result cannot settle a different question about a MET-directed conjugate or an exon-skipping genotype.",
+          "refs": [
+            "p27937096",
+            "nct01456325",
+            "c-fda-telisotuzumab",
+            "p30639620"
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Which study assigned a second kinase inhibitor in addition to a common sunitinib backbone?",
+          "choices": [
+            "S0033 genotype comparison",
+            "PIONEER symptom comparison",
+            "PEAK progression comparison"
+          ],
+          "correct": 2,
+          "explanation": "PEAK changed the regimen after imatinib. S0033 assigned dose, and PIONEER used a supportive care background.",
+          "refs": [
+            "p18955451",
+            "c-fda-bezuclastinib",
+            "p38320129"
+          ]
+        },
+        {
+          "question": "Which claim fits the METLung survival result?",
+          "choices": [
+            "The study demonstrated benefit for every MET-positive tumor.",
+            "The study did not show improved survival with that regimen in that selected population.",
+            "The result excludes all MET-directed delivery strategies."
+          ],
+          "correct": 1,
+          "explanation": "The confidence interval crosses one. The regimen and staining rule limit how far the result can be generalized.",
+          "refs": [
+            "p27937096"
+          ]
+        }
+      ]
     }
   ],
   "trials": [
@@ -771,7 +868,7 @@
       "total": null,
       "estimate": "Median 6.8 versus 9.1 months. Stratified hazard ratio 1.27. Deaths in 130 versus 114 patients.",
       "uncertainty": "95% CI 0.98–1.65, P = 0.067.",
-      "cutoff": "The abstract does not specify a calendar cutoff.",
+      "cutoff": "The abstract does not specify a calendar cutoff. The registry lists 494 participants. This comparison follows the 499 randomized in the publication.",
       "safety": "Grade 3–5 events occurred in 56.0% versus 51.2%. Serious events occurred in 33.9% versus 30.7%.",
       "limitation": "The primary analysis did not demonstrate benefit. The interval also prevents a definitive claim of harm. These data do not test an antibody carrying a cytotoxic payload."
     },
@@ -1940,14 +2037,14 @@
       "biomarker": "Tumor KIT and PDGFRA genotyping.",
       "regimen": "Imatinib, both randomized dose groups",
       "comparator": "Genotype groups among imatinib recipients",
-      "population": "428 genotyped participants. Selected subgroups included 283 with KIT exon 11, 32 with exon 9 and 67 classified as wild type by study testing.",
-      "assessment": "Analysis by genotype across dose groups.",
+      "population": "746 enrolled in the report, 447 provided tumor samples, 428 genotyped and 397 in the main genotype analysis. Selected groups included 283 with KIT exon 11, 32 with exon 9 and 67 classified as wild type by study testing.",
+      "assessment": "Genotype comparison across dose groups from randomization. Death from any cause counted as an event for the study-defined time to progression.",
       "endpoint": "Time to tumor progression",
       "positive": null,
       "total": null,
       "estimate": "Medians 24.7 months for exon 11, 16.7 for exon 9 and 12.8 for the study-defined wild-type group.",
       "uncertainty": "No confidence intervals for these medians in the abstract.",
-      "cutoff": "The abstract does not specify a calendar cutoff.",
+      "cutoff": "Median follow-up of 4.5 years for those remaining on study at the report. The registry lists 748 participants and the paper reports 746 enrolled. The estimates here follow the paper.",
       "safety": "The molecular report abstract does not provide safety rates by genotype.",
       "limitation": "Genotype was observed. Dose was randomized. A difference between genotypes on treatment cannot measure treatment benefit relative to no imatinib."
     },
@@ -2002,7 +2099,7 @@
       "biomarker": "No KIT mutation requirement in the US action. KIT is a treatment target.",
       "regimen": "Bezuclastinib with sunitinib",
       "comparator": "Sunitinib alone",
-      "population": "413 randomized, 204 versus 209. KIT exon 9 status was a stratification factor.",
+      "population": "413 randomized in the FDA comparison, 204 versus 209. KIT exon 9 status was a stratification factor. The registry estimate of 482 covers multiple study parts.",
       "assessment": "Blinded independent central review by modified RECIST 1.1.",
       "endpoint": "Progression-free survival",
       "positive": null,
@@ -2022,7 +2119,8 @@
       ],
       "refs": [
         "p38320129",
-        "nct03731260"
+        "nct03731260",
+        "c-fda-ava-ism-label"
       ],
       "study": "PIONEER · placebo-controlled period",
       "registry": "NCT03731260",
@@ -2041,7 +2139,7 @@
       "uncertainty": "95% CIs for the respective changes −18.6 to −12.6 and −13.1 to −5.2 points. Between-arm P < 0.003.",
       "cutoff": "Week 24 primary comparison. No calendar cutoff in the abstract.",
       "safety": "Edema and increased alkaline phosphatase occurred more often with avapritinib.",
-      "limitation": "Intervals describe each arm’s change. Serum tryptase, KIT variant burden and symptoms measure different outcomes."
+      "limitation": "The published intervals describe changes in each arm. The October 2026 US label reports a separate imputed analysis in Table 12. Serum tryptase, KIT variant burden and symptoms measure different outcomes."
     },
     {
       "id": "c-reach",
@@ -3325,7 +3423,7 @@
       "year": "2025",
       "kind": "Primary clinical study",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41370739/",
-      "locator": "DESTINY-Breast05 abstract, Methods and Results. Risk criteria, invasive disease-free survival, three-year estimates and adjudicated lung disease. Published online in 2025, journal issue in 2026."
+      "locator": "DESTINY-Breast05 abstract, Methods and Results. Risk criteria, invasive disease-free survival, three-year estimates and adjudicated lung disease. Published online in 2025, journal issue in 2026. See PMID 41931063 for a correction to the Discussion concerning subgroups and distant recurrences."
     },
     {
       "id": "p41369677",
@@ -3460,7 +3558,7 @@
       "year": "2019",
       "kind": "Primary clinical study",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31665578/",
-      "locator": "ADMIRAL abstract, Methods and Results. Co-primary survival and full or partial hematologic recovery, complete remission and exposure-adjusted safety."
+      "locator": "ADMIRAL abstract, Methods and Results. Co-primary survival and full or partial hematologic recovery, complete remission and exposure-adjusted safety. See also PMID 35544407 on earlier FLT3 inhibitor exposure and withdrawals."
     },
     {
       "id": "p37116523",
@@ -3487,7 +3585,7 @@
       "year": "2008",
       "kind": "Molecular analysis within a randomized trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18955451/",
-      "locator": "Abstract, Patients and Methods and Results. Genotyped subset, size of KIT subgroups, time to progression and treatment doses."
+      "locator": "Full text PMC2651078. Results and Figure 1 for enrollment and eligibility, Figure 2 for time to progression, statistical appendix for deaths, time origin and censoring."
     },
     {
       "id": "p33465704",
@@ -3974,6 +4072,24 @@
       "kind": "US prescribing information",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761484Orig1s000correctedlbl.pdf",
       "locator": "Section 12.1 on page 35 for amivantamab binding to EGFR and MET. This earlier label supports mechanism only. See the November FDA action for the head and neck indication."
+    },
+    {
+      "id": "p43007045",
+      "author": "Abbas HA et al.",
+      "year": "2026",
+      "title": "Targeted KIT inhibitors: paradigm shift in the treatment of systemic mastocytosis",
+      "kind": "Clinical review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43007045/",
+      "locator": "Online 24 December 2026. Expert opinion on symptom burden and the limits of biomarker monitoring in mastocytosis."
+    },
+    {
+      "id": "c-fda-ava-ism-label",
+      "author": "US Food and Drug Administration",
+      "year": "2026",
+      "title": "Ayvakit · avapritinib prescribing information, October 2026",
+      "kind": "US prescribing information",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/212608s021lbl.pdf",
+      "locator": "Section 14.3, Tables 12 and 13 on page 31. Week 24 symptom estimates, missing values and separate mast cell burden endpoints in PIONEER."
     }
   ]
 }

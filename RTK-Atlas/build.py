@@ -19,14 +19,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import atlas_examples
 
 ROOT = Path(__file__).resolve().parent
-REVIEW = date(2026, 12, 22)
+REVIEW = date(2026, 12, 29)
 GUIDE = "RTK-reference-guide.pdf"
 EVIDENCE = "RTK-evidence.zip"
 EXAMPLES = "RTK-examples.zip"
 DATASETS = {
-    "biology": ("pathways", "experiments", "alterations"),
-    "reference": ("families", "receptors", "features", "assays", "cohorts", "pairs"),
-    "therapy": ("drugs", "complexes", "resistance"),
+    "biology": ("pathways", "experiments", "alterations", "tissues"),
+    "reference": ("families", "receptors", "features", "assays", "cohorts", "pairs", "investigations"),
+    "therapy": ("drugs", "complexes", "resistance", "measurements"),
     "clinical": ("trials", "cases", "authorizations"),
 }
 TABLES = {
@@ -53,6 +53,9 @@ TABLES = {
                "population assessment endpoint positive total estimate uncertainty cutoff safety limitation refs"),
     "cases": ("Cases", "id name disease gene genes question trialIds observations interpretation limitation refs"),
     "authorizations": ("US regulatory history", "id date jurisdiction action disease gene genes biomarker regimen scope limitation refs"),
+    "tissues": ("Receptors in context", "id gene tissue sender receiver signal readout interpretation limitation refs"),
+    "measurements": ("Pharmacology measurements", "id gene drugId system metric value unit conditions interpretation limitation refs"),
+    "investigations": ("Worked investigations", "id chapter title question action example answer limitation refs"),
 }
 
 
@@ -168,13 +171,30 @@ def validate(data):
         raise ValueError(f"Uncited sources {sorted(unused)}")
     data["sources"] = list(cited.values())
 
+    # Each reader activity has one matching chapter and one worked plate in the guide.
+    chapters = {c["number"] for c in data["chapters"]}
+    routes = {f"{path}{i}": 20 + group * 4 + i for group, path in enumerate("ABCD") for i in range(1, 5)}
+    for lab in data["investigations"]:
+        if lab["chapter"] not in chapters or routes.pop(lab["id"], None) != lab["chapter"]:
+            raise ValueError(f"Unknown investigation or chapter for {lab['id']}")
+    if routes:
+        raise ValueError(f"Missing investigation for {', '.join(routes)}")
+    families = {genes[t["gene"]]["family"] for t in data["tissues"]}
+    if families != {f["family"] for f in data["families"]}:
+        raise ValueError("Each family needs a tissue example or an explicit evidence gap")
+    agents = {row["id"]: row["genes"] for row in data["drugs"]}
+    for row in data["measurements"]:
+        if row["gene"] not in agents.get(row["drugId"], ()):
+            raise ValueError(f"Measurement and intervention disagree in {row['id']}")
+        if not (type(row["value"]) in (float, int) and math.isfinite(row["value"])
+                and row["value"] > 0 and row["unit"].strip() and row["conditions"].strip()):
+            raise ValueError(f"Check pharmacology measurement in {row['id']}")
     experiments = {r["id"]: r["gene"] for r in data["experiments"]}
     for row in data["pathways"]:
         if experiments.get(row["experimentId"]) != row["gene"]:
             raise ValueError(f"Pathway and experiment disagree in {row['id']}")
-    drugs = {r["id"] for r in data["drugs"]}
     for row in data["resistance"] + data["complexes"]:
-        if row["drugId"] and row["drugId"] not in drugs:
+        if row["drugId"] and row["drugId"] not in agents:
             raise ValueError(f"Unknown intervention in {row['id']}")
     trials = {r["id"] for r in data["trials"]}
     for row in data["trials"]:
@@ -269,9 +289,11 @@ def standalone(root, data):
     template = local_input(root, "src/index.html").read_text(encoding="utf-8")
     tokens = {
         "/*STYLE*/": "\n".join(local_input(root, "src/" + name).read_text(encoding="utf-8")
-                               for name in ("style.css", "opening.css", "kit.css")),
+                               for name in ("style.css", "opening.css", "kit.css", "biology.css",
+                                            "pharmacology.css", "learning.css")),
         "/*APP*/": "\n".join(local_input(root, "src/" + name).read_text(encoding="utf-8")
-                             for name in ("opening.js", "kit.js", "app.js")),
+                             for name in ("opening.js", "kit.js", "biology.js", "pharmacology.js",
+                                          "learning.js", "app.js")),
         "/*DATA*/": json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c"),
     }
     for token in tokens:
@@ -348,7 +370,7 @@ def references(sources):
     lines = [
         "# RTK Atlas sources",
         "",
-        "Selected evidence reviewed through 22 December 2026. Reference numbers follow the first citation "
+        "Original review through 22 December 2026. Focused update on 29 December 2026. Reference numbers follow the first citation "
         "in the chapters, then the remaining entries in the evidence tables. Use each stable source ID to "
         "match the [interactive atlas](index.html), [print guide](output/pdf/RTK-reference-guide.pdf) and "
         "[source table](output/data/sources.csv).",

@@ -21,7 +21,7 @@ const choices = (items,selected) => opts(items,x=>x,x=>x,selected);
 const select = (id,label,options) => `<label class="field">${esc(label)}<select id="${id}">${options}</select></label>`;
 const search = (id,label,placeholder) => `<label class="field">${esc(label)}<input type="search" autocomplete="off" placeholder="${esc(placeholder)}" id="${id}"></label>`;
 const geneLinks = genes => genes.map(g => href('receptors/'+g,g,'symbol')).join(' ');
-const dates = '22 December 2026';
+const dates = '22 December 2026, with a focused update on 29 December 2026';
 const pct = (n,d) => d ? (100*n/d).toFixed(1)+'%' : 'Undefined';
 const number = x => x.toLocaleString('en-US');
 const range = r => r.start===r.end ? r.start : r.start+'–'+r.end;
@@ -33,24 +33,24 @@ const sortedGenes = D.receptors.map(r=>r.gene).sort();
 let resizeView;
 
 const titles = {
-  home:'Home', chapters:'Chapters', kit:'KIT example', families:'Families', receptors:'Receptors', pathways:'Pathways',
+  home:'Home', paths:'Learning paths', chapters:'Chapters', kit:'KIT example', families:'Families', receptors:'Receptors', pathways:'Pathways',
   experiments:'Experiments', alterations:'Alterations', assays:'Molecular tests', pairs:'Tumor counts',
   structures:'Structures', drugs:'Drugs', resistance:'Resistance',
   trials:'Studies', cases:'Cases', authorizations:'US regulatory actions', sources:'Sources', downloads:'Downloads'
 };
 const sections = [
-  ['Start here',['home','chapters','kit']],
+  ['Start here',['home','paths','chapters','kit']],
   ['Receptor biology',['families','receptors','pathways','experiments']],
   ['Molecular evidence',['alterations','assays','pairs']],
   ['Interventions',['structures','drugs','resistance']],
   ['Clinical evidence',['trials','cases','authorizations']],
   ['Reference',['sources','downloads']]
 ];
-const mainLinks = ['chapters','receptors','structures','drugs','trials','sources'];
+const mainLinks = ['paths','chapters','receptors','structures','drugs','trials','sources'];
 const chaptersFor = {
-  kit:[2,19],families:[1,2,5],receptors:[2,5,11],pathways:[3,4,5],experiments:[1,2,3,4,5,6],
-  alterations:[6,7],assays:[7],pairs:[8],structures:[11,9,10],drugs:[9,10],resistance:[12],
-  trials:[13,14,15,16,17,18,19,20], cases:[13,14,15,16,17,18,19,20], authorizations:[13,14,15,16,17,18,19,20]
+  kit:[2,19,21,26,30,36],families:[1,2,5,21,22,23,24],receptors:[2,5,11,25,26],pathways:[3,4,5,27,28],experiments:[1,2,3,4,5,6,23,24,27,28],
+  alterations:[6,7,29,30,32],assays:[7,30,31],pairs:[8,31],structures:[11,9,10,25,26,34],drugs:[9,10,33,34,35],resistance:[12,32],
+  trials:[13,14,15,16,17,18,19,20,36], cases:[13,14,15,16,17,18,19,20], authorizations:[13,14,15,16,17,18,19,20]
 };
 
 function heading(category,title,subtitle='') {
@@ -108,7 +108,7 @@ function cardLinks(links) {
 const answers = new Map();
 function chapters() {
   view.innerHTML=heading('The reading guide',`${D.chapters.length} chapters`,'Follow the evidence from a growth factor binding a cell to the interpretation of a clinical study. Each chapter ends with two questions.')+
-    `<div class="library"><div>${search('chapters-q','Search chapters','Find a topic')}<p class="quiet" id="chapter-count" role="status"></p></div><div id="reading-list"></div></div>`;
+    `<div class="lesson-directory">${link('paths','Choose a learning path or open an investigation')}</div><div class="library"><div>${search('chapters-q','Search chapters','Find a topic')}<p class="quiet" id="chapter-count" role="status"></p></div><div id="reading-list"></div></div>`;
   const input=$('#chapters-q');
   function filter(){
     const matches=D.chapters.filter(c=>includes(norm([c.title,c.question,c.takeaway,...c.sections.flatMap(s=>[s.title,s.text])].join(' ')),input.value));
@@ -132,6 +132,7 @@ function chapter(number,anchor) {
       <article>${heading('Chapter '+pad(c.number),c.title,c.question)}
       ${c.sections.map((s,i)=>`<section tabindex="-1" data-section="${i+1}"><h2>${esc(s.title)}</h2><p>${esc(s.text)} ${cite(s.refs)}</p>${relatedTool(s,tools)}</section>`).join('')}
       <div class="takeaway">${esc(c.takeaway)}</div>
+      ${learning.chapterLinks(c.number)}
       <section tabindex="-1" data-section="check"><h2>Check your understanding</h2>
         ${c.quizzes.map((q,i)=>`<fieldset class="quiz"><legend>${i+1}. ${esc(q.question)}</legend>
           ${q.choices.map((answer,j)=>`<button type="button" data-choice="${j}" aria-pressed="false"><b>${String.fromCharCode(65+j)}</b>${esc(answer)}</button>`).join('')}
@@ -265,6 +266,10 @@ function indexRecords(){
     catalog.push({path,category,title,refs,heading:norm(title),body:norm([category,title,path,extra].join(' '))});
   }
   for(const [key,name] of Object.entries(titles))add(key,'Atlas',name,key==='downloads'?'ERBB2 comparison Python Rust PyO3 Cargo Python + Rust':'',key==='kit'?kitSources():[]);
+  for(const r of learning.routes)add('paths/'+r.id,'Learning path',r.id+' · '+r.name,r.text+' '+r.question+' '+r.gap,r.refs);
+  for(const l of D.investigations)add('lab/'+l.id,'Investigation',l.id+' · '+l.title,values(l),l.refs);
+  for(const t of D.tissues)add('families/'+D.families.find(f=>f.family===protein(t.gene).family).id,'Tissue context',t.gene+' · '+t.tissue,values(t),t.refs);
+  for(const m of D.measurements)add('drugs/'+m.drugId,'Measurement',m.system+' · '+m.metric,values(m),m.refs);
   for(const [mode,label] of [
     ['scf','Stem cell factor and CD117'],
     ['juxtamembrane','Juxtamembrane regulation in gastrointestinal stromal tumor'],
@@ -365,7 +370,7 @@ function families(id){
         <b>${p.gene}</b><span class="stripe" aria-hidden="true">${track(p,featuresOf(p).filter(x=>['membrane','kinase'].includes(kind(x))))}</span>
         <span>${p.length} aa →</span><small>${esc(p.name)} · Membrane ${p.membrane.join(', ')} · Kinase ${p.kinaseStart}–${p.kinaseEnd}</small>
       </a>`).join('')}</div><p class="quiet">aa = amino acids. A kinase annotation alone does not establish catalytic activity.</p>
-      ${evidence({refs:[...f.refs,...members.map(p=>'r-uni-'+p.accession)]})}`;
+      ${evidence({refs:[...f.refs,...members.map(p=>'r-uni-'+p.accession)]})}${learning.tissueDetails(f)}`;
     }
   });
 }
@@ -719,7 +724,7 @@ function drugs(id,other){
         $('#profiles').innerHTML=`<div class="compare ${compare?'dual':''}">
           <div class="drug-line">${selected.map(drugFigure).join('')}</div>
           ${Object.entries(fields).map(([key,label])=>`<section><h3>${label}</h3><div class="drug-line">${selected.map(r=>`<div><b>${esc(r.name)}</b>${esc(r[key])}</div>`).join('')}</div></section>`).join('')}
-          <div class="drug-line">${selected.map(r=>`<div><b>${esc(r.name)}</b>${evidence(r)}${drugLinks(r)}</div>`).join('')}</div>
+          <div class="drug-line">${selected.map(r=>`<div><b>${esc(r.name)}</b>${evidence(r)}${learning.measured(r)}${drugLinks(r)}</div>`).join('')}</div>
         </div>`;
         if(save)replace('drugs/'+d.id+(compare?'/'+compare.id:''));
       }
@@ -1081,8 +1086,10 @@ function drawCrystal(model) {
   }};
 }
 
+const learning=learningTools({D,view,heading,cite,esc,link,opts,select,href,replace});
 const routes={
-  home:state=>renderOpening(view,cite,state),kit:state=>renderKIT(view,cite,state),
+  home:state=>renderOpening(view,cite,state,learning.home()),kit:state=>renderKIT(view,cite,state),
+  paths:learning.paths,lab:learning.lab,
   chapters,chapter,families,receptors,pathways,experiments,alterations,
   assays,pairs,structures,drugs,resistance,trials,cases,authorizations,sources,downloads
 };
@@ -1093,7 +1100,7 @@ function render(move=true){
   resizeView=null;
   document.title=(titles[page]||'Receptor tyrosine kinases')+' · RTK Atlas';
   $('#primary').innerHTML=mainLinks.map(k=>href(k,titles[k])).join('');
-  const active=$('#primary a[href="#'+(page==='chapter'?'chapters':page)+'"]');
+  const active=$('#primary a[href="#'+(page==='chapter'?'chapters':page==='lab'?'paths':page)+'"]');
   if(active)active.setAttribute('aria-current','page');
   const anchor=routes[page](...params);
   if(anchor)anchor.scrollIntoView({block:'start'});

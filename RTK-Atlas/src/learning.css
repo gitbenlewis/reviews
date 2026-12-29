@@ -1,0 +1,129 @@
+/* Learning paths and investigations */
+.learning-overview{padding:29px 0 40px;border-top:1px solid var(--line)}
+.lesson-head,.lesson-crumb,.lesson header,.lesson-end,.chapter-trail>div,.lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.lesson-head{margin-bottom:23px}
+.lesson-head h2{font-size:clamp(28px,2.6vw,38px)}
+.learning-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.learning-menu a{--accent:var(--teal);--tint:#e3f0eb;padding:clamp(16px,1.6vw,24px);border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.learning-menu a[data-route="B"]{--accent:#30568f;--tint:#e5edf8}
+.learning-menu a[data-route="C"]{--accent:#974429;--tint:#faeade}
+.learning-menu a[data-route="D"]{--accent:#634881;--tint:#eeeaf5}
+.learning-menu a:hover,.learning-menu a[aria-current]{border-color:var(--accent);background:var(--tint)}
+.learning-menu a[aria-current]{box-shadow:inset 0 -4px var(--accent)}
+.learning-menu a span{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.learning-menu strong{display:block;margin-top:17px;font:normal clamp(22px,2vw,29px)/1.15 var(--serif);letter-spacing:-.03em}
+.learning-menu p{margin:9px 0 0;font-size:15px;color:var(--soft);line-height:1.45}
+.kit-lesson{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,5vw,76px);padding:clamp(18px,3.1vw,50px) 0}
+.kit-lesson figure{background:#fff;border-radius:14px;padding:20px;border:1px solid var(--line);text-align:center}
+.kit-lesson svg{display:block;width:100%;max-width:380px;margin:auto}
+.kit-lesson figcaption,.cancer-panel figcaption{font-size:14px;color:var(--soft);margin:14px 0 0}
+.kit-lesson h2,.path-guide h2,.cancer-panel h2{margin:8px 0 16px}
+.kit-lesson p{max-width:66ch;font-size:18px}
+.lesson-limit,.kit-lesson .lesson-limit{border-left:3px solid var(--rust);margin:18px 0;padding:3px 0 3px 15px;color:var(--soft);font-size:16px}
+.lesson-actions{justify-content:flex-start;margin-top:24px}
+.lesson-action{display:inline-flex;align-items:center;text-decoration:none;color:white;font-weight:600;font-size:16px;padding:12px 17px;border-radius:6px;background:var(--teal)}
+.lesson-action:hover{color:white;background:var(--teal-deep);text-decoration:underline}
+.path-guide{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:clamp(16px,5vw,76px);padding:36px 0 6px;border-top:1px solid var(--line)}
+.path-guide p{max-width:42ch;color:var(--soft);margin-bottom:20px}
+.path-guide ol{margin:0;padding-left:30px}
+.path-guide li{padding:13px 0 13px 10px;border-bottom:1px solid var(--line)}
+.path-guide li::marker{color:var(--soft);font:14px var(--mono)}
+.path-guide li a:first-child{font:normal 21px/1.32 var(--serif);display:block;color:var(--ink);text-decoration:none}
+.path-guide li a:hover{text-decoration:underline}
+.path-guide li a+a{margin-top:9px}
+.lesson-directory{margin-bottom:24px}
+.lesson-crumb{border-bottom:1px solid var(--line);padding:16px 0}
+.lesson-crumb .field{flex-direction:row;align-items:center;gap:12px}
+.lesson-crumb select{width:clamp(230px,30vw,400px)}
+.lesson{padding-top:clamp(25px,3.2vw,46px)}
+.lesson header{align-items:flex-start;flex-wrap:nowrap}
+.lesson h1{font-size:clamp(34px,3.5vw,54px);margin:7px 0 0}
+#lesson-reset{flex:none;min-width:70px;min-height:44px}
+.lesson-question{font:normal clamp(21px,1.9vw,27px)/1.36 var(--serif);margin:16px 0 0;max-width:77ch}
+.lesson-task{margin:9px 0 24px;color:var(--soft);max-width:96ch}
+.lesson-answer{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:24px;padding:0 clamp(14px,2vw,26px)}
+.lesson-answer summary{font-weight:600;color:var(--teal);padding:17px 0}
+.lesson-answer[open]{padding-bottom:20px}
+.lesson-answer p{max-width:88ch}
+.lesson-end{padding:22px 0 0;border-top:1px solid var(--line);margin-top:30px}
+.lesson-end a{max-width:45%}
+.chapter-trail{margin:26px 0;padding:20px;background:var(--wash);border-radius:8px}
+.chapter-trail>div{font-size:15px}
+.chapter-trail>div+div,.chapter-trail>a+div{margin-top:15px}
+.chapter-trail>div>a:first-child{font-weight:650}
+.tissue-read,.measured{padding-top:18px;border-top:1px solid var(--line);margin-top:19px}
+.tissue-read section,.measured>div{background:var(--paper);padding:16px 18px;margin-top:13px;border-radius:8px}
+.tissue-read section p,.measured p{font-size:15px;margin-top:9px}
+.tissue-read .links span{font-size:14px;color:var(--soft)}
+.measured p b{color:var(--teal)}
+.cancer-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px 20px;align-items:end}
+.cancer-controls>label{min-width:0}
+.cancer-warning{padding-top:12px;color:var(--rust)}
+.cancer-panel{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3.1vw,48px);padding:clamp(16px,2.6vw,39px);align-items:start}
+.cancer-panel h2{font-size:clamp(25px,2.5vw,36px)}
+.cancer-panel figure{background:#f2f6f5;border-radius:9px;padding:clamp(15px,2vw,26px);text-align:left}
+.cancer-panel .evidence{margin-block:15px}
+.cancer-panel .cell-portrait{text-align:center}
+.cell-portrait svg{display:block;max-width:370px;width:100%;margin:0 auto 9px}
+.product-strip{display:flex;gap:3px;align-items:stretch;margin:12px 0 26px}
+.product-strip span{display:flex;align-items:center;justify-content:center;min-width:0;flex:1 1 0;padding:7px 2px;min-height:66px;border-radius:5px;background:#d2eae4;font-size:clamp(12px,1vw,15px);font-weight:600;line-height:1.25;text-align:center}
+.product-strip .product-kinase{background:#315890;color:white}
+.product-strip .product-change{background:#f4d3b9}
+.product-strip .product-membrane{flex-grow:.5;background:#d5dee3}
+.case-line+.case-line{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.case-line h3{margin-bottom:10px}
+.cancer-panel table{margin:16px 0;table-layout:fixed;background:#fff}
+.cancer-panel caption{text-align:left;padding-bottom:12px;color:var(--soft);font-size:15px}
+.cancer-panel td,.cancer-panel th{font-size:clamp(13px,1.1vw,16px);padding:10px 7px;line-height:1.35;vertical-align:middle;text-align:center;border:1px solid var(--line)}
+.cancer-panel th{background:#e4edeb;font-weight:600}
+.cancer-panel td.included{background:#dcf1ea;outline:2px solid var(--teal);outline-offset:-2px}
+.cancer-panel .overlap-table tbody td{font:normal clamp(22px,2.3vw,34px) var(--serif);padding:13px 0}
+.lesion-table b{display:block;font-size:20px}
+.cancer-panel .lesion-table tr th:first-child{width:14%}
+#overlap-answer{font:normal clamp(27px,3vw,44px)/1.2 var(--serif);color:var(--teal);margin-block:18px}
+#overlap-answer b{font-weight:400}
+@media(max-width:960px){
+  .learning-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path-guide{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .cancer-panel{grid-template-columns:minmax(0,1fr)}
+  .cancer-panel figure{max-width:640px;width:100%;margin:auto}
+  .kit-lesson{gap:22px}
+  .kit-lesson p{font-size:16px}
+}
+@media(max-width:720px){
+  .kit-lesson,.path-guide{grid-template-columns:minmax(0,1fr)}
+  .kit-lesson{padding-block:26px}
+  .kit-lesson figure{padding:12px}
+  .lesson-crumb .field{width:100%;flex-direction:column;align-items:stretch;gap:6px}
+  .lesson-crumb select{width:100%}
+  .lesson-end a{max-width:100%}
+  .learning-menu{gap:9px}
+  .learning-menu a{padding:14px 12px}
+  .learning-menu a span svg{width:38px;height:30px}
+  .learning-menu strong{font-size:21px;margin-top:12px}
+  .learning-menu p{font-size:14px;margin-top:7px}
+  .lesson-head{gap:10px}
+}
+@media(max-width:540px){
+  .lesson header{gap:8px;align-items:center}
+  .lesson header .kicker{font-size:11px;letter-spacing:.03em}
+  #lesson-reset{padding:6px;min-width:55px;font-size:14px}
+  .lesson h1{font-size:33px}
+  .cancer-panel{padding:14px}
+  .cancer-panel figure{padding:12px 9px}
+  .cancer-panel td,.cancer-panel th{font-size:13px;padding:10px 4px}
+  .cancer-panel .lesion-table tr th:first-child{width:12%}
+  .cancer-panel .lesion-table tr th,.cancer-panel .lesion-table tr td{padding:8px 1px;font-size:12px}
+  .product-strip{flex-direction:column;gap:5px}
+  .product-strip span{flex:auto;min-height:32px;font-size:14px}
+  .product-strip .product-membrane{min-height:23px;font-size:12px}
+}
+@media(max-width:385px){
+  .learning-menu{grid-template-columns:minmax(0,1fr)}
+  .learning-menu a{display:grid;align-items:center;grid-template-columns:53px auto;column-gap:14px}
+  .learning-menu a span{grid-row:1/3;display:grid;justify-items:center;gap:6px}
+  .learning-menu a strong{margin:0}
+  .learning-menu a span b{font-size:11px}
+  .cancer-panel figure{background:transparent;padding:3px}
+  .cancer-panel th{font-size:12px}
+}

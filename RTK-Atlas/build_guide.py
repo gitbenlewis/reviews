@@ -1,7 +1,7 @@
 """Print companion to the RTK Atlas. Render from the same ordered, offline evidence as the reader."""
 
 from io import BytesIO
-from math import dist, log, sqrt
+from math import dist, exp, log, sqrt
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor, white
@@ -17,6 +17,7 @@ L, R = 43, W - 43
 WIDTH = R - L
 BOTTOM = 736
 DATE = "22 December 2026"
+UPDATE = "29 December 2026"
 INK = HexColor("#152f40")
 TEAL = HexColor("#006862")
 BLUE = HexColor("#3157a0")
@@ -66,6 +67,14 @@ CONTENTS = [
     (18, len(PAGES), "Clinical evidence", RED),
 ]
 
+PATHS = [
+    ("A", "Biology", "1, 21, 5, 22–24", TEAL),
+    ("B", "Molecular biology", "2, 25, 26, 3, 27, 4, 28, 11", BLUE),
+    ("C", "Cancer biology", "6, 29, 30, 7, 8, 31, 32, 12", RED),
+    ("D", "Pharmacology", "9, 33, 34, 10, 35, 12, 13, 36, 14–20", HexColor("#634881")),
+]
+WORKBOOK = len(PAGES) + 1
+
 
 def register_fonts():
     folder = Path("/System/Library/Fonts/Supplemental")
@@ -110,13 +119,16 @@ class Guide:
         self.pdf.setTitle("RTK Atlas | Receptor tyrosine kinases")
         self.pdf.setCreator("RTK Atlas")
         self.pdf.setAuthor("RTK Atlas")
-        self.pdf.setSubject("Educational review. Evidence reviewed through " + DATE)
-        self.pdf.setDateFormatter(lambda *_: "D:20261222120000Z")
+        self.pdf.setSubject(f"Educational review through {DATE}. Focused update on {UPDATE}.")
+        self.pdf.setDateFormatter(lambda *_: "D:20261229120000Z")
         self.data = data
-        self.records = {r["id"]: r for table in ("receptors", "assays", "pairs", "complexes", "trials")
+        self.records = {r["id"]: r for table in ("receptors", "assays", "pairs", "complexes", "trials", "pathways")
                         for r in data[table]}
         self.sources = {s["id"]: (i, s) for i, s in enumerate(data["sources"], 1)}
         self.cited = {}
+        self.labs = sorted(data["investigations"], key=lambda row: row["id"])
+        self.answers = WORKBOOK + len(self.labs) + 1
+        self.index = self.answers + len(PATHS)
         self.page = 0
 
     def text(self, x, y, value, size=11.5, font=BODY, color=INK, align="left"):
@@ -192,10 +204,10 @@ class Guide:
         self.box(L, 30, 6, 12, color)
         self.text(L+13, 40, "RTK ATLAS", 10, BOLD, INK)
         self.text(L+86, 40, group.upper(), 9.4, BOLD, color)
-        self.text(R, 40, "EVIDENCE THROUGH 22 DEC 2026", 9.4, BOLD, MUTED, "right")
+        self.text(R, 40, "FOCUSED UPDATE   /   29 DEC 2026", 9.4, BOLD, MUTED, "right")
         self.line(L, 51, R, 51)
         self.line(L, 748, R, 748)
-        for x, name, destination in [(L, "Contents", 2), (L+72, "Sources", len(PAGES)+1)]:
+        for x, name, destination in [(L, "Contents", 2), (L+62, "Activities", WORKBOOK), (L+125, "Sources", self.index)]:
             self.text(x, 766, name, 9.5, BOLD, BLUE)
             self.link(f"page-{destination}", x, 754, 54, 17)
         self.text(W/2, 766, "Educational reference only", 9.3, BODY, MUTED, "center")
@@ -323,10 +335,12 @@ class Guide:
         self.para(L, 633, "A receptor can bind a partner, activate a kinase and recruit signaling proteins. "
                   "The evidence for each step comes from a different experiment. Follow those distinctions through human receptor families, disease models and clinical comparisons.", size=12, step=16)
         self.line(L, 708, R, 708)
-        self.text(L, 731, "Evidence through " + DATE, 11, BOLD, INK)
+        self.text(L, 731, "Review through " + DATE + "   /   Focused update " + UPDATE, 10.4, BOLD, INK)
         self.text(L, 753, "Educational use only. No clinical recommendations.", 10.5, BODY, MUTED)
-        self.text(R, 744, "Contents    02", 12, BOLD, BLUE, "right")
-        self.link("page-2", R-98, 723, 98, 33)
+        self.text(R, 732, "Contents    02", 11, BOLD, BLUE, "right")
+        self.text(R, 753, f"Activities    {WORKBOOK}", 11, BOLD, BLUE, "right")
+        self.link(f"page-{WORKBOOK}", R-98, 739, 98, 19)
+        self.link("page-2", R-98, 716, 98, 22)
         self.pdf.showPage()
 
     def contents(self):
@@ -345,14 +359,17 @@ class Guide:
                 self.text(L+10, y+12, label, 11, BODY, INK)
                 self.text(R-78, y+12, chapter, 10, BODY, MUTED, "center")
                 self.text(R-10, y+12, f"{n:02d}", 11, BOLD, color, "right")
-                self.link(f"page-{n}", L, y, WIDTH, 17.4)
-                y += 17.4
+                self.link(f"page-{n}", L, y, WIDTH, 16.4)
+                y += 16.4
             y += 10
         self.line(L, y, R, y, BLUE)
-        self.text(L+10, y+18, "Source index and study locations", 11.5, BOLD, BLUE)
-        self.text(R-10, y+18, len(PAGES)+1, 11.5, BOLD, BLUE, "right")
-        self.link(f"page-{len(PAGES)+1}", L, y+1, WIDTH, 22)
-        self.end(y+24)
+        for label, page in [("Four learning paths and 16 investigations", WORKBOOK),
+                            ("Worked answers", self.answers), ("Source index and study locations", self.index)]:
+            self.text(L+10, y+15, label, 11, BOLD, BLUE)
+            self.text(R-10, y+15, page, 11, BOLD, BLUE, "right")
+            self.link(f"page-{page}", L, y, WIDTH, 19)
+            y += 19
+        self.end(y)
 
     def testing(self):
         top = self.begin("ERBB2 is the gene. HER2 is its receptor protein. Begin by naming what the laboratory actually measured in a specimen.")
@@ -978,7 +995,7 @@ class Guide:
         self.kit_plate()
         top = self.begin("Studies in advanced gastrointestinal stromal tumor compared outcomes by observed genotype or randomly assigned treatment. In mastocytosis, patients rated symptoms.")
         y = self.section(top, "S0033 randomized imatinib dose",
-                         "Among 428 genotyped participants, median time to progression was 24.7 months for 283 with KIT exon 11 changes and 16.7 months for 32 with exon 9 changes. Both groups received imatinib. The genotype comparison leaves the untreated course unknown.", "p18955451")
+                         "Of 428 genotyped participants, 397 entered the main analysis. Median time to progression was 24.7 months for 283 with KIT exon 11 changes and 16.7 months for 32 with exon 9 changes. Both groups received imatinib. The untreated course is unknown.", "p18955451")
         y = self.section(y, "Gastrointestinal stromal tumor with PDGFRA D842V",
                          "NAVIGATOR recorded 51 responses among 56 avapritinib recipients with PDGFRA D842V (91%, 95% CI 80% to 97%). The US indication includes PDGFRA exon 18 mutations. The D842V cohort represents a narrower population.",
                          "p33465704 c-fda-avapritinib")
@@ -1031,7 +1048,7 @@ class Guide:
                          "Infigratinib received accelerated approval in May 2021 for previously treated advanced cholangiocarcinoma with an FGFR2 fusion or rearrangement. In May 2024 FDA announced final withdrawal. The sponsor cited difficulty enrolling the required first-line confirmatory study and commercial feasibility. A withdrawal under those circumstances supplies no randomized estimate of efficacy.",
                          "c-fda-infigratinib")
         self.end(self.note(y, "Scope and illustration credits",
-                           "This selective educational review covers evidence available through "+DATE+". It does not replace current prescribing information. Original diagrams use the cited observations. Protein tracks use UniProt Consortium data (CC BY 4.0). Structural projections use wwPDB coordinates (CC0 1.0). The source index gives the accessions and study locations.",
+                           "Review through "+DATE+" with a focused update on "+UPDATE+". Consult current prescribing information. Original diagrams use the cited observations. Protein tracks use UniProt Consortium data (CC BY 4.0). Structural projections use wwPDB coordinates (CC0 1.0). The source index gives the accessions and study locations.",
                            "r-uni-P10721 pdb1M17"))
 
     def kit_trace(self, code, x, y):
@@ -1087,6 +1104,280 @@ class Guide:
                            "In a surgical series of gastrointestinal stromal tumors, seven of 15 patients with acquired imatinib resistance had a secondary KIT change. Models showed different inhibitor sensitivity for ATP-pocket and activation-loop changes. A single lesion may miss another resistant clone.",
                            "p15930355 p30792533"))
 
+
+    def workbook(self):
+        """Each investigation has a standalone plate and a two-way link to its worked answer."""
+        self.frame("Four learning paths", "INVESTIGATIONS", TEAL)
+        self.text(L, 87, "Four learning paths", 27, SERIF)
+        self.para(L, 101, "A cell stains for KIT. What else would you need to see before calling it a drug target? "
+                  "Pick a path. The chapter sequence refers to the reader. Each activity links to a printed example.",
+                  size=12, step=16, color=MUTED)
+        for i, (letter, name, route, color) in enumerate(PATHS):
+            y = 160 + i*143
+            self.box(L, y, WIDTH, 25, color)
+            self.text(L+10, y+17, letter+"   /   "+name, 11.2, BOLD, white)
+            self.text(R-10, y+17, "Chapters   "+route, 10.2, BODY, white, "right")
+            for j, lab in enumerate(self.labs[4*i:4*i+4]):
+                top = y+29+20*j
+                page = WORKBOOK+1+4*i+j
+                self.text(L+10, top+13, lab["id"], 10.7, BOLD, color)
+                self.text(L+47, top+13, lab["title"], 11.3)
+                self.text(R-100, top+13, f'Chapter {lab["chapter"]}', 10, BODY, MUTED, "right")
+                self.text(R-10, top+13, f"p. {page}", 10.6, BOLD, BLUE, "right")
+                self.link(f"page-{page}", L, top, WIDTH, 19)
+            self.text(L+10, y+124, "Worked answers", 10.6, BOLD, BLUE)
+            self.text(R-10, y+124, f"p. {self.answers+i}", 10.6, BOLD, BLUE, "right")
+            self.link(f"page-{self.answers+i}", L, y+109, WIDTH, 20)
+        self.end(724)
+
+        # Each exercise has a companion reading from the corresponding chapter.
+        reading = {"A1": 3, "A2": 4, "A3": 4, "A4": 2,
+                   "B1": 5, "B2": 2, "B3": 4, "B4": 2,
+                   "C1": 5, "C2": 3, "C3": 4, "C4": 5,
+                   "D1": 6, "D2": 6, "D3": 3, "D4": 6}
+        for n, lab in enumerate(self.labs):
+            chapter = self.data["chapters"][lab["chapter"]-1]
+            letter, name, _, color = PATHS[n//4]
+            key = lab["id"]
+            self.frame(key+"   /   "+lab["title"], f'{letter}   /   {name}   /   CH. {lab["chapter"]}', color)
+            self.text(L, 88, key+"   /   "+lab["title"], 24, SERIF)
+            y = self.para(L, 101, lab["question"], size=12.5, step=16.6, color=MUTED) + 18
+            y = self.activity_figure(key, y)
+            y = self.section(y, "Try this comparison", lab["example"], lab["refs"])
+            section = chapter["sections"][reading[key]-1]
+            y = self.section(y, section["title"], section["text"], section["refs"])
+            y = self.note(y, "Before checking the answer", lab["action"], [])
+            if y > 654:
+                raise ValueError(f"Activity {key} reaches its response area at {y:.1f}")
+            answer = self.answers+n//4
+            self.text(L, 682, "Your interpretation", 10.3, BOLD, MUTED)
+            self.line(L+106, 685, R, 685, RULE)
+            self.text(L, 717, "Back to paths   /   p. "+str(WORKBOOK), 10.8, BOLD, BLUE)
+            self.link(f"page-{WORKBOOK}", L, 699, 130, 25)
+            self.text(R, 717, f"Check {key}   /   p. {answer}", 10.8, BOLD, BLUE, "right")
+            self.link(f"page-{answer}", R-130, 699, 130, 25)
+            self.end(721)
+
+        for i, (letter, name, _, color) in enumerate(PATHS):
+            self.frame(f"{letter}   /   Worked answers", "ANSWER KEY", color)
+            self.text(L, 87, name+"   /   Worked answers", 25, SERIF)
+            self.text(L, 112, "Compare the observation with the limit below it. Select a title to return to its activity.", 11.6, BODY, MUTED)
+            y = 133
+            for j, lab in enumerate(self.labs[i*4:i*4+4]):
+                page = WORKBOOK+1+i*4+j
+                self.box(L, y, WIDTH, 26, PAPER)
+                self.box(L, y, 4, 26, color)
+                self.text(L+12, y+17, lab["id"]+"   /   "+lab["title"], 11.5, BOLD, color)
+                self.text(R-10, y+17, f"p. {page}", 10.5, BOLD, BLUE, "right")
+                self.link(f"page-{page}", L, y, WIDTH, 26)
+                top = self.para(L, y+33, lab["answer"], size=11.2, step=14.8)
+                top = self.para(L, top+5, lab["limitation"], size=10.7, step=14.1, color=MUTED)
+                self.cite(lab["refs"], R, top+12)
+                y = top+26
+            self.end(y-12)
+
+    def activity_figure(self, key, y):
+        """Readings and diagrams from the cited example. The plotted curves are labeled simulations."""
+        if key == "A1":
+            items = {t["id"]: t for t in self.data["tissues"]}
+            rows = []
+            for suffix in ("mast", "marrow", "gut", "pigment", "germ"):
+                t = items["b-site-"+suffix]
+                rows.append((t["tissue"], t["sender"], t["receiver"], t["refs"][:2]))
+            return self.table(y, ["Mouse tissue", "Candidate SCF source", "KIT-bearing cell", "Sources"],
+                              rows, [105, 209, 145, 67], size=10.4, step=13, pad=6)
+        if key == "A2":
+            return self.table(y, ["Receptor", "How the signal arrives", "What the picture needs", "Source"], [
+                ("INSR", "Insulin reaches a distant tissue.", "Circulation and a receptive cell", "p29453311"),
+                ("KIT", "A local cell presents SCF.", "Contact in the skin model", "p27619074"),
+                ("Eph", "An adjoining surface carries ephrin.", "Two facing cell membranes", "p10518221"),
+                ("DDR", "An extracellular matrix component acts as ligand.", "Collagen in its assembled context", self.records["b-path-ddr-collagen"]["refs"][:1]),
+                ("RET", "GDNF is presented to RET.", "A ligand and GFRα1 together", "p25242331"),
+            ], [78, 204, 188, 56], size=10.5, step=13.2, pad=6)
+        if key == "A3":
+            end = self.figure(y, 195, "Mouse Flt1   /   Compare what remains", "p7596436 p9689083", SKY)
+            for i, (name, desc) in enumerate([("Reference", "External region and kinase"),
+                                              ("Kinase deletion", "External region retained"),
+                                              ("Receptor loss", "Both regions absent")]):
+                x = L+88+175*i
+                self.text(x, y+47, name, 11.1, BOLD, INK, "center")
+                for dy in (90, 99):
+                    self.line(x-64, y+dy, x+64, y+dy, MUTED)
+                if i < 2:
+                    self.line(x, y+69, x, y+109, TEAL, 4)
+                    self.box(x-19, y+56, 38, 24, TEAL, 10)
+                if i == 0:
+                    self.box(x-16, y+108, 32, 25, BLUE, 9)
+                else:
+                    self.line(x-10, y+111, x+10, y+131, RED, 2)
+                    self.line(x-10, y+131, x+10, y+111, RED, 2)
+                self.text(x, y+152, desc, 10.4, BODY, INK, "center")
+            self.text(L+15, y+179, "Schematic. Compare vessel formation and migration as separate outcomes.", 10.4, BODY, MUTED)
+            return end
+        if key == "A4":
+            end = self.figure(y, 196, "Two windows on normal tissue", "p24742461 p42777963 p17403932", MINT)
+            self.text(L+16, y+46, "Adult mouse brain   /   CSF1R inhibition", 10.8, BOLD, TEAL)
+            self.flow(y+57, ["Before exposure", "Microglia depleted", "Recovery after withdrawal"], [117, 144, 175])
+            self.text(L+16, y+109, "Mouse tissue after injury   /   readouts from separate experiments", 10.8, BOLD, TEAL)
+            self.node(L+16, y+120, 233, "Myeloid MERTK   /   clearance", BLUE)
+            self.node(L+265, y+120, 245, "Skin MET   /   wound closure", INK)
+            self.para(L+16, y+157, "The sequence above is qualitative. The two injury models below it have their own observation windows and cell populations.", WIDTH-32, 10.5, 13, MUTED)
+            return end
+        if key == "B1":
+            end = self.figure(y, 206, "KIT   /   A sequence spans more than one structure", "r-uni-P10721 pdb2E9W pdb1T46 pdb3G0E", SKY)
+            origin, width = L+94, WIDTH-116
+            def x(pos):
+                return origin+(pos-1)*width/975
+            for i, (name, ranges, color) in enumerate([
+                ("P10721", [(1, 976)], INK), ("2E9W A", [(26, 514)], TEAL),
+                ("1T46", [(565, 693), (754, 935)], BLUE), ("3G0E", [(544, 693), (754, 935)], RED)
+            ]):
+                top = y+55+25*i
+                self.text(L+16, top+4, name, 10.3, BOLD, color)
+                self.line(origin, top, origin+width, top)
+                for lo, hi in ranges:
+                    self.box(x(lo), top-4, x(hi)-x(lo), 8, color)
+            for n in (1, 381, 446, 530, 816, 976):
+                self.line(x(n), y+45, x(n), y+144, MUTED, .5)
+                self.text(x(n), y+156, n, 9.3, BOLD, INK, "center")
+            self.dot(x(381), y+80, 4, INK)
+            self.dot(x(446), y+80, 4.7, RED)
+            self.dot(x(446), y+80, 3.3, white)
+            for sign in (-1, 1):
+                self.line(x(530)-3.5, y+80+sign*3.5, x(530)+3.5, y+80-sign*3.5, RED, 1.7)
+            self.para(L+16, y+169, "Bars show construct regions on the human precursor. On chain A of 2E9W the solid dot is a modeled site, the open circle is unresolved and the cross lies outside the construct.", WIDTH-32, 10.5, 13, MUTED)
+            return end
+        if key == "B2":
+            return self.table(y, ["Deposit", "Observed partner", "What to inspect", "Source"], [
+                ("2E9W", "Stem cell factor", "External modules and the interface between neighboring KIT chains", "pdb2E9W"),
+                ("1T46", "Imatinib", "The ATP pocket and nearby residues of the intracellular kinase", "pdb1T46"),
+                ("3G0E", "Sunitinib", "The inhibitory configuration of the segment next to the membrane", "pdb3G0E"),
+            ], [79, 139, 252, 56], size=11, step=14.5, pad=10)
+        if key == "B3":
+            return self.table(y, ["Compare", "Change tested", "Readouts to separate", "Source"], [
+                ("FLT3", "Tyr589 and Tyr591 in a duplication model", "Receptor activity, STAT5 and disease phenotype in mice", "p16627759"),
+                ("VEGFR2", "Tyr1175 to phenylalanine", "PLCγ domain binding in a pull-down, phosphorylation and DNA synthesis", "p11387210"),
+                ("PDGFRβ", "Tyr740 and Tyr751", "Ruffling, chemotaxis and a separate mitogenic response", "p8290276"),
+            ], [85, 150, 235, 56], size=10.9, step=14.4, pad=10)
+        if key in ("B4", "D1"):
+            pulse = key == "B4"
+            title = "Synthetic response   /   Two time courses" if pulse else "Synthetic binding   /   Washout at time zero"
+            end = self.figure(y, 222, title, [], SKY)
+            ticks = [0, 5, 10, 15] if pulse else [0, 10, 20, 30]
+            values = [[0, 1, 0, 0], [0, 1, 1, 1]] if pulse else [[50*exp(-k*t) for t in ticks] for k in (.1, .01)]
+            names = ["Pulse", "Sustained"] if pulse else ["Fast off", "Slow off"]
+            peak = 1 if pulse else 50
+            x = lambda t: L+52+232*t/ticks[-1]
+            z = lambda v: y+159-97*v/peak
+            for p in (0, .5, 1):
+                self.line(x(0), z(p*peak), x(ticks[-1]), z(p*peak), RULE)
+                self.text(x(0)-8, z(p*peak)+4, f"{p*peak:g}", 10, BODY, INK, "right")
+            for t in ticks:
+                self.text(x(t), y+175, str(t), 9.7, BODY, INK, "center")
+            self.text(L+50, y+47, "Activity (arbitrary units)" if pulse else "Sites occupied (%)", 10, BOLD, INK)
+            self.text(L+164, y+192, "Time (minutes)", 10.2, BODY, MUTED, "center")
+            for j, color in enumerate((TEAL, RED)):
+                trace = list(zip(ticks, values[j])) if pulse else [(t, 50*exp(-(.1, .01)[j]*t)) for t in range(31)]
+                if j:
+                    self.pdf.setDash([4, 3])
+                for (t0, a), (t1, b) in zip(trace, trace[1:]):
+                    self.line(x(t0), z(a), x(t1), z(b), color, 2)
+                self.pdf.setDash()
+                for t, v in zip(ticks, values[j]):
+                    if j:
+                        self.box(x(t)-2.4, z(v)-2.4, 4.8, 4.8, color)
+                    else:
+                        self.dot(x(t), z(v), 4, color)
+            for x0, title, shade in [(L+329, "min", INK), (L+394, names[0], TEAL), (L+475, names[1], RED)]:
+                self.text(x0, y+64, title, 10.1, BOLD, shade, "center")
+            for i, t in enumerate(ticks):
+                top = y+87+i*21
+                self.text(L+329, top, t, 10.6, BODY, INK, "center")
+                for j in range(2):
+                    value = values[j][i]
+                    self.text(L+394+j*81, top, f"{value:g}" if pulse else f"{value:.2f}%", 10.5, BODY, INK, "center")
+            self.text(L+16, y+211, f"Circles show {names[0].lower()} and squares show {names[1].lower()}. Both traces coincide at the start.", 9.8, BODY, MUTED)
+            return end
+        if key == "C1":
+            end = self.figure(y, 192, "Selected domains in three candidate products", "p37468447 p26286086 p17625570", MINT)
+            for i, (gene, labels, note) in enumerate([
+                ("MET", ["Outside", "TM", "Kinase"], "Exon 14 skipped"),
+                ("EGFR", ["Outside", "TM", "Kinase", "Kinase"], "Kinase repeated"),
+                ("ALK", ["EML4", "Kinase"], "New fusion partner"),
+            ]):
+                top = y+42+37*i
+                self.text(L+16, top+15, gene, 10.9, BOLD, INK)
+                dx = L+77
+                for segment in labels:
+                    width = 39 if segment == "TM" else 72
+                    color = {"TM": MUTED, "EML4": RED, "Kinase": BLUE}.get(segment, TEAL)
+                    self.node(dx, top-2, width, segment, color)
+                    dx += width+5
+                self.text(R-16, top+15, note, 10.5, BODY, INK, "right")
+            self.text(L+16, y+174, "TM marks the membrane helix. Blocks are schematic and other regions are omitted.", 10.3, BODY, MUTED)
+            return end
+        if key == "C2":
+            end = self.figure(y, 186, "Separate totals   /   Historical GIST series", "p14606094", SKY)
+            for i, (code, label) in enumerate([("protein", "KIT staining"), ("exon11", "KIT exon 11")]):
+                row = self.records["r-test-kit-"+code]
+                top = y+50 + i*43
+                self.text(L+15, top+13, label, 11, BOLD, INK)
+                self.box(L+126, top, 285, 18, white)
+                self.box(L+126, top, 285*row["positive"]/row["total"], 18, (TEAL, BLUE)[i])
+                self.text(R-22, top+13, f'{row["positive"]} / {row["total"]}', 11, BOLD, INK, "right")
+            self.para(L+15, y+133, "The bars show two marginal counts. There is no patient-by-patient alignment here. "
+                      "Try the greatest possible overlap, then the smallest.", WIDTH-30, 11, 14, MUTED)
+            return end
+        if key == "C3":
+            rows = []
+            for gene, group in (("erbb2", "intersection"), ("erbb2", "combined"), ("epha8", "intersection")):
+                p = self.records[f"r-tcga-brca-{gene}-{group}"]
+                rows.append((gene.upper()+" / "+group, p["mutationOnly"], p["both"], p["amplificationOnly"],
+                             p["neither"], p["eligible"], "r-tcga-brca-source"))
+            y = self.table(y, ["Breast specimen set", "Seq only", "Both", "Amp only", "Neither", "Total", "Source"],
+                           rows, [148, 67, 54, 77, 69, 56, 55], size=10.3, step=14.2, pad=8)
+            return self.para(L, y, "Seq denotes a qualifying sequence event. Amp denotes GISTIC +2. "
+                             "Every row uses specimens with a numeric copy-number call. Lists overlap.", size=10.9, color=MUTED)+17
+        if key == "C4":
+            y = self.table(y, ["Fictional GIST", "Before therapy", "During control", "At progression", "Context"], [
+                ("Lesion A", "Exon 11. Secondary sites tested negative.", "Imaging only", "Exon 11 and an ATP-pocket change", "p18623623"),
+                ("Lesion B", "No sample", "No sample", "Exon 11 and an activation-segment change", "p30792533"),
+            ], [94, 134, 97, 138, 63], size=10.7, step=14, pad=9)
+            return self.para(L, y, "The fictional timeline illustrates a sampling problem. Citations point to separate studies of resistance, not to an individual represented here.", size=10.7, color=MUTED)+17
+        if key == "D2":
+            return self.table(y, ["Intervention", "Required contact", "Another step to verify", "Source"], [
+                ("Gefitinib", "ATP site of the kinase", "Competition with intracellular ATP", "p18227510"),
+                ("Cetuximab", "External EGFR epitope", "Effects on ligand access or pairing", "pdb1YY9"),
+                ("Amivantamab", "EGFR and MET surfaces", "Receptor removal by immune cells", "p32747419"),
+                ("Aflibercept", "Soluble ligand", "Reduced free ligand availability", "p12177445"),
+                ("Trastuzumab deruxtecan", "External HER2 epitope", "Internalization, release and payload sensitivity", "p27166974"),
+            ], [118, 152, 200, 56], size=10.6, step=13.3, pad=6)
+        if key == "D3":
+            end = self.figure(y, 211, "Synthetic profiles   /   A matched two-hour sample", [], MINT)
+            for i, (label, data, units) in enumerate([
+                ("Free plasma drug", (10, 2), "nM"), ("Peripheral suppression", (60, 20), "%"),
+                ("Functional response", (12, 5), "AU")
+            ]):
+                x = L+16+168*i
+                self.text(x, y+53, label, 10.7, BOLD, INK)
+                for j, value in enumerate(data):
+                    top = y+74+j*42
+                    self.text(x, top+9, "AB"[j], 10.4, BOLD, (TEAL, BLUE)[j])
+                    self.box(x+16, top, 78, 10, white)
+                    self.box(x+16, top, 78*value/max(data), 10, (TEAL, BLUE)[j])
+                    self.text(x+99, top+9, f"{value} {units}", 10.2, BODY, INK)
+            self.para(L+16, y+154, "Compare A and B within each panel. Panels use different scales. AU means arbitrary units. "
+                      "Both total plasma concentrations are 100 nM. The brain concentration was not measured.",
+                      WIDTH-32, 10.8, 14.2, MUTED)
+            return end
+        if key == "D4":
+            rows = []
+            for code in ("s0033", "peak", "pioneer", "metlung"):
+                t = self.records["c-"+code]
+                rows.append((t["study"].split(" · ")[0], t["comparator"], t["endpoint"], t["refs"][:1]))
+            return self.table(y, ["Study", "Reference group", "Outcome", "Source"], rows, [112, 185, 173, 56],
+                              size=10.7, step=14, pad=8)
+        raise ValueError(f"Missing print comparison for {key}")
 
     def bibliography(self):
         """Keep each source in one block. Named destinations target that block on the page."""
@@ -1144,6 +1435,7 @@ def build_guide(data: dict) -> bytes:
     guide.assays()
     guide.interventions()
     guide.outcomes()
+    guide.workbook()
     guide.bibliography()
     guide.pdf.save()
     return stream.getvalue()

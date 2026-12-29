@@ -1,0 +1,137 @@
+﻿id,chapter,title,question,action,example,answer,limitation,refs,locators,urls
+A1,21,Who supplies the signal?,Can two KIT-positive cells live in different neighborhoods and depend on different sources of the same ligand?,"Choose an SCF source and a recipient. Try a matched tissue, then swap just one cell.",Select marrow endothelial and stromal cells with a blood-forming stem cell. Then keep the source and choose an interstitial cell of Cajal.,"Loss of Scf from local marrow sources reduced the mouse stem-cell pool. For the bowel, look to local neurons and the smooth muscle lineage. The marrow-to-bowel pair lacks support here.",Absence from this evidence set is different from an experimentally negative interaction.,"p22281595
+p10679775
+p7530333","Abstract, endothelial and leptin-receptor-positive stromal deletion of Scf in the marrow niche.
+Abstract, neural and smooth muscle markers in Kit ligand-expressing cells and observations in aganglionic bowel.
+Abstract, W-locus mutants, myenteric interstitial cells of Cajal and intestinal pacemaker activity.","https://pubmed.ncbi.nlm.nih.gov/22281595/
+https://pubmed.ncbi.nlm.nih.gov/10679775/
+https://pubmed.ncbi.nlm.nih.gov/7530333/"
+A2,22,Deliver the ligand,What must reach the receptor for the proposed interaction to be possible?,"Change the receptor and the way the cue arrives. Distinguish soluble ligand, contact, matrix and a presenting partner.",Compare circulating insulin at INSR with GDNF presented to RET. Remove GFRα1 from the RET model.,The RET assembly examined in this experiment involves both GDNF and GFRα1. Drawing GDNF alone omits part of the recognition surface. A plasma concentration would also miss the geometry of an Eph–ephrin contact.,The model tests what is represented by each experiment. It cannot exclude other modes of activation.,"p29453311
+p25242331
+p10518221","Figures 1–3 and abstract, intact insulin receptors in lipid nanodiscs, ligand-dependent shapes and separation of transmembrane regions.
+Abstract, contacts between RET, GDNF and GFRα1 and membrane-proximal association.
+Abstract, venous EphB4 expression and similar cardiovascular phenotypes in Ephb4 and ephrin-B2 mutant embryos.","https://pubmed.ncbi.nlm.nih.gov/29453311/
+https://pubmed.ncbi.nlm.nih.gov/25242331/
+https://pubmed.ncbi.nlm.nih.gov/10518221/"
+A3,23,Remove a receptor or its kinase,Does losing a whole receptor produce the same phenotype as losing its catalytic domain?,Choose a perturbation and predict its observed outcome. Find an experiment for which the comparison is unavailable.,Compare mouse Flt1 deletion with removal of the intracellular kinase region. Consider vascular organization and macrophage movement separately.,"Flt1 loss disrupted vascular organization. Mice lacking its kinase domain developed apparently normal vessels, while their macrophages showed reduced migration toward VEGF.",The two interventions leave different receptor parts in place. One normal readout cannot establish that every function survived.,"p7596436
+p9689083","Abstract, Flt1 loss, endothelial differentiation and disordered vascular assembly.
+Figures 1–4 and abstract, Flt1 kinase-domain deletion with ligand binding preserved, vascular development and macrophage migration.","https://pubmed.ncbi.nlm.nih.gov/7596436/
+https://pubmed.ncbi.nlm.nih.gov/9689083/"
+A4,24,Time the perturbation,Would loss during development predict the effect of transient inhibition in an adult?,Select a cell compartment and observation window. Name the endpoint and a possible normal-tissue concern before checking the evidence.,Compare microglial abundance during CSF1R inhibition in adult mice with abundance after inhibitor withdrawal.,"The microglial population fell during exposure and recovered after withdrawal. Separately, impaired clearance after myeloid Mertk loss in a mouse injury model raises a question about repair.","Receptor, species, tissue, injury and timing differ. A clinical toxicity claim needs human safety data for the actual intervention.","p24742461
+p42777963
+p22197934","Abstract, adult mouse microglia during CSF1R inhibition and after withdrawal. The cellular source of recovery is a separate question.
+Abstract, conditional Mertk deficiency in male mice, clearance of dead cells and recovery after brain injury.
+Abstract, linkage and sequencing in families with white-matter disease and ligand-induced phosphorylation of wild-type and mutant CSF1R.","https://pubmed.ncbi.nlm.nih.gov/24742461/
+https://pubmed.ncbi.nlm.nih.gov/42777963/
+https://pubmed.ncbi.nlm.nih.gov/22197934/"
+B1,25,Map a residue,"When a model has no coordinate for a sequence position, what is missing?","Locate a KIT site on the reference sequence, then switch structures. Compare a resolved site, a gap and a region outside the construct.","Use 2E9W chain A at positions 381, 446 and 530. Then look for Asp816 in the intracellular structure 1T46.",Arg381 has a modeled Cα. Position 446 is within the ectodomain construct but lacks a modeled point. Position 530 belongs to the membrane helix outside this construct. A kinase structure can show Asp816.,"Read the author chain, reference accession and construct changes together. A missing coordinate cannot establish a biological deletion.","r-uni-P10721
+pdb2E9W
+pdb1T46
+p17662946","UniProtKB 2026_04, entry 268, canonical sequence 1. Function, names, topology, processing, domains, active and binding sites, modified residues.
+Human KIT A/B and ligand C/D. mmCIF assembly 1, identity operation, atom_site, struct_ref_seq and struct_ref_seq_dif. Ligand alignment to UniProt P21583. Selected coordinates from wwPDB, CC0 1.0.
+X-ray coordinates, chain A, STI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Cell · Abstract, KIT extracellular structures before and after stem cell factor binding, D4 and D5 contacts, and cultured-cell tests of the D4 interface.","https://www.uniprot.org/uniprotkb/P10721/entry
+https://www.rcsb.org/structure/2E9W
+https://www.rcsb.org/structure/1T46
+https://pubmed.ncbi.nlm.nih.gov/17662946/"
+B2,26,Cross-examine a structure,Which claims can a single structural snapshot actually support?,Choose a structure and assess the proposed claim. Inspect the molecular partner and which parts of KIT are visible.,Compare the SCF complex 2E9W with the kinase complexes 1T46 and 3G0E. Ask which one shows signal transmission across an intact membrane.,The first shows extracellular recognition. The other two show intracellular inhibitor contacts. None records a continuous motion across the membrane or a drug response in a person.,Joining the views is a mechanistic interpretation across different constructs and conditions.,"pdb2E9W
+pdb1T46
+pdb3G0E
+p17662946
+p15123710
+p19164557","Human KIT A/B and ligand C/D. mmCIF assembly 1, identity operation, atom_site, struct_ref_seq and struct_ref_seq_dif. Ligand alignment to UniProt P21583. Selected coordinates from wwPDB, CC0 1.0.
+X-ray coordinates, chain A, STI. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+X-ray coordinates, chain A, B49. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Cell · Abstract, KIT extracellular structures before and after stem cell factor binding, D4 and D5 contacts, and cultured-cell tests of the D4 interface.
+Abstract, unbound and STI-571-bound KIT and the juxtamembrane segment. See 1T46.
+Abstract, KIT autoinhibition and D816H activation equilibrium. See 3G0E.","https://www.rcsb.org/structure/2E9W
+https://www.rcsb.org/structure/1T46
+https://www.rcsb.org/structure/3G0E
+https://pubmed.ncbi.nlm.nih.gov/17662946/
+https://pubmed.ncbi.nlm.nih.gov/15123710/
+https://pubmed.ncbi.nlm.nih.gov/19164557/"
+B3,27,Separate the readouts,"If kinase activity remains, does every branch of a signal still work?","Change a documented docking site and compare the receptor, partner and cell-level readouts. Identify which contacts were tested directly.",Choose the FLT3 duplication model with changes at Tyr589 and Tyr591. Move from receptor activity to STAT5 and the mouse phenotype.,Kinase activity persisted. STAT5 activation and the original myeloproliferative phenotype were lost. These observations support a requirement for the sites in this model.,A change in pathway output cannot establish a direct physical contact between FLT3 and STAT5.,"p16627759
+p11387210
+p8290276","Figures 1–5, wild-type FLT3 and internal tandem duplication, Tyr589/Tyr591 substitutions, STAT5 activation and mouse disease phenotype.
+Figures 2–3, KDR phosphorylation sites. Figures 4–7, Tyr1175 substitution, phospholipase Cγ, MAP kinase, DNA synthesis and primary endothelial cells. Figure 8, PLCγ SH2 domain pull-down and competition with a phosphopeptide.
+Abstract, PDGFRβ Tyr740/Tyr751 and Met743/Met754 substitutions, mitogenic activity, ruffling and directed migration.","https://pubmed.ncbi.nlm.nih.gov/16627759/
+https://pubmed.ncbi.nlm.nih.gov/11387210/
+https://pubmed.ncbi.nlm.nih.gov/8290276/"
+B4,28,Look beyond the peak,Can two responses reach the same maximum but deliver different integrated signals?,Change the last observed time and the summary measure. Check the table behind the curves.,"Synthetic activity at 0, 5, 10 and 15 minutes is 0, 1, 0, 0 for a pulse and 0, 1, 1, 1 for a sustained response.",Both reach 1. Trapezoids through 5 minutes give 2.5 for each. Through 15 minutes they give 5 versus 12.5 activity units × minutes. The sustained signal adds two full intervals after the peak.,The numbers are illustrative. The PC12 study compared two ligands and measured different time courses. It did not produce these synthetic samples.,"p1334404
+p28988771","Abstract, time courses of MAP kinase kinase activity and nuclear redistribution of MAP kinase after nerve growth factor or EGF in PC12 cells.
+Figures 4–7, EGFR dimer strength and lifetime, signal persistence and differentiation in MCF-7 breast cancer cells.","https://pubmed.ncbi.nlm.nih.gov/1334404/
+https://pubmed.ncbi.nlm.nih.gov/28988771/"
+C1,29,Reconstruct the product,What would a rearrangement or splice call have to preserve to encode an active kinase?,"Switch between MET exon skipping, a duplicated EGFR kinase and an ALK fusion. Add DNA, RNA and functional evidence in order.",A DNA change near MET exon 14 suggests altered splicing. Look for an RNA junction connecting exons 13 and 15.,"Skipping removes a regulatory region containing Tyr1003 while retaining the kinase. The RNA junction supports the altered transcript. Protein abundance, turnover and signaling require further evidence.","A breakpoint alone cannot establish frame, stable protein or dependence. The diagrams show concepts and are not drawn to sequence scale.","p30639620
+p37468447
+p26286086
+p17625570
+p38877018","J Thorac Oncol · Abstract, Results. Read the 286 paired specimens separately from the two screening groups.
+Abstract, lung tumor sequencing and the comparison of MET exon 14 skipping with Y1003F for transcription, downstream signaling and mobility.
+Abstract, lung adenocarcinoma with tandem duplication of the EGFR kinase domain and functional evidence for activation.
+Abstract, EML4–ALK identification in non-small cell lung cancer, fusion transcripts and transformation of mouse fibroblasts.
+Abstract, kinase fusion architecture and context across human tumor types.","https://pubmed.ncbi.nlm.nih.gov/30639620/
+https://pubmed.ncbi.nlm.nih.gov/37468447/
+https://pubmed.ncbi.nlm.nih.gov/26286086/
+https://pubmed.ncbi.nlm.nih.gov/17625570/
+https://pubmed.ncbi.nlm.nih.gov/38877018/"
+C2,30,From marker to dependency,When does a stain support a claim about what drives growth?,"Choose a tissue. Reveal the assay, a functional comparison and a patient observation. Revise the claim after each step.","In a historical GIST series, 91 of 94 tumors stained for KIT and 38 of 94 had an exon 11 change. How many had both?",The marginal totals alone allow 35 to 38 with both. The minimum is 91 + 38 − 94. The maximum is the smaller positive total. A stain alone cannot identify an activating alteration.,The assay covered one region. Functional experiments and treatment outcomes come from separate populations.,"p14606094
+p9438854
+p16998931
+p18955451","Abstract and Results, KIT immunoreactivity and separate exon 11 screening in the 94 GIST cases. Use the two marginal totals.
+Abstract, KIT sequencing in five gastrointestinal stromal tumors, ligand-independent receptor activation and cellular transformation assays.
+Abstract, KIT staining categories and progression-free survival in patients receiving imatinib.
+Full text PMC2651078. Results and Figure 1 for enrollment and eligibility, Figure 2 for time to progression, statistical appendix for deaths, time origin and censoring.","https://pubmed.ncbi.nlm.nih.gov/14606094/
+https://pubmed.ncbi.nlm.nih.gov/9438854/
+https://pubmed.ncbi.nlm.nih.gov/16998931/
+https://pubmed.ncbi.nlm.nih.gov/18955451/"
+C3,31,Turn the denominator around,What changes when the same overlap is divided by a different positive set?,"Select a breast study gene, a sample list and a conditioning event. Read all four counts, then reverse the question.","For ERBB2 in the intersection there are 23 sequence-only, 6 shared, 116 amplification-only and 907 neither. The combined list has 23, 6, 112 and 855.","In the intersection 6/29 is 20.7% and 6/122 is 4.9%. Under the combined definition the latter becomes 6/118, or 5.1%. For EPHA8 an empty sequence-positive group gives an undefined fraction.",These are overlapping sets of selected specimens. The table measures neither a treatment outcome nor co-occurrence within a single cell.,"r-tcga-brca-source
+r-cbio
+p21527027","brca_tcga_pan_can_atlas_2018 · import 2026-12-09. Compare _sequenced ∩ _cna against _cnaseq. Use _mutations and discrete _gistic profiles, counted by shared specimen ID.
+Questions on mutation and putative copy-number data and GISTIC thresholds. Accessed 22 December 2026. Each study’s discrete profile defines +2 as high-level amplification.
+Genome Biol · Abstract and Methods, separation of broad and focal copy-number changes.","https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018
+https://docs.cbioportal.org/user-guide/faq/
+https://pubmed.ncbi.nlm.nih.gov/21527027/"
+C4,32,Sample a second lesion,When did a newly detected resistance change appear?,Choose a site and date in a fictional GIST. Compare a measured negative with a visit when the site was never sampled.,At progression an activation-segment change appears in the first available biopsy of lesion B. Lesion A carries a different secondary change.,The result supports spatial variation at progression. Either an earlier small population or later evolution could explain the finding. An earlier B sample with known coverage would narrow the possibilities.,"The case is fictional. The source study sampled several metastases per person. Lesions are not independent patients, and co-detection does not establish a shared clone.","p18623623
+p30792533
+p15930355","Abstract, multiple progression specimens from patients with GIST and distinct secondary KIT changes.
+Abstract, secondary KIT mutation classes and differences between tested inhibitors.
+Abstract, comparison of acquired, primary and absent resistance. See the 15 acquired cases.","https://pubmed.ncbi.nlm.nih.gov/18623623/
+https://pubmed.ncbi.nlm.nih.gov/30792533/
+https://pubmed.ncbi.nlm.nih.gov/15930355/"
+D1,33,Hold affinity constant,How can the same equilibrium occupancy yield different amounts of binding ten minutes after washout?,"Choose the free concentration, dissociation kinetics and time. Compare the two reversible binding models after complete removal of free ligand.",Synthetic free concentration and Kd are both 10 nM. The two dissociation rates are 0.1 and 0.01 per minute. Start at equilibrium.,"Each begins at 50% occupancy. After ten minutes, 50% × exp(−1) gives 18.4%, while 50% × exp(−0.1) gives 45.2%. Residence times are 10 and 100 minutes.","This model omits rebinding, target turnover and covalent chemistry. Occupancy alone cannot define efficacy or a dose.","p36040645
+p31030171
+t-binding-manual","Reversible binding and dissociation equations, association rate, dissociation rate and occupancy.
+Binding kinetics, free concentration over time and assumptions for interpreting target occupancy.
+Binding equilibrium, dissociation constant and competition binding measurements. Updated July 2018.","https://pubmed.ncbi.nlm.nih.gov/36040645/
+https://pubmed.ncbi.nlm.nih.gov/31030171/
+https://www.ncbi.nlm.nih.gov/sites/books/NBK91992/"
+D2,34,Remove the contact,"If only part of a receptor is available, which interventions retain their proposed binding site?","Switch modality and remove an extracellular or intracellular region. Identify the needed contact, subsequent cell machinery and the evidence for action.",Consider a schematic EGFR missing its ectodomain but retaining its transmembrane helix and kinase. Compare cetuximab with gefitinib.,"The cetuximab epitope is absent. The ATP pocket remains a candidate for gefitinib binding. In separate purified kinase experiments, binding changed with the exact EGFR sequence.",The hypothetical receptor has no measured clinical response. The binding constants come from other constructs.,"pdb1YY9
+p15837620
+p18227510
+p27166974","X-ray coordinates, chain A and C, D, Cetuximab Fab. mmCIF atom_site, struct_ref_seq, struct_ref_seq_dif and chemical component records. Selected coordinates from wwPDB, CC0 1.0.
+Abstract, tethered conformation and antibody contacts on domain III. See 1YY9.
+Tables 1 and 2 and accompanying text on gefitinib binding, ATP dependence and gatekeeper context.
+Table 1 and Figures 1–5, payload permeability, mixed cultures and distant controls.","https://www.rcsb.org/structure/1YY9
+https://pubmed.ncbi.nlm.nih.gov/15837620/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2538882/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4946713/"
+D3,35,Compare free exposure,Will two profiles with equal total plasma concentration show equal target coverage?,"Read each synthetic profile at the same time. Compare total drug, free drug, peripheral biomarker and function. Decide whether tissue exposure can be ranked.","At two hours both profiles contain 100 nM total plasma drug. Fractions unbound are 10% and 2%. Peripheral signal suppression is 60% and 20%, with responses of 12 and 5 arbitrary units.",Free plasma concentrations are 10 and 2 nM. The biomarker and function are separate simulated observations. Without tissue measurements neither profile establishes greater target occupancy in brain tissue.,These illustrative curves have no patient data. Tracer uptake or plasma concentration cannot replace a local free-drug measurement.,"p31266753
+p31006308
+p29174542","Abstract, unbound tissue-to-plasma partition and mechanisms of concentration asymmetry.
+Abstract, healthy participants, carbon-11 osimertinib imaging and the analysis of brain distribution.
+Abstract and live-cell profiling figures, intracellular ATP and occupancy versus biochemical binding.","https://pubmed.ncbi.nlm.nih.gov/31266753/
+https://pubmed.ncbi.nlm.nih.gov/31006308/
+https://pubmed.ncbi.nlm.nih.gov/29174542/"
+D4,36,Match a claim to a study,"Which study could answer a question about genotype, progression, symptoms or survival?",Choose a proposed claim and a comparison. Decide whether the evidence fits or is insufficient. Check the population and endpoint together.,Can the three S0033 genotype medians tell us the benefit of imatinib over no treatment? Which trial instead tested adding an agent to sunitinib?,There is no untreated S0033 arm. PEAK tested a regimen after imatinib. PIONEER studied symptoms in indolent mastocytosis. METLung did not demonstrate improved overall survival for its regimen.,These populations and endpoints cannot support a rank order across drugs. A registry enrollment and an analysis denominator can differ.,"p18955451
+c-fda-bezuclastinib
+p38320129
+c-fda-ava-ism-label
+p27937096","Full text PMC2651078. Results and Figure 1 for enrollment and eligibility, Figure 2 for time to progression, statistical appendix for deaths, time origin and censoring.
+24 November indication, PEAK study population, central review, crossover and boxed liver warning.
+PIONEER abstract, Methods and Results, total symptom score range and week 24 change, serum tryptase and adverse events.
+Section 14.3, Tables 12 and 13 on page 31. Week 24 symptom estimates, missing values and separate mast cell burden endpoints in PIONEER.
+METLung abstract, Patients and Methods and Results. Intent-to-treat survival, deaths, progression and serious adverse events. Published online in 2016, journal issue in 2017.","https://pubmed.ncbi.nlm.nih.gov/18955451/
+https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors
+https://pubmed.ncbi.nlm.nih.gov/38320129/
+https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/212608s021lbl.pdf
+https://pubmed.ncbi.nlm.nih.gov/27937096/"

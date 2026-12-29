@@ -26,7 +26,8 @@ const attrList = (nodes, attr) => nodes.evaluateAll((els, name) => els.map(el =>
 const kitSites = {scf: 381, juxtamembrane: 557, pocket: 670, loop: 816};
 
 // Check links against the source records. An unknown hash can otherwise fall back to a valid-looking first row.
-const links = new Set(['#view', '#home', '#chapters', '#structures', '#pairs', '#downloads', '#kit',
+const links = new Set(['#paths', ...'ABCD'.split('').map(path => '#paths/' + path),
+  ...data.investigations.map(lab => '#lab/' + lab.id), '#view', '#home', '#chapters', '#structures', '#pairs', '#downloads', '#kit',
   ...Object.keys(kitSites).map(mode => '#kit/' + mode),
   'https://creativecommons.org/licenses/by/4.0/', ...data.sources.map(s => s.url)]);
 for (const name of browsers) {
@@ -38,7 +39,11 @@ for (const c of data.chapters) {
   links.add(base).add(base + '/check');
   c.sections.forEach((_, i) => links.add(base + '/' + (i + 1)));
 }
-for (const pair of data.pairs) links.add('#pairs/' + pair.gene + '/' + pair.cohortId);
+for (const pair of data.pairs) {
+  const base = '#pairs/' + pair.gene + '/' + pair.cohortId;
+  links.add(base);
+  for (const measure of ['givenSequence', 'givenCopy']) links.add(base + '/' + pair.membership + '/' + measure);
+}
 for (const c of data.complexes) links.add('#structures/' + c.pdb).add('https://files.rcsb.org/download/' + c.pdb + '.cif');
 
 function validLink(href) {
@@ -428,6 +433,105 @@ async function checkClinical(page) {
   }
 }
 
+async function checkLearning(page) {
+  const control = selector => page.locator(selector);
+  const current = () => new URL(page.url()).hash;
+  for (const letter of 'ABCD') {
+    await route(page, 'paths/' + letter, '[data-path="' + letter + '"]');
+    const guide = page.locator('.path-guide');
+    for (const lab of data.investigations.filter(l => l.id[0] === letter)) {
+      const target = '#lab/' + lab.id;
+      assert.equal(await guide.locator('a[href="' + target + '"]').count(), 1);
+      assert.equal(await guide.locator('a[href="#chapter/' + lab.chapter + '"]').count(), 1);
+    }
+  }
+  for (const lab of data.investigations) {
+    await route(page, 'lab/' + lab.id, '[data-lesson="' + lab.id + '"] .lab-body');
+    await contains(page, lab.title, lab.question, lab.action);
+    const choices = page.locator('.lab-body select');
+    assert.ok(await choices.count(), lab.id);
+    const first = choices.first();
+    const initial = await first.inputValue();
+    await first.selectOption({index:1});
+    assert.ok(current().startsWith('#lab/' + lab.id + '/'), current());
+    await checkPage(page);
+    await page.locator('.lesson-answer summary').press('Enter');
+    await contains(page, lab.example, lab.answer, lab.limitation);
+    assert.deepEqual(await attrList(page.locator('.lesson-answer [data-cite]'), 'data-cite'), lab.refs);
+    await page.locator('#lesson-reset').press('Enter');
+    assert.equal(current(), '#lab/' + lab.id);
+    assert.equal(await first.inputValue(), initial);
+    assert.equal(await page.locator('.lesson-answer[open]').count(), 0);
+  }
+  await route(page, 'lab/A1/marrow/gut', '#bio-sender');
+  assert.equal(await page.locator('.lab-body').getAttribute('data-match'), 'false');
+  await control('#bio-receiver').selectOption('marrow');
+  assert.equal(await page.locator('.lab-body').getAttribute('data-match'), 'true');
+  await route(page, 'lab/B1/2E9W/446', '#bio-position');
+  assert.equal(await control('#bio-position').inputValue(), '446');
+  await route(page, 'lab/B4/area/15', '#bio-until');
+  await contains(page, '12.5');
+  await control('#bio-until').selectOption('5');
+  await contains(page, '2.5');
+  await route(page, 'lab/C1/MET/function', '#cancer-level');
+  await contains(page, record('alterations','b-alt-met-ex14').evidence);
+  await route(page, 'lab/C2/gist/study', '#cancer-stage');
+  await contains(page, '35 and 38', record('trials','c-s0033').estimate);
+  await route(page, 'lab/C3', '#overlap-answer');
+  assert.equal(await control('#overlap-answer').innerText(), '6 / 29 · 20.7%');
+  await control('#cancer-given').selectOption('amplification');
+  assert.equal(await control('#overlap-answer').innerText(), '6 / 122 · 4.9%');
+  await control('#cancer-list').selectOption('combined');
+  assert.equal(await control('#overlap-answer').innerText(), '6 / 118 · 5.1%');
+  assert.equal(current(), '#lab/C3/ERBB2/combined/amplification');
+  await page.reload();
+  assert.equal(await control('#overlap-answer').innerText(), '6 / 118 · 5.1%');
+  const source = page.locator('.lab-body [data-cite]').first();
+  await source.press('Enter');
+  await page.locator('#overlay[open] .external').waitFor();
+  await page.keyboard.press('Escape');
+  assert.ok(await focused(source));
+  await page.locator('.cancer-scene a[href^="#pairs/"]').press('Enter');
+  assert.equal(await control('#pair-membership').inputValue(), 'combined');
+  assert.equal(await control('#pair-measure').inputValue(), 'givenCopy');
+  await page.goBack();
+  await contains(page, '5.1%');
+  await control('#cancer-given').selectOption('sequence');
+  await control('#cancer-list').selectOption('intersection');
+  await control('#cancer-gene').selectOption('EPHA8');
+  await contains(page, '0 / 0 · Undefined');
+  await control('#cancer-given').selectOption('amplification');
+  await contains(page, '0 / 1 · 0.0%');
+  await route(page, 'lab/C4/B/start', '#cancer-time');
+  await contains(page, 'no baseline specimen');
+  await control('#cancer-time').selectOption('progression');
+  await contains(page, 'activation-segment change');
+  await route(page, 'lab/D1', '#pharm-time');
+  await contains(page, '18.39%', '45.24%');
+  await control('#pharm-time').press('Home');
+  await contains(page, '50.00%');
+  await route(page, 'lab/D2/cetuximab/external', '#pharm-agent');
+  assert.equal(await control('#pharm-agent').inputValue(), 'cetuximab');
+  await route(page, 'lab/D3/2/unknown', '#pharm-tissue');
+  assert.equal(await control('#pharm-hour').inputValue(), '2');
+  assert.equal(await control('#pharm-tissue').inputValue(), 'unknown');
+  await route(page, 'lab/D4/untreated/c-s0033', '#pharm-claim');
+  await control('#pharm-insufficient').press('Enter');
+  assert.equal(await control('#pharm-grade').getAttribute('data-correct'), 'true');
+  await control('#pharm-claim').selectOption('progression');
+  await control('#pharm-study').selectOption('c-peak');
+  await control('#pharm-match').press('Enter');
+  assert.equal(await control('#pharm-grade').getAttribute('data-correct'), 'true');
+  await contains(page, record('trials','c-peak').estimate);
+  await route(page, 'lab/Z9', '.learning-menu');
+  await contains(page, 'could not be found');
+  await page.keyboard.press('/');
+  await page.locator('#find-q').fill('turn the denominator around');
+  await page.locator('#find-results a[href="#lab/C3"]').press('Enter');
+  await page.locator('#overlap-answer').waitFor();
+  await checkPage(page);
+}
+
 async function smoke(page) {
   await checkOpening(page);
   await checkKIT(page);
@@ -437,6 +541,7 @@ async function smoke(page) {
   await checkStructures(page);
   await checkInterventions(page);
   await checkClinical(page);
+  await checkLearning(page);
   await route(page, 'downloads', 'a[download]');
 }
 

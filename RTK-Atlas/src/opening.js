@@ -1,5 +1,5 @@
 // The illustrations are conceptual. Counts and citation targets come from the assay records.
-function renderOpening(element, cite, state) {
+function renderOpening(element, cite, state, paths) {
   const modes = {
     sequence: {label:'Sequence', heading:'An insertion in exon 20',
       result:'ERBB2 mutation', context:'Three of the four tumors with a mutation carried the illustrated YVMA insertion.',
@@ -98,14 +98,14 @@ function renderOpening(element, cite, state) {
   ];
   element.innerHTML=`<section class="rtk-opening" aria-labelledby="rtk-title">
     <div class="rtk-intro">
-      <div class="rtk-label"><i></i>Molecular oncology</div>
+      <div class="rtk-label"><i></i>Biology to pharmacology</div>
       <h1 id="rtk-title">Receptor<br><em>tyrosine kinases</em></h1>
-      <p>How does a signal cross the cell membrane? Follow a receptor from its normal role to a molecular test, a drug target and a clinical study.</p>
-      <div class="rtk-actions">${link('chapters','Browse '+D.chapters.length+' chapters','rtk-solid')}${link('kit','Explore the KIT example')}</div>
-      <small>Evidence reviewed through 22 December 2026</small>
+      <p>A cell stains for KIT. Does it depend on that receptor to grow? Follow the evidence from a normal tissue to a kinase, a tumor and a clinical study.</p>
+      <div class="rtk-actions">${link('paths','Start with the KIT stain','rtk-solid')}${link('kit','Inspect the receptor')}</div>
+      <small>Review through 22 December 2026 · Focused update 29 December 2026</small>
     </div>
     <figure class="rtk-plate">
-      <div class="rtk-head"><span>Fig. 01</span><strong>One receptor, three tests</strong></div>
+      <div class="rtk-head"><span>Fig. 01</span><strong>HER2 · One receptor, three tests</strong></div>
       <div class="rtk-options" role="group" aria-label="Choose a HER2 test">${Object.entries(modes).map(([key,mode])=>`<button type="button" data-test-mode="${key}">${mode.label}</button>`).join('')}</div>
       <div class="rtk-scene">
         <div class="rtk-artwork" id="rtk-figure" role="img"></div>
@@ -123,6 +123,7 @@ function renderOpening(element, cite, state) {
       }).join('')}</figcaption>
     </figure>
   </section>
+  ${paths}
   <section class="rtk-routes" aria-label="Study HER2">
     <div><h2>Follow HER2</h2><p>From the protein to the population</p></div>
     ${route.map(([to,name,desc],i)=>`<div><span>0${i+1}</span>${link(to,name)}<p>${desc}</p></div>`).join('')}

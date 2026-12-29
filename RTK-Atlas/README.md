@@ -2,9 +2,20 @@
 
 ## Receptor tyrosine kinases in health and cancer
 
-[Open the atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/) · [Read the 40-page guide](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Download 18 evidence tables](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Browse the sources](REFERENCES.md)
+[Open the atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/) · [Read the 66-page guide](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Download 21 evidence tables](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Browse the sources](REFERENCES.md)
 
-**Evidence reviewed through 22 December 2026**
+**Review through 22 December 2026 · Focused update on 29 December 2026**
+
+A pathologist sees a positive KIT stain. Does the tumor depend on KIT? What evidence would show whether a drug helps? [Follow the same observation through four paths](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths). Each path includes four investigations. Change the inputs, make a prediction and open the worked example to check your interpretation.
+
+| Reading path | Try an investigation |
+| --- | --- |
+| [A · Biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/A) | [Identify the source of stem cell factor](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/A1/marrow/marrow) in the bone marrow. Change the receiving cell and check which pair the study tested. |
+| [B · Molecular biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/B) | [Find KIT residue 446](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/B1/2E9W/446). Compare it with 381 and 530. Why might a position lack coordinates? |
+| [C · Cancer biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/C) | [Compare ERBB2 sequence events and amplification](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/C3/ERBB2/combined/amplification). Hold the six overlapping specimens fixed and change the denominator. |
+| [D · Pharmacology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/D) | [Simulate removal of free ligand](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/D1/10/10/0.01). Why can two ligands with the same equilibrium affinity leave at different rates? Then [compare three KIT studies](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/D4). |
+
+For paper study, start with the [activity map on page 29](output/pdf/RTK-reference-guide.pdf#page=29). Pages 30–45 have space for your answers. Compare them with the worked interpretations on pages 46–49. The numbered source list starts on page 50.
 
 ### Start with KIT
 
@@ -19,7 +30,7 @@
 
 What does “HER2 positive” mean? In one study of lung adenocarcinoma, investigators tested 148 specimens for mutations, 175 for gene amplification and 25 for protein expression. Change the [test on the opening diagram](https://gitbenlewis.github.io/reviews/RTK-Atlas/#home/sequence) to see which part of the receptor each measurement describes and why the denominators differ. Check the [original study](https://pubmed.ncbi.nlm.nih.gov/26723242/) before drawing conclusions from a zero.
 
-The 20 [chapters](https://gitbenlewis.github.io/reviews/RTK-Atlas/#chapters) include 40 questions with cited explanations. The directory covers 58 human proteins in 20 historical families. Biology, structures, drugs, trials and US regulatory actions are selected examples. This educational review does not give treatment advice.
+The 36 [chapters](https://gitbenlewis.github.io/reviews/RTK-Atlas/#chapters) contain 228 sections and 72 questions with cited explanations. The [source index](REFERENCES.md) lists 493 records. The directory covers 58 human proteins in 20 historical families. Biology, structures, drugs, trials and US regulatory actions are selected examples. This educational review does not give treatment advice.
 
 ## Use the atlas offline
 
@@ -80,6 +91,14 @@ python3 -B python_rust.py ERBB2
 | [Therapy](data/therapy.json) and [structure files](data/structures/) | Interventions, PubChem drawings, experimental coordinate subsets, clinical and model evidence on resistance. |
 | [Clinical evidence](data/clinical.json) | Trial analyses, cases and selected US regulatory actions. Several rows can describe one trial. |
 | [Browser inputs](src/), [builder](build.py) and [guide renderer](build_guide.py) | Inputs for the single-file reader, linked guide, [source index](REFERENCES.md), [CSV tables and archive](output/data/). |
+
+The expanded edition keeps the original 18 table headers and adds three tables.
+
+| Table | Unit of observation |
+| --- | --- |
+| [tissues.csv](output/data/tissues.csv) | A tissue context or a limit on what is known about a family. Check the sender, receiver, signal and readout before generalizing. |
+| [measurements.csv](output/data/measurements.csv) | One reported value with its system, units, assay conditions and interpretation. Compare like measurements within an experiment. |
+| [investigations.csv](output/data/investigations.csv) | One activity linked by chapter number, with instructions, a worked example and the limit of the inference. Simulated values illustrate assumptions and cannot determine a dose. |
 
 The CSVs use UTF-8 with a byte order mark. Use a CSV reader that respects quoted line breaks. Within a row, each line of `refs` corresponds to the same line of `locators` and `urls`. Join each source ID to `id` in [sources.csv](output/data/sources.csv). In [quizzes.csv](output/data/quizzes.csv), `correct` is the zero-based index into the line-separated choices. In [trials.csv](output/data/trials.csv), blank count fields mean the row supplies no single numerator and denominator. Read the endpoint, assessment and text estimate before using a number.
 

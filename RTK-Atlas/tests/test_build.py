@@ -69,6 +69,11 @@ class ExportTests(unittest.TestCase):
             (src / "opening.css").write_text("h1 { color: teal }")
             (src / "kit.js").write_text("function renderKIT() {}")
             (src / "kit.css").write_text(".kit-example { color: navy }")
+            for name in ("biology", "pharmacology"):
+                (src / f"{name}.js").write_text(f"// {name} lab script")
+                (src / f"{name}.css").write_text(f"/* {name} lab style */")
+            (src / "learning.js").write_text("function renderInvestigation() {}")
+            (src / "learning.css").write_text(".investigation { color: navy }")
             (root / "agent_files").mkdir()
             (root / "agent_files/notes.txt").write_text("private marker")
             document = build.standalone(root, {"title": "</script><p>text", "sample": "α"}).decode()
@@ -77,6 +82,7 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn("private marker", document)
             self.assertIn("function renderKIT()", document)
             self.assertIn(".kit-example", document)
+            self.assertIn("function renderInvestigation()", document)
             self.assertIn("α", document)
 
     def test_deterministic_archive(self):
@@ -99,6 +105,11 @@ class IntegratedTests(unittest.TestCase):
             ("pairs", "eligible", -1, "partition"),
             ("trials", "positive", -1, "fraction"),
             ("assays", "refs", ["unknown"], "Unknown source"),
+            ("measurements", "drugId", "t-drug-imatinib", "Measurement and intervention"),
+            ("measurements", "unit", "", "pharmacology measurement"),
+            ("investigations", "chapter", 0, "investigation or chapter"),
+            ("investigations", "chapter", 22, "investigation or chapter"),
+            ("trials", "registry", "NCT00000000", "registry links"),
         ]
         for table, key, value, message in changes:
             with self.subTest(table=table):
@@ -106,6 +117,27 @@ class IntegratedTests(unittest.TestCase):
                 data[table][0][key] = value
                 with self.assertRaisesRegex(ValueError, message):
                     build.validate(data)
+
+    def test_missing_investigation(self):
+        data = build.read_data(ROOT)
+        data["investigations"] = [row for row in data["investigations"] if row["id"] != "A1"]
+        with self.assertRaisesRegex(ValueError, "Missing investigation for A1"):
+            build.validate(data)
+
+    def test_family_context(self):
+        data = build.read_data(ROOT)
+        data["tissues"] = [row for row in data["tissues"] if row["gene"] != "STYK1"]
+        with self.assertRaisesRegex(ValueError, "tissue example"):
+            build.validate(data)
+
+    def test_distinct_kit_assays(self):
+        data = build.read_data(ROOT)
+        rows = {row["id"]: row for row in data["assays"]}
+        protein, exon = (rows["r-test-kit-" + key] for key in ("protein", "exon11"))
+        self.assertEqual((protein["positive"], protein["total"]), (91, 94))
+        self.assertEqual((exon["positive"], exon["total"]), (38, 94))
+        self.assertIn("p14606094", set(protein["refs"]) & set(exon["refs"]))
+        self.assertNotEqual(protein["method"], exon["method"])
 
     def test_downloads(self):
         data = build.read_data(ROOT)

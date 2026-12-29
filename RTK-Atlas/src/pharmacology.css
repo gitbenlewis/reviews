@@ -1,0 +1,86 @@
+.lab-body .pharm-binding,.lab-body .pharm-selects,.lab-body .pharm-samples,
+.lab-body .pharm-measures,.lab-body .pharm-arms,.lab-body .pharm-tables,.lab-body .pharm-facts {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)
+}
+.lab-body .pharm-selects {align-items:end;margin-bottom:18px}
+.lab-body .pharm-selects>.pharm-key {align-self:center}
+.lab-body .pharm-binding {align-items:center}
+.lab-body .pharm-binding h3,.lab-body .pharm-report h3 {margin:4px 0 11px}
+.lab-body .pharm-settings p,.lab-body .pharm-intervention p,.lab-body .pharm-report p {max-width:75ch}
+.lab-body .pharm-heading {
+  display:block;color:var(--teal-deep);font:600 12px/1.55 var(--mono);
+  letter-spacing:.04em;text-transform:uppercase
+}
+.lab-body .pharm-unit {text-transform:none}
+.lab-body .pharm-fallback {padding:8px 0;color:var(--rust)}
+.lab-body .pharm-settings .field {margin:12px 0 8px}
+.lab-body .pharm-slider {
+  display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;
+  margin-top:14px;font-size:15px;font-weight:600;color:var(--soft)
+}
+.lab-body .pharm-slider input {width:100%;height:34px;grid-column:1/-1}
+.lab-body .pharm-slider strong {font:600 16px var(--mono);color:var(--ink)}
+.lab-body .pharm-figure {
+  margin:0;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;
+  padding:clamp(12px,1.5vw,20px);font-variant-numeric:tabular-nums
+}
+.lab-body .pharm-key {display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.lab-body .pharm-figure>.pharm-key {margin:8px 0}
+.lab-body .pharm-key span {display:flex;align-items:center;gap:7px}
+.lab-body .pharm-key span:first-child {color:var(--teal)}
+.lab-body .pharm-key span:last-child {color:var(--rust)}
+.lab-body .pharm-key span::before {content:'';display:block;width:17px;border-top:3px solid}
+.lab-body .pharm-key span:last-child::before {border-top-style:dashed}
+.lab-body .pharm-plot,.lab-body .pharm-map {display:block;width:100%;height:auto;max-width:465px;margin:9px auto}
+.lab-body .pharm-plot text {fill:var(--soft);font-size:13px}
+.lab-body .pharm-trace-0 {stroke:var(--teal);fill:var(--teal)}
+.lab-body .pharm-trace-1 {stroke:var(--rust);fill:var(--rust)}
+.lab-body .pharm-plot :is(rect,circle) {stroke:#fff;stroke-width:1}
+.lab-body .pharm-absent {stroke-dasharray:3 3;stroke:var(--soft)}
+.lab-body .pharm-absent>* {fill:none}
+.lab-body .pharm-axis {color:var(--soft);font-size:14px;text-align:center;margin-top:-5px}
+.lab-body .pharm-reading {
+  margin-top:16px;padding:15px 17px;border-left:3px solid var(--teal);
+  background:var(--wash);font-size:15px;color:var(--teal-deep)
+}
+.lab-body .pharm-reading strong {display:block;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.lab-body .pharm-reading+p {margin-top:15px}
+.lab-body .pharm-table {font-size:15px;margin-top:19px}
+.lab-body .pharm-table caption {color:var(--teal-deep);font-weight:600}
+.lab-body .pharm-table :is(th,td) {padding:8px 6px;text-align:right}
+.lab-body .pharm-table th:first-child {text-align:left}
+.lab-body .pharm-table tbody th {font-weight:450;color:var(--soft)}
+.lab-body .pharm-table tbody td {white-space:nowrap}
+.lab-body .pharm-table tbody td:nth-child(2) {color:var(--teal)}
+.lab-body .pharm-table tbody td:last-child {color:var(--rust)}
+.lab-body .pharm-report {margin-top:20px;padding:18px 0 0;border-top:1px solid var(--line)}
+.lab-body .pharm-report>a {display:inline-block;margin-top:12px}
+.lab-body .pharm-report>.field {margin:10px 0;max-width:32rem}
+.lab-body .pharm-report .pharm-measures {gap:12px;margin:14px 0}
+.lab-body .pharm-measures>div {border-left:2px solid var(--line);padding:3px 12px;font-size:15px}
+.lab-body .pharm-measures strong {display:block;font:normal 26px/1.4 var(--serif);color:var(--teal-deep);margin:4px 0}
+.lab-body .pharm-samples {margin:16px 0;gap:12px}
+.lab-body .pharm-sample {
+  display:flex;align-items:center;justify-content:center;gap:4px 12px;flex-wrap:wrap;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px
+}
+.lab-body .pharm-prompt {font:normal clamp(21px,2vw,28px)/1.35 var(--serif);max-width:55ch}
+.lab-body .pharm-arms {gap:3px;margin:15px 0}
+.lab-body .pharm-arms>div {padding:12px 16px;background:var(--wash)}
+.lab-body .pharm-arms>div+div {background:#eaf0fa}
+.lab-body .pharm-arms b,.lab-body .pharm-facts dt {display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.lab-body .pharm-facts {margin:15px 0;gap:12px 24px}
+.lab-body .pharm-facts dd {font-size:15px}
+.lab-body .pharm-decide {padding:8px 0;margin-top:20px}
+.lab-body .pharm-decide legend {font:normal 23px var(--serif);padding:0}
+.lab-body .pharm-decide button {margin:6px 4px 6px 0;max-width:100%}
+.lab-body .pharm-decide p {margin-top:6px}
+.lab-body #pharm-grade[data-correct=false] .pharm-reading {background:#fff1e9;color:#713222;border-left-color:var(--rust)}
+@media(max-width:740px) {
+  .lab-body .pharm-binding,.lab-body .pharm-selects,.lab-body .pharm-samples,
+  .lab-body .pharm-measures,.lab-body .pharm-arms,.lab-body .pharm-tables,.lab-body .pharm-facts {grid-template-columns:minmax(0,1fr)}
+  .lab-body .pharm-table {font-size:14px}
+  .lab-body .pharm-table :is(th,td) {padding:7px 3px}
+  .lab-body .pharm-reading {padding:10px 12px}
+  .lab-body .pharm-slider {font-size:14px}
+}
