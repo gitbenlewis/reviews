@@ -1,0 +1,669 @@
+{
+  "primers": [
+    {
+      "name": "H3K27ac",
+      "protein": "P68431",
+      "label": "ac",
+      "residue": "K",
+      "site": 27,
+      "meaning": "Active regulatory DNA",
+      "note": "Promoters and candidate active enhancers can both carry this signal. Pair the profile with accessibility and RNA before assigning activity. CBP and p300 are associated acetyltransferases. The K562 signal has a separate peak file.",
+      "sources": [
+        "chwb",
+        "road",
+        "acyl",
+        "ENCFF038DDS",
+        "ENCFF779QTH",
+        "cbp"
+      ]
+    },
+    {
+      "name": "H3K27me3",
+      "protein": "P68431",
+      "label": "me3",
+      "residue": "K",
+      "site": 27,
+      "meaning": "Polycomb domains",
+      "note": "PRC2-associated trimethylation can extend across broad repressed regions. Review the domain scale and input. The K562 window contains continuous signal with no overlapping calls in this file.",
+      "sources": [
+        "chwb",
+        "road",
+        "hroles",
+        "ENCFF031FSF",
+        "ENCFF928NWQ"
+      ]
+    },
+    {
+      "name": "H3K27me2",
+      "protein": "P68431",
+      "label": "me2",
+      "residue": "K",
+      "site": 27,
+      "meaning": "Dimethyl state",
+      "note": "A separate state at the same side chain. A trimethyl-selective antibody cannot establish its abundance. Check cross-reactivity among methyl states.",
+      "sources": [
+        "chwb",
+        "ab"
+      ]
+    },
+    {
+      "name": "H3K27me1",
+      "protein": "P68431",
+      "label": "me (K)",
+      "residue": "K",
+      "site": 27,
+      "meaning": "Monomethyl state",
+      "note": "K27 monomethylation is independently annotated. Quantify with a state-specific reagent or peptide evidence before comparing an acetylation map.",
+      "sources": [
+        "chwb",
+        "ab"
+      ]
+    },
+    {
+      "name": "H3K4me3",
+      "protein": "P68431",
+      "label": "me3",
+      "residue": "K",
+      "site": 4,
+      "meaning": "Promoter enrichment",
+      "note": "Enrichment often surrounds transcription start sites. Check strand, active RNA production and the H3K4 methyl state. WDR5 participates in H3K4 methyltransferase complexes.",
+      "sources": [
+        "chwb",
+        "road",
+        "his",
+        "ENCFF909PMV",
+        "ENCFF814IYI"
+      ]
+    },
+    {
+      "name": "H3K4me2",
+      "protein": "P68431",
+      "label": "me2",
+      "residue": "K",
+      "site": 4,
+      "meaning": "Regulatory regions",
+      "note": "The dimethyl state can accompany promoter or distal regulatory chromatin. Keep it separate from H3K4me1 and H3K4me3 in a state model.",
+      "sources": [
+        "chwb",
+        "road",
+        "state"
+      ]
+    },
+    {
+      "name": "H3K4me1",
+      "protein": "P68431",
+      "label": "me (K)",
+      "residue": "K",
+      "site": 4,
+      "meaning": "Candidate enhancers",
+      "note": "Frequent in enhancer-like chromatin. Combine with H3K27ac, accessibility and a functional assay to distinguish candidate roles.",
+      "sources": [
+        "chwb",
+        "road",
+        "abc"
+      ]
+    },
+    {
+      "name": "H3K9me3",
+      "protein": "P68431",
+      "label": "me3",
+      "residue": "K",
+      "site": 9,
+      "meaning": "Heterochromatin",
+      "note": "Often enriched in repeat-rich constitutive heterochromatin. Multi-mapping policies can change apparent domain size. HP1 proteins can recognize this state.",
+      "sources": [
+        "chwb",
+        "hroles",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H3K9me2",
+      "protein": "P68431",
+      "label": "me2",
+      "residue": "K",
+      "site": 9,
+      "meaning": "Extended regions",
+      "note": "Inspect broad domains as well as local peaks. Neighboring acetylation and phosphorylation can influence how a reagent recognizes the epitope.",
+      "sources": [
+        "chwb",
+        "ab",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H3K9me1",
+      "protein": "P68431",
+      "label": "me (K)",
+      "residue": "K",
+      "site": 9,
+      "meaning": "One methyl group",
+      "note": "Read the state on the lysine side chain. A record labeled meX cannot substitute for this assignment.",
+      "sources": [
+        "chwb",
+        "manual"
+      ]
+    },
+    {
+      "name": "H3K9ac",
+      "protein": "P68431",
+      "label": "ac",
+      "residue": "K",
+      "site": 9,
+      "meaning": "Acetylated tail",
+      "note": "An acetylated lysine cannot simultaneously carry a methyl group on the same nitrogen. Regional overlap may reflect separate histone copies.",
+      "sources": [
+        "chwb",
+        "h56",
+        "acyl"
+      ]
+    },
+    {
+      "name": "H3K14ac",
+      "protein": "P68431",
+      "label": "ac",
+      "residue": "K",
+      "site": 14,
+      "meaning": "N-terminal tail",
+      "note": "Neighboring tail marks can affect reader and antibody binding. Check specificity on combinatorially modified peptides.",
+      "sources": [
+        "chwb",
+        "hcross",
+        "ab"
+      ]
+    },
+    {
+      "name": "H3K18ac",
+      "protein": "P68431",
+      "label": "ac",
+      "residue": "K",
+      "site": 18,
+      "meaning": "Acetyl versus acyl",
+      "note": "Compare the ac label to the other acyl groups at the same site. These require separate molecular identification.",
+      "sources": [
+        "chwb",
+        "acyl"
+      ]
+    },
+    {
+      "name": "H3K23ac",
+      "protein": "P68431",
+      "label": "ac",
+      "residue": "K",
+      "site": 23,
+      "meaning": "Tail acetylation",
+      "note": "The sequence row and site row differ by the initiating residue here. Check that a reagent is selective for the intended position.",
+      "sources": [
+        "chwb",
+        "ab"
+      ]
+    },
+    {
+      "name": "H3K36me3",
+      "protein": "P68431",
+      "label": "me3",
+      "residue": "K",
+      "site": 36,
+      "meaning": "Gene bodies",
+      "note": "Often enriched over transcribed bodies. Orient genes and inspect broad profiles, expression and coverage. SETD2 is associated with this trimethylation.",
+      "sources": [
+        "chwb",
+        "glob",
+        "hroles"
+      ]
+    },
+    {
+      "name": "H3K36me2",
+      "protein": "P68431",
+      "label": "me2",
+      "residue": "K",
+      "site": 36,
+      "meaning": "Distinct methylation profile",
+      "note": "Compare a measured dimethyl profile with a matched trimethyl profile. Similar site names alone cannot transfer a distribution between states.",
+      "sources": [
+        "chwb",
+        "hist"
+      ]
+    },
+    {
+      "name": "H3K56ac",
+      "protein": "P68431",
+      "label": "ac",
+      "residue": "K",
+      "site": 56,
+      "meaning": "Folded domain",
+      "note": "This lysine sits away from the extreme H3 tail. Check species and perturbation in studies of chromatin assembly or damage responses.",
+      "sources": [
+        "chwb",
+        "h56"
+      ]
+    },
+    {
+      "name": "H3K79me2",
+      "protein": "P68431",
+      "label": "me2",
+      "residue": "K",
+      "site": 79,
+      "meaning": "Globular H3",
+      "note": "DOT1L-associated methylation occurs on the nucleosome surface. A gene-body association requires a genomic profile in the sample of interest.",
+      "sources": [
+        "chwb",
+        "glob",
+        "hroles"
+      ]
+    },
+    {
+      "name": "H3R2me2a",
+      "protein": "P68431",
+      "label": "asym me2",
+      "residue": "R",
+      "site": 2,
+      "meaning": "Arginine geometry",
+      "note": "Asymmetric dimethylation next to K4 can alter recognition of neighboring marks. Compare an isomer-selective measurement.",
+      "sources": [
+        "chwb",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H3R8me2s",
+      "protein": "P68431",
+      "label": "sym me2",
+      "residue": "R",
+      "site": 8,
+      "meaning": "Symmetric dimethylation",
+      "note": "The two methyl groups are distributed across the terminal guanidino nitrogens. A mass shift alone does not resolve the geometry.",
+      "sources": [
+        "chwb",
+        "newh"
+      ]
+    },
+    {
+      "name": "H3R17me2a",
+      "protein": "P68431",
+      "label": "asym me2",
+      "residue": "R",
+      "site": 17,
+      "meaning": "Asymmetric dimethylation",
+      "note": "Both groups are on one terminal guanidino nitrogen. The corresponding unresolved annotation retains a separate identity.",
+      "sources": [
+        "chwb",
+        "newh"
+      ]
+    },
+    {
+      "name": "H3R26me2",
+      "protein": "P68431",
+      "label": "sym/asym me2",
+      "residue": "R",
+      "site": 26,
+      "meaning": "Unresolved symmetry",
+      "note": "The source label at R26 on this entry does not specify symmetry. Preserve that limitation near the adjacent K27 epitope.",
+      "sources": [
+        "chwb",
+        "manual"
+      ]
+    },
+    {
+      "name": "H3S10ph",
+      "protein": "P68431",
+      "label": "ph",
+      "residue": "S",
+      "site": 10,
+      "meaning": "Phosphorylation",
+      "note": "A cell-cycle-associated signal can change with mitotic fraction. Neighboring K9 methylation can affect recognition and reader interactions.",
+      "sources": [
+        "chwb",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H3S28ph",
+      "protein": "P68431",
+      "label": "ph",
+      "residue": "S",
+      "site": 28,
+      "meaning": "Adjacent to K27",
+      "note": "Consider effects on binding of a K27-directed reagent. A change in epitope access can mimic a change in the neighboring mark.",
+      "sources": [
+        "chwb",
+        "ab",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H3Q5ser",
+      "protein": "P68431",
+      "label": "ser",
+      "residue": "Q",
+      "site": 5,
+      "meaning": "Serotonylation",
+      "note": "Transglutaminase 2 can attach a monoamine to glutamine. Interpret the chemical state alongside K4 and the tissue studied.",
+      "sources": [
+        "chwb",
+        "his"
+      ]
+    },
+    {
+      "name": "H3Q5dop",
+      "protein": "P68431",
+      "label": "dop",
+      "residue": "Q",
+      "site": 5,
+      "meaning": "Dopaminylation",
+      "note": "Distinct from serotonylation and histaminylation at the same amino acid. Evidence for one monoamine cannot identify another.",
+      "sources": [
+        "chwb",
+        "his"
+      ]
+    },
+    {
+      "name": "H4K5ac",
+      "protein": "P62805",
+      "label": "ac",
+      "residue": "K",
+      "site": 5,
+      "meaning": "H4 tail",
+      "note": "Inspect neighboring H4 acetyl states and the cell cycle when comparing newly assembled and mature chromatin.",
+      "sources": [
+        "chwb",
+        "acyl"
+      ]
+    },
+    {
+      "name": "H4K8ac",
+      "protein": "P62805",
+      "label": "ac",
+      "residue": "K",
+      "site": 8,
+      "meaning": "H4 tail",
+      "note": "A pan-acetyl H4 reagent can recover several states. K8 assignment requires site-specific evidence.",
+      "sources": [
+        "chwb",
+        "ab"
+      ]
+    },
+    {
+      "name": "H4K12ac",
+      "protein": "P62805",
+      "label": "ac",
+      "residue": "K",
+      "site": 12,
+      "meaning": "H4 tail",
+      "note": "Compare with K5 under a design that retains same-tail linkage before calling a doubly acetylated species.",
+      "sources": [
+        "chwb",
+        "co"
+      ]
+    },
+    {
+      "name": "H4K16ac",
+      "protein": "P62805",
+      "label": "ac",
+      "residue": "K",
+      "site": 16,
+      "meaning": "Chromatin packing",
+      "note": "Acetylation can influence nucleosome interactions. A ChIP peak on its own cannot quantify compaction or physical distance.",
+      "sources": [
+        "chwb",
+        "acyl",
+        "hroles"
+      ]
+    },
+    {
+      "name": "H4K20me1",
+      "protein": "P62805",
+      "label": "me (K)",
+      "residue": "K",
+      "site": 20,
+      "meaning": "Cell-cycle context",
+      "note": "Keep this distinct from the other H4K20 methyl states. Check the cell-cycle composition of a comparison.",
+      "sources": [
+        "chwb",
+        "hist"
+      ]
+    },
+    {
+      "name": "H4K20me2",
+      "protein": "P62805",
+      "label": "me2",
+      "residue": "K",
+      "site": 20,
+      "meaning": "A distinct reader substrate",
+      "note": "Recruitment of a reader depends on the surrounding chromatin and accessibility of the epitope. Total methylation cannot establish recruitment.",
+      "sources": [
+        "chwb",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H4K20me3",
+      "protein": "P62805",
+      "label": "me3",
+      "residue": "K",
+      "site": 20,
+      "meaning": "Repetitive chromatin",
+      "note": "Interpret domain enrichment alongside repeat annotations, genomic mappability and relevant control DNA.",
+      "sources": [
+        "chwb",
+        "hroles"
+      ]
+    },
+    {
+      "name": "H4R3me2a",
+      "protein": "P62805",
+      "label": "asym me2",
+      "residue": "R",
+      "site": 3,
+      "meaning": "Isomer comparison",
+      "note": "Compare the two independently encoded R3 dimethyl geometries. The same nominal mass can represent either chemical state.",
+      "sources": [
+        "chwb",
+        "newh"
+      ]
+    },
+    {
+      "name": "H4R3me2s",
+      "protein": "P62805",
+      "label": "sym me2",
+      "residue": "R",
+      "site": 3,
+      "meaning": "Isomer comparison",
+      "note": "Distinguish symmetric dimethylation from asymmetric and unresolved R3 records before counting evidence.",
+      "sources": [
+        "chwb",
+        "manual"
+      ]
+    },
+    {
+      "name": "H2AK119ub",
+      "protein": "P0C0S8",
+      "label": "ub",
+      "residue": "K",
+      "site": 119,
+      "meaning": "Polycomb-linked ubiquitin",
+      "note": "PRC1-associated monoubiquitination at this H2A site is distinct from H2B ubiquitination. The workbook’s generic ub code alone does not specify chain architecture.",
+      "sources": [
+        "chwb",
+        "ub"
+      ]
+    },
+    {
+      "name": "H2BK120ub",
+      "protein": "P62807",
+      "label": "ub",
+      "residue": "K",
+      "site": 120,
+      "meaning": "Transcription-linked ubiquitin",
+      "note": "H2B monoubiquitination can accompany transcription. Distinguish local enrichment, ubiquitin chain identity and marks on neighboring H3.",
+      "sources": [
+        "chwb",
+        "ub",
+        "hcross"
+      ]
+    },
+    {
+      "name": "H2A.XS139ph",
+      "protein": "P16104",
+      "label": "ph",
+      "residue": "S",
+      "site": 139,
+      "meaning": "γH2AX",
+      "note": "The phosphorylated H2A.X damage-response marker can spread across chromatin surrounding a lesion. Its signal does not identify a break at base resolution.",
+      "sources": [
+        "chwb",
+        "hc",
+        "h2ax"
+      ]
+    },
+    {
+      "name": "H1.4S186ph",
+      "protein": "P10412",
+      "label": "ph",
+      "residue": "S",
+      "site": 186,
+      "meaning": "Linker histone",
+      "note": "Keep the H1 variant suffix when interpreting this phosphorylation. The related isoforms differ in sequence and their positions require independent mapping.",
+      "sources": [
+        "chwb",
+        "hdb"
+      ]
+    }
+  ],
+  "levels": {
+    "2": "High-throughput only",
+    "3": "Low-throughput support",
+    "1a": "Similarity inferred in a source database",
+    "1b": "Additional similarity inference by the authors"
+  },
+  "symbols": {
+    "1": "Stützer et al. 2020",
+    "2": "O’Neil et al. 2020",
+    "3": "Andrés et al. 2020",
+    "N": "iPTMnet",
+    "U": "UniProtKB",
+    "P": "PhosphoSitePlus",
+    "E": "Phospho.ELM",
+    "H": "HISTome2",
+    "G": "GlyGen",
+    "L": "GlyConnect",
+    "M": "MetOSite",
+    "S": "SwissPalm",
+    "D": "dbSNO",
+    "i": "Author inference",
+    "s": "Red source symbol in the author-inference style, preserved verbatim"
+  },
+  "aliases": {
+    "me (K)": "me1",
+    "me (Q)": "me1",
+    "Nω-me": "me1",
+    "sym/asym me2": "me2",
+    "sym me2": "me2s",
+    "asym me2": "me2a",
+    "meX (K)": "meX",
+    "meX (R)": "meX"
+  },
+  "extensions": [
+    {
+      "name": "Kbz · lysine benzoylation",
+      "context": "HepG2 human and RAW mouse cells",
+      "note": "Site-resolved peptide evidence and studies of SIRT2 address benzoylation. Maintain species and peptide identity before assigning a human residue.",
+      "sources": [
+        "benz"
+      ]
+    },
+    {
+      "name": "Kacac · lysine acetoacetylation",
+      "context": "Mammalian histones across species",
+      "note": "Biochemical and mass-spectrometric work implicated HBO1 in transfer. The cross-species inventory cannot be assigned wholesale to human proteins.",
+      "sources": [
+        "aceto"
+      ]
+    },
+    {
+      "name": "H3Q5his · histaminylation",
+      "context": "Mammalian brain and biochemical assays",
+      "note": "A separate monoamine at H3 glutamine 5. Transglutaminase 2 can exchange these modifications. The paper also examines WDR5 recognition.",
+      "sources": [
+        "his"
+      ]
+    },
+    {
+      "name": "L- and D-lactyllysine",
+      "context": "Mouse testis, H3 and H4",
+      "note": "Targeted proteomic analysis resolved lactyl stereochemistry for some peptides. The workbook’s lac label does not resolve these isomers.",
+      "sources": [
+        "lac"
+      ]
+    },
+    {
+      "name": "Tail clipping",
+      "context": "Neutrophil progenitor study",
+      "note": "Clipping physically removes part of the protein. Loss of the antibody epitope has a different interpretation from loss of the chemical group.",
+      "sources": [
+        "clip",
+        "clipErr"
+      ]
+    },
+    {
+      "name": "Variant exchange",
+      "context": "Human histone reference",
+      "note": "H3.3, H2A.Z, H2A.X and CENP-A identify proteins. Deposition and replacement are tracked separately from chemical changes.",
+      "sources": [
+        "hdb",
+        "hist"
+      ]
+    },
+    {
+      "name": "UV-induced DNA crosslinks",
+      "context": "Human H1 workbook records",
+      "note": "Thymine and cytosine adducts are retained as two labeled categories. They are experimentally induced contacts and sit outside the 31 ordinary modification types.",
+      "sources": [
+        "chhm",
+        "chwb"
+      ]
+    }
+  ],
+  "paperByFamily": {
+    "source": "chhm",
+    "locator": "Table 2, modification entry counts by histone family",
+    "classes": [
+      "3",
+      "2",
+      "1a",
+      "1b"
+    ],
+    "rows": {
+      "H1": [
+        95,
+        574,
+        102,
+        831
+      ],
+      "H2A": [
+        478,
+        243,
+        50,
+        431
+      ],
+      "H2B": [
+        1126,
+        469,
+        242,
+        603
+      ],
+      "H3": [
+        355,
+        107,
+        396,
+        275
+      ],
+      "H4": [
+        83,
+        37,
+        7,
+        108
+      ]
+    }
+  }
+}

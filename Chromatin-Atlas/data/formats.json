@@ -1,0 +1,209 @@
+[
+  {
+    "id": "fastq",
+    "name": "FASTQ + sample sheet",
+    "unit": "Read and quality string",
+    "can": "Review layout, cycle quality, adapter signal, read count, index design and which bases hold barcodes or UMIs.",
+    "need": "Confirm organism, controls, unit of replication and library protocol. Align before asking about genomic positions.",
+    "lesson": "F04",
+    "sources": [
+      "nfatacseq",
+      "nfchipseq",
+      "nfmethylseq",
+      "nfhic",
+      "nfcutandrun"
+    ]
+  },
+  {
+    "id": "bam",
+    "name": "BAM or CRAM",
+    "unit": "Aligned segment",
+    "can": "Read flags, pairing, mapping quality, strand, duplicate handling and retained tags. Record the reference identity for CRAM.",
+    "need": "Check prior filters and reference sequence checksum. One template can have multiple alignment records.",
+    "lesson": "F04",
+    "sources": [
+      "fmt",
+      "pairs"
+    ]
+  },
+  {
+    "id": "fragments",
+    "name": "ATAC fragments.tsv.gz",
+    "unit": "Fragment and library-specific barcode",
+    "can": "Compare unique ends, insert lengths, TSS support and overlap with a common set of peaks.",
+    "need": "Verify the support column and Tn5 adjustment. Preserve a library-plus-barcode key and called cell set.",
+    "lesson": "A09",
+    "sources": [
+      "eSC",
+      "scat",
+      "arch",
+      "archErr"
+    ]
+  },
+  {
+    "id": "cuts",
+    "name": "BED cut sites",
+    "unit": "Insertion estimate",
+    "can": "Build strand-oriented insertion-density and footprint profiles.",
+    "need": "Confirm the original shift convention. Unpaired endpoints may lack the molecule link required for insert lengths.",
+    "lesson": "A04",
+    "sources": [
+      "ata",
+      "foot"
+    ]
+  },
+  {
+    "id": "peaks",
+    "name": "BED, narrowPeak, broadPeak, gappedPeak",
+    "unit": "Called interval or blocks",
+    "can": "Intersect intervals, count distinct spans, annotate positions and locate summits where defined. narrowPeak field 10 is an offset. A negative sentinel has no summit.",
+    "need": "Read the actual schema and selection rules. A peak-only table cannot reconstruct read counts, library complexity or missing replicates.",
+    "lesson": "A06",
+    "sources": [
+      "uc",
+      "fmt",
+      "ENCFF333TAT"
+    ]
+  },
+  {
+    "id": "bigbed",
+    "name": "bigBed or bedMethyl",
+    "unit": "Indexed interval with extra fields",
+    "can": "Inspect the embedded schema and coordinate convention. For methylation, identify coverage, percent and context columns.",
+    "need": "Different producers add different fields. Verify the format before interpreting a score as a count or probability.",
+    "lesson": "M10",
+    "sources": [
+      "fmt",
+      "uc",
+      "mod",
+      "ENCFF750NZN"
+    ]
+  },
+  {
+    "id": "tracks",
+    "name": "bedGraph, bigWig or signal matrix",
+    "unit": "Interval value or bin",
+    "can": "Summarize signal across regions, inspect profiles or draw matched-scale heatmaps. Identify fold enrichment, transformed significance or normalized depth.",
+    "need": "Check units, binning and missing-value convention. Continuous values generally cannot restore original fragment counts.",
+    "lesson": "F06",
+    "sources": [
+      "fmt",
+      "uc",
+      "ENCFF779QTH"
+    ]
+  },
+  {
+    "id": "bismark",
+    "name": "Cytosine or Bismark coverage report",
+    "unit": "Modified and unmodified observations per cytosine",
+    "can": "Check context, strand and position fields before computing totals and fractions. Coverage and cytosine reports can have different column and coordinate conventions.",
+    "need": "Define how overlapping mates, missing strands and CpG dyads are handled. Keep counts for dispersion-aware inference.",
+    "lesson": "M10",
+    "sources": [
+      "wg",
+      "nfmethylseq"
+    ]
+  },
+  {
+    "id": "native",
+    "name": "BAM with MM and ML",
+    "unit": "Read-level modification location and probability",
+    "can": "Decode base, strand, modification code, delta positions and probability information. Inspect whether skipped bases are unknown or assumed canonical.",
+    "need": "Keep model provenance, quality filters and no-calls. Reassess the sequence orientation and available phase tags.",
+    "lesson": "M08",
+    "sources": [
+      "mod",
+      "phase",
+      "samtags"
+    ]
+  },
+  {
+    "id": "array",
+    "name": "IDAT array intensities",
+    "unit": "Probe channel intensity",
+    "can": "Use the correct array manifest, sample sheet, detection controls and batch annotations to derive β or M values.",
+    "need": "Review SNPs, cross-reactivity and duplicated or redesigned probes before joining by CpG.",
+    "lesson": "M09",
+    "sources": [
+      "epic",
+      "methyl",
+      "err1"
+    ]
+  },
+  {
+    "id": "cells",
+    "name": "Feature-by-cell MTX or HDF5",
+    "unit": "Sparse counts per feature and barcode",
+    "can": "Assess depth and sparsity, cluster cells and form sample-by-cell-type aggregates when raw counts remain available.",
+    "need": "Recover feature coordinates, barcode namespaces, normalization history and donor mapping. Missing fragment positions limit footprint analysis.",
+    "lesson": "A10",
+    "sources": [
+      "arch",
+      "archErr",
+      "scat"
+    ]
+  },
+  {
+    "id": "pairs",
+    "name": ".pairs or .pairs.gz",
+    "unit": "One paired observation",
+    "can": "Inspect chromosome, position, orientation, pair type and filtering history. Re-bin valid pairs at a supported resolution.",
+    "need": "Confirm the header, coordinate convention, deduplication, chromosome order and split alignment policy.",
+    "lesson": "D03",
+    "sources": [
+      "pairs",
+      "hic"
+    ]
+  },
+  {
+    "id": "matrix",
+    "name": ".hic, .cool, .mcool or .scool",
+    "unit": "Symmetric bin pair",
+    "can": "Select the resolution or cell group, recover original bin coordinates and inspect raw contacts and available weights.",
+    "need": "Record stored triangle, weight convention and mask. Multi-resolution and single-cell containers need a specific submatrix.",
+    "lesson": "D04",
+    "sources": [
+      "cool",
+      "cooler",
+      "hic"
+    ]
+  },
+  {
+    "id": "bedpe",
+    "name": "BEDPE loops and domains",
+    "unit": "Paired anchors or paired interval fields",
+    "can": "Check each end independently. Verify whether the producer stores one domain interval twice or two different interacting ends.",
+    "need": "Require matrix and caller provenance for local enrichment. A list of selected loops cannot reconstruct a matrix.",
+    "lesson": "D08",
+    "sources": [
+      "ENCFF134HIZ",
+      "ENCFF173VDJ"
+    ]
+  },
+  {
+    "id": "capture",
+    "name": "Viewpoint tables and bait maps",
+    "unit": "Bait–reporter association",
+    "can": "Check viewpoint recovery, restriction fragments, bait–bait status, distance and local exclusions.",
+    "need": "Retain bait design, genomic build and reciprocal counting convention. Off-panel absences may be structural.",
+    "lesson": "D11",
+    "sources": [
+      "cap",
+      "err2",
+      "chi"
+    ]
+  },
+  {
+    "id": "walks",
+    "name": "Cluster IDs or long-read walks",
+    "unit": "Molecule, indexed complex or section",
+    "can": "Retain the native event, fragment order where available and the number of distinct loci. Compare projection rules.",
+    "need": "Check collisions, concatemer errors and how multiway events were weighted. Pairwise export discards shared origin.",
+    "lesson": "D13",
+    "sources": [
+      "multi",
+      "pore",
+      "spr"
+    ]
+  }
+]

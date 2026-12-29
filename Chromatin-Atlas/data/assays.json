@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "atac-seq",
+    "name": "ATAC-seq",
+    "alias": "Assay for transposase-accessible chromatin using sequencing, bulk ATAC",
+    "group": "Accessibility · insertion",
+    "lesson": "A02",
+    "unit": "Fragments and cut sites",
+    "measure": "Tn5-accessible DNA contributes paired fragments.",
+    "check": "Confirm shift history, nuclear fraction and fragment lengths.",
+    "analysis": "Map insertion density, call reproducible peaks and count fragments in shared regions.",
+    "limit": "Local cleavage is sequence dependent. Assess TSS enrichment and matched-depth library complexity.",
+    "sources": [
+      "atac0",
+      "ata",
+      "eAT"
+    ]
+  },
+  {
+    "id": "omni-atac",
+    "name": "Omni-ATAC",
+    "alias": "Omni-ATAC-seq",
+    "group": "Accessibility · insertion",
+    "lesson": "A02",
+    "unit": "Fragments and cut sites",
+    "measure": "A bulk variant designed to reduce background across specimen types.",
+    "check": "Compare equivalent sequencing depth and sample handling.",
+    "analysis": "Map insertion density, call reproducible peaks and count fragments in shared regions.",
+    "limit": "Local cleavage is sequence dependent. Assess TSS enrichment and matched-depth library complexity.",
+    "sources": [
+      "omniatac"
+    ]
+  },
+  {
+    "id": "laser-capture-atac-seq",
+    "name": "Laser-capture ATAC-seq",
+    "alias": "LCM-ATAC-seq",
+    "group": "Accessibility · insertion",
+    "lesson": "A02",
+    "unit": "Fragments and cut sites",
+    "measure": "Dissected tissue regions are profiled for accessibility.",
+    "check": "Inspect region boundaries, cell mixture and input quality.",
+    "analysis": "Map insertion density, call reproducible peaks and count fragments in shared regions.",
+    "limit": "Local cleavage is sequence dependent. Assess TSS enrichment and matched-depth library complexity.",
+    "sources": [
+      "microdis"
+    ]
+  },
+  {
+    "id": "cutac",
+    "name": "CUTAC",
+    "alias": "Cleavage under targeted accessible chromatin",
+    "group": "Accessibility · insertion",
+    "lesson": "A02",
+    "unit": "Fragments and cut sites",
+    "measure": "A tethered enzyme reports accessible DNA near a targeted chromatin feature.",
+    "check": "Inspect target selection and an appropriate negative control before comparing to bulk ATAC.",
+    "analysis": "Map insertion density, call reproducible peaks and count fragments in shared regions.",
+    "limit": "Local cleavage is sequence dependent. Assess TSS enrichment and matched-depth library complexity.",
+    "sources": [
+      "cutac"
+    ]
+  },
+  {
+    "id": "scatac-seq",
+    "name": "scATAC-seq",
+    "alias": "Single-cell ATAC-seq",
+    "group": "Accessibility · cells and tissue",
+    "lesson": "A09",
+    "unit": "Indexed fragments",
+    "measure": "Each cell barcode groups transposition events.",
+    "check": "Inspect unique nuclear fragments, TSS profiles, doublets and ambient signal.",
+    "analysis": "Build feature-by-cell or feature-by-spot matrices. Evaluate cell labels and aggregate by sample for comparisons.",
+    "limit": "A barcode can capture multiple nuclei. Depth and recovery constrain resolution.",
+    "sources": [
+      "scatac",
+      "scat",
+      "eSC"
+    ]
+  },
+  {
+    "id": "snatac-seq",
+    "name": "snATAC-seq",
+    "alias": "Single-nucleus ATAC-seq",
+    "group": "Accessibility · cells and tissue",
+    "lesson": "A09",
+    "unit": "Indexed fragments",
+    "measure": "Nuclei carry the observation label. Many single-cell designs also use isolated nuclei.",
+    "check": "Check sample-specific nuclear recovery and cell-calling decisions.",
+    "analysis": "Build feature-by-cell or feature-by-spot matrices. Evaluate cell labels and aggregate by sample for comparisons.",
+    "limit": "A barcode can capture multiple nuclei. Depth and recovery constrain resolution.",
+    "sources": [
+      "atlass",
+      "scat"
+    ]
+  },
+  {
+    "id": "sci-atac-seq",
+    "name": "sci-ATAC-seq",
+    "alias": "Single-cell combinatorial indexing ATAC-seq",
+    "group": "Accessibility · cells and tissue",
+    "lesson": "A09",
+    "unit": "Indexed fragments",
+    "measure": "A combination of indices identifies each cell or nucleus.",
+    "check": "Estimate index collisions and doublets per batch.",
+    "analysis": "Build feature-by-cell or feature-by-spot matrices. Evaluate cell labels and aggregate by sample for comparisons.",
+    "limit": "A barcode can capture multiple nuclei. Depth and recovery constrain resolution.",
+    "sources": [
+      "sciatac"
+    ]
+  },
+  {
+    "id": "atac-rna",
+    "name": "ATAC + RNA",
+    "alias": "Paired ATAC–RNA, multiome, SHARE-seq",
+    "group": "Accessibility · cells and tissue",
+    "lesson": "A09",
+    "unit": "Indexed fragments",
+    "measure": "Linked cellular barcodes identify accessibility and RNA profiles.",
+    "check": "Check pairing rate, modality imbalance and donor structure.",
+    "analysis": "Build feature-by-cell or feature-by-spot matrices. Evaluate cell labels and aggregate by sample for comparisons.",
+    "limit": "A barcode can capture multiple nuclei. Depth and recovery constrain resolution.",
+    "sources": [
+      "share",
+      "scat"
+    ]
+  },
+  {
+    "id": "spatial-atac",
+    "name": "Spatial ATAC",
+    "alias": "Spatial ATAC-seq",
+    "group": "Accessibility · cells and tissue",
+    "lesson": "A09",
+    "unit": "Indexed fragments",
+    "measure": "A tissue coordinate accompanies accessible fragments.",
+    "check": "Inspect spot occupancy, spatial resolution and registration against morphology.",
+    "analysis": "Build feature-by-cell or feature-by-spot matrices. Evaluate cell labels and aggregate by sample for comparisons.",
+    "limit": "A barcode can capture multiple nuclei. Depth and recovery constrain resolution.",
+    "sources": [
+      "sp",
+      "spat"
+    ]
+  },
+  {
+    "id": "atac-see",
+    "name": "ATAC-see",
+    "alias": "Assay for transposase-accessible chromatin with visualization",
+    "group": "Accessibility · cells and tissue",
+    "lesson": "A09",
+    "unit": "Indexed fragments",
+    "measure": "Fluorescent transposition locates accessible DNA in an image and can be paired with sequencing.",
+    "check": "Separate imaging intensities and genomic counts. Evaluate segmentation and background.",
+    "analysis": "Build feature-by-cell or feature-by-spot matrices. Evaluate cell labels and aggregate by sample for comparisons.",
+    "limit": "A barcode can capture multiple nuclei. Depth and recovery constrain resolution.",
+    "sources": [
+      "see"
+    ]
+  },
+  {
+    "id": "dnase-seq",
+    "name": "DNase-seq",
+    "alias": "DNase I hypersensitive site sequencing, DHS",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "Nuclease sensitivity reveals hypersensitive regions.",
+    "check": "Check cleavage bias, depth and the background used to call sensitive intervals.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "ocr",
+      "comp"
+    ]
+  },
+  {
+    "id": "digital-genomic-footprinting",
+    "name": "Digital genomic footprinting",
+    "alias": "DGF, DNase footprinting",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "Fine-scale depletion of cleavage inside accessible sites can suggest protection by a factor.",
+    "check": "Correct sequence preference and compare motif-matched sites before assigning occupancy.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "ocr",
+      "foot"
+    ]
+  },
+  {
+    "id": "faire-seq",
+    "name": "FAIRE-seq",
+    "alias": "Formaldehyde-assisted isolation of regulatory elements",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "Differential recovery after extraction enriches relatively protein-depleted DNA.",
+    "check": "Check crosslinking effects and compare to input. Cleavage sites are unavailable.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "ocr",
+      "comp"
+    ]
+  },
+  {
+    "id": "mnase-seq",
+    "name": "MNase-seq",
+    "alias": "Micrococcal nuclease sequencing",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "Protected DNA provides fragment centers consistent with nucleosomes.",
+    "check": "Compare digestion sensitivity, sequence preferences and insert sizes.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "mnase"
+    ]
+  },
+  {
+    "id": "mnase-titration",
+    "name": "MNase titration",
+    "alias": "MNase accessibility, MACC",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "Changes across digestion levels reveal differential recovery or sensitivity.",
+    "check": "Inspect the full titration series and comparable normalization. A single depth is insufficient.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "mnase",
+      "macc"
+    ]
+  },
+  {
+    "id": "chemical-nucleosome-mapping",
+    "name": "Chemical nucleosome mapping",
+    "alias": "Chemical cleavage map",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "In a yeast demonstration, site-directed histone-associated cleavage locates dyads.",
+    "check": "Check the species, cleavage geometry and histone engineering before generalizing.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "mnchem"
+    ]
+  },
+  {
+    "id": "atac-nucleosome-inference",
+    "name": "ATAC nucleosome inference",
+    "alias": "NucleoATAC-type analysis, computational transformation",
+    "group": "Accessibility · cleavage and protection",
+    "lesson": "A12",
+    "unit": "Cleavage or recovered fragments",
+    "measure": "Paired fragment lengths and positions inform a model of protection.",
+    "check": "Keep fragment-length information and validate against an independent nucleosome map.",
+    "analysis": "Compare profiles, fragment lengths and reproducibility over matched genomic features.",
+    "limit": "Resolution depends on the enzyme, depth and inference model. Histone protection and accessible DNA are distinct signals.",
+    "sources": [
+      "atac",
+      "ata",
+      "nucat"
+    ]
+  },
+  {
+    "id": "nome-seq",
+    "name": "NOMe-seq",
+    "alias": "Nucleosome occupancy and methylome sequencing",
+    "group": "Accessibility · single molecules",
+    "lesson": "A12",
+    "unit": "Labeled bases per molecule",
+    "measure": "Introduced GpC methylation reports exposure alongside endogenous CpG methylation.",
+    "check": "Exclude or resolve overlapping contexts such as GCG and verify labeling controls.",
+    "analysis": "Retain molecule IDs, assess callable positions and compare protected and accessible runs.",
+    "limit": "Absence of an informative base or label can mimic protection. Coverage limits long-range inference.",
+    "sources": [
+      "nome"
+    ]
+  },
+  {
+    "id": "single-molecule-footprinting",
+    "name": "Single-molecule footprinting",
+    "alias": "SMF",
+    "group": "Accessibility · single molecules",
+    "lesson": "A12",
+    "unit": "Labeled bases per molecule",
+    "measure": "Methylation patterns along individual molecules support co-occupancy models.",
+    "check": "Require coverage of all candidate binding sites and examine label specificity.",
+    "analysis": "Retain molecule IDs, assess callable positions and compare protected and accessible runs.",
+    "limit": "Absence of an informative base or label can mimic protection. Coverage limits long-range inference.",
+    "sources": [
+      "ulti"
+    ]
+  },
+  {
+    "id": "fiber-seq",
+    "name": "Fiber-seq",
+    "alias": "Single-molecule chromatin fiber sequencing",
+    "group": "Accessibility · single molecules",
+    "lesson": "A12",
+    "unit": "Labeled bases per molecule",
+    "measure": "Introduced adenine methylation on long DNA molecules marks accessible runs.",
+    "check": "Check long-read span and calling probability. Preserve label origin.",
+    "analysis": "Retain molecule IDs, assess callable positions and compare protected and accessible runs.",
+    "limit": "Absence of an informative base or label can mimic protection. Coverage limits long-range inference.",
+    "sources": [
+      "fiber0",
+      "fiber"
+    ]
+  },
+  {
+    "id": "nanonome",
+    "name": "nanoNOMe",
+    "alias": "Nanopore nucleosome occupancy and methylome",
+    "group": "Accessibility · single molecules",
+    "lesson": "A12",
+    "unit": "Labeled bases per molecule",
+    "measure": "Long-read current signals can resolve introduced GpC and native CpG patterns.",
+    "check": "Review model, coverage, strand and sequence context.",
+    "analysis": "Retain molecule IDs, assess callable positions and compare protected and accessible runs.",
+    "limit": "Absence of an informative base or label can mimic protection. Coverage limits long-range inference.",
+    "sources": [
+      "nano"
+    ]
+  },
+  {
+    "id": "dimelo-seq",
+    "name": "DiMeLo-seq",
+    "alias": "Directed methylation with long-read sequencing",
+    "group": "Accessibility · single molecules",
+    "lesson": "A12",
+    "unit": "Labeled bases per molecule",
+    "measure": "A protein-targeted methylation label identifies proximity to a specific factor along a molecule.",
+    "check": "Include a targeting control. This selection differs from an untargeted accessibility label.",
+    "analysis": "Retain molecule IDs, assess callable positions and compare protected and accessible runs.",
+    "limit": "Absence of an informative base or label can mimic protection. Coverage limits long-range inference.",
+    "sources": [
+      "dime"
+    ]
+  },
+  {
+    "id": "chip-seq",
+    "name": "ChIP-seq",
+    "alias": "Chromatin immunoprecipitation sequencing, cross-linked ChIP, X-ChIP",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Crosslinked complexes enrich DNA near histones, transcription factors, polymerase or remodelers.",
+    "check": "Inspect input pairing, antibody lot, copy number and direct versus indirect association.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "landt",
+      "eHI",
+      "eTF"
+    ]
+  },
+  {
+    "id": "scitchip-seq",
+    "name": "scitChIP-seq",
+    "alias": "Single-cell indexing and tagmentation ChIP-seq",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Cell indices link histone-enriched fragments to individual cells.",
+    "check": "Inspect per-cell complexity and background before pooling.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "itchip"
+    ]
+  },
+  {
+    "id": "native-chip",
+    "name": "Native ChIP",
+    "alias": "N-ChIP, native ChIP-seq",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Stable nucleosome-associated epitopes are recovered without crosslink fixation.",
+    "check": "Check fragmentation and losses of unstable associations.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "ic",
+      "tf"
+    ]
+  },
+  {
+    "id": "chip-exo",
+    "name": "ChIP-exo",
+    "alias": "Chromatin immunoprecipitation with exonuclease",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Exonuclease boundaries sharpen the recovered fragment endpoints.",
+    "check": "Examine strand-paired borders and fragmentation artifacts.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "exo"
+    ]
+  },
+  {
+    "id": "chip-nexus",
+    "name": "ChIP-nexus",
+    "alias": "ChIP experiments with nucleotide resolution through exonuclease, unique barcode and single ligation",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Barcode-aware readout of high-resolution borders.",
+    "check": "Confirm barcode layout and distinguish endpoint redundancy from amplification.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "chipn"
+    ]
+  },
+  {
+    "id": "chipmentation",
+    "name": "ChIPmentation",
+    "alias": "ChIP with tagmentation",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Transposition during ChIP library generation changes the sequence and fragment background.",
+    "check": "Check input processing and transposase bias.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "chipt"
+    ]
+  },
+  {
+    "id": "re-chip",
+    "name": "Re-ChIP",
+    "alias": "Sequential chromatin immunoprecipitation",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Two rounds of enrichment test shared fragments or complexes.",
+    "check": "Check reciprocal recovery, material loss and fragment length.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "rechip"
+    ]
+  },
+  {
+    "id": "co-chip",
+    "name": "Co-ChIP",
+    "alias": "Combinatorial indexing of chromatin immunoprecipitation",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Linked histone marks can be interrogated on individual nucleosomal fragments.",
+    "check": "Audit molecular linkage, antibody specificity and possible mixed fragments.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "co"
+    ]
+  },
+  {
+    "id": "chip-rx",
+    "name": "ChIP-Rx",
+    "alias": "Reference exogenous genome normalization",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Reference chromatin supplies a scale for comparisons across samples.",
+    "check": "Verify the amount, recovery and mapping separation of the reference.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "rx"
+    ]
+  },
+  {
+    "id": "icechip",
+    "name": "ICeChIP",
+    "alias": "Internally calibrated chromatin immunoprecipitation",
+    "group": "Occupancy · enrichment",
+    "lesson": "H09",
+    "unit": "Target-enriched fragments",
+    "measure": "Defined nucleosome standards calibrate histone enrichment.",
+    "check": "Review standard recovery, dynamic range and off-target reactivity.",
+    "analysis": "Use target-specific peak or domain models and replicate-aware counts. Match background and input.",
+    "limit": "Antibody specificity, fragmentation and recovery bound spatial and chemical resolution.",
+    "sources": [
+      "ic"
+    ]
+  },
+  {
+    "id": "cut-run",
+    "name": "CUT&RUN",
+    "alias": "Cleavage under targets and release using nuclease",
+    "group": "Occupancy · tethered enzymes",
+    "lesson": "H10",
+    "unit": "Target-localized cleavage or insertion",
+    "measure": "Antibody-directed nuclease cleavage releases target-proximal DNA.",
+    "check": "Inspect background and short protected fragments with target-specific controls.",
+    "analysis": "Inspect fragment sizes and enrichment relative to assay-specific controls. Count with a compatible peak caller.",
+    "limit": "A narrow footprint can constrain possible endpoints. Treat duplicate and open-background signals carefully.",
+    "sources": [
+      "cutrun",
+      "nfcutandrun"
+    ]
+  },
+  {
+    "id": "cut-tag",
+    "name": "CUT&Tag",
+    "alias": "Cleavage under targets and tagmentation",
+    "group": "Occupancy · tethered enzymes",
+    "lesson": "H10",
+    "unit": "Target-localized cleavage or insertion",
+    "measure": "Target-tethered transposition marks adjacent DNA.",
+    "check": "Check accessible-DNA background and compare negative controls.",
+    "analysis": "Inspect fragment sizes and enrichment relative to assay-specific controls. Count with a compatible peak caller.",
+    "limit": "A narrow footprint can constrain possible endpoints. Treat duplicate and open-background signals carefully.",
+    "sources": [
+      "ctag",
+      "nfcutandrun"
+    ]
+  },
+  {
+    "id": "spatial-cut-tag",
+    "name": "Spatial CUT&Tag",
+    "alias": "Tissue-indexed CUT&Tag",
+    "group": "Occupancy · tethered enzymes",
+    "lesson": "H10",
+    "unit": "Target-localized cleavage or insertion",
+    "measure": "Histone-directed transposition is resolved by tissue coordinate.",
+    "check": "Check morphology and spot occupancy together with target enrichment.",
+    "analysis": "Inspect fragment sizes and enrichment relative to assay-specific controls. Count with a compatible peak caller.",
+    "limit": "A narrow footprint can constrain possible endpoints. Treat duplicate and open-background signals carefully.",
+    "sources": [
+      "spcut",
+      "spat"
+    ]
+  },
+  {
+    "id": "multi-cut-tag",
+    "name": "Multi-CUT&Tag",
+    "alias": "Multiplexed CUT&Tag",
+    "group": "Occupancy · tethered enzymes",
+    "lesson": "H10",
+    "unit": "Target-localized cleavage or insertion",
+    "measure": "Target-specific labels distinguish several proteins in one experiment.",
+    "check": "Check antibody cross-talk and target-specific indexing before joint interpretation.",
+    "analysis": "Inspect fragment sizes and enrichment relative to assay-specific controls. Count with a compatible peak caller.",
+    "limit": "A narrow footprint can constrain possible endpoints. Treat duplicate and open-background signals carefully.",
+    "sources": [
+      "multitag"
+    ]
+  },
+  {
+    "id": "scnanoseq-cut-tag",
+    "name": "scNanoSeq-CUT&Tag",
+    "alias": "Single-cell long-read CUT&Tag",
+    "group": "Occupancy · tethered enzymes",
+    "lesson": "H10",
+    "unit": "Target-localized cleavage or insertion",
+    "measure": "Targeted long reads retain cell and fragment information.",
+    "check": "Check recovered read span and per-cell target coverage.",
+    "analysis": "Inspect fragment sizes and enrichment relative to assay-specific controls. Count with a compatible peak caller.",
+    "limit": "A narrow footprint can constrain possible endpoints. Treat duplicate and open-background signals carefully.",
+    "sources": [
+      "scntag"
+    ]
+  },
+  {
+    "id": "paired-tag",
+    "name": "Paired-Tag",
+    "alias": "Paired analysis of individual nuclei for chromatin and transcription",
+    "group": "Occupancy · tethered enzymes",
+    "lesson": "H10",
+    "unit": "Target-localized cleavage or insertion",
+    "measure": "Single nuclei link targeted chromatin profiles with RNA.",
+    "check": "Track paired cells per sample and unequal RNA and histone recovery.",
+    "analysis": "Inspect fragment sizes and enrichment relative to assay-specific controls. Count with a compatible peak caller.",
+    "limit": "A narrow footprint can constrain possible endpoints. Treat duplicate and open-background signals carefully.",
+    "sources": [
+      "pair"
+    ]
+  },
+  {
+    "id": "wgbs",
+    "name": "WGBS",
+    "alias": "Whole-genome bisulfite sequencing, BS-seq",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Protected cytosine combines 5mC and 5hmC at callable positions.",
+    "check": "Check conversion, strand, read-end bias, overlapping mates and repeats.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "wg",
+      "eME"
+    ]
+  },
+  {
+    "id": "pbat",
+    "name": "PBAT",
+    "alias": "Post-bisulfite adaptor tagging",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "An alternative library architecture for bisulfite-converted molecules.",
+    "check": "Confirm the actual strand orientation before parsing methylation.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "wg",
+      "meth"
+    ]
+  },
+  {
+    "id": "rrbs",
+    "name": "RRBS",
+    "alias": "Reduced representation bisulfite sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Restriction-fragment selection enriches a subset of loci.",
+    "check": "Define eligible CpGs and check the assembly before comparison.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "meth",
+      "ENCFF001TOL"
+    ]
+  },
+  {
+    "id": "capture-bisulfite-sequencing",
+    "name": "Capture bisulfite sequencing",
+    "alias": "Targeted bisulfite sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Target panels concentrate depth on selected fragments.",
+    "check": "Match target designs and check strand-dependent capture bias.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "amplicon-bisulfite-sequencing",
+    "name": "Amplicon bisulfite sequencing",
+    "alias": "Targeted bisulfite PCR sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Targeted reads preserve patterns across the amplicon.",
+    "check": "Inspect amplification bias, primer overlap with variants and conversion.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "em-seq",
+    "name": "EM-seq",
+    "alias": "Enzymatic methyl sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Oxidation, protection and deamination distinguish primarily modified from unmodified cytosines.",
+    "check": "Audit conversion controls, GC representation and rare oxidized bases.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "em",
+      "methyl",
+      "err1"
+    ]
+  },
+  {
+    "id": "taps",
+    "name": "TAPS",
+    "alias": "TET-assisted pyridine borane sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Modified bases primarily give a T signal after oxidation and reduction.",
+    "check": "Verify conversion direction and native oxidized-base background.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "taps"
+    ]
+  },
+  {
+    "id": "oxbs-seq",
+    "name": "oxBS-seq",
+    "alias": "Oxidative bisulfite sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Oxidation removes 5hmC from the protected channel.",
+    "check": "Use matched BS to estimate 5hmC and propagate uncertainty in subtraction.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "ox"
+    ]
+  },
+  {
+    "id": "tab-seq",
+    "name": "TAB-seq",
+    "alias": "TET-assisted bisulfite sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Protection of 5hmC and oxidation of 5mC select hydroxymethylation.",
+    "check": "Validate protection and conversion on defined controls.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "tab"
+    ]
+  },
+  {
+    "id": "ace-seq",
+    "name": "ACE-seq",
+    "alias": "APOBEC-coupled epigenetic sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "A deamination-resistant channel identifies primarily protected 5hmC.",
+    "check": "Test residual 5mC and rare resistant derivatives.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "ace"
+    ]
+  },
+  {
+    "id": "taps-beta",
+    "name": "TAPSβ",
+    "alias": "TAPS beta",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Protection of 5hmC makes the converted signal more specific to 5mC.",
+    "check": "Review glucosylation and oxidation efficiency.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "emm"
+    ]
+  },
+  {
+    "id": "caps",
+    "name": "CAPS",
+    "alias": "Chemical-assisted pyridine borane sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Selective oxidation and reduction yield a 5hmC-sensitive readout.",
+    "check": "Check background from native 5fC and 5caC.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "emm"
+    ]
+  },
+  {
+    "id": "ps",
+    "name": "PS",
+    "alias": "Pyridine borane sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Native formyl and carboxyl derivatives yield a combined conversion signal.",
+    "check": "Confirm rare-base controls and the detection limit.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "emm"
+    ]
+  },
+  {
+    "id": "mab-seq",
+    "name": "MAB-seq",
+    "alias": "Methylation-assisted bisulfite sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "CpG labeling followed by conversion estimates 5fC plus 5caC.",
+    "check": "Unlabeled cytosines can masquerade as rare bases.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "mab"
+    ]
+  },
+  {
+    "id": "redbs-seq",
+    "name": "redBS-seq",
+    "alias": "Reduced bisulfite sequencing",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Reduction combined with matched BS supports 5fC estimates.",
+    "check": "Check reduction and background and retain the uncertainty in the contrast.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "redbs"
+    ]
+  },
+  {
+    "id": "joint-multi-base-sequencing",
+    "name": "Joint multi-base sequencing",
+    "alias": "Five-base and six-base sequencing, SIMPLE-seq",
+    "group": "DNA methylation · conversion",
+    "lesson": "M04",
+    "unit": "Strand-specific callable cytosines",
+    "measure": "Paired strands or linked chemical readouts distinguish sequence and selected modifications.",
+    "check": "Specify the chemistry’s state alphabet. Five-base designs do not all separate 5mC from 5hmC.",
+    "analysis": "Use a compatible aligner and readout direction. Compare shared loci with original covered and modified counts.",
+    "limit": "Coverage, sequence context and conversion errors limit base identity. See the chemistry comparison for ideal C and T calls.",
+    "sources": [
+      "joint"
+    ]
+  },
+  {
+    "id": "medip-seq",
+    "name": "MeDIP-seq",
+    "alias": "Methylated DNA immunoprecipitation sequencing",
+    "group": "DNA methylation · enrichment",
+    "lesson": "M07",
+    "unit": "Regions or eligible motifs",
+    "measure": "Antibody enrichment selects methylated DNA fragments.",
+    "check": "Match input and test density-dependent recovery.",
+    "analysis": "Compare counts or cleavage across fragments with appropriate references and CpG-density adjustment.",
+    "limit": "Target selection limits generalization. Per-base fractions require extra information.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "mbd-seq",
+    "name": "MBD-seq",
+    "alias": "Methyl-CpG binding domain enrichment",
+    "group": "DNA methylation · enrichment",
+    "lesson": "M07",
+    "unit": "Regions or eligible motifs",
+    "measure": "Binding domains preferentially recover methylated fragments.",
+    "check": "Evaluate binding specificity and density dependence.",
+    "analysis": "Compare counts or cleavage across fragments with appropriate references and CpG-density adjustment.",
+    "limit": "Target selection limits generalization. Per-base fractions require extra information.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "hmedip-seq",
+    "name": "hMeDIP-seq",
+    "alias": "Hydroxymethylated DNA immunoprecipitation",
+    "group": "DNA methylation · enrichment",
+    "lesson": "M07",
+    "unit": "Regions or eligible motifs",
+    "measure": "Targeted antibody enrichment for hydroxymethylated DNA.",
+    "check": "Assess antibody specificity and low-abundance background.",
+    "analysis": "Compare counts or cleavage across fragments with appropriate references and CpG-density adjustment.",
+    "limit": "Target selection limits generalization. Per-base fractions require extra information.",
+    "sources": [
+      "meth",
+      "mchem"
+    ]
+  },
+  {
+    "id": "5hmc-capture",
+    "name": "5hmC capture",
+    "alias": "Selective chemical capture of hydroxymethylated DNA, hMe-Seal",
+    "group": "DNA methylation · enrichment",
+    "lesson": "M07",
+    "unit": "Regions or eligible motifs",
+    "measure": "Selective labeling retains fragments containing 5hmC.",
+    "check": "Check labeling efficiency and recovery against controls.",
+    "analysis": "Compare counts or cleavage across fragments with appropriate references and CpG-density adjustment.",
+    "limit": "Target selection limits generalization. Per-base fractions require extra information.",
+    "sources": [
+      "mchem"
+    ]
+  },
+  {
+    "id": "mre-seq",
+    "name": "MRE-seq",
+    "alias": "Methylation-sensitive restriction enzyme sequencing",
+    "group": "DNA methylation · enrichment",
+    "lesson": "M07",
+    "unit": "Regions or eligible motifs",
+    "measure": "Cut products report susceptibility at recognized motifs.",
+    "check": "Check motif polymorphisms, incomplete digestion and the direction of the assay.",
+    "analysis": "Compare counts or cleavage across fragments with appropriate references and CpG-density adjustment.",
+    "limit": "Target selection limits generalization. Per-base fractions require extra information.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "cfmedip-seq",
+    "name": "cfMeDIP-seq",
+    "alias": "Cell-free methylated DNA immunoprecipitation sequencing",
+    "group": "DNA methylation · enrichment",
+    "lesson": "M07",
+    "unit": "Regions or eligible motifs",
+    "measure": "Methylated circulating DNA fragments contribute regional counts.",
+    "check": "Review fragment sizes, tissue mixture and calibration.",
+    "analysis": "Compare counts or cleavage across fragments with appropriate references and CpG-density adjustment.",
+    "limit": "Target selection limits generalization. Per-base fractions require extra information.",
+    "sources": [
+      "cf"
+    ]
+  },
+  {
+    "id": "nanopore-modified-bases",
+    "name": "Nanopore modified bases",
+    "alias": "Oxford Nanopore native DNA, MM and ML tags",
+    "group": "DNA methylation · individual molecules",
+    "lesson": "M08",
+    "unit": "Read, site and cell-level calls",
+    "measure": "Electrical signal supports sequence and modification probabilities along reads.",
+    "check": "Check caller and model release, modification code, strand and no-call thresholds.",
+    "analysis": "Summarize confident calls by position or phase while retaining callable support per molecule.",
+    "limit": "Missing tags, sparse cells, variant context and caller calibration affect agreement.",
+    "sources": [
+      "mod",
+      "phase",
+      "samtags"
+    ]
+  },
+  {
+    "id": "smrt-methylation",
+    "name": "SMRT methylation",
+    "alias": "PacBio single-molecule real-time sequencing, HiFi",
+    "group": "DNA methylation · individual molecules",
+    "lesson": "M08",
+    "unit": "Read, site and cell-level calls",
+    "measure": "Polymerase kinetics inform base-modification predictions.",
+    "check": "Validate model, target context, kinetic features and species.",
+    "analysis": "Summarize confident calls by position or phase while retaining callable support per molecule.",
+    "limit": "Missing tags, sparse cells, variant context and caller calibration affect agreement.",
+    "sources": [
+      "pacbio"
+    ]
+  },
+  {
+    "id": "scnmt-seq",
+    "name": "scNMT-seq",
+    "alias": "Single-cell nucleosome, methylation and transcription sequencing",
+    "group": "DNA methylation · individual molecules",
+    "lesson": "M08",
+    "unit": "Read, site and cell-level calls",
+    "measure": "Paired accessibility, native methylation and transcription are linked in individual cells.",
+    "check": "Separate introduced GpC context from CpGs and require paired-cell quality.",
+    "analysis": "Summarize confident calls by position or phase while retaining callable support per molecule.",
+    "limit": "Missing tags, sparse cells, variant context and caller calibration affect agreement.",
+    "sources": [
+      "nmt"
+    ]
+  },
+  {
+    "id": "single-cell-bisulfite-sequencing",
+    "name": "Single-cell bisulfite sequencing",
+    "alias": "scBS-seq, single-cell methylomes",
+    "group": "DNA methylation · individual molecules",
+    "lesson": "M08",
+    "unit": "Read, site and cell-level calls",
+    "measure": "Cell-indexed converted reads represent a sparse subset of cytosines.",
+    "check": "Report cell-specific coverage and uncertainty before pooling or imputing.",
+    "analysis": "Summarize confident calls by position or phase while retaining callable support per molecule.",
+    "limit": "Missing tags, sparse cells, variant context and caller calibration affect agreement.",
+    "sources": [
+      "joint",
+      "snm"
+    ]
+  },
+  {
+    "id": "infinium-arrays",
+    "name": "Infinium arrays",
+    "alias": "450K, EPIC, EPIC v2",
+    "group": "Methylation · complementary measurements",
+    "lesson": "M09",
+    "unit": "Probe, locus or global abundance",
+    "measure": "Probe intensities yield relative β and log-ratio M values.",
+    "check": "Audit probe mapping, SNPs, cross-reactivity, batch and normalization.",
+    "analysis": "Match the denominator to the method. Compare only measurements of the same analyte.",
+    "limit": "These comparison methods include measurements outside short-read NGS.",
+    "sources": [
+      "epic",
+      "methyl",
+      "err1"
+    ]
+  },
+  {
+    "id": "pyrosequencing",
+    "name": "Pyrosequencing",
+    "alias": "Targeted bisulfite pyrosequencing",
+    "group": "Methylation · complementary measurements",
+    "lesson": "M09",
+    "unit": "Probe, locus or global abundance",
+    "measure": "Sequence-dependent light output estimates fractions at selected CpGs.",
+    "check": "Check conversion and allele-dependent amplification.",
+    "analysis": "Match the denominator to the method. Compare only measurements of the same analyte.",
+    "limit": "These comparison methods include measurements outside short-read NGS.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "methylation-specific-pcr",
+    "name": "Methylation-specific PCR",
+    "alias": "MSP, quantitative MSP",
+    "group": "Methylation · complementary measurements",
+    "lesson": "M09",
+    "unit": "Probe, locus or global abundance",
+    "measure": "Primer-dependent amplification depends on a modified sequence pattern.",
+    "check": "Confirm target specificity. A positive product cannot estimate every CpG fraction.",
+    "analysis": "Match the denominator to the method. Compare only measurements of the same analyte.",
+    "limit": "These comparison methods include measurements outside short-read NGS.",
+    "sources": [
+      "meth"
+    ]
+  },
+  {
+    "id": "nucleoside-mass-spectrometry",
+    "name": "Nucleoside mass spectrometry",
+    "alias": "LC–MS/MS, global DNA modification measurement",
+    "group": "Methylation · complementary measurements",
+    "lesson": "M09",
+    "unit": "Probe, locus or global abundance",
+    "measure": "Modified nucleosides are quantified after loss of locus information.",
+    "check": "Check analytical standards, contamination, detection limits and denominator.",
+    "analysis": "Match the denominator to the method. Compare only measurements of the same analyte.",
+    "limit": "These comparison methods include measurements outside short-read NGS.",
+    "sources": [
+      "mchem",
+      "art"
+    ]
+  },
+  {
+    "id": "rna-methylation-maps",
+    "name": "RNA methylation maps",
+    "alias": "m⁶A profiling",
+    "group": "Methylation · complementary measurements",
+    "lesson": "M09",
+    "unit": "Probe, locus or global abundance",
+    "measure": "RNA assays detect modification-associated enrichment or base-specific evidence.",
+    "check": "Disentangle RNA abundance, antibody specificity and modification fraction.",
+    "analysis": "Match the denominator to the method. Compare only measurements of the same analyte.",
+    "limit": "These comparison methods include measurements outside short-read NGS.",
+    "sources": [
+      "rnachem"
+    ]
+  },
+  {
+    "id": "histone-proteomics",
+    "name": "Histone proteomics",
+    "alias": "Histone mass spectrometry, PTM profiling",
+    "group": "Methylation · complementary measurements",
+    "lesson": "M09",
+    "unit": "Probe, locus or global abundance",
+    "measure": "Peptide fragments identify chemical and combinatorial states.",
+    "check": "Check positional isomers and shared peptides between variants. Genomic location is lost.",
+    "analysis": "Match the denominator to the method. Compare only measurements of the same analyte.",
+    "limit": "These comparison methods include measurements outside short-read NGS.",
+    "sources": [
+      "newh",
+      "lac"
+    ]
+  },
+  {
+    "id": "repli-seq",
+    "name": "Repli-seq",
+    "alias": "Early and late replication timing, E/L Repli-seq",
+    "group": "Integration · additional evidence",
+    "lesson": "I02",
+    "unit": "Loci, windows or hybrid-associated fragments",
+    "measure": "Relative recovery in replication fractions informs broad timing intervals.",
+    "check": "Inspect cell-cycle assignment and domain-scale smoothing.",
+    "analysis": "Compare matched samples and compatible scales. Preserve direct measurements separately from predicted labels.",
+    "limit": "Differences in sample source, expression, timing and capture can create associations.",
+    "sources": [
+      "rep"
+    ]
+  },
+  {
+    "id": "nascent-rna-sequencing",
+    "name": "Nascent RNA sequencing",
+    "alias": "GRO-seq, PRO-seq, run-on sequencing",
+    "group": "Integration · additional evidence",
+    "lesson": "I02",
+    "unit": "Loci, windows or hybrid-associated fragments",
+    "measure": "Nascent transcription reveals active polymerases and regulatory transcription.",
+    "check": "Record strand, initiation or elongation focus and background.",
+    "analysis": "Compare matched samples and compatible scales. Preserve direct measurements separately from predicted labels.",
+    "limit": "Differences in sample source, expression, timing and capture can create associations.",
+    "sources": [
+      "nas"
+    ]
+  },
+  {
+    "id": "drip-seq",
+    "name": "DRIP-seq",
+    "alias": "DNA–RNA immunoprecipitation sequencing",
+    "group": "Integration · additional evidence",
+    "lesson": "I02",
+    "unit": "Loci, windows or hybrid-associated fragments",
+    "measure": "Hybrid-associated DNA fragments support R-loop mapping.",
+    "check": "Check hybrid-selective controls and nonspecific RNA binding.",
+    "analysis": "Compare matched samples and compatible scales. Preserve direct measurements separately from predicted labels.",
+    "limit": "Differences in sample source, expression, timing and capture can create associations.",
+    "sources": [
+      "rl"
+    ]
+  },
+  {
+    "id": "chromhmm",
+    "name": "ChromHMM",
+    "alias": "Chromatin state annotation, computational model",
+    "group": "Integration · additional evidence",
+    "lesson": "I02",
+    "unit": "Loci, windows or hybrid-associated fragments",
+    "measure": "Learns emission and transition probabilities from binned chromatin features.",
+    "check": "Keep model and training inputs distinct from observed and imputed tracks.",
+    "analysis": "Compare matched samples and compatible scales. Preserve direct measurements separately from predicted labels.",
+    "limit": "Differences in sample source, expression, timing and capture can create associations.",
+    "sources": [
+      "state",
+      "road"
+    ]
+  },
+  {
+    "id": "activity-by-contact",
+    "name": "Activity-by-Contact",
+    "alias": "ABC, computational enhancer–gene score",
+    "group": "Integration · additional evidence",
+    "lesson": "I02",
+    "unit": "Loci, windows or hybrid-associated fragments",
+    "measure": "Combines activity and contact to rank candidate regulatory links.",
+    "check": "Check calibration and independent functional validation.",
+    "analysis": "Compare matched samples and compatible scales. Preserve direct measurements separately from predicted labels.",
+    "limit": "Differences in sample source, expression, timing and capture can create associations.",
+    "sources": [
+      "abc"
+    ]
+  }
+]

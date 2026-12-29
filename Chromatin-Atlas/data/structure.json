@@ -1,0 +1,1363 @@
+[
+  {
+    "id": "3c",
+    "name": "3C",
+    "alias": "Chromosome conformation capture",
+    "group": "Viewpoints and selected pairs",
+    "lesson": "D01",
+    "unit": "Selected ligation products",
+    "measure": "A selected fragment pair is assayed by a targeted ligation readout.",
+    "check": "Verify target identity and reference products. This can be a non-NGS measurement.",
+    "analysis": "Evaluate contact frequency against distance and detection background within the eligible targets.",
+    "limit": "Resolution depends on the assayed restriction fragments, primer design and sampling.",
+    "sources": [
+      "tcc",
+      "t3"
+    ],
+    "survey": "3 C"
+  },
+  {
+    "id": "3c-seq",
+    "name": "3C-seq",
+    "alias": "Sequencing-based 3C viewpoint profiles",
+    "group": "Viewpoints and selected pairs",
+    "lesson": "D01",
+    "unit": "Selected ligation products",
+    "measure": "Sequenced products identify contacts involving a chosen viewpoint in commonly used implementations.",
+    "check": "Confirm the named design. Usage of 3C-seq varies across reports.",
+    "analysis": "Evaluate contact frequency against distance and detection background within the eligible targets.",
+    "limit": "Resolution depends on the assayed restriction fragments, primer design and sampling.",
+    "sources": [
+      "tcc",
+      "cap"
+    ]
+  },
+  {
+    "id": "4c-seq",
+    "name": "4C-seq",
+    "alias": "Circular chromosome conformation capture, 4C, chromosome conformation capture on chip",
+    "group": "Viewpoints and selected pairs",
+    "lesson": "D01",
+    "unit": "Selected ligation products",
+    "measure": "One selected viewpoint is surveyed against many possible partners.",
+    "check": "Assess viewpoint coverage, restriction-site blind spots and distance decay.",
+    "analysis": "Evaluate contact frequency against distance and detection background within the eligible targets.",
+    "limit": "Resolution depends on the assayed restriction fragments, primer design and sampling.",
+    "sources": [
+      "tcc",
+      "t3"
+    ],
+    "survey": "4 C"
+  },
+  {
+    "id": "5c",
+    "name": "5C",
+    "alias": "Chromosome conformation capture carbon copy",
+    "group": "Viewpoints and selected pairs",
+    "lesson": "D01",
+    "unit": "Selected ligation products",
+    "measure": "A multiplexed primer pool probes selected many-to-many combinations.",
+    "check": "Check eligible primer pairs, orientation and local coverage.",
+    "analysis": "Evaluate contact frequency against distance and detection background within the eligible targets.",
+    "limit": "Resolution depends on the assayed restriction fragments, primer design and sampling.",
+    "sources": [
+      "t3",
+      "tcc"
+    ],
+    "survey": "5 C"
+  },
+  {
+    "id": "multiplexed-viewpoints",
+    "name": "Multiplexed viewpoints",
+    "alias": "Multiple targeted 3C viewpoints",
+    "group": "Viewpoints and selected pairs",
+    "lesson": "D01",
+    "unit": "Selected ligation products",
+    "measure": "Several chosen viewpoints share a capture or indexing design.",
+    "check": "Track viewpoint identity and differing recovery rather than pooling totals.",
+    "analysis": "Evaluate contact frequency against distance and detection background within the eligible targets.",
+    "limit": "Resolution depends on the assayed restriction fragments, primer design and sampling.",
+    "sources": [
+      "cap",
+      "err2"
+    ]
+  },
+  {
+    "id": "virtual-4c",
+    "name": "Virtual 4C",
+    "alias": "Computational viewpoint from an existing contact matrix",
+    "group": "Viewpoints and selected pairs",
+    "lesson": "D01",
+    "unit": "Selected ligation products",
+    "measure": "One row or combination of rows shows partners of selected bins.",
+    "check": "State the parent matrix, balancing, bin size and mask. No new molecules were captured.",
+    "analysis": "Evaluate contact frequency against distance and detection background within the eligible targets.",
+    "limit": "Resolution depends on the assayed restriction fragments, primer design and sampling.",
+    "sources": [
+      "cool",
+      "ENCFF080DPJ"
+    ]
+  },
+  {
+    "id": "hi-c",
+    "name": "Hi-C",
+    "alias": "Genome-wide chromosome conformation capture",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Ligation junctions generate a genome-wide sample of DNA pairs.",
+    "check": "Match fragmentation and filtering to the experiment before binning.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "hic0",
+      "t3"
+    ],
+    "survey": "Hi-C"
+  },
+  {
+    "id": "dilution-hi-c",
+    "name": "Dilution Hi-C",
+    "alias": "In-solution Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "The original scheme favors proximity ligation by dilution after fragmentation.",
+    "check": "Check interchromosomal background and effective pair yield.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "hic0",
+      "bench"
+    ]
+  },
+  {
+    "id": "in-situ-hi-c",
+    "name": "In situ Hi-C",
+    "alias": "In-nucleus Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Ligation inside nuclei retains more of the original nuclear context.",
+    "check": "Inspect valid pairs, map quality, duplicates and cis/trans composition.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "insitu",
+      "ENCSR545YBD"
+    ]
+  },
+  {
+    "id": "intact-hi-c",
+    "name": "Intact Hi-C",
+    "alias": "Intact-nucleus Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "An intact-nucleus implementation keeps physical constraints during processing.",
+    "check": "Use the release-specific processing description. Avoid pooling with other protocols by name alone.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "intact",
+      "nuc"
+    ]
+  },
+  {
+    "id": "hi-c-2-0",
+    "name": "Hi-C 2.0",
+    "alias": "Improved in situ Hi-C workflow",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Protocol refinements affect informative product recovery and resolution.",
+    "check": "Compare retained contacts and distance distributions at matched depth.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "t2"
+    ]
+  },
+  {
+    "id": "hi-c-3-0",
+    "name": "Hi-C 3.0",
+    "alias": "Dual crosslinking and double digestion Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "A combined crosslinking and fragmentation design supports several architectural scales.",
+    "check": "Verify the two-enzyme fragment map and comparable normalization.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "t30",
+      "bench"
+    ]
+  },
+  {
+    "id": "multi-enzyme-hi-c",
+    "name": "Multi-enzyme Hi-C",
+    "alias": "Multiple restriction enzyme Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "More than one recognition sequence alters the eligible fragment distribution.",
+    "check": "Build the fragment model for the actual enzymes. Hi-C 3.0 is one specified implementation.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "bench",
+      "t30"
+    ]
+  },
+  {
+    "id": "tcc",
+    "name": "TCC",
+    "alias": "Tethered conformation capture",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Immobilized complexes favor ligation among physically linked fragments.",
+    "check": "Check nonspecific association, interchromosomal signal and tethering effects.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "tether"
+    ]
+  },
+  {
+    "id": "bl-hi-c",
+    "name": "BL-Hi-C",
+    "alias": "Bridge linker Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Bridge-linker products identify captured DNA junctions.",
+    "check": "Verify linker extraction and the enrichment profile before comparing contact classes.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "bl"
+    ]
+  },
+  {
+    "id": "dnase-hi-c",
+    "name": "DNase Hi-C",
+    "alias": "DNase I chromosome conformation capture",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Nuclease fragmentation reduces dependence on a fixed restriction-site map.",
+    "check": "Check fragmentation and junction mapping without assuming restriction ends.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "dnasehic"
+    ]
+  },
+  {
+    "id": "omni-c",
+    "name": "Omni-C",
+    "alias": "Dovetail Omni-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "A commercial sequence-independent fragmentation workflow generates genome-wide linked pairs.",
+    "check": "Document protocol version and distinguish assembly-scaffolding filtering from contact analysis.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "omnic"
+    ]
+  },
+  {
+    "id": "dlo-hi-c",
+    "name": "DLO Hi-C",
+    "alias": "Digestion-ligation-only Hi-C",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "A distinct linker and junction-processing design recovers paired genomic tags.",
+    "check": "Inspect linker classes and unique mapping of recovered tags.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "dlo"
+    ]
+  },
+  {
+    "id": "low-input-hi-c",
+    "name": "Low-input Hi-C",
+    "alias": "Small-sample Hi-C implementations",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Reduced-input designs recover contacts from limited material.",
+    "check": "Review library complexity and unique pairs before attempting fine binning.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "lown"
+    ]
+  },
+  {
+    "id": "spatial-hi-c",
+    "name": "Spatial Hi-C",
+    "alias": "Spatial high-throughput chromosome conformation capture",
+    "group": "Genome-wide ligation",
+    "lesson": "D02",
+    "unit": "Genome-wide pairs and symmetric matrices",
+    "measure": "Position labels locate chromatin contacts in tissue.",
+    "check": "Check tissue registration, sampling per location and mixing across cell types.",
+    "analysis": "Classify and deduplicate pairs, inspect cis distance decay and construct maps at supported bin sizes. Compare replicate profiles.",
+    "limit": "Fragment size, usable depth and visibility determine effective resolution. Counts are contact evidence.",
+    "sources": [
+      "spaced"
+    ]
+  },
+  {
+    "id": "micro-c",
+    "name": "Micro-C",
+    "alias": "Micrococcal nuclease chromosome conformation capture",
+    "group": "Nucleosome-scale contacts",
+    "lesson": "D10",
+    "unit": "Pairs of chromatin fragments",
+    "measure": "MNase fragmentation yields short chromatin contacts.",
+    "check": "Check fragmentation bias and independent contacts per bin.",
+    "analysis": "Inspect nucleosome-scale distance distributions. Separate global from region-enriched maps and compare at matched supported resolutions.",
+    "limit": "Short fragments alone do not guarantee single-nucleosome statistical power.",
+    "sources": [
+      "bench",
+      "t3",
+      "tmc2"
+    ],
+    "survey": "Micro-C"
+  },
+  {
+    "id": "micro-c-xl",
+    "name": "Micro-C XL",
+    "alias": "Micro-C-XL, extended crosslinking Micro-C",
+    "group": "Nucleosome-scale contacts",
+    "lesson": "D10",
+    "unit": "Pairs of chromatin fragments",
+    "measure": "Additional crosslinking changes capture at multiple scales.",
+    "check": "Compare local and long-range contact recovery under the specified protocol.",
+    "analysis": "Inspect nucleosome-scale distance distributions. Separate global from region-enriched maps and compare at matched supported resolutions.",
+    "limit": "Short fragments alone do not guarantee single-nucleosome statistical power.",
+    "sources": [
+      "mcxl"
+    ]
+  },
+  {
+    "id": "region-capture-micro-c",
+    "name": "Region Capture Micro-C",
+    "alias": "RCMC, regional capture Micro-C",
+    "group": "Nucleosome-scale contacts",
+    "lesson": "D10",
+    "unit": "Pairs of chromatin fragments",
+    "measure": "Tiled hybridization enriches a selected region from a Micro-C library.",
+    "check": "Check bait boundaries, coverage gradients and comparison with untargeted matrix depth.",
+    "analysis": "Inspect nucleosome-scale distance distributions. Separate global from region-enriched maps and compare at matched supported resolutions.",
+    "limit": "Short fragments alone do not guarantee single-nucleosome statistical power.",
+    "sources": [
+      "rcmc",
+      "tmc2"
+    ]
+  },
+  {
+    "id": "micro-capture-c",
+    "name": "Micro Capture-C",
+    "alias": "Micro-Capture-C, MCC",
+    "group": "Nucleosome-scale contacts",
+    "lesson": "D10",
+    "unit": "Pairs of chromatin fragments",
+    "measure": "Nuclease-defined fragments are captured for selected high-resolution viewpoints.",
+    "check": "Check the viewpoint footprint and endpoint precision before interpreting fine interactions.",
+    "analysis": "Inspect nucleosome-scale distance distributions. Separate global from region-enriched maps and compare at matched supported resolutions.",
+    "limit": "Short fragments alone do not guarantee single-nucleosome statistical power.",
+    "sources": [
+      "mcc"
+    ]
+  },
+  {
+    "id": "tiled-mcc",
+    "name": "Tiled-MCC",
+    "alias": "Tiled Micro Capture-C, tiled Micro-C approaches",
+    "group": "Nucleosome-scale contacts",
+    "lesson": "D10",
+    "unit": "Pairs of chromatin fragments",
+    "measure": "Tiled Micro-Capture-C baits produce regional contact matrices in the cited mouse study.",
+    "check": "Inspect the exact protocol. Regional Micro-C enrichment and Tiled-MCC have distinct library designs.",
+    "analysis": "Inspect nucleosome-scale distance distributions. Separate global from region-enriched maps and compare at matched supported resolutions.",
+    "limit": "Short fragments alone do not guarantee single-nucleosome statistical power.",
+    "sources": [
+      "tmc",
+      "rcmc"
+    ]
+  },
+  {
+    "id": "single-cell-micro-c",
+    "name": "Single-cell Micro-C",
+    "alias": "scMicro-C",
+    "group": "Nucleosome-scale contacts",
+    "lesson": "D10",
+    "unit": "Pairs of chromatin fragments",
+    "measure": "Short fragment contacts carry individual cell labels.",
+    "check": "Inspect contacts per cell, collision rate, pooling and the resolution of any imputation.",
+    "analysis": "Inspect nucleosome-scale distance distributions. Separate global from region-enriched maps and compare at matched supported resolutions.",
+    "limit": "Short fragments alone do not guarantee single-nucleosome statistical power.",
+    "sources": [
+      "scm"
+    ]
+  },
+  {
+    "id": "capture-hi-c",
+    "name": "Capture Hi-C",
+    "alias": "Capture-HiC, CHi-C",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "Hybridization baits enrich specified Hi-C fragments.",
+    "check": "Separate target–target pairs from singly captured products.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "t3",
+      "pch",
+      "chi"
+    ],
+    "survey": "Capture-HiC"
+  },
+  {
+    "id": "promoter-capture-hi-c",
+    "name": "Promoter Capture Hi-C",
+    "alias": "PCHi-C, promoter capture Hi-C",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "Promoter baits focus discovery on promoter-linked contacts.",
+    "check": "Check promoter annotation, bait efficiency and distance-matched background.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "pch",
+      "chi"
+    ]
+  },
+  {
+    "id": "capture-c",
+    "name": "Capture-C",
+    "alias": "Targeted chromosome conformation capture",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "Selected viewpoints are enriched from a 3C library.",
+    "check": "Check the original design alongside its published correction and match the fragment map.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "cap",
+      "err2"
+    ]
+  },
+  {
+    "id": "ng-capture-c",
+    "name": "NG Capture-C",
+    "alias": "Next-generation Capture-C",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "A high-sensitivity Capture-C implementation profiles multiple chosen viewpoints.",
+    "check": "Inspect duplicate removal and unique reporter fragments per viewpoint.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "cap",
+      "err2"
+    ]
+  },
+  {
+    "id": "low-input-capture-c",
+    "name": "Low-input Capture-C",
+    "alias": "LI-Capture-C",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "Targeted recovery is adapted to low starting material.",
+    "check": "Inspect complexity and coverage at each selected viewpoint.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "cap",
+      "err2"
+    ]
+  },
+  {
+    "id": "lichi-c",
+    "name": "liCHi-C",
+    "alias": "Low input capture Hi-C",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "Capture from limited-input Hi-C material targets promoter contacts.",
+    "check": "Distinguish the parent library and assess independent ligation products.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "lowcapture"
+    ]
+  },
+  {
+    "id": "tiled-c",
+    "name": "Tiled-C",
+    "alias": "Tiled chromosome conformation capture",
+    "group": "Targeted capture",
+    "lesson": "D11",
+    "unit": "Bait–other-end or bait–bait pairs",
+    "measure": "Tiled baits cover a continuous region and enrich local interaction matrices.",
+    "check": "Compare within the captured footprint and audit edge effects.",
+    "analysis": "Use bait-aware counting, distance models and reciprocal-capture policies. CHiCAGO is one option for compatible Capture Hi-C inputs.",
+    "limit": "The bait panel and fragment map define the searchable universe. Uncaptured pairs may be outside design.",
+    "sources": [
+      "tiled"
+    ]
+  },
+  {
+    "id": "chip-loop",
+    "name": "ChIP-loop",
+    "alias": "ChIP combined with chromosome conformation capture",
+    "group": "Protein-selected contacts",
+    "lesson": "D12",
+    "unit": "Target-associated pairs",
+    "measure": "Immunoprecipitation enriches complexes associated with a particular factor or mark.",
+    "check": "Check the assayed pair universe, input and antibody specificity.",
+    "analysis": "Inspect target enrichment at each anchor. Model distance, local background and one- versus two-anchor selection.",
+    "limit": "Binding and immunoprecipitation efficiency affect recovery independently of contact probability.",
+    "sources": [
+      "chiploop"
+    ]
+  },
+  {
+    "id": "chia-pet",
+    "name": "ChIA-PET",
+    "alias": "Chromatin interaction analysis by paired-end tag sequencing",
+    "group": "Protein-selected contacts",
+    "lesson": "D12",
+    "unit": "Target-associated pairs",
+    "measure": "Paired tags identify interactions enriched for an immunoprecipitated target.",
+    "check": "Inspect unique interacting tags and distinguish local enrichment from inter-fragment ligation.",
+    "analysis": "Inspect target enrichment at each anchor. Model distance, local background and one- versus two-anchor selection.",
+    "limit": "Binding and immunoprecipitation efficiency affect recovery independently of contact probability.",
+    "sources": [
+      "t3",
+      "nuc"
+    ],
+    "survey": "ChIA-PET"
+  },
+  {
+    "id": "in-situ-chia-pet",
+    "name": "In situ ChIA-PET",
+    "alias": "In situ chromatin interaction analysis with paired-end tags",
+    "group": "Protein-selected contacts",
+    "lesson": "D12",
+    "unit": "Target-associated pairs",
+    "measure": "Nuclear ligation precedes target-selective contact analysis.",
+    "check": "Check linker handling and the selected protein’s coverage.",
+    "analysis": "Inspect target enrichment at each anchor. Model distance, local background and one- versus two-anchor selection.",
+    "limit": "Binding and immunoprecipitation efficiency affect recovery independently of contact probability.",
+    "sources": [
+      "chia"
+    ]
+  },
+  {
+    "id": "hichip",
+    "name": "HiChIP",
+    "alias": "Hi-C coupled to chromatin immunoprecipitation",
+    "group": "Protein-selected contacts",
+    "lesson": "D12",
+    "unit": "Target-associated pairs",
+    "measure": "Contact recovery is conditioned on an antibody target.",
+    "check": "Test background conditional on distance and anchor bias using a compatible model such as FitHiChIP.",
+    "analysis": "Inspect target enrichment at each anchor. Model distance, local background and one- versus two-anchor selection.",
+    "limit": "Binding and immunoprecipitation efficiency affect recovery independently of contact probability.",
+    "sources": [
+      "t3",
+      "fit"
+    ],
+    "survey": "HiChIP"
+  },
+  {
+    "id": "plac-seq",
+    "name": "PLAC-seq",
+    "alias": "Proximity ligation-assisted ChIP sequencing",
+    "group": "Protein-selected contacts",
+    "lesson": "D12",
+    "unit": "Target-associated pairs",
+    "measure": "Immunoprecipitation selects proximity-ligated chromatin associated with a factor.",
+    "check": "Check peak annotation, target controls and selection at one or both ends.",
+    "analysis": "Inspect target enrichment at each anchor. Model distance, local background and one- versus two-anchor selection.",
+    "limit": "Binding and immunoprecipitation efficiency affect recovery independently of contact probability.",
+    "sources": [
+      "plac",
+      "fit"
+    ]
+  },
+  {
+    "id": "trac-looping",
+    "name": "Trac-looping",
+    "alias": "Transposase-mediated analysis of chromatin looping",
+    "group": "Accessibility-selected contacts",
+    "lesson": "D12",
+    "unit": "Pairs enriched at open DNA",
+    "measure": "A bivalent transposase linker accesses nearby open DNA without conventional proximity ligation.",
+    "check": "Distinguish short-range accessibility products from longer-range links.",
+    "analysis": "Compare matched accessibility and distance-dependent background. Record which end or product is selected.",
+    "limit": "Changes in chromatin accessibility or purification can alter observed contact counts.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "Trac-looping"
+  },
+  {
+    "id": "hicar",
+    "name": "HiCAR",
+    "alias": "Hi-C on accessible regulatory DNA",
+    "group": "Accessibility-selected contacts",
+    "lesson": "D12",
+    "unit": "Pairs enriched at open DNA",
+    "measure": "Transposition and ligation connect open elements to other genomic positions.",
+    "check": "Check orientation and identify the accessible end before assigning partners.",
+    "analysis": "Compare matched accessibility and distance-dependent background. Record which end or product is selected.",
+    "limit": "Changes in chromatin accessibility or purification can alter observed contact counts.",
+    "sources": [
+      "hicar",
+      "t3"
+    ],
+    "survey": "HiCAR"
+  },
+  {
+    "id": "ocean-c",
+    "name": "Ocean-C",
+    "alias": "Open chromatin enrichment and network Hi-C",
+    "group": "Accessibility-selected contacts",
+    "lesson": "D12",
+    "unit": "Pairs enriched at open DNA",
+    "measure": "Extraction enriches for open-chromatin-associated contacts.",
+    "check": "Check extraction bias and open-chromatin recovery relative to unselected pairs.",
+    "analysis": "Compare matched accessibility and distance-dependent background. Record which end or product is selected.",
+    "limit": "Changes in chromatin accessibility or purification can alter observed contact counts.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "Ocean-C"
+  },
+  {
+    "id": "hicop",
+    "name": "HiCoP",
+    "alias": "Hi-C coupled with column-purified chromatin sequencing",
+    "group": "Accessibility-selected contacts",
+    "lesson": "D12",
+    "unit": "Pairs enriched at open DNA",
+    "measure": "Column enrichment selects accessible DNA in contact products.",
+    "check": "Audit enrichment effects and usable pairs by anchor class.",
+    "analysis": "Compare matched accessibility and distance-dependent background. Record which end or product is selected.",
+    "limit": "Changes in chromatin accessibility or purification can alter observed contact counts.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "HiCoP"
+  },
+  {
+    "id": "tri-c",
+    "name": "Tri-C",
+    "alias": "Tri-way chromosome conformation capture",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "A selected viewpoint links multiple fragments in captured products.",
+    "check": "Check ascertainment at the viewpoint and recovery of compound junctions.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "tric"
+    ]
+  },
+  {
+    "id": "mc-3c",
+    "name": "MC-3C",
+    "alias": "Multi-contact 3C",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "Ligation products preserve walks through multiple restriction fragments.",
+    "check": "Keep fragment order and inspect mapping validity along a walk.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "mc3"
+    ]
+  },
+  {
+    "id": "tm3c",
+    "name": "TM3C",
+    "alias": "Tethered multiple 3C",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "A tethered design preserves multi-locus contact products.",
+    "check": "Audit size selection and mapping of all recovered fragments.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "tm3"
+    ]
+  },
+  {
+    "id": "multi-contact-4c",
+    "name": "Multi-contact 4C",
+    "alias": "MC-4C, multiway 4C",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "Long viewpoint-enriched products retain co-occurring partners.",
+    "check": "Separate co-occurrence relative to the same viewpoint from population pairwise frequency.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "mc4"
+    ]
+  },
+  {
+    "id": "nano-c",
+    "name": "Nano-C",
+    "alias": "Nanopore-based multi-contact analysis",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "Long-read contacts from nominated viewpoints can probe boundary crossing.",
+    "check": "Require sufficient spanning molecules and compare viewpoint distances.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "nanoC"
+    ]
+  },
+  {
+    "id": "pore-c",
+    "name": "Pore-C",
+    "alias": "Nanopore chromosome conformation capture",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "Long sequences recover ligation concatemers that retain multiple DNA fragments.",
+    "check": "Check split mapping, repeated loci, read length and contact order before projection.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "multi",
+      "pore"
+    ]
+  },
+  {
+    "id": "hipore-c",
+    "name": "HiPore-C",
+    "alias": "High-throughput Pore-C",
+    "group": "Multi-fragment ligation",
+    "lesson": "D13",
+    "unit": "Linked fragments or ordered walks",
+    "measure": "A higher-throughput design supports long multi-fragment reads.",
+    "check": "Compare effective molecules at each order and audit allele assignment.",
+    "analysis": "Keep a molecule or product ID. Compare order distributions and adjacent versus all-pairs projections.",
+    "limit": "Sampling weights depend on product length. Projected edges from one observation are dependent.",
+    "sources": [
+      "hipore"
+    ]
+  },
+  {
+    "id": "schi-c",
+    "name": "scHi-C",
+    "alias": "Single-cell Hi-C",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "Cell-indexed ligation contacts sample heterogeneous chromatin configurations.",
+    "check": "Report deduplicated pairs per cell and check identity and pooling.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "scHi-C"
+  },
+  {
+    "id": "sci-hi-c",
+    "name": "sci-Hi-C",
+    "alias": "sci-HiC, single-cell combinatorial indexing Hi-C",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "Combinations of indices assign ligation products to individual nuclei.",
+    "check": "Estimate collisions, barcode errors and within-sample duplication.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "sci-HiC"
+  },
+  {
+    "id": "dip-c",
+    "name": "Dip-C",
+    "alias": "sc-DipC, diploid chromosome conformation capture",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "Haplotype-informed contacts support allele-resolved spatial models.",
+    "check": "Check informative variants, ploidy and uncertainty in reconstructed coordinates.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "sc-DipC"
+  },
+  {
+    "id": "scnanohic",
+    "name": "scNanoHiC",
+    "alias": "Single-cell nanopore Hi-C",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "Long ligation products combine molecular order with cell identity.",
+    "check": "Check split mapping and contact order within each cell.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "scNanoHiC"
+  },
+  {
+    "id": "droplet-hi-c",
+    "name": "Droplet Hi-C",
+    "alias": "Droplet HiC",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "Droplet partitioning supplies cell-level indices for ligation pairs.",
+    "check": "Audit multiplets, barcode recovery and usable contacts per cell.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "Droplet HiC"
+  },
+  {
+    "id": "hichew",
+    "name": "HiChew",
+    "alias": "Single-cell conformation capture with post-enrichment",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "Post-enrichment changes the recovery of informative cell-indexed contacts.",
+    "check": "Track enrichment and complexity at common depth relative to an appropriate comparator.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "hiChew"
+    ]
+  },
+  {
+    "id": "drophichew",
+    "name": "DropHiChew",
+    "alias": "Droplet implementation of HiChew",
+    "group": "Cell-indexed contacts",
+    "lesson": "D14",
+    "unit": "Pairs per nucleus or cell",
+    "measure": "A droplet platform extends the HiChew design to indexed cells.",
+    "check": "Separate measured contacts from any subsequently inferred dynamic quantities.",
+    "analysis": "Inspect coverage, doublets and cell cycle. Assess cell-level uncertainty before building pooled or haplotype-aware models.",
+    "limit": "High nominal genomic resolution can mask very sparse observations per cell.",
+    "sources": [
+      "dropChew"
+    ]
+  },
+  {
+    "id": "methyl-hic",
+    "name": "Methyl-HiC",
+    "alias": "Methylation plus chromosome conformation capture",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Contact products carry sequence-context-dependent methylation information.",
+    "check": "Check converted-read mapping and jointly callable cytosines at each end.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "mtt"
+    ]
+  },
+  {
+    "id": "scmethyl-hic",
+    "name": "scMethyl-HiC",
+    "alias": "Single-cell Methyl-HiC",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Cell labels accompany converted DNA contact products.",
+    "check": "Track the number of contacts and informative cytosines per cell separately.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "t3",
+      "mtt"
+    ],
+    "survey": "scMethyl-HiC"
+  },
+  {
+    "id": "sn-m3c-seq",
+    "name": "sn-m3C-seq",
+    "alias": "Single-nucleus methyl-3C sequencing",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Methylome and chromosome conformation measurements share nuclei.",
+    "check": "Audit sparse contacts, conversion and cell identity before combining channels.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "snm",
+      "t3"
+    ],
+    "survey": "sn-m3C-seq"
+  },
+  {
+    "id": "nome-hic",
+    "name": "NOMe-HiC",
+    "alias": "Nucleosome occupancy, methylation and Hi-C",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Native and deposited methyl labels accompany contacts and sequence information.",
+    "check": "Handle overlapping GpC and CpG contexts explicitly and check callability by fragment.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "nmhi"
+    ]
+  },
+  {
+    "id": "hires",
+    "name": "HiRES",
+    "alias": "Hi-C and RNA-seq employed simultaneously",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Contact profiles and RNA counts are linked at cell resolution.",
+    "check": "Require recovery and coherent identity in both channels.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "hire",
+      "t3"
+    ],
+    "survey": "HiRES"
+  },
+  {
+    "id": "sccare-seq",
+    "name": "scCARE-seq",
+    "alias": "Single-cell chromatin architecture and mRNA expression sequencing",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Barcoded chromatin structure and transcript measurements share cells.",
+    "check": "Check cell matching and whether coverage differs across RNA-defined populations.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "scCARE-seq"
+  },
+  {
+    "id": "limca",
+    "name": "LiMCA",
+    "alias": "Linking mRNA to chromatin architecture",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Full-length mRNA and genome-wide contacts are paired for individual cells.",
+    "check": "Inspect transcript and contact recovery separately before linking phenotypes.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "LiMCA"
+  },
+  {
+    "id": "music",
+    "name": "MUSIC",
+    "alias": "Multinucleic acid interaction mapping in single cells",
+    "group": "Joint contact measurements",
+    "lesson": "D14",
+    "unit": "Contacts with an additional channel",
+    "measure": "Multiplex chromatin and RNA associations are recovered within individual nuclei.",
+    "check": "Retain complexes and cell IDs. Keep expression, RNA associations and DNA contacts separate.",
+    "analysis": "Track whether linkage is at the read, complex, nucleus or population level. Compare callable overlap before integration.",
+    "limit": "Coverage and failure modes differ between the structural and molecular channels.",
+    "sources": [
+      "music"
+    ]
+  },
+  {
+    "id": "gam",
+    "name": "GAM",
+    "alias": "Genome architecture mapping",
+    "group": "Ligation-free associations",
+    "lesson": "D15",
+    "unit": "Section co-occurrence or indexed complexes",
+    "measure": "DNA recovered in the same nuclear sections yields co-segregation profiles.",
+    "check": "Condition on detection probability, section geometry and genomic distance.",
+    "analysis": "Preserve the section, complex or droplet as the sampling unit. Compare with a matched co-segregation or cluster-size null.",
+    "limit": "Members of a shared complex or section need not be in direct pairwise contact.",
+    "sources": [
+      "t3",
+      "gam"
+    ],
+    "survey": "GAM"
+  },
+  {
+    "id": "multiplex-gam",
+    "name": "Multiplex-GAM",
+    "alias": "Multiplex genome architecture mapping",
+    "group": "Ligation-free associations",
+    "lesson": "D15",
+    "unit": "Section co-occurrence or indexed complexes",
+    "measure": "Several nuclear profiles are combined in a multiplex scheme.",
+    "check": "Account for combined profiles when modeling co-segregation.",
+    "analysis": "Preserve the section, complex or droplet as the sampling unit. Compare with a matched co-segregation or cluster-size null.",
+    "limit": "Members of a shared complex or section need not be in direct pairwise contact.",
+    "sources": [
+      "gam",
+      "t3"
+    ],
+    "survey": "Multiplex-GAM"
+  },
+  {
+    "id": "sprite",
+    "name": "SPRITE",
+    "alias": "Split-pool recognition of interactions by tag extension",
+    "group": "Ligation-free associations",
+    "lesson": "D15",
+    "unit": "Section co-occurrence or indexed complexes",
+    "measure": "Shared barcodes associate fragments in crosslinked complexes.",
+    "check": "Inspect barcode collisions, cluster size and how projections weight larger complexes.",
+    "analysis": "Preserve the section, complex or droplet as the sampling unit. Compare with a matched co-segregation or cluster-size null.",
+    "limit": "Members of a shared complex or section need not be in direct pairwise contact.",
+    "sources": [
+      "t3",
+      "spr"
+    ],
+    "survey": "SPRITE"
+  },
+  {
+    "id": "rd-sprite",
+    "name": "RD-SPRITE",
+    "alias": "RNA and DNA SPRITE",
+    "group": "Ligation-free associations",
+    "lesson": "D15",
+    "unit": "Section co-occurrence or indexed complexes",
+    "measure": "Barcode-defined complexes include RNA and DNA.",
+    "check": "Retain molecular type and control for transcript abundance.",
+    "analysis": "Preserve the section, complex or droplet as the sampling unit. Compare with a matched co-segregation or cluster-size null.",
+    "limit": "Members of a shared complex or section need not be in direct pairwise contact.",
+    "sources": [
+      "dr"
+    ]
+  },
+  {
+    "id": "scsprite",
+    "name": "scSPRITE",
+    "alias": "Single-cell SPRITE",
+    "group": "Ligation-free associations",
+    "lesson": "D15",
+    "unit": "Section co-occurrence or indexed complexes",
+    "measure": "Cell identifiers accompany higher-order complexes.",
+    "check": "Separate cell barcode quality from within-cell cluster reconstruction.",
+    "analysis": "Preserve the section, complex or droplet as the sampling unit. Compare with a matched co-segregation or cluster-size null.",
+    "limit": "Members of a shared complex or section need not be in direct pairwise contact.",
+    "sources": [
+      "spr",
+      "t3"
+    ],
+    "survey": "scSPRITE"
+  },
+  {
+    "id": "chia-drop",
+    "name": "ChIA-Drop",
+    "alias": "Chromatin interaction analysis by droplet-based sequencing",
+    "group": "Ligation-free associations",
+    "lesson": "D15",
+    "unit": "Section co-occurrence or indexed complexes",
+    "measure": "Individual droplets capture barcoded chromatin complexes.",
+    "check": "Audit multiplets and distinguish a complex barcode from a verified cell ID.",
+    "analysis": "Preserve the section, complex or droplet as the sampling unit. Compare with a matched co-segregation or cluster-size null.",
+    "limit": "Members of a shared complex or section need not be in direct pairwise contact.",
+    "sources": [
+      "t3"
+    ],
+    "survey": "ChIA-Drop"
+  },
+  {
+    "id": "damid",
+    "name": "DamID",
+    "alias": "DNA adenine methyltransferase identification, lamin DamID",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "A targeted enzyme leaves a record of proximity to a protein such as a nuclear lamin.",
+    "check": "Compare with untethered labeling. Lamin-associated domains are inferred regions, not instantaneous distances.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "dam",
+      "lad"
+    ]
+  },
+  {
+    "id": "single-cell-damid",
+    "name": "Single-cell DamID",
+    "alias": "scDamID, single-cell lamin association",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "Cell labels track heterogeneity of deposited proximity marks.",
+    "check": "Check eligible methylation sites, background and coverage per cell.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "lad"
+    ]
+  },
+  {
+    "id": "tsa-seq",
+    "name": "TSA-seq",
+    "alias": "Tyramide signal amplification sequencing",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "A distance-dependent labeling gradient estimates position relative to a nuclear landmark.",
+    "check": "Assess calibration, dynamic range and spatial averaging before assigning a distance.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "tsa",
+      "nuc"
+    ]
+  },
+  {
+    "id": "fish",
+    "name": "FISH",
+    "alias": "Fluorescence in situ hybridization",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "Locus-specific probes reveal positions within imaged nuclei.",
+    "check": "Measure probe separation, segmentation uncertainty and localization precision.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "trace",
+      "t3"
+    ]
+  },
+  {
+    "id": "single-chromosome-mapping",
+    "name": "Single chromosome mapping",
+    "alias": "Single Chromosome Mapping, chromosome imaging",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "Imaging resolves a labeled individual chromosome within a nucleus.",
+    "check": "Retain chromosome identity and avoid interpreting a model coordinate as an observed contact.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "t3",
+      "trace"
+    ],
+    "survey": "Single Chromosome Mapping"
+  },
+  {
+    "id": "chromatin-tracing",
+    "name": "Chromatin tracing",
+    "alias": "Multiplexed DNA imaging, sequential DNA FISH",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "Repeated imaging resolves many genomic positions and spatial distances.",
+    "check": "Check round registration, missing probes and localization of homologs.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "trace",
+      "nuc"
+    ]
+  },
+  {
+    "id": "3d-reconstruction",
+    "name": "3D reconstruction",
+    "alias": "Computational genome modeling",
+    "group": "Landmarks and imaging",
+    "lesson": "D15",
+    "unit": "Association, calibrated distance or spatial coordinates",
+    "measure": "Contact constraints support estimated spatial configurations.",
+    "check": "Report model dependence, alternate solutions and validation by imaging.",
+    "analysis": "Analyze distances and localization by locus and cell. Compare distributions with orthogonal contact evidence.",
+    "limit": "Imaging resolution, spatial calibration and time integration differ from sequencing of ligation products.",
+    "sources": [
+      "fold",
+      "nuc"
+    ]
+  },
+  {
+    "id": "chirp-seq",
+    "name": "ChIRP-seq",
+    "alias": "Chromatin isolation by RNA purification",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Sequence-specific probes recover chromatin associated with a selected RNA.",
+    "check": "Check independent probe pools, repetitive targets and background capture.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna"
+    ]
+  },
+  {
+    "id": "chart-seq",
+    "name": "CHART-seq",
+    "alias": "Capture hybridization analysis of RNA targets",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Probe selection enriches genomic targets of an RNA of interest.",
+    "check": "Check RNA accessibility and probe specificity.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna"
+    ]
+  },
+  {
+    "id": "rap-dna",
+    "name": "RAP-DNA",
+    "alias": "RNA antisense purification with DNA sequencing",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Antisense capture localizes DNA associated with a selected RNA.",
+    "check": "Compare suitable background and inspect indirect crosslinked associations.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna"
+    ]
+  },
+  {
+    "id": "grid-seq",
+    "name": "GRID-seq",
+    "alias": "Global RNA interactions with DNA sequencing",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Linked RNA and DNA tags record broad RNA–chromatin associations.",
+    "check": "Check origin assignment and enrichment near transcription sites.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna"
+    ]
+  },
+  {
+    "id": "char-seq",
+    "name": "ChAR-seq",
+    "alias": "Chromatin-associated RNA sequencing",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Proximity links identify RNA molecules associated with chromatin.",
+    "check": "Audit stranded RNA identity and mapped DNA partners.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna"
+    ]
+  },
+  {
+    "id": "margi",
+    "name": "MARGI",
+    "alias": "Mapping RNA–genome interactions",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "RNA–DNA pairs report associations across the transcriptome.",
+    "check": "Model abundance and distinguish proximal and distal associations.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna"
+    ]
+  },
+  {
+    "id": "imargi",
+    "name": "iMARGI",
+    "alias": "In situ mapping of RNA–genome interactions",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "An in situ variant preserves nuclear context during linkage.",
+    "check": "Inspect recovered pairs and local versus distal RNA associations.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna",
+      "imargi"
+    ]
+  },
+  {
+    "id": "radicl-seq",
+    "name": "RADICL-seq",
+    "alias": "RNA and DNA interacting complexes ligated and sequenced",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Genome-wide paired tags detect RNA-associated chromatin.",
+    "check": "Compare RNA classes, background and contribution from nascent transcripts.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna",
+      "radicl"
+    ]
+  },
+  {
+    "id": "red-c",
+    "name": "Red-C",
+    "alias": "RNA ends on DNA captured by sequencing",
+    "group": "RNA–chromatin localization",
+    "lesson": "D15",
+    "unit": "RNA identity paired with a DNA region",
+    "measure": "Recovered RNA ends identify RNAs in proximity to mapped genomic fragments.",
+    "check": "Check mapping of transcript ends, isoform ambiguity and distance to transcription.",
+    "analysis": "For affinity capture use matched input and probe controls. For all-to-all maps model transcript abundance, distance and nascent RNA.",
+    "limit": "These methods interrogate RNA proximity or enrichment. They cannot alone identify a DNA loop or an RNA–DNA hybrid.",
+    "sources": [
+      "rna",
+      "redc"
+    ]
+  }
+]

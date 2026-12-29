@@ -1,0 +1,189 @@
+[
+  {
+    "id": "BS",
+    "name": "Bisulfite sequencing",
+    "states": [
+      "T",
+      "C",
+      "C",
+      "T",
+      "T"
+    ],
+    "channel": "C · 5mC + 5hmC",
+    "control": "Check nonconversion and loss of protected bases with known controls. WGBS, RRBS, capture and amplicons change the sampled sites.",
+    "sources": [
+      "wg",
+      "ox",
+      "mab"
+    ]
+  },
+  {
+    "id": "EM",
+    "name": "Enzymatic methyl sequencing",
+    "states": [
+      "T",
+      "C",
+      "C",
+      "C",
+      "C"
+    ],
+    "channel": "C · mainly 5mC + 5hmC",
+    "control": "Inspect protection and deamination separately. The rare oxidized bases may also resist deamination. A retained C does not resolve them.",
+    "sources": [
+      "em",
+      "joint"
+    ]
+  },
+  {
+    "id": "TAPS",
+    "name": "TET-assisted pyridine borane sequencing",
+    "states": [
+      "C",
+      "T",
+      "T",
+      "T",
+      "T"
+    ],
+    "channel": "T · mainly 5mC + 5hmC",
+    "control": "Check oxidation and reduction controls. Native 5fC and 5caC can contribute to the converted channel.",
+    "sources": [
+      "taps",
+      "emm",
+      "rare"
+    ]
+  },
+  {
+    "id": "oxBS",
+    "name": "Oxidative bisulfite sequencing",
+    "states": [
+      "T",
+      "C",
+      "T",
+      "T",
+      "T"
+    ],
+    "channel": "C · 5mC",
+    "control": "Check oxidation of 5hmC. Subtract this protected fraction from matched standard BS for an estimate of 5hmC. Retain measurement uncertainty.",
+    "sources": [
+      "ox"
+    ]
+  },
+  {
+    "id": "TAB-seq",
+    "name": "TET-assisted bisulfite sequencing",
+    "states": [
+      "T",
+      "T",
+      "C",
+      "T",
+      "T"
+    ],
+    "channel": "C · protected 5hmC",
+    "control": "Check glucosylation and oxidation efficiencies. Residual 5mC can mimic 5hmC.",
+    "sources": [
+      "tab",
+      "joint"
+    ]
+  },
+  {
+    "id": "ACE-seq",
+    "name": "APOBEC-coupled epigenetic sequencing",
+    "states": [
+      "T",
+      "T",
+      "C",
+      "C",
+      "C"
+    ],
+    "channel": "C · mainly protected 5hmC",
+    "control": "Measure residual 5mC, protection and deamination. Rare 5fC and 5caC can also be resistant. Validate their contribution for the protocol.",
+    "sources": [
+      "ace",
+      "em"
+    ]
+  },
+  {
+    "id": "TAPSβ",
+    "name": "TAPS with 5hmC protection",
+    "states": [
+      "C",
+      "T",
+      "C",
+      "T",
+      "T"
+    ],
+    "channel": "T · mainly 5mC",
+    "control": "Verify protection of 5hmC and conversion of 5mC. Native reducible oxidized bases can contribute.",
+    "sources": [
+      "emm",
+      "rare"
+    ]
+  },
+  {
+    "id": "CAPS",
+    "name": "Chemical-assisted pyridine borane sequencing",
+    "states": [
+      "C",
+      "C",
+      "T",
+      "T",
+      "T"
+    ],
+    "channel": "T · mainly 5hmC",
+    "control": "Check selective oxidation of 5hmC and background from native formyl and carboxyl bases. Inspect the exact protocol variant.",
+    "sources": [
+      "emm",
+      "rare"
+    ]
+  },
+  {
+    "id": "MAB-seq",
+    "name": "Methylation-assisted bisulfite sequencing",
+    "states": [
+      "C",
+      "C",
+      "C",
+      "T",
+      "T"
+    ],
+    "channel": "T · 5fC + 5caC at eligible CpGs",
+    "control": "Assumes successful labeling of unmodified CpG cytosines. Incomplete labeling creates false signal. The two rare products remain combined.",
+    "sources": [
+      "mab"
+    ]
+  },
+  {
+    "id": "redBS",
+    "name": "Reduced bisulfite sequencing",
+    "states": [
+      "T",
+      "C",
+      "C",
+      "C",
+      "T"
+    ],
+    "channel": "Added C relative to BS · 5fC",
+    "control": "Reduction protects 5fC through conversion to 5hmC. Compare matched BS and account for both measurement errors.",
+    "sources": [
+      "redbs",
+      "mchem"
+    ]
+  },
+  {
+    "id": "PS",
+    "name": "Pyridine borane sequencing",
+    "states": [
+      "C",
+      "C",
+      "C",
+      "T",
+      "T"
+    ],
+    "channel": "T · 5fC + 5caC",
+    "control": "Check reduction of both oxidized bases. Additional selective chemistry is needed to separate them. Unlike MAB-seq, this principle does not depend on methylating CpGs.",
+    "sources": [
+      "emm",
+      "rare"
+    ]
+  }
+]

@@ -1,0 +1,723 @@
+[
+  {
+    "id": "X01",
+    "title": "One locus, two conventions",
+    "question": "Can the RRBS and ATAC intervals be displayed together?",
+    "method": "Compare assembly identifiers. For the GRCh38 span subtract start from end, then add one to the start for a one-based inclusive display.",
+    "read": "The interval length is invariant. The hg19 RRBS series needs independent remapping and CpG validation before comparison. A coordinate shift alone is insufficient.",
+    "fields": [
+      {
+        "label": "Length",
+        "decimals": 0,
+        "unit": " bp"
+      },
+      {
+        "label": "First base · one-based",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Last base · inclusive",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Direct overlays allowed for the hg19 file",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF333TAT",
+      "ENCFF001TOL",
+      "uc"
+    ],
+    "view": "locus"
+  },
+  {
+    "id": "X02",
+    "title": "Three summits in one span",
+    "question": "How many summit positions are recorded at the first ATAC interval?",
+    "method": "Select every row sharing the starting span. Add each nonnegative narrowPeak offset to its zero-based start and sort the positions.",
+    "read": "All three calls are informative for a summit analysis. Counting only distinct spans loses two local maxima. Keep the right endpoint excluded.",
+    "fields": [
+      {
+        "label": "First summit",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Second summit",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Third summit",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF333TAT",
+      "uc"
+    ],
+    "view": "locus"
+  },
+  {
+    "id": "X03",
+    "title": "The denominator behind a percentage",
+    "question": "How much of the window is accessible under this call set?",
+    "method": "Clip ATAC intervals, sort and merge before summing lengths. Divide by the 80 kb length. Read the separate pooled FRiP. For each alignment divide mitochondrial reads by mitochondrial plus non-mitochondrial reads.",
+    "read": "Bases in the window, eligible reads in the peak analysis and reads in an alignment are three different populations. Replicate 2 leads both mitochondrial fraction and TSS enrichment. Inspect several QC measures together.",
+    "fields": [
+      {
+        "label": "Rows",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Distinct spans",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Union",
+        "decimals": 0,
+        "unit": " bp"
+      },
+      {
+        "label": "Window covered",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Pooled FRiP",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Mito · replicate 1",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Mito · replicate 2",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Mito · replicate 3",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Highest TSS · replicate",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Highest TSS score",
+        "decimals": 2,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF333TAT",
+      "ENCFF534DCE",
+      "ENCFF128WZG",
+      "ENCFF077FBI",
+      "frip"
+    ],
+    "view": "accessibility/atac"
+  },
+  {
+    "id": "X04",
+    "title": "Compare expected recovery",
+    "question": "What fraction of expected unique fragments falls in peaks at saturation?",
+    "method": "For each protocol divide the expected in-peak count per cell by its expected unique count. Compare 10x v2 with multiome within the peripheral blood benchmark.",
+    "read": "A ratio of expected counts can differ from the median of per-cell ratios. Similar fractions can conceal different absolute yields. These estimates have no universal QC cutoff.",
+    "fields": [
+      {
+        "label": "10x v2",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "10x multiome",
+        "decimals": 2,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "scat"
+    ],
+    "view": "lesson/A09"
+  },
+  {
+    "id": "X05",
+    "title": "False calls under a null contrast",
+    "question": "How widely did the three reported medians vary?",
+    "method": "Rank the medians from the bone marrow benchmark under random replicate assignments. Subtract the smallest from the largest. Compare with the reported bound for pseudobulk methods.",
+    "read": "The range is conditional on the paper’s 5% false discovery rate analysis within cell types. The number of cells can overstate information if the model ignores their shared sample.",
+    "fields": [
+      {
+        "label": "Lowest median",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Middle median",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Highest median",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Range in calls",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Pseudobulk median upper bound",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "scda"
+    ],
+    "view": "lesson/A11"
+  },
+  {
+    "id": "X06",
+    "title": "Find H3K4 in the sequence",
+    "question": "Which row numbers identify the same H3.1 lysine?",
+    "method": "Select P68431 K4me3 in the workbook and compare Site Location No. with AA Residue No. Group protein accessions by family to count variants.",
+    "read": "The sequence includes the initiating methionine. Validate each accession before translating a position. The family counts concern protein variants, independent of how many genomic peak files exist.",
+    "fields": [
+      {
+        "label": "Conventional K site",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Sequence K position",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "H1",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "H2A",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "H2B",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "H3",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "H4",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Protein variants",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "chwb",
+      "chhm",
+      "manual"
+    ],
+    "view": "histones/H3K4me3"
+  },
+  {
+    "id": "X07",
+    "title": "Reconcile evidence levels",
+    "question": "How many reported records have experimental support?",
+    "method": "Add CL3 and CL2 for experimental support, CL1a for retrieved records and CL1b for the article total. As a sensitivity check, flag each less-specific methyl label with a more specific label on the same accession and residue among retrieved records. Count a flagged cell only once.",
+    "read": "Subtracting the flagged cells matches all five family totals in Table 2. The confidence-class subtotals still differ. This comparison cannot establish the authors’ counting rule or upgrade support for a specific state. We retain all cells.",
+    "fields": [
+      {
+        "label": "Experimental support",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Retrieved",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Article total",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Labeled workbook cells",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Numerical difference",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Overlapping ambiguous labels",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Cells minus flagged labels",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "chhm",
+      "manual",
+      "chwb"
+    ],
+    "view": "histones/counts"
+  },
+  {
+    "id": "X08",
+    "title": "Compare two histone FRiPs",
+    "question": "Do these peak fractions establish the more abundant modification?",
+    "method": "For each file divide nreads_in_peaks by nreads. Multiply by 100 for percent. Use the file’s own eligible reads as the denominator.",
+    "read": "Peak geometry, antigen recovery, controls and depth differ. These fractions describe the selected libraries. A calibrated comparison needs an appropriate reference.",
+    "fields": [
+      {
+        "label": "H3K27ac",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "H3K4me3",
+        "decimals": 2,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "ENCFF038DDS",
+      "ENCFF909PMV",
+      "frip"
+    ],
+    "view": "lesson/H12"
+  },
+  {
+    "id": "X09",
+    "title": "Two reproducibility cutoffs",
+    "question": "How many more calls are in the optimal IDR summary?",
+    "method": "Read N_optimal and N_conservative from the CTCF quality record. Subtract the latter from the former.",
+    "read": "A difference in cardinality cannot locate gains or prove membership of every conservative call in the other list. Test actual coordinates to ask about a locus.",
+    "fields": [
+      {
+        "label": "Optimal",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Conservative",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Difference in counts",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF843VHC",
+      "eTF"
+    ],
+    "view": "lesson/A06"
+  },
+  {
+    "id": "X10",
+    "title": "Look beneath a missing peak",
+    "question": "How much of the same 80 kb is called for each histone mark?",
+    "method": "For each selected file intersect the calls with the region, merge the clipped spans, sum lengths and divide by the window size.",
+    "read": "The zero for H3K27me3 applies to this file and window. Look at the separate continuous profile. Reconstructing a chromatin state needs the trained model, bins and required inputs.",
+    "fields": [
+      {
+        "label": "H3K27ac",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "H3K4me3",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "H3K27me3",
+        "decimals": 2,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "ENCFF038DDS",
+      "ENCFF909PMV",
+      "ENCFF031FSF",
+      "ENCFF928NWQ"
+    ],
+    "view": "locus"
+  },
+  {
+    "id": "X11",
+    "title": "Join strand-specific CpGs",
+    "question": "How many positions are callable in both WGBS files?",
+    "method": "Restrict to reference CG. Join on chromosome, zero-based start and strand. Count each set, intersection and union. Repeat with called CG in both files.",
+    "read": "A strand-specific key is different from a CpG dyad. The stricter context filter changes the sites under comparison. Check variant and calling evidence before interpreting a mismatch.",
+    "fields": [
+      {
+        "label": "File A",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "File B",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Shared keys",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Union",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Called CG in both",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF750NZN",
+      "ENCFF610YDF",
+      "ENCSR765JPC"
+    ],
+    "view": "methylation/compare"
+  },
+  {
+    "id": "X12",
+    "title": "Raise the coverage requirement",
+    "question": "What remains if both tracks must meet the minimum?",
+    "method": "For each threshold apply the minimum separately to each file and then count the shared strand-specific reference CG keys.",
+    "read": "These are sensitivity points, not recommended thresholds. A smaller set can have a different sequence composition and depth distribution. Use the live controls to change the cutoff.",
+    "fields": [
+      {
+        "label": "At least 1 read",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "At least 5 reads",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "At least 10 reads",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF750NZN",
+      "ENCFF610YDF"
+    ],
+    "view": "methylation/compare"
+  },
+  {
+    "id": "X13",
+    "title": "Average sites or average reads?",
+    "question": "Why does the mean change when coverage is used?",
+    "method": "Use the same shared reference keys. Average the stored percent values. Separately divide the sum of coverage × percent by total coverage within each file.",
+    "read": "The first gives each retained key equal weight. The second approximates a read-weighted percentage. Integer rounding in the source prevents exact reconstruction of methylated counts.",
+    "fields": [
+      {
+        "label": "File A · site mean",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "File B · site mean",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "File A · weighted",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "File B · weighted",
+        "decimals": 2,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "ENCFF750NZN",
+      "ENCFF610YDF",
+      "fmt"
+    ],
+    "view": "methylation/compare"
+  },
+  {
+    "id": "X14",
+    "title": "Keep the analysis population",
+    "question": "What fraction of tested sites differed between two platforms?",
+    "method": "Divide significant CpGs by all CpGs tested in the first EM-seq and WGBS comparison. Recalculate separately after the paper’s prefilter. Report percentages to six decimals.",
+    "read": "The second analysis changed selection and the multiplicity burden. Neither proportion measures overall methylation or a platform error rate. The linked correction addresses the EPIC turnaround entry.",
+    "fields": [
+      {
+        "label": "Initial comparison",
+        "decimals": 6,
+        "unit": "%"
+      },
+      {
+        "label": "Separately filtered comparison",
+        "decimals": 6,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "methyl",
+      "err1"
+    ],
+    "view": "lesson/M09"
+  },
+  {
+    "id": "X15",
+    "title": "Describe recovery two ways",
+    "question": "Which denominator produces the larger Hi-C yield?",
+    "method": "From the same QC record divide hic_contacts by sequenced_read_pairs, then by total_unique. Retain the original counts before rounding.",
+    "read": "The first estimates yield per sequenced pair. The second conditions on unique pairs. Reporting only the larger percentage hides the earlier losses.",
+    "fields": [
+      {
+        "label": "Sequenced pairs",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Unique pairs",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Hi-C contacts",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Per sequenced pair",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Per unique pair",
+        "decimals": 2,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "ENCFF080DPJ"
+    ],
+    "view": "structure/matrix"
+  },
+  {
+    "id": "X16",
+    "title": "Reconcile cis and trans",
+    "question": "What fraction of cis contacts is long-range?",
+    "method": "Add intra_chromosomal and inter_chromosomal. Divide cis by the sum. Then divide long_range_greater_than_20kb by cis.",
+    "read": "The two percentages have different denominators. These genome-wide quality statistics come from the full matrix record. The local map shows only one intrachromosomal region.",
+    "fields": [
+      {
+        "label": "Cis",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Trans",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Total contacts",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Cis fraction",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "Cis over 20 kb",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Over 20 kb among cis",
+        "decimals": 2,
+        "unit": "%"
+      }
+    ],
+    "sources": [
+      "ENCFF080DPJ"
+    ],
+    "view": "structure/matrix"
+  },
+  {
+    "id": "X17",
+    "title": "Which end touches the region?",
+    "question": "How many loops satisfy either-anchor and both-anchor tests?",
+    "method": "For each BEDPE end require start below the window end and end above the window start on chr11. Combine flags with OR, then AND. Count overlapping domain intervals separately.",
+    "read": "The three loops reach outside the 80 kb view. The matched calls derive from ENCFF080DPJ. The alternative ENCFF693XIL has a different parent, ENCFF616PUW, and stays separate.",
+    "fields": [
+      {
+        "label": "Either anchor",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Both anchors",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Overlapping domains",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "ENCFF134HIZ",
+      "ENCFF173VDJ",
+      "ENCFF080DPJ",
+      "ENCFF693XIL",
+      "ENCFF616PUW"
+    ],
+    "view": "structure/matrix"
+  },
+  {
+    "id": "X18",
+    "title": "Project a multiway event",
+    "question": "How much weight does one five-locus observation receive?",
+    "method": "For k distinct loci compute k × (k − 1) / 2 unordered pairs. Compare with k − 1 immediate links in an ordered walk. Use the contact orders discussed in Figure 3.",
+    "read": "These are possible projections per event. They are not observed event frequencies. Repeated fragments and unordered complexes require an explicit projection policy.",
+    "fields": [
+      {
+        "label": "Order 2",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Order 3",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Order 4",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Order 5",
+        "decimals": 0,
+        "unit": ""
+      },
+      {
+        "label": "Adjacent links at order 5",
+        "decimals": 0,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "multi",
+      "pore"
+    ],
+    "view": "lesson/D13"
+  },
+  {
+    "id": "X19",
+    "title": "Count loop ends per anchor",
+    "question": "How connected are the two union graphs?",
+    "method": "For each cell line double the number of loops and divide by the number of distinct anchors. Treat each endpoint as an incidence.",
+    "read": "The mean reflects multiple methods and a common merging policy in the 4D Nucleome study. It cannot count simultaneous contacts in any nucleus.",
+    "fields": [
+      {
+        "label": "H1",
+        "decimals": 2,
+        "unit": ""
+      },
+      {
+        "label": "HFFc6",
+        "decimals": 2,
+        "unit": ""
+      }
+    ],
+    "sources": [
+      "nuc"
+    ],
+    "view": "lesson/D16"
+  },
+  {
+    "id": "X20",
+    "title": "Intersect three layers",
+    "question": "How much ATAC-covered DNA also has histone calls?",
+    "method": "Form the base union for each file. Intersect ATAC with H3K27ac and divide by the ATAC union length. Then intersect those shared bases with H3K4me3.",
+    "read": "The overlap describes separate K562 maps in GRCh38. Test a matched genomic background and independent functional evidence before assigning an enhancer, a target gene or simultaneous occupancy.",
+    "fields": [
+      {
+        "label": "ATAC union",
+        "decimals": 0,
+        "unit": " bp"
+      },
+      {
+        "label": "ATAC ∩ H3K27ac",
+        "decimals": 0,
+        "unit": " bp"
+      },
+      {
+        "label": "Share of ATAC",
+        "decimals": 2,
+        "unit": "%"
+      },
+      {
+        "label": "All three",
+        "decimals": 0,
+        "unit": " bp"
+      }
+    ],
+    "sources": [
+      "ENCFF333TAT",
+      "ENCFF038DDS",
+      "ENCFF909PMV",
+      "abc"
+    ],
+    "view": "locus"
+  }
+]

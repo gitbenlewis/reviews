@@ -1,0 +1,162 @@
+[
+  {
+    "lab": "X04",
+    "key": "v2In",
+    "label": "10x v2 · expected unique fragments in peaks",
+    "value": 13680,
+    "source": "scat",
+    "locator": "Expected unique fragments per cell at saturation, 10x v2 and 10x multiome columns. Peripheral blood mononuclear cell benchmark."
+  },
+  {
+    "lab": "X04",
+    "key": "v2All",
+    "label": "10x v2 · expected unique fragments",
+    "value": 22427,
+    "source": "scat",
+    "locator": "Expected unique fragments per cell at saturation, 10x v2 and 10x multiome columns. Peripheral blood mononuclear cell benchmark."
+  },
+  {
+    "lab": "X04",
+    "key": "multiIn",
+    "label": "Multiome · expected unique fragments in peaks",
+    "value": 6398,
+    "source": "scat",
+    "locator": "Expected unique fragments per cell at saturation, 10x v2 and 10x multiome columns. Peripheral blood mononuclear cell benchmark."
+  },
+  {
+    "lab": "X04",
+    "key": "multiAll",
+    "label": "Multiome · expected unique fragments",
+    "value": 10155,
+    "source": "scat",
+    "locator": "Expected unique fragments per cell at saturation, 10x v2 and 10x multiome columns. Peripheral blood mononuclear cell benchmark."
+  },
+  {
+    "lab": "X05",
+    "key": "wilcox",
+    "label": "Wilcoxon rank sum · median calls",
+    "value": 4664,
+    "source": "scda",
+    "locator": "Figure 3a–b and Experiment 3.1. Null replicate assignments within cell type, bone marrow mononuclear cells, 5% FDR."
+  },
+  {
+    "lab": "X05",
+    "key": "lrClusters",
+    "label": "Logistic regression, clusters · median calls",
+    "value": 2505,
+    "source": "scda",
+    "locator": "Figure 3a–b and Experiment 3.1. Null replicate assignments within cell type, bone marrow mononuclear cells, 5% FDR."
+  },
+  {
+    "lab": "X05",
+    "key": "lrPeaks",
+    "label": "Logistic regression, peaks · median calls",
+    "value": 8721,
+    "source": "scda",
+    "locator": "Figure 3a–b and Experiment 3.1. Null replicate assignments within cell type, bone marrow mononuclear cells, 5% FDR."
+  },
+  {
+    "lab": "X05",
+    "key": "pseudo",
+    "label": "Pseudobulk · reported upper bound on medians",
+    "value": 9,
+    "source": "scda",
+    "locator": "Figure 3a–b and Experiment 3.1. Null replicate assignments within cell type, bone marrow mononuclear cells, 5% FDR."
+  },
+  {
+    "lab": "X07",
+    "key": "ltp",
+    "label": "CL3 · low-throughput support",
+    "value": 2137,
+    "source": "chhm",
+    "locator": "Results, evidence categories and confidence levels. Article totals for human histones."
+  },
+  {
+    "lab": "X07",
+    "key": "htp",
+    "label": "CL2 · high-throughput only",
+    "value": 1430,
+    "source": "chhm",
+    "locator": "Results, evidence categories and confidence levels. Article totals for human histones."
+  },
+  {
+    "lab": "X07",
+    "key": "isd",
+    "label": "CL1a · similarity in databases",
+    "value": 797,
+    "source": "chhm",
+    "locator": "Results, evidence categories and confidence levels. Article totals for human histones."
+  },
+  {
+    "lab": "X07",
+    "key": "iss",
+    "label": "CL1b · additional inference by authors",
+    "value": 2248,
+    "source": "chhm",
+    "locator": "Results, evidence categories and confidence levels. Article totals for human histones."
+  },
+  {
+    "lab": "X14",
+    "key": "discordant",
+    "label": "Significantly different CpGs in the first analysis",
+    "value": 124,
+    "source": "methyl",
+    "locator": "Results, comparison of methylation β values, Supplementary File S2. Matched human blood samples from two participants at two visits."
+  },
+  {
+    "lab": "X14",
+    "key": "tested",
+    "label": "CpGs in that analysis",
+    "value": 28704358,
+    "source": "methyl",
+    "locator": "Results, comparison of methylation β values, Supplementary File S2. Matched human blood samples from two participants at two visits."
+  },
+  {
+    "lab": "X14",
+    "key": "selected",
+    "label": "Significant after separate prefilter",
+    "value": 292,
+    "source": "methyl",
+    "locator": "Results, comparison of methylation β values, Supplementary File S2. Matched human blood samples from two participants at two visits."
+  },
+  {
+    "lab": "X14",
+    "key": "subset",
+    "label": "Sites in the separately filtered analysis",
+    "value": 3576895,
+    "source": "methyl",
+    "locator": "Results, comparison of methylation β values, Supplementary File S2. Matched human blood samples from two participants at two visits."
+  },
+  {
+    "lab": "X19",
+    "key": "h1Loops",
+    "label": "H1 embryonic stem cells · union loops",
+    "value": 141365,
+    "source": "nuc",
+    "locator": "Results, union of detected chromatin loops. Methods and Extended Data Figure 3a."
+  },
+  {
+    "lab": "X19",
+    "key": "h1Anchors",
+    "label": "H1 · distinct anchors",
+    "value": 69731,
+    "source": "nuc",
+    "locator": "Results, union of detected chromatin loops. Methods and Extended Data Figure 3a."
+  },
+  {
+    "lab": "X19",
+    "key": "hffLoops",
+    "label": "HFFc6 fibroblasts · union loops",
+    "value": 146140,
+    "source": "nuc",
+    "locator": "Results, union of detected chromatin loops. Methods and Extended Data Figure 3a."
+  },
+  {
+    "lab": "X19",
+    "key": "hffAnchors",
+    "label": "HFFc6 · distinct anchors",
+    "value": 75305,
+    "source": "nuc",
+    "locator": "Results, union of detected chromatin loops. Methods and Extended Data Figure 3a."
+  }
+]

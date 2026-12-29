@@ -1,0 +1,432 @@
+{
+  "groups": [
+    {
+      "id": "F",
+      "name": "Foundations",
+      "title": "From sample to claim",
+      "description": "Choose a unit of analysis, match reference assemblies and read the evidence behind a track.",
+      "path": "lessons/F",
+      "icon": "genes"
+    },
+    {
+      "id": "A",
+      "name": "Accessibility",
+      "title": "ATAC-seq & accessibility",
+      "description": "Follow insertions, fragments and peaks from a whole library to a single nucleus.",
+      "path": "accessibility/atac",
+      "icon": "atac"
+    },
+    {
+      "id": "H",
+      "name": "Histone marks",
+      "title": "Histones & occupancy",
+      "description": "Find a residue, check a modification and connect a protein measurement to a genomic map.",
+      "path": "histones",
+      "icon": "hist"
+    },
+    {
+      "id": "M",
+      "name": "Methylation",
+      "title": "DNA methylation",
+      "description": "Decode cytosine chemistry and compare two whole-genome bisulfite tracks site by site.",
+      "path": "methylation",
+      "icon": "meth"
+    },
+    {
+      "id": "D",
+      "name": "Genome structure",
+      "title": "Hi-C & 3D structure",
+      "description": "Read a contact matrix, follow loop anchors and compare structural assays.",
+      "path": "structure",
+      "icon": "hic"
+    },
+    {
+      "id": "I",
+      "name": "Integration",
+      "title": "Connecting the evidence",
+      "description": "Connect time, tissue, alleles, regulatory predictions and functional tests.",
+      "path": "lessons/I",
+      "icon": "mix"
+    }
+  ],
+  "chooser": [
+    {
+      "question": "Where is DNA accessible?",
+      "first": "atac-seq",
+      "second": "dnase-seq",
+      "decision": "Use insertions for a fragment-based map. Cleavage provides an orthogonal view with its own sequence bias.",
+      "control": "Require comparable library complexity and a matched feature universe.",
+      "lesson": "A01"
+    },
+    {
+      "question": "Can two sites be open on one molecule?",
+      "first": "fiber-seq",
+      "second": "nanonome",
+      "decision": "Both retain long molecules. Native CpG context, deposited labels and calling models differ.",
+      "control": "Count only molecules that span both sites and contain informative bases.",
+      "lesson": "A12"
+    },
+    {
+      "question": "Where is a histone mark enriched?",
+      "first": "chip-seq",
+      "second": "cut-tag",
+      "decision": "Broad profiles and matched input are useful in ChIP. Tethered transposition can work with limited material and adds accessibility bias.",
+      "control": "Validate the antibody and its neighboring epitopes. Test any global-scale claim with calibration.",
+      "lesson": "H11"
+    },
+    {
+      "question": "Do two marks co-occur?",
+      "first": "co-chip",
+      "second": "re-chip",
+      "decision": "Choose a design that links both measurements on a suitably short fragment.",
+      "control": "Test specificity and recovery in both directions. Distinguish one particle from one tail.",
+      "lesson": "H13"
+    },
+    {
+      "question": "Which CpGs retain a modified cytosine?",
+      "first": "wgbs",
+      "second": "rrbs",
+      "decision": "A whole-genome survey samples broadly. Restriction selection spends more depth on a smaller universe.",
+      "control": "Check conversion and matched coverage in both groups. Neither conventional signal isolates 5hmC.",
+      "lesson": "M03"
+    },
+    {
+      "question": "Can I separate 5mC from 5hmC?",
+      "first": "oxbs-seq",
+      "second": "ace-seq",
+      "decision": "Matched BS plus oxBS provides a difference. A 5hmC-directed channel can avoid that subtraction.",
+      "control": "Use known states and propagate conversion uncertainty. Compare only shared sites.",
+      "lesson": "M05"
+    },
+    {
+      "question": "What contacts a promoter?",
+      "first": "promoter-capture-hi-c",
+      "second": "virtual-4c",
+      "decision": "Capture concentrates depth at baited fragments. A virtual viewpoint reuses a matrix with broader context.",
+      "control": "Model bait efficiency, local visibility and distance. Confirm the promoter coordinates.",
+      "lesson": "D11"
+    },
+    {
+      "question": "How is a chromosome folded?",
+      "first": "in-situ-hi-c",
+      "second": "micro-c",
+      "decision": "Genome-wide pairs support broad structures. Shorter fragments can reveal finer organization where depth permits.",
+      "control": "Inspect sample-level concordance and contact decay before comparing scales.",
+      "lesson": "D05"
+    },
+    {
+      "question": "Are several loci together?",
+      "first": "pore-c",
+      "second": "sprite",
+      "decision": "Long products retain order. Barcoded complexes preserve a different kind of shared membership.",
+      "control": "Keep event identifiers and evaluate size-dependent bias. Pairwise maps lose linkage.",
+      "lesson": "D13"
+    },
+    {
+      "question": "How far is a locus from a landmark?",
+      "first": "tsa-seq",
+      "second": "fish",
+      "decision": "Sequencing gives a calibrated population gradient. Imaging can retain cell-by-cell distances at selected probes.",
+      "control": "Check calibration and imaging resolution. Distinguish absolute distance from enrichment.",
+      "lesson": "D15"
+    },
+    {
+      "question": "Can I link accessible DNA to RNA?",
+      "first": "atac-rna",
+      "second": "scnmt-seq",
+      "decision": "Paired cell measurements preserve identity. The second design adds methylation with distinct context requirements.",
+      "control": "Use library and cell IDs together. Replicate the comparison across biological samples.",
+      "lesson": "I03"
+    },
+    {
+      "question": "Does a candidate regulate a gene?",
+      "first": "activity-by-contact",
+      "second": "nascent-rna-sequencing",
+      "decision": "A model prioritizes targets. Nascent transcription measures ongoing output and can supply a response in an independent test.",
+      "control": "Combine suitable controls with a functional perturbation and examine alternative targets.",
+      "lesson": "I07"
+    }
+  ],
+  "terms": [
+    {
+      "name": "5mC",
+      "definition": "5-methylcytosine, a methyl group on cytosine carbon 5.",
+      "lesson": "M01"
+    },
+    {
+      "name": "5hmC",
+      "definition": "5-hydroxymethylcytosine, an oxidized derivative of 5mC.",
+      "lesson": "M05"
+    },
+    {
+      "name": "5fC and 5caC",
+      "definition": "5-formylcytosine and 5-carboxylcytosine, further oxidized forms of cytosine.",
+      "lesson": "M06"
+    },
+    {
+      "name": "6mA",
+      "definition": "N6-methyladenine in DNA. Some accessibility assays introduce it deliberately.",
+      "lesson": "M06"
+    },
+    {
+      "name": "Accessible chromatin",
+      "definition": "DNA recoverable by an accessibility assay under its targeting and measurement conditions.",
+      "lesson": "A01"
+    },
+    {
+      "name": "Allele",
+      "definition": "One sequence form at a genomic locus. Dosage can depart from diploidy.",
+      "lesson": "I06"
+    },
+    {
+      "name": "Anchor",
+      "definition": "One endpoint interval in a called contact pair.",
+      "lesson": "D08"
+    },
+    {
+      "name": "Assembly",
+      "definition": "A named reference genome version, such as GRCh38. Coordinates depend on it.",
+      "lesson": "F03"
+    },
+    {
+      "name": "Bait",
+      "definition": "A specified sequence used to enrich targeted fragments.",
+      "lesson": "D11"
+    },
+    {
+      "name": "Balancing",
+      "definition": "Correction of systematic differences in bin visibility using matrix weights.",
+      "lesson": "D05"
+    },
+    {
+      "name": "Barcode",
+      "definition": "An index identifying a cell, molecule or library within a declared namespace.",
+      "lesson": "A09"
+    },
+    {
+      "name": "Base pair (bp)",
+      "definition": "One paired position along double-stranded DNA. A kilobase (kb) is 1,000 bases.",
+      "lesson": "F03"
+    },
+    {
+      "name": "BED",
+      "definition": "A genomic interval format with zero-based starts and excluded ends.",
+      "lesson": "F03"
+    },
+    {
+      "name": "Biological replicate",
+      "definition": "A distinct biological unit sampled under the same condition, defined by the design.",
+      "lesson": "F02"
+    },
+    {
+      "name": "Bivalency",
+      "definition": "Co-occurrence of marks associated with different regulatory tendencies. State the molecular resolution of the evidence.",
+      "lesson": "H13"
+    },
+    {
+      "name": "Cell type composition",
+      "definition": "The proportions of cell populations contributing to a mixture.",
+      "lesson": "I05"
+    },
+    {
+      "name": "ChIP",
+      "definition": "Chromatin immunoprecipitation, enrichment of fragments associated with an antibody target.",
+      "lesson": "H09"
+    },
+    {
+      "name": "Chromatin",
+      "definition": "DNA together with associated proteins and other bound molecules.",
+      "lesson": "F01"
+    },
+    {
+      "name": "Cis and trans",
+      "definition": "For contact maps, pairs on the same chromosome and pairs on different chromosomes, respectively.",
+      "lesson": "D03"
+    },
+    {
+      "name": "Compartment",
+      "definition": "Large-scale genomic association pattern inferred from chromosome-wide contacts.",
+      "lesson": "D06"
+    },
+    {
+      "name": "Conversion",
+      "definition": "A chemical or enzymatic change that lets a sequence readout distinguish some original base states.",
+      "lesson": "M04"
+    },
+    {
+      "name": "CpG",
+      "definition": "A cytosine followed by guanine on the same strand. A dyad includes the complementary-strand cytosine.",
+      "lesson": "M10"
+    },
+    {
+      "name": "Coverage",
+      "definition": "Support at a position, or genomic extent covered. Check the unit before comparing values.",
+      "lesson": "M10"
+    },
+    {
+      "name": "CTCF",
+      "definition": "A sequence-specific DNA-binding protein associated with many chromatin boundaries and loop anchors.",
+      "lesson": "D08"
+    },
+    {
+      "name": "DMR and DMP",
+      "definition": "A differentially methylated region and position. Each depends on a defined tested population and contrast.",
+      "lesson": "M11"
+    },
+    {
+      "name": "Enhancer",
+      "definition": "A regulatory element capable of increasing target transcription in a specified context.",
+      "lesson": "I07"
+    },
+    {
+      "name": "Epigenetic state",
+      "definition": "A molecular configuration relevant to regulation. Inheritance requires evidence over time or cell divisions.",
+      "lesson": "F01"
+    },
+    {
+      "name": "False discovery rate (FDR)",
+      "definition": "The expected proportion of false rejections among discoveries under a specified testing procedure.",
+      "lesson": "F05"
+    },
+    {
+      "name": "Footprint",
+      "definition": "A local pattern of reduced cleavage or insertion consistent with DNA protection, subject to sequence bias.",
+      "lesson": "A08"
+    },
+    {
+      "name": "Fragment",
+      "definition": "A recovered DNA molecule or contiguous segment represented by sequencing observations.",
+      "lesson": "A02"
+    },
+    {
+      "name": "FRiP",
+      "definition": "Fraction of eligible reads or fragments overlapping a specified set of peaks.",
+      "lesson": "A05"
+    },
+    {
+      "name": "Genome-wide",
+      "definition": "Sampling across the genome without a defined target panel. Actual coverage can remain incomplete.",
+      "lesson": "M03"
+    },
+    {
+      "name": "Haplotype",
+      "definition": "Linked sequence variants assigned to one chromosomal copy over a phased region.",
+      "lesson": "I06"
+    },
+    {
+      "name": "Histone",
+      "definition": "A DNA-associated protein. Core histones form nucleosomes and linker histones associate with connecting DNA.",
+      "lesson": "H01"
+    },
+    {
+      "name": "IDR",
+      "definition": "Irreproducible discovery rate, a rank-based assessment of agreement between lists of discoveries.",
+      "lesson": "A06"
+    },
+    {
+      "name": "Imputation",
+      "definition": "An estimate for an unobserved value under a model. Preserve the original measurement mask.",
+      "lesson": "D14"
+    },
+    {
+      "name": "Insulation",
+      "definition": "A local summary of contacts bridging neighboring regions across a genomic cut.",
+      "lesson": "D07"
+    },
+    {
+      "name": "K562",
+      "definition": "A human leukemia-derived cell line with documented copy-number and structural changes.",
+      "lesson": "I06"
+    },
+    {
+      "name": "Library",
+      "definition": "A collection of sequenceable molecules derived from a sample. Technical replicates can share a source.",
+      "lesson": "F02"
+    },
+    {
+      "name": "LSI",
+      "definition": "Latent semantic indexing, a low-dimensional representation often obtained after TF–IDF weighting.",
+      "lesson": "A10"
+    },
+    {
+      "name": "MAPQ",
+      "definition": "Mapping quality. Consult the aligner’s scoring convention and treatment of ambiguous placements.",
+      "lesson": "F04"
+    },
+    {
+      "name": "Motif",
+      "definition": "A pattern of sequence preference. A match is a candidate binding site.",
+      "lesson": "A08"
+    },
+    {
+      "name": "NGS",
+      "definition": "Next-generation sequencing, parallel recovery of sequence observations from many molecules.",
+      "lesson": "F04"
+    },
+    {
+      "name": "Nucleosome",
+      "definition": "A core particle of histone proteins wrapped by DNA.",
+      "lesson": "F01"
+    },
+    {
+      "name": "Observed/expected",
+      "definition": "A measured value divided by an appropriate expected value. Here the reference is local to one separation.",
+      "lesson": "D05"
+    },
+    {
+      "name": "Peak",
+      "definition": "An interval called enriched under an analysis rule. Its summit marks a selected local maximum.",
+      "lesson": "A06"
+    },
+    {
+      "name": "Pseudobulk",
+      "definition": "Aggregation of single-cell measurements by sample and usually by cell type.",
+      "lesson": "A11"
+    },
+    {
+      "name": "Pseudoreplicate",
+      "definition": "A partition or resampling of observations from existing material for a reproducibility check.",
+      "lesson": "A06"
+    },
+    {
+      "name": "PTM",
+      "definition": "Post-translational modification, a chemical change to a protein after its synthesis.",
+      "lesson": "H02"
+    },
+    {
+      "name": "QC",
+      "definition": "Quality control. Interpret metrics jointly, in the context of the sample, protocol and analysis.",
+      "lesson": "A03"
+    },
+    {
+      "name": "R-loop",
+      "definition": "A structure containing an RNA–DNA hybrid and a displaced DNA strand.",
+      "lesson": "I02"
+    },
+    {
+      "name": "Single cell",
+      "definition": "An indexed cell-level measurement. The actual captured object may be a nucleus.",
+      "lesson": "A09"
+    },
+    {
+      "name": "TAD",
+      "definition": "Topologically associating domain, a region of preferential internal contacts under a chosen definition.",
+      "lesson": "D07"
+    },
+    {
+      "name": "TSS",
+      "definition": "Transcription start site. Multiple transcripts can give a gene several starts.",
+      "lesson": "A05"
+    },
+    {
+      "name": "UMI",
+      "definition": "Unique molecular identifier, a tag used to help distinguish original molecules from copies.",
+      "lesson": "F04"
+    },
+    {
+      "name": "WGBS",
+      "definition": "Whole-genome bisulfite sequencing, a base-resolution approach to protected cytosine measurement.",
+      "lesson": "M02"
+    }
+  ]
+}
