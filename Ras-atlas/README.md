@@ -2,7 +2,7 @@
 
 ## RAS signaling in cancer
 
-[Open the atlas](index.html) · [Read the printable guide](output/pdf/RAS-reference-guide.pdf) · [Download the evidence tables](output/data/RAS-evidence.zip) · [Try the Python and R exercises](output/data/RAS-examples.zip)
+[Open the atlas](index.html) · [Read the printable guide](output/pdf/RAS-reference-guide.pdf) · [Download the evidence tables](output/data/RAS-evidence.zip) · [Try the Python, R, Rust and Python + Rust exercises](output/data/RAS-examples.zip)
 
 Why does the same KRAS substitution lead to different questions in lung cancer and colorectal cancer? Start with the GDP–GTP switch. Follow the altered residue into a structure, test the proposed mechanism against a biochemical assay, then check who entered each study and what investigators measured.
 
@@ -88,3 +88,7 @@ Run these commands from the repository root. The local build uses Python 3.12.16
 Thirty-two chemical diagrams come from [NCBI PubChem](https://pubchem.ncbi.nlm.nih.gov/). The [darlifarnib image](data/structures/darlifarnib.png) is a PNG conversion of the RDKit SVG from [EMBL-EBI ChEMBL, CHEMBL6164353](https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL6164353.json) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The [molecular checks](VALIDATION_REPORT.md#molecular-identity-and-provenance) explain why some profiles have no drawing.
 
 Public TCGA aggregates use the [cBioPortal web API](https://docs.cbioportal.org/web-api-and-clients/). The cohort table records study identifiers and import dates. Published AACR Project GENIE measurements retain their original citations and eligibility criteria.
+
+## Compare implementations
+
+Open [the exercise](index.html#exercises/r-ex-variants) and compare the result with the original scripts. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

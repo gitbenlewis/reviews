@@ -1,0 +1,25 @@
+{
+  "key": "trajectory",
+  "python": "check.py",
+  "r": "check.R",
+  "pythonNote": "Run the exported-table checks and compare the output with expected.txt. Read E04 and E11 in exercises.md. E06 passes silently.",
+  "rNote": "Run the exported-table checks and compare the output with expected.txt. Read E04 and E11 in exercises.md. E06 passes silently.",
+  "units": [
+    ["E01", "A missing origin", "cohort_change", "Subtract 2,531 shared cells from 3,696 in the full pancreas release to find the 1,165 omitted cells."],
+    ["E02", "Denominators", "cohort_change", "The same 70 Delta cells make up 1.89% and 2.77% of the two releases, while pooled unspliced fractions are 16.29% and 18.58%."],
+    ["E03", "An origin reversal", "root_cells", "The minimum diffusion pseudotimes identify cells 1701 and 142 as the two roots."],
+    ["E04", "A disconnected island", "discussion", "Interpretation only. Keep unreachable cells in the denominator and mark their ordering as unavailable."],
+    ["E05", "A signed derivative", "derivative", "With the given rates, 2 × 4 − 1 × 6 gives a change of +2 spliced units per unit time."],
+    ["E06", "Gene status", "check_masks", "A silent pass checks that Cpe is included, Gcg excluded, Sst unfitted and Mki67 outside the feature set."],
+    ["E07", "The first transition", "transition_row", "The first row assigns total probability 1 to 34 destinations."],
+    ["E08", "Stopping rules", "stopping_rules", "Continuing through D gives A and B probabilities of 0.3 and 0.7, while deleting D and rescaling gives about 0.429 and 0.571."],
+    ["E09", "Effective choices", "entropy", "Four equally likely destinations have entropy ln(4) ≈ 1.386294 nats, equivalent to four effective choices."],
+    ["E10", "Unavailable tests", "missing_tests", "The exported table has 112 missing position tests, with reported zeros counted as available."],
+    ["E11", "A tempting correction", "discussion", "Interpretation only. Selecting genes using developmental stage makes independent validation especially important."],
+    ["E12", "Conditional mass", "largest_conditional", "Dividing the largest entry in the exported coupling row by its total mass gives 0.345515."],
+    ["E13", "Compare predictions", "total_variation", "The mixture has the smallest total variation distance from day 17.5 observations at 0.186138."],
+    ["E14", "Cells and clones", "recovery", "Labels cover 4,638/28,249 early cells (16.42%), while 1,243/2,672 early clones (46.52%) also appear at day 6."],
+    ["E15", "Equal family weights", "family_loss", "Equal weighting across families gives a mean squared composition error of 0.449021 for the exported predictions."],
+    ["E16", "The shorter arc", "circular_error", "The mean circular errors are 0.146875 turns for the predictions and 0.238437 turns for the baseline."]
+  ]
+}

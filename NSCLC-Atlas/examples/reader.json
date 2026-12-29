@@ -1,0 +1,17 @@
+{
+  "key": "nsclc",
+  "python": "solve.py",
+  "r": "solve.R",
+  "units": [
+    ["1", "Assay denominators", "fraction", "Hold the 36 findings fixed. Dividing by 254 attempts gives 14.2%. Dividing by 232 successful assays gives 15.5%."],
+    ["2", "Joint calls", "joint_counts", "Both genes must have a measured call. The four cells contain 2, 1, 6 and 3 profiles."],
+    ["3", "Mix two spectra", "residual", "Subtract the observed count after averaging the two components. Each residual is zero."],
+    ["4", "Allele fraction", "allele_fraction", "The first two scenarios give the same fraction, 0.06, for different reasons."],
+    ["5", "Audit a fusion table", "paired_tests", "Two pairs have an initial negative and an interpretable follow-up. One has an additional finding."],
+    ["6", "Tissue mixture", "expression", "The expression averages are 8.4 and 4.4 in the simulated units."],
+    ["7", "Whose average?", "donor_rates", "Pooling cells gives 29/115. Giving each donor the same weight gives 0.4."],
+    ["8", "Risk sets and censoring", "km_steps", "Six people remain at risk just before time 2, including one censored at 2. The three survival steps multiply to 5/6 × 3/4 × 1/2 = 31.25%. Move T2 to time 1 and the answer becomes 30%."],
+    ["9", "Missing a rare molecule", "miss_probability", "At frequency 0.005, the probability of no detection falls from about 61% at 100 draws to 8% at 500."],
+    ["10", "Observation time", "detected", "Keep covered, detected calls. The observations occur at months 0 and 9."]
+  ]
+}

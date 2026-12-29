@@ -23,8 +23,11 @@ function searchResults(q){
     if(score<4)matches.push({name,category,fn,score});
   };
   Object.entries(pages).forEach(([k,p])=>add(p.title,p.group,()=>go(k)));
+  add('Rust and Python + Rust examples','Programming',()=>go('code'),'PyO3 maturin cargo Python R SAS');
+  add('Day 118 · tied event and censor','Programming',()=>go('code/operations'),'Rust Python + Rust log-rank Cox Breslow');
+  add('Day 29 · neutrophil change','Field guide',()=>go('code/day29'),'Rust Python + Rust ADLB');
   for(const m of modules){
-    add(m.title,'Module '+m.id,()=>go('course/'+m.id),m.summary);
+    add(m.title,'Module '+m.id,()=>go('course/'+m.id),m.summary+' Python + Rust PyO3 lesson_'+zero(m.id));
     m.sections.forEach((s,i)=>add(s.title,'Lesson '+m.id,()=>{go('course/'+m.id);setTimeout(()=>$('lessonSec'+i)?.scrollIntoView(),80);},s.body.join(' ')));
   }
   for(const d of domains)add(d.id+' · '+d.title,'SDTM',()=>go('atlas/'+d.id),d.purpose);
@@ -36,7 +39,7 @@ function searchResults(q){
   }
   for(const [term,def] of glossary)add(term,'Glossary',()=>termModal(term),def);
   for(const a of M.adam.ADSL)add(a.USUBJID,'Patient',()=>setPerson(a.USUBJID));
-  bank.forEach((v,i)=>add(v[1],'Interview',()=>go(interviewRoute(i)),v[2]));
+  bank.forEach((v,i)=>add(v[1],'Interview',()=>go(interviewRoute(i)),v[2]+(v[6]?' Python + Rust PyO3 exercise_'+zero(v[8].exercise):'')));
   for(const [key,r] of sourceItems)add(r[0],'Source',()=>dialog('Source',refs([key])+'<p>'+h(r[2])+'</p>'),r[2]);
   return `<p class="small muted">${matches.length} matches${matches.length>60?' · first 60 shown':''}</p>`+matches.sort((a,b)=>a.score-b.score).slice(0,60).map(x=>`<div class="list-item">${tag(x.category)}${btn(h(x.name),x.fn,'link')}</div>`).join('');
 }

@@ -1077,7 +1077,7 @@ class Guide:
                          "No selected CDKN2A sequence call passed these filters, but 99 tumors had a CDKN2A copy code of -2. For RB1, nine source values were -2 and six were -1.5. The portal groups all 15 as -2. The atlas keeps the fractional values separate. These category codes cannot specify the true number of copies in each tumor cell.",
                          "g-msk23-matrix g-msk23 g-format")
         self.end(self.note(y, "Reproduce with the atlas examples",
-                           "In the extracted examples folder, run python3 -B gist_lab.py or Rscript --vanilla gist_lab.R. In the tab-separated output, compare g-msk23-all against subsets.csv. Shared keys and repeated specimens limit the inference even when both languages agree.",
+                           "Run gist_lab.py or gist_lab.R, or follow the ZIP README for Rust and Python + Rust. Check g-msk23-all against subsets.csv. Shared keys and repeated specimens limit the inference even when results agree.",
                            "g-msk23 g-msk25 g-datahub", SKY, BLUE))
 
     def cases(self):

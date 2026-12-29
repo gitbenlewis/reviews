@@ -96,8 +96,11 @@ async function checkCatalog(page) {
     assert.deepEqual(await visible(), expected, label);
     assert.equal(parseInt(await page.locator('#result-count').textContent()), expected.length);
   }
-  await search.fill('Python + Rust');
-  assert.deepEqual(await visible(), catalog.filter(c => c.exampleLanguages?.includes('Python + Rust')).map(c => c.url));
+  for (const [text, language] of [['Python', 'Python'], ['R examples', 'R'], ['Rust', 'Rust'],
+                                  ['Python + Rust', 'Python + Rust'], ['PyO3', 'Python + Rust']]) {
+    await search.fill(text);
+    assert.deepEqual(await visible(), catalog.filter(c => c.exampleLanguages?.includes(language)).map(c => c.url), text);
+  }
   await search.fill('ATAC-seq');
   const seq = await visible();
   assert.ok(seq.includes('Chromatin-Atlas/') && seq.includes('GRN-Atlas/'));
@@ -172,10 +175,13 @@ async function checkCatalog(page) {
     await download.delete();
   }
   console.log('PASS', expected.length, 'download files and', kinds.size, 'browser download types');
-  await page.locator('#file-query').fill('Rust');
-  const rustFiles = catalog.filter(c => c.exampleLanguages?.includes('Rust'))
-    .map(c => c.folder + '/' + (c.resources.examples || c.resources.practice)).sort();
-  assert.deepEqual((await links.evaluateAll(list => list.map(a => a.getAttribute('href')))).sort(), rustFiles);
+  for (const [text, language] of [['Rust', 'Rust'], ['R examples', 'R'], ['Python + Rust', 'Python + Rust'],
+                                  ['PyO3', 'Python + Rust']]) {
+    await page.locator('#file-query').fill(text);
+    const archives = catalog.filter(c => c.exampleLanguages?.includes(language))
+      .map(c => c.folder + '/' + (c.resources.examples || c.resources.practice)).sort();
+    assert.deepEqual((await links.evaluateAll(list => list.map(a => a.getAttribute('href')))).sort(), archives, text);
+  }
   await page.locator('#file-type').selectOption('examples');
   await page.locator('#file-query').fill('celloracle');
   assert.equal(await links.count(), 1);

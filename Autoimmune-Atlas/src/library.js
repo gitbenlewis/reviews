@@ -2,7 +2,7 @@
 const downloads={
   pdf:['Illustrated guide','The lessons, profiles and evidence in a printable book.','output/pdf/Autoimmune-reference-guide.pdf'],
   evidence:['Evidence tables','CSV tables with the study definitions, sources and data dictionary.','output/data/Autoimmune-evidence.zip'],
-  examples:['Python and R','Eight paired exercises, public inputs and expected results.','output/data/Autoimmune-examples.zip']
+  examples:['Worked exercises','Python, R, Rust and Python + Rust with public inputs and expected results.','output/data/Autoimmune-examples.zip']
 };
 function linkDownload(key){
   const [title,desc,url]=downloads[key];
@@ -32,11 +32,12 @@ function library(){
 function exercise(id,lang){
   const x=D.exercises.find(v=>v.id===+id);
   if(!x)return missing();
-  const ext=lang==='R'?'R':'py',fname='E'+pad(x.id)+'.'+ext;
+  const ext=['py','R','rust','native'].includes(lang)?lang:'py';
+  const mode={py:'python',R:'r',rust:'rust',native:'native'}[ext];
   return `<div class="crumb">${go('library','Library')} / Exercise ${pad(x.id)}</div><h1>${x.title}</h1><p class="deck">${x.prompt}</p>
-   <div class="reading lesson"><aside><strong>Try the exercise</strong><p>Extract the examples ZIP. Keep its inputs folder beside the scripts. From that directory run</p><code>${ext==='py'?'python3 -B':'Rscript --vanilla'} ${fname}</code>${linkDownload('examples')}${go('case/'+x.lab,'Open study →')}</aside>
-   <section><h2>Approach</h2><p>${x.analysis} ${cite(x.refs)}</p>${choose([['py','Python 3.10+'],['R','Base R']],ext,'exercise/'+x.id,'Programming language')}
-    <pre tabindex="0" aria-label="Example program"><code>${escapeHTML(x[ext])}</code></pre><details open><summary>Expected output</summary><pre tabindex="0">${escapeHTML(x.expected)}</pre></details>
+   <div class="reading lesson"><aside><strong>Try the exercise</strong><p>Extract the examples ZIP. Keep the inputs and programs together. Choose a language to see the source and setup.</p>${linkDownload('examples')}${go('case/'+x.lab,'Open study →')}</aside>
+   <section><h2>Approach</h2><p>${x.analysis} ${cite(x.refs)}</p>
+    <example-code exercise="E${pad(x.id)}" route="exercise/${x.id}" initial="${mode}"></example-code><details open><summary>Expected output</summary><pre tabindex="0">${escapeHTML(x.expected)}</pre></details>
     <h3>Interpretation</h3><p>${x.result} ${cite(x.refs)}</p></section></div>
     <div class="turn">${go('library','← All exercises')}${x.id<D.exercises.length?go('exercise/'+(x.id+1)+'/'+ext,'Next exercise →','btn'):go('downloads','Downloads','btn')}</div>`;
 }

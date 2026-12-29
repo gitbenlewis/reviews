@@ -63,6 +63,14 @@ with open("RTK-Atlas/output/data/pairs.csv", encoding="utf-8-sig", newline="") a
 
 The six specimens with both events contribute to both fractions. The question determines the denominator. In other cohorts a denominator can be zero, which makes the fraction undefined. A measured zero in a nonempty group remains zero. The [methods](VALIDATION_REPORT.md) specify included consequences, copy calls and missing measurements.
 
+Download [the runnable ERBB2 comparison](output/data/RTK-examples.zip) and extract all files. From that folder, run the original [Python program](examples/compare.py) or the [Rust program](examples/rust/src/main.rs). For Python + Rust, first follow the [extension setup](examples/README.md#rust-and-python--rust). Both new paths call [conditional_counts](examples/rust/src/lib.rs) with one tuple per group. The tuple contains the overlap, the number with only a variant and the number with only amplification.
+
+```sh
+python3 -B compare.py
+cargo run --locked --manifest-path rust/Cargo.toml -- ERBB2
+python3 -B python_rust.py ERBB2
+```
+
 ## Read the data
 
 | Input | Contents |
@@ -109,3 +117,7 @@ Run the commands below from the repository root. Rebuilding the reviewed files n
    ```
 
 The build used Python 3.12.16, ReportLab 4.4.10 and Pillow 13.0.0. The guide uses Arial, Arial Bold and Georgia on macOS. The Linux fallback uses Liberation Sans and Liberation Serif in `/usr/share/fonts/truetype/liberation2/`. Changing fonts can alter line breaks, PDF bytes and the embedded copy in the HTML. The browser checks used Node.js 24.24.0, Playwright 1.62.1 and installed Chrome. For byte-level PDF and HTML comparisons use the same fonts and library versions. See the [validation report](VALIDATION_REPORT.md) for the environment, attribution, coverage and remaining limitations.
+
+## Compare implementations
+
+[Downloads](index.html#downloads) shows the ERBB2 comparison beside its source. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

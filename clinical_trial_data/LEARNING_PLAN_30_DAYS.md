@@ -103,7 +103,7 @@ Open the [offline course](CDISC_Interactive_Masterclass.html#plan). Set aside ab
    **Checkpoint** Verify the nine corrections. Write one disposition that includes the affected key, cause, consequence, fix and rerun check.
 
 26. **[Reproduce a result in Python](CDISC_Interactive_Masterclass.html#code)** · [Module 13](CDISC_Interactive_Masterclass.html#course/13)
-   45 min. Use a Python example from the project root or trace it against the CSV rows. Compare the shorter R example and identify the equivalent SAS operation. Check which language defaults matter.
+   45 min. Use a Python example or trace it against the CSV rows. Compare the R companion and identify the equivalent SAS operation. Try Rust or Python + Rust on the same files. Check which defaults matter.
    **Checkpoint** Produce one output with its keys, population and unit. Note one possible join mismatch and one date-conversion mistake. Mark whether you executed or hand-traced the code.
 
 27. **[Connect a molecular assay to ADSL](CDISC_Interactive_Masterclass.html#lineage/marker)** · [Module 14](CDISC_Interactive_Masterclass.html#course/14)

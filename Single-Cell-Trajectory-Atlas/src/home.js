@@ -56,7 +56,7 @@ function home(){
  <div class="qgrid">${questions.map((q,j)=>`<a class="qcard" href="#${pcase(D.cases[j].id)}" style="--tone:${tones[j]}"><div class="row"><span class="tag">0${j+1} / ${D.cases[j].tag}</span><span class="arrow">${arr}</span></div><h3>${q}</h3><figure>${questionPlot(j,i)}</figure><p class="small">${captions[j]}</p></a>`).join('')}</div>
  ${sourceLabel([1,4,6,50,51],['Select any mapped cell to update all three answers.','Light to dark shows increasing diffusion pseudotime.','Arrows average projected displacements in local display bins.','Color shows the largest modeled fate. The cards give its probability.'][mode])}</section>
  <section class="section"><div class="sectionhead"><h2>Investigations</h2>${link('Browse all eight','cases')}</div>${cards()}</section>
- <section class="band"><div><h2>From an ordering to a claim</h2><p>Work through 42 lessons in seven paths. Test your interpretation with 16 exercises, a printable guide and data you can check in Python or R.</p></div><div class="actions">${link('Start learning','lessons','go')}${link('Get the guide','downloads')}</div></section>`;
+ <section class="band"><div><h2>From an ordering to a claim</h2><p>Work through 42 lessons in seven paths. Test your interpretation with 16 exercises, a printable guide and data you can check in Python, R, Rust or Python + Rust.</p></div><div class="actions">${link('Start learning','lessons','go')}${link('Get the guide','downloads')}</div></section>`;
 }
 function caseIndex(){
  return page('Study collection','Eight investigations','Start with a biological question. The first three studies keep the same pancreatic cell selected. The remaining studies test what changes when the evidence changes.')+cards()+

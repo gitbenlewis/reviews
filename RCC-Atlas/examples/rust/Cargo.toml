@@ -1,0 +1,13 @@
+[workspace]
+members = ["bindings"]
+default-members = ["."]
+resolver = "2"
+
+[package]
+name = "rcc-lab"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+csv = "=1.4.0"

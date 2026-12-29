@@ -13,7 +13,7 @@
 | [Populations](https://gitbenlewis.github.io/reviews/RCC-Atlas/#labs/cohorts) | Eight study or project views. The three TCGA project views overlap the pathology-reviewed study, and the TRACERx analyses share participants. |
 | [Clinical evidence](https://gitbenlewis.github.io/reviews/RCC-Atlas/#trials) | 138 analysis records, 20 therapy profiles and 18 dated US decisions. Of the records, 133 cite 53 distinct ClinicalTrials.gov identifiers, one cites the Chinese Clinical Trial Registry and four list no registration number. |
 | [Evidence archive](output/data/RCC-evidence.zip) | 35 CSVs with 8,903 rows including sources. All keys, 76,381 cells, missing values, field names and citation joins checked against the reader. |
-| [Exercise archive](output/data/RCC-examples.zip) | Both programs, instructions and seven tables. After extraction to a folder with spaces, Python and base R produced identical tab-separated output for five exercises, 56 rows plus a header. |
+| [Exercise archive](output/data/RCC-examples.zip) | Four language options, instructions and seven tables. After extraction to a folder with spaces, Python and base R produced identical tab-separated output for five exercises, 56 rows plus a header. |
 | [Printable guide](output/pdf/RCC-reference-guide.pdf) | 67 US Letter pages, eight illustrated plates, all chapter sections, the ten cases, ten selected questions with explanations and all source locators. |
 
 These counts describe this edition. The tests verify the relationships between records, the calculations and known examples.
@@ -95,13 +95,19 @@ The reader, tables, extracted archives and PDF text, links and metadata were che
 
 Reviewers did not test physical mobile devices, assistive screen readers, printed copies or the Linux font fallback. The alternate fonts may change wrapping and file hashes. These checks describe the files in this edition. External sites and registry entries may change after the review date.
 
+## Standalone Rust and Python + Rust
+
+The five exercises agreed across the four programs. Requiring both assays changes the VHL numerator from 255 to 254 and the eligible denominator from 463 to 457. This check catches accidental reuse of the single-assay denominator.
+
+From the repository root, `python3 -B tests/example_coverage.py RCC-Atlas` checks the extracted [examples](output/data/RCC-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs RCC-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## SHA-256 digests
 
 | File | Digest |
 | --- | --- |
-| [index.html](index.html) | `0793d9d2ef6f6a3b1d8d15fb7f20898de362657608925bfecd2b667cb67df0b3` |
+| [index.html](index.html) | `2c2fbcee771fc545e13bfa78d651288436ad8d10a236c6938a2c01f54a1e2058` |
 | [REFERENCES.md](REFERENCES.md) | `9adc20dcf646f0883cc7d62827ac1835404595d7ddd002a7fad15b98606b0165` |
 | [RCC-reference-guide.pdf](output/pdf/RCC-reference-guide.pdf) | `277a51cd2d12da9f0daceef9149ae9e0a8dd4c3b818560897dce3814564da11f` |
 | [RCC-evidence.zip](output/data/RCC-evidence.zip) | `8993c56a9fef11ea4ba8609437cc0b20b5d6a0dfcb15e3a90b06f0b2fe8d7001` |
-| [RCC-examples.zip](output/data/RCC-examples.zip) | `fccc646ba16f156b013a1092ec37eabbf9e6e1498aadb4cbd1f943cf3fb390ac` |
+| [RCC-examples.zip](output/data/RCC-examples.zip) | `7d5c3a991d7abf6ae1fbba63c3d1e410c677f518c12754c0861a8165263d5f63` |
 | Tab-separated output from either script | `699799b30de21e6a29edb62e0027e99e79a7270fc735fcd236d1cf38bf9dc863` |

@@ -16,7 +16,8 @@ function exercises(l) {
        <button class="reset" data-reset>Reset answer</button>
     </div></div>
     <div class="stepper">${back('lesson/'+l.lesson,'Read the lesson')}${next?link('lab/'+next.id,'Next exercise','btn'):link('downloads','Get the solutions','btn')}</div>
-    ${link('downloads','Run the same exercise in Python or R')}</div>`;
+    <details><summary>Compare code and results</summary><example-code exercise="${l.id}"></example-code></details>
+    ${link('downloads','Run the same exercise in Python, R, Rust or Python + Rust')}</div>`;
 }
 
 function bibliography() {
@@ -51,9 +52,11 @@ function downloads() {
     <div class="grid downloads">${D.files.map(f=>`<article><div>${eyebrow(f.type+' · '+Math.ceil(f.content.length*.75/1024)+' KB')}<h2>${f.name}</h2><p>${f.detail}</p></div>
     <a class="btn" download="${f.file}" aria-label="Save ${f.name} as ${f.type}" href="data:${f.mime};base64,${f.content}">Save ${f.type} ↓</a></article>`).join('')}</div>
     <section class="block prose"><h2>Check the calculations</h2>
-    <p>Open a terminal in the extracted examples folder. Use Python 3.10 or newer or base R. Both scripts check the published inputs and display the eight answers. They do not need internet access.</p>
+    <p>Open a terminal in the extracted examples folder. Use Python 3.10 or newer or base R directly. For Rust and Python + Rust, complete the setup in the README first. All four paths use the published inputs.</p>
     <pre>python3 -B exercises.py
-Rscript --vanilla exercises.R</pre>
+Rscript --vanilla exercises.R
+cargo run --locked --manifest-path rust/Cargo.toml
+python3 -B python_rust.py</pre>
     <p>The data archive contains public study summaries, definitions, identifiers and source locators. Keep the value and its unit, group and time window together.</p>
     ${link('about','Read the methods and limitations')}</section></div>`;
 }

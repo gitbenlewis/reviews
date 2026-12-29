@@ -264,7 +264,7 @@ function indexRecords(){
   function add(path,category,title,extra='',refs=[]){
     catalog.push({path,category,title,refs,heading:norm(title),body:norm([category,title,path,extra].join(' '))});
   }
-  for(const [key,name] of Object.entries(titles))add(key,'Atlas',name,'',key==='kit'?kitSources():[]);
+  for(const [key,name] of Object.entries(titles))add(key,'Atlas',name,key==='downloads'?'ERBB2 comparison Python Rust PyO3 Cargo Python + Rust':'',key==='kit'?kitSources():[]);
   for(const [mode,label] of [
     ['scf','Stem cell factor and CD117'],
     ['juxtamembrane','Juxtamembrane regulation in gastrointestinal stromal tumor'],
@@ -327,6 +327,9 @@ function downloads(){
   const buttons=files=>files.map(f=>`<a download="${esc(f.name)}" href="${f.uri}"><span>${esc(f.label)}<small>${esc(f.name)}</small></span><b aria-hidden="true">↓</b></a>`).join('');
   view.innerHTML=context('downloads')+heading('RTK Atlas','Downloads and scope','Save the guide or the underlying evidence. Source IDs connect the tables, reader and figures.')+
     `<div class="files">${buttons(D.downloads.filter(f=>!f.name.endsWith('.csv')))}</div>
+    <article class="scope"><h2>Which specimens belong in the denominator?</h2>
+    <p>Open the ERBB2 example ZIP. For the two overlapping breast cancer groups, compare the fraction of variant-positive specimens with amplification to the fraction of amplified specimens with a variant. Start with the same six specimens with both alterations.</p>
+    <example-code exercise="ERBB2"></example-code></article>
     <article class="scope"><h2>How to read this review</h2>
     <p>This educational narrative review covers selected receptor biology, laboratory models, tumor cohorts and clinical studies available through ${dates}. The citations identify what was measured and where to check it. The collection is selective. It cannot establish an individual diagnosis or recommend treatment.</p>
     <p>Keep sampling dates, analysis cutoffs, publication dates and regulatory decisions separate. Patient populations, molecular tests and endpoints vary. Comparisons across these studies cannot establish a treatment ranking.</p>

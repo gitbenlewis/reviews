@@ -69,3 +69,7 @@ done
 
 8. The [field dictionary](../data/dictionary.md) defines units and keys. The [run register](../data/runs.json) distinguishes analyses from literature summaries. Published molecular measurements and narrative interpretations are curated from the cited figures and tables. The scripts do not derive those claims from raw sequence reads.
 9. The K562 summaries are filtered, deduplicated and recalculated derivatives of BEAR-GRN by Karamveer K and colleagues, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Respect each source's own terms. The atlas includes neither full expression matrices nor executable serialized models.
+
+## Check the exported results
+
+Open the [CellOracle walkthrough](../index.html#case/celloracle/python). For each step O1–O9, compare the original package call with the corresponding [Rust check](../examples/rust/src/oracle.rs). [E11](../index.html#lab/E11) covers the deposited network and [E12](../index.html#lab/E12) covers projected scores. The [examples README](../examples/README.md#rust-and-python--rust) gives both command lines. These calculations use exported summaries. Run the separate Python workflow above for input verification and model fitting.

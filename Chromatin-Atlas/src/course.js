@@ -107,8 +107,7 @@ function labPage(id) {
       <section class="panel result" data-lab="${id}"><span class="eyebrow">Calculated from local inputs</span>
         ${table(['Output','Value'],allResults(id).map(r=>r.map(q)),'Calculated results','numbers')}
         <p>${q(ex.read)}</p>${cta(ex.view,'Explore this example','outline')}</section>
-      ${details('Reproduce with Python or R',`<p>Extract the examples archive, then run either command in its folder. Both use the same public input tables.</p>
-        <pre>python3 analyze.py ${id}\nRscript --vanilla analyze.R ${id}</pre>${action('Save the examples ZIP ↓','download','examples')}`)}
+      <example-code exercise="${id}">${action('Save the examples ZIP ↓','download','examples')}</example-code>
       ${readings(ex.sources)}
     </article><aside>${part('Guided case',lineList([caseLine(c)]))}
     ${part('Related lessons',lineList(D.lessons.filter(l=>l.lab===id).map(l=>lessonLine(l.id))))}

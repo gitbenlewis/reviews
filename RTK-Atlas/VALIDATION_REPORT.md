@@ -124,13 +124,20 @@ The [rebuild commands](README.md#rebuild-and-check) document the software and de
 | [Print companion](output/pdf/RTK-reference-guide.pdf) | All 40 pages were rendered and inspected. The 40 bookmarks, 507 internal links and 130 external links resolved to the corresponding pages or source URLs. All 192 citation markers led to the correct numbered entry. Every entry linked back to the first page on which it was cited. |
 | Catalog | The seven published reviews passed the local navigation, search, filter, keyboard and mobile checks. |
 
+### Standalone Rust and Python + Rust
+
+Both Rust programs matched the Python ERBB2 comparison on the same pairs.csv rows. Among variant-positive specimens the result is 6/29 under either definition. Among amplified specimens the results are 6/122 and 6/118. The change in the denominator is part of the exercise.
+
+From the repository root, `python3 -B tests/example_coverage.py RTK-Atlas` checks the extracted [examples](output/data/RTK-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs RTK-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ### Reproduction fingerprints
 
 | Release artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Standalone atlas](index.html) | 7,342,284 | `30fe5e0d3a6ecc48fb0abf7f6863abac6752a93ba21f79ab0511a07680425c4a` |
+| [Standalone atlas](index.html) | 8,086,495 | `c92196a9597d425d801c5b3aa1148af3ad2b9fd0be31a3e7673f84d638f77842` |
 | [Printable guide](output/pdf/RTK-reference-guide.pdf) | 409,749 | `f3bc6148ec049b3c4315d1a21529872b70a0b9efbd101f4ae9f952e6b87956f3` |
 | [Evidence archive](output/data/RTK-evidence.zip) | 1,648,071 | `9e72850fa9075bcd2851acb75602cc0ae008be9943b0bdf22699d1da2f01581c` |
+| [ERBB2 examples](output/data/RTK-examples.zip) | 545,116 | `17e3f121f0985898a004a6a10ebdb2802dbecda7a6f9eeb52f5b8b84954638c9` |
 
 ### Credits and limits
 

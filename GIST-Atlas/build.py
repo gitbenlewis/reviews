@@ -11,6 +11,10 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 GUIDE = "GIST-reference-guide.pdf"
 EVIDENCE = "GIST-evidence.zip"
@@ -279,10 +283,11 @@ def add_downloads(root, data, guide):
     tables = {name + ".csv": evidence_csv(data, name) for name in TABLES}
     examples = {k: read_text(root, "examples/" + k).encode() for k in ("README.md", "gist_lab.py", "gist_lab.R")}
     examples.update({k + ".csv": tables[k + ".csv"] for k in EXAMPLE_TABLES})
+    examples.update(atlas_examples.files(root))
     files = {f"output/pdf/{GUIDE}": guide, f"output/data/{EVIDENCE}": archive(tables),
              f"output/data/{EXAMPLES}": archive(examples)}
     files.update({"output/data/" + name: payload for name, payload in tables.items()})
-    labels = {GUIDE: "Illustrated reference guide", EVIDENCE: "All evidence tables", EXAMPLES: "Python and R exercises with data"}
+    labels = {GUIDE: "Illustrated reference guide", EVIDENCE: "All evidence tables", EXAMPLES: "Exercises with data · Python, R, Rust and Python + Rust"}
     labels.update({name + ".csv": label for name, (label, _) in TABLES.items()})
     data["downloads"] = []
     for path, payload in files.items():
@@ -329,7 +334,7 @@ def outputs(root=ROOT):
     data = read_data(root)
     files = add_downloads(root, data, build_guide(data))
     files["REFERENCES.md"] = references(data["sources"])
-    files["index.html"] = standalone(root, data)
+    files["index.html"] = atlas_examples.embed(standalone(root, data), root)
     return files
 
 

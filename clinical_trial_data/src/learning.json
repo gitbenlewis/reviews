@@ -178,7 +178,7 @@
     [
       "Reproduce a result in Python",
       13,
-      "45 min. Use a Python example from the project root or trace it against the CSV rows. Compare the shorter R example and identify the equivalent SAS operation. Check which language defaults matter.",
+      "45 min. Use a Python example or trace it against the CSV rows. Compare the R companion and identify the equivalent SAS operation. Try Rust or Python + Rust on the same files. Check which defaults matter.",
       "Produce one output with its keys, population and unit. Note one possible join mismatch and one date-conversion mistake. Mark whether you executed or hand-traced the code.",
       "code"
     ],
@@ -813,84 +813,108 @@
       ]
     },
     {
-      "title": "Common Python, R and SAS operations",
-      "lead": "Use these function names and statement fragments to translate a workflow. Begin with identical source keys, types, missing-value rules and sort order. Python examples use pandas unless otherwise named.",
+      "title": "Common operations in Python, R, SAS and Rust",
+      "lead": "Use identical keys, types, missing-value rules and order. Python + Rust names refer to compiled reviews_clinical functions. The ZIP supplies CSVs. XPORT transport requires an external reader.",
       "headers": [
         "Task",
         "Python",
         "R",
-        "SAS"
+        "SAS",
+        "Rust",
+        "Python + Rust"
       ],
       "rows": [
         [
           "Preserve text identifiers",
           "read_csv with dtype",
           "readr read_csv with col_types",
-          "DATA step with character INPUT"
+          "DATA step with character INPUT",
+          "csv records as text",
+          "csv.DictReader → operations"
         ],
         [
           "Read transport data",
           "read_sas with format='xport'",
           "haven read_xpt",
-          "LIBNAME XPORT"
+          "LIBNAME XPORT",
+          "Validate rows after separate import",
+          "read_sas first, then check text and keys"
         ],
         [
           "Read a complete ISO date",
           "to_datetime with format='%Y-%m-%d'",
           "as.Date with format='%Y-%m-%d'",
-          "INPUT with YYMMDD10."
+          "INPUT with YYMMDD10.",
+          "day and optional_day",
+          "operations checks RFXSTDTC"
         ],
         [
           "Filter safety records",
           "df.loc[df.SAFFL == 'Y']",
           "dplyr filter on SAFFL == 'Y'",
-          "WHERE SAFFL = 'Y'"
+          "WHERE SAFFL = 'Y'",
+          "Filter on SAFFL",
+          "populations"
         ],
         [
           "Join lab rows to subjects",
           "merge with how='left' and validate='many_to_one'",
           "dplyr left_join with relationship='many-to-one'",
-          "PROC SQL LEFT JOIN after key checks"
+          "PROC SQL LEFT JOIN after key checks",
+          "Index one subject per ID",
+          "baselines"
         ],
         [
           "Reshape wide forms",
           "melt with id_vars",
           "tidyr pivot_longer",
-          "PROC TRANSPOSE with BY"
+          "PROC TRANSPOSE with BY",
+          "Loop over test and unit pairs",
+          "operations checks VS"
         ],
         [
           "Rank whole records",
           "sort_values then groupby(keys).head(1)",
           "arrange then group_by and slice_head(n = 1)",
-          "PROC SORT then BY and FIRST. for the last group key"
+          "PROC SORT then BY and FIRST. for the last group key",
+          "Order by day and sequence",
+          "rank_records + SQLite"
         ],
         [
           "Count people per arm",
           "groupby('TRT01A') then USUBJID.nunique()",
           "group_by then summarise with n_distinct",
-          "PROC SQL COUNT(DISTINCT USUBJID) with GROUP BY"
+          "PROC SQL COUNT(DISTINCT USUBJID) with GROUP BY",
+          "BTreeSet of IDs",
+          "incidence"
         ],
         [
           "Kaplan–Meier survival",
           "SciPy ecdf on CensoredData",
           "survival survfit with Surv",
-          "PROC LIFETEST"
+          "PROC LIFETEST",
+          "km on tied exits",
+          "day365"
         ],
         [
           "Compare survival curves",
           "SciPy logrank",
           "survival survdiff with rho = 0",
-          "PROC LIFETEST with STRATA and TEST=LOGRANK"
+          "PROC LIFETEST with STRATA and TEST=LOGRANK",
+          "compare_arms, log-rank",
+          "operations"
         ],
         [
           "Cox regression",
           "statsmodels PHReg",
           "survival coxph",
-          "PROC PHREG"
+          "PROC PHREG",
+          "compare_arms, Breslow ties",
+          "operations"
         ]
       ],
       "notes": [
-        "Reject missing keys before joins. Verify one ADSL row per person and inspect unmatched lab keys. Count people separately from repeated events.",
+        "Keep subject IDs as text. Check one ADSL row per person and inspect unmatched rows. Run operations for the CSV, log-rank and Cox checks.",
         "For binary CNSR, pass CNSR == 0 as an event indicator in Python or R. SAS TIME AVAL*CNSR(1) names the censor code. Match LUMEN-301’s control reference, days and Breslow tie method when comparing hazard ratios."
       ],
       "refs": [

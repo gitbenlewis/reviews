@@ -50,3 +50,7 @@ node tests/smoke.cjs
 ```
 
 7. To check the answers without the build tools, run `python3 examples/answers.py` or `Rscript --vanilla examples/answers.R`. Both read the same CSVs and compare their results with [expected.txt](examples/expected.txt).
+
+## Compare implementations
+
+Open [E11](index.html#lab/E11) or the separate [CellOracle walkthrough](index.html#case/celloracle/python). See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

@@ -27,3 +27,9 @@ Checks performed on 29 December 2026 UTC. The [analysis record](analysis/README.
 7. Checked the 60 registered URLs. Fifty-four returned HTTP 200. Six PubMed records returned HTTP 203 to automated requests. Their identifiers and titles were checked through Europe PMC. Source 47 points directly to Figure 3 of source 8. Access to external publications may change.
 
 These are checks on published inputs, calculations and delivery. They do not establish prospective accuracy in another experiment or causal effects of gene perturbation.
+
+## Standalone Rust and Python + Rust
+
+All sixteen exercises agreed across the four programs, including the saved output. E01 distinguishes the 2,531 cells shared across the two inputs from the 1,165 cells omitted from the full pancreas release.
+
+From the repository root, `python3 -B tests/example_coverage.py Single-Cell-Trajectory-Atlas` checks the extracted [examples](output/data/Trajectory-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Single-Cell-Trajectory-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

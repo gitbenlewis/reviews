@@ -132,6 +132,31 @@ def verify_examples(archive, app):
     expected = {"README.txt"}
     expected.update(f"examples/{name}" for name in app["scripts"])
     expected.update(f"examples/{name}.{ext}" for name in files for ext in ("py", "R"))
+    native = app["native"]
+    ids = {Path(name).name for name in files} | {"worked", "analysis", "day29", "operations"}
+    parts = {"ADSL", "ADAE", "ADLB", "ADVS", "ADEX", "ADCM", "ADRS", "ADTTE", "Biomarkers", "ORR"}
+    assert ids == set(native["units"])
+    assert ids | parts == set(native["checks"])
+    assert "reviews_clinical" in native["files"]["python_rust.py"]
+    assert "maturin==1.10.2" in archive.read("examples/README.md").decode()
+    for name, body in native["files"].items():
+        assert archive.read(f"examples/{name}").decode() == body
+    for name, (file, start, stop) in native["functions"].items():
+        excerpt = native["files"][file].splitlines()[start:stop]
+        assert f"fn {name}" in excerpt[0] and excerpt[-1] == "}", name
+    for key, unit in native["units"].items():
+        assert unit["call"] in native["files"]["python_rust.py"]
+        assert unit["function"] in native["functions"] and native["checks"][key][0]
+        assert f'expose!(m, {unit["function"]}, "{key}");' in native["files"]["rust/bindings/src/lib.rs"]
+        for table in unit["inputs"].split():
+            if table != "scans":
+                assert any(table in tables[layer] for layer in ("raw", "sdtm", "adam"))
+    expected.update("examples/" + name for name in (
+        "README.md", "scans.csv", "python_rust.py", "rust/Cargo.toml", "rust/Cargo.lock",
+        "rust/bindings/Cargo.toml", "rust/bindings/pyproject.toml", "rust/bindings/src/lib.rs",
+    ))
+    expected.update(f"examples/rust/src/{name}.rs" for name in
+                    "lib main table dates population labs survival lessons exercises worked analysis".split())
     expected.update(f"data/{layer}/{name}.csv" for layer in ("raw", "sdtm", "adam") for name in tables[layer])
     assert sorted(archive.namelist()) == sorted(expected), "Unexpected, missing or duplicate practice files"
     for entry in archive.namelist():
@@ -157,7 +182,8 @@ def verify_release_scope(source, pack, shipped):
         root = Path(directory)
         shutil.copyfile(ROOT / "build.py", root / "build.py")
         for folder in ("src", "examples", "output/pdf"):
-            shutil.copytree(ROOT / folder, root / folder)
+            shutil.copytree(ROOT / folder, root / folder,
+                            ignore=shutil.ignore_patterns("target", ".venv", "__pycache__"))
         command = [sys.executable, "-B", "build.py"]
         subprocess.run(command, cwd=root, check=True, stdout=subprocess.DEVNULL)
         html = root / HTML.name
@@ -171,6 +197,8 @@ def verify_release_scope(source, pack, shipped):
             for name in rebuilt.namelist():
                 assert rebuilt.read(name) == shipped.read(name), name
         for name in ("examples/scratch.py", "examples/scratch.R", "examples/scratch.sas",
+                     "examples/rust/src/scratch.rs", "examples/rust/target/release/clinical-lab",
+                     "examples/rust/bindings/unrelated.whl", "examples/.venv/bin/python",
                      "data/raw/extra.csv", "data/sdtm/extra.csv", "data/adam/extra.csv",
                      "agent_files/plans/draft.md"):
             path = root / name
@@ -205,7 +233,9 @@ def run_examples(archive, rscript):
         verify_exercise_dates(directory)
         commands = {"py": [sys.executable, "-B"], "R": [rscript, "--vanilla"]}
         for ext, command in commands.items():
-            paths = sorted((Path(directory) / "examples").rglob("*." + ext))
+            # Native extension checks run separately. Keep this path free of Rust build tools.
+            paths = sorted(p for p in (Path(directory) / "examples").rglob("*." + ext)
+                           if p.name != "python_rust.py")
             for path in paths:
                 output = subprocess.run([*command, str(path)], cwd=directory, text=True, capture_output=True)
                 if output.returncode or re.search(r"(?:Warning|Error)", output.stderr):

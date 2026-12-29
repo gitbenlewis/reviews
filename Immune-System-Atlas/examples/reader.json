@@ -1,0 +1,58 @@
+{
+  "key": "immune",
+  "python": "immune_lab.py",
+  "r": "immune_lab.R",
+  "selectOriginal": true,
+  "overrides": {
+    "hca": {
+      "python": "studies/verify_hca.py",
+      "r": null,
+      "selectOriginal": false,
+      "pythonNote": "The original Python check queries the public HCA API and requires internet access. Both Rust paths use the recorded counts by default."
+    }
+  },
+  "units": [
+    [
+      "1",
+      "Same count, different percentage",
+      "counts",
+      "20% of 1,200 and 10% of 2,400 both give 240 B cells per microliter. The third sample has 20% of 1,600, or 320 per microliter."
+    ],
+    [
+      "2",
+      "A typical cell or a typical donor?",
+      "tissue",
+      "For blood B cells, A contributes 90 of 100 and B contributes 1 of 10. Pooling gives 91/110, or 82.73%. Giving each donor equal weight gives (90% + 10%)/2, or 50%."
+    ],
+    [
+      "3",
+      "Who contributed to each assay?",
+      "coverage",
+      "Children and younger adults each show 10% B cells among recovered PBMCs. Their separate blood counts average 380 and 180 B cells per microliter. Neither of two eligible older adults has a usable whole-blood count."
+    ],
+    [
+      "4",
+      "Which visits can you pair?",
+      "paired_changes",
+      "A, B, C and F change by +30, +20, +15 and −10 arbitrary units. Their mean change is +13.75. Only A, B and F also have RNA results. B’s measured log₂ change of zero means no change."
+    ],
+    [
+      "5",
+      "What remains before recall?",
+      "decay",
+      "On day 40, 20 original units remain. The new contribution raises the signal to 80. On day 60, 10 original and 30 new units give 40 in total."
+    ],
+    [
+      "6",
+      "Two ways to describe a risk difference",
+      "risk",
+      "Control risk is 40/1,000, or 4%. Vaccine risk is 10/1,000, or 1%. The absolute reduction is 3 percentage points and the relative reduction is 3/4, or 75%."
+    ],
+    [
+      "hca",
+      "Human Cell Atlas public counts",
+      "compare_hca",
+      "The recorded archive summary has 12 donors and 100 specimens across all sites. Compare each organ separately. This check uses public totals and is separate from the simulated exercises."
+    ]
+  ]
+}

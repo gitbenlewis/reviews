@@ -1,6 +1,6 @@
 # Autoimmune Disease Atlas · Worked investigations
 
-The examples use published aggregate measurements, study designs and a pooled two-dimensional cell map. They teach interpretation and arithmetic. No internet connection, account, participant records or extra packages are required.
+The examples use published aggregate measurements, study designs and a pooled two-dimensional cell map. They teach interpretation and arithmetic. The original Python and R paths run offline without extra packages. The two Rust paths require a one-time build.
 
 1. Extract the entire examples archive into one directory. Preserve the `inputs/` directory. Use Python 3.10 or later, or base R. Run commands from the extracted directory.
 2. For the lupus trials, run `python3 -B E06.py` or `Rscript --vanilla E06.R`. Both read `inputs/tulip.csv` and print the same lines as `E06.txt`. “pp” means percentage points.
@@ -18,3 +18,35 @@ The examples use published aggregate measurements, study designs and a pooled tw
 | E08 | How did each study measure response? | Inspect disease-specific definitions, follow-up and the lack of concurrent controls. Never add participants across potentially overlapping reports. |
 
 Source keys in the CSV inputs resolve through the accompanying `sources.csv` in the archive or through `../data/sources.json` in the repository. The source notes and data dictionary travel with the archive. Preserve the original units and citations when reusing a result.
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- E01
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py E01
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_autoimmune bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. Compare the results with the matching E01–E08 text file.

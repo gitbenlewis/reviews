@@ -90,13 +90,19 @@ The [intervention profiles](output/data/drugs.csv) describe mechanisms and study
 6. **Privacy and catalog.** The source files and outputs were checked for machine-specific user paths, private planning material and the MSK study’s sample and patient identifiers. The check included the extracted PDF text and ZIP entries. No such identifiers were found. The catalog tests and browser checks covered the nine review entries, including the PDAC Atlas. The tests also checked that unpublished chapters stay out of the catalog.
 7. **Boundaries.** These checks cover the release files. They do not establish service availability. Physical phones, physical printing, screen reader behavior and other operating systems were outside their scope. The PDF has bookmarks and searchable text but lacks accessibility tags. Use the HTML reader for semantic headings, keyboard controls and textual descriptions.
 
+## Standalone Rust and Python + Rust
+
+All five exercises matched the Python and R results. In the G12D comparison the two definitions share 883 tumors. Six of 889 calls lack the label and nine of 892 labels lack a qualifying call.
+
+From the repository root, `python3 -B tests/example_coverage.py PDAC-Atlas` checks the extracted [examples](output/data/PDAC-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs PDAC-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## File digests
 
 These SHA-256 values identify the four local files checked together. They apply to this edition, including the installed fonts used for the PDF.
 
 | File | SHA-256 |
 | --- | --- |
-| [Reader](index.html) | `bd2150eb2f240e1e0435f0e93b8b19f64358657170f6ee02fec145783663489a` |
-| [Printable guide](output/pdf/PDAC-reference-guide.pdf) | `7d3b4bb6cf6bdb9df04fa18f18e151688059959750a3f7b7d1f08faead0622dd` |
+| [Reader](index.html) | `423e6381b9ac28ecd500a367e4e679015d5578aa3a9cc94eb9929cb77379a13c` |
+| [Printable guide](output/pdf/PDAC-reference-guide.pdf) | `f29a244fbe2c51734a20fbaf2611ba466d54d12c111fd0f4133e8afb2a1afe74` |
 | [Evidence tables](output/data/PDAC-evidence.zip) | `634d014ce31712c5b8609e7605a59dffaa87d1a126b43af66bbe23ae9eae1d61` |
-| [Exercises](output/data/PDAC-examples.zip) | `8ad1e8712036bc6d7f330d9930fa8f6e1057266cd3a7d91dfdb3be9157ede73c` |
+| [Exercises](output/data/PDAC-examples.zip) | `36c1112703f6170be6e1306d054bb65b76f81fcae38966c376fbd648b9c65a39` |

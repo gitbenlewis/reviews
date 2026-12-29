@@ -45,24 +45,27 @@
 <tr><td>Visit selection</td><td>Days 28 and 30 tie for day 29. Day 28 wins. AVAL = 0.80.</td><td>Choose the closest day within ±3, then earlier day, then sequence. Set analysis flag ANL01FL = Y.</td></tr>
 <tr><td>Result</td><td>Change CHG = 0.80 − 1.32 = −0.52. Percent change PCHG = −39.39%.</td><td>Use 100 × CHG / BASE. Leave PCHG missing when BASE is zero or missing.</td></tr>
 </table>
-<aside><b>Two clocks</b> &nbsp; Randomized 1 Jan 2025. First dose 2 Jan. Relative to first dose, 1 Jan is day −1 and 2 Jan is day 1. Add 1 only to nonnegative date differences. An incomplete date such as 2025-01 cannot support an exact day without an explicit imputation rule.</aside>
-<h2>02 &nbsp; Reproduce the selected change with Python and pandas</h2>
+<aside><b>Two clocks</b> &nbsp; Randomization on 1 Jan is dose day −1. First dose on 2 Jan is day 1. Add 1 only to nonnegative differences. A partial date such as 2025-01 gives no exact day without imputation.</aside>
+<h2>02 &nbsp; Reproduce day-29 change in Python, Rust or Python + Rust</h2>
 <pre>import pandas as pd
 x = pd.read_csv(&quot;data/adam/ADLB.csv&quot;)
 q = x.query(&quot;PARAMCD == &#x27;NEUT&#x27; and AVISITN == 29 and ANL01FL == &#x27;Y&#x27; and SAFFL == &#x27;Y&#x27;&quot;)
 assert not q.duplicated([&quot;STUDYID&quot;, &quot;USUBJID&quot;]).any()
 assert (q.CHG - (q.AVAL - q.BASE)).abs().dropna().lt(1e-10).all()
-print(q.groupby(&quot;TRT01A&quot;).CHG.agg([&quot;count&quot;, &quot;mean&quot;]))</pre>
-<p><b>Read the code</b> &nbsp; STUDYID identifies the study. AVISITN is the analysis visit number. Mean change by actual treatment, in 10<sup>9</sup>/L. Control −0.0041 (54 measured), experimental +0.0478 (55 measured). In R, apply the same filter and use <b>tapply(q$CHG, q$TRT01A, mean, na.rm=TRUE)</b>.</p>
+print(q.groupby(&quot;TRT01A&quot;).CHG.agg([&quot;count&quot;, &quot;mean&quot;]))
+# Rust: cargo run --locked --manifest-path examples/rust/Cargo.toml -- day29
+# Python + Rust: python3 -B examples/python_rust.py day29</pre>
+<p><b>Check the mean</b> &nbsp; Actual control −0.0041 (54 measured), experimental +0.0478 (55 measured), in 10<sup>9</sup>/L. Run the commands from the extracted folder after setup in examples/README.md. In R, use the same filter and <b>tapply(q$CHG, q$TRT01A, mean, na.rm=TRUE)</b>.</p>
 <h2>03 &nbsp; Trace a baseline biomarker into survival analysis</h2>
-<p><b>Assay → GF → ADSL → ADTTE.</b> Each Genomics Findings (GF) row here holds one test result for a specimen and target. Specimen BM-001 has an FLT3 internal tandem duplication (ITD) detected before randomization. GF records the gene symbol (GFSYM = FLT3) and standardized text result (GFSTRESC = POSITIVE). ADSL.FLT3 defines the survival subgroup.</p>
-<p><b>Check the denominator.</b> Of 120 participants, 39 were positive, 77 negative and 4 unknown. Keep failed assays separate. Verify specimen identity, collection date, assay scope and pipeline version. Different subgroup p-values alone do not establish an interaction.</p>
-<p><b>Subgroup check</b> &nbsp; Join ADTTE to ADSL by study and participant. Filter for overall survival and positive tests. The 39 participants split into 23 experimental and 16 control by assignment.</p>
+<p><b>Assay → GF → ADSL → ADTTE.</b> A Genomics Findings (GF) row pairs one test with one specimen. In BM-001, GFSYM = FLT3 and GFSTRESC = POSITIVE record an internal tandem duplication detected before randomization. ADSL.FLT3 defines the survival subgroup.</p>
+<p><b>Check the denominator.</b> Of 120 people, 39 were positive, 77 negative and 4 unknown. Keep assay failures separate. Check specimen, date, assay scope and pipeline version. Different subgroup p-values cannot establish an interaction.</p>
+<p><b>Subgroup check</b> &nbsp; Join ADTTE to ADSL by study and person. For overall survival, 23 positive participants were assigned experimental treatment and 16 control.</p>
 <footer>
 <a href="https://www.cdisc.org/standards/foundational/genomics">CDISC genomics</a>
 <a href="https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4">SDTMIG 3.4</a>
 <a href="https://www.cdisc.org/standards/foundational/adam">ADaM guides</a>
 <a href="https://pandas.pydata.org/docs/reference/api/pandas.merge.html">pandas joins</a>
+<a href="https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#code/day29">Day 29 code</a>
 <a href="../output/pdf/CDISC_Cheat_Sheet.pdf#page=4">Column index and complete records</a>
 <p>Fictional data only. No real patient records. Simulated estimates cannot establish treatment effects.     •     22 Dec 2026</p></footer></article>
 <article><small>CDISC FIELD GUIDE &nbsp; / &nbsp; 3 OF 3 &nbsp; / &nbsp; CLINICAL INTERPRETATION</small><h1>Survival, safety and interview checks</h1>

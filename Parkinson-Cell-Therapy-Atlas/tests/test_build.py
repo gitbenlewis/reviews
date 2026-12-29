@@ -15,7 +15,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from build import DOWNLOADS, TABLES, load_data
+from build import DOWNLOADS, TABLES, load_data, atlas_examples
 
 
 class Delivery(unittest.TestCase):
@@ -92,7 +92,7 @@ class Delivery(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with zipfile.ZipFile(ROOT / "output" / DOWNLOADS[2][0]) as z:
                 allowed = {"README.md","exercises.py","exercises.R","expected.txt","outcomes.csv",
-                           "studies.csv","exercises.csv","decisions.csv","sources.csv"}
+                           "studies.csv","exercises.csv","decisions.csv","sources.csv", *atlas_examples.NATIVE}
                 self.assertEqual(set(z.namelist()), allowed)
                 for key in allowed:
                     self.assertEqual(z.read(key), (ROOT / "examples" / key).read_bytes())
@@ -111,6 +111,8 @@ class Delivery(unittest.TestCase):
     def test_clean_build_and_check_mode(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
+            for module in ("atlas_examples.py", "atlas_examples.js"):
+                shutil.copyfile(ROOT.parent / "scripts" / module, folder / module)
             for name in ("build.py", "build_guide.py", "illustration.py"):
                 shutil.copy(ROOT / name, folder)
             for name in ("src", "data", "examples"):

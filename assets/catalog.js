@@ -30,7 +30,7 @@ function tokens(text) {
 }
 
 function matches(words, text) {
-  const terms = normalize(text).split(' ');
+  const terms = normalize(text.replace(/python\s*\+\s*rust/gi, 'PyO3')).split(' ');
   return terms.every(term => words.some(word =>
     term.length === 1 || term === 'ras' ? word === term : word.startsWith(term)));
 }
@@ -42,11 +42,11 @@ for (const card of cards) {
   const terms = [card.querySelector('h2').textContent, card.querySelector('p').textContent,
     card.querySelector('.kind').textContent, card.dataset.terms, card.dataset.format,
     ...topics.map(btn => btn.textContent)];
-  const examples = card.querySelector('[data-kind="examples"]');
-  if (examples && !examples.dataset.languages) terms.push('code examples Python R');
   const words = tokens(terms.join(' '));
-  indexes.set(card.querySelector('h2 a').getAttribute('href'), words);
-  directory.set(card, examples?.dataset.languages ? [...words, ...tokens('code examples ' + examples.dataset.languages)] : words);
+  const examples = card.querySelector('[data-languages]');
+  const subjects = examples ? words.filter(w => !['r', 'python', 'rust', 'pyo3'].includes(w)) : words;
+  indexes.set(card.querySelector('h2 a').getAttribute('href'), subjects);
+  directory.set(card, examples ? [...words, ...tokens('code examples ' + examples.dataset.languages)] : words);
 }
 const files = new Map();
 for (const row of releases) {
@@ -140,7 +140,7 @@ $('#clear-files').onclick = $('#no-files button').onclick = () => {
 
 function suggest() {
   const term = normalize(query.value);
-  const examples = ['KRAS', 'ATAC-seq', 'Immunology', 'Epilepsy', 'LUMEN-301', 'TP53', 'KIT', 'RNA-seq',
+  const examples = ['KRAS', 'ATAC-seq', 'Rust', 'Python + Rust', 'PyO3', 'Immunology', 'Epilepsy', 'LUMEN-301', 'TP53', 'KIT', 'RNA-seq',
     'Parkinson’s', 'CellOracle', 'ctDNA', 'CDISC', 'AML', 'Hematology', 'PD-L1', 'MDS'];
   const candidates = examples.filter(name =>
     normalize(name).startsWith(term) && normalize(name) !== term &&

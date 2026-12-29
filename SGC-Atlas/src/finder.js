@@ -34,7 +34,7 @@ function findRecords(query){
   D.sites.forEach(r=>add('glands/'+r.id,r.name,'Anatomy',r.location,r.anatomy));
   D.chapters.forEach(r=>add('chapter/'+r.id,r.title,r.id+' · '+moduleTitle(r),r.id,r.lead+' '+r.body+' '+r.detail));
   D.cases.forEach(r=>add('cases/'+r.id,r.name,'Case · '+r.origin,'',r.lead));
-  D.exercises.forEach(r=>add('labs/'+r.id,r.title,'Lab · '+r.origin,r.id,r.prompt));
+  D.exercises.forEach(r=>add('labs/'+r.id,r.title,'Lab · '+r.origin,r.id,r.prompt+' Python R Rust PyO3 Cargo Python + Rust'));
   D.terms.forEach(r=>add('glossary/'+r.id,r.term,'Glossary · '+r.meaning));
   D.assays.forEach(r=>add('assays/'+r.id,r.name,'Assay',r.id,r.observation+' '+r.limit));
   D.actions.forEach(r=>add('actions',r.drug,r.date+' · US decision',r.target,r.population));
@@ -81,7 +81,7 @@ function downloads(){
     `<div class="cards bundles">${[
       ['SGC-reference-guide.pdf','Reference guide','Chapters, case conclusions, worked exercises and linked references.'],
       ['SGC-evidence.zip','Evidence tables','CSV exports, field definitions and sources. Published aggregates and simulations are labeled separately.'],
-      ['SGC-examples.zip','Reproducible exercises','Python and R scripts, inputs and expected results. Extract the folder before running a script.']
+      ['SGC-examples.zip','Reproducible exercises','Python, R, Rust and Python + Rust. Extract the archive for inputs, expected results and setup.']
     ].map(([name,title,desc])=>`<article class="card"><div class="tag">${name.split('.').at(-1)} · ${num(Math.ceil(atob(D.files[name]).length/1024))} KiB</div>
       <h3>${title}</h3><p>${desc}</p>${fileLink(name,'Download '+name.split('.').at(-1).toUpperCase())}</article>`).join('')}</div>
       <section class="block">${section('Data','Individual tables','labs','Open the labs')}

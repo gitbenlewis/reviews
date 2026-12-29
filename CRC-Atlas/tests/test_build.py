@@ -140,7 +140,7 @@ class Distributions(unittest.TestCase):
             for name in csvs:
                 self.assertEqual(z.read(name), files[name].read_bytes(), name)
         with zipfile.ZipFile(files[build.EXAMPLES]) as z:
-            scripts = ["examples/" + name for name in ("README.md", "crc_lab.py", "crc_lab.R")]
+            scripts = ["examples/" + name for name in ("README.md", "crc_lab.py", "crc_lab.R", *build.atlas_examples.NATIVE)]
             self.assertCountEqual(z.namelist(), scripts + ["output/data/" + k + ".csv" for k in build.EXAMPLE_TABLES])
             for name in z.namelist():
                 self.assertEqual(z.read(name), (build.ROOT / name).read_bytes(), name)

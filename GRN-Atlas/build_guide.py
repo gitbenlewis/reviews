@@ -377,7 +377,7 @@ class Book:
                 if j % 2 == 1:
                     self.divider()
             if i+2 >= len(self.d["walkthrough"]):
-                self.note("Where to run this", "These excerpts refer to variables in celloracle_walkthrough.py in the examples ZIP. That file verifies three public inputs before fitting. It uses CellOracle 0.20.0 in a separate Python 3.10 environment. The reader itself never runs Python.")
+                self.note("Where to run this", "In the examples ZIP, celloracle_walkthrough.py checks three inputs and fits with CellOracle 0.20.0 in Python 3.10. Use O1–O9 in Rust or Python + Rust to check the exported results without fitting.")
                 self.heading("Before reusing the example")
                 self.para("The Morris lab publishes specific terms for noncommercial academic use. Confirm the intended use with the rights holder if needed. The example archive contains original scripts and summary data. Obtain third-party software and databases separately.")
                 self.refs([21, 22, 23, 27, 28, 83], ("Read the lessons", "lessonO01"))
@@ -629,7 +629,7 @@ class Book:
             self.divider()
             self.heading("How to audit a result")
         self.para("To trace an observation, match the source number to its paper or deposit. The evidence tables use the same IDs. The input manifest identifies the files actually examined, including archived members and checksums.")
-        self.note("Check the calculation", "Open the examples archive, extract it and run answers.py or answers.R. Inspect the output against expected.txt. E11 uses the released network. E12 recalculates the independent projection scores. Fitting the original model is a separate Python workflow.")
+        self.note("Check the calculation", "See the examples README for Python, R, Rust or Python + Rust. Compare output with expected.txt. E11 uses the released network. E12 recalculates the independent projection scores. Fitting the original model is a separate Python workflow.")
         self.para("The BEAR-GRN summaries adapt data credited to Karamveer K and colleagues, Zenodo 20704929, CC BY 4.0. They change the candidate universe, deduplicate links and recompute reference agreement. Other data and software keep their own terms.", 10.5, FONT, MUTED)
         self.refs([23, 24, 25, 26, 27], ("Return to contents", "contents"))
 

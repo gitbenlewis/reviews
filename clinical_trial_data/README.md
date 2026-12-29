@@ -1,6 +1,6 @@
 # Clinical Trial Data Fundamentals
 
-Follow one fictional acute myeloid leukemia study from source records to analysis. The interactive CDISC masterclass covers SDTM, ADaM, safety and survival analysis, with Python examples and shorter R companions.
+Follow one fictional acute myeloid leukemia study from source records to analysis. The interactive CDISC masterclass covers SDTM, ADaM, safety and survival analysis, with Python, R, Rust and Python + Rust examples. The first walkthrough also includes SAS.
 
 ## Start here
 
@@ -75,16 +75,17 @@ Join on `STUDYID` and `USUBJID`. Check the expected number of records before a j
 12. Use the bookmark and note controls in the toolbar. **Overview** shows recent work, progress, cards due and attempted topics below 80%. Quiz accuracy is over checked questions. Completion is shown separately.
 13. To move progress between the offline file and the website, use **Overview → Export** in one and **Import** in the other. Export before renaming or moving the file. Browser storage for local files varies. With storage blocked, progress stays in memory until you close or reload the page. **Import** asks before replacing progress. Exported JSON includes personal notes. Keep it private and use fictional examples only.
 14. **Reset study** restores scenario settings and edited trial values. **Reset progress** separately clears learning history after confirmation. The original CSVs stay unchanged. Use a filtered CSV download to keep a scenario. Use [Quick sheets](https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#sheets) to print a topic or all ten.
-15. Source links open publisher websites only when selected. The course sends no analytics. Its data and calculations run locally. The practice code is displayed in the browser and runs separately in Python, R or SAS.
+15. Source links open publisher websites only when selected. The course sends no analytics. Its data and calculations run locally. The practice code is displayed in the browser and runs separately on your computer. Choose Python, R, Rust or Python + Rust to see a command, expected result and source code. The SAS tab remains available for the first walkthrough.
 
 ## Reproduce results outside the browser
 
-16. Extract the [practice ZIP](data/CDISC_Practice_Files.zip) or work inside `clinical_trial_data/`. Keep `data/` and `examples/` together. The ZIP includes 11 [synthetic source transfers](data/raw/), 13 [SDTM excerpts](data/sdtm/), 8 [analysis datasets](data/adam/), 15 paired lesson scripts, 10 paired programming solutions and the worked scripts. Run commands from the folder containing `data/`.
+16. Extract the [practice ZIP](data/CDISC_Practice_Files.zip) or work inside `clinical_trial_data/`. Keep `data/` and `examples/` together. The ZIP includes 11 [synthetic source transfers](data/raw/), 13 [SDTM excerpts](data/sdtm/), 8 [analysis datasets](data/adam/), 15 lessons, 10 programming solutions, both walkthroughs and the full Rust project. Run commands from the folder containing `data/`.
 17. Start with Python 3.10+ and pandas. [worked.py](examples/worked.py) reconstructs selected records and compares them with the app exports. [analysis.py](examples/analysis.py) analyzes all eight datasets, including a biomarker subgroup, and finishes with a separate solid-tumor example.
 
 ```sh
 python examples/worked.py
 python examples/analysis.py
+# These generated lesson and exercise scripts are in the extracted ZIP.
 python examples/lessons/lesson_10.py
 python examples/exercises/exercise_01.py
 ```
@@ -98,6 +99,18 @@ Rscript --vanilla examples/analysis.R
 
 19. Read source dates at their original precision. SDTM dates are ISO strings. Numeric analysis dates are days since 1960-01-01. The interface displays calendar dates and CSV exports preserve the numbers. Empty fields are missing. Read identifiers as strings to preserve leading zeros. In time-to-event rows, `AVAL = ADT − STARTDT + 1`. `CNSR = 0` means event and `1` means censored for these binary examples.
 
+### Run the same examples in Rust and Python + Rust
+
+Read the [setup instructions](examples/README.md) before the first run. Standalone Rust needs current stable Rust and Cargo. The [Python adapter](examples/python_rust.py) uses the compiled [PyO3 extension](examples/rust/bindings/src/lib.rs) and the standard library. The original Python, R and SAS files remain independent. The first Rust build may need network access.
+
+```sh
+cargo run --locked --manifest-path examples/rust/Cargo.toml -- lesson_10
+# After installing the extension in a virtual environment
+python3 -B examples/python_rust.py lesson_10
+```
+
+Use `lesson_01` through `lesson_15`, `exercise_01` through `exercise_10`, `worked` or `analysis`. Omit the ID for all results. Two supporting commands reproduce the [day-29 example on guide page 2](CDISC_Interactive_Masterclass.html#code/day29) and [programming operations](CDISC_Interactive_Masterclass.html#code/operations). For a hand check, run `operations` and find control day 118. One death and one censor share the 55-person risk set. Multiply the previous survival estimate by 54/55, then remove both people. This leaves 53 people at risk.
+
 ## Rebuild and review
 
 20. The shipped HTML requires only a browser. Run build and test commands from `clinical_trial_data/`. To rebuild it from [source](src/), run `python -B build.py` with Python 3.10+ and a recent Node.js on PATH. This rewrites the CSVs, ZIP, generated references, learning plan and HTML from the source materials. `python -B build.py --data-only` rewrites just the CSVs. The [build script](build.py) embeds the existing PDF. The PDF and interactive view use [the same labels](src/columns.txt) and [record selection](src/columns.py). If either changes, rebuild the CSVs first, run `python -B src/cheatsheet.py` with ReportLab and the named macOS fonts, then run `python -B build.py` to embed the refreshed PDF. [The PDF test](tests/guide_pdf.py) compares the printed fields with the HTML and requires pypdf.
@@ -107,7 +120,7 @@ Rscript --vanilla examples/analysis.R
 
 22. Existing schema 1 exports and browser storage work directly. The original progress keys now identify the same items even when their order changes. Keep each module ID and item ID with its content. Never reuse a retired ID.
 23. In [quizzes.json](src/quizzes.json), give each new question a unique `exam-<module>-<number>` ID. Keep answer options in the same order for existing questions because an answer records the selected option numbers. If the answer choices change meaning, give the replacement question a new ID.
-24. In [interview.json](src/interview.json), keep the final object's positive numeric `id` with its question. It identifies both the interview URL and the corresponding flashcard. Give each new programming exercise a unique positive `exercise` number for both downloadable scripts. Keep the two code fields null for other questions.
+24. In [interview.json](src/interview.json), keep the final object's positive numeric `id` with its question. It identifies both the interview URL and the corresponding flashcard. Give each new programming exercise a unique positive `exercise` number for both downloadable scripts. Keep the two code fields null for other questions. The [Rust task list](examples/rust/src/lib.rs), matching [Python calls](examples/python_rust.py) and [worked checks](src/companions.json) use the same permanent IDs.
 25. In [term_ids.json](src/term_ids.json), assign each new glossary term, domain or variable a unique `term-<number>` key. When correcting the spelling of a term, update its label in the registry and keep its ID.
 26. Rebuild, then run `python -B tests/delivery.py` and `node tests/browser.cjs progress`. The browser test uses Playwright, Chrome and Python. It reorders the lesson, question and glossary sources in a temporary build and checks a [synthetic progress export from the original course](tests/progress-v1.json).
 

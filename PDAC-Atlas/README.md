@@ -1,6 +1,6 @@
 # Pancreatic Ductal Adenocarcinoma Atlas
 
-[Open the interactive review](https://gitbenlewis.github.io/reviews/PDAC-Atlas/) · [Read the 60-page guide](https://gitbenlewis.github.io/reviews/PDAC-Atlas/output/pdf/PDAC-reference-guide.pdf) · [Get 28 evidence tables](https://gitbenlewis.github.io/reviews/PDAC-Atlas/output/data/PDAC-evidence.zip) · [Try the Python and R exercises](https://gitbenlewis.github.io/reviews/PDAC-Atlas/output/data/PDAC-examples.zip)
+[Open the interactive review](https://gitbenlewis.github.io/reviews/PDAC-Atlas/) · [Read the 60-page guide](https://gitbenlewis.github.io/reviews/PDAC-Atlas/output/pdf/PDAC-reference-guide.pdf) · [Get 28 evidence tables](https://gitbenlewis.github.io/reviews/PDAC-Atlas/output/data/PDAC-evidence.zip) · [Try the Python, R, Rust and Python + Rust exercises](https://gitbenlewis.github.io/reviews/PDAC-Atlas/output/data/PDAC-examples.zip)
 
 **Evidence through 22 December 2026**
 
@@ -58,3 +58,7 @@ node PDAC-Atlas/tests/smoke.cjs
 ```
 
 The build check uses local files and reports missing or changed outputs without rewriting them. To regenerate this atlas after an edit, run `python3 -B PDAC-Atlas/build.py`. The optional network command `python3 -B PDAC-Atlas/collect_cohorts.py --check` reads the pinned public study in memory and compares its summaries with the local data. It does not update the snapshot.
+
+## Compare implementations
+
+Open [the exercise](index.html#downloads/e-exercise-compare) and compare the result with the original scripts. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

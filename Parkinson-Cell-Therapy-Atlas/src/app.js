@@ -3,7 +3,7 @@ const search = $('#search'), reference = $('#reference');
 const searchItems = [];
 function addResults(rows,kind,url,title) {
   for (const row of rows) {
-    searchItems.push({kind,url:url(row),title:title(row),text:normalize(Object.values(row).flat(2).join(' '))});
+    searchItems.push({kind,url:url(row),title:title(row),text:normalize(Object.values(row).flat(2).join(' ')+(kind==='Exercise'?' Python R Rust PyO3 Cargo Python + Rust':''))});
   }
 }
 function normalize(text) {

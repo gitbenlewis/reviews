@@ -1,0 +1,17 @@
+{
+  "key": "ras",
+  "python": "ras_lab.py",
+  "r": "ras_lab.R",
+  "nested": true,
+  "units": [
+    ["r-ex-variants", "Read a coding position", "annotate", "Two calls at coding position 182 give p.(Gln61Arg) in different transcripts."],
+    ["r-ex-mixtures", "Test a copy-state assumption", "mixture", "With 24/100 alternate reads, 60% purity and one mutant copy among three, the carrier estimate is 1.04 and needs review."],
+    ["r-ex-clones", "Bound the overlap", "overlap", "Carrier fractions of 0.70 and 0.60 imply an overlap between 0.30 and 0.60 of the sample."],
+    ["r-ex-dependencies", "Compare within lineages", "dependencies", "The pooled hotspot minus reference difference is −0.35 gene-effect units. Each lineage separately gives +0.20."],
+    ["r-ex-screen", "Center each guide", "screen", "Guide k1 halves while controls double, giving an adjusted log₂ ratio of −2."],
+    ["r-ex-rna", "Scale paired RNA counts", "rna", "For pair A, DUSP6 stays at 160 reads as the library doubles, giving a log₂ ratio of −1."],
+    ["r-ex-phospho", "Scale against protein", "phospho", "At 24 hours the ratio 20/50 equals its baseline 40/100, so the relative signal is 1."],
+    ["r-ex-cells", "Weight donors equally", "donor_rates", "The donor mean is (12,000 + 2,000)/2 = 7,000 counts per million. Pooling epithelial cells gives 9,500."],
+    ["r-ex-plasma", "Sample without a detection", "plasma", "At a baseline fraction of 10/1,000, the chance of seeing zero in 100 draws is 0.99¹⁰⁰ ≈ 36.6%."]
+  ]
+}

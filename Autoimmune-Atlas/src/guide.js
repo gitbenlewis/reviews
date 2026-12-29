@@ -84,9 +84,9 @@ function makeBook(){
       add('CASTLE · several diseases in one trial',cellStudy('castle'));
     }
   }
-  for(const x of D.exercises)page('exercise/'+x.id,`Exercise ${pad(x.id)} · Python and R`,x.title,
+  for(const x of D.exercises)page('exercise/'+x.id,`Exercise ${pad(x.id)} · Python, R, Rust and Python + Rust`,x.title,
     `<p class="lead">${x.prompt}</p>${intro('Approach',x.analysis+' '+cite(x.refs))}<h2>Expected output</h2><pre>${escapeHTML(x.expected)}</pre>${intro('Interpretation',x.result)}
-    <div class="callout">Extract the <a href="https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/output/data/Autoimmune-examples.zip">examples archive</a> and run either program in the extracted directory.<pre>python3 -B E${pad(x.id)}.py\nRscript --vanilla E${pad(x.id)}.R</pre></div>`);
+    <div class="callout">Extract the <a href="https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/output/data/Autoimmune-examples.zip">examples archive</a> and choose a command. See the README for setup.<pre>python3 -B E${pad(x.id)}.py\nRscript --vanilla E${pad(x.id)}.R\ncargo run --locked --manifest-path rust/Cargo.toml -- E${pad(x.id)}\npython3 -B python_rust.py E${pad(x.id)}</pre></div>`);
   catalogue('boundaries','Disease directory','Where the boundaries matter',D.boundaries,4,t=>`<h2>${t.name}</h2><p>${t.note} ${cite(t.refs)}</p>`);
   page('portfolio','Disease directory','What the index covers',`<p class="lead">NIH describes 144 conditions across 15 research groups. Its three-page June 2025 table contains ${D.portfolio.terms.length} displayed entries after line wrapping is removed. Some terms overlap. These are research categories, not a count of confirmed diseases. ${cite(['scope','portfolio','nase'])}</p>
    ${intro('How to use the list','The next pages retain the source wording. Links identify related profiles, which can be more specific than the group label. Each entry has a scope note or a direct link to a full profile. Some terms describe a symptom, a disease family or a coexisting condition. Inclusion alone cannot establish an autoimmune cause.')}
@@ -104,7 +104,7 @@ function makeBook(){
   const toc=['method','course','profiles','investigations','exercise/1','boundaries','portfolio','glossary','sources'];
   sheets[1].body='<p class="lead">Start with the lessons or jump directly to a disease, data exercise or study.</p>'+toc.map(k=>{
     const i=sheets.findIndex(p=>p.id===k);
-    return `<a href="#${k}" class="toc"><span>${k==='exercise/1'?'Python and R exercises':k==='portfolio'?'Research portfolio index':sheets[i].title}</span><b>${i+1}</b></a>`;
+    return `<a href="#${k}" class="toc"><span>${k==='exercise/1'?'Worked exercises':k==='portfolio'?'Research portfolio index':sheets[i].title}</span><b>${i+1}</b></a>`;
   }).join('')+'<div class="callout">Quick comparisons · '+['antibody','kidney','tulip','tn10'].map((k,i)=>jump('case/'+k,['Antibody action','Kidney staining','Lupus trials','Type 1 diabetes'][i])).join(' · ')+'</div>';
   document.body.innerHTML=sheets.map(({id,section,title,body},i)=>`<section class="sheet" id="${id}">
     <div class="running"><strong>Autoimmune Atlas</strong><span>${section}</span></div>

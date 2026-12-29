@@ -15,6 +15,10 @@ from urllib.parse import urlsplit
 
 from PIL import Image
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 REVIEW = date(2026, 12, 22)
 DATASETS = {
@@ -481,7 +485,10 @@ def evidence_files(root, data):
     tables = {name + ".csv": evidence_csv(name, data) for name in TABLES}
     files = {"output/data/" + name: content for name, content in tables.items()}
     files["output/data/" + EVIDENCE] = archive(tables.items())
-    files["output/data/" + LABS] = archive((name, local_input(root, name).read_bytes()) for name in LAB_FILES)
+    files["output/data/" + LABS] = archive(
+        (name, local_input(root, name).read_bytes())
+        for name in (*LAB_FILES, *("examples/" + n for n in atlas_examples.NATIVE))
+    )
     return files
 
 
@@ -490,7 +497,7 @@ def downloads(root, data, guide):
     files["output/pdf/" + GUIDE] = guide
     labels = {k + ".csv": (v[0], "text/csv;charset=utf-8") for k, v in TABLES.items()}
     labels[EVIDENCE] = ("All evidence tables", "application/zip")
-    labels[LABS] = ("Synthetic exercises in Python and R", "application/zip")
+    labels[LABS] = ("Synthetic exercises in Python, R, Rust and Python + Rust", "application/zip")
     labels[GUIDE] = ("Printable reference guide", "application/pdf")
     data["downloads"] = []
     for path, payload in files.items():
@@ -597,7 +604,7 @@ def outputs(root):
     embed_structures(root, data)
     files = downloads(root, data, build_guide(data))
     files["REFERENCES.md"] = references(data["sources"])
-    files["index.html"] = standalone(root, data)
+    files["index.html"] = atlas_examples.embed(standalone(root, data), root)
     return files
 
 

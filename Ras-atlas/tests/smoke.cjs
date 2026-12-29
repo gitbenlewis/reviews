@@ -383,7 +383,7 @@ async function checkLandscape(page) {
   await fits(page);
   for (const lab of research.exercises) {
     await route(page, 'exercises/' + lab.id, '#view table');
-    await page.locator('#view summary').press('Enter');
+    await page.getByText('Reveal the worked answer',{exact:true}).press('Enter');
     await contains(page, lab.question, lab.answer, lab.limitation);
     const csv = fs.readFileSync(path.join(root, lab.file), 'utf8').trimEnd().split(/\r?\n/);
     const rows = await page.locator('#view table tr').evaluateAll(trs =>

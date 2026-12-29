@@ -46,7 +46,7 @@ function toolsPage(){
  <div class="caseend">${notice('Reading the methods','The atlas ran Scanpy, scVelo, CellRank, Palantir, Slingshot and tradeSeq. The other entries are reading routes. The local transport, clone and circular prediction examples are separate calculations.')}</div>`;
 }
 function labs(){
- return page('Practice','Sixteen exercises','Try each question before revealing the answer. The calculations are also available in the Python and R download.')+`<div class="split balanced">${[0,8].map(start=>`<div class="rail">${D.labs.slice(start,start+8).map(l=>rail(l.id,l.title,'lab/'+l.id,caseBy(l.example).tag)).join('')}</div>`).join('')}</div><div class="caseend">${notice('Final challenge','Evaluate the claim “This cell will become a Beta cell.” Name the observation, the chosen root, the evidence of local change, the endpoints and the probability under two assumptions. Then say what would count as an observed outcome.')}${link('Examine the evidence','case/fates')}</div>`;
+ return page('Practice','Sixteen exercises','Try each question before revealing the answer. The calculations are also available in the Python, R, Rust and Python + Rust download.')+`<div class="split balanced">${[0,8].map(start=>`<div class="rail">${D.labs.slice(start,start+8).map(l=>rail(l.id,l.title,'lab/'+l.id,caseBy(l.example).tag)).join('')}</div>`).join('')}</div><div class="caseend">${notice('Final challenge','Evaluate the claim “This cell will become a Beta cell.” Name the observation, the chosen root, the evidence of local change, the endpoints and the probability under two assumptions. Then say what would count as an observed outcome.')}${link('Examine the evidence','case/fates')}</div>`;
 }
 function lab(id){
  const item=D.labs.find(l=>l.id===id);if(!item)return labs();
@@ -58,7 +58,8 @@ function lab(id){
  ${revealed?`<div role="status">${notice(choice===item.correct?'Correct':'The answer is '+String.fromCharCode(65+item.correct),item.answer,choice!==item.correct)}</div>`:detail('Show a hint',item.hint)}
  <div class="row spread">${revealed?'<button class="link" data-act="reset">Try again</button>':'<button class="link" data-act="reveal">Reveal answer</button>'}${j<15?link('Next exercise','lab/'+D.labs[j+1].id,'go compact'):link('Back to practice','labs','go compact')}</div></section>
  <aside class="stack"><div class="box stack"><span class="tag">Explore the evidence</span><h3>${exercise.name}</h3>${link('Go to the investigation',example)}${refHTML(exercise.refs)}</div>
- ${rail(item.lesson,lessonBy(item.lesson).title,'lesson/'+item.lesson)}${link('Download exercises','downloads')}</aside></div>`;
+ ${rail(item.lesson,lessonBy(item.lesson).title,'lesson/'+item.lesson)}${link('Download exercises','downloads')}</aside></div>
+ ${detail('Check the related example',`<p>The companion program checks the exported study tables or opens a discussion prompt. A small illustration in the question can use different values.</p><example-code exercise="${item.id}"><button data-download="2" class="go compact">Download programs and inputs</button></example-code>`,revealed)}`;
 }
 const glossary=[
  ['Pseudotime','An inferred relative position along a path under a chosen orientation.'],
@@ -85,7 +86,7 @@ function sources(id){
  ${pool.map(s=>record(s)).join('')}</div>`;
 }
 function downloads(){
- const descriptions=['Read the seven paths, inspect results, check formulas and work through the answer key in a printable edition.','Explore the numeric tables, model summaries, data dictionary and linked source register. Raw study files remain with their providers.','Reproduce the arithmetic with short scripts and compact data in plain Python or base R. Includes the exercises and answer explanations.'];
+ const descriptions=['Read the seven paths, inspect results, check formulas and work through the answer key in a printable edition.','Explore the numeric tables, model summaries, data dictionary and linked source register. Raw study files remain with their providers.','Reproduce the arithmetic with short scripts and compact data in Python, R, Rust and Python + Rust. Includes the exercises and answer explanations.'];
  return page('Offline edition','Guide, data and exercises','All three downloads are embedded in this page. Save the reader once to use the maps, lessons and exercises without an internet connection.')+
  `<div class="qgrid">${D.downloads.map((d,i)=>`<article class="toolcard"><div class="tag">${i?'ZIP':'PDF'} · ${num(d.size/1024/1024,2)} MB</div><h3>${d.name}</h3><p class="small">${descriptions[i]}</p><div class="filenames">${d.file}</div><button class="go compact" data-download="${i}">Download ${i?'ZIP':'PDF'} ${ico('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4')}</button></article>`).join('')}</div>
  <div class="caseend stack"><h2>Reproduce the analysis</h2><p>The public chapter contains the input manifest, package versions, analysis scripts, checks and a validation report. The atlas itself runs in your browser. Only the original source links need a network connection.</p>

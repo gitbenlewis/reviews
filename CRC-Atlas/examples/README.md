@@ -94,3 +94,35 @@ Python finds the lower Clopper–Pearson limit by varying the binomial probabili
 ## Trace the evidence
 
 Split each input’s `refs` on the literal delimiter ` | ` and match each key to `id` in [sources.csv](../output/data/sources.csv). References for fictional examples explain their assumptions. The TCGA Research Network contributed the GDC data. The MSK summaries derive from cBioPortal and are offered under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) where applicable. Consult the [portal’s licensing clarification](https://groups.google.com/g/cbioportal/c/j6TJOsUmdS8) and the original studies for reuse conditions.
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- e-ex-screening
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py e-ex-screening
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_crc bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. Leave the adjacent data directory in its original location when extracting the archive.

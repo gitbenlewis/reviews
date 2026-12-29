@@ -1,0 +1,13 @@
+{
+  "key": "rcc",
+  "python": "rcc_lab.py",
+  "r": "rcc_lab.R",
+  "nested": true,
+  "units": [
+    ["e-eligibility", "Change assay eligibility", "eligibility", "Requiring both assays removes six tumors and one listed VHL event. The proportion rises from 255/463 to 254/457."],
+    ["e-units", "Regions, tumors and people", "sampling_units", "The 1,206 regions came from 106 tumors in 101 people, giving 11.3774 regions per tumor."],
+    ["e-branches", "Classify regional variation", "branches", "PBRM1 has one detection, one assessed absence and one failed test. A private event cannot be established."],
+    ["e-pairs", "Summarize paired measurements", "summarize_pairs", "Among 22 glycolysis genes, median Spearman correlations are 0.63 in tumors and 0.41 in adjacent kidney."],
+    ["e-endpoints", "Preserve response denominators", "endpoints", "Using measurable disease at baseline, 100 × (82/373 − 13/364) gives an 18.4 percentage point difference."]
+  ]
+}

@@ -25,6 +25,12 @@
 4. The [Human Cell Atlas summary check](data/studies/verify_hca.py) matched 12 donors and 100 banked specimens across the project, including six donors and six specimens from blood, ten and ten from lung, and twelve and twenty-one from lymph nodes. People contribute to multiple sites. These are archive counts before cell filtering.
 5. In the simulated blood example, 91/110 cells is 82.73%, whereas the two equally weighted donor fractions average 50%. The paired antibody change uses four people and is +13.75 arbitrary units. Adding the early RNA requirement leaves three people and gives +13.33. A different fictional trial gives a three-percentage-point reduction in risk and a 75% relative reduction. The simulations have no participant overlap with published data.
 
+## Standalone Rust and Python + Rust
+
+All six simulated exercises matched Python, R and the saved results. The separate Human Cell Atlas check compared donor and specimen counts across all sites, blood, lung and lymph nodes. Changed counts and incorrect project or catalog identifiers failed the offline check. An explicit online refresh also matched the recorded summaries for dcp60.
+
+From the repository root, `python3 -B tests/example_coverage.py Immune-System-Atlas` checks the extracted [examples](output/data/Immune-System-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Immune-System-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## Environment and limits
 
 The local run used Python 3.12.16, pypdf 6.21.4, base R 4.5.3, Node.js 24.24.0, Playwright 1.62.1 and Chrome 159.0.8154.113. All 13 tests in [atlas checks](tests/test_atlas.py) and [exercise checks](tests/test_examples.py) passed. The two optional network comparisons were run separately from the offline build.

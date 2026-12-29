@@ -1,6 +1,6 @@
 # Gastrointestinal Stromal Tumor Atlas
 
-[Open the interactive atlas](https://gitbenlewis.github.io/reviews/GIST-Atlas/) · [Print the 50-page guide](https://gitbenlewis.github.io/reviews/GIST-Atlas/output/pdf/GIST-reference-guide.pdf) · [Get 24 evidence tables](https://gitbenlewis.github.io/reviews/GIST-Atlas/output/data/GIST-evidence.zip) · [Download the Python and R examples](https://gitbenlewis.github.io/reviews/GIST-Atlas/output/data/GIST-examples.zip)
+[Open the interactive atlas](https://gitbenlewis.github.io/reviews/GIST-Atlas/) · [Print the 50-page guide](https://gitbenlewis.github.io/reviews/GIST-Atlas/output/pdf/GIST-reference-guide.pdf) · [Get 24 evidence tables](https://gitbenlewis.github.io/reviews/GIST-Atlas/output/data/GIST-evidence.zip) · [Download the Python, R, Rust and Python + Rust examples](https://gitbenlewis.github.io/reviews/GIST-Atlas/output/data/GIST-examples.zip)
 
 A pathology report describes a gastric mass that stains for KIT. Does the tumor carry a KIT mutation? Would a later biopsy give the same answer? Follow these questions from the [gut wall](https://gitbenlewis.github.io/reviews/GIST-Atlas/#sites/b-stomach) through [diagnostic tests](https://gitbenlewis.github.io/reviews/GIST-Atlas/#assays) to [two lesions that stop agreeing](https://gitbenlewis.github.io/reviews/GIST-Atlas/#cases/e-branches).
 
@@ -59,3 +59,7 @@ The normal build uses only local inputs and rewrites the generated atlas files. 
 
 1. Run `python3 -B GIST-Atlas/collect_cohorts.py --check-datahub` to reproduce the tissue counts from the exact Datahub revision. This check works independently of the cBioPortal server.
 2. Run `python3 -B GIST-Atlas/collect_cohorts.py --check` to compare the saved summary with current portal profiles, including import metadata and the portal’s discrete copy codes. A server timeout leaves this second check unresolved. Review any reported differences before changing the snapshot.
+
+## Compare implementations
+
+Open [the exercise](index.html#labs/exercises) and compare the result with the original scripts. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

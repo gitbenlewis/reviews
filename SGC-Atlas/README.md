@@ -31,7 +31,7 @@ The second route starts with two fictional tumors carrying *HRAS* p.Q61R. [Compa
 | File | Contents |
 | --- | --- |
 | [Evidence ZIP](output/data/SGC-evidence.zip) | 21 CSV tables, [field definitions](data/dictionary.md) and the [numbered bibliography](REFERENCES.md) |
-| [Examples ZIP](output/data/SGC-examples.zip) | Ten pairs of Python and R scripts, local inputs, explanations, expected outputs and [instructions](examples/README.md) |
+| [Examples ZIP](output/data/SGC-examples.zip) | Ten exercises in Python, R, Rust and Python + Rust, local inputs, explanations, expected outputs and [instructions](examples/README.md) |
 | [Validation report](VALIDATION_REPORT.md) | Source review, calculation checks, offline and browser testing, and limitations |
 
 ## Scope and evidence
@@ -58,3 +58,7 @@ node tests/smoke.cjs
 python3 -B scripts/build_catalog.py --check
 python3 -B tests/catalog.py
 ```
+
+## Compare implementations
+
+[Open the first lab](index.html#labs/X01) to compare the same study definition across languages. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

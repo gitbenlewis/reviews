@@ -152,8 +152,9 @@ class Review(unittest.TestCase):
         path = self.root / "output.zip"
         path.write_bytes(files["output/data/RAS-examples.zip"])
         with zipfile.ZipFile(path) as archive:
-            self.assertEqual(archive.namelist(), EXAMPLES)
-            for name in EXAMPLES:
+            expected = EXAMPLES + ["examples/" + n for n in build.atlas_examples.NATIVE]
+            self.assertEqual(archive.namelist(), expected)
+            for name in expected:
                 self.assertEqual(archive.read(name), (self.root / name).read_bytes())
             extracted = self.root / "RAS examples"
             archive.extractall(extracted)
@@ -207,6 +208,8 @@ class Review(unittest.TestCase):
     def test_delivery(self):
         for name in ("build.py", "build_guide.py"):
             shutil.copyfile(ROOT / name, self.root / name)
+        for module in ("atlas_examples.py", "atlas_examples.js"):
+            shutil.copyfile(ROOT.parent / "scripts" / module, self.root / module)
         shutil.copytree(ROOT / "src", self.root / "src")
         cmd = [sys.executable, "-B", "build.py"]
         subprocess.run(cmd, cwd=self.root, check=True)

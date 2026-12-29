@@ -39,7 +39,7 @@ function searchItems(){
     ...D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).map(v=>['Antibody comparison',v.label,'case/antibody/'+v.key,[v.name,v.answer,v.limit].join(' ')]),
     ...D.panels.map(p=>['Evidence',p.title,'case/'+p.caseId+'/'+p.id,[p.tab,p.body,p.limit].join(' ')]),
     ...D.labs.map(l=>['Investigation',l.title,'case/'+l.id,l.intro]),
-    ...D.exercises.map(x=>['Exercise',x.title,'exercise/'+x.id,x.prompt]),
+    ...D.exercises.map(x=>['Exercise',x.title,'exercise/'+x.id,x.prompt+' Python R Rust PyO3 Cargo Python + Rust']),
     ...D.glossary.map((g,i)=>['Glossary',g.term,'term/'+i,g.meaning]),
     ...D.portfolio.terms.map((t,i)=>['Portfolio',t.term,'entry/'+i,[t.name,t.note,t.category,D.portfolio.groups[t.group-1]].join(' ')]),
     ...D.boundaries.map((t,i)=>['Comparison',t.name,'boundary/'+i,t.note]),

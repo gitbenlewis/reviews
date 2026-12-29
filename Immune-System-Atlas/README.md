@@ -2,7 +2,7 @@
 
 **Innate and adaptive immunity** · Reviewed 28 December 2026 · Standalone educational edition
 
-[Open the live atlas](https://gitbenlewis.github.io/reviews/Immune-System-Atlas/) · [Offline reader](index.html) · [Read the illustrated guide](output/pdf/Immune-System-reference-guide.pdf) · [Evidence tables](output/data/Immune-System-evidence.zip) · [Python and R exercises](output/data/Immune-System-examples.zip)
+[Open the live atlas](https://gitbenlewis.github.io/reviews/Immune-System-Atlas/) · [Offline reader](index.html) · [Read the illustrated guide](output/pdf/Immune-System-reference-guide.pdf) · [Evidence tables](output/data/Immune-System-evidence.zip) · [Python, R, Rust and Python + Rust exercises](output/data/Immune-System-examples.zip)
 
 Why can an airway respond differently to the same virus a second time? Why might two people with pollen-specific IgE have very different walks outdoors? The opening stories follow the same tissue through three encounters. Make a prediction, reveal what happened and trace the cells and signals involved. Try the same reasoning on a paper cut.
 
@@ -67,3 +67,7 @@ The following commands run from this directory. The HTML and archives use Python
    ```
 
 See [validation results and limits](VALIDATION_REPORT.md) for the tested environment and coverage.
+
+## Compare implementations
+
+The [library](index.html#library) separates the six simulations from the public tissue counts. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

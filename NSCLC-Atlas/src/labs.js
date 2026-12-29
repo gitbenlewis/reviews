@@ -16,7 +16,7 @@ const labs=[
 function labView(id,args){
   const lab=get(labs,id);
   if(!lab)return titleBlock('Interactive labs','Test a definition or change one assumption. Each lab identifies whether it uses a study, an experimental structure or a teaching model.')+
-    `<div class="row">${button('cases','Five cases')}${button('exercises','Python and R')}${button('targets','Target index')}</div><div class="grid">${labs.map((l,i)=>jump('labs/'+l.id,l.title,l.desc,chapterId(i+1))).join('')}</div>`;
+    `<div class="row">${button('cases','Five cases')}${button('exercises','Compare code')}${button('targets','Target index')}</div><div class="grid">${labs.map((l,i)=>jump('labs/'+l.id,l.title,l.desc,chapterId(i+1))).join('')}</div>`;
   return titleBlock(lab.title,lab.desc,crumb(link('labs','Labs'),chapterId(labs.indexOf(lab)+1)))+labBody(id,args);
 }
 const labMenu=(id,items,code)=>`<div class="row tabs">${items.map(([value,label])=>

@@ -162,7 +162,7 @@ function responseRate(scan,observed) {
     table(['Participant','Day 57','Day 113','Denominator','Responder'],flags.map(x=>[x.id,x.first,x.second,x.ok?'Yes':'Excluded',x.ok?(x.resp?'Yes':'No'):'—']))+
     `<p class="small muted">CR = complete response, PR = partial response, SD = stable disease, PD = progression, NE = not evaluable, — = no scan in view. S01 can die before the second scan. Death alone does not supply a response assessment.</p>`+
     hint('The two scans are 56 days apart. This simplified confirmation rule counts a response at both visits. RECIST 1.1 typically requires confirmation when response is the primary endpoint of a nonrandomized trial. State the protocol rule. Restricting the denominator to assessed people can bias the estimate.','sd')+
-    detail('Reproduce the default response rates in Python and R',analysisCode('ORR'))+refs(['aRecist','oRecistGuide']),'flow');
+    detail('Reproduce response rates · Python, R, Rust and Python + Rust',analysisCode('ORR'))+refs(['aRecist','oRecistGuide']),'flow');
 }
 function solidCase(){
   const a=Stats.solid({current:solidSum,newLesion:solidNew,nonTarget:solidNon});
@@ -201,6 +201,7 @@ pageMap.survival=()=>{
       armSummaries(fit),'flow')+
     subjectTte()+box(head('Read the endpoint')+`<p>${h(timeSpecification(ep))}</p>`+
       hint('Durations are inclusive. Use 1 − CNSR as the event indicator for these binary data. Alternative rules are exploratory and can change the estimand.','ad')+
+      row(link('Default OS · day 118, log-rank and Cox','code/operations','btn mini')+link('Kaplan–Meier examples','course/10','btn mini'))+
       detail('Estimation details and limitations',`<p>Each step multiplies the previous estimate by (n − d) / n. At ties, count events before removing same-time censors. The first step at or below 50% defines the median. The R default can return a midpoint on a plateau.</p><p>Intervals are pointwise 95% log-log limits with Greenwood variance. The chart pins the endpoints to 0 or 1 when the transform is undefined and the table leaves that interval blank. Do not extrapolate beyond support.</p><p>The unadjusted Cox model uses experimental versus control with Breslow ties. Check proportional hazards before interpreting a constant ratio. The ordinary log-rank test uses pooled hypergeometric variance. Tiny subsets can have no estimable contrast. There is no multiplicity adjustment.</p>`)+
       refs(['aEln','aAML','aFit','aLogrank','aCox']),'flow')));
 };

@@ -9,7 +9,7 @@ function libraryPage() {
   const group = [
     ['DEE-reference-guide.pdf','PDF guide','Read the course, diagrams, worked answers and linked references on paper or offline.'],
     ['DEE-evidence.zip','Evidence tables','Open the public measurements, studies and course tables as CSV, with the field dictionary and bibliography.'],
-    ['DEE-examples.zip','Python and R','Run paired examples for each lab with the included public data and check the expected results.']
+    ['DEE-examples.zip','Worked examples','Run Python, R, Rust or Python + Rust for each lab with the included public data and check the expected results.']
   ];
   return titleBlock('Library','Downloads and references','Save resources directly from this reader. The files are embedded, so the downloads work without a connection.')+
   `<div class="grid resources">${group.map(([name,label,summary])=>`<section class="card"><small>${name.endsWith('.pdf')?'Document':'Archive'} · ${Math.round(D.downloads[name].length*.75/1024)} KB</small><h3>${label}</h3><p>${summary}</p>${download(name,'Download '+name.split('.').pop().toUpperCase())}</section>`).join('')}</div>
@@ -61,7 +61,7 @@ const searchIndex = [
   ...D.studies.map(s=>[s.title,'Study · '+s.code,'studies/'+s.id,s.code+' '+s.topic+' '+s.population]),
   ...D.lessons.map(l=>[l.title,l.id+' · Lesson','chapter/'+l.id,(alias[l.id]||'')+' '+l.lead+' '+l.body+' '+l.interpretation]),
   ...D.cases.map(c=>[c.title,'Case','cases/'+c.id+'/1',c.origin]),
-  ...D.labs.map(l=>[l.title,l.id+' · Lab','labs/'+l.id,l.tag+' '+l.intro]),
+  ...D.labs.map(l=>[l.title,l.id+' · Lab','labs/'+l.id,l.tag+' '+l.intro+' Python R Rust PyO3 Cargo Python + Rust']),
   ...D.glossary.map(g=>[g.term,'Glossary','glossary/'+g.id,g.meaning]),
   ...D.sources.map(s=>[s.title,'Source '+numbers[s.id],'source-'+numbers[s.id],s.author+' '+s.doi+' '+s.pmid+' '+s.locator])
 ].map(([title,tag,href,more])=>({title,tag,href,front:normalize(title+' '+tag),index:normalize(title+' '+tag+' '+more)}));

@@ -101,7 +101,7 @@ function tripletStudy(){
 }
 
 function labsPage(){
- return head('Practice','Twelve questions you can check','Start from published observations and calculated summaries. Make a choice, inspect the arithmetic and replay it with Python or R.')+
+ return head('Practice','Twelve questions you can check','Start from published observations and calculated summaries. Make a choice, inspect the arithmetic and replay it with Python, R, Rust or Python + Rust.')+
  `<div class="tools">${link('lab/E01','Start with motif sites','button')+link('downloads','Get scripts and tables')}</div>
  <div class="cardgrid mt">${D.exercises.map(e=>`<a class="tile" href="#lab/${e.id}">${tag(e.id+'  /  '+byId(D.sections,e.lesson[0]).title)}<h3>${html(e.title)}</h3><p>${html(e.prompt)}</p><span class="link">Open exercise ${arrow}</span></a>`).join('')}</div>`;
 }
@@ -111,10 +111,10 @@ function labPage(id){
  return crumb(['labs','Exercises'],['',e.id])+head('Exercise '+e.id,e.title,'Use the inputs below or inspect the full evidence before choosing an answer.',e.refs)+
  `<div class="workspace"><div class="stack">
  ${quiz(e.id,e.prompt,e.options,e.answer,e.solution)}
- ${details('Show the worked answer',`<p><b>${html(e.options[e.answer])}.</b></p><p>${html(e.solution)}</p>${info('Common mistake',html(e.trap),true)}${refs(e.refs)}`)}
+ ${details('Show the worked answer',`<p><b>${html(e.options[e.answer])}.</b></p><p>${html(e.solution)}</p>${info('Common mistake',html(e.trap),true)}${refs(e.refs)}<example-code exercise="${e.id}">${link('downloads','Get code and inputs')}</example-code>`)}
  </div><div class="stack">
  ${panel('Inputs',table(['Quantity','Value'],e.rows.map(r=>r.map(html)),e.title+' inputs')+`<div class="tools">${link(e.route,'Inspect the evidence','button')+link('lesson/'+e.lesson,'Read '+e.lesson)}</div>`)}
- ${info('Reproduce this answer','Unpack the examples and run answers.py or answers.R. Find the line beginning with '+e.id+'. The scripts use the same exported values. '+link('downloads','Download examples'))}
+ ${info('Reproduce this answer','Open the worked answer to compare implementations. Unpack the examples and find the output beginning with '+e.id+'. The scripts use the same exported values. '+link('downloads','Download examples'))}
  </div></div>
  <div class="between subtle">${i?link('lab/'+D.exercises[i-1].id,'← '+D.exercises[i-1].id,'link',false):link('labs','All exercises')}
  ${next?link('lab/'+next.id,'Next · '+next.id,'button'):link('lesson/V04','Closing argument · V04','button')}</div>`;

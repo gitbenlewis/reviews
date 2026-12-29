@@ -1,0 +1,21 @@
+{
+  "key": "sgc",
+  "python": "{id}.py",
+  "r": "{id}.R",
+  "additional": [
+    "common.py",
+    "common.R"
+  ],
+  "units": [
+    ["X01", "Tumor denominators", "case_mix", "The same 508 cases give 8.9% of all tumors and 25.6% of malignant tumors."],
+    ["X02", "People and specimens", "specimens", "The repeat biopsy increases the specimen count from 4 to 5 while the three people remain the same."],
+    ["X03", "Conclusive tests", "testing", "One confirmed result among two conclusive tests becomes two among three after repeat testing."],
+    ["X04", "Last observation", "endpoint", "At month 18 the last assessment was month 12. The month 24 visit records recurrence."],
+    ["X05", "Progression and response", "outcomes", "The six-month progression-free estimates are 73% and 23%. The axitinib objective response estimate is 0%."],
+    ["X06", "Histology and origin", "origins", "The 55 Q61R cases give 83.3% of 66 mutant cases and 66.3% of all 83 cases."],
+    ["X07", "Reverse the condition", "reverse", "The published subset gives 13/14. In a separate simulation the two directions give 3/4 and 3/6."],
+    ["X08", "Read fractions", "read_fractions", "Both 24/120 and 12/60 give 20.0%. An empty depth of 0 gives an undefined fraction."],
+    ["X09", "Response denominators", "responses", "One partial response among 12 evaluable people gives 8.3%. The seven stable cases stay separate."],
+    ["X10", "Selected outcomes", "selected_cases", "The four salivary cases came from seven selected cases. That subset cannot supply an overall salivary response rate."]
+  ]
+}

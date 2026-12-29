@@ -61,6 +61,7 @@ async function run(){
   try{
     const scope=process.argv[2]||'all';
     if(['smoke','all'].includes(scope))await smoke(await open(browser));
+    if(['native','all'].includes(scope))await nativeExamples(browser);
     if(['columns','all'].includes(scope))await columnFlows(await open(browser));
     if(scope==='survival')await survivalFlows(await open(browser));
     if(scope==='practice')await practiceFlows(await open(browser));
@@ -90,6 +91,84 @@ async function download(p,loc,name,match,delay=0){
   if(match)assert.ok(fs.readFileSync(path.join(ROOT,match)).equals(body),'Download differs from '+match);
   assert.ok(body.length>0);
   return body.toString();
+}
+async function nativeExamples(browser){
+  const p=await open(browser,{width:390,height:844},'#course/10');
+  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>{window.copied=s;}}}));
+  const program=p.locator('main .program');
+  const choose=async(label)=>{
+    await button(program,label).press('Enter');
+    assert.equal(await program.locator('.tabs .active:focus').innerText(),label);
+    assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+  };
+  await choose('Rust');
+  assert.match(await program.locator('pre:visible').first().innerText(),/fn event_steps/);
+  await button(program,'Copy command').click();
+  assert.equal(await p.evaluate(()=>window.copied),'cargo run --locked --manifest-path examples/rust/Cargo.toml -- lesson_10');
+  await download(p,button(program,'lessons.rs'),'lessons.rs','examples/rust/src/lessons.rs');
+  await choose('Python + Rust');
+  await button(program,'Copy code').first().click();
+  assert.match(await p.evaluate(()=>window.copied),/native\.event_steps\(batch\)/);
+  await download(p,button(program,'python_rust.py'),'python_rust.py','examples/python_rust.py');
+  await download(p,button(program,'Complete ZIP'),'CDISC_Practice_Files.zip','data/CDISC_Practice_Files.zip');
+  await p.locator('main a[href="#code/operations"]').click();
+  await waitRoute(p,'code/operations');
+  assert.match(await program.innerText(),/54\/55/);
+  await choose('Python + Rust');
+  assert.match(await program.innerText(),/native\.operations/);
+  await jump(p,'survival');
+  await p.locator('svg [aria-label^="Control · day 118 ·"]').press('Enter');
+  assert.match(await getText(p,'#dlgbody'),/1 event\(s\) and 1 censor\(s\).*53 remain/);
+  await close(p);
+  await jump(p,'code/day29');
+  await choose('Python + Rust');
+  assert.match(await program.innerText(),/native\.day29/);
+  await jump(p,'interview/119');
+  await p.locator('main summary').first().click();
+  await choose('Rust');
+  assert.match(await program.innerText(),/fn day365/);
+  await choose('Python + Rust');
+  assert.match(await program.innerText(),/native\.day365/);
+  await jump(p,'derive/ADLB');
+  await choose('Python + Rust');
+  assert.match(await program.innerText(),/fn shifts/);
+  await jump(p,'code');
+  await choose('Rust');
+  await download(p,button(program,'worked.rs'),'worked.rs','examples/rust/src/worked.rs');
+  await choose('SAS');
+  await download(p,button(program,'worked.sas'),'worked.sas','examples/worked.sas');
+  await p.keyboard.press('/');
+  await p.fill('#globalInput','PyO3');
+  assert.match(await getText(p,'#searchResults'),/Rust and Python \+ Rust/);
+  await close(p);
+  await p.close();
+
+  const entry='/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html';
+  const server=require('node:http').createServer((request,response)=>{
+    if(request.url!==entry){response.writeHead(404);response.end();return;}
+    response.writeHead(200,{'Content-Type':'text/html;charset=utf-8'});
+    fs.createReadStream(path.join(ROOT,path.basename(entry))).pipe(response);
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const local='http://127.0.0.1:'+server.address().port+entry;
+  const context=await browser.newContext({viewport:{width:320,height:780},hasTouch:true});
+  try{
+    await context.route('**/*',r=>{
+      if(r.request().url().split('#')[0]===local)return r.continue();
+      external.push(r.request().url());return r.abort();
+    });
+    const q=await context.newPage();
+    q.on('pageerror',e=>failures.push(e.message));
+    await q.goto(local+'#code/analysis');
+    await button(q,'Python + Rust').tap();
+    assert.match(await getText(q,'main .program'),/native\.summarize/);
+    assert.ok(await q.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await download(q,button(q,'Complete ZIP'),'CDISC_Practice_Files.zip','data/CDISC_Practice_Files.zip');
+  }finally{
+    await context.close();
+    server.close();
+  }
+  console.log('Native commands, keyboard focus, source and ZIP identity, day-118 tie, search and 320px HTTP touch access passed.');
 }
 async function flows(p){
   await button(p,'Synthetic trial').click();
@@ -481,6 +560,7 @@ async function breadth(p){
   const groups=await p.evaluate(()=>({
     main: Object.keys(pages),
     course:modules.map(x=>'course/'+x.id),
+    code:['worked','analysis','lesson','day29','operations'].map(id=>'code/'+id),
     datasets:Object.keys(M.tables).map(t=>'datasets/'+t),
     columns:guideKeys.flatMap(t=>['columns/'+t,...Object.keys(guideTables[t].values).map(k=>'columns/'+t+'/'+k)]),
     atlas:[...domains.map(x=>x.id),...Object.keys(AD_SPECS)].map(t=>'atlas/'+t),
@@ -525,6 +605,18 @@ async function breadth(p){
       if(page==='mapping'&&arg&&$('mapDomain').value!==arg)problems.push('wrong mapping');
       if(page==='submission'&&arg&&!text.includes(packageItems[+arg][2]))problems.push('wrong package entry');
       if(page==='derive'&&arg&&!main.querySelector('pre').textContent.includes('# '+arg+' |'))problems.push('missing Python excerpt');
+      for(const panel of main.querySelectorAll('.program')){
+        const id=panel.dataset.example,unit=D.native.units[id];
+        for(const [label,command] of [['Rust','cargo run --locked'],['Python + Rust','python3 -B examples/python_rust.py']]){
+          const control=[...panel.querySelectorAll('.tabs button')].find(b=>b.textContent===label);
+          if(!control){problems.push('missing '+label+' tab for '+id);continue;}
+          control.click();
+          if(!panel.textContent.includes(command)||!panel.textContent.includes(' '+id))problems.push('missing command for '+id);
+          const code=[...panel.querySelectorAll('pre code')].map(el=>el.textContent);
+          if(!code.some(s=>s.startsWith('pub fn ')))problems.push('missing Rust calculation for '+id);
+          if(label==='Python + Rust'&&!code.some(s=>s.includes(unit.call)))problems.push('missing extension call for '+id);
+        }
+      }
       if(page==='quiz'&&arg&&main.querySelectorAll('section[id^="exam-"]').length!==exam(+arg).length)problems.push('missing question');
       const anchors=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
       return {problems,anchors};
@@ -590,7 +682,8 @@ async function reorderedProgress(browser){
   const ctx=await browser.newContext({offline:true,acceptDownloads:true});
   try{
     for(const folder of ['src','examples','output/pdf','build.py'])
-      fs.cpSync(path.join(ROOT,folder),path.join(root,folder),{recursive:true});
+      fs.cpSync(path.join(ROOT,folder),path.join(root,folder),{recursive:true,
+        filter:file=>!['target','.venv','__pycache__'].includes(path.basename(file))});
     for(const name of ['course','quizzes','interview','domains']){
       const file=path.join(root,'src',name+'.json'),content=JSON.parse(fs.readFileSync(file,'utf8'));
       (content.modules||content.domains||content).reverse();

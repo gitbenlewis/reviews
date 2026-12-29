@@ -1,6 +1,6 @@
 # Chromatin and epigenomics
 
-[Open the live atlas](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/) · [Offline reader](index.html) · [Reference guide](output/pdf/Chromatin-reference-guide.pdf) · [Evidence tables](output/data/Chromatin-evidence.zip) · [Python and R examples](output/data/Chromatin-examples.zip)
+[Open the live atlas](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/) · [Offline reader](index.html) · [Reference guide](output/pdf/Chromatin-reference-guide.pdf) · [Evidence tables](output/data/Chromatin-evidence.zip) · [Python, R, Rust and Python + Rust examples](output/data/Chromatin-examples.zip)
 
 What can you learn by measuring the same region of the human genome in different ways? The atlas follows the β-globin neighborhood in K562 cells through chromatin accessibility, histone modifications, DNA methylation and three-dimensional contacts. It uses public cell-line data, curated reference annotations, public methods and published study summaries. Evidence cutoff and review date are 28 December 2026.
 
@@ -50,3 +50,7 @@ Edit the inputs and rebuild to change the generated HTML, PDF, archives or bibli
 ## Attribution
 
 The tables identify the contributing ENCODE laboratories, experiments, files and analysis records. The CHHM adaptations credit Ma, Ding, Xu and Poon (2024) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Transcript spans come from Ensembl release 116. The original nucleosome illustration uses public [PDB 1KX5 coordinates](https://www.rcsb.org/structure/1KX5). The illustration is independent of the K562 experiments. See [scope and rights](data/dictionary.md#scope-and-rights) for the transformations and source policies.
+
+## Compare implementations
+
+Start with [X11](index.html#lab/X11) to compare the strand-specific CpG calculation. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

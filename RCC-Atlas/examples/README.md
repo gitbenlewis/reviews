@@ -72,3 +72,35 @@ Calculate `100 * (82 / 373 - 13 / 364)` before rounding. The difference is **18.
 ## Sources
 
 Use each input row’s `refs` to find source titles, URLs and locations in [sources.csv](../output/data/sources.csv). The TCGA Research Network’s [Ricketts et al. Table S1](https://pubmed.ncbi.nlm.nih.gov/29617669/) was grouped by histology and assay. [Clark et al. Table S4](https://pubmed.ncbi.nlm.nih.gov/31675502/) was reorganized by gene and program. Both adaptations are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The TRACERx counts come from the [primary tumor report](https://pubmed.ncbi.nlm.nih.gov/29656894/) and [companion spread study](https://pubmed.ncbi.nlm.nih.gov/29656895/).
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- e-eligibility
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py e-eligibility
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_rcc bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. Leave the adjacent data directory in its original location when extracting the archive.

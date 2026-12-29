@@ -16,7 +16,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from build import build, load, validate
+from build import build, load, validate, atlas_examples
 
 
 class DeliveryTests(unittest.TestCase):
@@ -71,7 +71,7 @@ class DeliveryTests(unittest.TestCase):
                 self.assertIsNone(z.testzip())
                 expected = ({k+'.csv' for k in self.data}|{'README.md','REFERENCES.md'} if kind=='evidence'
                             else {'solve.py','solve.R','README.md','profiles.csv','observations.csv','expected.csv',
-                                  'flow.csv','landscape.csv','sources.csv','exercises.csv'})
+                                  'flow.csv','landscape.csv','sources.csv','exercises.csv'} | set(atlas_examples.NATIVE))
                 self.assertEqual(set(z.namelist()), expected)
                 for name in expected:
                     path = (ROOT/'examples'/name if kind=='examples' else ROOT/'data/dictionary.md'
@@ -143,6 +143,8 @@ class DeliveryTests(unittest.TestCase):
     def test_clean_build_and_read_only_check(self):
         with tempfile.TemporaryDirectory() as tmp:
             temp=Path(tmp)
+            for module in ('atlas_examples.py', 'atlas_examples.js'):
+                shutil.copyfile(ROOT.parent/'scripts'/module,temp/module)
             for name in ['build.py','build_guide.py','illustration.py']:
                 shutil.copyfile(ROOT/name,temp/name)
             for name in ['data','src','examples']:

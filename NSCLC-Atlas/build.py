@@ -8,6 +8,10 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 from illustration import lung_svg
 from build_guide import guide
 
@@ -138,6 +142,7 @@ def build():
     for name in ('flow.csv', 'landscape.csv', 'sources.csv', 'exercises.csv'):
         files['examples/' + name] = tables[name]
         examples[name] = tables[name]
+    examples.update(atlas_examples.files(ROOT))
     files['output/data/NSCLC-examples.zip'] = archive(examples)
     inputs = {}
     for name in ('profiles', 'observations', 'expected'):
@@ -146,7 +151,7 @@ def build():
     coords = {m['id']: json.loads((ROOT / 'data/structures' / (m['id'] + '.json')).read_text())
               for m in data['models']}
     files['output/pdf/NSCLC-reference-guide.pdf'] = guide(data, coords, inputs['observations'])
-    files['index.html'] = render(data, files, inputs, coords)
+    files['index.html'] = atlas_examples.embed(render(data, files, inputs, coords), ROOT)
     return files
 
 

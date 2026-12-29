@@ -7,6 +7,10 @@ import json
 from pathlib import Path
 import zipfile
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ("core", "art", "overview", "oracle", "biology", "cases", "methods", "library", "app")
 TABLES = ("sources", "sections", "cases", "lessons", "methods", "exercises", "glossary", "evidence",
@@ -15,7 +19,7 @@ DATA = ("oracle", "interferon", "bulk", "benchmark", "simulation")
 DOWNLOADS = (
     ("pdf/GRN-reference-guide.pdf", "Illustrated guide", "CellOracle, seven learning paths, cases, the method selector, exercises with answers and a linked source register."),
     ("data/GRN-evidence.zip", "Evidence tables", "Original summaries, fitted coefficients, network tables, time courses, matched rankings, references and field definitions."),
-    ("data/GRN-examples.zip", "Analysis examples", "Twelve exercises in Python and R with answer checks. Includes a separate CellOracle walkthrough for Python."),
+    ("data/GRN-examples.zip", "Analysis examples", "Python, R, Rust and Python + Rust for twelve exercises. A separate Python walkthrough fits CellOracle models. Rust checks the exported summaries."),
 )
 EXAMPLES = ("README.md", "answers.py", "answers.R", "expected.txt", "celloracle_walkthrough.py",
             "celloracle-inputs.csv", "celloracle-versions.txt")
@@ -122,10 +126,13 @@ def outputs():
                       "dictionary.md": (ROOT / "data" / "dictionary.md").read_bytes()})
     inputs = {name+".csv": csv_bytes(rows) for name, rows in exercise_inputs(data).items()}
     examples = {name: (ROOT / "examples" / name).read_bytes() for name in EXAMPLES}
+    examples.update(atlas_examples.files(ROOT, extra=("rust/src/oracle.rs",)))
+    for name in ("data/oracle.json", "data/simulation.json"):
+        examples[name] = (ROOT / name).read_bytes()
     examples.update(inputs)
     examples["REFERENCES.md"] = refs
     files = {DOWNLOADS[0][0]: guide(data), DOWNLOADS[1][0]: bundle(evidence), DOWNLOADS[2][0]: bundle(examples)}
-    return {"index.html": render(data, files), "REFERENCES.md": refs,
+    return {"index.html": atlas_examples.embed(render(data, files), ROOT), "REFERENCES.md": refs,
             **{"output/"+path: buf for path, buf in files.items()},
             **{"examples/"+path: buf for path, buf in inputs.items()}}
 

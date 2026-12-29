@@ -64,6 +64,12 @@ Additional checks during review covered the following areas. These checks descri
 3. In macOS WebKit at 320, 390, 768 and 1,280 pixels, checked 768 page visits at each width, all 39 case stages, 72 chapter questions, 12 specimen questions, 360 sources and all 37 download checksums. No unexpected network requests, runtime errors or clipping were detected in those checks.
 4. Inspected all 82 rendered PDF pages. Checked page outlines, 1,148 internal links, 719 numbered citations and 360 external source destinations. The text and link checks found no misplaced citation, colliding text or printed text outside the page. Page 29 distinguishes experimental resolution from distances calculated between atomic positions.
 
+## Standalone Rust and Python + Rust
+
+The six exercises agreed across the four programs. The screening example uses 80 true positives and 995 false positives. Dividing 80 by 1,075 gives a positive predictive value of 7.4419% in this teaching example.
+
+From the repository root, `python3 -B tests/example_coverage.py CRC-Atlas` checks the extracted [examples](output/data/CRC-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs CRC-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## Limits
 
 1. This educational review covers selected evidence through 28 December 2026. It uses US screening and regulatory context alongside international studies. It has no independent clinical sign-off. Check the current label, local guidance and full study methods before clinical use.

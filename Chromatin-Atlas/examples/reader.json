@@ -1,0 +1,30 @@
+{
+  "key": "chromatin",
+  "python": "analyze.py",
+  "r": "analyze.R",
+  "selectOriginal": true,
+  "pythonNote": "Compare each JSON array with the field order and units in exercises.csv.",
+  "rNote": "The tab-separated results follow the field order and units in exercises.csv.",
+  "units": [
+    ["X01", "One locus, two conventions", "coordinates", "The 80,000 bp interval displays as 5,230,001–5,310,000 on GRCh38, so an hg19 file requires remapping."],
+    ["X02", "Three summits in one span", "summits", "Adding valid offsets gives zero-based summit positions 5,234,043, 5,234,265 and 5,234,645."],
+    ["X03", "Coverage and read quality", "accessibility", "Merging 36 ATAC rows across 22 distinct spans covers 12,232 bp, or 15.29% of this window."],
+    ["X04", "Expected recovery", "percentages", "The expected in-peak fractions are 61.00% for v2 and 63.00% for multiome."],
+    ["X05", "False calls under the null", "null_contrasts", "The three single-cell medians span 8,721 − 2,505 = 6,216 calls, with an upper bound of 9 for the pseudobulk median."],
+    ["X06", "Find H3K4", "histone_families", "Conventional K4 maps to sequence position 5 in P68431, and the five families contain 64 protein variants."],
+    ["X07", "Reconcile evidence levels", "evidence_levels", "The workbook contains 6,766 labels versus 6,612 article entries, and the separate ambiguity check flags 154 labels."],
+    ["X08", "Reads in peaks", "percentages", "Dividing in-peak reads by total reads gives 43.81% for H3K27ac and 35.33% for H3K4me3."],
+    ["X09", "Reproducibility cutoffs", "cutoffs", "The two CTCF thresholds retain 44,722 and 39,447 peaks, a difference of 5,275."],
+    ["X10", "Coverage by histone mark", "track_coverage", "The three call sets span 35.84%, 29.70% and 0.00% of the window."],
+    ["X11", "Join strand-specific CpGs", "strand_join", "Matching chromosome, start and strand gives 1,093 shared CpGs out of 1,119 unique keys."],
+    ["X12", "Depth thresholds", "depth_counts", "Requiring at least 1, 5 and 10 reads in each file leaves 1,093, 693 and 134 shared sites."],
+    ["X13", "Sites and reads", "methylation", "The same sites yield means of 52.81% and 52.57%, shifting to 49.53% and 50.61% when weighted by depth."],
+    ["X14", "Distinct analysis sets", "percentages", "The discordant fractions are 0.000432% in the full comparison and 0.008164% in the separate filtered analysis."],
+    ["X15", "Two contact yields", "contact_yields", "The contact yield is 64.13% per sequenced pair and 78.08% per unique pair."],
+    ["X16", "Cis and trans", "contact_classes", "Cis contacts account for 76.80% of contacts, and 69.26% of cis contacts span more than 20 kb."],
+    ["X17", "Loop anchors", "loop_overlaps", "Three loops have at least one anchor inside the window, none have both, and three domains overlap."],
+    ["X18", "Multiway contacts", "multiway", "Five distinct loci generate 10 unordered pairs or four adjacent links."],
+    ["X19", "Loop ends per anchor", "ends_per_anchor", "Twice the loop count divided by distinct anchors gives 4.05 ends per anchor in H1 and 3.88 in HFFc6."],
+    ["X20", "Three-layer overlap", "three_layers", "The ATAC and H3K27ac intersection covers 7,373 bp, of which 5,931 bp also overlap H3K4me3."]
+  ]
+}

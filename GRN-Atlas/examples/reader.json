@@ -1,0 +1,96 @@
+{
+  "key": "grn",
+  "python": "answers.py",
+  "r": "answers.R",
+  "additional": [
+    "rust/src/oracle.rs"
+  ],
+  "overrides": {
+    "O1": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O2": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O3": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O4": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O5": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O6": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O7": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O8": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    },
+    "O9": {
+      "python": "celloracle_walkthrough.py",
+      "r": null,
+      "pythonArgs": "inputs fit",
+      "pythonNote": "This command runs the full Python walkthrough. The two Rust paths check its exported summaries. They do not fit a network.",
+      "pythonSetup": "Follow the separate CellOracle setup in README.md. Supply all three verified tutorial inputs and use a new output folder."
+    }
+  },
+  "units": [
+    ["E01", "Sites in peaks", "percent", "Of the 35 motif occurrences, 12 fall inside peaks, giving 34.3%."],
+    ["E02", "Cut fractions", "percent", "The cut fractions are 0.49% and 10.60%, while the separate HbF and RNA measurements use different denominators."],
+    ["E03", "Regulatory signs", "path_sign", "Multiplying the four signs on the connected path gives −1."],
+    ["E04", "Decay after input stops", "decay", "Applying the recorded decay fractions gives half-times of 1.36 h for CDKN1A and 10.82 h for DDB2."],
+    ["E05", "Profiles and donors", "stage_counts", "Four P5 profiles come from two donors in a series of 28 profiles."],
+    ["E06", "Correlation and connectivity", "connectivity", "The ISG15–IFIT1 correlation is 0.674782 and IFI44L has the largest signed connectivity at 6.8623."],
+    ["E07", "Within-donor change", "paired_effect", "All eight paired donor changes are positive, averaging 7.2572 on the log₂(1 + CPM) scale."],
+    ["E08", "Target coverage", "percent", "The SCENIC count ratio is 14.44% and STAT1 maps to 249 of 269 eligible targets."],
+    ["E09", "Two sources of prior support", "extra_only", "The supplementary prior alone supports 46 released rows across 15 distinct directed pairs."],
+    ["E10", "Average precision", "benchmark", "Binding average precision is 0.1890342, while the joint reference has no positives and its average precision is undefined."],
+    ["E11", "Target overlap", "target_overlap", "The two released Gata1 target sets share 7 out of 102 distinct targets, or 6.86%."],
+    ["E12", "Signed projections", "minimum_projection", "The lowest exported model score occurs at grid position 605, with recomputed model and control scores of −0.032419 and −0.000129."],
+    ["O1", "Release record", "release_manifest", "The exports record CellOracle 0.20.0 and three input digests. The Python walkthrough checks the raw file bytes."],
+    ["O2", "Count-layer dimensions", "count_layer", "Exported bin counts sum to 2,671 cells in 24 groups, with 1,999 genes recorded in the release metadata."],
+    ["O3", "Candidate evidence", "prior_support", "All eight released Cebpa to Hp links have supplementary support alone."],
+    ["O4", "Smoothing settings", "neighborhood", "Rounding down 2.5% of 2,671 cells gives 66 neighbors, with 45 principal components recorded by the package."],
+    ["O5", "Check signed ranks", "ranked_targets", "At the 2,000-link cap per group, the package export has 313 positive and 199 negative Gata1 links."],
+    ["O6", "Change the link cap", "cap_sensitivity", "Raising the cap from 2,000 to 10,000 retains 512 Gata1 cluster-target pairs and adds 2,083."],
+    ["O7", "Projected lengths", "projected_lengths", "For the exported three-step run at cap 10,000, mean model and control vector lengths are 0.008314 and 0.000486 in layout units."],
+    ["O8", "Grid support", "retained_grid", "The package retained 350 of 1,600 grid positions, with fitted ordering values from 0.091768 to 0.898066."],
+    ["O9", "Compare directions", "signed_grid", "At cap 10,000 and three steps, 237 model and 226 control vectors have negative dot products with the exported reference gradient."]
+  ]
+}

@@ -1,0 +1,13 @@
+[package]
+name = "reviews-immune"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "reviews_immune"
+crate-type = ["cdylib"]
+
+[dependencies]
+immune-lab = { path = ".." }
+pyo3 = { version = "=0.27.2", features = ["abi3-py310", "extension-module"] }

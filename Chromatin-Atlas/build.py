@@ -12,6 +12,10 @@ from pathlib import Path
 from build_guide import make_guide
 from tables import csv_bytes, data_tables, reference_tables
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 GUIDE = "output/pdf/Chromatin-reference-guide.pdf"
 EXAMPLES = "output/data/Chromatin-examples.zip"
@@ -56,6 +60,7 @@ def archives(data):
              for lab in data["exercises"] for i, field in enumerate(lab["fields"], 1))),
     }
     examples = {name: (ROOT / "examples" / name).read_bytes() for name in ("README.md", "analyze.py", "analyze.R")}
+    examples.update(atlas_examples.files(ROOT))
     examples.update({"data/" + name + ".csv": tables[name + ".csv"] for name in LAB_INPUTS})
     evidence = {"data/" + name: content for name, content in {**tables, **reference_tables(data)}.items()}
     return zip_bytes({**common, **examples}), zip_bytes({**common, **evidence})
@@ -114,7 +119,7 @@ def outputs():
               "pdf": asset(GUIDE, guide, "application/pdf"),
               "molecule": asset("nucleosome.webp", art, "image/webp")}
     return {EXAMPLES: examples, EVIDENCE: evidence, GUIDE: guide,
-            "REFERENCES.md": bibliography(data), "index.html": render(data, assets)}
+            "REFERENCES.md": bibliography(data), "index.html": atlas_examples.embed(render(data, assets), ROOT)}
 
 
 def main():

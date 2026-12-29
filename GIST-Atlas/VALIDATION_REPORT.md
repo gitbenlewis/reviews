@@ -105,7 +105,13 @@ The recorded build used Python 3.12.16, ReportLab 4.4.10, Arial, Arial Bold and 
 
 | File | SHA-256 in the recorded environment |
 | --- | --- |
-| [Standalone reader](index.html) | `2e60d52c3b41e6ad2b93f5850285dcd7fab837f27b6e22bb861498009fbe1fff` |
-| [Guide](output/pdf/GIST-reference-guide.pdf) | `724c469a4dc8827f90cd38b638a6be2b0bf02b776680846d5802aeb2e9bab28a` |
+| [Standalone reader](index.html) | `01cca35bee248d73d7cf07a8a495f19be2c06a0fd5c72e5dddb4b40db116f63e` |
+| [Guide](output/pdf/GIST-reference-guide.pdf) | `5fd977648b003da674eac623825149a857a021fd6916516ac5b34dcf31a8eb33` |
 | [Evidence](output/data/GIST-evidence.zip) | `eff86866a54f0ced7ca5de09863516b24654ad8fa3c1733716585db40f112a20` |
-| [Exercises](output/data/GIST-examples.zip) | `a5726ff5e2496d6dfcb01a6f2bdd68e18da4116e673b36e63239f25b917e6b7a` |
+| [Exercises](output/data/GIST-examples.zip) | `d0531abad315328869980d725bebbd97ce45a1d24eb67cf8ea83a3c4761e9a6e` |
+
+## Standalone Rust and Python + Rust
+
+The four exercises preserved the person, tumor and assay definitions in the reference programs. For example, the MSK 2025 exercise counts KIT alterations in 41 of 42 eligible tumors and 22 of 23 represented people. The separate MSK 2023 observations stay in their own series.
+
+From the repository root, `python3 -B tests/example_coverage.py GIST-Atlas` checks the extracted [examples](output/data/GIST-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs GIST-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

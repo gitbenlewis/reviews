@@ -22,3 +22,35 @@ The gene summaries include qualifying protein-altering and splice calls, exclude
 The repository collector `collect_cohorts.py` accepts nine mutation classifications. They are `Missense_Mutation`, `Nonsense_Mutation`, `Nonstop_Mutation`, `Splice_Site`, `Frame_Shift_Del`, `Frame_Shift_Ins`, `In_Frame_Del`, `In_Frame_Ins` and `Translation_Start_Site`. The two bundled scripts start from the exported counts. They do not reclassify variants.
 
 The adapted cohort, subset, count and overlap tables from [cBioPortal Datahub](https://github.com/cBioPortal/datahub) are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [Dermawan and colleagues](https://pubmed.ncbi.nlm.nih.gov/37477937/) and [Kelly and colleagues](https://pubmed.ncbi.nlm.nih.gov/40694085/) for the studies and their distinct analysis populations. Plasma counts come from [INTRIGUE, Figure 1](https://www.nature.com/articles/s41591-023-02734-5).
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- e-specimen
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py e-specimen
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_gist bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises.

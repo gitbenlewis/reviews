@@ -138,19 +138,22 @@ function download(name,title) {
 }
 const filterBox=(what)=>`<label class="filter"><span>Filter ${esc(what)}</span><input type="search" id="filter" placeholder="Search ${esc(what)}…" autocomplete="off"></label><p id="tally" class="caption" role="status"></p>`;
 function library() {
-  return head('Reading room','Library','Use the printable field guide, inspect the original studies or compare calculations in Python and R.')+
+  return head('Reading room','Library','Use the printable field guide, inspect the original studies or compare calculations in Python, R, Rust and Python + Rust.')+
     `<div class="downloads">
      <section>${tag('01  /  Reference')}<h2>Illustrated guide</h2><p>Chapter maps, case notes, lab explanations, reference sheets and answer keys.</p><a class="download" href="output/pdf/Immune-System-reference-guide.pdf" download>PDF guide ↓</a></section>
      <section>${tag('02  /  Tables')}<h2>Evidence archive</h2><p>Study tables, cell and mechanism summaries, references, definitions and provenance.</p>${download('Immune-System-evidence.zip','Download CSV archive')}</section>
-     <section>${tag('03  /  Code')}<h2>Paired exercises</h2><p>Six worked examples, simulated data, programs in both languages and expected results.</p>${download('Immune-System-examples.zip','Download code and inputs')}</section>
+     <section>${tag('03  /  Code')}<h2>Worked exercises</h2><p>Six simulations with expected results, plus a separate check of public Human Cell Atlas counts.</p>${download('Immune-System-examples.zip','Download code and inputs')}</section>
     </div><p class="hint">The HTML contains the reader, labs and both ZIP archives. For offline reading, keep the PDF in its accompanying output/pdf folder or save a separate copy.</p>
     <nav class="flow books" aria-label="Reference">${link('glossary','Glossary','chip')}${link('sources','Source index','chip')}${link('about','Methods and limits','chip')}</nav>
     <section class="band">${tag('Reference sheets')}<h2>Two ways to recruit help</h2>${D.reference.map(r=>details(r.title,table(r.headers,r.rows,r.subtitle)+summary('Key idea',r.takeaway)+refs(r.refs)+lLink(r.lab))).join('')}</section>
     <section class="band">${tag('Evidence')}<h2>Who was measured?</h2><p>Read the study population, specimen and outcome before interpreting a plot. Each study opens with its own denominators.</p>
     ${D.studies.map(s=>`<a href="#study/${s.id}" class="line">${icon(labArt[s.lab-1])}<span>${esc(s.title)}</span><i>↗</i></a>`).join('')}</section>
-    <section class="band">${tag('Practice   /   Simulated data')}<h2>Six paired exercises</h2>
+    <section class="band">${tag('Evidence   /   Human Cell Atlas')}<h2>Do the specimen counts agree?</h2>
+    <p>Compare the archived public totals against a second snapshot. The README explains how to query the live service.</p>
+    ${details('Check the public counts',`<example-code exercise="hca">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>`)}</section>
+    <section class="band">${tag('Practice   /   Simulated data')}<h2>Six worked exercises</h2>
     <p>Extract the exercise archive and open its folder. To run just the first exercise, use <code>python3 immune_lab.py 1</code> or <code>Rscript immune_lab.R 1</code>. Omit the number to run all six.</p>
-    ${D.exercises.map(x=>details(pad(x.id)+'  ·  '+x.title,`<h3>${esc(x.question)}</h3><p>${esc(x.method)}</p>${download(x.input,'Simulated input CSV')}${details('Worked answer',`<p>${esc(x.answer)}</p><p>${esc(x.limit)}</p>`)}${lLink(x.lab)}`)).join('')}</section>`;
+    ${D.exercises.map(x=>details(pad(x.id)+'  ·  '+x.title,`<h3>${esc(x.question)}</h3><p>${esc(x.method)}</p>${download(x.input,'Simulated input CSV')}${details('Worked answer',`<p>${esc(x.answer)}</p><p>${esc(x.limit)}</p><example-code exercise="${x.id}">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>`)}${lLink(x.lab)}`)).join('')}</section>`;
 }
 function references(glossary){
   const what=glossary?'terms':'sources';
@@ -221,7 +224,7 @@ function search(q){
     ...D.cases.map(c=>['Case',c.title,'case/'+c.id,c.setup]),
     ...D.cells.map(c=>['Cell',c.name,'cell/'+c.icon,c.family]),
     ...D.studies.map(s=>['Human data',s.title,'study/'+s.id,s.summary]),
-    ['Library','PDF, tables and exercises','library','guide downloads print data R Python'],
+    ['Library','PDF, tables and exercises','library','guide downloads print data R Python Rust PyO3 Python + Rust'],
     ['Reference','Glossary','glossary','definitions'],['Reference','Source index','sources','citations sources papers']
   ];
   const hits=q.trim()?entries.filter(e=>matches(e.join(' '),q)).sort((a,b)=>Number(matches(b[1],q))-Number(matches(a[1],q))):entries.filter(e=>['chapter/1','chapter/9','chapter/15','labs/cells','labs/structure','labs/tissue','library'].includes(e[2]));

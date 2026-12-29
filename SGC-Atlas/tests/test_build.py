@@ -62,6 +62,9 @@ class Delivery(unittest.TestCase):
             selected.extend(f'src/{name}.js' for name in build.SCRIPTS)
             for key in ['common', *(r['id'] for r in self.data['exercises'])]:
                 selected.extend([f'examples/{key}.py', f'examples/{key}.R'])
+            selected.extend('examples/'+name for name in (*build.atlas_examples.NATIVE, 'reader.json'))
+            for module in ('atlas_examples.py', 'atlas_examples.js'):
+                shutil.copyfile(ROOT.parent/'scripts'/module, root/module)
             for name in selected:
                 (root/name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT/name, root/name)
@@ -94,7 +97,7 @@ class Delivery(unittest.TestCase):
             tasks = self.data['exercises']
             inputs = {'exercises', 'sources'} | {s for r in tasks for s in r['inputs'].split()}
             scripts = {k+ext for k in ['common', *(r['id'] for r in tasks)] for ext in ('.py', '.R')}
-            self.assertCountEqual(z.namelist(), scripts | {'README.md', 'data/dictionary.md'}
+            self.assertCountEqual(z.namelist(), scripts | set(build.atlas_examples.NATIVE) | {'README.md', 'data/dictionary.md'}
                                   | {f'data/{n}.csv' for n in inputs})
             self.assertIsNone(z.testzip())
             z.extractall(td)

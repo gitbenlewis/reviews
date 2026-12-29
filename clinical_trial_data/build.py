@@ -1,10 +1,12 @@
 """Assemble a fully local course and deterministic CSV excerpts. Python 3.10+ and Node."""
 import argparse
+import ast
 import csv
 import io
 import base64
 import zipfile
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -13,6 +15,14 @@ from src.columns import column_guide
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 RELEASE_SCRIPTS = ("analysis.R", "analysis.py", "worked.R", "worked.py", "worked.sas")
+COMPANION_FILES = (
+    "README.md", "scans.csv", "python_rust.py", "rust/Cargo.toml", "rust/Cargo.lock",
+    "rust/bindings/Cargo.toml", "rust/bindings/pyproject.toml", "rust/bindings/src/lib.rs",
+    *(f"rust/src/{name}.rs" for name in (
+        "lib", "main", "table", "dates", "population", "labs", "survival",
+        "lessons", "exercises", "worked", "analysis",
+    )),
+)
 RELEASE_TABLES = {
     "raw": ("RAWAE", "RAWBIO", "RAWDISP", "RAWDOSE", "RAWEDC", "RAWLAB", "RAWMED", "RAWPROC",
             "RAWRESP", "RAWSTATUS", "RAWVITAL"),
@@ -62,6 +72,34 @@ def entries(text: str):
             yield section, line.split("|")
 
 
+def companions() -> dict:
+    """Locate excerpts in the exact files saved by the download controls."""
+    files = {name: (ROOT / "examples" / name).read_text(encoding="utf-8")
+             for name in COMPANION_FILES if name.endswith((".py", ".rs"))}
+    checks = json.loads(read("companions.json"))
+    python = files["python_rust.py"]
+    calls = {f.name: ast.get_source_segment(python, f) for f in ast.parse(python).body
+             if isinstance(f, ast.FunctionDef)}
+    functions = {}
+    for name, source in files.items():
+        if not name.startswith("rust/src/"):
+            continue
+        for match in re.finditer(r"^(?:pub )?fn (\w+)\b.*?^}", source, re.M | re.S):
+            functions[match[1]] = [name, source[:match.start()].count("\n"), source[:match.end()].count("\n") + 1]
+    units = {}
+    for key, inputs, module, function in re.findall(
+            r'task!\(\s*"(\w+)",\s*"([\w ]+)",\s*(\w+)::(\w+)\s*\)', files["rust/src/lib.rs"]):
+        if key in units or functions[function][0] != f"rust/src/{module}.rs":
+            raise ValueError(f"Check Rust task registration for {key}")
+        if f"native.{function}(" not in calls[key] or f'tables("{inputs}")' not in calls[key]:
+            raise ValueError(f"Check Python call and inputs for {key}")
+        units[key] = {"function": function, "inputs": inputs, "call": calls[key]}
+    for key, (_, names) in checks.items():
+        if any(name not in functions for name in names.split()):
+            raise ValueError(f"Missing companion source for {key}")
+    return {"files": files, "functions": functions, "units": units, "checks": checks, "loader": calls["tables"]}
+
+
 def study_material(tables: dict) -> dict:
     documents = {
         name: json.loads(read(f"{name}.json"))
@@ -109,7 +147,8 @@ def study_material(tables: dict) -> dict:
         entry.append(term_ids[entry[0]])
     scripts = {name: (ROOT / "examples" / name).read_text(encoding="utf-8") for name in RELEASE_SCRIPTS}
     return {**documents, "sources": sources, "glossary": list(glossary.values()),
-            "variables": variables, "scripts": scripts, "raw": tables["raw"], "columns": column_guide()}
+            "variables": variables, "scripts": scripts, "native": companions(),
+            "raw": tables["raw"], "columns": column_guide()}
 
 
 def practice_pack(app: dict) -> bytes:
@@ -120,6 +159,8 @@ def practice_pack(app: dict) -> bytes:
             files[path] = (ROOT / path).read_bytes()
     for filename, body in app["scripts"].items():
         files["examples/" + filename] = body.encode()
+    for filename in COMPANION_FILES:
+        files["examples/" + filename] = (ROOT / "examples" / filename).read_bytes()
     for m in app["course"]["modules"]:
         for field, extension in [("python", "py"), ("r", "R")]:
             files[f"examples/lessons/lesson_{m['id']:02d}.{extension}"] = (m[field].rstrip() + "\n").encode()
@@ -137,6 +178,9 @@ def practice_pack(app: dict) -> bytes:
         "5. All rows are synthetic. The three layers use the default teaching rules. Numeric analysis dates count days since 1960-01-01. "
         "The source and tabulation files retain reported date precision. Empty CSV fields are missing.\n"
         "6. The trial has no calibrated treatment effect. These files are educational excerpts and cannot support clinical or regulatory decisions.\n"
+        "7. Read examples/README.md for Rust and Python + Rust setup, inputs and all task IDs.\n"
+        "8. Standalone Rust example: cargo run --locked --manifest-path examples/rust/Cargo.toml -- lesson_01\n"
+        "9. After building reviews_clinical with maturin, run python3 -B examples/python_rust.py lesson_01\n"
     ).encode()
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:

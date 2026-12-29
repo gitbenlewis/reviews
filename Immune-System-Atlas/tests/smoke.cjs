@@ -159,7 +159,7 @@ async function interactions(page) {
   assert.match(await body(),/Itching and sneezing/);
   await route(page,'library');
   for(const name of ['Immune-System-evidence.zip','Immune-System-examples.zip']){
-    const [download]=await Promise.all([page.waitForEvent('download'),page.locator(`[download="${name}"]`).click()]);
+    const [download]=await Promise.all([page.waitForEvent('download'),page.locator(`.downloads [download="${name}"]`).click()]);
     assert.equal(download.suggestedFilename(),name);
     assert.ok(fs.readFileSync(await download.path()).equals(fs.readFileSync(path.join(root,'output/data',name))));
   }

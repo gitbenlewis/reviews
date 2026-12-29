@@ -88,11 +88,13 @@ function downloadsPage() {
   return heading('Offline materials','Downloads','Each file is embedded here. You can save it without a network connection.')+
     `<div class="grid3">${[['pdf','Reference guide','Lessons, cases and worked calculations with a source index.'],
       ['evidence','Evidence tables','Public genomic extracts, QC and file provenance, histone records, the method index and data dictionary.'],
-      ['examples','Python & base R','Two complete scripts and matching input tables for the 20 calculations. No packages to install.']].map(([k,t,b])=>
+      ['examples','Worked calculations','All 20 calculations in Python, R, Rust and Python + Rust with matching input tables.']].map(([k,t,b])=>
       `<section class="panel download"><span class="eyebrow">${k==='pdf'?'PDF':'ZIP'} · ${fmt(assets[k].bytes/1024)} KB</span>
       <h2>${q(t)}</h2><p>${q(b)}</p>${action('Download '+(k==='pdf'?'PDF':'ZIP')+' ↓','download',k,'class="btn primary"')}<small>${q(assets[k].name)}</small></section>`).join('')}</div>
-      <section class="panel prose"><h2>Reproduce an exercise</h2><p>Extract the examples ZIP. From that directory run either command to reproduce the strand-specific CpG comparison. Omit X11 to run all exercises.</p>
+      <section class="panel prose"><h2>Reproduce an exercise</h2><p>Extract the examples ZIP. After setup in the README, run any command below to reproduce the strand-specific CpG comparison. Omit X11 to run all exercises.</p>
       <pre><code>python3 analyze.py X11
-Rscript --vanilla analyze.R X11</code></pre><p>The Python example requires Python 3.10 or newer. Output order and units are in the included exercise table. The data use one reference window or public study summaries. No raw sequencing files are required.</p>
+Rscript --vanilla analyze.R X11
+cargo run --locked --manifest-path rust/Cargo.toml -- X11
+python3 -B python_rust.py X11</code></pre><p>The Python example requires Python 3.10 or newer. Output order and units are in the included exercise table. The data use one reference window or public study summaries. No raw sequencing files are required.</p>
       ${link('lab/X11','Open the CpG calculation →')}</section>`;
 }

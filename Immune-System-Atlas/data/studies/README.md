@@ -80,3 +80,5 @@ In [Nakaya and colleagues, Nature Immunology, 2011](https://pmc.ncbi.nlm.nih.gov
 | Hagan et al. and Nakaya et al. | No open redistribution license for the manuscripts was identified. The atlas cites selected numerical findings and provides independent fictional data for practice. |
 
 The review used published articles and the named archive version. The [Europe PMC](https://europepmc.org/) records for PMIDs 35549406, 42297833, 36316475, 36266291 and 21743478 showed no indexed correction or retraction affecting these findings on the review date. Follow the article links for later changes. No source dataset, source figure or individual record is bundled here.
+
+The atlas Library also offers an examples ZIP. Use its `hca` command to compare the recorded public summary in Rust or Python + Rust offline. Its `hca-online` command refreshes the comparison over HTTPS. The six simulated exercises use separate data.

@@ -1,6 +1,6 @@
 # Renal Cell Carcinoma Atlas
 
-[Open the illustrated reader](https://gitbenlewis.github.io/reviews/RCC-Atlas/) · [Read the 67-page guide](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/pdf/RCC-reference-guide.pdf) · [Get 35 evidence tables](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-evidence.zip) · [Try the Python and R exercises](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-examples.zip)
+[Open the illustrated reader](https://gitbenlewis.github.io/reviews/RCC-Atlas/) · [Read the 67-page guide](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/pdf/RCC-reference-guide.pdf) · [Get 35 evidence tables](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-evidence.zip) · [Try the Python, R, Rust and Python + Rust exercises](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-examples.zip)
 
 **Evidence reviewed through 28 December 2026**
 
@@ -30,7 +30,7 @@ Use **Find** or press `/` to look up a gene, disease, trial or source ID. Select
 2. [Trial analyses](output/data/trials.csv) separate endpoints, subgroups and follow-up reports. Of 138 analysis records, 133 cite 53 distinct ClinicalTrials.gov identifiers. One cites the Chinese Clinical Trial Registry. Four list no registry number, including two analyses of a single institutional series. Check eligibility, prior treatment, comparator, assessment method and cutoff before comparing results. [Selected US decisions](output/data/actions.csv) have their own dates and indications. Meeting abstracts and protocols are identified separately.
 3. [Reference index](REFERENCES.md) and [source table](output/data/sources.csv) use the reader’s numbers. In each evidence table, join the IDs in `refs` to `sources.id`. The [evidence archive](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-evidence.zip) includes a table directory, keys, units, rights and missing-value conventions. Preserve an explicit zero and leave missing numeric values blank.
 4. [Illustrated guide](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/pdf/RCC-reference-guide.pdf) includes the chapter sections, cases, eight illustrated plates, ten selected questions with explanations and numbered sources. The reader contains all 60 questions, nine interactive labs and the underlying tables.
-5. [Worked exercises](examples/README.md) reproduce five calculations from the extracted CSV files alone. Both scripts use the same data. Python 3.10 or newer and base R are independent options.
+5. [Worked exercises](examples/README.md) reproduce five calculations from the extracted CSV files alone. All four paths use the same tables. Python 3.10 or newer and base R work independently of Rust.
 
 ## Reproduce this edition
 
@@ -56,3 +56,7 @@ python3 -B RCC-Atlas/collect_cohorts.py --check
 The [TCGA Research Network](https://www.cancer.gov/about-nci/organization/dcb/research-programs/past-programs/tcga) contributed renal cancer data. The atlas groups [Ricketts et al., Table S1](https://pubmed.ncbi.nlm.nih.gov/29617669/) by histology and assay and reorganizes [Clark et al., Table S4](https://pubmed.ncbi.nlm.nih.gov/31675502/) by gene and program. Both adaptations use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [input inventory](output/data/inputs.csv) records dates, queries, releases, rights and digests. Published counts retain their original units. The review includes no participant records.
 
 The structural viewer uses the original [1LM8](https://www.rcsb.org/structure/1LM8) and [7W80](https://www.rcsb.org/structure/7W80) coordinates from the worldwide Protein Data Bank under its [CC0 policy](https://www.rcsb.org/pages/usage-policy). Its distances describe one deposited structure. Missing atoms, species and the limits of the experimental construct matter when interpreting a contact.
+
+## Compare implementations
+
+Open [the exercise](index.html#downloads/e-eligibility) and compare the result with the original scripts. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

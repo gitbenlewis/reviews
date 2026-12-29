@@ -21,11 +21,11 @@ function searchResults(q){
   ...D.cases.map(c=>['case/'+c.slug,'Case '+c.id,c.title+' · '+c.question,c.detail]),
   ...D.methods.map(m=>['tool/'+m.id,'Method',m.name,textOf(m)]),
   ...D.lessons.map(l=>['lesson/'+l.id,'Lesson '+l.id,l.title,textOf(l)]),
-  ...D.exercises.map(e=>['lab/'+e.id,'Exercise '+e.id,e.title,textOf(e)]),
+  ...D.exercises.map(e=>['lab/'+e.id,'Exercise '+e.id,e.title,textOf(e)+' Python R Rust PyO3 Cargo Python + Rust']),
   ...D.glossary.map(g=>['term/'+g.id,'Glossary',g.name,g.meaning]),
   ...D.sources.map(r=>['source-'+r.id,'Source '+r.id,r.title,textOf(r)]),
   ...D.datasets.map(d=>['about','Dataset',d.name,textOf(d)]),
-  ['downloads','Download','PDF, evidence tables and Python / R examples','scripts'],
+  ['downloads','Download','PDF, evidence tables and Python, R, Rust and Python + Rust examples','scripts'],
   ['case/celloracle/projection','Interactive','CellOracle · Gata1 projection and control','grid gradient score virtual loss sensitivity simulation refit'],
   ['case/paired/programs','Interactive','Compare STAT1 and its targets','regulon paired donors cross-validation holdout'],
   ...D.workflows.map(w=>[w.id[0]==='B'?'case/bulk/workflow':'case/paired/workflow','Analysis walkthrough',w.title,w.step]),
@@ -67,7 +67,7 @@ function aboutPage(){
 function downloads(){
  return libraryTabs('downloads')+head('Offline library','Take the atlas with you','These files are embedded in the reader. The examples include worked answers, data and instructions. Open a ZIP by extracting the whole folder first.')+
   `<div class="trio">${D.files.map((f,i)=>`<article class="tile">${tag(f.type+'  ·  '+fmt(f.size/1024,0)+' KiB')}<h3>${html(f.name)}</h3><p>${html(f.description)}</p><small>${html(f.file)}</small><button class="button" data-download="${i}">Save ${f.type} ↓</button></article>`).join('')}</div>
-  <div class="pair mt">${info('Run the small examples','Use base R or Python with the standard library for the paired exercises. Every calculation uses an included table. These scripts do not install software or send requests.')}
+  <div class="pair mt">${info('Run the small examples','Use Python or base R directly. The README also explains the initial build for Rust and Python + Rust. All four paths use the included tables.')}
   ${info('Explore CellOracle','Use the separate walkthrough for the original model inputs and simulation. The reader separates the public archive from the independent fit. No CellOracle package or upstream expression matrix is embedded. '+cites([21,22,23,27]),true)}</div>`;
 }
 function download(i){

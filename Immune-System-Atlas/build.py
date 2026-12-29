@@ -9,6 +9,10 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUTPUT = ROOT / "output" / "data"
@@ -145,6 +149,9 @@ def make_archives(book):
     examples = {n: (directory / n).read_bytes() for n in (
         "README.md", "immune_lab.R", "immune_lab.py", "exercises.json", "expected.tsv")}
     examples.update({"inputs/"+f.name: f.read_bytes() for f in sorted((directory / "inputs").glob("*.csv"))})
+    examples.update(atlas_examples.files(ROOT, extra=("hca.json",)))
+    for name in ("studies/studies.json", "studies/verify_hca.py"):
+        examples[name] = evidence[name]
     products = {"Immune-System-evidence.zip": archive(evidence),
                 "Immune-System-examples.zip": archive(examples)}
     products.update({n: v for n, v in evidence.items() if n.startswith("study-") and n.endswith(".csv")})
@@ -183,7 +190,7 @@ def build(check=False):
     book = load()
     validate(book)
     files = make_archives(book)
-    targets = {ROOT / "index.html": html(book, files).encode(),
+    targets = {ROOT / "index.html": atlas_examples.embed(html(book, files), ROOT).encode(),
                ROOT / "REFERENCES.md": bibliography(book).encode()}
     targets.update({OUTPUT / name: value for name, value in files.items() if name.endswith(".zip")})
     stale = []

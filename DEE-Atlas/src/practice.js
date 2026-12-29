@@ -65,7 +65,7 @@ function practice(which) {
   const lab = which==='labs';
   const records = lab ? D.labs : D.cases;
   return titleBlock('Practice',lab?'Calculation labs':'Evidence cases',lab?
-    'Use published numbers, inspect each formula and run the same calculations in Python or R.':
+    'Use published numbers, inspect each formula and run the same calculations in Python, R, Rust or Python + Rust.':
     'Follow a real study in three steps. Choose an answer to see which observations support it.') +
     tabs('practice',lab?'labs':'cases',[['cases','8 cases'],['labs','12 labs']],'Practice type') +
     `<div class="grid practice">${records.map((r,i)=>`<a class="card" href="#${lab?'labs/'+r.id:'cases/'+r.id+'/1'}"><small>${lab?r.id:'Case '+String(i+1).padStart(2,'0')} · ${esc(r.tag||r.origin)}</small><h3>${copy(r.title)}</h3><span class="link">${lab?'Calculate':'Start case'} →</span></a>`).join('')}</div>`+
@@ -125,5 +125,6 @@ function labPage(id, measure) {
     ${note('Interpretation',l.caution,l.refs)}</section>
     <div><table><caption>Published inputs</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
     <tbody>${words(l.inputs).map(key=>{const f=facts[key], used=active.includes(key);return `<tr class="${used?'used':''}"><th scope="row">${used?'<small>Used</small> ':''}${copy(f.measure)} ${cite(f.refs)}</th><td>${f.value} ${f.unit}</td></tr>`}).join('')}</tbody></table></div></div>
-    ${strip(link('chapter/'+l.lesson,'Read the lesson'),download('DEE-examples.zip','Python and R examples'),link('practice/labs','All labs'))}</div>`;
+    <details><summary>Compare code for ${m.id}</summary><example-code exercise="${id}" calculation="${m.id}"></example-code></details>
+    ${strip(link('chapter/'+l.lesson,'Read the lesson'),download('DEE-examples.zip','Code and inputs'),link('practice/labs','All labs'))}</div>`;
 }

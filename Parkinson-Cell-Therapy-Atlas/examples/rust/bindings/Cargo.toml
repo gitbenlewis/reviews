@@ -1,0 +1,13 @@
+[package]
+name = "reviews-pdcell"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "reviews_pdcell"
+crate-type = ["cdylib"]
+
+[dependencies]
+pdcell-lab = { path = ".." }
+pyo3 = { version = "=0.27.2", features = ["abi3-py310", "extension-module"] }

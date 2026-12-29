@@ -119,6 +119,9 @@ class IntegratedTests(unittest.TestCase):
             for name in expected:
                 self.assertEqual(archive.read(name), files["output/data/" + name])
                 self.assertNotIn(b"extra-private-marker", archive.read(name))
+        with zipfile.ZipFile(io.BytesIO(files["output/data/" + build.EXAMPLES])) as example:
+            self.assertCountEqual(example.namelist(), ["README.md", "compare.py", "pairs.csv", *build.atlas_examples.NATIVE])
+            self.assertEqual(example.read("pairs.csv"), files["output/data/pairs.csv"])
         for item in data["downloads"]:
             name = item["name"]
             folder = "pdf" if name == build.GUIDE else "data"

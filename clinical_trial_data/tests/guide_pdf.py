@@ -31,6 +31,11 @@ for index, page in enumerate(document.pages, 1):
 assert internal[1] == [pages[n] for n in "DM EX DS AE LB RS ADSL ADAE ADLB ADTTE".split()] + [4]
 assert internal[2] == internal[3] == [4]
 assert set(pages.values()) <= set(internal[4]) and 1 in internal[4]
+assert any(url.endswith("CDISC_Interactive_Masterclass.html#code/day29") for url in external)
+for command in ("cargo run --locked --manifest-path examples/rust/Cargo.toml -- day29",
+                "python3 -B examples/python_rust.py day29"):
+    assert command in document.pages[1].extract_text()
+    assert command in (root / "src/cheatsheet.html").read_text(encoding="utf-8")
 
 
 def compact(s):

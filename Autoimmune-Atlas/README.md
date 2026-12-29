@@ -1,10 +1,10 @@
 # Autoimmune Disease Atlas
 
-[Open the atlas](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/) · [Illustrated PDF](output/pdf/Autoimmune-reference-guide.pdf) · [Evidence tables](output/data/Autoimmune-evidence.zip) · [Python and R exercises](output/data/Autoimmune-examples.zip)
+[Open the atlas](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/) · [Illustrated PDF](output/pdf/Autoimmune-reference-guide.pdf) · [Evidence tables](output/data/Autoimmune-evidence.zip) · [Python, R, Rust and Python + Rust exercises](output/data/Autoimmune-examples.zip)
 
 Why can an antibody increase thyroid activity, weaken a muscle or appear in a blood test in someone without the suspected disease? Follow one immune response from the target to the tissue, then look at what a study actually measured.
 
-This selective educational review uses publicly accessible human evidence through **29 December 2026**. Its 40 lessons, 80 explained questions, 32 full profiles, 12 investigations and eight paired exercises are intended for learning. It cannot establish an individual diagnosis, treatment plan, prognosis or trial eligibility.
+This selective educational review uses publicly accessible human evidence through **29 December 2026**. Its 40 lessons, 80 explained questions, 32 full profiles, 12 investigations and eight worked exercises are intended for learning. It cannot establish an individual diagnosis, treatment plan, prognosis or trial eligibility.
 
 ## Where to start
 
@@ -43,3 +43,7 @@ node tests/smoke.cjs
 ```
 
 To compare the snapshot with current ClinicalTrials.gov and GEO records, run `python3 -B tests/check_sources.py` while connected. The check reads public data in memory and leaves the reviewed snapshot unchanged. Review any change in record dates or content before updating. See the [validation report](VALIDATION_REPORT.md) for the build environment, results and limitations.
+
+## Compare implementations
+
+Choose a language on [the first exercise](index.html#exercise/1/rust). The next exercise keeps your choice. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

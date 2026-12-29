@@ -1,6 +1,6 @@
 # Single-cell trajectory analysis
 
-[Open the interactive atlas](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/) · [Read the illustrated guide](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/pdf/Trajectory-reference-guide.pdf) · [Download the tables](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/data/Trajectory-evidence.zip) · [Try Python or R](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/data/Trajectory-examples.zip)
+[Open the interactive atlas](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/) · [Read the illustrated guide](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/pdf/Trajectory-reference-guide.pdf) · [Download the tables](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/data/Trajectory-evidence.zip) · [Try Python, R, Rust or Python + Rust](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/data/Trajectory-examples.zip)
 
 **Where is this cell going, and how could we tell?** Start with a single pancreatic progenitor in a public mouse embryo study. The same cell appears in three analyses. The choice of starting point changes its pseudotime. RNA measurements constrain its local direction. A model of movement between cells assigns probabilities to possible endpoints.
 
@@ -36,3 +36,7 @@ node tests/smoke.cjs
 ```
 
 See the [source register](REFERENCES.md), [input manifest](analysis/inputs.csv), [analysis and reproduction notes](analysis/README.md) and [table dictionary](data/README.md). All study inputs are public. The reader uses fixed model outputs, small calculations on those outputs and labeled teaching examples. Fate probabilities are conditional estimates. Only the clonal study links sampled relatives across collection times.
+
+## Compare implementations
+
+[Choose an exercise](index.html#labs), answer the question, then inspect the calculation. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

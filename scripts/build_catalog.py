@@ -20,7 +20,7 @@ TOPICS = {
 RESOURCES = {
     "guide": ("PDF", "PDF guide", "page", r"(?:output/pdf/)?[\w.-]+\.pdf"),
     "evidence": ("Data", "Evidence tables", "table", r"output/data/[\w.-]+-evidence\.zip"),
-    "examples": ("Code", "Python & R examples", "code", r"output/data/[\w.-]+-examples\.zip"),
+    "examples": ("Code", "Worked examples", "code", r"output/data/[\w.-]+-examples\.zip"),
     "trials": ("Trials", "Trial data", "table", r"[\w.-]+\.csv"),
     "practice": ("Practice", "Practice files", "code", r"data/[\w.-]+\.zip"),
     "offline": ("Offline", "Offline reader", "download", r"[\w.-]+\.(?:html|zip)"),
@@ -85,6 +85,12 @@ def published():
                 raise ValueError(f"{path}: invalid {kind} release path {name!r}")
             if not has_file(path.parent, name):
                 raise ValueError(f"{path}: missing or incorrectly capitalized download {name!r}")
+        languages = chapter.get("exampleLanguages", [])
+        has_examples = bool({"examples", "practice"} & chapter.get("resources", {}).keys())
+        if (not isinstance(languages, list) or bool(languages) != has_examples
+                or any(lang not in ("Python", "R", "Rust", "Python + Rust") for lang in languages)
+                or len(set(languages)) != len(languages)):
+            raise ValueError(f"{path}: provide unique exampleLanguages only for examples or practice downloads")
         chapter["folder"] = path.parent.name
         chapter["url"] = quote(path.parent.name) + "/" + ("" if entry == "index.html" else quote(entry))
         # Older chapters can be promoted without fabricating missing release dates.
@@ -116,9 +122,9 @@ def download_link(c, kind, compact=False):
     url = quote(c["folder"]) + "/" + quote(name)
     filename = c["folder"] + ".html" if path.name == "index.html" else path.name
     ext = path.suffix[1:].upper()
-    languages = c.get("exampleLanguages", []) if kind == "examples" else []
+    languages = c["exampleLanguages"] if kind in ("practice", "examples") else []
     if languages:
-        long = "Worked examples · " + ", ".join(languages)
+        long += " · " + ", ".join(languages)
     detail = f"{long} ({ext})" if kind != "guide" else long
     caption = escape(short if compact else long)
     if not compact:

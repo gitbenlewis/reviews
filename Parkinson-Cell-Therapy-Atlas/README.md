@@ -20,7 +20,7 @@ Open [the offline atlas](index.html) directly in a modern browser with JavaScrip
 | --- | --- |
 | [Reference guide](output/pdf/PD-cell-reference-guide.pdf) | Illustrated PDF with a visit handout, two cases, four profiles, 28 lessons, study records, observations, exercises, glossary and linked references. |
 | [Evidence archive](output/data/PD-cell-evidence.zip) | Nine UTF-8 CSV tables, [field definitions](data/dictionary.md) and a [numbered source register](REFERENCES.md). Match the source keys before using an observation. |
-| [Exercise archive](output/data/PD-cell-examples.zip) | Eight paired Python and R examples with public inputs, explanations and expected output. Extract the entire archive first. See [instructions](examples/README.md). |
+| [Exercise archive](output/data/PD-cell-examples.zip) | Eight examples in Python, R, Rust and Python + Rust with public inputs, explanations and expected output. Extract the entire archive first. See [instructions](examples/README.md). |
 | [Validation report](VALIDATION_REPORT.md) | Evidence selection, known gaps, checks and build environment for this edition. |
 
 ## Scope and limitations
@@ -44,4 +44,8 @@ python3 -B -m unittest discover -s tests -v
 node tests/smoke.cjs
 ```
 
-The browser check uses offline files and a temporary loopback server that serves only the reader. The examples themselves use the Python standard library and base R.
+The browser check uses offline files and a temporary loopback server that serves only the reader. The original examples use the Python standard library and base R.
+
+## Compare implementations
+
+In [E06](index.html#lab/E06), compare the calculations while keeping the measurement units and follow-up visits together. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

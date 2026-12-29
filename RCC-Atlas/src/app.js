@@ -294,7 +294,7 @@ function indexRecords(){
     add('labs/structures/'+m.pdb,'Structure',[m.pdb,m.gene,m.drug].filter(Boolean).join(' · '),'PDB '+values(m),m.refs);
   }
   for(const r of D.cohorts)add('labs/cohorts/'+r.id,'Cohort',r.name,values(r),r.refs);
-  for(const r of D.exercises)add('downloads/'+r.id,'Exercise',r.name,values(r),r.refs);
+  for(const r of D.exercises)add('downloads/'+r.id,'Exercise',r.name,values(r)+' Python R Rust PyO3 Cargo Python + Rust',r.refs);
   for(const item of labs)add('labs/'+item.id,'Lab',item.name,item.summary,item.refs);
   return catalog;
 }
@@ -356,13 +356,14 @@ function downloads(id){
   }
   view.innerHTML=sectionNav('downloads')+heading('Reference','Downloads and scope','The files below are embedded in this atlas. Save a copy to read, print or check a calculation offline.')+
     `<div class="download-grid">
-      <div><h2>Guide and archives</h2><p class="exercise-note">The exercise archive contains scripts for Python and R, the input tables and instructions for reproducing the examples.</p>
+      <div><h2>Guide and archives</h2><p class="exercise-note">The exercise archive contains programs for Python, R, Rust and Python + Rust, the input tables and instructions for reproducing the examples.</p>
         <div class="files">${downloadLinks(files.filter(f=>!f.name.endsWith('.csv')))}</div>
         <h2>Data exercises</h2>
         <div class="exercises">${D.exercises.map((r,i)=>`<details data-exercise="${esc(r.id)}" ${r.id===id?'open':''}>
           <summary>${i+1}. ${esc(r.name)}</summary>
           <p>${esc(r.question)}</p>${fields(r,{method:'Method',interpretation:'Interpretation'})}
           ${refsLine(r)}${links(exerciseLabs[r.id]||[])}
+          <example-code exercise="${esc(r.id)}"></example-code>
         </details>`).join('')}</div>
         <h2>Individual tables</h2><div class="files">${downloadLinks(files.filter(f=>f.name.endsWith('.csv')))}</div>
       </div>

@@ -74,9 +74,11 @@ function makeGuide() {
     `<p>${esc(s.summary)} ${cite(s.refs)}</p>`+
     table(['Measure','Value','Unit','Denominator','Source location'],s.rows.map(r=>[r.label,r.value,r.unit,r.denominator,'['+sourceFor(r.ref).number+'] '+r.locator]))+
     card('Limits.',s.limit)+`<p class="small">${esc(s.uncertainty)}</p><div class="trail">${cross('lab-'+s.lab,'Return to lab '+pad(s.lab))}${s.id==='vaccine'?cross('study-resource','Larger resource →'):''}</div>`,'human'));
-  split(D.exercises,2).forEach((list,n)=>add('work-'+(n+1),'Python and R',title('Simulated data   /   Exercises '+list[0].id+' & '+list[1].id,'Working with the numbers')+
-    `<p class="small">All examples use invented observations. Run the matching programs from the extracted examples folder. The expected.tsv table gives the intermediate results.</p>`+
-    list.map(e=>`<section class="labNote">${tag('Exercise '+e.id+'  /  '+e.input)}<h2>${esc(e.title)}</h2><p class="ask">${esc(e.question)}</p><p>${esc(e.method)}</p>${card('Answer.',e.answer)}<p class="limit">${esc(e.limit)}</p><pre>python3 immune_lab.py ${e.id}       Rscript immune_lab.R ${e.id}</pre>${cross('lab-'+e.lab,'Compare with lab '+pad(e.lab)+' →')}</section>`).join(''),'work'));
+  split(D.exercises,2).forEach((list,n)=>add('work-'+(n+1),'Python, R, Rust and Python + Rust',title('Simulated data   /   Exercises '+list[0].id+' & '+list[1].id,'Working with the numbers')+
+    `<p class="small">These six exercises use invented data. See the ZIP README for Rust setup and expected.tsv for intermediate results.</p>`+
+    list.map(e=>`<section class="labNote">${tag('Exercise '+e.id+'  /  '+e.input)}<h2>${esc(e.title)}</h2><p class="ask">${esc(e.question)}</p><p>${esc(e.method)}</p>${card('Answer.',e.answer)}<p class="limit">${esc(e.limit)}</p><pre>python3 immune_lab.py ${e.id}       Rscript immune_lab.R ${e.id}
+cargo run --locked --manifest-path rust/Cargo.toml -- ${e.id}
+python3 -B python_rust.py ${e.id}</pre>${cross('lab-'+e.lab,'Compare with lab '+pad(e.lab)+' →')}</section>`).join(''),'work'));
   split(D.chapters,4).forEach(list=>add('questions-'+list[0].id,'Review questions',title('Answer key   /   Self-checks','Chapters '+pad(list[0].id)+'–'+pad(list.at(-1).id))+
     list.map(c=>`<article class="answer" id="quiz-${c.id}"><h3>${cross(chAnchor(c.id),pad(c.id)+' · '+c.title)}</h3>
     ${c.quiz.map((q,j)=>`<div><strong>${j+1}. ${esc(q.prompt)}</strong><p><b>${esc(q.choices[q.answer]).replace(/[.]$/,'')}.</b> ${esc(q.explain)}</p></div>`).join('')}</article>`).join(''),'answers'));

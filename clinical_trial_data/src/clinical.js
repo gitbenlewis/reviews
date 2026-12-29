@@ -154,6 +154,7 @@ function markerPanel() {
       })))+hint('Separate subgroup estimates do not test effect modification. Prespecify a treatment × marker interaction, scale, missing-assay strategy and multiplicity control. Positive and negative strata have different event counts.','out')+studyNote(8),'flow');
 }
 pageMap.markers=()=>titleBlock('Translational science / genomics','Biomarkers and clinical outcomes','Follow one issued result from a mock molecular report to a patient-level stratum, then inspect the survival records behind each estimate.')+markerPanel()+
+  box(detail('Reproduce the default FLT3 groups and survival estimates',analysisCode('Biomarkers'))) +
   box(head('Which artifact belongs where?')+table(['Layer','Example','What must survive'],[
     ['Molecular archive','FASTQ → alignment → VCF','Read provenance, reference assembly, caller release, filters, assay scope and sample chain of custody.'],
     ['Reported result','Somatic FLT3-ITD status','Specimen identity, approved interpretation, quality and report version. Link corrected results to earlier reports.'],

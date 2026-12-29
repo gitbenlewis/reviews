@@ -1,6 +1,6 @@
 function practiceIndex(kind){
   const labs=kind==='labs', items=labs?D.exercises:D.cases;
-  return (labs?intro('Practice','Reproducible labs','Explore the evidence, change a condition and check your interpretation. Each calculation also runs offline in Python and R.'):
+  return (labs?intro('Practice','Reproducible labs','Explore the evidence, change a condition and check your interpretation. Compare Python, R, Rust and Python + Rust on the same tables.'):
     intro('Practice','Case walkthroughs','Follow a report or examine a published claim. Each case has three decisions with explanations and links to the underlying evidence.'))+
    `<div class="cards">${items.map((r,i)=>`<a class="card" href="#${kind}/${r.id}"><span class="tag">${labs?r.id:'Case '+(i+1)} · ${fmt(r.origin)}</span>
     <h3>${fmt(labs?r.title:r.name)} ${arrow}</h3><p>${fmt(labs?r.prompt:r.lead)}</p></a>`).join('')}</div>
@@ -47,6 +47,7 @@ function exercise(id,state){
     <aside><div class="tag">Reproduce ${id}</div><p class="small">Run python3 ${id}.py or Rscript ${id}.R inside the extracted folder.</p>
     <details><summary>Expected result · ${esc(r.origin)}</summary><p class="expected">${esc(r.expected)}</p></details>
     <div class="actions">${fileLink('SGC-examples.zip','Scripts + inputs')}${r.inputs.split(' ').map(t=>fileLink(t+'.csv',t+'.csv')).join('')}</div></aside></div>
+    <details><summary>Compare the code and results</summary><example-code exercise="${id}"></example-code></details>
     <div class="between">${anchor(route,'Reset exercise')}
      ${idx+1<D.exercises.length?anchor('labs/'+D.exercises[idx+1].id,'Next · '+D.exercises[idx+1].title):anchor('labs','All exercises')}</div>`;
 }

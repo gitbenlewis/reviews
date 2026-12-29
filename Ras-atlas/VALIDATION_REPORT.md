@@ -57,7 +57,7 @@ The review contains 22 chapters, 146 teaching sections and 44 questions. Each se
 ## Browser and downloads
 
 1. Regenerated the 25 artifacts from an isolated copy of public inputs. Two complete builds with different Python hash seeds matched byte for byte. The check mode detected missing or changed artifacts and left them untouched. Unlisted scripts, an extra dataset, an unrelated image and a private planning file did not enter the outputs. Simulated CRLF line endings on files outside the LF-pinned and binary paths also passed. These checks used macOS, without a native Windows build.
-2. Compared every field in all 20 [CSV tables](output/data/RAS-evidence.zip) to the curated records. The 4,403 exported rows contain 4,626 links to sources. The source IDs, locators and URLs align line for line. All members of both archives match their individual files. The [examples package](output/data/RAS-examples.zip) includes just the instructions, nine synthetic CSVs and the Python and R scripts. Both languages produced the same 47 result rows after extraction, including an absolute path containing spaces.
+2. Compared every field in all 20 [CSV tables](output/data/RAS-evidence.zip) to the curated records. The 4,403 exported rows contain 4,626 links to sources. The source IDs, locators and URLs align line for line. All members of both archives match their individual files. The [examples package](output/data/RAS-examples.zip) includes instructions, nine synthetic CSVs, the Python and R references, the Rust project and its Python driver. The reference scripts produced the same 47 result rows after extraction, including an absolute path containing spaces.
 3. Opened a copy of the HTML with no sibling files and the network disabled. Verified all 146 sections, 132 answer choices, matching explanation text, 425 source records, cohort and co-mutation counts, 64 clinical observations and six cases. Explicitly checked unavailable GENIE results, an empty denominator, an unmeasurable rate, filter resets, keyboard focus, dialog dismissal and calculation limits.
 4. Checked all 755 displayed reference positions and 38 rate estimates. Rotated and reset all 18 structural models. Compared each of the 219 displayed distances and atom labels to the selected coordinates. Following KRAS4A Met189 into 6OIM preserves the requested position and explains the lack of coordinates. Moving to KRAS4B explains why its sequence ends at 188. Tested all 41 drug profiles and the 33 enlarged chemical drawings.
 5. Saved all 23 embedded downloads across four offline Chrome sessions and compared every byte with the files on disk. An initial rapid sequence of downloads in a single session timed out. The checks distribute file saves across sessions. For all tables in a single download, use the evidence ZIP.
@@ -75,8 +75,14 @@ The [build and test commands](README.md#rebuild-and-check) were run locally. The
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [index.html](index.html) | `34875adb7a28290d8d53750765e6a5feb91b488d176ed2b55762533cc603cad7` |
+| [index.html](index.html) | `95d025441d930bec73816fb006131e93ffdbc4aa82c079f8474da8fbfb244c8c` |
 | [RAS-reference-guide.pdf](output/pdf/RAS-reference-guide.pdf) | `b15fd7ff23af15b02e2dc9bc2b34fa10acaa8878f40e01f6ed9383d35b51d3ec` |
 | [RAS-evidence.zip](output/data/RAS-evidence.zip) | `d39fdcdc351289dced77c4f3657dd4ae6d3379bcd3a1c240ad63cb4310acb5b3` |
-| [RAS-examples.zip](output/data/RAS-examples.zip) | `bbcabc7eb7a17afa17122c1f9883ade5fda191c8925bba5bb639118b0025a735` |
+| [RAS-examples.zip](output/data/RAS-examples.zip) | `c287b8c09f360bf413d20ce0928dd2b419bf0a08d0ed2e29c27f57bcf3f94da7` |
 | [REFERENCES.md](REFERENCES.md) | `5d39701c4cb25443a78467402265e1528159daf28c89a2279ad10019e69ca97b` |
+
+## Standalone Rust and Python + Rust
+
+All nine exercises agreed across the four programs. In the clone exercise the carrier fractions of 0.70 and 0.60 bound the overlap between 0.30 and 0.60. The two observations alone do not establish a single clonal history.
+
+From the repository root, `python3 -B tests/example_coverage.py Ras-atlas` checks the extracted [examples](output/data/RAS-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Ras-atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

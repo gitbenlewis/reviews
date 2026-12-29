@@ -222,7 +222,7 @@ class Guide:
             ('burden0','Treatment burden','Who contributed to surgery, safety and questionnaire results?'),
             ('actions0','Dated US actions','What did the regulator consider on that date?'),
             ('targets0','Molecular targets','Which assay and alteration does a claim require?'),
-            ('exercises0','Python and R exercises','Reproduce the calculations in the separate exercise download'),
+            ('exercises0','Compare implementations','Reproduce the calculations in the separate exercise download'),
             ('sources0','Evidence directory','Find a study and follow the link to its source')]
         for i, (key, title, desc) in enumerate(entries):
             y = 216+i*49
@@ -489,7 +489,7 @@ class Guide:
             self.check(y+4,291+i*155)
 
     def exercises(self, group):
-        self.start('Reproduce a calculation','Companion exercises   /   Python and R')
+        self.start('Reproduce a calculation','Python   /   R   /   Rust   /   Python + Rust')
         for i,r in enumerate(group):
             y=144+i*306
             self.rect(X,y,L,33,LIGHT,6)
@@ -501,7 +501,7 @@ class Guide:
                 y=self.text(y,r[key],BODY,11,15,INK,X+53,L-53)+8
             self.cites(r['sources'],y)
             self.check(y,430+i*306)
-        self.label(X,759,'Run solve.py or solve.R in the extracted examples folder. See README.md for definitions.',BODY,10,GRAY)
+        self.label(X,759,'Extract the ZIP. See README.md for solve.py, solve.R, Rust and python_rust.py.',BODY,10,GRAY)
 
     def directory(self, group):
         self.start('Evidence directory','References   /   Select a title to open the original')

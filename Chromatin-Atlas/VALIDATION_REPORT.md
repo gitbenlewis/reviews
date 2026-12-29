@@ -36,6 +36,12 @@ The evidence snapshot covers public material through 28 December 2026. This repo
 
 The check environment used Python 3.12.16, ReportLab 4.4.10, Pillow 13.0.0, pypdf 6.21.4, R 4.5.3, Node.js 24.24.0 and Playwright 1.62.1 with Chrome. PDF layout used the macOS system fonts. Byte reproducibility was checked within that environment.
 
+## Standalone Rust and Python + Rust
+
+Compared all 20 calculations by exercise and field before display rounding. The check uses a relative tolerance of 10⁻¹² or an absolute tolerance of 10⁻¹³ near zero. X01 preserves the 80,000 base interval when changing the coordinate convention.
+
+From the repository root, `python3 -B tests/example_coverage.py Chromatin-Atlas` checks the extracted [examples](output/data/Chromatin-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Chromatin-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## Limits of the review
 
 1. Coverage is bounded by the named source inventories and the review date. A source record can represent a review, abstract, documentation or aggregate table. These records provide different levels of evidence. The chapter does not establish an assay for every chemical state or every variant. The [references](REFERENCES.md) identify the available sources.

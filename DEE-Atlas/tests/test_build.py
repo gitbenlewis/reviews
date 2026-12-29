@@ -54,6 +54,9 @@ class Delivery(unittest.TestCase):
             inputs.extend(f"data/{s}.json" for s in build.TABLES)
             inputs.extend(f"src/{s}.js" for s in build.SCRIPTS)
             inputs.extend(f"examples/{s}" for s in self.scripts)
+            inputs.extend(f"examples/{s}" for s in (*build.atlas_examples.NATIVE, "reader.json"))
+            for module in ("atlas_examples.py", "atlas_examples.js"):
+                shutil.copyfile(ROOT.parent / "scripts" / module, folder / module)
             for name in inputs:
                 (folder / name).parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(ROOT / name, folder / name)
@@ -87,7 +90,7 @@ class Delivery(unittest.TestCase):
     def test_extracted_examples(self):
         with ZipFile(io.BytesIO(self.downloads["DEE-examples.zip"])) as z, tempfile.TemporaryDirectory() as work:
             tables = {"facts", "sources", "labs", "calculations"}
-            expected = self.scripts | {"README.md", "data/dictionary.md"} | {f"data/{t}.csv" for t in tables}
+            expected = self.scripts | set(build.atlas_examples.NATIVE) | {"README.md", "data/dictionary.md"} | {f"data/{t}.csv" for t in tables}
             self.assertCountEqual(z.namelist(), expected)
             self.assertIsNone(z.testzip())
             for name in expected:

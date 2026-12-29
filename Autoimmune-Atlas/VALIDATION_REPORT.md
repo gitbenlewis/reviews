@@ -34,6 +34,12 @@ Reviewed on 29 December 2026 UTC. This report covers the public-data snapshot an
 | PDF inspection | Checked text and consecutive folios on every page, 1,355 internal link annotations, the source and correction URLs, and representative targets. Visually inspected the cover, contents, lesson, profile, antibody, trial, directory and reference layouts. |
 | Root checks | Verified draft exclusion, then the generated catalog, standalone files, links and interactions on the release copy with `python3 -B scripts/build_catalog.py --check`, `python3 -B tests/catalog.py`, `python3 -B scripts/build_atlases.py --check` and `node tests/site.cjs`. |
 
+## Standalone Rust and Python + Rust
+
+The eight exercises matched the Python and R reference programs. The first retains the different UK and US case definitions and observation windows. Count checks distinguish an observed zero from a missing result.
+
+From the repository root, `python3 -B tests/example_coverage.py Autoimmune-Atlas` checks the extracted [examples](output/data/Autoimmune-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Autoimmune-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## Limits
 
 1. The NIH narrative count and the number of displayed labels in its table differ. The index retains the table terms, including old names, associated conditions and overlapping categories. Counts of entries, organs and diagnoses cannot be combined into counts of people.

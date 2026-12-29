@@ -10,6 +10,10 @@ import zipfile
 
 from build_guide import guide
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 TABLES = ("sources", "measurements", "teaching", "cases", "patterns", "studies", "exercises", "glossary")
 SCRIPTS = ("app", "figures", "compare", "practice", "patterns", "evidence", "library", "routes")
@@ -157,6 +161,7 @@ def build():
     for stem in ["common"]+[lab["id"] for lab in data["labs"]]:
         for ext in (".py", ".R"):
             example_files[stem+ext] = read("examples/"+stem+ext).encode()
+    example_files.update(atlas_examples.files(ROOT))
     example_files["README.md"] = read("examples/README.md").encode()
     downloads = {
         "output/data/DEE-evidence.zip": archive(evidence),
@@ -164,7 +169,7 @@ def build():
         "output/pdf/DEE-reference-guide.pdf": guide(data),
     }
     files.update(downloads)
-    files["index.html"] = render(data, {**downloads, **tables})
+    files["index.html"] = atlas_examples.embed(render(data, {**downloads, **tables}), ROOT)
     return files
 
 

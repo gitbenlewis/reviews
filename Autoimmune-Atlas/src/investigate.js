@@ -154,7 +154,7 @@ function cellStudy(key){
 
 function investigation(id,key){
   if(id==='map')return mapPage();
-  if(id==='ana')return studyHead(1,'Does a positive test mean disease?','The study measured antibody recognition in a population.')+anaStudy()+go('exercise/2','Python & R · Survey estimates')+onward('case/antibody/ana','Read the assay');
+  if(id==='ana')return studyHead(1,'Does a positive test mean disease?','The study measured antibody recognition in a population.')+anaStudy()+go('exercise/2','Code · Survey estimates')+onward('case/antibody/ana','Read the assay');
   const l=D.labs.find(x=>x.id===id);
   if(!l)return missing();
   const i=D.labs.indexOf(l);
@@ -164,5 +164,5 @@ function investigation(id,key){
   if(l.check)body+=check(l.check.prompt,l.check.options,l.check.correct,l.check.answer);
   if(id==='tulip')body+=onward('case/tn10','Follow a diabetes trial');
   const next=D.labs[i+1];
-  return body+`<div class="study-end">${profileLinks(l.profiles)}<div class="turn">${go('labs','← Investigations')}${l.exercise?go('exercise/'+l.exercise,'Python & R · '+pad(l.exercise)):''}${next&&id!=='antibody'&&id!=='tulip'?go('case/'+next.id,next.title+' →','btn'):''}</div></div>`;
+  return body+`<div class="study-end">${profileLinks(l.profiles)}<div class="turn">${go('labs','← Investigations')}${l.exercise?go('exercise/'+l.exercise,'Code · '+pad(l.exercise)):''}${next&&id!=='antibody'&&id!=='tulip'?go('case/'+next.id,next.title+' →','btn'):''}</div></div>`;
 }

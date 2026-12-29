@@ -62,11 +62,11 @@ function interviewItem(i,open=false){
     `<h3>Model answer</h3><p>${annotated(a)}</p><p><b>Reasoning</b> ${annotated(why)}</p>`+
     hint('<b>Common mistake</b> '+h(mistake),'src')+
     `<p><b>Follow-up</b> ${h(follow)}</p>`+
-    (py?snippet({py,R:r},'exercise_'+zero(exercise)):'')+row(link('Open this question',interviewRoute(i),'inline-link small')+
+    (py?head('Compare the programming solutions')+snippet({py,R:r},'exercise_'+zero(exercise)):'')+row(link('Open this question',interviewRoute(i),'inline-link small')+
       btn('Save a note',()=>noteDialog(interviewRoute(i)),'link small')),open);
 }
 function interviewList(){
-  const matches=bank.map((_,i)=>i).filter(i=>(prepLevel==='All'||bank[i][0]===prepLevel)&&bank[i].slice(1,6).join(' ').toLowerCase().includes(prepQuery.toLowerCase().trim()));
+  const matches=bank.map((_,i)=>i).filter(i=>(prepLevel==='All'||bank[i][0]===prepLevel)&&(bank[i].slice(1,6).join(' ')+(bank[i][6]?' Python R Rust Python + Rust PyO3':'')).toLowerCase().includes(prepQuery.toLowerCase().trim()));
   const pageSize=10,total=Math.ceil(matches.length/pageSize);
   const change=i=>{prepPage=i;$('interviewList').innerHTML=interviewList();$('interviewList').scrollIntoView({block:'start'});};
   return spread(`<span class="small muted">${matches.length} items · page ${prepPage+1} of ${total||1}</span>`+

@@ -31,3 +31,9 @@
 9. All ten Python tests passed. Negative tests covered unresolved references, cross-study fractions, missing and nonfinite values, invalid counts and units, zero denominators and an indeterminate overlap. The reader and both bundles were checked against their source tables.
 10. Tested the single HTML file offline and the chapter under a local `/reviews/DEE-Atlas/` path. Interaction tests exercised direct links, keyboard navigation, touch, citation focus and corrections, search, browser back, refresh, print and downloads. The exhaustive view sweep rendered the linked fragments and comparison combinations directly. It did not click each possible navigation sequence.
 11. Desktop checks used 1366 CSS pixels and the 683 × 422 viewport at device scale 2 for equivalent 200% reflow. Touch layouts used 320, 390 and 768 CSS pixels. These are Chrome emulations. Physical phones, other browser engines and specialist assistive technology were not tested.
+
+## Standalone Rust and Python + Rust
+
+All twelve exercises matched Python and R. The separate calculation selectors also recovered the output for each of the 38 measures, including its ID, display precision and unit. M01 divides 152 by 235, while M02 uses 152 as its denominator.
+
+From the repository root, `python3 -B tests/example_coverage.py DEE-Atlas` checks the extracted [examples](output/data/DEE-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs DEE-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

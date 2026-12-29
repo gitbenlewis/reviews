@@ -178,10 +178,11 @@ class Evidence(unittest.TestCase):
     def test_archive_runs_in_a_separate_folder(self):
         examples = contents(self.files["output/data/" + build.EXAMPLES])
         self.assertEqual(examples.keys(), {"README.md", "pdac_lab.py", "pdac_lab.R"}
-                         | {k + ".csv" for k in build.EXAMPLE_TABLES})
+                         | {k + ".csv" for k in build.EXAMPLE_TABLES} | set(build.atlas_examples.NATIVE))
         with tempfile.TemporaryDirectory(prefix="PDAC lab ") as tmp:
             root = Path(tmp)
             for name, payload in examples.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_bytes(payload)
                 if name.endswith(".csv"):
                     self.assertEqual(self.csv[name], payload)

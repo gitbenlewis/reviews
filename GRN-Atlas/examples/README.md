@@ -40,3 +40,46 @@ python celloracle_walkthrough.py inputs fit --replay-fit
 ## Attribution
 
 12. `shared.csv` is a filtered and realigned derivative of [BEAR-GRN by Karamveer K and colleagues](https://doi.org/10.5281/zenodo.20704929), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Scores use absolute magnitudes and the maximum per ordered pair. Only pairs shared by the two ranked lists enter this table. See references 24–26 and 77 for context.
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- E11
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py E11
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_grn bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. By default, E01 through E12 are checked against `expected.txt`. To explore changes to these inputs, append `--explore` after the exercise ID.
+
+### Check an exported CellOracle result
+
+The nine checks `O1` through `O9` correspond to the steps in the reader’s Python guide. Replace `O9` in the commands to change the step.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml -- O9
+python3 -B python_rust.py O9
+```
+
+Inspect [the checks](rust/src/oracle.rs) with [the network summaries](data/oracle.json) and [the local simulation](data/simulation.json). These checks use exported values. Only the separate [Python walkthrough](celloracle_walkthrough.py) reads the original tutorial inputs, verifies their hashes, fits the network and runs the perturbation. Agreement on exported values cannot validate those fits.

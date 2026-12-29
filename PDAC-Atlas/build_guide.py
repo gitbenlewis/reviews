@@ -1378,7 +1378,7 @@ class Guide:
     def methods(self):
         y = self.begin("The guide is a selective educational companion to the offline PDAC Atlas. It covers evidence available through 22 December 2026. Study protocols describe intended comparisons.")
         y = self.section(y, "Reproduce a worked example",
-                         "The example archive contains pdac_lab.py and pdac_lab.R. The two versions use the same aggregate tables. Compare the KRAS and TP53 overlap in counts.csv, the G12D labels in alleles.csv and the two gain definitions in dosage.csv. In contrasts.csv, leave exact counts blank when the investigators reported only a rounded yield. The mixture exercise in purity.csv uses invented values.",
+                         "The example ZIP covers Python, R, Rust and Python + Rust. Use its README to compare the same inputs. Compare the KRAS and TP53 overlap in counts.csv, the G12D labels in alleles.csv and the two gain definitions in dosage.csv. In contrasts.csv, leave exact counts blank when the investigators reported only a rounded yield. The mixture exercise in purity.csv uses invented values.",
                          "g-msk-hub g-panels b-p40929627 e-absolute")
         y = self.section(y, "Read the register and the study record together",
                          "The following pages list every source in the reader. Entries include the stable source ID used in sources.csv, where the exact locations appear. The linked title opens the original online. A page number returns to the first place this guide cites the source. Entries without a page number support the wider reader. A publication date, registry update and analysis cutoff can differ.",

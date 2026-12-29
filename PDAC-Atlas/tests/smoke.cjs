@@ -418,7 +418,7 @@ async function checkDownloads(page, include) {
     await route(page, 'downloads/' + row.id, 'details[open]');
     await contains(box, row.question, row.method, row.interpretation);
     await checkRefs(box, row);
-    await box.locator('summary').press('Enter');
+    await box.locator(':scope > summary').press('Enter');
     assert.equal(new URL(page.url()).hash, '#downloads');
   }
 }

@@ -10,6 +10,10 @@ import zipfile
 from illustration import plate
 from build_guide import guide
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 TABLES = ('sources', 'cohorts', 'teaching', 'histology', 'biology', 'clinical', 'drugs', 'cases', 'exercises')
 SCRIPTS = ('app', 'labs', 'reader', 'evidence', 'practice', 'finder', 'routes')
@@ -127,9 +131,10 @@ def build():
     scripts = ['README.md'] + [key + ext for key in ['common', *(r['id'] for r in data['exercises'])]
                                for ext in ('.py', '.R')]
     examples.update({name: read('examples/'+name).encode() for name in scripts})
+    examples.update(atlas_examples.files(ROOT))
     files['output/data/SGC-examples.zip'] = archive(examples)
     files['output/pdf/SGC-reference-guide.pdf'] = guide(data)
-    files['index.html'] = render(data, {**files, **tables})
+    files['index.html'] = atlas_examples.embed(render(data, {**files, **tables}), ROOT)
     return files
 
 

@@ -40,13 +40,17 @@ class Products(unittest.TestCase):
 
     def test_evidence_and_exercise_archives(self):
         cases = (("GRN-evidence.zip",tables(self.data),{"inputs.csv","REFERENCES.md","dictionary.md"}),
-                 ("GRN-examples.zip",exercise_inputs(self.data),set(build.EXAMPLES)|{"REFERENCES.md"}))
+                 ("GRN-examples.zip",exercise_inputs(self.data),set(build.EXAMPLES)|set(build.atlas_examples.NATIVE)|
+                  {"REFERENCES.md", "rust/src/oracle.rs", "data/oracle.json", "data/simulation.json"}))
         for name, mapping, extras in cases:
             with zipfile.ZipFile(io.BytesIO(self.files["output/data/"+name])) as archive:
                 self.assertIsNone(archive.testzip())
                 self.assertEqual(set(archive.namelist()),set(k+".csv" for k in mapping)|extras)
                 for entry in archive.namelist():
-                    self.assertEqual(Path(entry).name,entry)
+                    if "/" in entry:
+                        self.assertEqual(name, "GRN-examples.zip")
+                        self.assertIn(entry, extras)
+                        self.assertEqual(archive.read(entry), (build.ROOT / ("" if entry.startswith("data/") else "examples") / entry).read_bytes())
                     if entry.endswith(".csv"):
                         reader = csv.DictReader(io.StringIO(archive.read(entry).decode("utf-8")))
                         self.assertTrue(reader.fieldnames)

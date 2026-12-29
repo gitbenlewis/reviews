@@ -55,3 +55,9 @@ node tests/smoke.cjs
 | Catalog | From the repository root, `python3 -B scripts/build_catalog.py --check` and `python3 -B tests/catalog.py` passed. The published reader appears in both the homepage and the repository README. |
 
 9. **Scope of verification.** This work does not establish causal effects or comparative superiority. WGCNA, PyWGCNA, GENIE3, SCENIC, SCENIC+, VIPER and decoupler were among the methods discussed without new package fits. The K562 comparison reuses deposited rankings. The atlas does not perform a new differential expression test, kinetic fit or formal rewiring analysis. External links and evolving datasets may change. Only Chrome was exercised, including emulated touch. This report describes the release files before deployment.
+
+## Standalone Rust and Python + Rust
+
+The twelve exercises matched Python, R and the saved answers. The additional O1–O9 commands check exported CellOracle data, including the direction and masking of vectors. Fitting the original model still requires the separate Python workflow.
+
+From the repository root, `python3 -B tests/example_coverage.py GRN-Atlas` checks the extracted [examples](output/data/GRN-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs GRN-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

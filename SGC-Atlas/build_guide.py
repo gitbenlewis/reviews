@@ -240,7 +240,7 @@ class Guide:
             ('reports', 'Study summaries', 'Inspect eligibility, outcome definitions, safety and follow-up.'),
             ('timeline', 'HRAS evidence timeline', 'Distinguish a clinical series, a poster and a development plan.'),
             ('actions', 'Dated US decisions', 'Read biomarker and population restrictions with the source label.'),
-            ('exercises', 'Worked exercises', 'Reproduce the calculations with the companion Python and R scripts.'),
+            ('exercises', 'Worked exercises', 'Compare Python, R, Rust and Python + Rust in the examples ZIP.'),
             ('glossary', 'Glossary', 'Look up the language of pathology, assays and study outcomes.'),
             ('bibliography', 'Sources', 'Follow a publication title to the original item when online.')]
         for key, name, desc in items:

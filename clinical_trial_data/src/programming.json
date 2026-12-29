@@ -440,8 +440,8 @@
       ]
     },
     {
-      "title": "Start with the Python examples",
-      "body": "Run each lesson’s Python snippet from the project root in an external interpreter with pandas. Each reads the original CSVs and leaves them unchanged. Use the shorter R companion to compare a result. Changing a browser scenario does not change the files on disk. Compare with the initial settings or deliberately export the affected datasets and update the input paths.",
+      "title": "Run the same calculation from a CSV",
+      "body": "Run each lesson’s Python snippet from the project root in an external interpreter with pandas. Each reads the original CSVs and leaves them unchanged. Use the shorter R companion to compare a result. For the Rust paths, keep the CSV fields as strings through import. The standalone program uses the csv crate. Python + Rust reads rows with Python’s csv module, sends a batch through PyO3 and formats the returned measures. The operations example checks text identifiers and reshaped vital signs after import. XPORT needs a separate reader. Changing a browser scenario does not change the files on disk. Compare with the initial settings or deliberately export the affected datasets and update the input paths.",
       "refs": [
         "pCsv",
         "pDates",

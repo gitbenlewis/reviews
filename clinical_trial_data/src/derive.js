@@ -171,6 +171,6 @@ pageMap.derive=()=>{
       config+(n==='ADLB'?labEditor():'')+(['ADLB','ADVS'].includes(n)?liveChange(n):'')+(n!=='ADTTE'?impactLine():'')+
       detail('Designed edge cases',`<p>${h(spec[4])}</p>`+caseButtons()),'flow')+
     (n==='ADTTE'?tteSettings():'')+analysisOutput(n)+
-    box(head('5  Verification and code',link('All scripts','code','btn mini'))+
-      hint(h(spec[5]),'out')+analysisCode(n)+refs(['aAdam',...(n==='ADTTE'?['aTte','aEln']:[])]),'flow');
+    box(head('5  Verification and code',link('Full analysis','code/analysis','btn mini'))+
+      hint(h(spec[5]),'out')+(n==='ADLB'?link('Field guide · day-29 changes','code/day29','inline-link small'):'')+analysisCode(n)+refs(['aAdam',...(n==='ADTTE'?['aTte','aEln']:[])]),'flow');
 };

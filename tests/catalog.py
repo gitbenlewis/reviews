@@ -47,11 +47,25 @@ def main():
         meta = json.loads(chapter.read_text())
         if meta["status"] != "published":
             continue
-        for name in meta.get("resources", {}).values():
+        for kind, name in meta.get("resources", {}).items():
             asset = chapter.parent / name
             if asset.suffix == ".zip":
                 with zipfile.ZipFile(asset) as archive:
                     assert archive.testzip() is None, name
+                    if kind in ("examples", "practice"):
+                        members = archive.namelist()
+                        languages = set()
+                        if any(n.endswith(".py") and not n.endswith("python_rust.py") for n in members):
+                            languages.add("Python")
+                        if any(n.endswith(".R") for n in members):
+                            languages.add("R")
+                        if any(n.endswith("rust/src/main.rs") for n in members):
+                            languages.add("Rust")
+                        if any(n.endswith("python_rust.py") for n in members):
+                            assert any(n.endswith("rust/bindings/src/lib.rs") for n in members), name
+                            languages.add("Python + Rust")
+                        assert languages == set(meta["exampleLanguages"]), (name, languages)
+
                     assert not any("agent_files" in n or n.endswith(".PLAN.md") for n in archive.namelist())
             elif asset.suffix == ".pdf":
                 with asset.open("rb") as reader:
@@ -120,6 +134,9 @@ def main():
         (folder / "study.pdf").rename(folder / "Study.pdf")
         build()
         assert "Example-Review/Study.pdf" in outputs[0].read_text(encoding="utf-8")
+        data["exampleLanguages"] = ["Rust"]
+        metadata.write_text(json.dumps(data), encoding="utf-8")
+        build(failure="exampleLanguages")
         data["status"] = "draft"
         metadata.write_text(json.dumps(data), encoding="utf-8")
         build()

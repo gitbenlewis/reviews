@@ -266,7 +266,7 @@ function labView(l) {
     </div></div>
     <div class="twocol labSummary">${summary('Interpretation',l.lesson)}${summary('Limits',l.limit,'warm')}</div>
     <div class="sourceLine">Evidence ${refs(lessonRefs)}</div>
-    ${exercises.length?`<section class="band">${tag('Python and R   /   Simulated exercises')}${exercises.map(x=>details(x.title,`<p>${esc(x.question)}</p><p>${esc(x.method)}</p>${details('Worked answer',esc(x.answer)+' '+esc(x.limit))}<div class="flow">${download(x.input,'Input CSV')}${link('library','Programs and solutions')}</div>`)).join('')}</section>`:''}
+    ${exercises.length?`<section class="band">${tag('Simulated exercises   /   Compare code')}${exercises.map(x=>details(x.title,`<p>${esc(x.question)}</p><p>${esc(x.method)}</p>${details('Worked answer',esc(x.answer)+' '+esc(x.limit)+`<example-code exercise="${x.id}">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>`)}<div class="flow">${download(x.input,'Input CSV')}${link('library','Programs and solutions')}</div>`)).join('')}</section>`:''}
     <section class="band">${tag('Related chapters')}${reading(l.chapters)}</section>
     ${pager(prev?['labs/'+prev.slug,prev.title]:['labs','All labs'],next?['labs/'+next.slug,next.title]:['library','Library'])}`;
 }

@@ -15,6 +15,10 @@ from urllib.parse import urlsplit
 import collect_cohorts as cohorts
 from data.structures.geometry import read_model
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 GUIDE = "RCC-reference-guide.pdf"
 EVIDENCE = "RCC-evidence.zip"
@@ -361,12 +365,13 @@ def add_downloads(root, data, guide):
     examples = {"examples/" + k: read_text(root, "examples/" + k).encode()
                 for k in ("README.md", "rcc_lab.py", "rcc_lab.R")}
     examples.update({"output/data/" + k + ".csv": tables[k + ".csv"] for k in EXAMPLE_TABLES})
+    examples.update(atlas_examples.files(root, "examples/"))
     files = {f"output/pdf/{GUIDE}": guide,
              f"output/data/{EVIDENCE}": archive({"README.md": table_guide(), **tables}),
              f"output/data/{EXAMPLES}": archive(examples)}
     files.update({"output/data/" + name: payload for name, payload in tables.items()})
     labels = {GUIDE: "Illustrated reference guide", EVIDENCE: "All evidence tables and data notes",
-              EXAMPLES: "Python and R exercises with data"}
+              EXAMPLES: "Exercises with data · Python, R, Rust and Python + Rust"}
     labels.update({name + ".csv": label for name, (label, _) in TABLES.items()})
     data["downloads"] = []
     for path, payload in files.items():
@@ -412,7 +417,7 @@ def outputs(root=ROOT):
     data = read_data(root)
     files = add_downloads(root, data, build_guide(data))
     files["REFERENCES.md"] = references(data["sources"])
-    files["index.html"] = standalone(root, data)
+    files["index.html"] = atlas_examples.embed(standalone(root, data), root)
     return files
 
 

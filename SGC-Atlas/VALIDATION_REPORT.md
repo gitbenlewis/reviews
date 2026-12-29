@@ -40,6 +40,12 @@ The local checks used Python 3.12.16, ReportLab 4.4.10, pypdf 6.21.4, pdfplumber
 | Guide | Rendered the 74-page PDF, inspected page sheets and selected full-size pages, and verified extracted text, bookmarks, annotation targets, all 62 external destinations and print bounds. Linked targets were compared to the source table. Results do not guarantee future availability of external sites. |
 | Repository | `python3 -B scripts/build_catalog.py --check` and `python3 -B tests/catalog.py` passed from the repository root. The local draft was absent from the public catalog. Build inputs and archive members exclude planning and scratch files. |
 
+## Standalone Rust and Python + Rust
+
+The ten exercises agreed across the four programs. X01 uses the same 508 cases with two reference populations, yielding 8.9% of all tumors and 25.6% of malignant tumors.
+
+From the repository root, `python3 -B tests/example_coverage.py SGC-Atlas` checks the extracted [examples](output/data/SGC-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs SGC-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## Limits
 
 7. This is a targeted educational review. The literature search does not establish completeness, patient-level independence across papers or clinical validity of the teaching examples. Full texts and source datasets were not uniformly available. No raw study reanalysis or individual treatment comparison was attempted.

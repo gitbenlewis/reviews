@@ -1,6 +1,6 @@
 # Six immune system exercises
 
-**All inputs and outputs are simulated.** The examples use invented people, visits, cell counts and outcomes. They are separate from the human studies in the atlas. Repeated letters in different files refer to different fictional people.
+**Exercises 1–6 use simulated inputs and outputs.** The examples use invented people, visits, cell counts and outcomes. They are separate from the human studies in the atlas. Repeated letters in different files refer to different fictional people.
 
 ## Run and check the examples
 
@@ -110,3 +110,52 @@ The assumed addition happens instantly. Real recall responses take time. This mo
 | Relative risk reduction | (4% − 1%) / 4% | 75% |
 
 The absolute reduction corresponds to **30 fewer people with symptoms per 1,000** in this example. The relative reduction uses the control risk as its denominator. If control risk is zero, the relative reduction is undefined. The trial is unrelated to the measurements in exercise 4.
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- 1
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py 1
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_immune bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. The default command runs the six simulations.
+
+## Check public counts separately
+
+The [recorded summary](hca.json) contains aggregate counts from Human Cell Atlas catalog `dcp60` on 29 December 2026. Project `04e4292c-f62f-4098-ae9b-fd69ae002a90` covers 12 donors and 100 specimens. Each site can include the same people. Compare each row separately to `studies/studies.json`. Avoid adding the rows.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml -- hca
+python3 -B python_rust.py hca
+```
+
+To query the public service, use one of the following commands with an internet connection. These checks do not change the files. If counts differ, inspect project membership and catalog version before drawing conclusions.
+
+```sh
+python3 -B studies/verify_hca.py
+cargo run --locked --manifest-path rust/Cargo.toml --features online -- hca-online
+python3 -B python_rust.py hca-online
+```

@@ -379,7 +379,7 @@ function references() {
 
 function downloads() {
   const file=d=>`<a href="${d.uri}" download="${h(d.name)}"><span><b>${h(d.label)}</b><small>${h(d.name)}</small></span><span aria-hidden="true">↓</span></a>`;
-  view.innerHTML=tabs('downloads')+intro('Offline materials','Downloads','Use the printable guide, open the full evidence tables or work through the synthetic examples in Python and R. All files are embedded in this page.')+
+  view.innerHTML=tabs('downloads')+intro('Offline materials','Downloads','Use the printable guide, open the full evidence tables or work through the synthetic examples in Python, R, Rust and Python + Rust. All files are embedded in this page.')+
   `<section class="bundles">${D.downloads.filter(d=>!d.name.endsWith('.csv')).map(file).join('')}</section>
    <div class="section-head"><h2>Individual tables</h2><span class="hint">UTF-8 CSV</span></div>
    <div class="files">${D.downloads.filter(d=>d.name.endsWith('.csv')).map(file).join('')}</div>
@@ -1202,11 +1202,12 @@ function exercises(id) {
   const pack=D.downloads.find(f=>f.name==='RAS-examples.zip');
   view.innerHTML=tabs('exercises')+intro('Computational biology','Work through the data','These small, synthetic datasets illustrate analytical choices. View the input, work through a method and check the interpretation.',read(22))+
     `<div class="tools exercise-select">${choices('exercise','Exercise',D.exercises.map((r,i)=>[r.id,pad(i+1)+' · '+r.name]),ex.id)}
-      ${pack?`<a class="primary" href="${pack.uri}" download="${pack.name}">Python, R and inputs ↓</a>`:go('downloads','Download examples')}</div>
+      ${pack?`<a class="primary" href="${pack.uri}" download="${pack.name}">Code and inputs ↓</a>`:go('downloads','Download examples')}</div>
     <div class="split exercise" data-record="${ex.id}"><section>
       <div class="kicker">Synthetic example</div><h2>${h(ex.question)}</h2><p>${h(ex.example)}</p>
       <h3>Method</h3><p>${h(ex.method)}</p><div id="calculator"></div>
       <details><summary>Reveal the worked answer</summary><p>${h(ex.answer)}</p>${caution(ex.limitation)}</details>
+      <details><summary>Compare the code and results</summary><example-code exercise="${h(ex.id)}"></example-code></details>
       ${cite(ex.refs)}
     </section><aside><div class="kicker">Input · ${rows.length} rows</div><h3>${h(ex.file.split('/').pop())}</h3>
       <div class="scrollbox" tabindex="0" role="region" aria-label="Synthetic input">
@@ -1257,7 +1258,7 @@ function searchAtlas() {
     for(const c of D.chapters)add('chapter/'+c.number,'Chapter '+pad(c.number),c.title,indexText(c));
     for(const [route,label,name] of library) {
       const rows=route==='structures'?D.complexes:route==='sequence'?D.isoforms:D[route];
-      for(const r of rows) add(`${route}/${r.pdb||r.id}`,label,name(r),indexText(r));
+      for(const r of rows) add(`${route}/${r.pdb||r.id}`,label,name(r),indexText(r)+(route==='exercises'?' Python R Rust PyO3 Cargo Python + Rust':''));
     }
     for(const [key,label] of Object.entries(studies))add('assays/'+key,'Assay',label,D.assays.filter(r=>r.group===key).map(indexText).join(' '));
     for(const c of D.cohorts)add('landscape/'+c.id,'Cohort',c.disease+' · '+c.project,indexText(c));

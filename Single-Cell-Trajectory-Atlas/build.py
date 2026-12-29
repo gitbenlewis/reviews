@@ -4,12 +4,16 @@ import base64
 import json
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 MODULES = ["core", "graphics", "home", "pancreas", "fates", "evidence", "library", "app"]
 DOWNLOADS = [
     ("pdf/Trajectory-reference-guide.pdf", "Illustrated guide", "application/pdf"),
     ("data/Trajectory-evidence.zip", "Evidence tables", "application/zip"),
-    ("data/Trajectory-examples.zip", "Python and R exercises", "application/zip"),
+    ("data/Trajectory-examples.zip", "Python, R, Rust and Python + Rust", "application/zip"),
 ]
 
 
@@ -58,7 +62,7 @@ def main():
     write("REFERENCES.md", references(d).encode(), check)
     for name, contents in archives(d):
         write("output/data/"+name,contents,check)
-    write("index.html",reader(d).encode(),check)
+    write("index.html",atlas_examples.embed(reader(d), ROOT).encode(),check)
     print("Verified reader, source list and both archives." if check else "Built reader, sources and archives.")
 
 

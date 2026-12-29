@@ -9,13 +9,17 @@ from pathlib import Path
 
 from illustration import brain, cell_plate
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 TABLES = ("sources", "programs", "studies", "outcomes", "decisions", "timeline", "lessons", "glossary", "exercises")
 SCRIPTS = ("views", "cases", "studies", "library", "app")
 DOWNLOADS = (
     ("pdf/PD-cell-reference-guide.pdf", "Reference guide", "Illustrated lessons, both cases, study profiles, exercises and linked references."),
     ("data/PD-cell-evidence.zip", "Evidence tables", "CSV files, field definitions and a numbered source list. Includes study identifiers, populations, visit windows and decisions."),
-    ("data/PD-cell-examples.zip", "Python and R exercises", "Eight worked answers in two languages, with published inputs, source notes and expected results."),
+    ("data/PD-cell-examples.zip", "Worked exercises", "Python, R, Rust and Python + Rust with published inputs, source notes and expected results."),
 )
 
 
@@ -131,9 +135,10 @@ def outputs() -> dict[str, bytes]:
     evidence = {**tables, "dictionary.md": (ROOT / "data/dictionary.md").read_bytes(), "REFERENCES.md": refs}
     examples = {name: (ROOT / "examples" / name).read_bytes()
                 for name in ("README.md", "exercises.py", "exercises.R", "expected.txt")}
+    examples.update(atlas_examples.files(ROOT))
     examples.update({f"{name}.csv": tables[f"{name}.csv"] for name in ("outcomes", "decisions", "studies", "exercises", "sources")})
     files = {DOWNLOADS[0][0]: guide(data), DOWNLOADS[1][0]: archive(evidence), DOWNLOADS[2][0]: archive(examples)}
-    return {"index.html": reader(data, files), "REFERENCES.md": refs,
+    return {"index.html": atlas_examples.embed(reader(data, files), ROOT), "REFERENCES.md": refs,
             **{f"output/{k}": v for k, v in files.items()},
             **{f"examples/{k}": v for k, v in examples.items() if k.endswith(".csv")}}
 

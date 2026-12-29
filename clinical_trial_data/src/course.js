@@ -109,7 +109,7 @@ function completeModule(n){
 function modulePicker(m){return combo('Module',m.id,modules.map(x=>[x.id,zero(x.id)+' · '+x.title]),v=>go('course/'+v),'wide','moduleChoice');}
 pageMap.course=()=>{
   const m=moduleAt(arg);
-  if(!m)return titleBlock('Library / 15 modules','Course modules','Read in order or open the workbench alongside a topic. Each module includes a practical task, Python example, shorter R companion and scored check.',link('30-day plan','plan','btn'))+
+  if(!m)return titleBlock('Library / 15 modules','Course modules','Read in order or open the workbench alongside a topic. Each module has a practical task, a scored check and examples in Python, R, Rust and Python + Rust.',link('30-day plan','plan','btn'))+
     box(head('Your course',tag(state.done.length+' / 15 complete','out'))+meter(state.done.length,15)+modules.map(x=>moduleLine(x)).join(''))+
     box(head('The clinical data lifecycle')+`<div class="flow" id="lifecycle">${lifecycle()}</div>`);
   const n=m.id,done=state.done.includes(n);
@@ -125,7 +125,8 @@ pageMap.course=()=>{
     `<article class="box prose">${m.sections.map((s,i)=>`<section id="lessonSec${i}" style="scroll-margin-top:80px">
        ${head(`<span class="muted">${zero(i+1)} </span>${h(s.title)}`,tag(s.kind,s.kind))}
        ${s.body.map(p=>'<p>'+annotated(p)+'</p>').join('')}${refs(s.refs)}</section>`).join('')}</article>`+
-    box(head('Practice in the study',launchLab(n))+`<p>${annotated(m.exercise)}</p>`+detail('Python example and concise R companion',langPair(m),true)+
+    box(head('Practice in the study',launchLab(n))+`<p>${annotated(m.exercise)}</p>`+detail('Run the example · Python, R, Rust or Python + Rust',langPair(m),true)+
+      (n===10?link('Optional check · one event and one censor on day 118','code/operations','inline-link small'):'')+
       hint('<b>Takeaway</b> '+annotated(m.takeaway),'out')+
       spread(link('Take the module quiz','quiz/'+n,'btn primary')+navigation()),'flow');
 };

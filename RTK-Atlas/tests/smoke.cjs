@@ -482,7 +482,7 @@ async function checkDirectories(page, part, parts) {
 
 async function checkDownloads(page, part, parts) {
   const tables = [...Object.keys(data), 'quizzes'];
-  const names = [...tables.map(name => name + '.csv'), 'RTK-evidence.zip', 'RTK-reference-guide.pdf'].sort();
+  const names = [...tables.map(name => name + '.csv'), 'RTK-evidence.zip', 'RTK-examples.zip', 'RTK-reference-guide.pdf'].sort();
   assert.deepEqual((await attrList(page.locator('a[download]'), 'download')).sort(), names);
   for (const [i, name] of names.entries()) {
     const file = path.join(root, 'output', name.endsWith('.pdf') ? 'pdf' : 'data', name);

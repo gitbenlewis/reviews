@@ -1,0 +1,14 @@
+{
+  "key": "crc",
+  "python": "crc_lab.py",
+  "r": "crc_lab.R",
+  "nested": true,
+  "units": [
+    ["e-ex-screening", "Predictive value", "screening", "With 100 cancers among 20,000 people, 80 true and 995 false positives give a predictive value of 7.4419%."],
+    ["e-ex-overlap", "Overlap of assay files", "overlap", "For TCGA-COAD, 458 + 428 − 459 = 427 cases with both file types."],
+    ["e-ex-selection", "Panel eligibility", "selection", "Removing 214 off-panel specimens leaves 124 TCF7L2-positive specimens among 920 eligible, or 13.4783%."],
+    ["e-ex-mixture", "Linear RNA mixture", "mixture", "Holding all three profiles fixed, the matrix marker rises from 23.85 to 50.25 illustrative linear RNA units."],
+    ["e-ex-blood", "Who enters each landmark?", "landmark", "Ten people enter at week 4 and eight at week 12. K has an unknown recurrence status at week 52 in both comparisons."],
+    ["e-ex-response", "An exact response interval", "response", "For 54 responses in 116 evaluable people, the exact 95% interval is 37.2381% to 56.0457%. The notice gives a different lower bound."]
+  ]
+}

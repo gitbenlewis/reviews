@@ -40,3 +40,35 @@ An empty difference is the expected result. Numeric values are rounded to six de
 ## Where the methods come from
 
 See the atlas chapters on cancer cohorts and computational interpretation for the full references. Important starting points include [MANE transcripts](https://pubmed.ncbi.nlm.nih.gov/35388217/), RefSeq [KRAS](https://www.ncbi.nlm.nih.gov/nuccore/NM_004985.5), [NRAS](https://www.ncbi.nlm.nih.gov/nuccore/NM_002524.5) and [HRAS](https://www.ncbi.nlm.nih.gov/nuccore/NM_005343.4), [tumor purity](https://pubmed.ncbi.nlm.nih.gov/22544022/), [clonal reconstruction](https://pubmed.ncbi.nlm.nih.gov/33398189/), [Chronos](https://pubmed.ncbi.nlm.nih.gov/34930405/), [DepMap 26Q3](https://forum.depmap.org/t/announcing-the-26q3-release/4692), [expression footprints](https://pubmed.ncbi.nlm.nih.gov/29295995/), [protein normalization](https://pubmed.ncbi.nlm.nih.gov/21551504/), [biological replication](https://pubmed.ncbi.nlm.nih.gov/34584091/) and [sources of plasma DNA](https://pubmed.ncbi.nlm.nih.gov/31768066/). The numerical exercises were created for this review.
+
+## Rust and Python + Rust
+
+Extract the whole archive. Work in the folder containing this README and `rust/`. Keep the relative paths intact. You can still run the original examples independently. The Rust library computes the results in both new paths. The Python companion prepares the inputs and calls the compiled extension directly.
+
+### Standalone Rust
+
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+cargo run --locked --manifest-path rust/Cargo.toml -- r-ex-variants
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
+### Python + Rust
+
+Use Python 3.10 or later with Rust installed. In a fresh macOS or Linux shell outside Conda, create a virtual environment and install the pinned build tool. Rebuild after each edit to Rust.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install maturin==1.10.2
+cd rust/bindings
+maturin develop --release --locked
+cd ../..
+python3 -B python_rust.py r-ex-variants
+```
+
+On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
+
+Read [the Python calls](python_rust.py), [the reviews_ras bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. Leave the adjacent data directory in its original location when extracting the archive.

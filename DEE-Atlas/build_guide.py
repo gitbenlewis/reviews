@@ -195,7 +195,7 @@ class Book:
         for row in self.data["labs"]:
             self.index_item(row["title"], row["id"], row["id"])
         self.y += 18
-        self.flow("In the interactive edition, open Library for the data dictionary, CSV tables, and scripts in Python and R. No entry of patient information is required.", 11)
+        self.flow("In the interactive edition, open Library for the data dictionary, CSV tables and examples in Python, R, Rust and Python + Rust. No entry of patient information is required.", 11)
         self.page("methods", "About the evidence", "Reading the evidence", True)
         self.panel("Scope and date", "Selected public evidence reviewed through 28 December 2026. This educational review is not a clinical assessment, a systematic review or a treatment recommendation. It contains no patient-level records or simulated observations.")
         self.flow("The general course considers causes and development as well as the seizures. The separate KCNT1 section includes epilepsy presentations outside DEE. Current syndrome classifications and older study names are preserved side by side.")

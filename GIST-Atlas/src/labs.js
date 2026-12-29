@@ -17,7 +17,7 @@ const items = [
   ['evolution','One tumor, several branches','Follow two lesions over time in a fictional case. Compare what individual biopsies and a blood draw can reveal about KIT.'],
   ['imaging','Reading a CT scan','Try six fictional examples. Compare the change in diameter with the change in attenuation at the first follow-up.'],
   ['plasma','A plasma result in context','Reconstruct the INTRIGUE biomarker population and see how the same 213 participants yield three different percentages.'],
-  ['exercises','Python and R exercises','Use the offline scripts to reproduce counts, resolve duplicate events and check a published denominator.']
+  ['exercises','Compare code and results','Use the offline scripts to reproduce counts, resolve duplicate events and check a published denominator.']
 ].map(([id,name,summary])=>({id,name,summary,refs:[...new Set(records[id].flatMap(r=>r.refs))]}));
 
 const fraction=(n,d)=>d?((n*100/d).toFixed(1)+'%'):'Unavailable';
@@ -266,11 +266,12 @@ function exercises(host,api){
         <p>${esc(r.method)}</p><p class="lab-fine">Find the output rows for <b>${esc(row)}</b>. ${cite(r.refs)}</p>
         <details><summary>Check your interpretation</summary><h3>${esc(result)}</h3><p>${esc(r.interpretation)}</p></details>
       </section>
-      <section class="lab-panel"><span class="smallcap">Offline · two languages</span><h2>Run either script</h2>
-      <p>Extract the full archive. In a terminal, open the extracted folder and run one of these commands. Both scripts read only the included tables.</p>
+      <section class="lab-panel"><span class="smallcap">Offline · four ways to run</span><h2>Explore the code</h2>
+      <p>Extract the full archive. Run the reference scripts below or choose Rust or Python + Rust for the selected exercise.</p>
       <div class="lab-code"><b>Python 3.10 or newer</b><code>python3 -B gist_lab.py</code><b>Base R</b><code>Rscript --vanilla gist_lab.R</code></div>
       <p>${pkg?`<a class="lab-link" href="${esc(pkg.uri)}" download="${esc(pkg.name)}">Download scripts and tables (ZIP) ↓</a>`:nav('downloads','Find the exercise bundle')}</p>
-      </section></div>`;
+      </section></div>
+      <details><summary>Compare the code and results</summary><example-code exercise="${esc(r.id)}"></example-code></details>`;
   });
 }
 

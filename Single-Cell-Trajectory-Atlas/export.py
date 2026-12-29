@@ -5,6 +5,10 @@ import json
 import zipfile
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -78,6 +82,7 @@ def archives(d):
         enumerate(d["transport"]["runs"]["balanced"]["mass"][0],1))
     for name in ("README.md","check.py","check.R","expected.txt"):
         practice[name] = (ROOT/"examples"/name).read_bytes()
+    practice.update(atlas_examples.files(ROOT))
     practice["exercises.md"] = "\n\n".join(
         f'## {r["id"]} · {r["title"]}\n\n{r["prompt"]}\n\n{r["answer"]}' for r in d["labs"])+"\n"
     tables_by_name["README.md"] = (ROOT/"data"/"README.md").read_bytes()

@@ -135,6 +135,13 @@ hr{border:none;height:1px;background:var(--line);margin:16px 0}
 .tabs>*{font-size:.906rem;font-weight:580;border-bottom:3px solid transparent;white-space:nowrap;padding:9px 1px;color:var(--dim);text-decoration:none}
 .tabs>.active,.tabs>*:hover{border-color:var(--sea);color:var(--sea);text-decoration:none}
 .tabs>*:focus-visible{outline-offset:-3px}
+.program-menu>.tabs,.program>.tabs{flex-wrap:wrap;gap:3px 16px;overflow:visible}
+.program,.program .spread,.program .row{min-width:0;max-width:100%}
+.program .spread>code{flex:1 1 22rem;min-width:0;padding:.55em .7em}
+.program .spread>.small{overflow-wrap:anywhere}
+.program .tabs button{min-height:42px}
+.program .note{font-size:.92rem}
+#manualCopy{width:100%}
 .list-item{padding:12px 0;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
 .list-item:first-child{border-top:0}
 .list-item:last-child{padding-bottom:0}
@@ -252,7 +259,8 @@ dialog::backdrop{background:#0c223a69;backdrop-filter:blur(2px)}
  #sidebar,#top,#footer,#toast,.noprint,dialog,.skip,.btn,.tabs,.filterbar{display:none!important}
  #workspace{margin:0}#main{padding:0;max-width:none}.box{box-shadow:none;padding:6pt;border:0}.sheet{break-before:page}.sheet:first-child{break-before:auto}
  .scroll,.box.flush{overflow:visible;border:0}table,table.records{font-size:8pt;white-space:normal}th,td{padding:4pt 6pt;overflow-wrap:anywhere}
+ .language-sheet th,.language-sheet td{padding:3pt 4pt;line-height:1.32}
  h1,h2,h3,summary{break-after:avoid}tr,.note,svg,.list-item{break-inside:avoid}.duo,.split,.asidegrid{display:block}a,button{color:inherit}
- pre{white-space:pre-wrap;max-height:none;overflow-wrap:anywhere;color:black;background:white}pre *{color:black!important}
+ pre{white-space:pre-wrap;max-height:none;overflow-wrap:anywhere;color:black;background:white}pre *{color:black!important;white-space:pre-wrap}
  @page{margin:14mm}
 }

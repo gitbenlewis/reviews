@@ -14,10 +14,15 @@ from urllib.parse import urlsplit
 
 from PIL import Image
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 REVIEW = date(2026, 12, 22)
 GUIDE = "RTK-reference-guide.pdf"
 EVIDENCE = "RTK-evidence.zip"
+EXAMPLES = "RTK-examples.zip"
 DATASETS = {
     "biology": ("pathways", "experiments", "alterations"),
     "reference": ("families", "receptors", "features", "assays", "cohorts", "pairs"),
@@ -321,11 +326,15 @@ def evidence_files(data):
     return files
 
 
-def downloads(data, guide):
+def downloads(data, guide, root=ROOT):
     files = evidence_files(data)
+    examples = atlas_examples.files(root, extra=("README.md", "compare.py"))
+    examples["pairs.csv"] = files["output/data/pairs.csv"]
+    files["output/data/" + EXAMPLES] = archive(examples.items())
     files["output/pdf/" + GUIDE] = guide
     labels = {k + ".csv": (v[0], "text/csv;charset=utf-8") for k, v in TABLES.items()}
     labels[EVIDENCE] = ("All evidence tables", "application/zip")
+    labels[EXAMPLES] = ("ERBB2 · Python, Rust and Python + Rust", "application/zip")
     labels[GUIDE] = ("Printable reference guide", "application/pdf")
     data["downloads"] = []
     for path, payload in files.items():
@@ -364,9 +373,9 @@ def outputs(root):
 
     data = read_data(root)
     embed_structures(root, data)
-    files = downloads(data, build_guide(data))
+    files = downloads(data, build_guide(data), root)
     files["REFERENCES.md"] = references(data["sources"])
-    files["index.html"] = standalone(root, data)
+    files["index.html"] = atlas_examples.embed(standalone(root, data), root)
     return files
 
 

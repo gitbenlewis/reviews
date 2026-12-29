@@ -63,7 +63,7 @@ function home(){
   ${jump('trials','Study comparisons','Put two analysis populations side by side.')}
   ${jump('actions','US regulatory decisions','Read dated indications and limits.')}
   ${jump('drugs','Drug index','Find mechanisms and the relevant study arms.')}
-  ${jump('exercises','Python and R','Rebuild ten calculations from fixed inputs.')}
+  ${jump('exercises','Python, R, Rust and Python + Rust','Rebuild ten calculations from fixed inputs.')}
   ${jump('downloads','Field guide and data','Save the illustrated PDF and evidence tables.')}</div></section>`;
 }
 function preview(key){
@@ -193,7 +193,7 @@ function drugs(t){
 }
 function exercises(id){
   const x=get(D.exercises,id);
-  if(!x)return titleBlock('Ten calculations','Run the same example in Python and R. The first exercise uses study counts. The others use synthetic data. Open an exercise to see the expected values.')+
+  if(!x)return titleBlock('Ten calculations','Choose Python, R, Rust or Python + Rust. The first exercise uses study counts. The others use synthetic data. Open an exercise to see the expected values.')+
     download('NSCLC-examples.zip')+`<div class="list">${D.exercises.map(e=>jump('exercises/'+e.id,e.title,e.input,chapterId(e.id))).join('')}</div>`;
   const results=D.expected.filter(r=>r.exercise===x.id);
   const lab=['rna','oncoprint','landscape','purity','rna','mixture','mixture','survival','liquid','timeline'][+x.id-1];
@@ -201,7 +201,7 @@ function exercises(id){
     pair(panel(`${eyebrow('Try it')}<p>${esc(x.task)}</p><details class="reveal"><summary>Check your interpretation</summary><p>${esc(x.answer)} ${ref(x.sources)}</p></details>
     <div class="note">${esc(x.caveat)}</div>${button('labs/'+lab,'Open related lab →')}`),
     panel(eyebrow('Expected output')+results.map(r=>field(r.measure,esc(r.value))).join('')+'<p class="sub">Fractions use the 0–1 scale. Values are printed to six decimals.</p>'))+
-    `<div class="row">${download('NSCLC-examples.zip')}${button('exercises/'+(+x.id%10+1),'Next exercise →')}</div>`;
+    `<example-code exercise="${esc(x.id)}">${download('NSCLC-examples.zip')}</example-code><div class="row">${button('exercises/'+(+x.id%10+1),'Next exercise →')}</div>`;
 }
 function sources(){
   return titleBlock('Evidence and scope','Selected primary studies, method papers and dated regulatory records. Follow a source to its locator and the pages that use it.')+
@@ -216,8 +216,8 @@ const tableNotes={
 };
 function downloads(){
   return titleBlock('Take the atlas offline','All files below are embedded in this page. The reference guide includes cited readings, worked figures and a question key.')+
-    `<div class="grid">${[['NSCLC-reference-guide.pdf','Illustrated field guide'],['NSCLC-evidence.zip','Evidence tables and dictionary'],['NSCLC-examples.zip','Python and R exercises']].map(([name,label])=>panel('<h3>'+label+'</h3>'+download(name)+'<p class="sub">'+Math.round(D.files[name].bytes.length*.75/1024)+' KiB</p>')).join('')}</div>
-    <h2>Individual tables</h2>${Object.entries(tableNotes).map(([k,label])=>field(label,download(k+'.csv'))).join('')}
+    `<div class="grid">${[['NSCLC-reference-guide.pdf','Illustrated field guide'],['NSCLC-evidence.zip','Evidence tables and dictionary'],['NSCLC-examples.zip','Python, R, Rust and Python + Rust']].map(([name,label])=>panel('<h3>'+label+'</h3>'+download(name)+'<p class="sub">'+Math.round(D.files[name].bytes.length*.75/1024)+' KiB</p>')).join('')}</div>
+    <example-code></example-code><h2>Individual tables</h2>${Object.entries(tableNotes).map(([k,label])=>field(label,download(k+'.csv'))).join('')}
     <div class="note">Source IDs in each table join to sources.csv. Open identifier fields as text in spreadsheet programs to retain leading zeros. Source links require internet access. ${link('sources','Read the review scope')}.</div>`;
 }
 function indexRecords(){
@@ -227,7 +227,7 @@ function indexRecords(){
     const url=section==='trials'?reportURL(r):section+'/'+r.id;
     const extra=section==='trials'?D.burden.filter(x=>x.trial===r.id):section==='chapter'?D.questions.filter(x=>x.chapter===r.id):section==='cases'?D.steps.filter(x=>x.route===r.id):[];
     const refs=new Set([r,...extra].flatMap(x=>(x.sources||'').split(' ')));
-    const keywords=[r,...extra].map(searchable).join(' ');
+    const keywords=[r,...extra].map(searchable).join(' ')+(section==='exercises'?' python r rust pyo3 cargo':'');
     entries.push({label,url,section,refs:[...refs],keywords});
   });
   add(D.chapters,'chapter',r=>r.id+' · '+r.title);

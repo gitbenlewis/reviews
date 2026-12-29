@@ -31,7 +31,7 @@ The *KCNT1* section starts with a different question. How often did researchers 
 | File | Contents |
 | --- | --- |
 | [Evidence ZIP](output/data/DEE-evidence.zip) | 13 CSV tables, the [data dictionary](data/dictionary.md) and [84 numbered sources](REFERENCES.md) |
-| [Examples ZIP](output/data/DEE-examples.zip) | 12 pairs of Python and base R programs, local inputs, 38 checked results and [instructions](examples/README.md) |
+| [Examples ZIP](output/data/DEE-examples.zip) | 12 exercises in Python, base R, Rust and Python + Rust, local inputs, 38 checked results and [instructions](examples/README.md) |
 | [Validation report](VALIDATION_REPORT.md) | Evidence checks, discrepancies, reproducibility, browser tests and limits |
 
 ## Scope
@@ -56,3 +56,7 @@ node tests/smoke.cjs
 
 8. Maintain the JSON tables and dictionary in `data/`, browser sources in `src/`, guide in `build_guide.py` and calculation scripts in `examples/`. The build refreshes the generated HTML, bibliography, CSV copies, guide and both ZIPs from named inputs. The tests exercise the single file offline and through a temporary loopback server.
 9. From the repository root, check discovery and navigation with `python3 -B scripts/build_catalog.py --check`, `python3 -B tests/catalog.py` and `node tests/site.cjs`.
+
+## Compare implementations
+
+Start with [the first lab](index.html#labs/X01) to check which children enter the denominator. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

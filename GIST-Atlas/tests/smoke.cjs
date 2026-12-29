@@ -498,7 +498,7 @@ async function checkLabs(page, include) {
         assert.deepEqual(await result.locator('.lab-results dd').allTextContents(),
           [all.people - analyzed.people, analyzed.people - detectable.people, detectable.people - kit.people].map(String));
       } else if (name === 'exercises') {
-        await result.locator('summary').click();
+        await result.getByText('Check your interpretation',{exact:true}).click();
         await contains(result, row.method, row.interpretation, 'gist_lab.py', 'gist_lab.R');
         const href = await result.locator('a[download="GIST-examples.zip"]').getAttribute('href');
         assert.ok(Buffer.from(href.split(',')[1], 'base64').equals(fs.readFileSync(path.join(root, 'output/data/GIST-examples.zip'))));

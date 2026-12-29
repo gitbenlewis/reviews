@@ -15,7 +15,7 @@ const shortcuts=[
   ['labs','Calculations','Worked results from public data'],
   ['glossary','Glossary','Terms and definitions'],
   ['files','File guide','Start with a file format'],
-  ['downloads','Downloads','PDF guide, public tables and Python and R examples'],
+  ['downloads','Downloads','PDF guide, public tables and examples in Python, R, Rust and Python + Rust'],
   ['methods','Methods and scope','Coverage, omissions, evidence and corrections'],
   ['sources','Sources','Public records and publications']
 ];
@@ -27,7 +27,7 @@ const searchItems=[
   ...D.lessons.map(v=>['lesson/'+v.id,v.title,v.id+' · '+v.question,v.read+' '+v.decide]),
   ...assays.map(v=>[methodRoute(v.id),v.name,v.group+' · '+v.alias,v.measure]),
   ...D.cases.map(c=>['cases/'+c.slug,c.title,c.id+' · Guided case',c.opening]),
-  ...D.exercises.map(x=>['lab/'+x.id,x.title,x.id+' · '+x.question,x.method]),
+  ...D.exercises.map(x=>['lab/'+x.id,x.title,x.id+' · '+x.question,x.method+' Python R Rust PyO3 Cargo Python + Rust']),
   ...D.formats.map(x=>['files/'+x.id,x.name,'File guide · '+x.unit]),
   ...D.guide.terms.map(x=>['lesson/'+x.lesson,x.name,x.definition]),
   ...region.genes.map(g=>['locus/'+g.name,g.name,'GRCh38 · '+g.id,g.gene]),

@@ -452,11 +452,14 @@ class Book:
             if reported:
                 self.para(reported[0]["locator"], 10, color=GRAY, step=14)
                 self.para("   ·   ".join(f'{r["label"]} {r["value"]:,}' for r in reported), 10, color=GRAY, step=14)
-            if self.y > 650:
+            if self.y > 628:
                 raise ValueError(f"Exercise too long on {key}: {self.y}")
-            self.box(M, 648, WIDTH, 47, "#e8eff7", 5)
-            self.text("Unpack the examples ZIP. Run either command in the extracted folder.", M+11, 666, 10, SANS, INK)
-            self.text(f"python3 analyze.py {key}              Rscript --vanilla analyze.R {key}", M+11, 683, 10, BOLD, BLUE)
+            self.box(M, 633, WIDTH, 62, "#e8eff7", 5)
+            self.text("Extract the ZIP. Follow README.md for Rust setup, then choose one command.", M+11, 650, 10, SANS, INK)
+            self.text(f"python3 analyze.py {key}", M+11, 667, 10, BOLD, BLUE)
+            self.text(f"Rscript --vanilla analyze.R {key}", M+324, 667, 10, BOLD, BLUE)
+            self.text(f"cargo run --locked --manifest-path rust/Cargo.toml -- {key}", M+11, 684, 10, BOLD, BLUE, max_width=301)
+            self.text(f"python3 -B python_rust.py {key}", M+324, 684, 10, BOLD, BLUE)
             self.refs_line(lab["sources"])
 
     def directory(self, name, heading, group, records, color):

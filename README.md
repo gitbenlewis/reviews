@@ -6,6 +6,12 @@ Explore interactive atlases, research reviews and a clinical trial data course b
 
 Press `/` to search by topic, gene, trial or method. Copy the address to share your search, topic and sort order. The downloads library lists offline readers, PDF guides, evidence tables, trial data and practice files. Chapter references and review dates describe the scope of the evidence.
 
+## Run an example
+
+Search the [download library](https://gitbenlewis.github.io/reviews/#downloads) for `Rust`, `Python + Rust` or `PyO3`. Look for **Worked examples** in an atlas or **Practice files** in the clinical course. Extract the complete ZIP and read its README. The readers show the source and run instructions. The programs run locally on your computer.
+
+Start with [six fictional observations](https://gitbenlewis.github.io/reviews/NSCLC-Atlas/#exercises/8) to see how censoring changes a survival calculation. [Call the Rust function from Python](NSCLC-Atlas/examples/README.md#call-the-rust-function-from-python) and check each step by hand. For a second example, [reverse the denominator](https://gitbenlewis.github.io/reviews/RTK-Atlas/#downloads) in a comparison of ERBB2 alterations. Each standalone Rust program and its Python extension share one Rust library. The original Python and R programs remain independent where offered.
+
 ## Chapters
 
 <!-- BEGIN GENERATED CHAPTERS -->
@@ -24,7 +30,7 @@ Follow p53 signaling from DNA damage to cell fate and see how TP53 mutations hel
 
 ### [Clinical trial data](https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html)
 
-Follow a fictional acute myeloid leukemia trial from source records to CDISC datasets, then analyze safety and survival in Python and R.
+Follow a fictional acute myeloid leukemia trial from source records to CDISC datasets, then analyze safety and survival in Python, R, Rust or Python + Rust.
 
 ### [RAS signaling in cancer](https://gitbenlewis.github.io/reviews/Ras-atlas/)
 
@@ -123,6 +129,19 @@ node tests/site.cjs
 The test serves the public pages under `/reviews/` on a temporary loopback port. It checks shareable searches, filters, reading paths and sorting, compares downloads with the release files, follows each chapter link and exercises interactive content. Missing assets, JavaScript errors and pages stuck loading fail the check. If you use Playwright’s bundled Chromium, set `BROWSER_CHANNEL=chromium`.
 
 The local site test also checks the standalone acute myeloid leukemia and myelodysplastic syndromes atlases without network access and compares the downloaded trial CSV with its companion file. It requires no R installation. [GitHub Actions](.github/workflows/reviews.yml) also runs the [course checks](clinical_trial_data/VALIDATION_REPORT.md), including the Python and R examples, numerical comparisons, PDF checks and offline browser tests.
+
+### Check the downloadable programs
+
+From the repository root, run `python3 -B tests/example_coverage.py --inspect` to compare exercise IDs, source files and ZIP contents. Run `node tests/examples.cjs` with the browser setup above to check code panels and downloads on a local server and from offline files.
+
+For the numerical checks, use Python 3.12 with pip, NumPy and maturin 1.10.2, stable Rust with Cargo and rustfmt, and R with the survival package. The [review workflow](.github/workflows/reviews.yml) lists the tested package versions. The first compilation can download pinned crates.
+
+```sh
+python3 -B tests/example_coverage.py NSCLC-Atlas
+python3 -B tests/example_coverage.py
+```
+
+The first command checks one atlas. The second checks all published packages that list Python + Rust. Both extract the downloads into temporary directories, build the standalone programs, install each Python extension in a separate environment and check the results. Use `--drafts` with an explicit chapter folder to test an unpublished package locally. `tests/catalog.py` checks each published download’s language labels against its files.
 
 ### Check Safari on an iPhone
 

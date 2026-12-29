@@ -189,20 +189,23 @@ table([100,197,243],[
     ("ADaM ADLB","Baseline BASE = 1.32. Baseline flag ABLFL = Y.","Use the latest eligible nonmissing measurement. Day 1 needs an explicit pre-dose marker."),
     ("Visit selection","Days 28 and 30 tie for day 29. Day 28 wins. AVAL = 0.80.","Choose the closest day within ±3, then earlier day, then sequence. Set analysis flag ANL01FL = Y."),
     ("Result","Change CHG = 0.80 − 1.32 = −0.52. Percent change PCHG = −39.39%.","Use 100 × CHG / BASE. Leave PCHG missing when BASE is zero or missing.")],size=9.95)
-callout("<b>Two clocks</b> &nbsp; Randomized 1 Jan 2025. First dose 2 Jan. Relative to first dose, 1 Jan is day −1 and 2 Jan is day 1. Add 1 only to nonnegative date differences. An incomplete date such as 2025-01 cannot support an exact day without an explicit imputation rule.")
-section("02","Reproduce the selected change with Python and pandas")
+callout("<b>Two clocks</b> &nbsp; Randomization on 1 Jan is dose day −1. First dose on 2 Jan is day 1. Add 1 only to nonnegative differences. A partial date such as 2025-01 gives no exact day without imputation.")
+section("02","Reproduce day-29 change in Python, Rust or Python + Rust")
 code("""import pandas as pd
 x = pd.read_csv("data/adam/ADLB.csv")
 q = x.query("PARAMCD == 'NEUT' and AVISITN == 29 and ANL01FL == 'Y' and SAFFL == 'Y'")
 assert not q.duplicated(["STUDYID", "USUBJID"]).any()
 assert (q.CHG - (q.AVAL - q.BASE)).abs().dropna().lt(1e-10).all()
-print(q.groupby("TRT01A").CHG.agg(["count", "mean"]))""")
-para("<b>Read the code</b> &nbsp; STUDYID identifies the study. AVISITN is the analysis visit number. Mean change by actual treatment, in 10<super>9</super>/L. Control −0.0041 (54 measured), experimental +0.0478 (55 measured). In R, apply the same filter and use <b>tapply(q$CHG, q$TRT01A, mean, na.rm=TRUE)</b>.",9.8)
+print(q.groupby("TRT01A").CHG.agg(["count", "mean"]))
+# Rust: cargo run --locked --manifest-path examples/rust/Cargo.toml -- day29
+# Python + Rust: python3 -B examples/python_rust.py day29""")
+para("<b>Check the mean</b> &nbsp; Actual control −0.0041 (54 measured), experimental +0.0478 (55 measured), in 10<super>9</super>/L. Run the commands from the extracted folder after setup in examples/README.md. In R, use the same filter and <b>tapply(q$CHG, q$TRT01A, mean, na.rm=TRUE)</b>.",9.8)
 section("03","Trace a baseline biomarker into survival analysis")
-para("<b>Assay → GF → ADSL → ADTTE.</b> Each Genomics Findings (GF) row here holds one test result for a specimen and target. Specimen BM-001 has an FLT3 internal tandem duplication (ITD) detected before randomization. GF records the gene symbol (GFSYM = FLT3) and standardized text result (GFSTRESC = POSITIVE). ADSL.FLT3 defines the survival subgroup.")
-para("<b>Check the denominator.</b> Of 120 participants, 39 were positive, 77 negative and 4 unknown. Keep failed assays separate. Verify specimen identity, collection date, assay scope and pipeline version. Different subgroup p-values alone do not establish an interaction.")
-para("<b>Subgroup check</b> &nbsp; Join ADTTE to ADSL by study and participant. Filter for overall survival and positive tests. The 39 participants split into 23 experimental and 16 control by assignment.")
-finish([("CDISC genomics","https://www.cdisc.org/standards/foundational/genomics"),sdtm,adam,("pandas joins","https://pandas.pydata.org/docs/reference/api/pandas.merge.html")])
+para("<b>Assay → GF → ADSL → ADTTE.</b> A Genomics Findings (GF) row pairs one test with one specimen. In BM-001, GFSYM = FLT3 and GFSTRESC = POSITIVE record an internal tandem duplication detected before randomization. ADSL.FLT3 defines the survival subgroup.")
+para("<b>Check the denominator.</b> Of 120 people, 39 were positive, 77 negative and 4 unknown. Keep assay failures separate. Check specimen, date, assay scope and pipeline version. Different subgroup p-values cannot establish an interaction.")
+para("<b>Subgroup check</b> &nbsp; Join ADTTE to ADSL by study and person. For overall survival, 23 positive participants were assigned experimental treatment and 16 control.")
+finish([("CDISC genomics","https://www.cdisc.org/standards/foundational/genomics"),sdtm,adam,("pandas joins","https://pandas.pydata.org/docs/reference/api/pandas.merge.html"),
+        ("Day 29 code","https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#code/day29")])
 start(3,"Clinical interpretation","Survival, safety and interview checks",
       "Always specify the population, time origin, event and censoring rule. These study-specific examples use European LeukemiaNet (ELN) 2022 response categories and a 30 June 2026 cutoff.")
 section("01","Four clocks for the same participant")

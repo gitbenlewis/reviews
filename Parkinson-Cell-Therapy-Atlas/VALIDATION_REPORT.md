@@ -43,10 +43,16 @@ Run the [build and test commands](README.md) with the tools below. Counts descri
 1. Tested 84 core views and both case controls in a nonpersistent macOS WebKit view at 320, 390, 768 and 1360 pixels with external navigation blocked. Corrected overflow from long lesson titles in the native selector. No horizontal page overflow remained in these checks.
 2. Inspected desktop and narrow layouts. An offline axe-core scan at 390 pixels found no violations under the selected WCAG 2.0 A/AA, 2.1 A/AA and 2.2 AA tags across 118 views. A separate scan resolved every internal link and route selection in those views. These checks do not establish full accessibility conformance.
 3. Rendered representative guide pages and checked all pages for text outside the margins and overlapping characters on the same baseline. All 584 link rectangles were inside their pages. Internal targets resolved and the set of external link addresses matched the register. Browser printing was checked separately on ten views in Letter and A4. The exPDite printout now uses three pages with repeated column headings on both paper sizes.
-4. Verified the self-contained downloads against explicit file lists. The evidence ZIP contains only nine tables, their dictionary and the reference list. The exercise ZIP contains five tables, instructions, two scripts and the expected answers. No full journal papers, individual patient records, proprietary questionnaires or third-party figures are distributed.
+4. Verified the self-contained downloads against explicit file lists. The evidence ZIP contains only nine tables, their dictionary and the reference list. The exercise ZIP contains five tables, instructions, Python and R references, standalone Rust, a Python extension with its driver and the expected answers. No full journal papers, individual patient records, proprietary questionnaires or third-party figures are distributed.
 
 ## Environment and remaining limits
 
 The local build used macOS 26.7.3, Python 3.12.16, ReportLab 4.4.10, pypdf 6.21.4, R 4.5.3, Node.js 24.24.0, Playwright 1.62.1 and Chrome 159.0.8154.113. Arial and Georgia supplied the embedded font subsets. The builder can also locate Liberation Sans and Serif on Linux. A different font, renderer or library version can change line breaks and binary output. The Linux fallback was not exercised.
 
 Some publisher pages presented browser checks, a supplementary download timed out and direct registry access varied. Public full text, individual figures, indexed records and original documents were used where available. Outbound addresses were checked for identity and structure. Continuous availability of every external page was not established. These checks did not include testing with a physical phone, screen reader or printer. They do not constitute independent clinical assessment.
+
+## Standalone Rust and Python + Rust
+
+All eight exercises agreed with the Python and R references and the saved output. E01 counts four of six OFF assessments and five of six ON assessments in the same six people. Repeated examinations do not increase the number of recipients.
+
+From the repository root, `python3 -B tests/example_coverage.py Parkinson-Cell-Therapy-Atlas` checks the extracted [examples](output/data/PD-cell-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Parkinson-Cell-Therapy-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

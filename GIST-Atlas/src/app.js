@@ -304,6 +304,7 @@ function indexRecords(){
       add(routeFor(key,r),titles[key],title(r),values(r)+' '+(site?.pdb||''),[...(r.refs||[]),...(site?.refs||[])]);
     }
   }
+  for(const r of D.exercises)add('labs/exercises/'+r.id,'Exercise',r.question,r.method+' Python R Rust PyO3 Cargo Python + Rust',r.refs);
   for(const item of labs)add('labs/'+item.id,'Lab',item.name,item.summary,item.refs);
   return catalog;
 }

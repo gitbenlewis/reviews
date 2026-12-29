@@ -7,6 +7,10 @@ import json
 from pathlib import Path
 import zipfile
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import atlas_examples
+
 ROOT = Path(__file__).resolve().parent
 STAMP = (2026, 12, 29, 0, 0, 0)
 
@@ -80,13 +84,13 @@ def build(check=False):
         for ext in ("py", "R"):
             fname = key + "." + ext
             examples[fname] = (ROOT / "examples" / fname).read_bytes()
-            x[ext] = examples[fname].decode()
         expected = key + ".txt"
         examples[expected] = (ROOT / "examples" / expected).read_bytes()
         x["expected"] = examples[expected].decode()
     notes = {"sources.csv": csv_bytes(refs), "REFERENCES.md": bibliography,
              "dictionary.md": (ROOT / "data/dictionary.md").read_bytes()}
     examples["README.md"] = (ROOT / "examples/README.md").read_bytes()
+    examples.update(atlas_examples.files(ROOT))
     downloads["examples"] = archive({**examples, **notes})
     downloads["evidence"] = archive({**{name + ".csv": body for name, body in csvs.items()}, **notes})
     for key, body in downloads.items():
@@ -98,7 +102,7 @@ def build(check=False):
     html = html.replace("/* CSS */", (src / "reader.css").read_text()).replace("/* CODE */", code + "\nrender();")
     # Escape '<' inside JSON so even source titles cannot end a script element.
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    output("index.html", html.replace("/* DATA */", payload).encode())
+    output("index.html", atlas_examples.embed(html.replace("/* DATA */", payload), ROOT).encode())
     print("Verified" if check else "Built", data["chapter"]["title"], "·", len(refs), "sources")
 
 

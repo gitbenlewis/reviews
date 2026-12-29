@@ -34,10 +34,10 @@ const searchItems=[
  ...D.cases.map(c=>['Investigation',c.name,'case/'+c.id,[c.tag,c.intro,c.study].join(' ')]),
  ...D.lessons.map(l=>['Lesson '+l.id,l.title,'lesson/'+l.id,[l.idea,l.detail,l.task].join(' ')]),
  ...D.tools.map(t=>['Method',t.name,'lesson/'+t.lesson,t.output+' '+t.tip]),
- ...D.labs.map(l=>['Exercise '+l.id,l.title,'lab/'+l.id,l.prompt]),
+ ...D.labs.map(l=>['Exercise '+l.id,l.title,'lab/'+l.id,l.prompt+' Python R Rust PyO3 Cargo Python + Rust']),
  ...D.genes.map(g=>['Gene',g.name,'case/velocity?gene='+g.name,'pancreas phase portrait velocity']),
  ...D.sources.map(s=>['Source '+s.id,s.title,'source-'+s.id,s.note]),
- ['Download','Guide, data, code and exercises','downloads','PDF ZIP HTML Python R']
+ ['Download','Guide, data, code and exercises','downloads','PDF ZIP HTML Python R Rust PyO3 Python + Rust']
 ];
 const searchDialog=$('#find'),searchField=$('#search');
 function searchResults(){

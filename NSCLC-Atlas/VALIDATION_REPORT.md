@@ -48,7 +48,7 @@ The local build used macOS 26.7.3, Python 3.12.16, ReportLab 4.4.10, pypdf 6.21.
 | --- | --- |
 | `python3 -B build.py --check` | Passed. Compared 27 generated outputs in memory. A separate clean build with no previously generated tables reproduced the same bytes. Deliberately stale or missing outputs were detected without a rewrite. |
 | `python3 -B -m unittest discover -s tests -v` | 19 tests passed. Checked references, row keys, published precision, missing calls, cohort overlap, structural geometry, PDF destinations, archives and embedded bytes. |
-| Extracted exercise archive | Both languages reproduced all 32 expected rows to six decimal places. An altered example returned zero for a measured zero and `NA` for an empty eligible population. |
+| Extracted exercise archive | Python and R reproduced all 32 expected rows to six decimal places. An altered example returned zero for a measured zero and `NA` for an empty eligible population. |
 | `node tests/smoke.cjs` | Chrome passed offline at 320, 390, 768 and 1360 CSS pixels and via loopback at 1280. Traversed 337 distinct routes per tested layout. Verified both choices for all 64 questions, 80 source views and all 63 selected residues. No page or console errors in the passing run. |
 | Interaction checks | Tested keyboard entry, touch emulation, source return links, browser Back, reload, focus, empty filters, reset and a twofold CSS zoom on representative routes. Compared all 21 downloaded files with their disk bytes. Checked all 15 local routes in the README and the five related review destinations in the checkout. |
 | Native WebKit | Ran the shared [view checks](tests/views.js) in a nonpersistent macOS WKWebView with external requests blocked at 320, 390, 768 and 1360 CSS pixels. The 337 routes passed with no reported errors or network resource loads. Physical iPhone Safari, native mobile download behavior and a full screen-reader audit remain untested. |
@@ -64,13 +64,19 @@ The local build used macOS 26.7.3, Python 3.12.16, ReportLab 4.4.10, pypdf 6.21.
 4. One Chrome pass produced a different encoded canvas image after Reset. Four additional cycles across all 63 positions did not reproduce that discrepancy. The regression test now checks a nonempty canvas, actual rotation, exact atom centers and marker radii after reset, and the focus control state. The cause of the single image difference was not established.
 5. Separated the duration of a response from the amount of follow-up in GEOMETRY mono-1 and distinguished eNRGy’s eligibility window from a follow-up statistic.
 
+## Standalone Rust and Python + Rust
+
+All ten exercises matched Python, R and the saved results. In exercise 8 the initial risk sets contain 6, 4 and 2 people. Moving the T2 censoring time from 2 to 1 in a temporary copy changed the final estimate from 0.312500 to 0.300000 in all four implementations.
+
+From the repository root, `python3 -B tests/example_coverage.py NSCLC-Atlas` checks the extracted [examples](output/data/NSCLC-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs NSCLC-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
+
 ## Release artifact fingerprints
 
 These SHA-256 values identify this build for comparison. Regenerating the edition after a source change will change the affected fingerprints.
 
 | File | SHA-256 |
 | --- | --- |
-| `index.html` | `966b4b170c1182e6cb8b1031e58c5395b07bc19fc26fe04a77739936d727cd82` |
-| `output/pdf/NSCLC-reference-guide.pdf` | `b4b6a1fa3883c4977eb76d29591e5401e967f40a34aac1928bd8ad05c378ec2d` |
+| `index.html` | `82f5ca7c573f422132d340d614d6c42bb5a1153d5e5855f1d30a10b02e912bbe` |
+| `output/pdf/NSCLC-reference-guide.pdf` | `1e1bc989458e4799ae948df0655c8d38766f88ea215b07fd34aed00fd9f89097` |
 | `output/data/NSCLC-evidence.zip` | `d15c709ce0049942dc2427ee2ef472bd6a4631e3481fc1a185907427cf1a773c` |
-| `output/data/NSCLC-examples.zip` | `9694255dad7d20d9e8addbe0c221ae70eae62b919a6e17c62ee53f22f759dabb` |
+| `output/data/NSCLC-examples.zip` | `342b90bfe63113e363c8607bf67fac0a1e63fdc8b261ce9e92bc069e02a8c871` |
