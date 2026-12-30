@@ -61,7 +61,7 @@ def validate(book):
     labs = {l["id"] for l in book["labs"]}
     chapters = {c["id"] for c in book["chapters"]}
     if len(chapters) != sum(len(p["topics"]) for p in book["parts"]):
-        raise ValueError("Incomplete coverage of the course map")
+        raise ValueError("Incomplete coverage of the chapter index")
     for ch in book["chapters"]:
         for paragraph in [*ch["sections"], ch["zoom"]]:
             if not paragraph["refs"]:
@@ -108,20 +108,16 @@ def tables(book):
     for key in ("sources", "terms", "cells", "labs"):
         result[key+".csv"] = csv_data(book[key])
     result["chapters.csv"] = csv_data([
-        dict(id=c["id"], part=(c["id"]-1)//6+1, title=c["title"], question=c["question"],
-             takeaway=c["takeaway"], lab=c["lab"],
+        dict(id=c["id"], part=(c["id"]-1)//6+1, title=c["title"], lead=c["lead"],
+             summary=c["summary"], lab=c["lab"],
              refs=sorted({r for s in [*c["sections"], c["zoom"]] for r in s["refs"]}))
         for c in book["chapters"]])
     result["diagrams.csv"] = csv_data([
         dict(chapter=c["id"], title=c["figure"]["title"], step=i, label=step["label"],
              detail=step["detail"], caption=c["figure"]["caption"])
         for c in book["chapters"] for i, step in enumerate(c["figure"]["steps"], 1)])
-    result["question-key.csv"] = csv_data([
-        dict(chapter=c["id"], number=i, question=q["prompt"], answer=q["choices"][q["answer"]],
-             explanation=q["explain"])
-        for c in book["chapters"] for i, q in enumerate(c["quiz"], 1)])
     result["fictional-cases.csv"] = csv_data([
-        {**c, "answer": c["choices"][c["answer"]], "origin": "fictional"} for c in book["cases"]])
+        {**c, "origin": "fictional"} for c in book["cases"]])
     result["airway-stories.csv"] = csv_data([
         dict(case=e["id"], step=i, stage=row[0], timing=row[1], title=row[2],
              story=row[3], focus=row[4], refs=e["refs"])

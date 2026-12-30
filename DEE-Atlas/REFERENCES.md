@@ -1,6 +1,6 @@
 # DEE Atlas · Public references
 
-Reviewed through 28 December 2026. Numbers correspond to the reader and printable guide. Select a title to reach the original record. Study populations and analysis windows are described in the accompanying evidence tables.
+Reviewed through 28 December 2026. Numbers correspond to the reader and printable guide. Study populations and analysis windows are described in the accompanying evidence tables.
 
 1. O'Callaghan FJ et al. (2017). [Safety and effectiveness of hormonal treatment versus hormonal treatment with vigabatrin for infantile spasms (ICISS): a randomised, multicentre, open-label trial](https://pubmed.ncbi.nlm.nih.gov/27838190/). The Lancet. Neurology. Randomized trial. Methods and Findings, days 14–42 and serious reactions.
 2. O'Callaghan FJK et al. (2018). [Vigabatrin with hormonal treatment versus hormonal treatment alone (ICISS) for infantile spasms: 18-month outcomes of an open-label, randomised controlled trial](https://pubmed.ncbi.nlm.nih.gov/30236380/). The Lancet. Child & adolescent health. Trial follow-up. Methods and Findings, 18-month assessment and response analysis.

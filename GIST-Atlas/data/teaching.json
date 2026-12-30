@@ -445,12 +445,11 @@
   "chapters": [
     {
       "number": 9,
-      "title": "Read the atoms in a kinase pocket",
-      "question": "Does a structure with avapritinib show the D842V protein from a tumor report?",
-      "takeaway": "Identify the receptor, residue, construct and bound molecule before relating a crystal structure to a clinical genotype.",
+      "title": "Kinase pockets and drug binding",
+      "takeaway": "The relationship between a crystal structure and a clinical genotype depends on the receptor sequence, experimental construct and bound molecule.",
       "sections": [
         {
-          "title": "Find the regulatory segment",
+          "title": "The regulatory segment",
           "text": "Picture KIT as a folded chain with a movable segment just inside the membrane. In the inactive fragment 1T45, that juxtamembrane segment rests against the kinase. Trp557 is visible. Open the imatinib complex 1T46 and look for the same residue. The deposited chain starts farther along the sequence. A blank position in this comparison says that the coordinate is unavailable. It gives no evidence that a patient has a deletion.",
           "refs": [
             "e-15123710",
@@ -459,7 +458,7 @@
           ]
         },
         {
-          "title": "Read a distance as a measurement",
+          "title": "Distances between atoms",
           "text": "At KIT position 670, threonine sits beside a route into the binding pocket. This position is often called the gatekeeper. In chain A of 1T46, the nearest modeled heavy atoms of Thr670 and imatinib are 2.950 Å apart. One ångström is one ten-billionth of a meter. In the sunitinib complex 3G0E the minimum is 3.324 Å. Seven heavy atoms in the sunitinib tail lack coordinates. The chemical groups, conformations and experimental conditions differ. Neither distance orders the drugs by strength.",
           "refs": [
             "e-1t46",
@@ -468,7 +467,7 @@
           ]
         },
         {
-          "title": "Change a residue and inspect the construct",
+          "title": "Thr670 and Ile670 in avapritinib complexes",
           "text": "The avapritinib structures 8PQ9 and 8PQG contain Thr670 and Ile670 respectively. Compare the side chains at the same scale. Both fragments also contain engineered substitutions elsewhere. The atoms used for the shortest distance change from an oxygen and a carbon to a carbon and a nitrogen. A change in the minimum distance can therefore reflect a different pair of atoms. Measuring that distance alone cannot tell us the change in binding energy.",
           "refs": [
             "e-38167404",
@@ -477,7 +476,7 @@
           ]
         },
         {
-          "title": "Read the variant in the structure",
+          "title": "PDGFRA gatekeeper variants in deposited structures",
           "text": "The corresponding PDGFRA gatekeeper is Thr674. The inhibitor-free structure 5K5X has that threonine. Deposits 8PQK and 8PQH carry an engineered T674I change, and the latter contains avapritinib. At the activation loop, all three selected models show aspartate at 842. The viewer locates position 842. In 8PQH, even the aspartate side chain is incomplete. The clinical evidence for activity in people with D842V comes from studies such as NAVIGATOR.",
           "refs": [
             "e-27349873",
@@ -488,46 +487,15 @@
             "e-33465704"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What does an empty Trp557 measurement in the imatinib model mean?",
-          "choices": [
-            "The structure contains a confirmed tumor deletion",
-            "Chain A lacks coordinates there",
-            "The distance is exactly zero"
-          ],
-          "correct": 1,
-          "explanation": "The available region of 1T46 omits that site. A missing coordinate cannot establish a somatic variant.",
-          "refs": [
-            "e-1t46",
-            "e-15123710"
-          ]
-        },
-        {
-          "question": "Which statement describes chain A of 8PQH?",
-          "choices": [
-            "It has Ile674 and Asp842 with avapritinib",
-            "It shows Val842 with imatinib",
-            "It models the entire membrane receptor"
-          ],
-          "correct": 0,
-          "explanation": "Read the residue labels alongside the construct annotation. The T674I change and inhibitor are present. Val842 is absent from this model.",
-          "refs": [
-            "e-8pqh",
-            "e-38167404"
-          ]
-        }
       ]
     },
     {
       "number": 10,
-      "title": "How many tumors carried a variant?",
-      "question": "A table lists 183 specimens, a study description mentions 42 tumors and the paper analyzes 31 people. Which number belongs under the bar?",
-      "takeaway": "Specify the specimen class, panel, unit and event before interpreting a frequency. Repeated samples and unavailable calls change the answer.",
+      "title": "Variant frequencies in tumor collections",
+      "takeaway": "Panel coverage determines which tumors contribute to a gene frequency. Repeated sampling and unavailable calls can change that estimate.",
       "sections": [
         {
-          "title": "Start with what was collected",
+          "title": "Composition of the collections",
           "text": "The 2025 Memorial Sloan Kettering study in cBioPortal contains 183 records across 25 patient identifiers. The sample-class field separates 141 cell-free DNA records from 42 tumor specimens. Only 23 identifiers contribute tumor tissue. The associated article reports a 31-person circulating DNA analysis with its own eligibility rules. These are different populations. An identifier count within the portal cannot reconstruct who entered every analysis in the paper.",
           "refs": [
             "e-msk25",
@@ -536,7 +504,7 @@
           ]
         },
         {
-          "title": "Separate an event from a specimen",
+          "title": "Events and specimens",
           "text": "A specimen with two qualifying KIT variants contributes once to a KIT-positive specimen count. In the 2025 tissue collection, 41 of 42 specimens have at least one qualifying call. Counting each represented person once instead gives 22 of 23. In this second calculation a person counts as positive if any eligible tumor carries a call. Someone with more collected tumors has more opportunities to meet that definition. Neither measure estimates population prevalence.",
           "refs": [
             "e-msk25",
@@ -544,7 +512,7 @@
           ]
         },
         {
-          "title": "Restrict each denominator",
+          "title": "Gene-specific denominators",
           "text": "The panel used for one 2025 tumor does not include MAX. Opening MAX in the explorer reduces the tissue denominator to 41. Panel membership gives an opportunity to observe an alteration. It cannot guarantee adequate sensitivity in every exon. A separate study attempted paired DNA and RNA analysis in 24 cases. Only 21 yielded usable RNA sequencing results. The investigators examined 579 DNA-tested cases for a different question. That larger series cannot serve as the paired validation set.",
           "refs": [
             "e-msk25",
@@ -553,7 +521,7 @@
           ]
         },
         {
-          "title": "Inspect the source coding",
+          "title": "Coding in the source data",
           "text": "The 2023 matrix contains 469 tumors, including 351 primary specimens, 113 metastases and five local recurrences. For RB1, nine values equal −2 and six equal −1.5. The portal reports −2 for all 15 of these cells. The atlas preserves both readings. A negative code describes a loss category. Actual copy counts cannot be negative. Inferring the state of each allele would require more information about the specimen and how the profile was produced.",
           "refs": [
             "e-msk23",
@@ -561,7 +529,7 @@
           ]
         },
         {
-          "title": "Do not add the cohorts",
+          "title": "Potential overlap between cohorts",
           "text": "The two tissue collections share 15 specimen keys and 19 patient keys. Even without shared keys, the sampling frames differ. Use each cohort to describe the records captured there. In the 2023 series, two specimens have qualifying calls in both KIT and PDGFRA. A qualifying call can be a passenger. Determining which alteration drove growth would take variant-level evidence beyond this gene-count table.",
           "refs": [
             "e-msk23",
@@ -571,46 +539,15 @@
             "e-37477937"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which denominator belongs under the fraction of 2025 tumors with a MAX variant among those on panels that include MAX?",
-          "choices": [
-            "All 183 records",
-            "All 42 tumors",
-            "The 41 tumors on panels that include MAX"
-          ],
-          "correct": 2,
-          "explanation": "One tumor used a panel without MAX. The cell-free DNA samples do not enter this tissue analysis.",
-          "refs": [
-            "e-msk25",
-            "e-matrix25"
-          ]
-        },
-        {
-          "question": "How should two KIT mutations detected in one tumor contribute to a specimen-level KIT count?",
-          "choices": [
-            "One positive specimen",
-            "Two positive specimens",
-            "One positive per exon"
-          ],
-          "correct": 0,
-          "explanation": "A gene-level fraction counts specimens with at least one qualifying observation. A tally of mutations uses another unit.",
-          "refs": [
-            "e-msk23",
-            "e-matrix"
-          ]
-        }
       ]
     },
     {
       "number": 11,
-      "title": "What changes recurrence risk after surgery?",
-      "question": "Two resected tumors each measure 7 cm and have three mitoses in 5 mm². How much can the site of origin change the interpretation?",
-      "takeaway": "Use the original setting and units of each model. Size, mitotic activity, site and rupture can carry different weights in different schemes.",
+      "title": "Recurrence risk after surgery",
+      "takeaway": "Size, mitotic activity, tumor site and rupture carry different weights across risk models. Each estimate depends on the population and measurement units used to develop the model.",
       "sections": [
         {
-          "title": "Recover the area behind the count",
+          "title": "Area examined for mitoses",
           "text": "A mitosis is a cell visibly dividing in a tissue section. Counts depend on the area examined. The number of high-power fields needed to cover 5 mm² varies with the microscope. A report stating only “three per 50 fields” needs an area calibration before comparison. A small core may also miss a more active region. The examples here use defined counts per 5 mm² from resection specimens.",
           "refs": [
             "e-afip",
@@ -619,8 +556,8 @@
           ]
         },
         {
-          "title": "Keep the site attached",
-          "text": "The Armed Forces Institute of Pathology (AFIP) table groups primary tumors by site, size and mitotic activity. For the example in the question, its historical proportion with metastasis or tumor-related death is 3.6% for stomach and 24% for jejunum or ileum. These group observations lack an individualized time horizon. The modified National Institutes of Health (NIH) categories classify those examples as intermediate and high risk respectively. Do not convert one scheme’s category into another scheme’s percentage.",
+          "title": "Risk by tumor site",
+          "text": "The Armed Forces Institute of Pathology (AFIP) table groups primary tumors by site, size and mitotic activity. For two resected tumors measuring 7 cm with three mitoses per 5 mm², the historical proportions with metastasis or tumor-related death are 3.6% for the stomach and 24% for the jejunum or ileum. These group observations lack an individualized time horizon. The modified National Institutes of Health (NIH) categories classify those examples as intermediate and high risk respectively. Do not convert one scheme’s category into another scheme’s percentage.",
           "refs": [
             "e-afip",
             "e-37129716",
@@ -628,7 +565,7 @@
           ]
         },
         {
-          "title": "Read the operative note",
+          "title": "Rupture in the operative record",
           "text": "Tumor fracture with intraperitoneal spillage is a rupture event under the proposed Oslo definitions. A microscopically involved margin after a grossly complete resection is a different observation. With rupture, the modified NIH system places the tumor in its high-risk category. The AFIP site table has no rupture field. Comparing the two 4 cm examples shows why simply looking up the same row can be misleading.",
           "refs": [
             "e-30868512",
@@ -638,7 +575,7 @@
           ]
         },
         {
-          "title": "Keep research models in their development setting",
+          "title": "Populations used to develop research models",
           "text": "One retrospective study proposed separate genomic rules in 152 localized gastric and 80 localized small bowel tumors. Chromosome 1p deletion entered the higher gastric tier. In the small bowel model, alterations involving the MAX pathway, CDKN2A or RB1 could place a tumor in the higher tier, with 1p loss entering a lower branch. The public cohort includes many additional specimens. Applying those rules to every portal record would change the study population.",
           "refs": [
             "e-37477937",
@@ -646,52 +583,22 @@
           ]
         },
         {
-          "title": "Watch what changes after treatment",
+          "title": "Risk assessment after treatment",
           "text": "A treated resection specimen can be smaller and less mitotically active than the original tumor. Applying a model developed around untreated measurements can obscure initial risk. Pretreatment anatomy and size, available baseline tissue and operative findings offer distinct information. Even in untreated series the relation between size and recurrence can be nonlinear. A category boundary is a feature of the classification and should not be read as an abrupt biological switch.",
           "refs": [
             "e-37655207",
             "e-22153892"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What permits a comparison of historical “high-power field” counts with counts per 5 mm²?",
-          "choices": [
-            "Tumor diameter",
-            "Calibration of the examined area",
-            "A positive KIT stain"
-          ],
-          "correct": 1,
-          "explanation": "Fields differ in area between microscopes. The counted area is needed to interpret the unit.",
-          "refs": [
-            "e-afip",
-            "e-37655207"
-          ]
-        },
-        {
-          "question": "Which isolated finding meets a proposed rupture definition?",
-          "choices": [
-            "Microscopic margin involvement",
-            "Uncomplicated core sampling",
-            "Tumor fracture with spillage into the peritoneum"
-          ],
-          "correct": 2,
-          "explanation": "Spillage can expose the peritoneal cavity to tumor cells. The other two observations alone fall outside the proposed definition.",
-          "refs": [
-            "e-30868512"
-          ]
-        }
       ]
     },
     {
       "number": 20,
-      "title": "One tumor, several routes to progression",
-      "question": "Why can a growing liver lesion and a stable peritoneal deposit carry different KIT alterations in the same person?",
-      "takeaway": "A mutation result has a place and a date. Reconstruct the founder alteration, drug exposure and sampled lesion before labeling a second mutation as acquired.",
+      "title": "Clonal evolution and progression across lesions",
+      "takeaway": "The founder alteration, drug exposure and lesion sampled help distinguish a newly acquired mutation from one that was already present elsewhere.",
       "sections": [
         {
-          "title": "Trace the common trunk",
+          "title": "The common ancestral clone",
           "text": "A shared KIT exon 11 deletion in a primary tumor and two metastases is evidence for a common ancestor. Each site can then accumulate changes independently. When imatinib suppresses sensitive cells, the relative abundance of less sensitive cells may increase. A variant that first crosses the assay threshold at progression could have been rare at baseline. A sequence of test dates rarely reveals the exact moment a mutation appeared.",
           "refs": [
             "e-15930355",
@@ -699,14 +606,14 @@
           ]
         },
         {
-          "title": "Look beyond a single biopsy",
+          "title": "Variation across biopsies",
           "text": "Liegl and colleagues studied tissue from 14 selected patients who underwent surgery after progression. Eleven had primary KIT mutations. Nine of those eleven had secondary resistance mutations. Six of the nine had different secondary mutations in separate metastases, and three had two secondary mutations within a metastasis. The series illustrates diversity at two scales. Its eligibility and surgical sampling make it unsuitable for estimating resistance prevalence in every person with GIST.",
           "refs": [
             "e-18623623"
           ]
         },
         {
-          "title": "Compare pockets and loops",
+          "title": "Binding pockets and activation loops",
           "text": "A KIT substitution such as V654A changes the region around the ATP pocket. N822K lies in the activation loop. Work in model systems has found different patterns of inhibition across secondary variants. The identity of a primary mutation, the additional change, drug exposure and coexisting clones can all influence the observed result. A drug that suppresses one model cannot be assumed to control every lesion in a person with mixed resistance.",
           "refs": [
             "e-30792533",
@@ -715,7 +622,7 @@
           ]
         },
         {
-          "title": "Check the original genotype",
+          "title": "The original genotype",
           "text": "A 2026 series identified primary KIT exon 13 or 17 alterations in 27 of 1,524 patients treated with first-line imatinib for metastatic or recurrent disease. The same broad regions can be involved in acquired resistance. The word “primary” therefore requires information about the initial tumor. A single post-treatment report listing an exon without baseline results can leave that question open.",
           "refs": [
             "e-42905366",
@@ -723,7 +630,7 @@
           ]
         },
         {
-          "title": "Follow PDGFRA separately",
+          "title": "Evolution of PDGFRA alterations",
           "text": "In a small series of progressing PDGFRA-driven tumors, secondary changes were found in six of seven patients after avapritinib or imatinib. The investigators found alterations in exons 13 through 15, including recurrent changes at Val658 and Gly680. The clinical history, tissue and plasma observations and functional studies each address a different part of the resistance hypothesis. An engineered gatekeeper in a crystal is a fourth, distinct source of evidence.",
           "refs": [
             "e-32972961",
@@ -737,46 +644,15 @@
             "e-41559406"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "At progression, plasma shows KIT V654A and N822K. What information is still missing?",
-          "choices": [
-            "Which lesions and cells contain each change",
-            "Whether any KIT alteration was detected",
-            "Whether both variants appeared in the assay report"
-          ],
-          "correct": 0,
-          "explanation": "Pooled plasma can receive DNA from several lesions. Two calls in a single specimen cannot establish their locations or whether they share one allele.",
-          "refs": [
-            "e-18623623",
-            "e-38182785"
-          ]
-        },
-        {
-          "question": "A newly diagnosed tumor contains a KIT exon 13 substitution. Which record helps classify it?",
-          "choices": [
-            "The number of follow-up visits",
-            "The pretreatment specimen and exposure timeline",
-            "The exon number alone"
-          ],
-          "correct": 1,
-          "explanation": "Primary exon 13 variants occur. Compare with the pretreatment genotype and the subsequent treatment history before invoking acquired resistance.",
-          "refs": [
-            "e-42905366",
-            "e-15930355"
-          ]
-        }
       ]
     },
     {
       "number": 21,
-      "title": "When diameter and density disagree",
-      "question": "A target shrinks by only 3 mm yet looks much darker after treatment. Is a response possible?",
-      "takeaway": "Use matched acquisitions to examine size and attenuation. Check the rest of the scan and keep each trial’s prespecified response criteria intact.",
+      "title": "Tumor diameter and density on imaging",
+      "takeaway": "Matched scans can show changes in size and attenuation that point in different directions. The overall response classification depends on other lesions and the trial’s prespecified criteria.",
       "sections": [
         {
-          "title": "Measure two properties",
+          "title": "Diameter and attenuation",
           "text": "On contrast-enhanced computed tomography (CT), a radiologist can measure both the longest diameter and the mean attenuation in a defined region. Attenuation is expressed in Hounsfield units (HU). A responding mass may become less vascular or more cystic while its outer dimensions change little. The contrast phase and placement of the measurement region affect attenuation. A darker picture on the screen alone is insufficient.",
           "refs": [
             "e-17470865",
@@ -784,7 +660,7 @@
           ]
         },
         {
-          "title": "Use the correct reference scan",
+          "title": "Choice of reference scan",
           "text": "RECIST 1.1, the Response Evaluation Criteria in Solid Tumors, uses a sum of target measurements. Partial response requires a decrease of at least 30% from baseline. Target progression requires an increase of at least 20% from the smallest sum on study, with an absolute increase of at least 5 mm. The nadir is that smallest sum, including baseline when appropriate. Non-target disease and unequivocal new lesions can change the overall classification.",
           "refs": [
             "e-19097774",
@@ -792,67 +668,37 @@
           ]
         },
         {
-          "title": "Try a single target",
-          "text": "In the exercise, a 60 mm mass measures 57 mm at the first follow-up, a 5% decrease. Mean attenuation falls from 80 to 56 HU, a 30% decrease. Under the Choi criteria as presented in Table 1 of the European Society of Radiology recommendations, a decrease of at least 10% in size or 15% in density can qualify for partial response in the absence of progression findings. The same measurements leave the target within the stable range by RECIST size criteria.",
+          "title": "A single target at first follow-up",
+          "text": "In this fictional example, a 60 mm mass measures 57 mm at the first follow-up, a decrease of 3 mm (5%). Mean attenuation falls from 80 to 56 HU, a 30% decrease. Under the Choi criteria as presented in Table 1 of the European Society of Radiology recommendations, a decrease of at least 10% in size or 15% in density can qualify for partial response in the absence of progression findings. The same measurements leave the target within the stable range by RECIST size criteria.",
           "refs": [
             "e-39136705",
             "e-17470865"
           ]
         },
         {
-          "title": "Inspect the interior and the entire scan",
+          "title": "Internal features and findings elsewhere on the scan",
           "text": "A new enhancing nodule within a treated mass can signal focal growth even if the surrounding mass remains low in attenuation. Choi criteria account for new or growing internal nodules. A separate, unequivocal new metastasis also matters. An average across the original target can hide this spatial information. Switch on the nodule and new-lesion examples to see why these observations should accompany the measurements.",
           "refs": [
             "e-39136705"
           ]
         },
         {
-          "title": "Trace the evidence back to imatinib",
+          "title": "Evidence from imatinib studies",
           "text": "The original team compared CT findings with metabolic response on fluorodeoxyglucose positron emission tomography (FDG PET) in 40 patients with 172 lesions. A separate 58-patient analysis examined whether response at two months distinguished subsequent time to progression. These studies motivate paying attention to attenuation in imatinib-treated disease. Applying their criteria retrospectively to a different trial could change its endpoint. Read the protocol and assessment method first.",
           "refs": [
             "e-17470865",
             "e-17470866"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A lesion decreases from 60 to 57 mm and from 80 to 56 HU. There are no other changes. What distinguishes the readings?",
-          "choices": [
-            "A 30% drop in diameter",
-            "A new lesion",
-            "A 30% drop in attenuation"
-          ],
-          "correct": 2,
-          "explanation": "The decrease in attenuation meets the cited Choi density criterion. The diameter falls just 5%.",
-          "refs": [
-            "e-39136705"
-          ]
-        },
-        {
-          "question": "Why might a lower HU value be hard to interpret?",
-          "choices": [
-            "The contrast phase changed between scans",
-            "Both acquisitions used identical contrast timing",
-            "The same region was measured twice"
-          ],
-          "correct": 0,
-          "explanation": "Timing can change enhancement independently of biological response. The exercise withholds the density-based reading when timing differs.",
-          "refs": [
-            "e-39136705",
-            "e-17470865"
-          ]
-        }
       ]
     },
     {
       "number": 22,
-      "title": "What a plasma sample can reveal",
-      "question": "How do 453 randomized participants become 213 people with a detectable KIT alteration?",
+      "title": "Detection of tumor DNA in plasma",
       "takeaway": "Plasma availability, detectable tumor DNA and detection of a particular gene alteration are three different events.",
       "sections": [
         {
-          "title": "Separate circulating DNA from tumor DNA",
+          "title": "Tumor DNA within circulating DNA",
           "text": "Plasma contains fragments of DNA from tumor and non-tumor cells. Circulating tumor DNA (ctDNA) designates the tumor-derived fraction. A plasma sample may contain little tumor DNA even in established disease. Timing, treatment exposure, the genomic regions covered and the assay’s detection limits affect which changes can be observed. A negative result alone cannot identify a tumor as KIT and PDGFRA wild type.",
           "refs": [
             "e-38182785",
@@ -860,21 +706,21 @@
           ]
         },
         {
-          "title": "Reconstruct the denominator",
+          "title": "Participants in the INTRIGUE plasma analysis",
           "text": "INTRIGUE randomized 453 participants. The baseline correlative analysis included 362. Among those analyzed, 280 had detectable ctDNA under the study definition and 213 had detectable KIT mutations. Using 362 as the denominator gives about 59% with a KIT call. Using all 453 gives about 47% with a documented KIT call in this analysis. The latter calculation includes 91 people without analyzed plasma in its denominator. Their molecular results are unknown here.",
           "refs": [
             "e-38182785"
           ]
         },
         {
-          "title": "Compare mutually exclusive groups",
+          "title": "Mutually exclusive molecular subgroups",
           "text": "The overall randomized comparison did not establish superior progression-free survival for ripretinib. An exploratory plasma analysis then examined selected KIT profiles. With exon 11 plus 13 or 14 alone, median progression-free survival was 4.0 months with ripretinib and 15.0 with sunitinib in groups of 21 and 20. With exon 11 plus 17 or 18 alone, medians were 14.2 and 1.5 months in groups of 27 and 25. These small subgroups exclude mixed profiles. They do not yield a validated treatment rule.",
           "refs": [
             "e-38182785"
           ]
         },
         {
-          "title": "Ask when the blood was drawn",
+          "title": "Timing of the blood draw",
           "text": "A phase 2 study of imatinib with binimetinib included a separate analysis of 31 participants. Investigators detected the primary driver in baseline plasma for 12 of them. Sixteen participants had already been exposed to imatinib. The word “baseline” indicates a study time point and can include prior therapy. This setting differs from the post-imatinib INTRIGUE comparison. Subtracting the percentages would mix different questions.",
           "refs": [
             "e-40694085",
@@ -882,38 +728,10 @@
           ]
         },
         {
-          "title": "Move from a hypothesis to a test",
+          "title": "The prospective comparison in INSIGHT",
           "text": "INSIGHT compares ripretinib with sunitinib after progression on imatinib. Molecular eligibility requires a plasma KIT exon 11 mutation with an exon 17 or 18 mutation, or both. A prior KIT exon 9 mutation or a plasma mutation in exon 9, 13 or 14 excludes participation. The 17 December 2026 registry update listed the study as active with recruitment closed. It contained no posted results. A prospective design alone supplies no estimate of benefit.",
           "refs": [
             "e-insight",
-            "e-38182785"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which calculation gives the reported KIT detection proportion among people with analyzed baseline samples?",
-          "choices": [
-            "280 divided by 453",
-            "213 divided by 362",
-            "213 divided by 453"
-          ],
-          "correct": 1,
-          "explanation": "The 362 analyzed specimens form the reported denominator. Using 453 instead gives the documented yield among all randomized participants.",
-          "refs": [
-            "e-38182785"
-          ]
-        },
-        {
-          "question": "What does a sample outside the two exclusive INTRIGUE mutation groups imply?",
-          "choices": [
-            "The tumor lacked all KIT alterations",
-            "The participant received no treatment",
-            "The profile may include both pocket and loop alterations"
-          ],
-          "correct": 2,
-          "explanation": "Several KIT alterations can coexist. The selected comparison excluded mixed profiles and cannot classify all possible plasma findings.",
-          "refs": [
             "e-38182785"
           ]
         }
@@ -921,13 +739,12 @@
     },
     {
       "number": 23,
-      "title": "Reproduce a published count",
-      "question": "Can a result be arithmetically correct and still answer the wrong question?",
-      "takeaway": "Begin with the unit and the eligible set. Publish the numerator, denominator, selection rules and reasons an observation could be missing.",
+      "title": "Reconstructing published frequencies",
+      "takeaway": "A reproducible frequency includes the counting unit, eligibility criteria, numerator, denominator and reasons observations may be missing.",
       "sections": [
         {
-          "title": "Make a one-line contract",
-          "text": "Before opening a table, complete the sentence “Of the eligible units, how many have the event?” For the first exercise a unit is a tumor specimen, eligibility means a sequencing panel containing the selected gene, and an event means at least one qualifying protein-changing or splice call. Records marked as germline are excluded. Unspecified origin remains unresolved. The source file collect_cohorts.py lists the nine accepted classifications. The downloadable Python and R examples start with the resulting aggregates.",
+          "title": "Unit of analysis and eligibility",
+          "text": "In the first analysis the unit is a tumor specimen, eligibility means a sequencing panel containing the selected gene, and an event means at least one qualifying protein-changing or splice call. Records marked as germline are excluded. Unspecified origin remains unresolved. The source file collect_cohorts.py lists the nine accepted classifications. The downloadable Python and R examples start with the resulting aggregates.",
           "refs": [
             "e-msk23",
             "e-matrix",
@@ -935,7 +752,7 @@
           ]
         },
         {
-          "title": "Check the arithmetic twice",
+          "title": "Overlapping KIT and PDGFRA counts",
           "text": "For KIT and PDGFRA in the 2023 collection, 351 tumors have only a KIT call, 50 only a PDGFRA call, two both and 66 neither. Adding the first three cells gives 403 with either call. Subtracting 66 from the jointly assessed 469 also gives 403. Adding the two marginal totals, 353 and 52, counts the two shared specimens twice. This check exposes the error without individual-level data.",
           "refs": [
             "e-msk23",
@@ -943,15 +760,16 @@
           ]
         },
         {
-          "title": "Treat copy calls as a second assay",
-          "text": "The denominator for a combined measure requires panel inclusion and an available copy value. The exercises use exact source codes −2 and +2 for the two extreme groups. In the summary of 469 tumors, the KIT row includes 15 values of +2. Fourteen of those specimens also carried a qualifying KIT sequence call. Use the overlap column to count specimens with a sequence event and an extreme copy call once. Keep fractional copy codes in a separate column.",
+          "title": "Copy number as a second assay",
+          "text": "The denominator for a combined measure requires panel inclusion and an available copy value. The analyses use exact source codes −2 and +2 for the two extreme groups. In the summary of 469 tumors, the KIT row includes 15 values of +2. Fourteen of those specimens also carried a qualifying KIT sequence call. The overlap counts each specimen with both findings once. Fractional copy codes remain separate. A missing result cannot be classified as neutral.",
           "refs": [
             "e-msk23",
-            "e-matrix"
+            "e-matrix",
+            "e-matrix25"
           ]
         },
         {
-          "title": "Investigate an apparent zero",
+          "title": "An apparent zero in the source data",
           "text": "The selected 2023 sequence calls include no qualifying CDKN2A events. The source matrix contains 99 tumors with a CDKN2A code of −2. A question restricted to small sequence changes would miss this observation entirely. A gene-level copy call also cannot tell us whether loss extends across a chromosome arm or whether an observed association is causal.",
           "refs": [
             "e-matrix",
@@ -960,61 +778,31 @@
           ]
         },
         {
-          "title": "Repeat in two languages",
-          "text": "Run the supplied Python and R exercises with the same aggregate files. Inspect the plasma row and change the denominator from the tested subset to the randomized population. Next inspect the two sides of the shared-event calculation. Agreement across implementations is useful for catching errors in joins, filters and rounding. Agreement alone cannot establish that a cohort represents everyone with this disease.",
+          "title": "Reproducing the plasma analysis",
+          "text": "The supplied analyses use the same aggregate files. For the plasma result, the fraction among tested participants differs from the fraction among everyone randomized. In the separate KIT and PDGFRA calculation, each tumor with both findings counts once. The total with either finding equals the number tested for both genes minus the number with neither finding. Agreement across implementations is useful for catching errors in joins, filters and rounding. Agreement alone cannot establish that a cohort represents everyone with this disease.",
           "refs": [
             "e-38182785",
             "e-msk23",
             "e-msk25"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "How many tumors with either call are there if 353 have KIT calls, 52 have PDGFRA calls and two have both?",
-          "choices": [
-            "403",
-            "405",
-            "407"
-          ],
-          "correct": 0,
-          "explanation": "The two shared specimens are included in both marginal totals. Subtract the overlap once.",
-          "refs": [
-            "e-msk23",
-            "e-matrix"
-          ]
-        },
-        {
-          "question": "A cell with no available copy result enters which count?",
-          "choices": [
-            "The measured neutral group",
-            "The missing group",
-            "The amplification group"
-          ],
-          "correct": 1,
-          "explanation": "A neutral result requires a measurement. A missing call adds no observation to the paired copy denominator.",
-          "refs": [
-            "e-matrix25"
-          ]
-        }
       ]
     },
     {
       "number": 24,
-      "title": "Read a case from first biopsy to progression",
-      "question": "What would you need to know before applying a trial result to an individual observation?",
-      "takeaway": "Write down the setting, time point, molecular evidence, relevant comparison and uncertainty. Revisit that account when a new specimen or scan arrives.",
+      "title": "Longitudinal case histories",
+      "takeaway": "Each specimen or scan adds evidence from a particular site and time. The cases connect pathology, molecular findings and treatment comparisons from first biopsy through progression.",
       "sections": [
         {
-          "title": "Recover the starting point",
-          "text": "A gastric mass staining for KIT can suggest a line of differentiation. A sequencing report identifies a specific DNA change. A resection report supplies size and mitotic density. An operative note may reveal rupture. Each document supports a different inference. In the case reader, reveal these observations in time order. Consider how your interpretation would change if the last finding were unavailable.",
+          "title": "Staining and sequence evidence at baseline",
+          "text": "A gastric mass staining for KIT can suggest a line of differentiation. A sequencing report identifies a specific DNA change. A resection report supplies size and mitotic density. An operative note may reveal rupture. Each document supports a different inference. Without the operative note, the evidence for rupture may remain incomplete.",
           "refs": [
             "e-37655207",
             "e-30868512"
           ]
         },
         {
-          "title": "Place the trial clock correctly",
+          "title": "Time origin in the trial",
           "text": "One adjuvant trial compared one year with three after surgery. IMADGIST tested stopping or continuing after participants had already completed about three years of therapy. The entry conditions select different groups. A person who relapsed during the first year could not reach the later randomization in the same disease-free state. The second estimate is conditional on getting to that later decision.",
           "refs": [
             "e-32469385",
@@ -1022,7 +810,7 @@
           ]
         },
         {
-          "title": "Separate setting from molecular plausibility",
+          "title": "Disease setting and molecular plausibility",
           "text": "MetaGIST pooled two advanced-disease trials with 1,640 participants and a smaller molecular subset. Its analysis of treatment effects by KIT genotype belongs to that setting. A high risk of postoperative recurrence asks a different question. Likewise, the NAVIGATOR D842V data describe advanced disease with a specific variant. A shared exon number across two reports cannot carry an estimate from one variant or setting to another.",
           "refs": [
             "e-20124181",
@@ -1031,47 +819,19 @@
           ]
         },
         {
-          "title": "Identify the comparison patients actually entered",
+          "title": "The enrolled comparison groups",
           "text": "PEAK compared adding bezuclastinib to sunitinib with sunitinib alone after imatinib. Its blinded central assessment measured time until progression or death. The US approval covers adults with advanced disease previously treated with imatinib. The reported analysis had immature overall survival data. Carry the endpoint and data maturity into any discussion of that result. A result for combination therapy also leaves the independent contribution of bezuclastinib alone unmeasured.",
           "refs": [
             "e-peak"
           ]
         },
         {
-          "title": "End with an unresolved question",
+          "title": "Unresolved discrepancies during follow-up",
           "text": "A case may end with a new lesion despite a lower average density, a negative blood test despite progressing tissue, or loss of SDHB staining without a defined inherited variant. The next question may concern image quality, tumor sampling or the distinction between tumor and inherited testing. Each fictional case names what remains unknown and links the interpretation to evidence that can be read independently.",
           "refs": [
             "e-39136705",
             "e-38182785",
             "e-27011036"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Who directly enters the later IMADGIST comparison?",
-          "choices": [
-            "All patients at initial biopsy",
-            "People with first progression on treatment",
-            "Eligible patients reaching randomization after three years of adjuvant therapy"
-          ],
-          "correct": 2,
-          "explanation": "The time origin is the later randomization. It selects people who already completed the initial period.",
-          "refs": [
-            "e-39241959"
-          ]
-        },
-        {
-          "question": "Which statement follows from the reported PEAK comparison?",
-          "choices": [
-            "It isolates bezuclastinib monotherapy",
-            "It tests adding bezuclastinib to sunitinib",
-            "It establishes an overall survival gain after surgery"
-          ],
-          "correct": 1,
-          "explanation": "The randomized contrast is a combination versus its sunitinib control in advanced disease. Overall survival was immature in the cited FDA summary.",
-          "refs": [
-            "e-peak"
           ]
         }
       ]
@@ -1081,7 +841,7 @@
     {
       "id": "e-operative",
       "name": "The missing operative note",
-      "question": "A 4 cm gastric tumor has few mitoses. Which detail can change the interpretation after surgery?",
+      "question": "A 4 cm gastric tumor has few mitoses. The operative record can change the interpretation of risk.",
       "stages": [
         {
           "time": "Initial biopsy",
@@ -1117,7 +877,7 @@
     {
       "id": "e-bowel",
       "name": "The exon 9 report",
-      "question": "Can a dose comparison in advanced disease answer a question about a resected primary?",
+      "question": "A dose comparison in advanced disease addresses a different setting from treatment after resection.",
       "stages": [
         {
           "time": "At diagnosis",
@@ -1132,7 +892,7 @@
         {
           "time": "First scan",
           "observation": "A 60 mm liver target measures 57 mm. Mean attenuation in the same contrast phase falls from 80 to 56 HU. No new lesion is seen.",
-          "interpretation": "The size falls 5% and the attenuation 30%. The exercise gives stable disease by RECIST size and a partial response by Choi criteria. The endpoint used by a particular trial still governs its results."
+          "interpretation": "The size falls 5% and the attenuation 30%. The example meets the criteria for stable disease by RECIST size and a partial response by Choi criteria. The endpoint used by a particular trial still governs its results."
         },
         {
           "time": "A second referral",
@@ -1152,7 +912,7 @@
     {
       "id": "e-loop",
       "name": "A single letter at position 842",
-      "question": "What if the pathology report says “PDGFRA exon 18” but leaves out the protein change?",
+      "question": "A report of “PDGFRA exon 18” leaves the protein change unspecified.",
       "stages": [
         {
           "time": "Presentation",
@@ -1188,7 +948,7 @@
     {
       "id": "e-sdh",
       "name": "A missing stain with a working control",
-      "question": "An adolescent has several gastric nodules and no detected KIT or PDGFRA variant. What does the next stain add?",
+      "question": "An adolescent has several gastric nodules and no detected KIT or PDGFRA variant. The next stain bears on how to classify the tumor.",
       "stages": [
         {
           "time": "Pathology",
@@ -1223,7 +983,7 @@
     {
       "id": "e-nf1",
       "name": "Several nodules along the small bowel",
-      "question": "In a person with established neurofibromatosis type 1, must several small bowel nodules represent metastatic spread?",
+      "question": "Several small bowel nodules in neurofibromatosis type 1 can have more than one explanation.",
       "stages": [
         {
           "time": "History",
@@ -1257,7 +1017,7 @@
     {
       "id": "e-branches",
       "name": "Two lesions that stop agreeing",
-      "question": "How can two biopsies and a blood sample tell different stories during progression?",
+      "question": "Two tissue biopsies and a blood sample can capture different aspects of progression.",
       "stages": [
         {
           "time": "Before treatment",
@@ -1644,8 +1404,8 @@
   "exercises": [
     {
       "id": "e-specimen",
-      "name": "Change the unit",
-      "question": "What happens if a person contributes more than one tumor?",
+      "name": "People and tumors",
+      "question": "One person can contribute more than one tumor.",
       "method": "In each cohort and subset, compare the fraction of tested tumors with a variant against the fraction of represented people with at least one observed positive tumor.",
       "interpretation": "Repeated specimens give some people more weight. A distinct-person measure can still depend on the number of samples collected.",
       "refs": [
@@ -1656,8 +1416,8 @@
     },
     {
       "id": "e-copy",
-      "name": "Audit a copy call",
-      "question": "Why do two exports disagree on RB1?",
+      "name": "RB1 copy calls",
+      "question": "Two exports differ in their representation of RB1.",
       "method": "Reconstruct the source code −2 count, the fractional −1.5 count and the portal value −2 count. Compare equal denominators.",
       "interpretation": "The public API includes the fractional source code within its −2 grouping in these records. Preserve the distinction before interpreting an apparent difference.",
       "refs": [
@@ -1669,8 +1429,8 @@
     },
     {
       "id": "e-joint",
-      "name": "Count unique tumors",
-      "question": "How many specimens have either a KIT or a PDGFRA call?",
+      "name": "Unique tumors",
+      "question": "A specimen with both a KIT and a PDGFRA call contributes only once to their union.",
       "method": "Use the intersection of both panels. Add the single-gene-only groups and the shared group once. Check the result against the count with neither event.",
       "interpretation": "A co-detection does not establish two functional drivers. Neither event does not exclude a molecular mechanism.",
       "refs": [
@@ -1680,8 +1440,8 @@
     },
     {
       "id": "e-yield",
-      "name": "Change the denominator",
-      "question": "Which population does the reported 59% describe?",
+      "name": "The reference population",
+      "question": "The reported 59% refers to a specific population.",
       "method": "Compute the yield of detectable KIT alterations among analyzed samples and among all randomized participants. Count unavailable samples separately.",
       "interpretation": "The second percentage is a yield across the randomized population. It does not classify untested participants as molecular negatives.",
       "refs": [

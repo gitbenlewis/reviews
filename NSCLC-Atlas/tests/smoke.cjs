@@ -24,8 +24,7 @@ async function smoke(page) {
   await page.locator('.cite').first().click();
   await page.getByText('Return to figure',{exact:false}).click();
   assert.equal(await page.locator('.metric').innerText(),'15.5%');
-  await page.locator('[data-choice=wrong]').first().click();
-  assert.match(await page.locator('.feedback').first().innerText(),/27 in-frame/);
+  assert.match(await page.locator('main .lead').first().innerText(),/27 were in-frame fusions and six were MET/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await visit(page,'home');
 }

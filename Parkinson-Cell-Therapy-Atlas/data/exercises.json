@@ -1,16 +1,10 @@
 [
   {
     "id": "E01",
-    "title": "Choose the right denominator",
+    "title": "OFF and ON examinations",
     "lesson": "P01",
     "context": "Kyoto · month 24",
-    "prompt": "Which group should the four improved OFF examinations be divided by?",
-    "choices": [
-      "Everyone who received a graft",
-      "The six in the efficacy analysis",
-      "The sum of ON and OFF assessments"
-    ],
-    "correct": 1,
+    "prompt": "Six of the seven graft recipients contributed to both movement assessments.",
     "reason": "The first participant had staged procedures and contributed to safety. The six who had simultaneous procedures formed the efficacy group. ON and OFF are two views of this group.",
     "result": "4/6 = 66.7% OFF and 5/6 = 83.3% ON",
     "limit": "Small uncontrolled counts cannot estimate a new patient’s probability of benefit.",
@@ -27,16 +21,10 @@
   },
   {
     "id": "E02",
-    "title": "Follow the same people",
+    "title": "Recipients across two registries",
     "lesson": "P14",
     "context": "exPDite · extension",
-    "prompt": "What happens to the count of distinct recipients when all twelve enter continued evaluation?",
-    "choices": [
-      "It doubles with the new registry number",
-      "It falls to the number with an OFF examination",
-      "It stays at twelve"
-    ],
-    "correct": 2,
+    "prompt": "All twelve exPDite recipients entered continued evaluation under a second registry number.",
     "reason": "The poster explicitly connects all extension entrants to exPDite. Subtract that overlap when combining the two rosters. One missing OFF examination changes only the relevant analysis.",
     "result": "12 + 12 − 12 = 12 distinct recipients",
     "limit": "Re-enrollment does not mean that every outcome was collected at every visit.",
@@ -54,16 +42,10 @@
   },
   {
     "id": "E03",
-    "title": "Read a home diary",
+    "title": "Change in useful ON time",
     "lesson": "P18",
     "context": "exPDite · higher-dose group",
-    "prompt": "Which quantity answers how much the group’s adjusted useful ON time changed by month 18?",
-    "choices": [
-      "The visit mean minus the baseline mean",
-      "The visit mean alone",
-      "The standard deviation at month 18"
-    ],
-    "correct": 0,
+    "prompt": "The higher-dose group reported more hours per day without troublesome dyskinesia at month 18.",
     "reason": "Figure 2d shows mean hours at each visit. Subtract the baseline value. For this cohort, the difference of the displayed means agrees with the reported group change. Standard deviation describes spread.",
     "result": "13.6 − 10.9 = +2.7 hours/day",
     "limit": "For the lower-dose cohort the rounded visits and the reported change differ slightly. Preserve the published change for each group.",
@@ -79,17 +61,11 @@
   },
   {
     "id": "E04",
-    "title": "Keep each unit intact",
+    "title": "Motor scores and PET uptake",
     "lesson": "P17",
     "context": "Kyoto · clinical and imaging measures",
-    "prompt": "Which observation is in motor examination points during the OFF state?",
-    "choices": [
-      "The relative change in the PET measure",
-      "The change of −9.5 on Part III",
-      "The change of −4.3 on Part III"
-    ],
-    "correct": 1,
-    "reason": "Read the medication state before the sign. Lower motor points indicate improvement. An increase in the putaminal tracer influx is a different quantity with a different unit.",
+    "prompt": "The movement examination and the scan use different units and have different interpretations.",
+    "reason": "Lower motor points indicate improvement. An increase in the putaminal tracer influx is a different quantity with a different unit.",
     "result": "OFF −9.5 points, ON −4.3 points, PET +44.7%",
     "limit": "No conversion from uptake to movement or useful hours is established here.",
     "input": [
@@ -104,16 +80,10 @@
   },
   {
     "id": "E05",
-    "title": "Count events and people",
+    "title": "Serious events and participants",
     "lesson": "P22",
     "context": "ASPIRO and STEM-PD · safety",
-    "prompt": "How should the two serious procedure-related ASPIRO events enter a participant count?",
-    "choices": [
-      "Count each event as a separate person",
-      "Exclude the events because they were procedural",
-      "Count one person and retain both events"
-    ],
-    "correct": 2,
+    "prompt": "A single participant can experience multiple serious events during follow-up.",
     "reason": "The public filing associates both serious events with the same participant. STEM-PD separately includes safety observations up to death for the person who did not reach the 12-month assessment.",
     "result": "ASPIRO 2 events in 1 person. STEM-PD 7 of 8 completed month 12.",
     "limit": "These studies used different observation periods. Do not compare raw event counts as rates.",
@@ -131,19 +101,13 @@
   },
   {
     "id": "E06",
-    "title": "Compare two averages",
+    "title": "Two estimates of PET change",
     "lesson": "P19",
     "context": "Kyoto · putaminal PET",
-    "prompt": "What does dividing the difference of the two rounded group means by the baseline group mean calculate?",
-    "choices": [
-      "Relative change of the displayed group means",
-      "Mean of individual percentage changes",
-      "Proportion of people whose movement improved"
-    ],
-    "correct": 0,
+    "prompt": "A change calculated from group means differs from an average of individual percentage changes.",
     "reason": "Use the two group values printed in the text. Figure 3b shows a different summary, the mean of changes relative to each person’s baseline. Individual starting values differ and the published group means are rounded.",
     "result": "(0.0043 − 0.0032) / 0.0032 = 34.375% versus the reported 44.7%",
-    "limit": "Keep the paper’s estimate attached to the paper. The arithmetic check uses a different calculation.",
+    "limit": "The 44.7% estimate comes from the paper. The 34.375% calculation uses the rounded group means.",
     "input": [
       "ky_ki0",
       "ky_ki1",
@@ -155,19 +119,13 @@
   },
   {
     "id": "E07",
-    "title": "Identify the independent unit",
+    "title": "Cell lines within donors",
     "lesson": "P08",
     "context": "Aspen · preclinical quality",
-    "prompt": "A question asks whether a finding generalizes to another donor. Which unit should stay together when splitting records?",
-    "choices": [
-      "Each RNA measurement",
-      "All lines from a given donor",
-      "Each production run, irrespective of donor"
-    ],
-    "correct": 1,
+    "prompt": "Evaluating a finding in new donors requires keeping all lines from each donor together.",
     "reason": "The pilot work describes seven lines from three donors. Lines can share donor biology. A donor-level evaluation keeps related lines together. The counts alone cannot reconstruct which lines belonged to whom.",
     "result": "7 cell lines from 3 donors",
-    "limit": "This exercise checks independence. It cannot predict patient benefit or reconstruct any donor record.",
+    "limit": "Donor and cell-line counts alone cannot predict patient benefit or reconstruct individual donor records.",
     "input": [
       "qc_lines",
       "qc_donors"
@@ -179,17 +137,11 @@
   },
   {
     "id": "E08",
-    "title": "Read the right clock",
+    "title": "Authorization and trial windows",
     "lesson": "P24",
     "context": "Study design and authorization",
-    "prompt": "Which clock measures how long a conditional marketing authorization lasts?",
-    "choices": [
-      "Week 96 in the Japanese postmarketing study",
-      "Month 18 or week 78 in the phase 3 records",
-      "The seven-year Japanese authorization term"
-    ],
-    "correct": 2,
-    "reason": "Keep the authorization beside the decision and the clinical windows beside their own registries. The Japanese target is 35 participants. The two randomized studies have separate daily-function questions.",
+    "prompt": "A conditional approval period and the timing of a clinical assessment serve different purposes.",
+    "reason": "Japan set a seven-year authorization term. Its postmarketing study has an enrollment target of 35 participants. The two randomized trials assess daily function at separate visits.",
     "result": "Japan 7 years. Postmarketing week 96. INSPIRE-PD month 18. exPDite-2 week 78.",
     "limit": "An enrollment target or scheduled visit is not a treatment outcome. Month and week labels retain the original units.",
     "input": [],

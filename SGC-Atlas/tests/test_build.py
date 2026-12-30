@@ -132,8 +132,8 @@ class Delivery(unittest.TestCase):
                     self.assertIn(target, pages)
                     internal.add(target)
         self.assertEqual(external, {r['url'] for r in self.data['sources']})
-        for group, key in [('chapters','title'),('questions','ask'),('studies','name'),
-                           ('cases','name'),('steps','ask'),('histology','name'),('exercises','expected'),
+        for group, key in [('chapters','title'),('chapters','example'),('studies','name'),
+                           ('cases','name'),('steps','explain'),('histology','name'),('exercises','expected'),
                            ('sources','title'),('terms','term')]:
             for r in self.data[group]:
                 self.assertIn(normalized(r[key]), text, r['id'])

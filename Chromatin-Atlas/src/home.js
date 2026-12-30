@@ -16,7 +16,7 @@ function home() {
       <div class="hero-copy">
         <div class="eyebrow"><span class="dash"></span> Sequencing field guide</div>
         <h1>Chromatin &amp;<br><em>epigenomics</em></h1>
-        <p>Explore one human locus through accessibility, histone marks, DNA methylation and 3D contacts. Learn what each sequencing assay can tell you.</p>
+        <p>At the human β-globin locus, accessibility, histone marks, DNA methylation and 3D contacts each reveal a different aspect of gene regulation.</p>
         <div class="actions">${cta('locus','Explore the locus','mint')}${cta('choose','Choose an assay','bare')}</div>
       </div>
       <figure class="specimen">
@@ -42,11 +42,11 @@ function home() {
       <p class="caption">Fold change over control · 100 bp means · independent scales. Each row is a separate public file. ${refs(D.locus.tracks.map(t=>t.signal))}</p>
       </div>
     </section>
-    <section class="startpaths"><div class="section-head"><h2>Where would you like to start?</h2></div>
+    <section class="startpaths"><div class="section-head"><h2>Methods and evidence</h2></div>
       <div class="grid3">
-      ${cardTitle('I have a file','Check what a peak table, bigWig or contact matrix can tell you.','files')}
-      ${cardTitle('I’m learning the methods','Follow 68 short lessons, each with an example and two checks.','lessons')}
-      ${cardTitle('I want to try an analysis','Make a decision in 12 cases or reproduce 20 calculations.','practice')}
+      ${cardTitle('File formats','Peak tables, bigWig tracks and contact matrices record different quantities.','files')}
+      ${cardTitle('Chromatin biology','Accessibility, histone marks, methylation, chromosome structure and gene regulation.','lessons')}
+      ${cardTitle('Case studies','Public data and reproducible calculations from individual residues to chromosome contacts.','practice')}
       </div>
     </section>
     <div class="bottomline"><span>Public data only · No uploads or tracking</span>${link('methods','How this atlas was made →')}</div>
@@ -56,9 +56,9 @@ function home() {
 function choosePage(index) {
   const list=D.guide.chooser, active=list[index] || list[0];
   const a=[active.first,active.second].map(k=>assayIndex[k]);
-  return heading('Study design','Choose an assay','Start with the question. Compare two approaches and the evidence each can support.')+
-    `<div class="layout"><div><label class="stack">Biological question<select id="choose-question">${choices(list.map((v,i)=>[i,v.question]),list.indexOf(active))}</select></label>
-    <h2>${q(active.question)}</h2><p class="lead">${q(active.decision)}</p>
+  return heading('Study design','Choose an assay','The most informative comparison depends on the molecular feature and the scale of the sample.')+
+    `<div class="layout"><div><label class="stack">Measurement goal<select id="choose-question">${choices(list.map((v,i)=>[i,v.topic]),list.indexOf(active))}</select></label>
+    <h2>${q(active.topic)}</h2><p class="lead">${q(active.decision)}</p>
     <div class="pair">${a.map(v=>`<section class="panel"><span class="eyebrow">${q(v.unit)}</span><h3>${q(v.name)}</h3>
     <p>${q(v.measure)} ${refs(v.sources)}</p><p>${q(v.check)}</p>${link(methodRoute(v.id),'View assay →')}</section>`).join('')}</div>
     ${callout('Before interpreting the result',q(active.control))}
@@ -86,15 +86,15 @@ function bindChoose() {
 
 function downloadsPage() {
   return heading('Offline materials','Downloads','Each file is embedded here. You can save it without a network connection.')+
-    `<div class="grid3">${[['pdf','Reference guide','Lessons, cases and worked calculations with a source index.'],
+    `<div class="grid3">${[['pdf','Reference guide','Topics, cases and worked calculations with a source index.'],
       ['evidence','Evidence tables','Public genomic extracts, QC and file provenance, histone records, the method index and data dictionary.'],
       ['examples','Worked calculations','All 20 calculations in Python, R, Rust and Python + Rust with matching input tables.']].map(([k,t,b])=>
       `<section class="panel download"><span class="eyebrow">${k==='pdf'?'PDF':'ZIP'} · ${fmt(assets[k].bytes/1024)} KB</span>
       <h2>${q(t)}</h2><p>${q(b)}</p>${action('Download '+(k==='pdf'?'PDF':'ZIP')+' ↓','download',k,'class="btn primary"')}<small>${q(assets[k].name)}</small></section>`).join('')}</div>
-      <section class="panel prose"><h2>Reproduce an exercise</h2><p>Extract the examples ZIP. After setup in the README, run any command below to reproduce the strand-specific CpG comparison. Omit X11 to run all exercises.</p>
+      <section class="panel prose"><h2>Reproduce a calculation</h2><p>Extract the examples ZIP. After setup in the README, run any command below to reproduce the strand-specific CpG comparison. Omit X11 to run all calculations.</p>
       <pre><code>python3 analyze.py X11
 Rscript --vanilla analyze.R X11
 cargo run --locked --manifest-path rust/Cargo.toml -- X11
-python3 -B python_rust.py X11</code></pre><p>The Python example requires Python 3.10 or newer. Output order and units are in the included exercise table. The data use one reference window or public study summaries. No raw sequencing files are required.</p>
+python3 -B python_rust.py X11</code></pre><p>The Python example requires Python 3.10 or newer. Output order and units are in the included results table. The data use one reference window or public study summaries. No raw sequencing files are required.</p>
       ${link('lab/X11','Open the CpG calculation →')}</section>`;
 }

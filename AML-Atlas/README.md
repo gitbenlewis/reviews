@@ -17,7 +17,7 @@ To preview the web edition, open `index.html` with `atlas.js`, `atlas.css`, the 
 3. `AML-Reference.pdf` is a separately maintained field guide. Its chapter links point to [GitHub Pages](https://gitbenlewis.github.io/reviews/AML-Atlas/).
 4. `AML-Trials.csv` contains the trial records, including separate cohorts and updates from the same trial. See [VIALE-A](https://gitbenlewis.github.io/reviews/AML-Atlas/#trials/0) for a worked comparison of randomized patients and evaluable responders.
 
-External references and the published-site links require internet access. Quiz progress is browser-local.
+[Case studies](https://gitbenlewis.github.io/reviews/AML-Atlas/#cases) pair each observation with its interpretation and sources.
 
 ## Maintenance
 

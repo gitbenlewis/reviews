@@ -46,8 +46,7 @@ LAB_FILES = (
 )
 TABLES = {
     "sources": ("Source records", "id author year title kind url locator"),
-    "chapters": ("Reading sections", "number chapter question takeaway section title text refs"),
-    "quizzes": ("Knowledge checks", "number quiz question choices correct explanation refs"),
+    "chapters": ("Reading sections", "number chapter takeaway section title text refs"),
     "timeline": ("Discovery timeline", "id year title experiment finding limitation refs"),
     "isoforms": ("Protein forms", "id gene name hgnc transcript protein uniprot sequenceVersion length sequence "
                                 "tail processing localization limitation refs"),
@@ -157,19 +156,12 @@ def read_data(root):
         for row in data[name]:
             check_refs(row)
     for ch in data["chapters"]:
-        fields(ch, "number title question takeaway sections quizzes", ("number", "sections", "quizzes"))
-        if type(ch["number"]) is not int or not ch["sections"] or len(ch["quizzes"]) != 2:
-            raise ValueError(f"Invalid chapter number, sections or knowledge checks in {ch['title']}")
+        fields(ch, "number title takeaway sections", ("number", "sections"))
+        if type(ch["number"]) is not int or not ch["sections"]:
+            raise ValueError(f"Invalid chapter number or sections in {ch['title']}")
         for section in ch["sections"]:
             fields(section, "title text refs", ("refs",))
             check_refs(section)
-        for quiz in ch["quizzes"]:
-            fields(quiz, "question choices correct explanation refs", ("choices", "correct", "refs"))
-            check_refs(quiz)
-            text_list(quiz["choices"], "choices")
-            if (len(quiz["choices"]) < 2 or type(quiz["correct"]) is not int
-                    or not 0 <= quiz["correct"] < len(quiz["choices"])):
-                raise ValueError(f"Invalid quiz answer in chapter {ch['number']}")
     data["chapters"].sort(key=lambda c: c["number"])
     if [ch["number"] for ch in data["chapters"]] != list(range(1, 23)):
         raise ValueError("Chapter numbering must cover the curriculum from 1 to 22")
@@ -445,12 +437,9 @@ def standalone(root, data):
 
 def evidence_csv(table, data):
     if table == "chapters":
-        rows = (dict(number=ch["number"], chapter=ch["title"], question=ch["question"],
+        rows = (dict(number=ch["number"], chapter=ch["title"],
                      takeaway=ch["takeaway"], section=i, **section)
                 for ch in data["chapters"] for i, section in enumerate(ch["sections"], 1))
-    elif table == "quizzes":
-        rows = (dict(number=ch["number"], quiz=i, **quiz)
-                for ch in data["chapters"] for i, quiz in enumerate(ch["quizzes"], 1))
     else:
         rows = data[table]
     sources = {r["id"]: r for r in data["sources"]}
@@ -581,8 +570,7 @@ def references(sources):
         "No drawing is assigned to an unresolved stereoisomer or to a profile without a defined small-molecule structure.",
         "4. **Downloads.** In the [evidence archive](output/data/RAS-evidence.zip), rows link to this bibliography "
         "by source ID. In each CSV the lines within refs, locators and urls correspond in order. "
-        "Chapter sections and quiz questions are numbered from one. Quiz answers use a zero-based index into "
-        "line-separated choices. Empty numeric cells indicate a quantity that was unavailable or inapplicable. "
+        "Chapter sections are numbered from one. Empty numeric cells indicate a quantity that was unavailable or inapplicable. "
         "Use the accompanying uncertainty and limitation fields. The [analysis exercises](output/data/RAS-examples.zip) "
         "use synthetic observations. See their [instructions](examples/README.md) for assumptions.",
         "",

@@ -1,13 +1,13 @@
 # Sources and reading guide
 
-Reviewed 29 December 2026 UTC. This is a selective teaching review. It combines papers, books, data dictionaries and software manuals with original examples. The calculations in this atlas are reproducible demonstrations. They are separate from results reported by the authors of the cited studies.
+Reviewed 29 December 2026 UTC. This is a selective methods review. It combines papers, books, data dictionaries and software manuals with original examples. The calculations in this atlas are reproducible demonstrations. They are separate from results reported by the authors of the cited studies.
 
-[Search all 97 sources](index.html#library/sources) · [Printable references, pages 125–138](output/pdf/Regression-reference-guide.pdf#page=125) · [Data definitions](data/dictionary.md) · [Analysis instructions](methods/reproduce.md)
+[Search all 97 sources](index.html#library/sources) · [Printable references, pages 100–113](output/pdf/Regression-reference-guide.pdf#page=100) · [Data definitions](data/dictionary.md) · [Analysis instructions](methods/reproduce.md)
 
 ## Trace a claim
 
-1. Open a lesson or lab and expand its sources. Each item records the author, year or software version, destination and relevant passage or function. The guide uses the same numbering. In the source files, the 118 citation records are in [data and model references](data/sources.json), [lessons 1–25](data/linear.json) and [lessons 26–50](data/validation.json). The reader groups records by URL, retaining each location.
-2. For a reported number, inspect the associated input, assignment, saved prediction or result identified in the [dictionary](data/dictionary.md). Use the [evidence download](output/data/Regression-evidence.zip) to rerun a fit. The [exercise download](output/data/Regression-examples.zip) includes smaller, intentionally distinct teaching tables.
+1. Open a method or interactive analysis and expand its sources. Each item records the author, year or software version, destination and relevant passage or function. The guide uses the same numbering. In the source files, the 118 citation records are in [data and model references](data/sources.json), [linear models and related methods](data/linear.json) and [model evaluation and validation](data/validation.json). The reader groups records by URL, retaining each location.
+2. For a reported number, inspect the associated input, assignment, saved prediction or result identified in the [dictionary](data/dictionary.md). Use the [evidence download](output/data/Regression-evidence.zip) to rerun a fit. The [examples download](output/data/Regression-examples.zip) includes smaller, intentionally distinct teaching tables.
 3. For the fictional trial, follow the [model walkthrough](methods/aml.md) from the original participant fields to the numeric design matrix. The two Rust routes share one implementation. The Python statistical models and R models provide separate checks.
 
 ## Observed and simulated data

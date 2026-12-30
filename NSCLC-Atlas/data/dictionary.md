@@ -29,10 +29,9 @@ Use UTF-8 and read identifiers as text, including leading zeros. Each table has 
 | Table | One row represents | Fields and interpretation |
 | --- | --- | --- |
 | sources | A citation | author, title, venue and year identify the source. kind labels evidence type. locator identifies what to inspect at url. Living references may change. |
-| chapters | A reading | lead is the opening question. body and detail supply context. prompt, interpretation and limit form the worked example. route and action link to the reader by URL fragment. |
-| questions | A knowledge check | chapter references chapters.id. right and wrong are alternative answers. why explains the reasoning. |
-| cases | A guided route | history is an introductory vignette or research exercise. type distinguishes fictional cases from the published-count exercise. |
-| steps | A route observation | route references cases.id. title, finding, question and answer describe a step. destination is a fragment within the reader. action is the link label. |
+| chapters | A review chapter | `lead` states the main finding. `body` and `detail` supply context. `prompt`, `interpretation` and `limit` form the worked example. `route` and `action` link to the reader by URL fragment. |
+| cases | A case | `history` introduces the case. `type` distinguishes fictional cases from the analysis of published counts. |
+| steps | A case observation | `route` refers to `cases.id`. Each `title` introduces a `finding` and its interpretation in `answer`. `destination` is a fragment within the reader. `action` is the link label. |
 | exercises | A reproducible calculation | input identifies the file and provenance. task defines columns. answer and caveat give a worked interpretation. The separate example archive contains the data and code. |
 
 All vignettes and sample profiles are fictional. Published aggregates stand alone. No patient-level data have been reconstructed. Editorial explanations and diagrams are original. Coordinate data are from the worldwide Protein Data Bank, CC0 1.0. See the citations for the source authors. A link to a publication does not transfer reuse rights to its figures or full text.

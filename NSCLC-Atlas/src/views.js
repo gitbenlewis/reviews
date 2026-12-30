@@ -51,12 +51,12 @@ function home(){
   </section>
   <section class="feature">
     <div><div class="kicker"><i></i>Featured lab &nbsp; / &nbsp; RNA testing</div>
-    <h2>36 findings. Which denominator?</h2><p>Some samples failed sequencing. Include or exclude those attempts to see how the answer changes. ${ref('rna')}</p>
+    <h2>RNA yield per attempt and per successful test</h2><p>Of the attempted tests, 22 failed the coverage check. The same 36 findings yield different proportions depending on whether those attempts are counted. ${ref('rna')}</p>
     ${link('labs/rna','Follow the sample flow  →','textLink')}</div>
     <div class="preview"><div aria-live="polite" id="preview"></div><div class="row">
     <button data-preview="attempted" aria-pressed="true">All attempts</button><button data-preview="successful" aria-pressed="false">Successful tests</button></div></div>
   </section>
-  <section><div class="sectionhead"><h2>Choose a case</h2>${link('cases','All cases →')}</div>
+  <section><div class="sectionhead"><h2>Case studies</h2>${link('cases','All cases →')}</div>
   <div class="casegrid">${D.cases.map((r,i)=>jump('cases/'+r.id,r.title,'','0'+(i+1))).join('')}</div></section>
   <section><h2>Reference desks</h2><div class="grid">
   ${jump('targets','Molecular targets','From EGFR variants to surface antigens.')}
@@ -76,36 +76,35 @@ main.addEventListener('click',e=>{
   if(e.target.dataset.preview)preview(e.target.dataset.preview);
 });
 function chapters(){
-  return titleBlock('The course','Read in sequence or choose a question. Each chapter includes a worked interpretation and two questions with explanations.')+
-    parts.map((name,i)=>`<section><h2>${name}</h2><div class="list">${D.chapters.filter(c=>part(+c.id)===i).map(c=>jump('chapter/'+c.id,c.title,c.lead,c.id)).join('')}</div></section>`).join('');
+  return titleBlock('Contents','This review connects lung tissue, driver alterations, tumor ecology and the populations in treatment studies.')+
+    parts.map((name,i)=>`<section><h2>${name}</h2><div class="list">${D.chapters.filter(c=>part(+c.id)===i).map(c=>jump('chapter/'+c.id,c.title,c.lead)).join('')}</div></section>`).join('');
 }
 function chapter(c){
   const n=+c.id, adjacent=(d,label)=>n+d>0&&n+d<=D.chapters.length?button('chapter/'+chapterId(n+d),label):button('chapters','All chapters');
   const targets=D.targets.filter(t=>t.chapter===c.id);
-  return `${crumb(link('chapters','Chapters'),parts[part(n)],c.id+' of 32')}
+  return `${crumb(link('chapters','Chapters'),parts[part(n)])}
     <article class="reading"><div><h1>${esc(c.title)}</h1><p class="lead">${esc(c.lead)}</p>
       <p>${esc(c.body)} ${ref(c.sources)}</p><p>${esc(c.detail)} ${ref(c.sources)}</p></div>
-      <aside>${eyebrow('Investigate')}${jump(c.route,c.action)}
+      <aside>${eyebrow('Related evidence')}${jump(c.route,c.action)}
       ${targets.length?'<h3>Target notes</h3><div class="row">'+targets.map(t=>button('targets/'+t.id,t.id)).join('')+'</div>':''}
       ${related[c.id]?'<p class="sub">Related review · Online<br>'+external(network+related[c.id][0],related[c.id][1])+'</p>':''}
       ${link('sources','Source directory')} ${ref(c.sources)}</aside>
     </article>
-    <section class="interpret"><h2>Work through the evidence</h2>
-      ${field('Question',esc(c.prompt))}${field('Interpretation',esc(c.interpretation)+' '+ref(c.sources))}${field('Limit',esc(c.limit))}</section>
-    ${questions(c.id)}
+    <section class="interpret"><h2>Evidence in context</h2>
+      ${field('Observation',esc(c.prompt))}${field('Interpretation',esc(c.interpretation)+' '+ref(c.sources))}${field('Limit',esc(c.limit))}</section>
     <div class="row next">${adjacent(-1,'← Previous')}${button('chapters','Contents')}${adjacent(1,'Next chapter →')}</div>`;
 }
 function cases(id,step){
   const c=get(D.cases,id);
-  if(!c)return titleBlock('Case routes','Start from a specimen, compare study designs or audit a figure. Clinical histories are fictional.')+
+  if(!c)return titleBlock('Case studies','The clinical histories are fictional. Study comparisons and calculations link to their sources.')+
     `<div class="list">${D.cases.map((x,i)=>jump('cases/'+x.id,x.title,x.history,chapterId(i+1))).join('')}</div>`;
   const steps=D.steps.filter(x=>x.route===c.id), item=get(steps,c.id+'-'+step)||steps[0], i=steps.indexOf(item);
   return titleBlock(c.title,c.history,crumb(link('cases','Cases'),c.type))+
-    `<div class="caseview"><aside>${eyebrow('Steps in this case')}${steps.map((s,j)=>link('cases/'+id+'/'+(j+1),chapterId(j+1)+'   '+s.title,i===j?'selected':'')).join('')}</aside>
-    <div class="panel"><p class="eyebrow">${c.type} · Step ${i+1} of ${steps.length}</p><h2>${item.title}</h2><p>${item.finding}</p>
-    <details class="reveal"><summary>${item.question}</summary><p>${item.answer} ${ref(item.sources)}</p></details>
+    `<div class="caseview"><aside>${eyebrow('Observations')}${steps.map((s,j)=>link('cases/'+id+'/'+(j+1),s.title,i===j?'selected':'')).join('')}</aside>
+    <div class="panel"><h2>${item.title}</h2><p>${item.finding}</p>
+    <p class="note">${esc(item.answer)} ${ref(item.sources)}</p>
     ${jump(item.destination,item.action)}
-    <div class="row next">${button('cases/'+id+'/1','Restart')}${i+1<steps.length?button('cases/'+id+'/'+(i+2),'Next step →',true):button('cases','More cases →',true)}</div></div></div>`;
+    <div class="row next">${i+1<steps.length?button('cases/'+id+'/'+(i+2),steps[i+1].title+' →',true):button('cases','More cases →',true)}</div></div></div>`;
 }
 const measureList=()=>D.measures.map(r=>field(r.term,esc(r.definition)+' '+ref(r.sources))).join('');
 function trialPanel(t){
@@ -170,7 +169,7 @@ function targets(t){
     `<div class="row">${button('labs/signals','Pathway map')}${button('labs/structure','EGFR structures')}${button('drugs','Drug index')}</div>`+filterForm('targets',D.targets,[['family','Family']]);
   return titleBlock(t.name,t.role,crumb(link('targets','Targets'),t.family))+
     pair(panel(field('Measurement',t.test)+field('Context',t.context)+field('Evidence',t.evidence+' '+ref(t.sources))+field('Limit',t.limit)),
-    `<div>${eyebrow('Follow the evidence')}${jump('chapter/'+t.chapter,get(D.chapters,t.chapter).title)}
+    `<div>${jump('chapter/'+t.chapter,get(D.chapters,t.chapter).title)}
     ${t.trial?trialJump(get(D.trials,t.trial)):''}${t.id==='EGFR'?jump('labs/structure','Rotate the kinase'):''}
     ${t.id==='TROP2'?jump('actions/dato','Read the US notice'):''}
     ${jump('targets','All targets')}</div>`);
@@ -193,39 +192,39 @@ function drugs(t){
 }
 function exercises(id){
   const x=get(D.exercises,id);
-  if(!x)return titleBlock('Ten calculations','Choose Python, R, Rust or Python + Rust. The first exercise uses study counts. The others use synthetic data. Open an exercise to see the expected values.')+
+  if(!x)return titleBlock('Ten calculations','The first analysis uses study counts. The others use synthetic data. Each includes expected values and code in Python, R, Rust and Python + Rust.')+
     download('NSCLC-examples.zip')+`<div class="list">${D.exercises.map(e=>jump('exercises/'+e.id,e.title,e.input,chapterId(e.id))).join('')}</div>`;
   const results=D.expected.filter(r=>r.exercise===x.id);
   const lab=['rna','oncoprint','landscape','purity','rna','mixture','mixture','survival','liquid','timeline'][+x.id-1];
-  return titleBlock(x.title,x.input,crumb(link('exercises','Exercises'),'Exercise '+x.id))+
-    pair(panel(`${eyebrow('Try it')}<p>${esc(x.task)}</p><details class="reveal"><summary>Check your interpretation</summary><p>${esc(x.answer)} ${ref(x.sources)}</p></details>
+  return titleBlock(x.title,x.input,crumb(link('exercises','Analyses'),'Worked example'))+
+    pair(panel(`<p>${esc(x.task)}</p><p>${esc(x.answer)} ${ref(x.sources)}</p>
     <div class="note">${esc(x.caveat)}</div>${button('labs/'+lab,'Open related lab →')}`),
     panel(eyebrow('Expected output')+results.map(r=>field(r.measure,esc(r.value))).join('')+'<p class="sub">Fractions use the 0–1 scale. Values are printed to six decimals.</p>'))+
-    `<example-code exercise="${esc(x.id)}">${download('NSCLC-examples.zip')}</example-code><div class="row">${button('exercises/'+(+x.id%10+1),'Next exercise →')}</div>`;
+    `<example-code exercise="${esc(x.id)}">${download('NSCLC-examples.zip')}</example-code><div class="row">${button('exercises/'+(+x.id%10+1),'Next analysis →')}</div>`;
 }
 function sources(){
   return titleBlock('Evidence and scope','Selected primary studies, method papers and dated regulatory records. Follow a source to its locator and the pages that use it.')+
     `<details class="reveal"><summary>How to use this edition</summary>
     <p>Reviewed on 28 December 2026. This is a focused educational review of non-small cell lung cancer, with selected reports available by that date. It is not a systematic review, a treatment guide or a complete list of current regulatory indications.</p>
     <p>Reports keep their original eligibility, follow-up and analysis dates. The US timeline describes dated decisions. Evidence tables contain published aggregates and derived calculations. Fictional histories and simulated profiles teach interpretation. None describes an individual patient.</p>
-    <p>Author and study links require internet access. The text, structure data, figures, exercises and downloads work offline. ${link('downloads','Get the tables')} or ${link('trials','browse registry links')}.</p></details>`+
+    <p>The text, structure data, figures, analyses and downloads work offline. ${link('downloads','Get the tables')} or ${link('trials','browse registry links')}.</p></details>`+
     filterForm('sources',D.sources,[['kind','Evidence type']]);
 }
 const tableNotes={
-  sources:'Bibliography and evidence locators',measures:'Terms for interpreting clinical results',trials:'One report population and endpoint per row',registries:'Study identifiers and sponsor snapshots',burden:'Safety, surgery and participant reports',actions:'Selected US decisions by date',flow:'RNA attrition, observed counts',landscape:'Two TCGA series and event definitions',landmark:'TRACERx surgery and relapse counts',targets:'Genes, assays and limits',drugs:'Mechanisms and cohort links',models:'EGFR coordinate provenance',contacts:'Nearest modeled heavy atoms, in angstroms',exercises:'Calculations and interpretation',cases:'Teaching routes',steps:'Case observations',chapters:'Course text and links',questions:'Question bank and explanations'
+  sources:'Bibliography and evidence locators',measures:'Terms for interpreting clinical results',trials:'One report population and endpoint per row',registries:'Study identifiers and sponsor snapshots',burden:'Safety, surgery and participant reports',actions:'Selected US decisions by date',flow:'RNA attrition, observed counts',landscape:'Two TCGA series and event definitions',landmark:'TRACERx surgery and relapse counts',targets:'Genes, assays and limits',drugs:'Mechanisms and cohort links',models:'EGFR coordinate provenance',contacts:'Nearest modeled heavy atoms, in angstroms',exercises:'Calculations and interpretation',cases:'Case studies',steps:'Case observations',chapters:'Review text and links'
 };
 function downloads(){
-  return titleBlock('Take the atlas offline','All files below are embedded in this page. The reference guide includes cited readings, worked figures and a question key.')+
+  return titleBlock('Take the atlas offline','All files below are embedded in this page. The reference guide includes the review, worked figures and sources.')+
     `<div class="grid">${[['NSCLC-reference-guide.pdf','Illustrated field guide'],['NSCLC-evidence.zip','Evidence tables and dictionary'],['NSCLC-examples.zip','Python, R, Rust and Python + Rust']].map(([name,label])=>panel('<h3>'+label+'</h3>'+download(name)+'<p class="sub">'+Math.round(D.files[name].bytes.length*.75/1024)+' KiB</p>')).join('')}</div>
     <example-code></example-code><h2>Individual tables</h2>${Object.entries(tableNotes).map(([k,label])=>field(label,download(k+'.csv'))).join('')}
-    <div class="note">Source IDs in each table join to sources.csv. Open identifier fields as text in spreadsheet programs to retain leading zeros. Source links require internet access. ${link('sources','Read the review scope')}.</div>`;
+    <div class="note">Source IDs in each table join to sources.csv. Open identifier fields as text in spreadsheet programs to retain leading zeros. ${link('sources','Read the review scope')}.</div>`;
 }
 function indexRecords(){
   const entries=[];
   const add=(data,section,name)=>data.forEach(r=>{
     const label=name(r);
     const url=section==='trials'?reportURL(r):section+'/'+r.id;
-    const extra=section==='trials'?D.burden.filter(x=>x.trial===r.id):section==='chapter'?D.questions.filter(x=>x.chapter===r.id):section==='cases'?D.steps.filter(x=>x.route===r.id):[];
+    const extra=section==='trials'?D.burden.filter(x=>x.trial===r.id):section==='cases'?D.steps.filter(x=>x.route===r.id):[];
     const refs=new Set([r,...extra].flatMap(x=>(x.sources||'').split(' ')));
     const keywords=[r,...extra].map(searchable).join(' ')+(section==='exercises'?' python r rust pyo3 cargo':'');
     entries.push({label,url,section,refs:[...refs],keywords});

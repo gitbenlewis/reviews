@@ -195,7 +195,7 @@ async function smoke(page) {
 
   await navigate(page, 'chapters', '[href="#chapter/1"]');
   await view.locator('[href="#chapter/1"]').first().press('Enter');
-  await view.locator('button[data-choice]').first().waitFor();
+  await view.locator('#section-1').waitFor();
   const citation = view.locator('button[data-ref]').first();
   const key = await citation.getAttribute('data-ref');
   await citation.press('Enter');
@@ -207,10 +207,7 @@ async function smoke(page) {
   await page.keyboard.press('Escape');
   await dialog.waitFor({state: 'hidden'});
   assert.ok(await citation.evaluate(el => document.activeElement === el), 'Return focus to the citation');
-  const question = chapters[0].quiz;
-  await page.locator('button[data-choice="' + question.correct + '"]').press('Enter');
-  await page.locator('#feedback[data-correct="true"]').waitFor();
-  assert.ok((await page.locator('#feedback').innerText()).includes(question.explanation));
+  await view.getByText(chapters[0].takeaway).waitFor();
   await navigate(page, 'downloads', 'a[download]');
 }
 
@@ -240,22 +237,16 @@ async function verifyFiles(page, mobile) {
 
 async function verifyChapters(page) {
   for (const chapter of chapters) {
-    const quiz = chapter.quiz;
     await page.goto(page.url().split('#')[0] + '#chapter/' + chapter.number);
     const view = page.locator('#view');
-    await view.getByText(quiz.question, {exact: false}).first().waitFor();
+    await view.getByText(chapter.takeaway).waitFor();
     const text = await view.innerText();
     for (const section of chapter.sections) assert.ok(text.includes(section.text), section.title);
-    const answer = index => view.locator('button[data-choice="' + index + '"]').press('Enter');
-    await answer((quiz.correct + 1) % quiz.choices.length);
-    await view.locator('#feedback[data-correct="false"]').waitFor();
-    await answer(quiz.correct);
-    await view.locator('#feedback[data-correct="true"]').waitFor();
-    assert.ok((await view.innerText()).includes(quiz.explanation), chapter.title);
+    assert.equal(await page.locator('article [data-choice]').count(), 0);
     await fits(page);
   }
   await page.reload();
-  await page.locator('#view').getByText(chapters.at(-1).quiz.question, {exact: false}).first().waitFor();
+  await page.locator('#view').getByText(chapters.at(-1).takeaway).waitFor();
 }
 
 async function run() {

@@ -22,7 +22,7 @@ function specimen(id){
 function cards(){
  return `<div class="cardgrid">${D.cases.map((c,i)=>`<a class="casecard" href="#${esc(contextLink(c.id))}" style="--tone:${tones[i]};--faint:${tones[i]}0d"><div class="art">${specimen(c.id)}</div><div class="pad"><div class="row"><span class="tag">${two(i+1)} / ${c.tag}</span><span class="arrow">${arr}</span></div><h3>${c.name}</h3><p>${c.intro}</p><span class="unit">${c.study} · ${c.scale}</span></div></a>`).join('')}</div>`;
 }
-function questionPlot(j,i){
+function estimatePlot(j,i){
  let body='';
  if(j===0){
    const xy=scaleXY(A.xy,8,304,5,68);
@@ -44,21 +44,21 @@ function home(){
  const opts={key:'cell',selected:i,labels:mode===0,arrows:mode===2,values:mode===1?A.times.map(t=>t[0]):null,categories:mode===3?fates.map(p=>ends[maxIndex(p)]):null};
  let explanation=['Cell annotation','DPT '+num(A.times[i][0],3),'Projected velocity',A.ends[m]+' '+pct(fates[i][m])][mode];
  const modes=['State','Pseudotime','Velocity','Fate'];
- const questions=['Where is it on the path?','What is changing now?','Where could it end up?'];
+ const estimates=['Position along a trajectory','Local change in expression','Predicted endpoint'];
  const captions=[`<strong>${num(A.times[i][0],3)}</strong> on the DPT scale from an Ngn3-low origin.`,`Cpe has a ${val>0?'positive':val<0?'negative':'zero'} fitted derivative of <strong>${val>0?'+':''}${num(val,3)}</strong> in model units.`,`<strong>${A.ends[m]} · ${pct(fates[i][m])}</strong> has the most mass among four modeled endpoints.`];
  return `<section class="hero"><div>${eyebrow('Single-cell RNA sequencing')}<h1>Single-cell <i>trajectories</i></h1>
- <p class="lead">Follow one pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction. Change the assumptions and see where the answers diverge.</p>
+ <p class="lead">Pseudotime orders cells, RNA velocity estimates local change and a fate model predicts possible outcomes. The same pancreatic progenitor illustrates all three.</p>
  <div class="actions">${link('Follow one cell',pcase('pancreas',i),'go')}${link('Choose a method','tools')}</div></div>
  <figure class="field"><div class="fighead"><div class="figtitle">Mouse pancreas <span class="unit">· E15.5</span></div>${tabs('view','Map layer',modes,mode,true)}</div>
- ${chart('hero','UMAP of 2,531 endocrine cells. Select a point to follow it through all three questions.',opts,'map')}
+ ${chart('hero','UMAP of 2,531 endocrine cells. Select a point to follow it across the three estimates.',opts,'map')}
  <figcaption class="figfoot"><span class="row">${dot(colors[A.group[i]])}<b>${cellName(i)} · ${selected}</b><span class="figureHidden">${mode?explanation:'2,531 cells'}</span></span><a href="#${pcase(D.cases[mode===3?2:mode===2?1:0].id,i)}" class="link">Inspect ${arr}</a></figcaption></figure></section>
- <section class="section"><div class="sectionhead"><h2>Three questions, one cell</h2><span class="unit">${cellName(i)} / ${selected}</span></div>
- <div class="qgrid">${questions.map((q,j)=>`<a class="qcard" href="#${pcase(D.cases[j].id)}" style="--tone:${tones[j]}"><div class="row"><span class="tag">0${j+1} / ${D.cases[j].tag}</span><span class="arrow">${arr}</span></div><h3>${q}</h3><figure>${questionPlot(j,i)}</figure><p class="small">${captions[j]}</p></a>`).join('')}</div>
- ${sourceLabel([1,4,6,50,51],['Select any mapped cell to update all three answers.','Light to dark shows increasing diffusion pseudotime.','Arrows average projected displacements in local display bins.','Color shows the largest modeled fate. The cards give its probability.'][mode])}</section>
+ <section class="section"><div class="sectionhead"><h2>Three estimates for one cell</h2><span class="unit">${cellName(i)} / ${selected}</span></div>
+ <div class="qgrid">${estimates.map((q,j)=>`<a class="qcard" href="#${pcase(D.cases[j].id)}" style="--tone:${tones[j]}"><div class="row"><span class="tag">${D.cases[j].tag}</span><span class="arrow">${arr}</span></div><h3>${q}</h3><figure>${estimatePlot(j,i)}</figure><p class="small">${captions[j]}</p></a>`).join('')}</div>
+ ${sourceLabel([1,4,6,50,51],['Select any mapped cell to update all three estimates.','Light to dark shows increasing diffusion pseudotime.','Arrows average projected displacements in local display bins.','Color shows the largest modeled fate. The cards give its probability.'][mode])}</section>
  <section class="section"><div class="sectionhead"><h2>Investigations</h2>${link('Browse all eight','cases')}</div>${cards()}</section>
- <section class="band"><div><h2>From an ordering to a claim</h2><p>Work through 42 lessons in seven paths. Test your interpretation with 16 exercises, a printable guide and data you can check in Python, R, Rust or Python + Rust.</p></div><div class="actions">${link('Start learning','lessons','go')}${link('Get the guide','downloads')}</div></section>`;
+ <section class="band"><div><h2>From an ordering to a claim</h2><p>Graph structure, RNA kinetics and lineage evidence each place limits on a prediction. The guide and worked examples include reproducible calculations in Python, R, Rust and Python + Rust.</p></div><div class="actions">${link('Browse topics','lessons','go')}${link('Get the guide','downloads')}</div></section>`;
 }
 function caseIndex(){
- return page('Study collection','Eight investigations','Start with a biological question. The first three studies keep the same pancreatic cell selected. The remaining studies test what changes when the evidence changes.')+cards()+
- `<section class="section" style="margin-top:36px">${notice('What counts as evidence?','Each case separates measurements, deposited models, local calculations and published interpretations. The erythroid graphic is a schematic. A prediction becomes testable only when an appropriate outcome is available.')}</section>`;
+ return page('Study collection','Eight investigations','The pancreas studies share a selected cell. Marrow, erythroid, reprogramming and lineage data provide independent settings for examining the models.')+cards()+
+ `<section class="section" style="margin-top:36px">${notice('Types of evidence','Each case separates measurements, deposited models, local calculations and published interpretations. The erythroid graphic is a schematic. A prediction becomes testable only when an appropriate outcome is available.')}</section>`;
 }

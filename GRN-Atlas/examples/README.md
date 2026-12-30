@@ -1,6 +1,6 @@
 # GRN Atlas · worked examples
 
-## Replay the twelve exercises
+## Replay the twelve calculations
 
 1. Extract this entire archive. In a terminal, change to the extracted folder.
 2. Run either command below. The first uses Python 3.10 or newer with its standard library. The second uses base R. Each reads the supplied CSVs from beside the script, prints E01 through E12 and compares the results with `expected.txt`. Neither script downloads anything.
@@ -47,7 +47,7 @@ Extract the whole archive. Work in the folder containing this README and `rust/`
 
 ### Standalone Rust
 
-Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an example ID. The first build downloads the locked crates. Python and R are unnecessary.
 
 ```sh
 cargo run --locked --manifest-path rust/Cargo.toml
@@ -71,7 +71,7 @@ python3 -B python_rust.py E11
 
 On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
 
-Read [the Python calls](python_rust.py), [the reviews_grn bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. By default, E01 through E12 are checked against `expected.txt`. To explore changes to these inputs, append `--explore` after the exercise ID.
+Read [the Python calls](python_rust.py), [the reviews_grn bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all examples. By default, E01 through E12 are checked against `expected.txt`. To explore changes to these inputs, append `--explore` after the example ID.
 
 ### Check an exported CellOracle result
 

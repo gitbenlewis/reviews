@@ -196,7 +196,7 @@ async function checkCatalog(page) {
   assert.deepEqual(await visible(), chapters);
 
   for (const [route, selector] of [
-    [mds + '#cases', '#quizBody'],
+    [mds + '#cases', '#case-studies article'],
     [p53 + '#signaling', '#signaling.active'],
     ['FTI-Atlas/#structures', 'canvas#molecule'],
     ['RTK-Atlas/#kit', 'h1, h2'],
@@ -215,6 +215,9 @@ async function checkChapter(page, chapter) {
     await page.locator('#tabs [data-v="trials"]').click();
     await page.locator('#trialQ').fill('LACEWING');
     await page.locator('#evidence th').filter({hasText: 'LACEWING'}).waitFor();
+    await page.locator('#tabs [data-v="cases"]').click();
+    await page.locator('.case-study').filter({hasText: '40 / (40 + 120) = 25%'}).waitFor();
+    assert.equal(await page.locator('[data-act="answer"]').count(), 0);
   } else if (chapter === mds) {
     await page.getByRole('heading', {name: 'Marrow composition'}).waitFor();
     await page.getByRole('button', {name: 'Single cell'}).click();
@@ -222,10 +225,16 @@ async function checkChapter(page, chapter) {
     const before = await result.innerText();
     await page.locator('#scN').press('ArrowRight');
     assert.notEqual(await result.innerText(), before);
+    await page.locator('nav [data-n="7"]').click();
+    await page.locator('#case-studies article').filter({hasText: '0% to 30%'}).locator('.cite').first().waitFor();
   } else if (chapter === p53) {
     await page.getByRole('button', {name: 'Signaling', exact: true}).click();
     await page.getByLabel('p53 status').selectOption({label: 'TP53 null'});
     await page.locator('#result').filter({hasText: 'p53 response absent'}).waitFor();
+    await page.locator('[data-action="examples"]').click();
+    const example = page.locator('#dialogbody article').filter({hasText: '80/200'});
+    await example.locator('[data-goto="myeloid"]').click();
+    await page.locator('#myeloid.active').waitFor();
   } else if (chapter === course) {
     await page.locator('.navlink[href="#datasets"]').click();
     await page.locator('#dataPatient').selectOption('LUMEN-301-002');
@@ -342,8 +351,9 @@ async function checkOffline(browser, errors) {
   const page = await browser.newPage({offline: true, acceptDownloads: true});
   monitor(page, errors);
   await page.goto(pathToFileURL(path.join(root, aml, 'AML-Atlas.html')).href + '#trials/0');
-  await page.locator('summary').filter({hasText: '23.4%'}).click();
-  await page.locator('details[open]').filter({hasText: '67 of 286'}).waitFor();
+  const denominators = page.locator('details').filter({has: page.locator('summary', {hasText: 'VIALE-A'})});
+  await denominators.locator('summary').click();
+  assert.match(await denominators.innerText(), /67 of 286 patients \(23\.4%\).*164 evaluable responders, 67 \(41%\)/s);
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.locator('[data-act="csv"]').click(),

@@ -17,20 +17,20 @@ function home(key){
   const item=D.antibody.find(x=>x.key===key)||D.antibody[0];
   return `<section class="hero">
    <div><div class="eyebrow overline">An illustrated field guide</div><h1>Autoimmune<br><em>diseases</em></h1>
-   <p class="deck">How can an antibody speed up the thyroid, weaken a muscle or show up in a blood test without causing illness?</p>
-   <div class="actions">${go('case/antibody/'+item.key,'Explore the evidence  →','btn')}${go('diseases','Browse diseases','quiet')}</div></div>
+   <p class="deck">An antibody can stimulate the thyroid or weaken a muscle. Some antibodies appear in blood tests in people without symptoms.</p>
+   <div class="actions">${go('case/antibody/'+item.key,'Compare antibody effects →','btn')}${go('diseases','Browse diseases','quiet')}</div></div>
    <figure class="hero-art">${plate(item.key)}<figcaption>${choose(D.antibody.map((x,j)=>[x.key,pad(j+1)+'  '+x.label]),item.key,'home','Illustration')}<small>Schematic ${cite(item.refs)}</small></figcaption></figure></section>
    <section class="routes"><div class="eyebrow overline">Ways to explore</div><div class="tiles">
-    ${[['diseases','Disease atlas','Find a tissue on the map and open a disease profile.'],['course','Guided lessons','Follow a mechanism from immune recognition to tissue injury.'],['labs','Investigations','Check real study results and compare the evidence.']].map(([url,title,deck],i)=>`<a href="#${url}"><span class="count">${pad(i+1)} <b>↗</b></span><h2>${title}</h2><p>${deck}</p></a>`).join('')}</div></section>`;
+    ${[['diseases','Disease atlas','Find a tissue on the map and open a disease profile.'],['course','Mechanisms and evidence','From immune recognition to tissue injury and clinical outcomes.'],['labs','Investigations','Clinical studies, tissue findings and published measurements.']].map(([url,title,deck],i)=>`<a href="#${url}"><span class="count">${pad(i+1)} <b>↗</b></span><h2>${title}</h2><p>${deck}</p></a>`).join('')}</div></section>`;
 }
-const fields={life:'Living with it',biology:'Mechanism',evidence:'What supports that mechanism',readout:'What a test measures',outcome:'What studies can track',limit:'Limits of the evidence'};
+const fields={life:'Living with it',biology:'Mechanism',evidence:'Evidence for the mechanism',readout:'Diagnostic measurements',outcome:'Study outcomes',limit:'Limits of the evidence'};
 function disease(id){
   const p=profile(id);
   if(!p)return missing();
   return `<div class="crumb">${go('diseases','Diseases')} / Profile ${pad(id)}</div><h1>${p.name}</h1><p class="deck">${p.life} ${cite(p.refs)}</p>
     <div class="reading"><aside>${icon(p.organs[0])}<span class="eyebrow">${p.mechanism}</span><h3>${p.target}</h3><p>${p.aliases.join(' · ')}</p><div class="site-links">${p.organs.map(k=>go('diseases/'+k,organs[k])).join(' · ')}</div>
     ${go('compare/'+p.id+'/'+p.peer,'Compare with '+(profile(p.peer)?.name||'another profile'),'btn')}
-    ${go('lesson/'+p.lesson,'Read lesson '+pad(p.lesson)+' →')}${go('case/'+p.lab,'Try an investigation →')}</aside><section>
+    ${go('lesson/'+p.lesson,D.lessons[p.lesson-1].title+' →')}${go('case/'+p.lab,caseTitle(p.lab)+' →')}</aside><section>
     ${Object.keys(fields).slice(1).map(k=>`<h2>${fields[k]}</h2><p>${p[k]} ${cite(p.refs)}</p>`).join('')}</section></div>`;
 }
 function selectProfile(p,name){
@@ -39,7 +39,7 @@ function selectProfile(p,name){
 function compare(a,b){
   const p=profile(a)||profile(10), q=profile(b)||profile(p.peer);
   if(!q)return missing();
-  return `<div class="crumb">${go('diseases','Diseases')} / Compare</div><h1>Compare two diseases</h1><p class="deck">Keep the question fixed as you change the tissue or immune target. The measures belong to each disease.</p>
+  return `<div class="crumb">${go('diseases','Diseases')} / Compare</div><h1>Compare two diseases</h1><p class="deck">These profiles compare the affected tissues, immune targets and outcome measures for each disease.</p>
    <div class="spread select">${selectProfile(p,'First')}${selectProfile(q,'Second')}</div>
    ${p===q?'<p class="note">Both columns show the same profile. Choose another disease to see the differences.</p>':''}
    ${Object.entries({target:'Target or site',...fields}).map(([k,x])=>`<section class="row"><h3>${x}</h3><div class="spread">${[p,q].map(d=>`<div>${go('profile/'+d.id,d.name)}<p>${d[k]} ${cite(d.refs)}</p></div>`).join('')}</div></section>`).join('')}`;
@@ -61,7 +61,7 @@ function pageContent(a,b,c){
   }
   if(a==='glossary'||a==='term'){
     const list=a==='term'?[D.glossary[+b]].filter(Boolean):D.glossary;
-    return '<div class="crumb">'+go('library','Library')+' / Terms</div><h1>Glossary</h1><div class="two terms">'+list.map(g=>`<article class="term"><h3>${g.term}</h3><p>${g.meaning} ${cite(D.lessons[g.lesson-1].refs)}</p>${go('lesson/'+g.lesson,'Read lesson '+pad(g.lesson)+' →')}</article>`).join('')+'</div>'+onward(a==='term'?'glossary':'course',a==='term'?'All terms':'All lessons');
+    return '<div class="crumb">'+go('library','Library')+' / Terms</div><h1>Glossary</h1><div class="two terms">'+list.map(g=>`<article class="term"><h3>${g.term}</h3><p>${g.meaning} ${cite(D.lessons[g.lesson-1].refs)}</p>${go('lesson/'+g.lesson,D.lessons[g.lesson-1].title+' →')}</article>`).join('')+'</div>'+onward(a==='term'?'glossary':'course',a==='term'?'All terms':'All topics');
   }
   if(a==='labs')return investigations();
   if(a==='case')return investigation(b,c);
@@ -115,13 +115,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#toggle')){
     const open=document.getElementById('menu').classList.toggle('open');
     document.getElementById('toggle').setAttribute('aria-expanded',String(open));
-  }
-  const button=e.target.closest('button[data-answer]');
-  if(button){
-    const box=button.closest('.check'),result=box.querySelector('.feedback');
-    box.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-    result.hidden=false;
-    result.querySelector('strong').textContent=button.dataset.answer==='true'?'Correct.':'Look again.';
   }
 });
 main.addEventListener('change',e=>{

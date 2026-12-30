@@ -40,7 +40,6 @@ header nav{gap:clamp(14px,2.3vw,30px)}
 header nav a,.tools a{display:inline-flex;text-decoration:none;min-height:44px;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);font-weight:590}
 header nav a[aria-current],header nav a:hover{box-shadow:inset 0 -3px var(--teal);color:var(--teal)}
 .tools{gap:8px}
-.tools .counter{font:650 .82rem var(--mono);padding:.62em .85em;min-height:38px;border:1px solid var(--rule);border-radius:30px}
 .tools a[aria-current]{background:var(--mist)}
 .tools .search-link{width:42px}
 footer{border-top:1px solid var(--rule);color:var(--muted)}
@@ -54,7 +53,7 @@ footer span{margin-right:auto}
 .intro>p:not(.eyebrow),.lead>p:not(.eyebrow){font-size:1.13rem;line-height:1.54;color:var(--muted)}
 .eyebrow,caption,legend,.filter label{font-size:.78rem;line-height:1.48;font-weight:690}
 .eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-size:.71rem;max-width:65ch}
-.plate,.card,.module,.check,.lab-controls,.live,.hit,.art{border:1px solid var(--rule);border-radius:17px;background:white}
+.plate,.card,.module,.lab-controls,.live,.hit,.art{border:1px solid var(--rule);border-radius:17px;background:white}
 .plate{padding:24px 26px 18px;box-shadow:0 12px 34px #173c370a}
 .plate .eyebrow{text-align:center;color:var(--muted);margin-bottom:15px}
 .plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -71,10 +70,6 @@ figcaption{text-align:center;font-weight:680;font-size:.88rem}
 .underhero,.row{margin:1.15em 0;gap:1em;font-size:.94rem}
 .plate .row{margin:.5em 0}
 .plate summary{font-size:.87rem}
-.poll{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
-.poll legend{margin-bottom:10px;font-size:.9rem}
-.poll button{font-size:.86rem}
-#prediction:not(:empty){margin-top:1em;color:var(--teal);font-size:.92rem}
 .block{margin-top:2.8rem;padding-top:2.2rem;border-top:1px solid var(--rule)}
 .block>.eyebrow,.lead>.eyebrow,.module>.eyebrow,.ref .eyebrow{margin-bottom:.7em}
 .duo{gap:30px;align-items:center}
@@ -97,17 +92,15 @@ a.card:hover,.hit:hover{border-color:var(--teal);box-shadow:0 4px 16px #113b340a
 .filter label{display:block;margin-bottom:.45rem}
 input[type=search],select{background:#fff;border:1px solid #74928e;padding:10px 12px;border-radius:7px;font-size:1rem;min-height:44px}
 select{margin:.4rem .5rem .6rem 0;max-width:100%}
-input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
-input[type=checkbox],input[type=radio]{width:1.1rem;height:1.1rem;flex-shrink:0;margin:0}
+input[type=range],input[type=checkbox]{accent-color:var(--teal)}
+input[type=checkbox]{width:1.1rem;height:1.1rem;flex-shrink:0;margin:0}
 #filter-count{font-size:.85rem;color:var(--muted)}
 #matches{margin-top:22px}
 .module{padding:26px;margin:1rem 0}
 .module .row{margin-bottom:0}
 .lesson-list{list-style:none;padding:0;margin:1em 0 0}
-.lesson-list a{display:grid;align-items:center;grid-template-columns:32px 1fr auto;gap:12px;padding:.73em 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--rule)}
+.lesson-list a{display:grid;align-items:center;grid-template-columns:1fr;gap:12px;padding:.73em 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--rule)}
 .lesson-list a:hover span{text-decoration:underline}
-.lesson-list b{color:var(--teal);font:650 .87rem var(--mono)}
-.lesson-list small{font-size:.8rem}
 .hit{display:grid;gap:.18em;padding:1.1rem 1.3rem;margin-block:.7em;text-decoration:none}
 .hit strong{font-size:1.05rem;color:var(--ink)}
 .ref,.source{padding:1.6em 0;border-top:1px solid var(--rule)}
@@ -137,11 +130,8 @@ pre{font: .85rem/1.6 var(--mono);max-height:48vh;max-width:100%;overflow:auto;ba
 .cite{display:inline;margin-right:.42em}
 fieldset{padding:0;border:0;min-width:0}
 legend{padding:0;max-width:100%}
-.check{padding:12px 20px 10px;margin:1.6em 0}
-.check legend{font-size:1.02rem;background:var(--paper);padding:2px .4em;border-radius:5px}
-.check label,.box{display:flex;align-items:center;gap:.65em;padding:.55em;cursor:pointer;font-size:.94rem;min-height:44px;border-radius:5px}
-.check label:hover,.box:hover,.check label:has(:checked){background:var(--mist)}
-.feedback:not(:empty){margin:.7em 0;padding:1rem;border-radius:8px;background:#f6f6f0}
+.box{display:flex;align-items:center;gap:.65em;padding:.55em;cursor:pointer;font-size:.94rem;min-height:44px;border-radius:5px}
+.box:hover{background:var(--mist)}
 .pager{justify-content:space-between;border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.5rem}
 .pager a{flex:1;min-width:135px;font-size:.94rem}
 .pager a:last-child{text-align:right}
@@ -213,9 +203,8 @@ tbody tr:nth-child(even){background:#f8faf9}
  .lab-controls fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
  .lab-controls fieldset .row{grid-column:1/-1}
  .control select{font-size:1rem}
- .poll{margin-top:16px}
  .underhero,.row{gap:.7em}
- .module,.check{padding:16px}
+ .module{padding:16px}
  .lead>p:not(.eyebrow){font-size:1.04rem}
  .intro>p:not(.eyebrow){font-size:1.08rem}
  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -235,20 +224,18 @@ tbody tr:nth-child(even){background:#f8faf9}
  .brand{gap:7px;font-size:1.13rem}
  .brand small{font-size:.55rem}
  .tools{gap:3px}
- .tools .counter{padding:.5em .64em;font-size:.77rem}
  .tools .search-link{width:33px}
  header nav{gap:3px}
  header nav a{font-size:clamp(.72rem,3.25vw,.87rem);font-weight:620}
- .poll button,.chips a,.secondary,a.secondary,.primary,a.primary{font-size:.86rem;padding:.65em .77em}
+ .chips a,.secondary,a.secondary,.primary,a.primary{font-size:.86rem;padding:.65em .77em}
  .lab-controls fieldset{display:block}
  .lab-controls .control{margin-bottom:.55rem}
  .trace{font-size:.76rem;gap:6px;justify-content:start}
  .switch-row{margin:.7em 0}
  .trace span{flex:1 0 110px}
  .formula{padding:.85rem;font-size:1.03rem}
- .plate,.check,.module,.lab-controls,.live{padding:14px}
- .lesson-list a{grid-template-columns:24px 1fr;gap:0 8px;padding:.65rem 0}
- .lesson-list small{grid-column:2}
+ .plate,.module,.lab-controls,.live{padding:14px}
+ .lesson-list a{padding:.65rem 0}
  .filter>div{gap:5px}
  .filter>div button{padding:.6em .7em}
  .chip,.chips button{padding:.5em .75em}
@@ -278,5 +265,5 @@ tbody tr:nth-child(even){background:#f8faf9}
  .mast nav,.tools,.skip,footer,.filter,aside,.pager{display:none}
  .reading,.hero,.lab-layout{display:block}
  .scroll,pre{max-height:none;overflow:visible}
- .metrics,.diagram,table,.check{break-inside:avoid}
+ .metrics,.diagram,table{break-inside:avoid}
 }

@@ -36,10 +36,9 @@ Selected literature and dated official records reviewed 28 December 2026. These 
 | histology | One profile with `name`, `short` abbreviation, illustrative `sites`, tissue `pattern`, diagnostic `context`, `tests`, `caveat`, `course` and linked `chapter`. Historical labels are contextual. No profile assigns a diagnosis. |
 | assays | One method per `name`. `observation` is the measurement and `limit` is a specific unsupported inference. |
 | terms | One `term` and plain-language `meaning` in this review. |
-| chapters | One lesson with `title`, `lead`, `body`, `detail`, worked `example`, `caution`, next reader fragment `next` and caption `link`. G denotes general disease and H denotes the HRAS focus. |
-| questions | A prompt `ask` linked to `chapter`. Options `a` and `b` have a single keyed `answer`. `explain` gives reasoning. |
-| cases | One teaching route with `name`, `lead`, `origin`, starting `chapter`, `takeaway` and `limit`. Fictional scenarios use evidence for interpretation. No fictional person corresponds to a study participant. |
-| steps | A `caseId` joins to cases. `step` orders the `title` and `story`. `origin` distinguishes fictional material from published aggregates. The question fields match questions. `route` opens the related reader destination. |
+| chapters | One review chapter with `title`, `lead`, `body`, `detail`, worked `example`, `caution`, next reader fragment `next` and caption `link`. G denotes general disease and H denotes the HRAS focus. |
+| cases | One case with `name`, `lead`, `origin`, starting `chapter`, `takeaway` and `limit`. Fictional scenarios use evidence for interpretation. No fictional person corresponds to a study participant. |
+| steps | A `caseId` joins to cases. `step` orders the `title` and `story`. `origin` distinguishes fictional material from published aggregates. `explain` interprets the finding and states its limits. `route` opens the related reader destination. |
 | exercises | One lab with `title`, `origin`, `prompt`, space-separated table names in `inputs`, expected one-line script result `expected`, `interpretation` and `chapter`. Run the Python or R file named for its ID. |
 
 ## Simulated tables

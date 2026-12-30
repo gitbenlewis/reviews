@@ -2,24 +2,24 @@
 
 ## RAS signaling in cancer
 
-[Open the atlas](index.html) · [Read the printable guide](output/pdf/RAS-reference-guide.pdf) · [Download the evidence tables](output/data/RAS-evidence.zip) · [Try the Python, R, Rust and Python + Rust exercises](output/data/RAS-examples.zip)
+[Open the atlas](index.html) · [Read the printable guide](output/pdf/RAS-reference-guide.pdf) · [Download the evidence tables](output/data/RAS-evidence.zip) · [Python, R, Rust and Python + Rust examples](output/data/RAS-examples.zip)
 
-Why does the same KRAS substitution lead to different questions in lung cancer and colorectal cancer? Start with the GDP–GTP switch. Follow the altered residue into a structure, test the proposed mechanism against a biochemical assay, then check who entered each study and what investigators measured.
+A KRAS substitution can have different implications in lung and colorectal cancer. The review connects the GDP–GTP switch and structural evidence with biochemical measurements and the populations studied in clinical trials.
 
-The 22 chapters include 44 questions with cited explanations. For offline use, save [index.html](index.html) and open it in a browser with JavaScript enabled. The text, structures, diagrams, quizzes, data and downloads are embedded. Original articles, registries, regulatory documents and database records require internet access.
+The 22 chapters include 146 sections with linked sources. For offline use, save [index.html](index.html) and open it in a browser with JavaScript enabled. The text, structures, diagrams, data and downloads are embedded.
 
 On a computer, press `/` to search for a variant, drug, study or source. In the [3D viewer](index.html#structures/6OIM), drag or use the arrow keys to rotate. Choose **Contact** to center the selected atoms and **Reset** to restore the view. On a small screen, choose **Enlarge** on a compound drawing and **Original size** to inspect the bonds.
 
-## Choose a route
+## Topics
 
-| Starting question | Where to start | What to try |
+| Topic | Where to start | Example |
 | --- | --- | --- |
-| How does RAS transmit a signal? | [The switch](index.html#switch) and chapters 1–6 | Compare GDP, GTP and inhibitor binding. Compare how KRAS4A and KRAS4B attach to membranes. Follow an effector branch in a specified model. |
-| What changes at a particular residue? | [Protein sequences](index.html#sequence) and chapters 3, 4 and 7 | Compare protein and structure numbering. Find [Cys12 in 6OIM](index.html#structures/6OIM/12), then compare the two BBO-8520 complexes. Compare [rates from one assay](index.html#genes). |
-| How common is the alteration? | [Cancer map](index.html#landscape) and chapters 8–11 | In lung adenocarcinoma, compare KRAS G12C among all profiled specimens with its share among specimens with a KRAS hotspot. Inspect the [four counts for STK11](index.html#comutations). |
-| What does the drug bind? | [Therapies](index.html#drugs) and chapters 12–19 | Compare binding to GDP-loaded and active RAS. Check the assay, mutant, model and treatment history before interpreting resistance or a combination. |
-| Does an effect translate to patients? | [Four original cohorts](index.html#evidence), [clinical studies](index.html#trials) and chapters 20–21 | Trace a report back to its study arm, reviewer, data cutoff and endpoint. Then check the [separate regulatory history](index.html#authorizations) for that regimen and indication. |
-| Can I reproduce the calculation? | [Exercises](index.html#exercises) and chapter 22 | Change a purity assumption, separate donors or ask how often a limited blood draw could miss rare DNA. [Run the worked examples](examples/README.md) with either language. |
+| RAS signaling | [The switch](index.html#switch) and chapters 1–6 | Compare GDP, GTP and inhibitor binding. Compare how KRAS4A and KRAS4B attach to membranes. Follow an effector branch in a specified model. |
+| Residues and structures | [Protein sequences](index.html#sequence) and chapters 3, 4 and 7 | Compare protein and structure numbering. Find [Cys12 in 6OIM](index.html#structures/6OIM/12), then compare the two BBO-8520 complexes. Compare [rates from one assay](index.html#genes). |
+| Variant frequencies | [Cancer map](index.html#landscape) and chapters 8–11 | In lung adenocarcinoma, compare KRAS G12C among all profiled specimens with its share among specimens with a KRAS hotspot. Inspect the [four counts for STK11](index.html#comutations). |
+| Drug binding | [Therapies](index.html#drugs) and chapters 12–19 | Compare binding to GDP-loaded and active RAS. Check the assay, mutant, model and treatment history before interpreting resistance or a combination. |
+| Clinical evidence | [Four original cohorts](index.html#evidence), [clinical studies](index.html#trials) and chapters 20–21 | Trace a report back to its study arm, reviewer, data cutoff and endpoint. Then check the [separate regulatory history](index.html#authorizations) for that regimen and indication. |
+| Reproducible analyses | [Analyses](index.html#exercises) and chapter 22 | Examples cover tumor purity, donor-level summaries and the probability of missing rare DNA in a small sample. [Run the worked examples](examples/README.md). |
 
 [Six cases](index.html#cases) follow KRAS G12C in non-small cell lung cancer and colorectal cancer, multiselective RAS inhibition in metastatic pancreatic adenocarcinoma, clonal change in acute myeloid leukemia, NRAS-mutant melanoma and HRAS-mutant head and neck squamous cell carcinoma.
 
@@ -44,7 +44,7 @@ The evidence cutoff and review date are **22 December 2026**. This is a selectiv
 | [Builder](build.py) and [guide renderer](build_guide.py) | Generate the standalone page, source index, [evidence tables and archives](output/data/) and [guide](output/pdf/). |
 | [Checks](tests/) and [example tests](examples/test_lab.py) | Build, browser, aggregation and computation checks. |
 
-The [20 UTF-8 tables](output/data/) use stable record IDs. Read the lines in `refs`, `locators` and `urls` in parallel and join on `id` in [sources.csv](output/data/sources.csv). In [quizzes.csv](output/data/quizzes.csv), `correct` is the zero-based position among the line-separated choices. A blank number can mean the source supplied no count or a measurement fell below detection. Consult the accompanying text before doing arithmetic.
+The [19 UTF-8 tables](output/data/) use stable record IDs. Read the lines in `refs`, `locators` and `urls` in parallel and join on `id` in [sources.csv](output/data/sources.csv). A blank number can mean the source supplied no count or a measurement fell below detection. Consult the accompanying text before doing arithmetic.
 
 ## Rebuild and check
 

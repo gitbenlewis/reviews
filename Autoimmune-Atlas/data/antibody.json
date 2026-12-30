@@ -3,14 +3,6 @@
     "key": "thyroid",
     "label": "Thyroid",
     "name": "Graves’ disease",
-    "question": "An antibody acts like the normal signal to the thyroid. What happens to hormone production?",
-    "options": [
-      "It rises",
-      "It stops",
-      "The signal cannot reach the gland"
-    ],
-    "correct": 0,
-    "answer": "A stimulating antibody can keep the thyroid receptor active. Hormone output can rise even as the pituitary sends less of its own signal.",
     "limit": "A binding test, a test of stimulation and a measurement of hormone output answer different questions.",
     "profiles": [
       10,
@@ -24,14 +16,6 @@
       "key": "hashimoto",
       "label": "Hashimoto’s thyroiditis",
       "name": "Same gland, another mechanism",
-      "question": "What does an antibody to thyroid peroxidase (TPO) tell us by itself?",
-      "options": [
-        "The thyroid is producing too much hormone",
-        "An immune response recognizes a thyroid enzyme",
-        "Hormone production has stopped"
-      ],
-      "correct": 1,
-      "answer": "An anti-TPO test can reveal thyroid autoimmunity even while the gland still works. As immune cells damage follicles in Hashimoto’s thyroiditis, the gland may lose its ability to supply enough hormone.",
       "limit": "A marker of an immune response and the gland’s output can change on different schedules. Thyroid-stimulating hormone (TSH) and free thyroxine (T4) help describe function.",
       "profiles": [
         11,
@@ -40,21 +24,15 @@
       "refs": [
         "hashi",
         "graves"
-      ]
-    }
+      ],
+      "interpretation": "An anti-TPO test can reveal thyroid autoimmunity even while the gland still works. As immune cells damage follicles in Hashimoto’s thyroiditis, the gland may lose its ability to supply enough hormone."
+    },
+    "interpretation": "A stimulating antibody can keep the thyroid receptor active. Hormone output can rise even as the pituitary sends less of its own signal."
   },
   {
     "key": "nerve",
     "label": "Muscle",
     "name": "Myasthenia gravis",
-    "question": "The nerve releases its usual messenger, but fewer working receptors remain on the muscle. What changes?",
-    "options": [
-      "The nerve gains receptors",
-      "The muscle responds less reliably",
-      "Hormone production rises"
-    ],
-    "correct": 1,
-    "answer": "Acetylcholine is the nerve’s chemical messenger. It binds to the acetylcholine receptor (AChR) on muscle. Loss of working receptors leaves less margin for triggering a response, so repeated activity can expose weakness.",
     "limit": "Antibodies to muscle-specific kinase (MuSK) can disrupt receptor clustering instead. Not everyone has antibodies to the acetylcholine receptor.",
     "profiles": [
       21,
@@ -68,14 +46,6 @@
       "key": "musk",
       "label": "MuSK antibodies",
       "name": "When receptors lose their arrangement",
-      "question": "What changes if antibodies disrupt a signal that keeps acetylcholine receptors together?",
-      "options": [
-        "Receptors may be less concentrated opposite the nerve",
-        "The thyroid releases more hormone",
-        "The nerve necessarily stops making acetylcholine"
-      ],
-      "correct": 0,
-      "answer": "Muscle-specific kinase (MuSK) helps organize receptor clusters on the muscle. Antibodies that disturb this process can impair transmission even though their target differs from the acetylcholine receptor (AChR).",
       "limit": "Different targets can produce similar weakness. Evidence that blocking complement helps a particular AChR-positive group cannot automatically be applied to MuSK-associated disease.",
       "profiles": [
         21,
@@ -84,22 +54,16 @@
       "refs": [
         "mg2",
         "mg"
-      ]
-    }
+      ],
+      "interpretation": "Muscle-specific kinase (MuSK) helps organize receptor clusters on the muscle. Antibodies that disturb this process can impair transmission even though their target differs from the acetylcholine receptor (AChR)."
+    },
+    "interpretation": "Acetylcholine is the nerve’s chemical messenger. It binds to the acetylcholine receptor (AChR) on muscle. Loss of working receptors leaves less margin for triggering a response, so repeated activity can expose weakness."
   },
   {
     "key": "ana",
     "label": "ANA test",
     "name": "A positive antibody test",
-    "question": "Antinuclear antibodies (ANA) bind to components of test cells. What has the laboratory shown?",
-    "options": [
-      "Kidney damage",
-      "A lupus diagnosis",
-      "Binding under the assay conditions"
-    ],
-    "correct": 2,
-    "answer": "The staining shows binding on a test slide. People without lupus can also have a positive ANA. In one classification system ANA is an entry condition for research, followed by additional criteria.",
-    "limit": "The slide cannot show whether kidney tissue is inflamed. Ask what a blood sample, urine sample or biopsy could establish separately.",
+    "limit": "The staining pattern alone cannot establish kidney inflammation. Blood tests, urine tests and biopsy each provide different evidence.",
     "profiles": [
       1,
       2
@@ -108,6 +72,7 @@
       "ana",
       "satoh",
       "criteria"
-    ]
+    ],
+    "interpretation": "The staining shows binding on a test slide. People without lupus can also have a positive ANA. In one classification system ANA is an entry condition for research, followed by additional criteria."
   }
 ]

@@ -1,7 +1,7 @@
-# Practice with the exported tables
+# Worked examples from the exported tables
 
 1. Extract the complete example ZIP. Open a terminal in the extracted folder.
-2. Read [exercises.md](exercises.md) for the sixteen questions and explanations. The numerical exercises use the supplied data folder. E04 and E11 are interpretation questions. E06 checks four status labels without printing an extra line.
+2. Read [exercises.md](exercises.md) for the sixteen examples and interpretations. The calculations use the supplied data folder. E04 and E11 discuss interpretation. E06 checks four status labels without printing an extra line.
 3. Run `python3 check.py` with Python 3.10 or later or `Rscript --vanilla check.R` with base R. Compare the printed figures with [expected.txt](expected.txt). Fractions are on the 0 to 1 scale. E03 gives two display IDs. E16 reports turns.
 4. Change a calculation and explain the effect. For E15, compare the equal-family mean with a mean weighted by day-6 family size. For E16, shift both angles modulo one before recomputing the circular distance.
 
@@ -13,7 +13,7 @@ Extract the whole archive. Work in the folder containing this README and `rust/`
 
 ### Standalone Rust
 
-Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an exercise ID. The first build downloads the locked crates. Python and R are unnecessary.
+Install stable [Rust and Cargo](https://www.rust-lang.org/tools/install). Run all calculations or pass an example ID. The first build downloads the locked crates. Python and R are unnecessary.
 
 ```sh
 cargo run --locked --manifest-path rust/Cargo.toml
@@ -37,4 +37,4 @@ python3 -B python_rust.py E01
 
 On Windows, use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell. Use `python` for the remaining Python commands. For offline builds, prepare the environment first, run `cargo fetch --locked --manifest-path rust/Cargo.toml` while connected, then add `--offline` to the Cargo and maturin build commands.
 
-Read [the Python calls](python_rust.py), [the reviews_trajectory bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all exercises. The default run checks the exported tables. Use `E04` and `E11` individually to read the discussion prompts. `E06` checks gene status and exits silently on success. Model fitting remains in the separate analysis workflow.
+Read [the Python calls](python_rust.py), [the reviews_trajectory bindings](rust/bindings/src/lib.rs), [the calculations](rust/src/lib.rs) and [the standalone program](rust/src/main.rs) together. Omit the ID to run all examples. The default run checks the exported tables. Use `E04` and `E11` individually to read the interpretations. `E06` checks gene status and exits silently on success. Model fitting remains in the separate analysis workflow.

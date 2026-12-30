@@ -5,7 +5,6 @@ function makeBook(){
   const page=(id,section,title,body)=>sheets.push({id,section,title,body});
   const jump=(id,t)=>`<a href="#${id}">${t}</a>`;
   const intro=(title,summary)=>`<h2>${title}</h2><p>${summary}</p>`;
-  const answer=q=>`<div class="problem"><b>${q.statement}</b><p><strong>${q.answer?'True':'False'}.</strong> ${q.why}</p></div>`;
   const catalogue=(id,section,title,items,per,render)=>{
     for(let i=0;i<items.length;){
       // Share the last two pages when the final reference would sit alone.
@@ -18,18 +17,17 @@ function makeBook(){
     <div class="callout">A stimulating antibody can act like a signal to the thyroid. Other antibodies affect transmission at a muscle or simply reveal recognition in a test. ${cite(['graves','mg','ana'])}</div>
     <p>Illustrated educational review · 29 December 2026</p><p><a href="https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/">Open the interactive atlas ↗</a></p>`);
   page('contents','Orientation','Inside the atlas','');
-  page('method','Orientation','How to read the evidence',`<div class="lead">Start with the tissue. Find out what was measured, which people were included and what the result leaves open.</div>
+  page('method','Orientation','Sources and scope',`<div class="lead">Tissue findings, study populations and outcome definitions shape the interpretation of each result.</div>
   ${intro('Scope','Selected public human studies, medical reference works, registries and US regulatory records reviewed through 29 December 2026. This guide is educational. It cannot diagnose illness, determine eligibility or recommend care.')}
-  ${intro('How conditions were selected','The NIH research portfolio includes related and coexisting conditions. We selected profiles for their teaching contrasts. An organ tag or mechanism is a way to browse complex biology, and does not establish a diagnosis. '+cite(['scope','portfolio','proof','spectrum']))}
-  ${intro('What the drawings represent','Original tissue diagrams show relationships schematically. Their sizes and positions do not represent patient observations. The synovial T-cell map uses only pooled, public bin counts. '+cite(['joint']))}
+  ${intro('How conditions were selected','The NIH research portfolio includes related and coexisting conditions. The selected profiles illustrate how different mechanisms can affect the same organ. An organ tag or mechanism is a way to browse complex biology, and does not establish a diagnosis. '+cite(['scope','portfolio','proof','spectrum']))}
+  ${intro('Tissue diagrams and cell data','The diagrams do not show measured tissue sizes or positions. The synovial T-cell map uses only pooled, public bin counts. '+cite(['joint']))}
   ${intro('What a number means','Observed counts, model-adjusted estimates, composite scores, follow-up windows and harms are kept separate. A zero describes observations, while a missing field may be unknown or inapplicable. A report of a retraction is included as a warning only. '+cite(['withdraw','kdigo']))}
-  ${intro('Navigation','Select a citation number to find its entry, then follow the title to the public source. Use the contents link in the footer to return. Some summaries are based on public abstracts. The online reader has searchable evidence, quizzes and two downloadable archives.')}`);
-  catalogue('course','Contents · Lessons','Course map',D.lessons,20,l=>`<p class="listing">${pad(l.id)} &nbsp; ${jump('lesson/'+l.id,l.title)}</p>`);
+  <p>Some summaries are based on public abstracts.</p>`);
+  catalogue('course','Contents · Review','Mechanisms and evidence',D.lessons,20,l=>`<p class="listing">${jump('lesson/'+l.id,l.title)}</p>`);
   for(const l of D.lessons){
-    page('lesson/'+l.id,`Lesson ${pad(l.id)} · ${parts[Math.floor((l.id-1)/5)]}`,l.title,
+    page('lesson/'+l.id,parts[Math.floor((l.id-1)/5)],l.title,
       `<p class="lead">${l.body}</p>${pathway(l)}
-      ${intro('Read the evidence',l.example)}${intro('Limits of interpretation',l.limit+' '+cite(l.refs))}
-      <h2>Check your reasoning</h2>${l.qs.map(answer).join('')}
+      <p>${l.example}</p>${intro('Limits of interpretation',l.limit+' '+cite(l.refs))}
       <div class="related">Related profiles · ${l.profiles.map(n=>jump('profile/'+n,profile(n).name)).join(' · ')}</div>`);
   }
   const ordered=[...D.profiles].sort((a,b)=>a.name.localeCompare(b.name));
@@ -38,25 +36,25 @@ function makeBook(){
     page('profile/'+p.id,`Profile ${pad(p.id)} · ${p.mechanism}`,p.name,
       `<div class="target">${icon(p.organs[0])}<div><strong>${p.target}</strong><p>${p.organs.map(x=>organs[x]).join(' · ')}</p></div></div>
       ${Object.keys(fields).map(k=>intro(fields[k],p[k])).join('')}<p class="refline">Sources ${cite(p.refs)}</p>
-      <div class="related">Compare with ${jump('profile/'+p.peer,profile(p.peer).name)} · ${jump('lesson/'+p.lesson,'Lesson '+pad(p.lesson))} · ${jump('case/'+p.lab,'Investigation')}</div>`);
+      <div class="related">Compare with ${jump('profile/'+p.peer,profile(p.peer).name)} · ${jump('lesson/'+p.lesson,D.lessons[p.lesson-1].title)} · ${jump('case/'+p.lab,'Investigation')}</div>`);
   }
-  page('investigations','Contents · Investigations','Working with evidence',D.labs.map((l,i)=>`<p class="listing">${pad(i+1)} &nbsp; ${jump('case/'+l.id,l.title)}</p><p class="blurb">${l.intro}</p>`).join(''));
-  for(const [i,l] of D.labs.entries()){
+  page('investigations','Contents · Investigations','Studies and comparisons',D.labs.map((l,i)=>`<p class="listing">${jump('case/'+l.id,l.title)}</p><p class="blurb">${l.intro}</p>`).join(''));
+  for(const l of D.labs){
     let j=0;
     const id=l.id;
     const add=(subtitle,body)=>{
-      const section=`Investigation ${pad(i+1)} · ${l.title}`;
+      const section=l.title;
       page('case/'+id+(j?'-'+j:''),section,subtitle,body+
-        `${l.exercise?`<div class="related">${jump('exercise/'+l.exercise,'Worked exercise '+pad(l.exercise))}</div>`:''}`);
+        `${l.exercise?`<div class="related">${jump('exercise/'+l.exercise,D.exercises[l.exercise-1].title)}</div>`:''}`);
       j++;
     };
     if(id==='antibody'){
-      D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).forEach((p,k)=>add(p.name,`${plate(p.key,'antibody'+k)}<div class="callout">${p.question}</div>${intro('What happens',p.answer)}${intro('What else to ask',p.limit+' '+cite(p.refs))}`));
+      D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).forEach((p,k)=>add(p.name,`${plate(p.key,'antibody'+k)}<p class="lead">${p.interpretation}</p>${intro('Limits of interpretation',p.limit+' '+cite(p.refs))}`));
       add('Positive in a survey',anaStudy());
     }else if(['kidney','gut','targets'].includes(id)){
       for(const p of D.panels.filter(x=>x.caseId===id)){
         const art={kidney:kidneyArt,gut:gutArt,targets:targetArt}[id](p.id);
-        add(p.title,`<figure>${art}<figcaption>Original schematic · ${p.tab} ${cite(p.refs)}</figcaption></figure><p class="lead">${panelDescription(p)}</p>${intro('Interpretation',p.limit)}${p.id==='trial'?safety('ADAPT'):`<div class="callout">${l.check.prompt}<p>${l.check.answer}</p></div>`}`);
+        add(p.title,`<figure>${art}<figcaption>${p.tab} ${cite(p.refs)}</figcaption></figure><p class="lead">${panelDescription(p)}</p>${intro('Interpretation',p.limit)}${p.id==='trial'?safety('ADAPT'):`<div class="callout">${l.interpretation}</div>`}`);
       }
     }else if(id==='tulip'){
       D.tulip.forEach((v,k)=>add(`${v.trial} · ${v.measure}`,`<p class="lead">${v.role} · ${v.analysis}</p>${trialFigure(v)}<p>${v.detail}</p>
@@ -73,10 +71,10 @@ function makeBook(){
     }else if(id==='blood'){
       for(const [k,t] of [['people','Participants and visits'],['arrays','Biological and technical repeats'],['tissue','A second study in kidney tissue']])add(t,bloodStudy(k));
     }else if(id==='joint'){
-      add('Synovial T cells',gridPlot()+intro('How to read the projection','Each occupied square pools cells with nearby UMAP coordinates. The projection does not measure physical distance in the joint, elapsed time or lineage. A dense square shows captured cells, not a population prevalence. '+cite(['joint'])));
-      add('Which observations were reused?',table(['Source','T cells'],Object.entries(D.synovium.sources),'GSE202375 · captured cells')+
-        intro('Check the origin','Four new collections appear with earlier AMP data. Do not add their participants to those of earlier reports without checking overlap. '+cite(['joint','amp']))+
-        intro('Check the annotation','The publication describes granzyme K-positive CD8 T cells. The coordinate workbook does not contain the subtype labels needed to assign those cells to any one tile. '+cite(['granzyme'])));
+      add('Synovial T cells',gridPlot()+intro('Pooled cell counts','Each occupied square pools cells with nearby UMAP coordinates. The projection does not measure physical distance in the joint, elapsed time or lineage. A dense square shows captured cells, not a population prevalence. '+cite(['joint'])));
+      add('Sources of the T-cell observations',table(['Source','T cells'],Object.entries(D.synovium.sources),'GSE202375 · captured cells')+
+        intro('Overlapping samples','Four new collections appear with earlier AMP data. Do not add their participants to those of earlier reports without checking overlap. '+cite(['joint','amp']))+
+        intro('Limits of cell annotation','The publication describes granzyme K-positive CD8 T cells. The coordinate workbook does not contain the subtype labels needed to assign those cells to any one tile. '+cite(['granzyme'])));
     }else if(id==='genes'){
       for(const [k,t] of [['stat','Shared genetic associations'],['ins','An insulin-region comparison'],['single','Single-gene disorders']])add(t,genetics(k));
     }else if(id==='cart'){
@@ -84,7 +82,7 @@ function makeBook(){
       add('CASTLE · several diseases in one trial',cellStudy('castle'));
     }
   }
-  for(const x of D.exercises)page('exercise/'+x.id,`Exercise ${pad(x.id)} · Python, R, Rust and Python + Rust`,x.title,
+  for(const x of D.exercises)page('exercise/'+x.id,`Analysis · Python, R, Rust and Python + Rust`,x.title,
     `<p class="lead">${x.prompt}</p>${intro('Approach',x.analysis+' '+cite(x.refs))}<h2>Expected output</h2><pre>${escapeHTML(x.expected)}</pre>${intro('Interpretation',x.result)}
     <div class="callout">Extract the <a href="https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/output/data/Autoimmune-examples.zip">examples archive</a> and choose a command. See the README for setup.<pre>python3 -B E${pad(x.id)}.py\nRscript --vanilla E${pad(x.id)}.R\ncargo run --locked --manifest-path rust/Cargo.toml -- E${pad(x.id)}\npython3 -B python_rust.py E${pad(x.id)}</pre></div>`);
   catalogue('boundaries','Disease directory','Where the boundaries matter',D.boundaries,4,t=>`<h2>${t.name}</h2><p>${t.note} ${cite(t.refs)}</p>`);
@@ -96,21 +94,21 @@ function makeBook(){
     return `<section class="entry"><small>${pad(t.group)} · ${t.category||'Detailed profile'}</small><h3>${t.term}</h3>
       <p>${t.note?`${t.note} ${cite(t.refs)}`:''} ${profileLink?`See ${profileLink}.`:''}</p></section>`;
   });
-  catalogue('glossary','Reference','Glossary',D.glossary,6,t=>`<h3>${t.term} · ${jump('lesson/'+t.lesson,'Lesson '+t.lesson)}</h3><p>${t.meaning}</p>`);
+  catalogue('glossary','Reference','Glossary',D.glossary,6,t=>`<h3>${t.term} · ${jump('lesson/'+t.lesson,D.lessons[t.lesson-1].title)}</h3><p>${t.meaning}</p>`);
   catalogue('sources','Reference','Sources and corrections',sourceIDs,5,k=>{
     const x=D.sources[k],n=sourceIDs.indexOf(k)+1;
     return `<div class="bib" id="source-${n}"><h3>[${n}] <a href="${escapeHTML(x.url)}">${escapeHTML(x.title)}</a></h3><p>${escapeHTML(x.by)} · ${x.date} · ${escapeHTML(x.where)}${x.correction?` · <a href="${x.correction}">Correction</a>`:''}</p></div>`;
   });
   const toc=['method','course','profiles','investigations','exercise/1','boundaries','portfolio','glossary','sources'];
-  sheets[1].body='<p class="lead">Start with the lessons or jump directly to a disease, data exercise or study.</p>'+toc.map(k=>{
+  sheets[1].body=toc.map(k=>{
     const i=sheets.findIndex(p=>p.id===k);
-    return `<a href="#${k}" class="toc"><span>${k==='exercise/1'?'Worked exercises':k==='portfolio'?'Research portfolio index':sheets[i].title}</span><b>${i+1}</b></a>`;
+    return `<a href="#${k}" class="toc"><span>${k==='exercise/1'?'Worked analyses':k==='portfolio'?'Research portfolio index':sheets[i].title}</span><b>${i+1}</b></a>`;
   }).join('')+'<div class="callout">Quick comparisons · '+['antibody','kidney','tulip','tn10'].map((k,i)=>jump('case/'+k,['Antibody action','Kidney staining','Lupus trials','Type 1 diabetes'][i])).join(' · ')+'</div>';
   document.body.innerHTML=sheets.map(({id,section,title,body},i)=>`<section class="sheet" id="${id}">
     <div class="running"><strong>Autoimmune Atlas</strong><span>${section}</span></div>
     <div class="paper"><h1>${title}</h1>${body}</div>
     <div class="folio"><a href="#contents">↑ Contents</a><span>29 December 2026 &nbsp; / &nbsp; ${i+1}</span></div></section>`).join('');
-  document.querySelectorAll('.pills, .choices').forEach(e=>e.remove());
+  document.querySelectorAll('.pills').forEach(e=>e.remove());
   document.querySelectorAll('details').forEach(e=>e.open=true);
   document.querySelectorAll('.sheet svg a').forEach(a=>a.removeAttribute('href'));
   for(const el of document.querySelectorAll('a[href^="#"]')){

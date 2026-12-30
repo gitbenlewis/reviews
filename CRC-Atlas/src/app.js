@@ -70,7 +70,7 @@ const rowHint={
   assays:r=>r.material,subtypes:r=>r.gene,trials:r=>r.setting,drugs:r=>r.target,actions:r=>r.jurisdiction,sources:r=>r.id
 };
 const routeFor=(key,r)=>key+'/'+r.id;
-const heading=(category,title,subtitle='')=>`<header class="page-heading"><div class="eyebrow">${esc(category)}</div>
+const heading=(category,title,subtitle='')=>`<header class="page-heading">${category?`<div class="eyebrow">${esc(category)}</div>`:''}
   <h1>${esc(title)}</h1>${subtitle?`<p>${esc(subtitle)}</p>`:''}</header>`;
 function sectionNav(page,lab){
   const [name,peers]=groups.find(([,items])=>items.includes(page));
@@ -122,26 +122,6 @@ function showSource(button){
   dialog('reference','Evidence record',sourceDetails(s)+links([['sources/'+s.id,'Find this source in the review']]),button);
 }
 
-const answers=new Map();
-function questionMarkup(q,i=0){
-  return `<fieldset class="quiz"><legend>${i+1}. ${esc(q.question)}</legend>
-    ${q.choices.map((text,j)=>`<button type="button" data-choice="${j}" aria-pressed="false"><b>${String.fromCharCode(65+j)}</b>${esc(text)}</button>`).join('')}
-    <div class="feedback" role="status"></div></fieldset>`;
-}
-function wireQuestions(key,quizzes){
-  $$('.quiz',view).forEach((box,i)=>{
-    const q=quizzes[i],id=key+'-'+i;
-    function answer(choice){
-      answers.set(id,choice);
-      $$('[data-choice]',box).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.choice===choice)));
-      const note=$('.feedback',box),correct=choice===q.correct;
-      note.classList.toggle('correct',correct);
-      note.innerHTML=`<b>${correct?'Correct.':'Review option '+String.fromCharCode(65+q.correct)+'.'}</b> ${esc(q.explanation)} ${cite(q.refs)}`;
-    }
-    $$('[data-choice]',box).forEach(b=>b.onclick=()=>answer(+b.dataset.choice));
-    if(answers.has(id))answer(answers.get(id));
-  });
-}
 const toolsFor=n=>Object.keys(chapterKeys).filter(k=>chapterKeys[k].includes(n));
 const values=obj=>obj&&typeof obj==='object'?Object.values(obj).map(values).join(' '):String(obj??'');
 const parts=[
@@ -149,7 +129,7 @@ const parts=[
   [19,24,'Localized colon cancer'],[25,30,'Rectal cancer'],[31,36,'Advanced disease']
 ];
 function chapters(part){
-  view.innerHTML=heading('Reading guide',D.chapters.length+' chapters','Follow the review in order or choose a question. Test your understanding at the end of each chapter.')+
+  view.innerHTML=heading('Review','Contents','The biology and clinical course of colorectal cancer vary with tumor site, molecular subtype and stage.')+
     `<div class="library"><div>${search('chapters-q','Search chapters','Find a topic')}<p class="quiet" role="status" id="chapter-count"></p>
       <nav aria-label="Jump to chapter group" id="chapter-groups"></nav></div><div id="reading-list"></div></div>`;
   const input=$('#chapters-q'),text=D.chapters.map(c=>norm(values(c)));
@@ -158,8 +138,8 @@ function chapters(part){
     $('#chapter-count').textContent=rows.length+' of '+D.chapters.length+' chapters';
     const sections=parts.map(([lo,hi,title],i)=>({i,title,group:rows.filter(c=>c.number>=lo&&c.number<=hi)})).filter(s=>s.group.length);
     $('#chapter-groups').innerHTML=sections.map(s=>`<button type="button" data-part="${s.i}">${esc(s.title)}</button>`).join('');
-    $('#reading-list').innerHTML=sections.map(({i,title,group})=>`<section data-group="${i}" tabindex="-1"><h2><span class="smallcap">Part ${i+1}</span>${esc(title)}</h2>
-      ${group.map(c=>`<a class="chapter-row" href="#chapter/${c.number}"><span>${pad(c.number)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.question)}</p></div><b aria-hidden="true">→</b></a>`).join('')}</section>`).join('')||'<p>No matching chapters. Try a shorter term.</p>';
+    $('#reading-list').innerHTML=sections.map(({i,title,group})=>`<section data-group="${i}" tabindex="-1"><h2>${esc(title)}</h2>
+      ${group.map(c=>`<a class="chapter-row" href="#chapter/${c.number}"><span>${pad(c.number)}</span><div><h3>${esc(c.title)}</h3><p>${esc(c.takeaway)}</p></div><b aria-hidden="true">→</b></a>`).join('')}</section>`).join('')||'<p>No matching chapters. Try a shorter term.</p>';
   }
   $('#chapter-groups').onclick=e=>{
     const button=e.target.closest('button');
@@ -183,7 +163,7 @@ function chapter(number,anchor){
   const related=tools.map(key=>[key,toolName(key)]);
   const part=parts.find(([lo,hi])=>c.number>=lo&&c.number<=hi);
   const reviews=$$('.other-atlases [data-chapters~="'+c.number+'"]').map(a=>a.outerHTML).join('');
-  const outline=c.sections.map((s,i)=>go(path+'/'+(i+1),s.title)).join('')+go(path+'/check','Check your understanding');
+  const outline=c.sections.map((s,i)=>go(path+'/'+(i+1),s.title)).join('');
   document.title=c.title+' · CRC Atlas';
   view.innerHTML=`<div class="reader-nav">
     ${go('chapters','← All chapters')}
@@ -192,24 +172,20 @@ function chapter(number,anchor){
     <div class="reader">
       <aside><div><h2>In this chapter</h2>
         <nav aria-label="Chapter outline">${outline}</nav>
-        <h2>Explore the evidence</h2>${links(related)}</div></aside>
-      <article>${heading(part[2]+' · Chapter '+pad(c.number)+' / '+D.chapters.length,c.title,c.question)}
+        ${links(related)}</div></aside>
+      <article>${heading(part[2],c.title,c.takeaway)}
         <details class="mobile-outline"><summary>In this chapter</summary><nav aria-label="Chapter outline">${outline}</nav>${links(related)}</details>
         ${c.sections.map((s,i)=>`<section tabindex="-1" data-section="${i+1}">
           <h2>${esc(s.title)}</h2><p>${esc(s.text)} ${cite(s.refs)}</p></section>${i===1?window.CrcAnatomy.readingPlate(c.number):''}`).join('')}
-        <div class="takeaway"><b class="smallcap">Takeaway</b><p>${esc(c.takeaway)}</p>${links(related)}</div>
+        ${related.length?links(related):''}
         ${reviews?`<div class="more-links reviews"><span class="smallcap">Further reading · Online</span>${reviews}</div>`:''}
-        <section tabindex="-1" data-section="check">
-          <h2>Check your understanding</h2>${c.quizzes.map(questionMarkup).join('')}
-        </section>
-        <nav class="steps" aria-label="Chapter navigation">
+        <nav class="steps" tabindex="-1" data-section="check" aria-label="Chapter navigation">
           ${prev?go('chapter/'+prev.number,'← '+prev.title):go('chapters','All chapters')}
-          ${next?arrow('chapter/'+next.number,next.title):arrow('cases','Walk through the cases')}
+          ${next?arrow('chapter/'+next.number,next.title):arrow('cases','Case studies')}
         </nav>
       </article>
     </div>`;
   $('#chapter-select').onchange=e=>{location.hash='chapter/'+e.target.value;};
-  wireQuestions(path,c.quizzes);
   return $$('[data-section]').find(el=>el.dataset.section===anchor);
 }
 
@@ -297,9 +273,8 @@ function indexRecords(){
   }
   for(const c of D.chapters){
     const path='chapter/'+c.number,label='Chapter '+c.number;
-    add(path,label,c.title,c.question+' '+c.takeaway);
+    add(path,label,c.title,c.takeaway);
     c.sections.forEach((s,i)=>add(path+'/'+(i+1),label,s.title,s.text,s.refs));
-    add(path+'/check',label,c.title+' · Knowledge check',c.quizzes.map(q=>q.question).join(' '),c.quizzes.flatMap(q=>q.refs));
   }
   for(const [key,title] of Object.entries(recordTitle)){
     for(const r of D[key])add(routeFor(key,r),titles[key],title(r),values(r),r.refs);
@@ -309,7 +284,7 @@ function indexRecords(){
       values(['PDB',m.partner,m.subject,m.chain,m.highlights,m.overview,m.limitation]),m.refs);
   }
   for(const r of D.cohorts)add('labs/cohorts/'+r.id,'Cohort',r.name,values(r),r.refs);
-  for(const r of D.trialReads)add('labs/trials/'+r.first+'/'+r.second+'/open','Worked comparison',r.question,
+  for(const r of D.trialReads)add('labs/trials/'+r.first+'/'+r.second,'Worked comparison',r.question,
     [byId(D.trials,r.first).study,byId(D.trials,r.second).study,r.answer].join(' '),r.refs);
   for(const r of D.exercises)add('downloads/'+r.id,'Exercise',r.name,values(r)+' Python R Rust PyO3 Cargo Python + Rust',r.refs);
   for(const item of labs)add('labs/'+item.id,'Lab',item.name,item.summary,item.refs);
@@ -352,7 +327,7 @@ function finder(){
 }
 function sources(id){
   browse({route:'sources',id,title:'Trace a finding to its source',
-    intro:'Find the relevant figure, table or passage. The citations and links back into the review work offline. Opening an original source requires a connection.',
+    intro:'Find the relevant figure, table or passage. The citations and links back into the review work offline.',
     filters:[['kind','Source type'],['year','Year']],hint:'Number, author, title or ID',
     article:r=>{
       const related=indexRecords().filter(item=>item.refs.includes(r.id));
@@ -408,7 +383,7 @@ function downloads(id){
 function labPage(id){
   const item=byId(labs,id);
   if(!item){
-    view.innerHTML=sectionNav('labs')+heading('Interactive figures','Labs','Choose an experiment or a worked example. The chapter links give the background for each exercise.')+
+    view.innerHTML=sectionNav('labs')+heading('','Labs')+
       `<div class="lab-directory">${labs.map((lab,i)=>`<section><div class="smallcap">Lab ${pad(i+1)}</div>
         <h2>${arrow('labs/'+lab.id,lab.name)}</h2><p>${esc(lab.summary)}</p>
         ${links(chapterKeys['labs/'+lab.id].map(n=>['chapter/'+n,'Ch. '+n]))}</section>`).join('')}</div>`;
@@ -420,13 +395,13 @@ function labPage(id){
   window.CrcLabs.render(item.id,$('#lab'),{esc,cite,replace});
 }
 const caseLinks={
-  'e-screen':[['chapter/2','Screening and symptoms'],['assays/b-colonoscopy','What can colonoscopy show?'],['labs/screening','Try a different screening population']],
+  'e-screen':[['chapter/2','Screening and symptoms'],['assays/b-colonoscopy','Colonoscopy findings'],['labs/screening','Screening populations']],
   'e-young':[['chapter/3','Early onset and family history'],['chapter/2','Screening and symptoms']],
   'e-family':[['chapter/12','Inherited susceptibility'],['chapter/13','Read the repair stains'],['labs/diagnostics/b-specimen-mlh1','Examine the controls'],['assays/b-mlh1-methylation','Review methylation testing']],
   'e-polyp':[['chapter/5','Invasion and histology'],['chapter/6','Read the stage'],['labs/diagnostics','Interpret a specimen']],
   'e-colon':[['chapter/21','After colon surgery'],['labs/trials/c-atomic/c-azur-icr','Compare two study endpoints'],['cases/e-rectum','A rectal primary still in place']],
   'e-rectum':[['chapter/25','Pelvic MRI'],['chapter/29','Rectal response studies'],['labs/response','Compare independent and investigator review'],['cases/e-colon','A resected colon primary']],
-  'e-blood':[['chapter/18','When does follow-up start?'],['assays/b-plasma','Read the plasma assay'],['labs/blood','Read serial blood tests']],
+  'e-blood':[['chapter/18','Follow-up and time origin'],['assays/b-plasma','Read the plasma assay'],['labs/blood','Read serial blood tests']],
   'e-liver':[['chapter/31','Metastatic sites and surgery'],['trials','Review study populations']],
   'e-side':[['chapter/33','Tumor side and EGFR'],['assays/b-ras-panel','Check the RAS panel'],['labs/cohorts','Check the study population']],
   'e-braf':[['chapter/34','BRAF and KRAS'],['variants/b-braf-v600e','Locate BRAF V600E'],['labs/signaling','Trace the pathway']],
@@ -436,7 +411,7 @@ const caseLinks={
 function cases(id,step){
   const row=byId(D.cases,id);
   if(!row){
-    view.innerHTML=sectionNav('cases')+heading('Fictional cases','Follow the evidence over time','Each case reveals one observation at a time. Consider what it supports, then compare your interpretation with the evidence.')+
+    view.innerHTML=sectionNav('cases')+heading('','Fictional cases','Each observation is paired with its interpretation. The timeline links the findings to the evidence available at that point.')+
       `<div class="case-directory">${D.cases.map((r,i)=>`<a href="#cases/${esc(r.id)}">
         <span class="smallcap">Case ${pad(i+1)} · ${r.stages.length} stages</span>
         <h2>${esc(r.name)} <span aria-hidden="true">→</span></h2><p>${esc(r.question)}</p></a>`).join('')}</div>`;
@@ -457,14 +432,14 @@ function cases(id,step){
   function show(i,save){
     const stage=stages[i],last=i===stages.length-1;
     $$('[data-stage]').forEach(b=>b.setAttribute('aria-current',+b.dataset.stage===i+1?'step':'false'));
-    panel.innerHTML=`<div class="smallcap">Fictional case · Stage ${i+1} of ${stages.length}</div><h2>${esc(stage.time)}</h2>
+    panel.innerHTML=`<div class="smallcap">Fictional case · ${esc(row.name)}</div><h2>${esc(stage.time)}</h2>
       <p>${esc(stage.observation)}</p>
-      <details class="reveal"><summary>Reveal interpretation</summary><p>${esc(stage.interpretation)}</p>
-        ${last?`<h3>Case conclusion</h3><p>${esc(row.conclusion)}</p>${limit(row)}${links(caseLinks[row.id]||[])}`:''}</details>
+      <div class="interpretation"><h3>Interpretation</h3><p>${esc(stage.interpretation)}</p>
+        ${last?`<h3>Case conclusion</h3><p>${esc(row.conclusion)}</p>${limit(row)}${links(caseLinks[row.id]||[])}`:''}</div>
       ${refsLine(row)}
       <div class="steps">
         ${i?'<button type="button" data-back class="plain-button">← Previous stage</button>':''}
-        ${last?'<button type="button" data-reset class="plain-button">Start again</button>':'<button type="button" data-next class="primary-button">Next stage →</button>'}
+        ${last?'<button type="button" data-reset class="plain-button">First observation</button>':'<button type="button" data-next class="primary-button">Next stage →</button>'}
       </div>
       ${last?links([['cases','Case directory'],D.cases[n]&&['cases/'+D.cases[n].id,'Next case']]):''}`;
     if(save){
@@ -503,8 +478,8 @@ function drugLinks(regimen){
   return D.drugs.filter(d=>regimenHas(regimen,d)).map(d=>[routeFor('drugs',d),d.name]);
 }
 function trials(id){
-  browse({route:'trials',id,title:'What did the study test?',
-    intro:'Choose a setting, then inspect the selected study’s population, comparison and endpoint. Results from different studies can reflect different eligibility or assessment methods.',
+  browse({route:'trials',id,title:'Study populations, comparisons and endpoints',
+    intro:'Study records distinguish the population enrolled, the treatments compared and the outcome measured. Results from different studies can reflect different eligibility or assessment methods.',
     filters:[['setting','Clinical setting'],['phase','Phase or design']],hint:'Study, drug or disease',
     article:r=>{
       const count=r.positive!==null&&r.total!==null;
@@ -555,7 +530,7 @@ function actions(id){
       ${links([...drugLinks(r.regimen),['trials','Browse study reports']])}`
   });
 }
-const biology=window.CrcAnatomy.reader({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,questionMarkup,wireQuestions,replace,byId,parts});
+const biology=window.CrcAnatomy.reader({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,replace,byId,parts});
 const routes={...biology,chapters,chapter,trials,drugs,actions,cases,labs:labPage,sources,downloads};
 function render(move=true){
   clearTimeout(pendingAddress);

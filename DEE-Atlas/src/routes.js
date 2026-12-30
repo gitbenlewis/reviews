@@ -2,21 +2,21 @@ function home(view) {
   return `<section class="feature hero"><div>
     <p class="kicker edition"><span></span>Neurology &nbsp; / &nbsp; Epilepsy atlas</p>
     <h1>Developmental and <em>epileptic</em> encephalopathies</h1>
-    <p class="lead">Trace seizures, brain activity and development over time. Explore the wider spectrum of DEE or take a closer look at <i>KCNT1</i>-related epilepsy.</p>
+    <p class="lead">Trace seizures, brain activity and development over time. Explore the wider spectrum of DEE or study <i>KCNT1</i>-related epilepsy.</p>
     <div class="actions">${go('chapters','Explore DEE')}${go('kcnt1','KCNT1 epilepsy','outline')}</div>
     </div>${neuronArt()}</section>
     <nav class="ribbon" aria-label="Quick access">
-    ${[['chapters',D.lessons.length,'Lessons'],['practice',String(D.cases.length).padStart(2,'0'),'Evidence cases'],['practice/labs',D.labs.length,'Calculation labs'],['sources',D.sources.length,'Public sources']].map(([route,n,label])=>`<a href="#${route}"><strong>${n}</strong><span>${label}</span><span aria-hidden="true">↗</span></a>`).join('')}</nav>
+    ${[['chapters',D.lessons.length,'Topics'],['practice',String(D.cases.length).padStart(2,'0'),'Evidence cases'],['practice/labs',D.labs.length,'Calculations'],['sources',D.sources.length,'Public sources']].map(([route,n,label])=>`<a href="#${route}"><strong>${n}</strong><span>${label}</span><span aria-hidden="true">↗</span></a>`).join('')}</nav>
     ${iciss(view,'home')}${strip(link('patterns','Compare syndromes'),link('kcnt1/cohorts','Explore KCNT1 cohorts'),link('library','Download the guide'))}`;
 }
 function chapterIndex() {
-  return titleBlock('General course','Understanding DEE','Start with how development and epileptic activity interact. Follow the evidence from the newborn period into adult life.')+
-  `<div class="actions">${go('chapter/G01','Start the course')}${go('patterns','Compare syndromes','outline')}${link('iciss/early','Track a study over time')}</div>`+
-  section('24 lessons','The general course')+courseList(false)+
-  section('12 lessons','KCNT1-related epilepsy',link('kcnt1','Open the gene section'))+courseList(true);
+  return titleBlock('Clinical review','Developmental and epileptic encephalopathies','The clinical features of DEE can evolve from the newborn period into adult life. Syndrome, etiology and developmental trajectory describe different aspects of the condition.')+
+  `<div class="actions">${go('chapter/G01','Definitions and classification')}${go('patterns','Compare syndromes','outline')}${link('iciss/early','Track a study over time')}</div>`+
+  section('Clinical features','Syndromes, causes and development')+courseList(false)+
+  section('Gene focus','KCNT1-related epilepsy',link('kcnt1','Open the gene section'))+courseList(true);
 }
 function missing() {
-  return titleBlock('Navigation','That page could not be found','Use the course index or search to find the subject.')+go('chapters','Browse lessons');
+  return titleBlock('Navigation','That page could not be found','Use the topic index or search to find the subject.')+go('chapters','Browse topics');
 }
 function pageFor(part, view, sub) {
   if(/^source-\d+$/.test(part)) {
@@ -29,10 +29,10 @@ function pageFor(part, view, sub) {
     case 'chapter': return lessonPage(view);
     case 'patterns': return patternPage(view,sub);
     case 'kcnt1': return kPage(view, sub);
-    case 'iciss': return smallHead(crumb('chapters','DEE course'),'ICISS')+'<h1 class="secondary">One trial over time</h1>'+iciss(view,'iciss')+timeTracks();
+    case 'iciss': return smallHead(crumb('chapters','DEE topics'),'ICISS')+'<h1 class="secondary">One trial over time</h1>'+iciss(view,'iciss')+timeTracks();
     case 'studies': return studiesPage(view);
     case 'practice': return practice(view);
-    case 'cases': return casePage(view,sub);
+    case 'cases': return casePage(view);
     case 'labs': return labPage(view,sub);
     case 'glossary': case 'sources': return resourcesPage(part,view);
     case 'library': return libraryPage();
@@ -74,6 +74,10 @@ function render() {
   } else {
     window.scrollTo(0,0);
     if(lastRoute)main.focus({preventScroll:true});
+  }
+  if (part==='cases' && Number(sub)>1) {
+    const finding=main.querySelectorAll('[data-finding]')[Number(sub)-1];
+    if (finding) finding.scrollIntoView();
   }
   lastRoute=route;
   main.dataset.route=route;

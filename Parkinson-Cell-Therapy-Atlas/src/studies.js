@@ -25,7 +25,7 @@ function programCompare(left,right) {
     ['What remains uncertain', p => p.limit]
   ];
   const japan = D.decisions.find(d=>d.id==='japan'), us = D.decisions.find(d=>d.id==='usa');
-  return bar('Program comparison','Whose cells? Which study?','Choose two programs. Compare cell source, immune treatment and evidence without ranking outcomes across studies.')+`<div class="wrap">
+  return bar('Program comparison','Cell sources and clinical studies','Choose two programs. Compare cell source, immune treatment and evidence without ranking outcomes across studies.')+`<div class="wrap">
     <div class="compare">${compare(selector(a,b,'left'),selector(b,a,'right'))}
     ${fields.map(([label,value])=>`<section><h2>${label}</h2>${compare(...[a,b].map(p=>`<span class="compact-name">${p.name}</span>${value(p)}`))}</section>`).join('')}
     <section><h2>Check the reports</h2>${compare(...[a,b].map(p=>cite(p.refs)+'<br>'+link('program/'+p.id,p.name)))}</section></div>
@@ -47,15 +47,15 @@ function profile(p) {
   return bar(p.region+' · '+p.origin+' · '+p.donor,p.name,p.product+' · '+p.aliases,'programs','All programs')+
     `<div class="wrap"><div class="reader-grid"><article class="prose">
       <h2>Cell source and treatment</h2><p>${p.context} ${p.immune} ${cite(p.refs.slice(0,4))}</p>
-      <h2>What has been reported?</h2><p>${p.signal} ${cite(p.refs)}</p>
-      ${note('What remains uncertain',p.limit)}<h3>Ask the study team</h3><p>${p.question}</p></article>
+      <h2>Reported outcomes</h2><p>${p.signal} ${cite(p.refs)}</p>
+      ${note('Limits of the evidence',p.limit+' '+p.followup)}</article>
       <aside class="rail"><h3>Study records</h3>${ordered.map(s=>`<p>${link('trials/'+s.id,s.name)}<small>${s.registry}</small></p>`).join('')}
-      <hr>${link('lesson/'+p.lesson,'Read lesson '+p.lesson)}<br>${link('programs/'+p.id,'Compare programs')}</aside>
+      <hr>${link('lesson/'+p.lesson,lessons[p.lesson].title)}<br>${link('programs/'+p.id,'Compare programs')}</aside>
     </div>
     <section class="block top-rule"><h2>Follow the reports</h2><p>Ordered by publication or registry date. A report may describe an earlier visit.</p>
     <ol class="sequence">${D.timeline.filter(t=>t.program===p.id).map(t=>`<li><b>${t.date} · ${t.title}</b>${t.detail} ${cite(t.refs)}</li>`).join('')}</ol></section>
     ${p.id==='kyoto'?decisions():''}
-    <section class="block"><h2>Explore the evidence</h2><div class="actions">${link('trials/'+ordered[0].id,'View the first study','btn')}
+    <section class="block"><div class="actions">${link('trials/'+ordered[0].id,'View the first study','btn')}
     ${p.id==='kyoto'?link('case/kyoto/group','Open the Kyoto case'):p.id==='blue'?link('case/diary/hi','Explore the diary'):p.id==='stem'?link('lab/E05','Read the safety reports'):link('lab/E07','Explore cell quality')}</div></section></div>`;
 }
 
@@ -87,7 +87,7 @@ function trials(s) {
   const others=D.studies.filter(x=>x.id!==s.id && x.program===s.program);
   return bar(s.registry+' · '+s.version,s.name,s.design,'trials','Study directory')+`<div class="wrap">
     <div class="facts">${[['Lead organization',s.sponsor],['Phase / type',s.phase],[s.countType,s.n],['Study status',s.status]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-    <div class="pair"><article><h2>Main question</h2><p>${s.primary} <b>${s.window}.</b> ${cite(s.refs)}</p><p>Masking · ${s.masking}</p></article>
+    <div class="pair"><article><h2>Primary outcome</h2><p>${s.primary} <b>${s.window}.</b> ${cite(s.refs)}</p><p>Masking · ${s.masking}</p></article>
     <article><h2>Reading the record</h2><p>${s.note} ${cite(s.refs)}</p><p class="small">${s.results}. Journal publications are tracked separately.</p></article></div>
     ${s.cohort==='exPDite original'?note('One group across two registrations','The extension follows the same twelve recipients. Some visit measures have fewer observations. '+cite(['poster','tabar'])):''}
     <section class="block"><h2>Reported observations</h2>${resultsTable(rows)}</section>

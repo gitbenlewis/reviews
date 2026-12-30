@@ -13,8 +13,7 @@ const {chromium} = require(fs.existsSync(cached) ? cached : 'playwright');
 
 // The site test supplies a loaded page. Exercise only this chapter here.
 async function smoke(page) {
-  await page.getByRole('link',{name:'Start with the airway', exact:false}).first().press('Enter');
-  await page.locator('[data-key="pick"][data-val="0"]').press('Enter');
+  await page.getByRole('link',{name:'A first encounter', exact:false}).first().press('Enter');
   await page.locator('#caseResult').waitFor();
   assert.match(await page.locator('#caseResult').innerText(), /dendritic cell/i);
   await page.locator('#caseResult .ref').first().press('Enter');
@@ -46,7 +45,7 @@ async function auditRoutes(page) {
       ...D.chapters.map(c=>'chapter/'+c.id),...D.cells.map(c=>'cell/'+c.icon),
       ...D.studies.map(s=>'study/'+s.id),...D.cases.map(c=>'case/'+c.id),...D.labs.map(l=>'labs/'+l.slug)]);
     const failures=[];
-    let answers=0,states=0;
+    let states=0;
     const check=(url)=>{
       if(document.documentElement.scrollWidth>innerWidth+1) {
         const bad=[...view.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.tableWrap')).slice(0,3);
@@ -63,18 +62,15 @@ async function auditRoutes(page) {
       render();
       check(url);
       seen.push(url);
-      for(const q of view.querySelectorAll('.quiz[data-quiz]')){
-        for(const button of q.querySelectorAll('[data-answer]')){
-          button.click();
-          const ok=+button.dataset.answer===activeQuiz[+q.dataset.quiz].answer;
-          if(!q.querySelector('.feedback').textContent||button.classList.contains('correct')!==ok||q.querySelectorAll('.correct').length!==1)failures.push('quiz '+url);
-          answers++;
-        }
+      if(view.querySelector('[data-quiz], [data-answer], [data-key="pick"]'))failures.push('Unexpected question controls '+url);
+      if(url.startsWith('chapter/')){
+        const c=chapter(url.split('/')[1]);
+        if(!view.textContent.includes(c.summary)||!view.textContent.includes(c.zoom.text))failures.push('Chapter detail '+url);
       }
-      if(url.startsWith('case/'))for(const v of ['0','1']){
-        view.querySelector('[data-val="'+v+'"]').click();
-        if(!document.getElementById('caseResult'))failures.push('Case '+url);
-        check(url); states++;
+      if(url.startsWith('case/')){
+        const c=D.cases.find(c=>c.id===+url.split('/')[1]);
+        const result=document.getElementById('caseResult')?.textContent||'';
+        if(![c.observe,c.reason,c.limit].every(t=>result.includes(t)))failures.push('Case '+url);
         if(view.querySelector('[data-track]')){
           view.querySelector('[data-track]').click();
           for(const step of ['1','2','3','4']){
@@ -100,7 +96,7 @@ async function auditRoutes(page) {
       }
     }
     history.replaceState(null,'',hash);render();
-    return {failures,urls:seen.length,states,answers};
+    return {failures,urls:seen.length,states};
   });
 }
 
@@ -109,15 +105,14 @@ async function interactions(page) {
   const body=()=>page.locator('#labBody').innerText();
   await route(page,'home');
   await page.locator('[data-preview="3"]').click();
-  assert.match(await page.locator('#airPreview').innerText(),/pollen-specific IgE/i);
+  assert.match(await page.locator('#airPreview').innerText(),/detectable IgE against a grass pollen/i);
   await page.keyboard.press('/');
   await page.locator('#search').fill('complement');
   await page.locator('#results a[href="#chapter/9"]').first().press('Enter');
-  await page.locator('[data-quiz="1"]').waitFor();
+  await page.locator('.chapter details summary').first().waitFor();
   await page.locator('.chapter details summary').first().press('Enter');
   assert.ok(await page.locator('.chapter details').first().evaluate(n=>n.open));
-  await page.locator('[data-quiz="0"] button').first().press('Enter');
-  assert.ok(await page.locator('[data-quiz="0"] .feedback').textContent());
+  assert.match(await page.locator('.chapter details').first().innerText(),/C3b/);
   await route(page,'glossary');
   await page.locator('#filter').fill('antigen');
   assert.ok(await page.locator('#records article:visible').count());

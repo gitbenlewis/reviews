@@ -29,5 +29,5 @@ function organIcon(type){
 }
 function icon(type){return svg(diagramLabels[type],organIcon(type),100,100,'organ')}
 function pathway(l){
-  return `<figure class="process"><div>${icon(l.organ)}<span>Figure ${pad(l.id)} · ${diagramLabels[l.organ]}</span></div><ol>${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol><figcaption>Concept map · Read from left to right, or top to bottom on a small screen. ${cite(l.refs)}</figcaption></figure>`;
+  return `<figure class="process"><div>${icon(l.organ)}<span>Figure ${pad(l.id)} · ${diagramLabels[l.organ]} ${cite(l.refs)}</span></div><ol>${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol></figure>`;
 }

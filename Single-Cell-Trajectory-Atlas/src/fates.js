@@ -20,11 +20,11 @@ function fates(){
  <p class="small">Total ${pct(sum(ps),3)} · Entropy ${num(H(ps),3)} nats · ${num(run.steps[i],1)} expected steps.</p>
  ${notice(stops?'A stopping cell':'An inferred outcome',stops?'This representative is itself in the '+A.ends[label]+' boundary. Its first arrival is immediate by definition.':`The model follows possible transitions until reaching a representative. We have no later observation of this pancreatic cell.${label===3&&!delta?' This Delta representative can now move onward.':''}`)}
  ${link('Check what clones can tell us','case/clones')}</section></div>
- <div class="split balanced"><section class="box stack"><h2>What if Delta is omitted?</h2><p>The same transition matrix supports both calculations. A path that reaches a former stopping cell now continues.</p>
+ <div class="split balanced"><section class="box stack"><h2>Removing Delta as an endpoint</h2><p>The same transition matrix supports both calculations. A path that reaches a former stopping cell now continues.</p>
  ${table(['Fate','With Delta','Without','Change¹'],A.ends.map((e,k)=>[dot(ends[k])+e,pct(four[k],2),k<3?pct(changed[k],2):'Omitted',k<3?num((changed[k]-four[k])*100,2):'—']),'Endpoint sensitivity')}
  <p class="small">¹ Percentage points, without minus with. The three-endpoint result is a fresh solution. The omitted mass is redistributed along paths.</p>
  ${link('Work through the small example','lab/E08')}</section>
- <section class="box stack"><h2>How unusual is this cell?</h2>
+ <section class="box stack"><h2>Comparison with other cells</h2>
  <p>Compare ${cellName(i).toLowerCase()} with all ${support.length} cells annotated ${selGroup} under this choice.</p>
  ${table(['Fate','This cell','Group mean','Middle 50%'],endsNow.map((e,k)=>{const v=support.map(j=>run.p[j][k]);return [e,pct(ps[k]),pct(mean(v)),pct(quant(v,.25),0)+' – '+pct(quant(v,.75),0)];}),'Probability range for the selected annotation')}
  <p class="small">The middle half of fitted probabilities describes cell-to-cell variation. A confidence interval for the prediction would need additional analysis.</p></section></div>

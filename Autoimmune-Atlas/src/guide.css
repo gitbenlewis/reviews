@@ -18,11 +18,11 @@ a {color:#075f5b;text-decoration:underline;text-underline-offset:.14em;text-deco
 .refs {font:700 .79em Arial;vertical-align:.1em;white-space:normal}
 .refs a {text-decoration:none;display:inline-block;margin-right:.16em}
 .lead {font-size:1.12em;line-height:1.42;color:#244c4b}
-.callout,.problem,.note,.related,.target,figure,.plot {padding:.75em 1em;border-radius:.6em;margin:.8em 0;background:#edf5ee}
-.problem,.note,.callout,.related,.target {border-left:3px solid #489080}
+.callout,.note,.related,.target,figure,.plot {padding:.75em 1em;border-radius:.6em;margin:.8em 0;background:#edf5ee}
+.note,.callout,.related,.target {border-left:3px solid #489080}
 .callout {background:#fbf2e7;border-color:#bd6036}
-.problem,.related,.refline {font-size:.92em}
-.problem p,.callout p,.target p,.plot p {margin-bottom:0}
+.related,.refline {font-size:.92em}
+.callout p,.target p,.plot p {margin-bottom:0}
 .related {background:#f2f6f5}
 .toc,.listing {margin:0;padding:.45em 0;border-bottom:1px solid #c4d7d1}
 .toc {font:1.22em Georgia,serif;padding:.65em 0;text-decoration:none}

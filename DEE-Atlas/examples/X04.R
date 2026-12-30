@@ -3,8 +3,8 @@ script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)
 source(file.path(dirname(normalizePath(script)), "common.R"))
 v <- values()
 
-# How far apart were the published responder percentages?
+# Difference in responder percentages
 check("M09", v[["drActive"]] - v[["drControl"]])
 
-# How large is the drop between the two active-arm group medians?
+# Relative decline between active-arm medians
 check("M10", 100 * (v[["drB"]] - v[["drT"]]) / v[["drB"]])

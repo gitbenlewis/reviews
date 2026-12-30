@@ -2,24 +2,24 @@
 
 [Open the live atlas](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/) · [Offline reader](index.html) · [Reference guide](output/pdf/Chromatin-reference-guide.pdf) · [Evidence tables](output/data/Chromatin-evidence.zip) · [Python, R, Rust and Python + Rust examples](output/data/Chromatin-examples.zip)
 
-What can you learn by measuring the same region of the human genome in different ways? The atlas follows the β-globin neighborhood in K562 cells through chromatin accessibility, histone modifications, DNA methylation and three-dimensional contacts. It uses public cell-line data, curated reference annotations, public methods and published study summaries. Evidence cutoff and review date are 28 December 2026.
+The atlas follows the β-globin neighborhood in K562 cells through chromatin accessibility, histone modifications, DNA methylation and three-dimensional contacts. It uses public cell-line data, curated reference annotations, public methods and published study summaries. Evidence cutoff and review date are 28 December 2026.
 
-## Start exploring
+## Reader and data
 
-1. Visit the [live atlas](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/) or save `index.html` and open it in a browser with JavaScript enabled. The reader, illustrations, search and downloads work offline. Only external references require internet access.
-2. Try the [locus browser](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#locus). Switch from peak calls to summit positions and merged coverage. Choose a gene for a closer view. The selection panel also works without pointing at small peaks.
-3. Follow a numbered reference to its source details. Use **Link to this source** for a stable address within the reader. Press `/` to search by method, mark, term, lesson or accession. Press Escape to close the search or citation window.
+1. Visit the [live atlas](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/) or save `index.html` and open it in a browser with JavaScript enabled. The reader, illustrations, search and downloads work offline.
+2. Open the [locus browser](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#locus). Switch from peak calls to summit positions and merged coverage. Choose a gene for a closer view. The selection panel also works without pointing at small peaks.
+3. Follow a numbered reference to its source details. Use **Link to this source** for a stable address within the reader. Press `/` to search by method, mark, term, topic or accession. Press Escape to close the search or citation window.
 
-| Question | Explore | Check your reasoning |
+| Topic | Assays and data | Case or calculation |
 | --- | --- | --- |
-| What does ATAC-seq measure? | [Read quality and peak summits](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#accessibility/atac) · [12 accessibility lessons](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons/A) | [Which counts represent independent samples?](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/cells) |
-| Where is a histone modification? | [H3K27ac](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#histones/H3K27ac) · [Chemical labels by family](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#histones/labels) · [Evidence levels](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#histones/counts) | [Position numbering](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/marks) |
-| Can a read distinguish 5mC and 5hmC? | [Chemistry comparison](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#methylation) · [Strand-specific CpGs](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#methylation/compare) | [What changes with coverage?](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lab/X12) |
-| Which genomic positions are near each other? | [Structure methods](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#structure) · [Hi-C contact maps](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#structure/matrix) · [Loop 1 at its reported resolution](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#structure/matrix/1) | [Multiway observations](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lab/X18) |
-| Does overlap identify a regulatory relationship? | [Three-way base overlap](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lab/X20) · [Integration lessons](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons/I) | [Evaluate the claim](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/regulation) |
-| Where should I start with a new question or file? | [Assay selector](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#choose) · [Compare methods](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#assays/compare) · [File guide](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#files) | [Assembly mismatch](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/coordinates) |
+| ATAC-seq | [Read quality and peak summits](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#accessibility/atac) · [Accessibility topics](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons/A) | [Independent samples](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/cells) |
+| Histone localization | [H3K27ac](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#histones/H3K27ac) · [Chemical labels by family](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#histones/labels) · [Evidence levels](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#histones/counts) | [Position numbering](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/marks) |
+| 5mC and 5hmC | [Chemistry comparison](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#methylation) · [Strand-specific CpGs](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#methylation/compare) | [Coverage sensitivity](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lab/X12) |
+| Chromosome structure | [Structure methods](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#structure) · [Hi-C contact maps](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#structure/matrix) · [Loop 1 at its reported resolution](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#structure/matrix/1) | [Multiway observations](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lab/X18) |
+| Regulatory evidence | [Three-way base overlap](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lab/X20) · [Data integration](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons/I) | [Globin case study](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/regulation) |
+| Study design and file formats | [Assay selector](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#choose) · [Compare methods](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#assays/compare) · [File guide](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#files) | [Assembly mismatch](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#cases/coordinates) |
 
-The [course](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons) has 68 short lessons, 12 cases and 20 reproducible calculations. The [method index](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#assays) contains 161 entries, including protocol variants, comparative methods and computational views. The [glossary](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#glossary) links each term to its lesson.
+The [topic index](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons) links 68 topics, 12 cases and 20 reproducible calculations. The [method index](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#assays) contains 161 entries, including protocol variants, comparative methods and computational views. The [glossary](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#glossary) links each term to the relevant topic.
 
 ## What the data support
 
@@ -31,7 +31,7 @@ The [course](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#lessons) has
 ## Reproduce a calculation
 
 1. Extract the [examples archive](output/data/Chromatin-examples.zip) and keep its `data` folder beside the two scripts. The extracted examples use Python 3.10 or newer with the standard library, or base R.
-2. Run `python3 analyze.py X11 X12 X13` or `Rscript --vanilla analyze.R X11 X12 X13` in the extracted folder. Omit the exercise IDs for the full set. Use `exercises.csv` for the output order and units. Python emits JSON and R emits tab-separated values.
+2. Run `python3 analyze.py X11 X12 X13` or `Rscript --vanilla analyze.R X11 X12 X13` in the extracted folder. Omit the calculation IDs for the full set. Use `exercises.csv` for the output order and units. Python emits JSON and R emits tab-separated values.
 3. Read the [data dictionary](data/dictionary.md), [numbered references](REFERENCES.md) and [validation report](VALIDATION_REPORT.md) for field definitions, attribution, source limitations and verification. Both archives include `SHA256SUMS.txt` for their contents.
 
 ## Build and check the chapter

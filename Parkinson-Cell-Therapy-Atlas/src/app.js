@@ -3,7 +3,7 @@ const search = $('#search'), reference = $('#reference');
 const searchItems = [];
 function addResults(rows,kind,url,title) {
   for (const row of rows) {
-    searchItems.push({kind,url:url(row),title:title(row),text:normalize(Object.values(row).flat(2).join(' ')+(kind==='Exercise'?' Python R Rust PyO3 Cargo Python + Rust':''))});
+    searchItems.push({kind,url:url(row),title:title(row),text:normalize(Object.values(row).flat(2).join(' ')+(kind==='Analysis'?' Python R Rust PyO3 Cargo Python + Rust':''))});
   }
 }
 function normalize(text) {
@@ -12,10 +12,10 @@ function normalize(text) {
 addResults(D.programs,'Program',p=>'program/'+p.id,p=>p.name+' · '+p.product);
 addResults(D.studies,'Trial',s=>'trials/'+s.id,s=>s.registry+' · '+s.name);
 addResults(D.glossary,'Definition',g=>'lesson/'+g.lesson,g=>g.term+' · '+g.definition);
-addResults(D.lessons,'Lesson',l=>'lesson/'+l.id,l=>l.id+' · '+l.title);
-addResults(D.exercises,'Exercise',l=>'lab/'+l.id,l=>l.id+' · '+l.title);
+addResults(D.lessons,'Topic',l=>'lesson/'+l.id,l=>l.title);
+addResults(D.exercises,'Analysis',l=>'lab/'+l.id,l=>l.title);
 addResults(D.sources,'Source',s=>'source-'+s.number,s=>s.by+' · '+s.title);
-addResults([{id:'kyoto',text:'Kyoto clinical case four seven six dopamine Japan approval motor PET'},{id:'diary',text:'ON time home diary trial comparison'}],'Case',c=>'case/'+c.id,c=>c.id==='kyoto'?'Four improved. Out of how many?':'What changed at home?');
+addResults([{id:'kyoto',text:'Kyoto clinical case four seven six dopamine Japan approval motor PET'},{id:'diary',text:'ON time home diary trial comparison'}],'Case',c=>'case/'+c.id,c=>c.id==='kyoto'?'Movement after grafting in Kyoto':'Useful ON time at home');
 
 function searchAtlas() {
   const query=normalize($('#query').value);
@@ -130,13 +130,6 @@ document.addEventListener('click',event=>{
   if(target.dataset.visit) {
     for(const b of page.querySelectorAll('[data-visit]')) b.setAttribute('aria-pressed',String(b===target));
     $('#visit').innerHTML=visitReadout(measures[target.dataset.visit]);
-  }
-  if(target.dataset.lab || target.hasAttribute('data-reset')) {
-    const l=labs[target.dataset.lab];
-    for(const b of page.querySelectorAll('[data-answer]')) b.setAttribute('aria-pressed',String(b===target));
-    const correct=l && l.correct===Number(target.dataset.answer);
-    $('#feedback').innerHTML=!l?'':correct?'<b>Correct.</b> '+l.result:'<b>Try again.</b> '+l.reason;
-    $('#solution').open=Boolean(correct);
   }
 });
 document.addEventListener('change',event=>{

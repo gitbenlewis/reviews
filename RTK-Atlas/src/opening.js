@@ -100,7 +100,7 @@ function renderOpening(element, cite, state, paths) {
     <div class="rtk-intro">
       <div class="rtk-label"><i></i>Biology to pharmacology</div>
       <h1 id="rtk-title">Receptor<br><em>tyrosine kinases</em></h1>
-      <p>A cell stains for KIT. Does it depend on that receptor to grow? Follow the evidence from a normal tissue to a kinase, a tumor and a clinical study.</p>
+      <p>KIT staining shows that the protein is present. A tumor’s dependence on KIT requires separate evidence from molecular and clinical studies. Follow the evidence from a normal tissue to a kinase, a tumor and a clinical study.</p>
       <div class="rtk-actions">${link('paths','Start with the KIT stain','rtk-solid')}${link('kit','Inspect the receptor')}</div>
       <small>Review through 22 December 2026 · Focused update 29 December 2026</small>
     </div>
@@ -111,7 +111,7 @@ function renderOpening(element, cite, state, paths) {
         <div class="rtk-artwork" id="rtk-figure" role="img"></div>
         <div class="rtk-art-credit">
           <button type="button" class="rtk-zoom" aria-expanded="false" aria-controls="rtk-figure">Enlarge diagram</button>
-          Schematic · HER2 ${cite(['r-uni-P04626'])}
+          HER2 ${cite(['r-uni-P04626'])}
         </div>
       </div>
       <figcaption class="rtk-results" aria-live="polite">${Object.entries(modes).map(([key,mode])=>{

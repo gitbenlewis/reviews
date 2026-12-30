@@ -1,6 +1,6 @@
 /* Learning paths and investigations */
 .learning-overview{padding:29px 0 40px;border-top:1px solid var(--line)}
-.lesson-head,.lesson-crumb,.lesson header,.lesson-end,.chapter-trail>div,.lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.lesson-head,.lesson-crumb,.lesson header,.lesson-end,.lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .lesson-head{margin-bottom:23px}
 .lesson-head h2{font-size:clamp(28px,2.6vw,38px)}
 .learning-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
@@ -25,9 +25,8 @@
 .lesson-action:hover{color:white;background:var(--teal-deep);text-decoration:underline}
 .path-guide{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:clamp(16px,5vw,76px);padding:36px 0 6px;border-top:1px solid var(--line)}
 .path-guide p{max-width:42ch;color:var(--soft);margin-bottom:20px}
-.path-guide ol{margin:0;padding-left:30px}
+.path-guide ol{margin:0;padding:0;list-style:none}
 .path-guide li{padding:13px 0 13px 10px;border-bottom:1px solid var(--line)}
-.path-guide li::marker{color:var(--soft);font:14px var(--mono)}
 .path-guide li a:first-child{font:normal 21px/1.32 var(--serif);display:block;color:var(--ink);text-decoration:none}
 .path-guide li a:hover{text-decoration:underline}
 .path-guide li a+a{margin-top:9px}
@@ -41,16 +40,12 @@
 #lesson-reset{flex:none;min-width:70px;min-height:44px}
 .lesson-question{font:normal clamp(21px,1.9vw,27px)/1.36 var(--serif);margin:16px 0 0;max-width:77ch}
 .lesson-task{margin:9px 0 24px;color:var(--soft);max-width:96ch}
-.lesson-answer{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:24px;padding:0 clamp(14px,2vw,26px)}
-.lesson-answer summary{font-weight:600;color:var(--teal);padding:17px 0}
-.lesson-answer[open]{padding-bottom:20px}
+.lesson-answer{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:24px;padding:0 clamp(14px,2vw,26px) 20px}
+.lesson-answer h2{font-size:22px;color:var(--teal);padding:17px 0}
 .lesson-answer p{max-width:88ch}
 .lesson-end{padding:22px 0 0;border-top:1px solid var(--line);margin-top:30px}
 .lesson-end a{max-width:45%}
-.chapter-trail{margin:26px 0;padding:20px;background:var(--wash);border-radius:8px}
-.chapter-trail>div{font-size:15px}
-.chapter-trail>div+div,.chapter-trail>a+div{margin-top:15px}
-.chapter-trail>div>a:first-child{font-weight:650}
+.chapter-trail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:26px 0;padding:20px;background:var(--wash);border-radius:8px}
 .tissue-read,.measured{padding-top:18px;border-top:1px solid var(--line);margin-top:19px}
 .tissue-read section,.measured>div{background:var(--paper);padding:16px 18px;margin-top:13px;border-radius:8px}
 .tissue-read section p,.measured p{font-size:15px;margin-top:9px}

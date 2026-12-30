@@ -14,7 +14,7 @@ const norm=x=>String(x).toLocaleLowerCase('en').normalize('NFD').replace(/[\u030
 const matches=(s,q)=>norm(q).split(/\s+/).every(t=>norm(s).includes(t));
 const fmtTitle=x=>x?.title||x?.name||'';
 const labelType={benefit:'Clinical outcomes',harm:'Harms',access:'Access',experience:'Patient experience','follow-up':'Follow-up'};
-const pages={findings:'Review findings',titles:'Title triage',coverage:'Coverage table',lineage:'Related versions',planned:'Awaiting results',direct:'Direct comparisons',course:'Course',technology:'Technology',studies:'Studies',labs:'Labs',review:'Review',glossary:'Glossary',sources:'Sources',downloads:'Downloads',registry:'Trial registry',decisions:'Regulatory timeline',audit:'Screening records',synthesis:'Synthesis',diseases:'Conditions'};
+const pages={findings:'Review findings',titles:'Title triage',coverage:'Coverage table',lineage:'Related versions',planned:'Awaiting results',direct:'Direct comparisons',course:'Chapters',technology:'Technology',studies:'Studies',labs:'Labs',review:'Review',glossary:'Glossary',sources:'Sources',downloads:'Downloads',registry:'Trial registry',decisions:'Regulatory timeline',audit:'Screening records',synthesis:'Synthesis',diseases:'Conditions'};
 const opts=(rows,active)=>rows.map(x=>{const [v,n]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${String(v)===String(active)?'selected':''}>${esc(n)}</option>`}).join('');
 const current = (page,id='')=>[page,id].filter(Boolean).join('/');
 function state(){
@@ -81,50 +81,46 @@ function pageSlice(rows,draw,noun,n=12){
   return `<div class="spread"><strong>${count(rows.length)} ${esc(noun)}</strong>${controls}</div>${draw(row)}${controls?`<div class="spread long">${controls}</div>`:''}`;
 }
 function details(rows){return `<dl>${rows.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`}
-function quiz(list){
-  return list.map((q,i)=>`<section class="quiz" data-choice="${i}"><p class="minor">Question ${i+1}</p><p class="question" id="q${i}">${esc(q.question)}</p><div role="group" aria-labelledby="q${i}" class="options">${q.options.map((x,k)=>`<button type="button" data-answer="${k}" aria-pressed="false"><span class="cap">${'ABC'[k]}</span>${esc(x)}</button>`).join('')}</div><div class="feedback" role="status"></div></section>`).join('');
-}
 function home(){
   return `<section class="hero">
   <div><div class="eyebrow">Cellular immunotherapy</div><h1>CAR-T therapy</h1>
-  <p class="dek">How does a living cell become a treatment? Follow a patient through care, look inside the receptor and read the evidence behind each claim.</p>
+  <p class="dek">A chimeric antigen receptor gives a T cell a new way to recognize a target. The choice of target affects both treatment response and the risk to healthy tissue.</p>
   <div class="actions">${button('chapter/1','Follow a patient →')}${link('technology','Compare technologies')}</div>
   <div class="status"><span>${link('review','Systematic review in progress')}<br>Evidence checked 29 December 2026</span></div></div>
-  <figure class="plate">${$('#cover').innerHTML}${caption('Fig. 01','A CAR on a T cell meets its target. Conceptual illustration.')}</figure></section>
-  <section class="section">${heading('61 remissions. Out of how many?',link('lab/2','Explore the ELIANA trial →'))}<div id="home-demo">${remission(state().q.group,true)}</div></section>
-  <section class="section">${heading('Choose your path',link('glossary','Open glossary →'))}
-  ${deck([['course','01 / Learn','Inside CAR-T','Read forty illustrated chapters, from referral and recognition to relapse and immune tolerance.','Browse the course'],['technology','02 / Compare','One name, many designs','See how cell source, recognition, signaling and delivery vary across the technology map.','Open the map'],['studies','03 / Interpret','What the studies found','Follow a result to the original report. Check who was included, what changed and what remains uncertain.','Read the studies']])}</section>
-  <section class="section pair"><div>${headSmall('The evidence desk','Audit a result')}<p>Why do two trials tell different stories? Inspect the analysis window, look at a missing survey or trace a regulatory change.</p><div class="actions">${button('labs','Try the 12 labs →')}${link('downloads','Guide, data and code')}</div></div><div class="lines">${listline('findings','01','Read twelve key findings')}${listline('synthesis','02','Compare seven randomized trials')}${listline('decisions','03','Follow a product through time')}${listline('registry','04','Search trial registrations')}${listline('review','05','Check coverage and gaps')}</div></section>`;
+  <figure class="plate">${$('#cover').innerHTML}</figure></section>
+  <section class="section">${heading('Remission after infusion and enrollment in ELIANA',link('lab/2','Explore the ELIANA trial →'))}<div id="home-demo">${remission(state().q.group,true)}</div></section>
+  <section class="section">${heading('Treatment, technology and evidence',link('glossary','Open glossary →'))}
+  ${deck([['course','Clinical context','Inside CAR-T','Read forty illustrated chapters, from referral and recognition to relapse and immune tolerance.','Browse chapters'],['technology','Technology','One name, many designs','See how cell source, recognition, signaling and delivery vary across the technology map.','Open the map'],['studies','Outcomes','What the studies found','Follow a result to the original report. Check who was included, what changed and what remains uncertain.','Read the studies']])}</section>
+  <section class="section pair"><div>${headSmall('Methods','Interpreting a trial result')}<p>Event definitions, follow-up windows and missing observations can change the interpretation of a reported effect.</p><div class="actions">${button('labs','Explore the analyses →')}${link('downloads','Guide, data and code')}</div></div><div class="lines">${listline('findings','01','Read twelve key findings')}${listline('synthesis','02','Compare seven randomized trials')}${listline('decisions','03','Follow a product through time')}${listline('registry','04','Search trial registrations')}${listline('review','05','Check coverage and gaps')}</div></section>`;
 }
 function headSmall(tag,title){return `<div class="eyebrow">${esc(tag)}</div><h2>${esc(title)}</h2>`}
 function course(){
-  return head('Eight parts · 40 chapters','From cell to patient','Start at referral or choose a question. Each part ends with a case. All patients in the teaching stories are fictional.')+
+  return head('Eight parts · 40 chapters','From cell to patient','The chapters connect receptor design, patient access and outcomes in clinical studies. Fictional cases illustrate how those findings are interpreted.')+
   `<div class="partgrid">${A.parts.map(p=>`<section class="panel"><span class="kicker">Part ${numerals[p.part]}</span><h3>${link('chapter/'+(p.part*5-4),p.title,'itemTitle')}</h3><p class="small">${esc(p.description)}</p><div class="lines">${partLines(p.part)}</div>${link('case/'+p.part,'Case · '+A.cases[p.part-1].title+' →')}</section>`).join('')}</div>`;
 }
 const partLines=(part,id)=>A.chapters.filter(c=>c.part===part).map(c=>listline('chapter/'+c.id,pad(c.id),c.title,c.id===id)).join('');
 function chapter(c){
   if(!c)return missing();
   const part=A.parts[c.part-1], prev=A.chapters[c.id-2], next=A.chapters[c.id];
-  return crumb('course','Course',link('glossary','Glossary'))+head(`Chapter ${pad(c.id)} · ${part.title}`,c.title)+
+  return crumb('course','Chapters',link('glossary','Glossary'))+head(part.title,c.title)+
   `<article class="layout"><div><div class="reading"><p class="lead">${esc(c.lead)}</p><p>${esc(c.text)}</p><p>${esc(c.more)}</p>
-  <details><summary>Take a closer look</summary><p>${esc(c.detail)}</p></details>${tip('What remains uncertain',c.limit,'cut')}</div>
+  <details><summary>${esc(c.detailTitle)}</summary><p>${esc(c.detail)}</p></details>${tip('Limits of the evidence',c.limit,'cut')}</div>
   ${refs(c.refs)}<div class="actions">${button(c.route,activityTitle(c.route)+' →',true)}</div></div>
   <aside><figure class="exhibit">${chapterPlate(c)}${caption('Plate '+pad(c.id),c.caption)}${plateData(c.id)}</figure>
-  <details class="long"><summary>In this part</summary>${partLines(c.part,c.id)}${link('case/'+c.part,'Read the case →')}</details></aside></article>
-  <section class="section">${heading('Check your understanding','<span class="small">Choose an answer for feedback.</span>')}<div class="halves">${quiz(c.quiz)}</div></section>
-  <nav class="pager" aria-label="Continue reading">${prev?link('chapter/'+prev.id,'← '+prev.title):link('course','← All chapters')}${c.id%5===0?button('case/'+c.part,'Read the case →'):button('chapter/'+next.id,next.title+' →')}</nav>`;
+  <details class="long"><summary>In this part</summary>${partLines(c.part,c.id)}${link('case/'+c.part,A.cases[c.part-1].title+' →')}</details></aside></article>
+  <nav class="pager" aria-label="Continue reading">${prev?link('chapter/'+prev.id,'← '+prev.title):link('course','← All chapters')}${next?button('chapter/'+next.id,next.title+' →'):button('review','Review methods →')}</nav>`;
 }
 function activityTitle(path){
   const page=path.split('/')[0].split('?')[0];
-  return ({lab:'Try the lab',study:'Inspect the study',case:'Read the case',technology:'Explore the design'})[page]||'Explore';
+  return ({lab:'Open the analysis',study:'Inspect the study',case:'Read the case',technology:'Explore the design'})[page]||'Explore';
 }
 function casePage(c){
   if(!c)return missing();
   const paths=[2,3,4,6,7,8,9,12], next=A.chapters[c.part*5];
-  return crumb('course','Course',link('chapter/'+(5*c.part),'Last chapter in this part'))+
-  head('Teaching case '+numerals[c.part]+' · Fictional scenario',c.title,c.story)+
-  `<div class="layout"><div class="reading"><p>${esc(c.current)}</p><p>${esc(c.alt)}</p>${tip('A defensible interpretation',c.decision)}</div><aside class="panel"><div class="kicker">Related reading</div>${partLines(c.part)}${refs(c.refs)}</aside></div>
-  <div class="halves">${quiz(c.quiz)}</div><nav class="pager" aria-label="More from the course">${link('lab/'+paths[c.part-1],'Try the related lab →')}${next?button('chapter/'+next.id,'Next part →'):button('review','Review the evidence →')}</nav>`;
+  return crumb('course','Chapters',link('chapter/'+(5*c.part),A.chapters[5*c.part-1].title))+
+  head('Fictional case',c.title,c.story)+
+  `<div class="layout"><div class="reading"><h2>${esc(c.currentTitle)}</h2><p>${esc(c.current)}</p><h2>${esc(c.altTitle)}</h2><p>${esc(c.alt)}</p>${tip('Interpretation',c.decision)}</div><aside class="panel"><div class="kicker">Related reading</div>${partLines(c.part)}${refs(c.refs)}</aside></div>
+  <nav class="pager" aria-label="Related material">${link('lab/'+paths[c.part-1],labData[paths[c.part-1]-1][0]+' →')}${next?button('chapter/'+next.id,next.title+' →'):button('review','Review the evidence →')}</nav>`;
 }
 const artsByAxis = id=>unique(A.variants.flatMap(v=>v.features.filter(f=>f.axis===id).map(f=>f.term))).sort((a,b)=>a.localeCompare(b,'en'));
 const variantOpts=A.variants.map(v=>[v.id,v.name]).sort((a,b)=>a[1].localeCompare(b[1],'en'));
@@ -174,18 +170,18 @@ function techList(q){
     return (!q.stage||v.stage===q.stage)&&(!axis||v.features.some(f=>f.axis===axis.id)===(q.coverage!=='missing'))&&(!q.feature||v.features.some(f=>f.axis+':'+f.term===q.feature))&&(!q.linked||Boolean(variantStudies.get(v.id).length)===(q.linked==='yes'))&&has(1,q.origin)&&has(11,q.expression)&&has(13,q.site)&&has(15,q.delivery)
       &&(!q.logic||v.features.some(f=>f.axis===+q.logic))&&(!q.q||matches([v.name,v.stage,v.id,v.target,v.indication,v.origin,v.aliases,v.format,v.features.map(f=>f.term),v.refs].flat().join(' '),q.q));
   });
-  return (!axis&&q.coverage==='missing'?tip('Choose a dimension','Select a dimension to see which profiles lack an extracted value.'):'')+(axis?`<section class="wash"><span class="kicker">Dimension ${pad(axis.id)}</span><h3>${esc(axis.question)}</h3><p>${esc(axis.summary)}</p>${q.coverage==='missing'?'<p>These profiles lack an entry for this dimension. No conclusion about the underlying technology follows from a blank.</p>':''}${link('dimension/'+axis.id,'Evidence and limitations →')}</section>`:'')+
+  return (!axis&&q.coverage==='missing'?tip('Choose a dimension','Select a dimension to see which profiles lack an extracted value.'):'')+(axis?`<section class="wash"><span class="kicker">Dimension ${pad(axis.id)}</span><h3>${esc(axis.title)}</h3><p>${esc(axis.summary)}</p>${q.coverage==='missing'?'<p>These profiles lack an entry for this dimension. No conclusion about the underlying technology follows from a blank.</p>':''}${link('dimension/'+axis.id,'Evidence and limitations →')}</section>`:'')+
     pageSlice(data,rows=>`<div class="resultGrid">${rows.map(v=>`<article class="card"><div>${stageTag(v)}</div><h3>${link('variant/'+v.id,v.name,'itemTitle')}</h3><div class="small">${esc(v.target)} · ${esc(v.origin)}</div><p>${esc(v.change)}</p>
     <div class="cardend row">${link('variant/'+v.id,'Profile →')}${link('compare?left='+v.id,'Compare')}</div></article>`).join('')}</div>`,'profiles');
 }
 function dimensions(){
-  return head('Anatomy of the technology map','Sixteen questions','Each question names one property. A single profile can contribute to several answers.')+techTabs('dimensions')+
-  `<div class="resultGrid">${A.axes.map(a=>`<a class="card" href="#dimension/${a.id}"><span class="kicker">Dimension ${pad(a.id)}</span><h3>${esc(a.title)}</h3><p>${esc(a.question)}</p><span class="link">${A.variants.filter(v=>v.features.some(f=>f.axis===a.id)).length} profiles →</span></a>`).join('')}</div>`;
+  return head('Anatomy of the technology map','Sixteen design features','Each entry describes one property of a therapy. A single profile can contribute to several dimensions.')+techTabs('dimensions')+
+  `<div class="resultGrid">${A.axes.map(a=>`<a class="card" href="#dimension/${a.id}"><span class="kicker">Dimension ${pad(a.id)}</span><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><span class="link">${A.variants.filter(v=>v.features.some(f=>f.axis===a.id)).length} profiles →</span></a>`).join('')}</div>`;
 }
 function dimension(a){
   if(!a)return missing();
   const vs=A.variants.filter(v=>v.features.some(f=>f.axis===a.id));
-  return crumb('dimensions','All dimensions')+head('Dimension '+pad(a.id),a.title,a.question)+`<div class="layout"><div class="reading"><p>${esc(a.summary)}</p><p>${esc(a.example)}</p>${tip('Evidence limit',a.limit,'cut')}${refs(a.refs)}</div><aside class="panel"><h3>Explore reported examples</h3>${vs.slice(0,6).map(v=>listline('variant/'+v.id,'·',v.name)).join('')}${link('technology?axis='+a.id,'All '+vs.length+' profiles →')}</aside></div>${termIndex(a,vs)}
+  return crumb('dimensions','All dimensions')+head('Dimension '+pad(a.id),a.title,a.summary)+`<div class="layout"><div class="reading"><p>${esc(a.example)}</p>${tip('Evidence limit',a.limit,'cut')}${refs(a.refs)}</div><aside class="panel"><h3>Explore reported examples</h3>${vs.slice(0,6).map(v=>listline('variant/'+v.id,'·',v.name)).join('')}${link('technology?axis='+a.id,'All '+vs.length+' profiles →')}</aside></div>${termIndex(a,vs)}
   <nav class="pager">${a.id>1?link('dimension/'+(a.id-1),'← Previous dimension'):link('technology','← Technology map')}${a.id<A.axes.length?button('dimension/'+(a.id+1),'Next dimension →'):button('compare','Compare profiles →')}</nav>`;
 }
 function features(v,id){
@@ -204,7 +200,7 @@ function variant(v){
   if(!v)return missing();
   const s=variantStudies.get(v.id);
   return crumb('technology','Technology map',link('compare?left='+v.id,'Compare this profile →'))+head(v.stage,v.name,v.change)+
-  `<div class="layout"><div><div class="reading"><h3>What was intended?</h3><p>${esc(v.purpose)}</p><h3 class="long">What was observed?</h3><p>${esc(v.observed)}</p>${tip('Where the evidence stops',v.limit,'cut')}</div>
+  `<div class="layout"><div><div class="reading"><h3>Intended function</h3><p>${esc(v.purpose)}</p><h3 class="long">Reported evidence</h3><p>${esc(v.observed)}</p>${tip('Where the evidence stops',v.limit,'cut')}</div>
   ${refs(v.refs)}${technologyChecks(v.id)}</div><aside class="stack"><div class="panel">${details([['Clinical or experimental setting',v.indication],['Target',v.target],['Cell origin',v.origin],['Recognition format',v.format],['Names and search terms',v.aliases.join(' · ')||'No further names extracted'],['Profile ID',v.id]])}</div>${studyLinks(s)}${officialLinks([v.id])}${versionsFor(v.id)}</aside></div>
   <section class="section">${heading('Read the profile',link('dimensions','Definitions of the 16 dimensions →'))}<p class="small">A missing feature means the review has not extracted it for this version. It does not establish absence.</p>${featureGrid([v])}</section>`;
 }
@@ -342,9 +338,9 @@ function directResult(r,open=false){
 }
 function direct(){
   const questions=[
-    ['What if only one part of the strategy changes?',['ho-2021','mitsuyasu-hiv','nktr-255'],'Check what was randomized. In the small CD19 pilot, assignment and receipt differ. In the HIV and adjunct trials, both groups received modified T cells. A difference would concern the additional treatment.'],
-    ['Can routine care compare products?',['four-center-lbcl','trinetx-lbcl','austria-myeloma','luo-btki'],'Adjustment can address measured differences. It cannot recover unrecorded treatment preferences, timing, selection or later care. Some patients also appear in other trial reports.'],
-    ['What else changes the comparison?',unique(A.appraisals.map(x=>x.study)).filter(k=>!['ho-2021','mitsuyasu-hiv','nktr-255','four-center-lbcl','trinetx-lbcl','austria-myeloma','luo-btki'].includes(k)),'A comparison can concern a separate part of a trial or the addition of another treatment. Check the allocation and observation windows.']
+    ['Comparisons of individual treatment components',['ho-2021','mitsuyasu-hiv','nktr-255'],'Check what was randomized. In the small CD19 pilot, assignment and receipt differ. In the HIV and adjunct trials, both groups received modified T cells. A difference would concern the additional treatment.'],
+    ['Product comparisons in routine care',['four-center-lbcl','trinetx-lbcl','austria-myeloma','luo-btki'],'Adjustment can address measured differences. It cannot recover unrecorded treatment preferences, timing, selection or later care. Some patients also appear in other trial reports.'],
+    ['Allocation and follow-up windows',unique(A.appraisals.map(x=>x.study)).filter(k=>!['ho-2021','mitsuyasu-hiv','nktr-255','four-center-lbcl','trinetx-lbcl','austria-myeloma','luo-btki'].includes(k)),'A comparison can concern a separate part of a trial or the addition of another treatment. Check the allocation and observation windows.']
   ];
   return head('Clinical evidence','Other direct comparisons','Small randomized studies and observational cohorts can address questions about individual products, added treatments and delayed effects. Their assumptions differ.')+clinicalNav('direct')+
     questions.filter(([,items])=>items.length).map(([title,items,note])=>`<section class="section"><h2>${esc(title)}</h2><p>${esc(note)}</p>
@@ -370,11 +366,11 @@ function earlyEvents(){
 const earlyColumns=['Trial','From assignment','Event','CAR-T strategy','Control'];
 const earlyCaution='These windows start at randomization. They include people who died or progressed before infusion. The two CARTITUDE-4 rows can include the same people. Counts of deaths from all causes cannot tell us which deaths a product caused.';
 function synthesis(q){
-  return head('Synthesis without pooling','Seven randomized comparisons','What changed when a patient was assigned to a treatment strategy? Read survival separately from disease control. Open each result to see how the study counted events and handled later treatment.')+refNav('synthesis')+
+  return head('Synthesis without pooling','Seven randomized comparisons','Outcomes after treatment assignment Read survival separately from disease control. Open each result to see how the study counted events and handled later treatment.')+refNav('synthesis')+
   `<div class="reading long"><p>In early relapsed or refractory large B-cell lymphoma, ZUMA-7 and TRANSFORM showed longer event-free survival under their trial definitions. BELINDA did not show superiority. The trials differed in who could enroll, treatment while waiting, crossover and when disease that had not improved counted as an event. ${link('lab/7','Compare their clocks →')}</p>
   ${refs(['C8','C12','C4'])}<p>In myeloma, both KarMMa-3 and CARTITUDE-4 favored the cell strategy for progression-free survival. Survival after assignment raises separate questions about early deaths, subsequent treatment and time weighting. Gastric cancer and transplant-ineligible lymphoma each have their own comparison here.</p>${refs(['C14','C15','C18','C19','C33','C51'])}
   ${table('Early events by randomized group',earlyColumns,earlyEvents())}<p>${earlyCaution}</p><p>In CARTITUDE-4 all 22 early events in the cilta-cel group occurred before infusion. The primary test assigned zero weight to events in the first eight weeks. An unweighted analysis also favored the cell strategy over longer follow-up.</p>${refs(['C16','C18','C120'])}
-  ${tip('How to read these numbers','A hazard ratio (HR) below 1 indicates a lower estimated event rate over time for the cell strategy. The 95% confidence interval describes uncertainty under the analysis assumptions. It does not show the percentage who benefited. A switching adjustment estimates a hypothetical comparison.')}
+  ${tip('Hazard ratios and uncertainty','A hazard ratio (HR) below 1 indicates a lower estimated event rate over time for the cell strategy. The 95% confidence interval describes uncertainty under the analysis assumptions. It does not show the percentage who benefited. A switching adjustment estimates a hypothetical comparison.')}
   <p class="small">These are selected results. The support statements are preliminary judgments from the evidence reviewed. Formal risk-of-bias assessments and GRADE certainty ratings remain incomplete. Comparing the sizes of ratios across trials cannot rank products.</p></div>`+
   filters(field('trial','Trial',unique(A.contrasts.map(r=>r.study)).map(id=>[id,studies.get(id).name]),q.trial,'All trials')+
     field('result','Outcome',Object.entries(resultTitles),q.result,'All outcomes'));
@@ -399,22 +395,22 @@ const statusNames={'registry audit':'Registration checked',used:'Evidence in use
 const sourceLabels={pubmed:'PubMed',epmc:'Europe PMC',ctgov:'ClinicalTrials.gov',euctr:'EU Clinical Trials Register',theses:'OpenAlex dissertations',references:'Backward references',citations:'Forward citations'};
 function findings(q){
   const groups=unique(A.findings.map(x=>x.group));
-  return head('Interim systematic review','What the reports show','Start with a question. Each reading connects a finding to the people or cells studied, a limitation and a way to examine the evidence.')+refNav('findings')+
+  return head('Interim systematic review','What the reports show','Each finding links to the people or cells studied, the limits of the analysis and the original evidence.')+refNav('findings')+
     `<p class="small long">For comparative effects and confidence intervals, see ${link('synthesis','the randomized results')}. For eligibility, full-text gaps and the search date, see ${link('review','the review methods')}.</p>`+
-    filters(field('group','Question area',groups,q.group,'All areas')+findField(q.q,'Search findings','Toxicity, transplant, delivery…'));
+    filters(field('group','Topic',groups,q.group,'All areas')+findField(q.q,'Search findings','Toxicity, transplant, delivery…'));
 }
 function findingsList(q){
   const hits=A.findings.filter(x=>(!q.group||x.group===q.group)&&(!q.q||matches([x.title,x.text,x.meaning,x.refs,x.group].join(' '),q.q)));
   if(!hits.length)return noHits('findings');
   return `<div class="spread"><strong>${hits.length} readings</strong></div>`+unique(hits.map(x=>x.group)).map(group=>
      `<section class="section"><h2>${esc(group)}</h2><div class="halves">${hits.filter(x=>x.group===group).map(x=>
-        `<article class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${tip('What this means',x.meaning)}${refs(x.refs)}<div class="actions">${x.links.map(([path,label])=>link(path,label+' →')).join('')}</div></article>`).join('')}</div></section>`).join('');
+        `<article class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><aside class="wash"><p>${esc(x.meaning)}</p></aside>${refs(x.refs)}<div class="actions">${x.links.map(([path,label])=>link(path,label+' →')).join('')}</div></article>`).join('')}</div></section>`).join('');
 }
 function review(){
   const f=A.flow;
   const rail=[[f.hits,'Search occurrences'],[f.identifiers,'Unique identifiers'],[f.indexed_report_keys,'Indexed report keys'],[f.report_keys,'Keys after other searches']];
   const routes=Object.keys(f.status);
-  return head('Methods · 29 December 2026','How the review works','We ask two questions. What forms of CAR-T therapy have researchers described or tested? What happens to people referred for or treated with them? The two evidence sets overlap.')+refNav('review')+
+  return head('Methods · 29 December 2026','How the review works','The first track maps the CAR-T technologies researchers have described or tested. The second examines outcomes for people referred for or treated with these therapies. The two evidence sets overlap.')+refNav('review')+
     `<section class="layout long"><div><h2>Screening is in progress</h2>
     <p class="lead">${count(f.status.unreviewed)} of ${count(f.report_keys)} report keys have no eligibility decision. This is an interim systematic review. The selection still favors familiar trials and designs with available reports.</p>
     <p>We searched without a disease, age, language or positive-result restriction. Track A describes identifiable technologies, including experimental models. Track B follows clinical populations. One paper can inform both. An early signal can justify further review without establishing clinical benefit.</p>
@@ -457,7 +453,7 @@ function titleSummary(k){
 }
 function titles(q){
   const f=A.flow,t=f.title_screen;
-  return head('Search methods','What did the title suggest?','Two AI passes read the same title separately. The first pass and second pass appear side by side. A title can move a report up the reading list. It cannot establish treatment, outcomes or final eligibility.')+refNav('titles')+
+  return head('Search methods','Title assessment','Two AI passes read the same title separately. The first pass and second pass appear side by side. A title can move a report up the reading list. It cannot establish treatment, outcomes or final eligibility.')+refNav('titles')+
     `<p class="long">Of ${count(t.pairs)} records, the two passes chose the same route for ${count(t.agreed)}. Either pass can flag a possible primary study. Other differences stay open for review. Trial titles included available intervention names. The frozen queues are a way to divide the work, not a classification of the evidence.</p>`+
     table('Initial routes by title queue',['Queue',...titleRoutes.map(([k])=>k),'Disagreements'],Object.entries(t.queues).map(([name,r])=>[esc(readable(name)),...titleRoutes.map(([k])=>count(r[k]||0)),count(r.split||0)]).concat([['Total',...titleRoutes.map(([k])=>count(t.routes[k])),count(t.pairs-t.agreed)]]))+
     `<p class="small">${titleRoutes.map(([k,label])=>`<b>${k}</b> · ${esc(label)}`).join(' &nbsp; ')}</p>
@@ -577,10 +573,10 @@ function glossaryList(q){
   return pageSlice(rows,arr=>`<div class="halves">${arr.map(g=>`<article class="card"><h3>${esc(g.term)}</h3><p>${esc(g.meaning)}</p>${link('chapter/'+g.chapter,'Chapter '+pad(g.chapter)+' →')}</article>`).join('')}</div>`,'definitions',20);
 }
 function downloads(){
-  const panels=[['guide','PDF','Illustrated guide','A patient path, illustrated chapters, cases, answer keys and an evidence digest. The PDF sits beside the reader in the atlas folder.'],
+  const panels=[['guide','PDF','Illustrated guide','A patient path, illustrated chapters, cases and an evidence digest. The PDF sits beside the reader in the atlas folder.'],
   ['evidence','ZIP','Review archive','Protocol, amendments, reproducible searches, screening log, evidence tables, bias judgments and data dictionary.'],
-  ['examples','ZIP','Analysis exercises','Six examples in Python, R, Rust and Python + Rust with input tables, source locations and answers.']];
-  return head('Offline resources','Guide, data and code','The reader contains both archives. After saving the guide, you can take the whole course offline. Source websites still require a connection.')+refNav('downloads')+
+  ['examples','ZIP','Worked analyses','Six examples in Python, R, Rust and Python + Rust with input tables, source locations and answers.']];
+  return head('Offline resources','Guide, data and code','The reader contains both archives. After saving the guide, you can take the whole course offline.')+refNav('downloads')+
     `<div class="thirds long">${panels.map(([id,type,name,info])=>`<article class="card"><div class="kicker">${type}${id==='guide'?'':' · '+(A.downloads[id].size/1048576).toFixed(2)+' MB'}</div><h3>${name}</h3><p>${info}</p><div class="cardend">${id==='guide'?`<a class="action" href="${A.guide}">Open guide ↗</a>`:`<a class="action" data-download="${id}" download href="${A.downloads[id].file}">Download ZIP ↓</a>`}</div></article>`).join('')}</div>
     <section class="section layout"><div><h2>Work with the data</h2>
     <p>Start with the README in either ZIP. The review archive contains original summaries and factual identifiers. Individual trial datasets and restricted texts are excluded. The simulated examples are marked throughout.</p>
@@ -604,7 +600,7 @@ function searchIndex(){
   directory=[];
   const add=(path,group,label,content)=>directory.push({path,group,label,name:norm(label),text:norm([group,label,content].join(' '))});
   for(const [k,v] of Object.entries(pages))add(k,'Section',v,k==='downloads'?'Exercises Python R Rust PyO3 Cargo Python + Rust':'');
-  for(const s of A.chapters)add('chapter/'+s.id,'Chapter '+pad(s.id),s.title,[s.text,s.lead,s.more,s.detail,s.limit].join(' '));
+  for(const s of A.chapters)add('chapter/'+s.id,'Chapter '+pad(s.id),s.title,[s.text,s.lead,s.more,s.detailTitle,s.detail,s.limit].join(' '));
   for(const s of A.cases)add('case/'+s.part,'Case '+numerals[s.part],s.title,s.story);
   for(const [i,s] of labData.entries())add('lab/'+(i+1),'Lab '+pad(i+1),s[0],s[1]);
   for(const x of A.findings)add('findings?q='+encodeURIComponent(x.title),'Finding',x.title,[x.group,x.text,x.meaning].join(' '));
@@ -667,15 +663,6 @@ function changeFilters(form){
   history.replaceState(null,'',url(current(page,id),q));
   renderResults(q);
 }
-function chooseAnswer(el){
-  const group=el.closest('[data-choice]'),{page,id}=state();
-  const question=(page==='case'?A.cases:A.chapters)[Number(id)-1].quiz[Number(group.dataset.choice)];
-  const ok=+el.dataset.answer===question.correct;
-  for(const b of $$('[data-answer]',group)){
-    b.setAttribute('aria-pressed',String(b===el));b.classList.toggle('correct',ok&&b===el);
-  }
-  $('.feedback',group).innerHTML=`<span class="${ok?'good':'again'}">${ok?'Correct.':'Look again.'}</span> ${esc(question.why)}`;
-}
 document.addEventListener('click',e=>{
   const b=e.target.closest('a,button');
   if(!b)return;
@@ -685,7 +672,6 @@ document.addEventListener('click',e=>{
   if(b.hasAttribute('data-open-search')){searchDialog();return}
   if(b.id==='close'){modal.close();return}
   if(b.dataset.download){e.preventDefault();saveBundle(b.dataset.download);return}
-  if(b.dataset.answer!=null){chooseAnswer(b);return}
   if(b.dataset.labKey){changeLab(b);return}
   if(b.getAttribute('href')?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
     if(modal.open)modal.close();

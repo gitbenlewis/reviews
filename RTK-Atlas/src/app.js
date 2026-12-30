@@ -33,7 +33,7 @@ const sortedGenes = D.receptors.map(r=>r.gene).sort();
 let resizeView;
 
 const titles = {
-  home:'Home', paths:'Learning paths', chapters:'Chapters', kit:'KIT example', families:'Families', receptors:'Receptors', pathways:'Pathways',
+  home:'Home', paths:'Themes', chapters:'Chapters', kit:'KIT example', families:'Families', receptors:'Receptors', pathways:'Pathways',
   experiments:'Experiments', alterations:'Alterations', assays:'Molecular tests', pairs:'Tumor counts',
   structures:'Structures', drugs:'Drugs', resistance:'Resistance',
   trials:'Studies', cases:'Cases', authorizations:'US regulatory actions', sources:'Sources', downloads:'Downloads'
@@ -69,7 +69,7 @@ function cite(ids) {
   }).join('')}</span>`;
 }
 const evidence = row => `<div class="evidence">Sources ${cite(row.refs)}</div>`;
-const caution = row => `<aside class="limit"><strong>Interpret with care</strong><p>${esc(row.limitation)}</p></aside>`;
+const caution = row => `<aside class="limit"><p>${esc(row.limitation)}</p></aside>`;
 function openDialog(kind,title,body,opener) {
   if(!overlay.open)focus(opener);
   overlay.className=kind;
@@ -105,15 +105,14 @@ function toolsFor(number) {
 function cardLinks(links) {
   return `<div class="links">${links.filter(Boolean).map(([path,label])=>link(path,label)).join('')}</div>`;
 }
-const answers = new Map();
 function chapters() {
-  view.innerHTML=heading('The reading guide',`${D.chapters.length} chapters`,'Follow the evidence from a growth factor binding a cell to the interpretation of a clinical study. Each chapter ends with two questions.')+
-    `<div class="lesson-directory">${link('paths','Choose a learning path or open an investigation')}</div><div class="library"><div>${search('chapters-q','Search chapters','Find a topic')}<p class="quiet" id="chapter-count" role="status"></p></div><div id="reading-list"></div></div>`;
+  view.innerHTML=heading('Receptor tyrosine kinases','Contents','Ligand binding, kinase activation and tumor-specific alterations help explain the evidence for targeted therapies.')+
+    `<div class="lesson-directory">${link('paths','Themes and worked examples')}</div><div class="library"><div>${search('chapters-q','Search chapters','Find a topic')}<p class="quiet" id="chapter-count" role="status"></p></div><div id="reading-list"></div></div>`;
   const input=$('#chapters-q');
   function filter(){
-    const matches=D.chapters.filter(c=>includes(norm([c.title,c.question,c.takeaway,...c.sections.flatMap(s=>[s.title,s.text])].join(' ')),input.value));
+    const matches=D.chapters.filter(c=>includes(norm([c.title,c.takeaway,...c.sections.flatMap(s=>[s.title,s.text])].join(' ')),input.value));
     $('#chapter-count').textContent=matches.length+' of '+D.chapters.length+' chapters';
-    $('#reading-list').innerHTML=matches.length?matches.map(c=>`<a class="chapter-row" href="#chapter/${c.number}"><span>${pad(c.number)}</span><div><h2>${esc(c.title)}</h2><p>${esc(c.question)}</p></div><b aria-hidden="true">→</b></a>`).join(''):'<p>No matching chapters. Try a shorter term.</p>';
+    $('#reading-list').innerHTML=matches.length?matches.map(c=>`<a class="chapter-row" href="#chapter/${c.number}"><span>${pad(c.number)}</span><div><h2>${esc(c.title)}</h2><p>${esc(c.takeaway)}</p></div><b aria-hidden="true">→</b></a>`).join(''):'<p>No matching chapters. Try a shorter term.</p>';
   }
   input.oninput=filter;
   filter();
@@ -125,36 +124,17 @@ function chapter(number,anchor) {
   const tools=toolsFor(c.number);
   const path='chapter/'+c.number;
   document.title=c.title+' · RTK Atlas';
-  view.innerHTML=`<div class="subnav"><nav aria-label="Reading guide">${href('chapters','All chapters')}<span>Chapter ${pad(c.number)} of ${D.chapters.length}</span></nav>${select('chapter-select','Go to',opts(D.chapters,r=>r.number,r=>r.number+' · '+r.title,c.number))}</div>
+  view.innerHTML=`<div class="subnav"><nav aria-label="Reading guide">${href('chapters','All chapters')}</nav>${select('chapter-select','Go to',opts(D.chapters,r=>r.number,r=>r.number+' · '+r.title,c.number))}</div>
     <div class="reader">
-      <aside><div><h2>In this chapter</h2><nav aria-label="Sections">${c.sections.map((s,i)=>href(path+'/'+(i+1),s.title)).join('')}${href(path+'/check','Check your understanding')}</nav>
-      ${tools.length?`<h2>Explore the evidence</h2>${cardLinks(tools.map(k=>[k,titles[k]]))}`:''}</div></aside>
-      <article>${heading('Chapter '+pad(c.number),c.title,c.question)}
+      <aside><div><h2>In this chapter</h2><nav aria-label="Sections">${c.sections.map((s,i)=>href(path+'/'+(i+1),s.title)).join('')}</nav>
+      ${tools.length?cardLinks(tools.map(k=>[k,titles[k]])):''}</div></aside>
+      <article>${heading('Receptor tyrosine kinases',c.title,c.takeaway)}
       ${c.sections.map((s,i)=>`<section tabindex="-1" data-section="${i+1}"><h2>${esc(s.title)}</h2><p>${esc(s.text)} ${cite(s.refs)}</p>${relatedTool(s,tools)}</section>`).join('')}
-      <div class="takeaway">${esc(c.takeaway)}</div>
       ${learning.chapterLinks(c.number)}
-      <section tabindex="-1" data-section="check"><h2>Check your understanding</h2>
-        ${c.quizzes.map((q,i)=>`<fieldset class="quiz"><legend>${i+1}. ${esc(q.question)}</legend>
-          ${q.choices.map((answer,j)=>`<button type="button" data-choice="${j}" aria-pressed="false"><b>${String.fromCharCode(65+j)}</b>${esc(answer)}</button>`).join('')}
-          <div class="feedback" role="status"></div></fieldset>`).join('')}
-      </section>
-      <nav class="steps" aria-label="Chapter navigation">${prev?href('chapter/'+prev.number,'← '+prev.title):href('chapters','All chapters')}${next?href('chapter/'+next.number,next.title+' →'):href('chapters','All chapters →')}</nav>
+      <nav class="steps" tabindex="-1" data-section="check" aria-label="Chapter navigation">${prev?href('chapter/'+prev.number,'← '+prev.title):href('chapters','All chapters')}${next?href('chapter/'+next.number,next.title+' →'):href('chapters','All chapters →')}</nav>
       </article>
     </div>`;
   $('#chapter-select').onchange=e=>{location.hash='chapter/'+e.target.value;};
-  $$('.quiz').forEach((box,i)=>{
-    const q=c.quizzes[i],key=c.number+'-'+i;
-    function choose(j){
-      answers.set(key,j);
-      $$('[data-choice]',box).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.choice===j)));
-      const correct=j===q.correct;
-      const note=$('.feedback',box);
-      note.classList.toggle('correct',correct);
-      note.innerHTML=`<b>${correct?'Correct.':'Review option '+String.fromCharCode(65+q.correct)+'.'}</b> ${esc(q.explanation)} ${cite(q.refs)}`;
-    }
-    $$('[data-choice]',box).forEach(b=>b.onclick=()=>choose(+b.dataset.choice));
-    if(answers.has(key))choose(answers.get(key));
-  });
   return $$('[data-section]').find(el=>el.dataset.section===anchor);
 }
 
@@ -266,8 +246,8 @@ function indexRecords(){
     catalog.push({path,category,title,refs,heading:norm(title),body:norm([category,title,path,extra].join(' '))});
   }
   for(const [key,name] of Object.entries(titles))add(key,'Atlas',name,key==='downloads'?'ERBB2 comparison Python Rust PyO3 Cargo Python + Rust':'',key==='kit'?kitSources():[]);
-  for(const r of learning.routes)add('paths/'+r.id,'Learning path',r.id+' · '+r.name,r.text+' '+r.question+' '+r.gap,r.refs);
-  for(const l of D.investigations)add('lab/'+l.id,'Investigation',l.id+' · '+l.title,values(l),l.refs);
+  for(const r of learning.routes)add('paths/'+r.id,'Theme',r.name,r.text+' '+r.question+' '+r.gap,r.refs);
+  for(const l of D.investigations)add('lab/'+l.id,'Example',l.title,values(l),l.refs);
   for(const t of D.tissues)add('families/'+D.families.find(f=>f.family===protein(t.gene).family).id,'Tissue context',t.gene+' · '+t.tissue,values(t),t.refs);
   for(const m of D.measurements)add('drugs/'+m.drugId,'Measurement',m.system+' · '+m.metric,values(m),m.refs);
   for(const [mode,label] of [
@@ -277,9 +257,8 @@ function indexRecords(){
     ['loop','D816V and systemic mastocytosis']
   ])add('kit/'+mode,'KIT example','KIT · '+label,'',kitSources(mode));
   for(const c of D.chapters){
-    add('chapter/'+c.number,'Chapter '+c.number,c.title,c.question+' '+c.takeaway);
+    add('chapter/'+c.number,'Chapter '+c.number,c.title,c.takeaway);
     c.sections.forEach((s,i)=>add('chapter/'+c.number+'/'+(i+1),'Chapter '+c.number,s.title,s.text,s.refs));
-    add('chapter/'+c.number+'/check','Chapter '+c.number,c.title+' · Knowledge check',c.quizzes.map(q=>q.question).join(' '),c.quizzes.flatMap(q=>q.refs));
   }
   for(const key of Object.keys(rowName)){
     for(const r of rowsFor(key))add(routeFor(key,r),titles[key],rowName[key](r),values(r),r.refs);
@@ -320,7 +299,7 @@ function finder(){
   filter();
 }
 function sources(id){
-  browse({route:'sources',id,title:'Follow the evidence',intro:'Search by title, author or stable source ID. The links to original records require a connection.',
+  browse({route:'sources',id,title:'Follow the evidence',intro:'Search by title, author or stable source ID.',
     filters:[['kind','Source type'],['year','Year']],
     article:r=>{
       const related=indexRecords().filter(item=>item.refs?.includes(r.id));
@@ -332,14 +311,14 @@ function downloads(){
   const buttons=files=>files.map(f=>`<a download="${esc(f.name)}" href="${f.uri}"><span>${esc(f.label)}<small>${esc(f.name)}</small></span><b aria-hidden="true">↓</b></a>`).join('');
   view.innerHTML=context('downloads')+heading('RTK Atlas','Downloads and scope','Save the guide or the underlying evidence. Source IDs connect the tables, reader and figures.')+
     `<div class="files">${buttons(D.downloads.filter(f=>!f.name.endsWith('.csv')))}</div>
-    <article class="scope"><h2>Which specimens belong in the denominator?</h2>
+    <article class="scope"><h2>Eligible specimens and denominator</h2>
     <p>Open the ERBB2 example ZIP. For the two overlapping breast cancer groups, compare the fraction of variant-positive specimens with amplification to the fraction of amplified specimens with a variant. Start with the same six specimens with both alterations.</p>
     <example-code exercise="ERBB2"></example-code></article>
-    <article class="scope"><h2>How to read this review</h2>
+    <article class="scope"><h2>Scope and sources</h2>
     <p>This educational narrative review covers selected receptor biology, laboratory models, tumor cohorts and clinical studies available through ${dates}. The citations identify what was measured and where to check it. The collection is selective. It cannot establish an individual diagnosis or recommend treatment.</p>
     <p>Keep sampling dates, analysis cutoffs, publication dates and regulatory decisions separate. Patient populations, molecular tests and endpoints vary. Comparisons across these studies cannot establish a treatment ranking.</p>
     <p>Protein sequences and annotations are credited to the UniProt Consortium under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. The sequence viewer maps selected annotations to the canonical human entry. Coordinate excerpts use wwPDB data under CC0 1.0. Compound drawings come from NCBI PubChem. Each record links to its own accession and source.</p>
-    <p>All figures and downloads work offline. Links to external publications and databases open online.</p></article>
+    </article>
     <h2>Individual tables</h2><div class="files">${buttons(D.downloads.filter(f=>f.name.endsWith('.csv')))}</div>`;
 }
 
@@ -547,7 +526,7 @@ function pathways(id){
   });
 }
 function experiments(id){
-  browse({route:'experiments',id,title:'What did the experiment show?',intro:'Look at the comparison and the readout before interpreting the result.',filters:[['gene','Receptor']],
+  browse({route:'experiments',id,title:'Experimental comparisons and results',intro:'Each record links an observed effect to the comparison and measurement behind it.',filters:[['gene','Receptor']],
     article:x=>{
       const p=D.pathways.find(r=>r.experimentId===x.id);
       return `<div class="meta">${geneLinks([x.gene])} · ${esc(x.context)}</div><h2>${esc(x.design)}</h2>
@@ -559,7 +538,7 @@ function experiments(id){
   });
 }
 function alterations(id){
-  browse({route:'alterations',id,title:'What changes in the receptor?',intro:'Distinguish altered sequence, abundance, localization and partner choice.',filters:[['gene','Receptor'],['kind','Alteration type']],
+  browse({route:'alterations',id,title:'Receptor alterations',intro:'Alterations can affect sequence, abundance, location or binding partners.',filters:[['gene','Receptor'],['kind','Alteration type']],
     article:r=>`<div class="meta">${geneLinks([r.gene])} · ${esc(r.kind)}</div><h2>${esc(r.alteration)}</h2>
       <p class="lead">${esc(r.direction)}</p>
       ${textFields(r,{region:'Affected region',disease:'Disease',model:'Model or sample',evidence:'Evidence'})}
@@ -623,7 +602,7 @@ function pairs(gene,cohortId,membership,measure){
       </section>
     </div>
     <section class="pair-notes"><div id="sample-sets"></div>
-      <div><h2>What counts as an event?</h2>
+      <div><h2>Event definitions</h2>
         <p>${esc(D.chapters.find(c=>c.number===8).sections[1].text)} ${cite(['r-cbio','p21527027'])}</p>
         <p>Co-occurrence in a specimen cannot establish that the same cells carry both events. The panels and sampling frames vary across studies.</p>
         ${link('chapter/8','Read the worked examples')}</div></section>`;
@@ -734,7 +713,7 @@ function drugs(id,other){
   });
 }
 function resistance(id){
-  browse({route:'resistance',id,initial:'t-res-met',title:'Why does a response change?',
+  browse({route:'resistance',id,initial:'t-res-met',title:'Mechanisms of resistance',
     intro:'Follow the treatment exposure, timing and samples behind a proposed mechanism of resistance. Model systems and clinical comparisons answer different questions.',
     filters:[['gene','Receptor'],['disease','Disease'],['route','Mechanism or design']],
     article:r=>{
@@ -774,14 +753,14 @@ function trials(id){
   });
 }
 function cases(id){
-  browse({route:'cases',id,title:'Work through a case',intro:'Read the question and open the relevant analyses before comparing your interpretation with the evidence.',filters:[['gene','Receptor link'],['disease','Disease']],
+  browse({route:'cases',id,title:'Clinical comparisons',intro:'Each comparison links the study population and endpoint to the limits of the evidence.',filters:[['gene','Receptor link'],['disease','Disease']],
     article:r=>`${clinicalHeader(r)}<h2>${esc(r.name)}</h2><p class="lead">${esc(r.question)}</p>
       <div class="case-reports">${r.trialIds.map(k=>{
         const t=byId(D.trials,k);
         return `<a href="#trials/${t.id}"><b>${esc(t.study)} →</b><span>${esc(t.endpoint)}</span><p>${esc(t.setting)}</p></a>`;
       }).join('')}</div>
       <div class="finding"><b>Observations</b><p>${esc(r.observations)} ${cite(r.refs)}</p></div>
-      <details class="case-answer"><summary>Review the interpretation</summary><p>${esc(r.interpretation)}</p>${caution(r)}</details>`
+      <div class="finding"><b>Interpretation</b><p>${esc(r.interpretation)}</p>${caution(r)}</div>`
   });
 }
 function authorizations(id){

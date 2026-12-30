@@ -235,7 +235,7 @@ function sampleMap(selected=[]){
   </figure>`;
 }
 
-function reader({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,questionMarkup,wireQuestions,replace,byId}){
+function reader({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,replace,byId}){
 const $=(sel,el=view)=>el.querySelector(sel);
 const $$=(sel,el=view)=>Array.from(el.querySelectorAll(sel));
 const references=r=>`<div class="source-line">Sources ${cite(r.refs)}</div>`;
@@ -258,11 +258,11 @@ function plate(layer){
     <div id="plate-labels" role="group" aria-label="Anatomical landmarks">${labels}</div>`;
 }
 const journeys=[
-  ['cases/e-small','Pathology','Follow a renal mass','What can imaging tell us before a tissue sample is available?',
+  ['cases/e-small','Pathology','A renal mass on imaging','Imaging localizes the mass. Tissue can reveal its cellular features.',
     '<path d="M12 40a10 10 0 0 1 0-20h4m-5 20h27M8 45h34M18 33h21M13 16l11-11 5 5-11 11zM23 17l7 7 5-5-7-7M33 23l4 4m-23-8 5 5-4 4-5-5z"/><circle cx="12" cy="20" r="4"/>'],
-  ['pathways/b-path-oxygen','Mechanism','Trace oxygen sensing','How does a change in VHL alter the way a cell responds to oxygen?',
+  ['pathways/b-path-oxygen','Mechanism','Oxygen sensing','VHL helps regulate the response to oxygen through HIF proteins.',
     '<path d="M13 14l9 7m5 0 9-7M24 29v7M11 34l8 5m10 0 9-5"/><circle cx="9" cy="11" r="5"/><circle cx="39" cy="11" r="5"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="40" r="4"/><circle cx="8" cy="32" r="4"/><circle cx="40" cy="32" r="4"/>'],
-  ['labs/trials/c-ls022/c-kn564','Clinical evidence','Interpret a trial','Which question did each postoperative comparison answer?',
+  ['labs/trials/c-ls022/c-kn564','Clinical evidence','Postoperative trials','The two studies used different comparisons after surgery.',
     '<path d="M7 5v37h36M8 12h13v4h9v3h10v8h3M8 15h6v8h7v7h9v4h13"/><path stroke-dasharray="2 5" d="M7 27h17v15"/>']
 ];
 function paths(){
@@ -281,7 +281,7 @@ function siteView(id,home){
       <div class="cover-text">
         ${home?`<div class="eyebrow">An illustrated review</div>
           <h1>Renal cell <em>carcinoma</em></h1>
-          <p class="intro">How much of a kidney tumor can one biopsy describe?</p>
+          <p class="intro">A single biopsy can miss differences between regions of a kidney tumor.</p>
           <p class="invitation"></p>
           <div class="start-links">${go('labs/sampling/A','Sample region A','primary-button')+arrow('chapter/1','Start reading')}</div>
           <div class="review-date">Evidence through 28 December 2026</div>`:
@@ -339,18 +339,18 @@ function siteView(id,home){
 }
 
 function assays(id){
-  browse({route:'assays',id,title:'What can the test establish?',
+  browse({route:'assays',id,title:'Diagnostic tests and their limits',
     intro:'Check which material was tested, how the result was observed and which interpretations remain possible.',
     hint:'Test, stain or material',
     article:r=>`<div class="smallcap">Test and specimen</div><h2>${esc(r.name)}</h2>
       <p class="record-lead">${esc(r.material)}</p>${fields(r,{observation:'Observation',interpretation:'Interpretation'})}
       ${limit(r)}${references(r)}${links([['specimens','Read a specimen'],['subtypes','Compare tumor types'],
-        ['labs/diagnostics','Try the diagnostic lab'],['chapter/17','Read about assays']])}`
+        ['labs/diagnostics','Diagnostic comparisons'],['chapter/17','Read about assays']])}`
   });
 }
 function specimens(id){
   const row=byId(D.specimens,id)||D.specimens[0],n=D.specimens.indexOf(row);
-  view.innerHTML=sectionNav('specimens')+heading('Pathology exercise','Read a specimen','Each report is fictional. Read the findings, then decide which interpretation the evidence supports.')+
+  view.innerHTML=sectionNav('specimens')+heading('Pathology','Specimen interpretation','These fictional reports pair the findings in each specimen with the evidence for an interpretation and its limits.')+
     `<div class="specimens">
       <div class="slides"><nav aria-label="Fictional specimens">${D.specimens.map((s,i)=>
         `<a href="#specimens/${esc(s.id)}" ${s===row?'aria-current="page"':''}><span>${i+1}</span>${esc(s.name)}</a>`).join('')}</nav>
@@ -358,16 +358,16 @@ function specimens(id){
           <p>${esc(row.presentation)}</p>${fields(row,{findings:'Reported findings'})}${references(row)}
         </div>
       </div>
-      <article id="specimen-question" data-record="${esc(row.id)}">${questionMarkup(row)}
+      <article data-record="${esc(row.id)}">
+        <h2>${esc(row.interpretation)}</h2><p>${esc(row.explanation)}</p>
         ${links([['labs/diagnostics/'+row.id,'Examine this specimen in stages'],['assays','Review the tests'],
           D.specimens[n+1]&&['specimens/'+D.specimens[n+1].id,'Next specimen'],['chapter/5','Read about histology']])}
       </article>
     </div>`;
-  wireQuestions(row.id,[row]);
 }
 function subtypes(id){
-  browse({route:'subtypes',id,title:'How is a tumor type defined?',
-    intro:'Compare the tissue features with the molecular evidence. Which findings support the diagnosis, and which require confirmation?',
+  browse({route:'subtypes',id,title:'Tumor classification',
+    intro:'Tissue features and molecular findings can support a diagnosis or indicate the need for further testing.',
     hint:'Tumor, gene or finding',
     article:r=>`<div class="smallcap">Tumor profile</div><h2>${esc(r.name)}</h2>
       <p class="record-lead">${esc(r.finding)}</p>${fields(r,{gene:'Genes',mechanism:'Mechanism',context:'Context',assay:'Test and interpretation'})}
@@ -428,7 +428,7 @@ function variants(id){
 function pathways(id){
   const row=byId(D.pathways,id)||D.pathways[0];
   view.innerHTML=sectionNav('pathways')+heading('Molecular biology','Follow a pathway',
-    'Read each sequence alongside the model used in the study. Which steps were measured directly?')+
+    'Each pathway links observations from a particular model to a proposed mechanism.')+
     `<div class="path-select">
       <div role="group" aria-label="Pathway models">${D.pathways.map(r=>`<button data-path="${esc(r.id)}" type="button">${esc(r.name)}</button>`).join('')}</div>
       ${picker('pathways-select','Pathway model',choose(D.pathways,r=>r.name,row.id))}

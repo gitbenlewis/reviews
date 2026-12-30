@@ -3,60 +3,47 @@ const tools = {labs:'Open calculation', cases:'Follow case', studies:'Review stu
 const pathLabel = route => tools[route.split('/')[0]];
 const crumb = (path, text) => `<a href="#${path}">${text}</a>`;
 const smallHead = (text, tag = '') => `<div class="crumb">${crumb('home','Atlas')} / ${text}${tag?' / '+tag:''}</div>`;
-function qa(q, label) {
-  return `<div class="check" data-q="${q.id}"><p class="kicker">${label}</p><h3>${copy(q.question)}</h3>
-    <div class="choices">${['a','b'].map(key=>`<button data-choice="${key.toUpperCase()}" aria-pressed="false"><span>${key.toUpperCase()}</span>${copy(q[key])}</button>`).join('')}</div>
-    <div class="feedback" role="status"></div>
-    <div class="printonly">Answer ${q.answer} · ${copy(q.why)}</div></div>`;
-}
-const prompts = byId([...D.questions, ...D.steps]);
-main.addEventListener('click', event => {
-  const button = event.target.closest('[data-choice]');
-  if (!button) return;
-  const block = button.closest('.check');
-  const q = prompts[block.dataset.q];
-  const pass = q.answer === button.dataset.choice;
-  for (const b of block.querySelectorAll('[data-choice]')) {
-    b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
-    b.classList.toggle('right',b === button && pass);
-    b.classList.toggle('wrong',b === button && !pass);
-  }
-  $('.feedback',block).innerHTML = `<p><b>${pass?'Correct.':'Review the evidence.'}</b> ${copy(q.why)} ${cite(q.refs)}</p>`;
-});
 function courseList(k) {
   const list = D.lessons.filter(l=>l.id.startsWith(k?'K':'G'));
   const groups = k ? ['Clinical spectrum','Genes and channels','Natural history and care','Interventions and trials'] :
     ['Foundations','Newborns and infants','Syndromes over time','From a pattern to a cause','Biology, care and safety','Outcomes and adulthood'];
   const n = k ? 3 : 4;
   return `<div class="coursegrid">${groups.map((tag,i) =>
-    `<section><h3>${tag}</h3>${list.slice(i*n,(i+1)*n).map(l=>`<a class="rowlink" href="#chapter/${l.id}"><small>${l.id}</small><span>${copy(l.title)}</span><span aria-hidden="true">›</span></a>`).join('')}</section>`).join('')}</div>`;
+    `<section><h3>${tag}</h3>${list.slice(i*n,(i+1)*n).map(l=>`<a class="rowlink" href="#chapter/${l.id}"><span>${copy(l.title)}</span><span aria-hidden="true">›</span></a>`).join('')}</section>`).join('')}</div>`;
 }
 function lessonPage(id) {
   const l = lessons[id];
   if (!l) return missing();
-  const k = id.startsWith('K'), n = Number(id.slice(1));
+  const k = id.startsWith('K');
   const list = D.lessons.filter(row=>row.id[0]===id[0]);
   const home = k?'kcnt1':'chapters';
-  const questions = D.questions.filter(q=>q.lesson===id);
   const cls = k?'KCNT1':'DEE';
-  const before = list[n-2], after = list[n];
-  return `<div class="readingpage">${smallHead(crumb(home,cls+' course'),id)}
+  const related = lessons[l.next];
+  return `<div class="readingpage">${smallHead(crumb(home,cls+' topics'))}
     <div class="readerlayout"><article>
-    <div class="lessonmeta"><span class="kicker">${cls} · Lesson ${n} of ${list.length}</span><button class="textbtn" data-action="print">Print lesson</button></div>
     <h1>${copy(l.title)}</h1><p class="lead">${copy(l.lead)}</p>
     <h2>${copy(l.head)}</h2><p>${copy(l.body)} ${cite(l.refs)}</p>
-    <div class="worked"><span class="kicker">Reading the evidence</span><h2>${copy(l.example)}</h2><p>${copy(l.interpretation)} ${cite(l.exampleRefs)}</p>
-    ${link(l.tool,pathLabel(l.tool))}</div>
+    <div class="worked"><h2>${copy(l.example)}</h2><p>${copy(l.interpretation)} ${cite(l.exampleRefs)}</p>
+    ${id==='K01'?cohortTable():link(l.tool,pathLabel(l.tool))}</div>
     ${id==='G20'?safetyLinks():''}
-    <h2>Check your understanding</h2>
-    ${questions.map((q,i)=>qa(q,'Question '+(i+1))).join('')}
-    <div class="turnpage"><a href="#${before?'chapter/'+before.id:home}">← ${before?before.id:'Contents'}</a>
-    ${go(after?'chapter/'+after.id:home,after?'Next · '+after.id:'Back to course')}</div>
+    <div class="turnpage">${link('chapter/'+l.next,copy(related.title))}
+      <button class="textbtn" data-action="print">Print section</button></div>
     ${printRefs([l.refs,l.exampleRefs].join(' '))}</article>
-    <aside><details class="lessonindex" open><summary>${cls} course</summary>
-    <nav aria-label="Lesson index">${list.map(row=>`<a href="#chapter/${row.id}" ${row.id===id?'aria-current="page"':''}><small>${row.id}</small>${copy(row.title)}</a>`).join('')}</nav></details>
-    <div class="asidebox"><p class="kicker">Related reading</p>${link('chapter/'+l.next,copy(lessons[l.next].title))}${link('glossary','Glossary')}</div></aside>
+    <aside><details class="lessonindex" open><summary>${cls} topics</summary>
+    <nav aria-label="Related topics">${list.map(row=>`<a href="#chapter/${row.id}" ${row.id===id?'aria-current="page"':''}>${copy(row.title)}</a>`).join('')}</nav></details>
+    <div class="asidebox">${link('glossary','Glossary')}</div></aside>
     </div></div>`;
+}
+function cohortTable() {
+  const rows = [
+    ['EIMFS, all participants','KCNT1','ek','eim'],
+    ['EIMFS, genetic cause identified','KCNT1','ek','solved'],
+    ['KCNT1-related disorders','EIMFS','ke','kAll']
+  ];
+  return `<table class="ascertainment"><caption>Findings by study population</caption>
+    <thead><tr><th scope="col">Population</th><th scope="col">Finding</th><th scope="col">Proportion</th></tr></thead>
+    <tbody>${rows.map(([label,condition,n,d])=>`<tr><th scope="row">${label}</th><td>${condition}</td><td>${value(n)}/${value(d)}<br>${percent(n,d)}%</td></tr>`).join('')}</tbody></table>
+    ${link('kcnt1/cohorts/all','Compare study populations')}`;
 }
 function printRefs(refs) {
   return `<div class="printonly"><h2>Sources</h2>${[...new Set(words(refs))].map(id=>{const r=sources[id];return `<p>[${numbers[id]}] ${esc(r.author)}. ${esc(r.title)}. ${r.year}. ${esc(r.locator)}. ${esc(r.url)}</p>`}).join('')}</div>`;
@@ -64,27 +51,23 @@ function printRefs(refs) {
 function practice(which) {
   const lab = which==='labs';
   const records = lab ? D.labs : D.cases;
-  return titleBlock('Practice',lab?'Calculation labs':'Evidence cases',lab?
-    'Use published numbers, inspect each formula and run the same calculations in Python, R, Rust or Python + Rust.':
-    'Follow a real study in three steps. Choose an answer to see which observations support it.') +
-    tabs('practice',lab?'labs':'cases',[['cases','8 cases'],['labs','12 labs']],'Practice type') +
-    `<div class="grid practice">${records.map((r,i)=>`<a class="card" href="#${lab?'labs/'+r.id:'cases/'+r.id+'/1'}"><small>${lab?r.id:'Case '+String(i+1).padStart(2,'0')} · ${esc(r.tag||r.origin)}</small><h3>${copy(r.title)}</h3><span class="link">${lab?'Calculate':'Start case'} →</span></a>`).join('')}</div>`+
-    strip(link('chapters','DEE course'),link('library','Data and code'));
+  return titleBlock('Study analysis',lab?'Worked calculations':'Evidence cases',lab?
+    'Published inputs, formulas and results are available with code in Python, R, Rust and Python + Rust.':
+    'Study design, measurement and interpretation in eight clinical examples.') +
+    tabs('practice',lab?'labs':'cases',[['cases','Cases'],['labs','Calculations']],'Study analysis') +
+    `<div class="grid practice">${records.map(r=>`<a class="card" href="#${lab?'labs/'+r.id:'cases/'+r.id+'/1'}"><small>${esc(r.tag||r.origin)}</small><h3>${copy(r.title)}</h3><span class="link">${lab?'View analysis':'Read case'} →</span></a>`).join('')}</div>`+
+    strip(link('chapters','DEE topics'),link('library','Data and code'));
 }
-function casePage(id, step) {
+function casePage(id) {
   const record = cases[id];
   if (!record) return missing();
   const steps = D.steps.filter(s=>s.caseId===id);
-  const current = steps.find(r=>String(r.step)===step) || steps[0];
-  const n = current.step;
   return `<section class="narrow">${smallHead(crumb('practice','Cases'),record.origin)}
-    <p class="kicker">Study walkthrough · Step ${n} of ${steps.length}</p><h1>${copy(record.title)}</h1>
-    <nav class="progress" aria-label="Case steps">${steps.map(s=>`<a href="#cases/${id}/${s.step}" ${s.step===n?'aria-current="step"':''}>Step ${s.step}</a>`).join('')}</nav>
-    <p class="lead">${copy(current.context)} ${cite(current.refs)}</p>${qa(current,'Interpret the evidence')}
-    <div class="turnpage">${link(n===1?'practice':'cases/'+id+'/'+(n-1),n===1?'All cases':'Previous step')}
-    ${n<steps.length?go('cases/'+id+'/'+(n+1),'Next step'):go('labs/'+record.lab,'Related lab · '+record.lab)}</div>
-    ${strip(link('chapter/'+record.chapter,'Read the lesson'),link('cases/'+id+'/1','Restart case'))}
-    ${printRefs(current.refs)}</section>`;
+    <h1>${copy(record.title)}</h1>
+    ${steps.map(s=>`<section data-finding="${s.id}"><h2>${copy(s.heading)}</h2>
+      <p>${copy(s.context)} ${cite(s.refs)}</p><p>${copy(s.interpretation)}</p></section>`).join('')}
+    ${strip(link('chapter/'+record.chapter,copy(lessons[record.chapter].title)),link('labs/'+record.lab,copy(exercises[record.lab].title)))}
+    ${printRefs(steps.map(s=>s.refs).join(' '))}</section>`;
 }
 
 function calculation(row) {
@@ -116,15 +99,15 @@ function labPage(id, measure) {
   const tasks = D.calculations.filter(row=>row.lab===id);
   const m = tasks.find(r=>r.id===measure)||tasks[0], active = words(m.keys);
   const [formula,result] = calculation(m);
-  return `<div class="labpage">${titleBlock(crumb('practice/labs','Labs')+' / '+id,l.title,l.intro)}
-    ${tabs('labs/'+id,m.id,tasks.map((r,i)=>[r.id,'Question '+(i+1)]),'Calculation')}
+  return `<div class="labpage">${titleBlock(crumb('practice/labs','Calculations'),l.title,l.intro)}
+    ${tabs('labs/'+id,m.id,tasks.map(r=>[r.id,r.prompt]),'Calculation')}
     <div class="two"><section class="labtask"><p class="kicker">${l.tag} · ${m.id}</p><h2>${copy(m.prompt)}</h2>
-    <p>Use the highlighted inputs. ${cite(l.refs)}</p>
-    <details class="answer"><summary><span>Show calculation</span><span>Hide calculation</span></summary>
+    <p>${cite(l.refs)}</p>
+    <details class="answer" open><summary><span>Show calculation</span><span>Hide calculation</span></summary>
     <div><div class="formula">${formula}</div><strong class="answerValue">${resultString(result,m.unit)}</strong><p>${copy(m.explanation)}</p></div></details>
     ${note('Interpretation',l.caution,l.refs)}</section>
     <div><table><caption>Published inputs</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
     <tbody>${words(l.inputs).map(key=>{const f=facts[key], used=active.includes(key);return `<tr class="${used?'used':''}"><th scope="row">${used?'<small>Used</small> ':''}${copy(f.measure)} ${cite(f.refs)}</th><td>${f.value} ${f.unit}</td></tr>`}).join('')}</tbody></table></div></div>
     <details><summary>Compare code for ${m.id}</summary><example-code exercise="${id}" calculation="${m.id}"></example-code></details>
-    ${strip(link('chapter/'+l.lesson,'Read the lesson'),download('DEE-examples.zip','Code and inputs'),link('practice/labs','All labs'))}</div>`;
+    ${strip(link('chapter/'+l.lesson,copy(lessons[l.lesson].title)),download('DEE-examples.zip','Code and inputs'),link('practice/labs','All calculations'))}</div>`;
 }

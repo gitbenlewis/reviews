@@ -2,23 +2,23 @@
 
 [Open the atlas](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/) · [Illustrated PDF](output/pdf/Autoimmune-reference-guide.pdf) · [Evidence tables](output/data/Autoimmune-evidence.zip) · [Python, R, Rust and Python + Rust exercises](output/data/Autoimmune-examples.zip)
 
-Why can an antibody increase thyroid activity, weaken a muscle or appear in a blood test in someone without the suspected disease? Follow one immune response from the target to the tissue, then look at what a study actually measured.
+An antibody can stimulate the thyroid, weaken a muscle or appear in someone without the suspected disease. The review links these different effects to their molecular targets and the evidence behind each measurement.
 
-This selective educational review uses publicly accessible human evidence through **29 December 2026**. Its 40 lessons, 80 explained questions, 32 full profiles, 12 investigations and eight worked exercises are intended for learning. It cannot establish an individual diagnosis, treatment plan, prognosis or trial eligibility.
+This selective educational review uses publicly accessible human evidence through **29 December 2026**. It covers 40 topics, 32 full profiles, 12 investigations and eight worked analyses. It cannot establish an individual diagnosis, treatment plan, prognosis or trial eligibility.
 
-## Where to start
+## Selected comparisons
 
-| Question | In the reader |
+| Topic | In the reader |
 | --- | --- |
-| Does binding change what a cell does? | [Compare Graves’ and Hashimoto’s, then switch to the nerve–muscle junction and an ANA test](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/antibody/thyroid) |
-| Can one disease affect several tissues? | [Explore the organ map](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#diseases) or [compare two profiles](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#compare/10/11) |
-| What does a biopsy add? | [Compare kidney staining patterns](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#organ/kidney) |
-| How can a measured immune response change? | [Follow B cells, antibodies, recycling and downstream effects](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#mechanism/b-cells) |
-| Why can two response percentages differ? | [Check the TULIP analyses](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/tulip/1) and [recalculate them](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#exercise/6) |
-| When is a proportion different from a rate? | [Compare the TN-10 article and registry](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/tn10/rates) |
-| Where did the cells come from? | [Explore the synovial T-cell study](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/joint/source) |
+| Antibody function | [Compare Graves’ and Hashimoto’s, then switch to the nerve–muscle junction and an ANA test](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/antibody/thyroid) |
+| Organ involvement | [Explore the organ map](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#diseases) or [compare two profiles](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#compare/10/11) |
+| Biopsy findings | [Compare kidney staining patterns](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#organ/kidney) |
+| Targets of intervention | [Follow B cells, antibodies, recycling and downstream effects](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#mechanism/b-cells) |
+| Response definitions | [Check the TULIP analyses](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/tulip/1) and [recalculate them](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#exercise/6) |
+| Proportions and rates | [Compare the TN-10 article and registry](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/tn10/rates) |
+| T-cell samples | [Explore the synovial T-cell study](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#case/joint/source) |
 
-Start at the [course map](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#course) for the full sequence. Use the **/** key to search. Choose a numbered citation to inspect the source and its location. Escape closes the dialog. Copy a page address to share the current selection. Answers are transient and the reader collects no health information.
+See the [topic index](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/#course) for the full review. Use the **/** key to search. Choose a numbered citation to inspect the source and its location. Escape closes the dialog. Copy a page address to share the current selection. The reader collects no health information.
 
 ## Evidence and scope
 
@@ -29,7 +29,7 @@ Start at the [course map](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas
 
 ## Read and reproduce offline
 
-1. Save [index.html](index.html) and open it in a current browser. The lessons, diagrams, search, study calculations and both ZIPs are embedded. To keep the PDF link working, retain the guide under `output/pdf/` beside the reader. Public source links require internet access.
+1. Save [index.html](index.html) and open it in a current browser. The topics, diagrams, search, study calculations and both ZIPs are embedded. To keep the PDF link working, retain the guide under `output/pdf/` beside the reader.
 2. Extract the [examples archive](output/data/Autoimmune-examples.zip) with its `inputs/` folder intact. In that directory, run `python3 -B E06.py` or `Rscript --vanilla E06.R`. Compare the output to `E06.txt`. The exercises use the Python standard library or base R. See the [exercise guide](examples/README.md) and [data dictionary](data/dictionary.md).
 3. For a full build, use Python 3.10 or newer, Node.js 24, the repository’s Playwright and Chrome. Checks also use R and pypdf. From this chapter directory, run the following commands in order.
 
@@ -46,4 +46,4 @@ To compare the snapshot with current ClinicalTrials.gov and GEO records, run `py
 
 ## Compare implementations
 
-Choose a language on [the first exercise](index.html#exercise/1/rust). The next exercise keeps your choice. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.
+Choose a language on [the first analysis](index.html#exercise/1/rust). The next analysis keeps your choice. See the [setup and commands](examples/README.md#rust-and-python--rust) to run standalone Rust or Python + Rust with the same inputs. The reader embeds source for offline study. Rebuild the reader from the repository root or keep this chapter alongside the shared `scripts/atlas_examples.py` and `scripts/atlas_examples.js`. Building the reader does not require Rust.

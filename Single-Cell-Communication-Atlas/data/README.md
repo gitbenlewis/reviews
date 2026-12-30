@@ -62,7 +62,7 @@ The top-level `links` map uses pinned database annotations. A deposited run has 
 
 `spatial.json` encodes each spot as [row, column, broad label index, fine label index, detection mask]. Bit k of the mask marks a nonzero measurement for `genes[k]`. Labels follow `broad` and `fine`. Each `support` key concatenates resolution and radius in pitches. Index a directed pair as sender × number of labels + receiver. `adjacent` counts all eligible pairs. Ligand records hold observed pairs with both detections, shuffle mean and the two central 95% endpoints.
 
-`library.json` supplies the investigation directory, glossary and method chooser. `lessons.json` and `exercises.json` link to cases by letter and sources by key. Answers use zero-based option indices. `sources.json` is the complete source register including the machine-readable keys.
+`library.json` supplies the investigation directory, glossary and method chooser. `lessons.json` and `exercises.json` link to cases by letter and sources by key. Each worked example includes context, a result and its interpretation. `sources.json` is the complete source register including the machine-readable keys.
 
 ## Attribution
 

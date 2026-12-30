@@ -1,6 +1,6 @@
-# Lab 9 · Which computation deserves a second look?
+# Markov chain agreement and simulation-based calibration
 
-This lab uses simulated draws. The first experiment holds the observations fixed. The second repeatedly generates a new parameter and new observations. They answer different questions.
+Both comparisons use simulated draws. The first experiment holds the observations fixed. The second repeatedly generates a new parameter and new observations. They answer different questions.
 
 ## Reproduce the record
 
@@ -52,7 +52,7 @@ All estimates use the unrounded values in the record. The final row's MCSE is a 
 
 The Python estimate uses a zero-padded Fourier transform. The separate R implementation uses base R autocovariances, direct estimates of W and B, sequential truncation, and R's rank and quantile functions. It reads the states saved by Python. This checks the computations on the same sample. The Python tests separately replay the simulation from its seeds with an acceptance comparison on the probability scale.
 
-## Could the update itself be wrong?
+## Calibration of the posterior update
 
 Draw a fresh truth p from Beta(2, 2), then a count y from Binomial(5, p). In the correct calculation sample from Beta(2 + y, 7 − y). In the deliberate error sample from Beta(2 + y, 2), omitting the failures. The two algorithms share the same truth, observations and uniform quantiles in each study. Draws within an algorithm are independent conditional on y. Each rank counts how many of the 99 sampled values lie strictly below p. Corresponding positions in `truth`, `successes` and both `ranks` arrays refer to the same study.
 

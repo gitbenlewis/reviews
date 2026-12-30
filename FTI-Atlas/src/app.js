@@ -4,7 +4,6 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const view = $('#view');
 const sources = new Map(D.sources.map((s, i) => [s.id, {...s, n: i + 1}]));
-const answers = new Map();
 const get = (list, id) => list.find(row => row.id === id) || list[0];
 const pad = n => String(n).padStart(2, '0');
 const unique = entries => [...new Set(entries)];
@@ -18,7 +17,7 @@ const searchable = row => Object.values(row).join(' ').toLowerCase();
 const normalize = text => text.toLowerCase().replace(/[-‐‑–]/g,'');
 const matches = (text, query) => normalize(query).trim().split(/\s+/).every(word => normalize(text).includes(word));
 const field = (term, value) => `<div><dt>${term}</dt><dd>${value}</dd></div>`;
-const warning = text => `<div class="limit"><b>Interpret with care</b> ${text}</div>`;
+const warning = text => `<div class="limit">${text}</div>`;
 const introduction = (label, title, lead, link = '') => `<div class="intro">
   <div><div class="kicker">${label}</div><h1>${title}</h1><p>${lead}</p></div>${link}</div>`;
 const go = (url, text) => `<a href="#${url}" class="arrow">${text} <span aria-hidden="true">→</span></a>`;
@@ -45,7 +44,7 @@ function sourceInfo(s, inDialog = false) {
 
 function chaptersPage() {
   view.innerHTML = introduction('Reading guide', 'The 18 chapters',
-    'Follow the story from a yeast signaling molecule to clinical trials. Each chapter ends with a question and an explanation.', go('timeline','View the timeline')) +
+    'The history of farnesylation connects a yeast signaling molecule to the protein targets of FTase inhibitors in cancer and progeria.', go('timeline','View the timeline')) +
     `<div class="filters">${search('chapter','Find a topic, gene, compound or disease')}<span id="total" role="status"></span></div>
     <div class="contents"></div>`;
   const groups = [[1,5,'The molecular foundations'],[6,12,'Cellular consequences'],[13,18,'Therapeutic opportunities']];
@@ -57,7 +56,7 @@ function chaptersPage() {
       const rows = list.filter(c => c.number >= min && c.number <= max);
       return rows.length ? `<section><h2>${title}</h2><ol>${rows.map(c => `<li>
         <a href="#chapter/${c.number}"><span class="num">${pad(c.number)}</span>
-        <div><strong>${c.title}</strong><p>${c.question}</p></div><span aria-hidden="true">→</span></a></li>`).join('')}</ol></section>` : '';
+        <div><strong>${c.title}</strong><p>${c.takeaway}</p></div><span aria-hidden="true">→</span></a></li>`).join('')}</ol></section>` : '';
     }).join('') || empty;
   }
   $('#chapter-search').oninput = filter;
@@ -79,41 +78,24 @@ const related = [
 function readChapter(number) {
   const c = D.chapters.find(c => c.number === Number(number)) || D.chapters[0];
   const n = c.number;
-  const q = c.quiz;
   view.innerHTML = `<div class="reading">
     <aside class="chapter-guide">
     <a href="#chapters">← Chapter index</a>
     <label>Jump to chapter<select id="jump">${D.chapters.map(ch => option(ch.number, `${pad(ch.number)} · ${ch.title}`, n)).join('')}</select></label>
     <div class="contents-links"><h2 class="kicker">In this chapter</h2>
-      ${c.sections.map((s,i) => `<a href="#chapter/${n}/${i+1}">${s.title}</a>`).join('')}
-      <a href="#chapter/${n}/quiz">Knowledge check</a></div>
+      ${c.sections.map((s,i) => `<a href="#chapter/${n}/${i+1}">${s.title}</a>`).join('')}</div>
     ${go(...related[n-1])}
     </aside>
     <article class="reader">
-      <div class="kicker">Chapter ${pad(n)} of ${D.chapters.length}</div>
-      <h1>${c.title}</h1><p class="question">${c.question}</p>
+      <h1>${c.title}</h1><p class="question">${c.takeaway}</p>
       ${c.sections.map((s,i) => `<section id="section-${i+1}"><h2>${s.title}</h2><p>${s.text}</p>${cite(s.refs)}</section>`).join('')}
-      <div class="takeaway"><b>Takeaway</b> ${c.takeaway}</div>
-      <section class="quiz" id="section-quiz">
-        <div class="kicker">Knowledge check · ${pad(n)}</div><h2>${q.question}</h2>
-        ${q.choices.map((choice,i) => `<button data-choice="${i}" aria-pressed="false"><span>${'ABCDEF'[i]}</span>${choice}</button>`).join('')}
-        <div id="feedback" role="status"></div>
-      </section>
+      <div id="section-quiz">${go(...related[n-1])}</div>
       <nav class="pager" aria-label="Chapter navigation">
-        <a href="#${n > 1 ? 'chapter/'+(n-1) : 'chapters'}">← ${n > 1 ? `Chapter ${pad(n-1)}` : 'Chapter index'}</a>
-        ${n < D.chapters.length ? crossref(n+1, `Chapter ${pad(n+1)}`) : go('downloads','Get the guide')}
+        <a href="#${n > 1 ? 'chapter/'+(n-1) : 'chapters'}">← ${n > 1 ? D.chapters[n-2].title : 'Chapter index'}</a>
+        ${n < D.chapters.length ? crossref(n+1, D.chapters[n].title) : go('downloads','Get the guide')}
       </nav>
     </article></div>`;
   $('#jump').onchange = e => location.hash = 'chapter/' + e.target.value;
-  function answer(i) {
-    answers.set(n, i);
-    const correct = q.correct === i;
-    $$('[data-choice]').forEach((button,j) => button.setAttribute('aria-pressed', j === i));
-    $('#feedback').dataset.correct = correct;
-    $('#feedback').innerHTML = `<p><b>${correct ? 'Correct.' : 'Try again.'}</b> ${q.explanation}</p>${cite(q.refs)}`;
-  }
-  $$('[data-choice]').forEach((button,i) => button.onclick = () => answer(i));
-  if (answers.has(n)) answer(answers.get(n));
 }
 
 function timelinePage(year) {
@@ -203,7 +185,7 @@ function network(id, status) {
     <div class="starts"><a href="#chapter/1" class="primary">Start reading <span aria-hidden="true">→</span></a>
     <a href="#chapters">${D.chapters.length} chapters</a></div></div>
     <section class="lab" aria-labelledby="lab-title">
-      <div class="controls"><div><span class="kicker">Interactive pathway</span><h2 id="lab-title">What changes beyond RAS?</h2></div>
+      <div class="controls"><div><span class="kicker">Interactive pathway</span><h2 id="lab-title">Fates of different FTase substrates</h2></div>
       <div class="choose"><label>Protein substrate<select id="substrate">${substrates.map(p => option(p.id,proteinName(p),chosen.id)).join('')}</select></label>
       <label class="check"><input id="fti" type="checkbox" role="switch" ${status === 'off' ? '' : 'checked'}><span>FTI <span id="switch-state"></span></span></label></div></div>
       <div class="stage">
@@ -213,10 +195,10 @@ function network(id, status) {
         </div>
         <div class="verdict">
           <div id="outcome" aria-live="polite"></div>
-          <div class="shortcuts"><b>Try another protein</b>${shortcuts.map(p => `<button data-quick="${p.id}">${proteinShort(p)}</button>`).join('')}</div>
+          <div class="shortcuts"><b>Other substrates</b>${shortcuts.map(p => `<button data-quick="${p.id}">${proteinShort(p)}</button>`).join('')}</div>
         </div>
       </div>
-      <div class="note"><b>Explore the figure</b> Select an enzyme or molecule for evidence. The model tracks new protein modification. It cannot predict the extent of inhibition, the fate of existing protein or a clinical response.</div>
+      <div class="note">Select an enzyme or molecule for evidence. The model tracks new protein modification. It cannot predict the extent of inhibition, the fate of existing protein or a clinical response.</div>
     </section>
     <section id="node-info" class="examine" tabindex="-1"></section>
     <nav class="related" aria-label="Explore the atlas">
@@ -350,7 +332,7 @@ function explorer({route, key, initial, rows, hint, filters, accepts, summary, a
 }
 
 function proteins(id) {
-  view.innerHTML = introduction('Protein database','Which proteins depend on FTase?',
+  view.innerHTML = introduction('Protein database','FTase substrates and their partners',
     'Compare direct substrates with processing enzymes, downstream proteins and experimental controls. Each record links the measured effect to the system studied.',
     go('pathways','Trace the pathways')) + '<div id="explore"></div>';
   explorer({
@@ -371,7 +353,7 @@ function proteins(id) {
         ${field(p.role === 'substrate' ? switches[p.alternate] : 'Relation to prenylation',p.bypass)}
         ${field('Biological effect',p.effect)}
         ${field('Experimental model',p.model)}
-        ${field('What was measured',p.evidence)}</dl>
+        ${field('Measurement',p.evidence)}</dl>
         ${warning(p.limitation)}${cite(p.refs)}
         <div class="inline-nav">${p.role === 'substrate' ? go(`network/${p.id}/on`,'Test FTase inhibition') : ''}${go('pathways/'+path.id,path.name)}</div>`;
     }
@@ -438,12 +420,12 @@ function compounds(first,second) {
 }
 
 const cases = {
-  aml:{title:'Acute myeloid leukemia', heading:'Can a remission signal coexist with a negative survival result?',
-    ids:['ct-aml'], read:'At age 70 or older, complete response and survival answer different questions. Compare both randomized groups on the primary endpoint before interpreting the remission fraction.'},
-  head:{title:'Head and neck cancer', heading:'Which patients counted, and who assessed response?',
-    ids:['ct-ho','ct-aim'], read:'Both studies selected high HRAS variant allele frequency. Follow the change from evaluable patients to all dosed patients in the high-frequency cohort. In AIM-HN the independent and investigator assessments also differed within one cohort. Pooling these percentages would obscure both differences.'},
-  progeria:{title:'Progeria', heading:'How long did the matched groups contribute to the estimate?',
-    ids:['ct-hgps'], read:'Look at the duration of follow-up beside each mean survival difference. The three-year interval includes zero. The longer estimate comes from a matched external comparison. These estimates cannot be treated as the life expectancy of an individual.'}
+  aml:{title:'Acute myeloid leukemia', heading:'Remission and survival in older adults',
+    ids:['ct-aml'], read:'This trial enrolled patients aged 70 or older. A complete response in some patients does not establish a survival advantage over the other randomized group.'},
+  head:{title:'Head and neck cancer', heading:'HRAS selection and response assessment',
+    ids:['ct-ho','ct-aim'], read:'In the high HRAS variant allele frequency cohorts, the response fraction depends on whether the denominator includes all dosed patients or only those evaluable for response. In AIM-HN the independent and investigator assessments also differed within one cohort. Pooling these percentages would obscure both differences.'},
+  progeria:{title:'Progeria', heading:'Follow-up in matched survival analyses',
+    ids:['ct-hgps'], read:'The mean survival difference depends on the duration of follow-up. The three-year interval includes zero. The longer estimate comes from a matched external comparison. These estimates cannot be treated as the life expectancy of an individual.'}
 };
 function caseLinks() {
   return `<nav class="inline-nav cases" aria-label="Clinical case studies"><strong>Case studies</strong>${Object.entries(cases).map(([key,c]) =>
@@ -481,7 +463,7 @@ function trials(id) {
 }
 
 function evidence(kind) {
-  const groups = {biomarkers:['Biomarkers',15,'Which assay answers the clinical question? Distinguish target engagement from prediction of benefit.'],
+  const groups = {biomarkers:['Biomarkers',15,'Assays of target engagement and predictors of clinical benefit measure different outcomes.'],
     resistance:['Resistance',14,'Compare mechanisms of escape and the experiments that support them. A clinical failure alone cannot identify a mechanism.'],
     combinations:['Combinations',17,'Read the model and treatment context together. A combination response can leave the contribution of each drug unresolved.']};
   if (!Object.hasOwn(groups,kind)) kind = 'biomarkers';
@@ -505,7 +487,7 @@ function evidence(kind) {
 
 function references() {
   view.innerHTML = introduction('Source index','References',
-    'Numbers match the citations throughout this review. Source details remain available offline. Opening an original record requires an internet connection.') +
+    'Numbers match the citations throughout this review. Source details remain available offline.') +
     `<div class="filters">${search('source','Search authors, numbers, titles or methods')}
       <select aria-label="Source type" id="source-kind"><option value="">All source types</option>
       ${unique(D.sources.map(s => s.kind)).sort().map(name => option(name,name)).join('')}</select><span id="total" role="status"></span></div>

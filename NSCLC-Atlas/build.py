@@ -70,16 +70,15 @@ def validate(data):
         ('trials', 'registry', 'registries'), ('burden', 'trial', 'trials'),
         ('actions', 'trial', 'trials'), ('drugs', 'reports', 'trials'),
         ('targets', 'trial', 'trials'), ('targets', 'chapter', 'chapters'),
-        ('questions', 'chapter', 'chapters'), ('steps', 'route', 'cases'),
+        ('steps', 'route', 'cases'),
         ('contacts', 'pdb', 'models')
     ]:
         for row in data[name]:
             if set(row[col].split()) - ids[target]:
                 raise ValueError(f'Unknown {col} in {name}: {row["id"]}')
     for row in data['chapters']:
-        qs = [q for q in data['questions'] if q['chapter'] == row['id']]
-        if len(qs) < 2 or any(q['right'] == q['wrong'] or not q['why'] for q in qs):
-            raise ValueError(f'Incomplete question pair for chapter {row["id"]}')
+        if not all(row[key].strip() for key in ('lead', 'prompt', 'interpretation', 'limit', 'sources')):
+            raise ValueError(f'Incomplete evidence for chapter {row["id"]}')
     for row in data['landscape']:
         n, p = row['positive'], row['reported_percent']
         if (n == '') == (p == '') or (n != '' and not 0 <= n <= row['cohort_size']) or (p != '' and not 0 <= p <= 100):

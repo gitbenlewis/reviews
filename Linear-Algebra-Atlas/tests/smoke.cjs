@@ -19,8 +19,8 @@ async function overflow(page) {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),page.url());
 }
 async function smoke(page) {
-  await page.locator('[data-predict="1"]').press('Enter');
-  assert.match(await page.locator('#prediction').innerText(),/Distances and fitted values/);
+  assert.match(await page.locator('.intro').innerText(),/Distances and fitted values/);
+  assert.equal(await page.locator('[data-predict],#check-count').count(),0);
   await page.locator('[data-trace="3"]').press('Enter');
   assert.match(await page.locator('.trace').innerText(),/S4.*−2\.828.*2\.828/s);
   await page.locator('[data-mirror]').press('Enter');
@@ -188,16 +188,13 @@ async function navigate(page){
   await routeTo(page,'lessons/bio');
   await page.locator('#query').fill('pairing');
   await page.locator('.lesson-list a').first().press('Enter');
-  await page.locator('.check').first().waitFor();
+  await page.locator('.reading article').waitFor();
   assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H1');
-  const first=page.locator('.check input').first();
-  await first.press('Space');
-  assert.ok(await page.locator('.feedback').first().innerText());
+  assert.equal(await page.locator('[data-check],.quiz').count(),0);
+  await page.locator('.reading details summary').first().press('Enter');
+  assert.ok(await page.locator('.reading details p').first().isVisible());
   await page.reload();
-  assert.equal(await first.isChecked(),true);
-  await page.locator('[data-reset-check]').first().press('Enter');
-  assert.equal(await first.isChecked(),false);
-  assert.ok(await first.evaluate(t=>document.activeElement===t));
+  assert.match(await page.locator('h1').innerText(),/Pairing/);
   await page.goBack();
   assert.equal(await page.locator('#query').inputValue(),'pairing');
   await page.locator('[data-clear]').click();
@@ -211,20 +208,15 @@ async function navigate(page){
   assert.match(await page.locator('h1').innerText(),/outside/);
   await page.locator('main a[href="#start"]').press('Enter');
   await page.locator('#opening').waitFor();
-  console.log('PASS source link, routing, keyboard, reload, retained filters, progress, reset and invalid link');
+  console.log('PASS source link, routing, keyboard, reload, retained filters, methods and invalid link');
 }
 
 async function capstones(page){
   await routeTo(page,'wine');
-  assert.ok(await page.locator('[data-test]').isDisabled());
-  assert.equal(await page.locator('#test-result').innerText(),'');
-  await page.locator('#wine-guess').selectOption('7');
-  await page.locator('[data-validation]').press('Enter');
-  assert.match(await page.locator('#validation-result').innerText(),/rank 3/);
-  assert.ok(await page.locator('#wine-guess').isDisabled());
-  await page.locator('[data-test]').press('Enter');
   assert.match(await page.locator('#test-result').innerText(),/95\.24%/);
-  assert.ok(await page.locator('[data-test]').isDisabled());
+  await page.locator('#wine-rank').selectOption('7');
+  assert.match(await page.locator('#validation-result').innerText(),/Rank 7.*rank 3/);
+  assert.match(await page.locator('#test-result').innerText(),/95\.24%/);
   const outcomes=await page.evaluate(()=>{
     const el=document.querySelector('#wine-id');
     return Array.from(el.options,(option,i)=>{
@@ -261,7 +253,7 @@ async function auditViews(page,widths){
     await page.setViewportSize({width,height:844});
     const report=await page.evaluate(()=>{
       const errors=[];
-      const routes=['start','replay','lessons','lessons/ml','lessons/bio','labs','reference','cases','search','sources','offline','progress',
+      const routes=['start','replay','lessons','lessons/core','lessons/all','lessons/ml','lessons/bio','labs','reference','cases','search','sources','offline','progress',
         ...lessons.map(l=>`lesson/${num(l.id)}`),...D.labs.map(l=>`lab/${num(l.id)}`),
         ...D.exercises.map(e=>`exercise/${num(e.id)}`),...D.sources.map(s=>`source-${s.id}`),'wine','airway'];
       const links=new Set();
@@ -285,7 +277,7 @@ async function auditViews(page,widths){
         activeLab=0;
         reader.innerHTML=pageFor(hash);
         if(activeLab)updateLab();
-        if(hash==='wine'){showValidation();$('#test-result').innerHTML=wineTest();}
+        if(hash==='wine'&&!$('#test-result select'))errors.push('held-out examples unavailable');
         if(hash==='airway')$('#map').innerHTML=airwayScores('exploratory');
         for(const d of $$('details'))d.open=true;
         if($$('main h1').length!==1)errors.push(`${hash} heading`);
@@ -307,33 +299,6 @@ async function auditViews(page,widths){
     assert.deepEqual(report.errors,[]);
     console.log(`PASS ${report.routes} views, ${report.links} destinations and control boundaries at ${width}px`);
   }
-}
-async function answers(page){
-  const report=await page.evaluate(()=>{
-    let attempts=0;
-    const failed=[];
-    for(const l of lessons){
-      reader.innerHTML=lessonPage(l);
-      l.checks.forEach((q,i)=>{
-        const box=$$('.check')[i];
-        const fields=$$('input',box);
-        fields[(q.answer+1)%fields.length].click();
-        if(!$('.feedback',box).innerText.includes('Review your answer.'))failed.push(l.id);
-        fields[q.answer].click();
-        if(!$('.feedback',box).textContent.includes(q.why)||!$('.feedback',box).innerText.includes('Correct.'))failed.push(l.id);
-        attempts++;
-      });
-    }
-    route();
-    return {attempts,correct:countChecks().correct,failed};
-  });
-  assert.deepEqual(report.failed,[]);
-  assert.equal(report.attempts,report.correct);
-  await routeTo(page,'progress');
-  await page.locator('details summary').press('Enter');
-  await page.locator('[data-reset-all]').press('Enter');
-  assert.match(await page.locator('#check-count').innerText(),/^0\//);
-  console.log(`PASS incorrect and correct explanations on ${report.attempts} checks, progress and reset`);
 }
 async function run(){
   const cached=path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
@@ -376,7 +341,6 @@ async function run(){
       }
       await capstones(page);
       await downloads(page);
-      if(offline)await answers(page);
       await auditViews(page,offline?[1280,768]:[320,390]);
       assert.deepEqual(errors,[]);
       console.log('PASS',offline?'disk reader, no network':'local HTTP with touch');

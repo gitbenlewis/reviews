@@ -167,18 +167,15 @@ body:has(dialog[open]){overflow:hidden}
 .rail a:hover,.rail a[aria-current]{background:var(--band);border-radius:5px;color:var(--ink);font-weight:600}
 .rail .btn{margin-top:20px}.rail .print{margin:18px 0 0 8px}
 .toc,.directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3%}
-.group,.checks{margin:44px 0}
+.group{margin:44px 0}
 .toc>a,.directory>a{display:flex;gap:16px;align-items:baseline;color:var(--ink);padding:18px 10px;border-top:1px solid var(--rule);text-decoration:none;width:auto}
 .toc>a:hover,.directory>a:hover{background:var(--band)}
 .toc small{font-size:14px;display:block;line-height:1.5;color:var(--dim);margin-top:4px}
 .toc span:last-child,.directory>a span:last-child{margin-left:auto}
-.question{border-top:1px solid var(--rule);padding:26px 0}
-.options,.between,.tabs,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.case-interpretation,.case-conclusion{margin-top:18px}
+.case-conclusion h3{margin-bottom:10px}
+.between,.tabs,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .between{justify-content:space-between;padding-top:28px;border-top:1px solid var(--rule)}
-.options button{padding:14px;display:flex;gap:10px;align-items:baseline;border:1px solid var(--rule);background:white;border-radius:8px;text-align:left;font-size:15px}
-.options span{color:var(--accent);font-weight:700}
-.options button:hover,.options button[aria-pressed=true]{border-color:var(--accent);background:var(--band)}
-.feedback:not(:empty){margin-top:15px;max-width:68ch}
 .pair{background:var(--band);padding:20px;gap:25px;border-radius:12px;margin-bottom:28px}
 .pair label{flex:1;min-width:0;color:var(--accent);font-size:14px;font-weight:600}
 input,select{display:block;max-width:100%;min-width:0;font-size:16px;background:var(--white);font-weight:400;border:1px solid #98b2a5;border-radius:6px;padding:12px;color:var(--ink)}
@@ -217,8 +214,6 @@ thead th{background:#173f37;color:white}
  .toc{gap:0}
  .toc>a{gap:8px;padding-inline:0}
  .tabs{gap:5px}
- .question h3{font-size:23px}
- .question button{width:100%}
 }
 
 [hidden]{display:none!important}
@@ -276,10 +271,9 @@ thead th{background:#173f37;color:white}
 }
 @media print{
  .labfoot{display:block}
- .labresult,.labfoot,.question,.options{break-inside:avoid}
+ .labresult,.labfoot{break-inside:avoid}
  .scrolltable{overflow:visible}
  .scrolltable td,.scrolltable th{font-size:10pt;padding:5px}
- .options button{display:flex!important;break-inside:avoid}
 }
 
 .labresult .metric.undefined{font:600 17px var(--sans);letter-spacing:-.03em}
@@ -313,10 +307,9 @@ thead th{background:#173f37;color:white}
  .reading,.labfoot,.panel.split{display:block}
  .reading{margin:0}.panel{break-inside:auto}
  main h1{font-size:25pt}main h2{font-size:18pt}main h3{font-size:14pt}
- .pagehead{margin-top:10pt}.copy,.lead,.facts,.options button{font-size:11pt}
+ .pagehead{margin-top:10pt}.copy,.lead,.facts{font-size:11pt}
  .copy,.pagehead,.copy p{line-height:1.4}
  .pagehead .crumb{display:block}.crumb>span{display:none}
  .outcomes,.panel:has(.outcomes){break-inside:avoid}
  .worked,.note,.words article,figure,.flow li,.compare tr{break-inside:avoid}
- .question{padding:10pt 0}
 }

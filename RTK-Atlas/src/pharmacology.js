@@ -218,7 +218,6 @@ function renderPharmacologyLab(root,id,params,{D,cite,esc,link,opts,select,repla
       ['Peripheral signal suppression','%',100,[[0,35,60,50,15],[0,8,20,25,18]]],
       ['Functional response','arbitrary units',24,[[0,2,12,22,9],[0,1,5,10,13]]]
     ];
-    const answers=[['','Select an answer'],['a','Profile A'],['b','Profile B'],['unknown','Insufficient evidence']];
     const tracer=D.measurements.find(m=>m.id==='t-measure-osim-brain');
     const format = n => Number(n.toFixed(2));
     root.innerHTML=`<div class="pharm-selects">
@@ -236,15 +235,14 @@ function renderPharmacologyLab(root,id,params,{D,cite,esc,link,opts,select,repla
       </details>
       <div class="pharm-report">
         <p class="pharm-heading">Tissue exposure · unmeasured</p>
-        ${field('tissue','Which profile has higher target occupancy in the brain?',answers,pick(1,answers.map(a=>a[0])))}
-        <div id="pharm-answer" role="status"></div>
+        <p>The simulated profiles contain no brain measurements. Peripheral signaling and free plasma drug cannot establish local exposure or target binding in the brain. ${cite(['p31266753','p29174542'])}</p>
       </div>
       <details><summary>Compare with an actual brain imaging study</summary>
         <p>Researchers imaged carbon-11 osimertinib in ${esc(tracer.system.toLowerCase())}. ${esc(tracer.metric)} compares the areas under the two tracer curves. The mean ratio was <b>${esc(tracer.value)}</b>. ${esc(tracer.conditions)} ${cite(tracer.refs)}</p>
         <p>${esc(tracer.limitation)} This study is separate from the simulated profiles.</p>
         ${link('drugs/'+tracer.drugId,'Inspect osimertinib')}
       </details>`;
-    const hour=find('hour'), tissue=find('tissue');
+    const hour=find('hour');
     function draw() {
       const t=+hour.value, j=times.indexOf(t);
       find('samples').innerHTML=axes.map(([name,unit,top,series])=>`<figure class="pharm-figure">
@@ -255,43 +253,36 @@ function renderPharmacologyLab(root,id,params,{D,cite,esc,link,opts,select,repla
       </figure>`).join('');
       const match=totals[0][j]===totals[1][j];
       const a=format(free[0][j]), b=format(free[1][j]);
-      const conclusion=t===0?'The profiles share a baseline. Look again at 2 hours.':
+      const conclusion=t===0?'The profiles share a baseline and diverge at 2 hours.':
         match?'The totals agree. Their different free fractions change the amount of unbound drug.':
         t===8?'Free plasma concentrations agree at this time, while measured suppression and response still differ.':
         t===4?'Profile B has the higher total concentration. A larger fraction of profile A is free, so it has the higher unbound concentration.':
         'The largest measured free concentration for A occurs before its largest functional response. These observations cannot identify the cause of the delay.';
       find('comparison').innerHTML=`<strong>${t} h · Free plasma A ${a} nM · B ${b} nM</strong>${conclusion}`;
-      find('answer').innerHTML=tissue.value?`<p><strong>${tissue.value==='unknown'?'Correct.':'Insufficient evidence.'}</strong> The simulated profiles contain no brain measurements. Peripheral signaling and free plasma drug cannot establish local exposure or target binding in the brain. ${cite(['p31266753','p29174542'])}</p>`:'';
     }
-    hour.onchange=tissue.onchange=()=>{draw();save(hour.value,...(tissue.value?[tissue.value]:[]));};
+    hour.onchange=()=>{draw();save(hour.value);};
     draw();
   }
 
   function evidence() {
     const claims=[
-      ['genotype','Genotype and progression','In advanced GIST treated with imatinib, did time to tumor progression differ across observed genotype groups?','c-s0033','The comparison groups were defined by genotype. Investigators randomized the imatinib dose.'],
-      ['progression','Combination after imatinib','After progression on or intolerance to imatinib in advanced GIST, did adding bezuclastinib to sunitinib change progression-free survival?','c-peak','The random assignment compares two regimens. It cannot by itself establish an interaction between treatment and a specific mutation.'],
-      ['symptoms','Mastocytosis symptoms','In symptomatic indolent systemic mastocytosis, did adding avapritinib to supportive care change patient-reported symptoms?','c-pioneer','The patient-reported score is the primary outcome. Tryptase and KIT allele burden are separate measurements.'],
-      ['survival','Survival after chemotherapy','In lung cancer selected by positive MET staining after platinum therapy, did adding onartuzumab to erlotinib improve overall survival?','c-metlung','The trial can answer the question even if the result is negative. The comparison did not establish a survival benefit.'],
-      ['untreated','Benefit versus no imatinib','For patients with a KIT exon 11 alteration, how much longer did imatinib delay progression compared with no imatinib?',null,'The genotype analysis included imatinib recipients. None of these studies supplies an untreated comparison for this question.'],
-      ['ranking','Compare across diseases','Which treatment is most effective overall when symptom scores, time to progression and overall survival are combined across diseases?',null,'These analyses use different populations, comparators and outcomes. There is no common measure of benefit here that supports ranking the treatments.']
+      ['genotype','Genotype and progression','Time to tumor progression across genotype groups in advanced GIST treated with imatinib','c-s0033','The comparison groups were defined by genotype. Investigators randomized the imatinib dose.'],
+      ['progression','Combination after imatinib','Progression-free survival with bezuclastinib plus sunitinib versus sunitinib after imatinib in advanced GIST','c-peak','The random assignment compares two regimens. It cannot by itself establish an interaction between treatment and a specific mutation.'],
+      ['symptoms','Mastocytosis symptoms','Patient-reported symptoms with avapritinib added to supportive care for symptomatic indolent systemic mastocytosis','c-pioneer','The patient-reported score is the primary outcome. Tryptase and KIT allele burden are separate measurements.'],
+      ['survival','Survival after chemotherapy','Overall survival with onartuzumab added to erlotinib in MET-positive lung cancer after platinum therapy','c-metlung','The trial measured overall survival. The comparison did not establish a survival benefit.'],
+      ['untreated','Benefit versus no imatinib','Progression with versus without imatinib in patients with a KIT exon 11 alteration',null,'The genotype analysis included imatinib recipients. None of these studies supplies an untreated comparison.'],
+      ['ranking','Compare across diseases','Relative efficacy across diseases and unlike clinical endpoints',null,'These analyses use different populations, comparators and outcomes. There is no common measure of benefit here that supports ranking the treatments.']
     ];
     const studies=['c-s0033','c-peak','c-pioneer','c-metlung'].map(key=>D.trials.find(t=>t.id===key));
     root.innerHTML=`<div class="pharm-selects">
-        ${field('claim','Question to investigate',claims,pick(0,claims.map(c=>c[0])))}
+        ${field('claim','Comparison of interest',claims,pick(0,claims.map(c=>c[0])))}
         ${field('study','Study to inspect',studies.map(s=>[s.id,s.study.split(' · ')[0]]),pick(1,studies.map(s=>s.id)))}
       </div>
       <div id="pharm-context"></div>
-      <fieldset class="pharm-decide">
-        <legend>Can this study address the question?</legend>
-        <button class="solid" type="button" id="pharm-match">Match this study</button>
-        <button class="plain" type="button" id="pharm-insufficient">Insufficient evidence in all four</button>
-        <p class="quiet">Inspect another study with the menu above. A study can be a match even when it finds no benefit.</p>
-      </fieldset>
-      <div id="pharm-grade" role="status"></div>`;
-    const question=find('claim'), study=find('study'), grade=find('grade');
+      <div id="pharm-interpretation" role="status"></div>`;
+    const comparison=find('claim'), study=find('study');
     const selected = () => studies.find(s=>s.id===study.value);
-    const prompt = () => claims.find(c=>c[0]===question.value);
+    const focus = () => claims.find(c=>c[0]===comparison.value);
     function describe() {
       const s=selected();
       const context=[
@@ -299,7 +290,7 @@ function renderPharmacologyLab(root,id,params,{D,cite,esc,link,opts,select,repla
         ['Analysis population',s.population],['Outcome examined',s.endpoint+'. '+s.assessment],
         ['Follow-up or cutoff',s.cutoff],['Harms',s.safety]
       ];
-      find('context').innerHTML=`<p class="pharm-prompt">${esc(prompt()[2])}</p>
+      find('context').innerHTML=`<p class="pharm-prompt">${esc(focus()[2])}</p>
         <div class="pharm-report">
           <p class="pharm-heading">Phase ${esc(s.phase)} · ${esc(s.registry)}</p>
           <h3>${esc(s.study)}</h3>
@@ -307,21 +298,14 @@ function renderPharmacologyLab(root,id,params,{D,cite,esc,link,opts,select,repla
           <dl class="pharm-facts">${context.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
           <p class="quiet">Source record ${cite(s.refs)}</p>
         </div>`;
-      grade.replaceChildren();
-      grade.removeAttribute('data-correct');
-    }
-    function judge(action) {
-      const s=selected(), [,,,answer,why]=prompt();
-      const sufficient=action==='match';
-      const correct=sufficient ? answer===s.id : answer===null;
-      const outcome=correct ? sufficient?'Correct study.':'Correct. Evidence is insufficient.':
-        sufficient?'This study cannot answer that question.':'One of the studies can answer it.';
-      const match=studies.find(t=>t.id===answer);
-      const hint=match && s!==match ? 'Compare '+match.study.split(' · ')[0]+' with the inspected study. ':'';
-      const references=match?[...s.refs,...match.refs]:studies.flatMap(t=>t.refs);
-      grade.dataset.correct=String(correct);
-      grade.innerHTML=`<div class="pharm-reading">
-          <strong>${outcome}</strong><p>${esc(hint+why)} ${cite(references)}</p>
+      const [,,,id,why]=focus();
+      const match=studies.find(t=>t.id===id);
+      const outcome=!match?'None of the four studies provides this comparison':
+        s===match?'This study addresses the selected comparison':'The relevant study is '+match.study.split(' · ')[0];
+      const references=match?match.refs:studies.flatMap(t=>t.refs);
+      find('interpretation').innerHTML=`<div class="pharm-reading">
+          <strong>${esc(outcome)}</strong><p>${esc(why)} ${cite(references)}</p>
+          ${match&&s!==match?link('trials/'+match.id,'Relevant study record'):''}
         </div>
         <div class="pharm-report">
           <p class="pharm-heading">Inspected study · ${esc(s.study)}</p>
@@ -332,13 +316,8 @@ function renderPharmacologyLab(root,id,params,{D,cite,esc,link,opts,select,repla
           ${link('trials/'+s.id,'Read the analysis')}
         </div>`;
     }
-    study.onchange=question.onchange=()=>{describe();save(question.value,study.value);};
-    for(const action of ['match','insufficient']) {
-      find(action).onclick=()=>{judge(action);save(question.value,study.value,action);};
-    }
+    study.onchange=comparison.onchange=()=>{describe();save(comparison.value,study.value);};
     describe();
-    const initial=pick(2,['match','insufficient'],'');
-    if(initial) judge(initial);
   }
 
   if(id==='D1') washout();

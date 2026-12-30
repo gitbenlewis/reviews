@@ -107,8 +107,8 @@ def begin(key, tag, title, description, route=""):
     text(L, 121, title, 28.5, "Serif", INK, SPAN)
     start = para(L, 150, description, size=12.5, lead=18, color=GRAY)
     line(L, 787, R, 787)
-    text(L, 807, "Open the interactive atlas" if not route else "Explore this section in the atlas", 9.5, "Bold", TEAL)
-    link(L, 789, 171, 23, BASE + route)
+    text(L, 807, "Online atlas" if not route else "Online chapter", 9.5, "Bold", TEAL)
+    link(L, 789, 90, 23, BASE + route)
     text(R, 807, f"{c.getPageNumber():02d}", 10, "Bold", INK, align=1)
     return start + 10
 
@@ -198,8 +198,8 @@ def cover():
     for x, s, col in ((120,"FIBROBLAST",TEAL),(295,"LIGAND",RUST),(477,"TUMOR CELL",VIOLET)):
         text(x, 624, s, 10, "Bold", col, align=.5)
     c.restoreState()
-    text(L, 697, "Which steps did we actually measure?", 18, "Serif")
-    para(L, 724, "Eight investigations with public data, a method chooser and worked exercises. The illustration shows a hypothesis.", size=11.5, lead=17, color=GRAY)
+    text(L, 697, "Evidence for a fibroblast signal", 18, "Serif")
+    para(L, 724, "The proposed signaling route is a hypothesis.", size=11.5, lead=17, color=GRAY)
     line(L, 776, R, 776)
     text(L, 801, "Open contents", 11, "Bold", TEAL)
     link(L, 781, 95, 26, "contents")
@@ -208,21 +208,21 @@ def cover():
 
 
 def contents():
-    y = begin("contents", "Start here", "Follow the evidence", "Each entry links to a page in this guide. The footer opens the corresponding interactive view online. Use the numbered references to find the original evidence.")
+    y = begin("contents", "", "Contents", "")
     rows = [
-        ("A", "expression", "Detection", "Who could send or receive TGF-β2?"),
-        ("B", "receptors", "Complexes", "One receptor or two alternatives?"),
+        ("A", "expression", "Detection", "Ligand and receptor transcripts"),
+        ("B", "receptors", "Complexes", "Subunits and receptor assemblies"),
         ("C", "cellchat", "CellChat", "Build and audit a skin network"),
         ("D", "nichenet", "NicheNet", "Prioritize ligands for a tumor program"),
         ("E", "compare", "Matched cells", "Separate a route from a response"),
         ("F", "pairs", "Paired samples", "Count participants, then model the difference"),
         ("F", "multi", "MultiNicheNet", "Inspect a custom four-group analysis"),
         ("G", "space", "Spatial support", "Compare one and two spot spacings"),
-        ("H", "validation", "Validation", "Which isoform did the study test?"),
-        ("+", "methods", "Methods", "Choose the right output for a question"),
+        ("H", "validation", "Validation", "TGF-β isoforms in the SCC9 experiment"),
+        ("+", "methods", "Methods", "Methods and measurement units"),
         ("+", "glossary", "Glossary", "Look up technical terms"),
-        ("+", "practice", "Exercises", "Try the calculations independently"),
-        ("+", "answers", "Solutions", "Check the denominators and assumptions"),
+        ("+", "examples", "Worked examples", "Cells, receptor detection and network scores"),
+        ("+", "examples3", "Comparisons", "Gene backgrounds and study design"),
         ("+", "sources", "References", "Follow a result to the public source")]
     for code, target, name, hint in rows:
         text(L+3, y+13, code, 11, "Bold", RUST)
@@ -231,7 +231,7 @@ def contents():
         link(L, y-3, SPAN, 28, target)
         line(L, y+24, R, y+24)
         y += 31
-    y = note(y+12, "Reading rule", "First name the unit. A cell, a receptor assembly, a ligand, a tissue spot and a participant each answer a different question.")
+    y = note(y+12, "Units of analysis", "Counts of cells, receptor assemblies, ligands, tissue spots and participants use different denominators.")
     end(y)
 
 
@@ -239,7 +239,7 @@ def expression(d):
     s = d["expression"]["sites"]["Primary tumor"]
     f = s["groups"]["Fibroblast"]
     m = s["groups"]["Malignant"]
-    y = begin("expression", "A   /   Human head and neck tumors", "Who could send a signal?",
+    y = begin("expression", "A   /   Human head and neck tumors", "Ligand and receptor RNA in tumors",
               "Start with the observed RNA in GSE103322. Use the primary tumors, keep the original group labels and call an entry detected only if its expression is above zero.", "#case/signal")
     g = f["stats"]["TGFB2"]
     a, b, h, both = m["joint"]
@@ -262,15 +262,15 @@ def expression(d):
 
 
 def receptors(d):
-    y = begin("receptors", "B   /   Human CellChatDB", "What makes one receptor?",
+    y = begin("receptors", "B   /   Human CellChatDB", "Receptor complexes and subunits",
               "A database may link a ligand to an assembly of required subunits, to several separate receptors or to additional modifiers. Read the membership of each entry.", "#case/receptors")
-    y = grid(y, ["Ligand", "Receiver entry", "How to read this row"],
+    y = grid(y, ["Ligand", "Receiver entry", "Interpretation"],
              [["TGFB2", "TGFBR1 + TGFBR2", "Both members belong to one entry."],
               ["CXCL12", "CXCR4", "One candidate receptor."],
               ["CXCL12", "ACKR3", "Another candidate receptor."]],
              [18, 32, 50], 29)
     y = section(y, "Expand an assembly", "For an illustrative two-member complex, take the square root of the product of its group summaries. Values 4 and 9 give 6. A measured zero takes that result to zero. An unmeasured gene leaves a gap that you should report before scoring.")
-    y = grid(y, ["Toy cell", "Member X", "Member Y", "Both detected?"],
+    y = grid(y, ["Toy cell", "Member X", "Member Y", "Joint detection"],
              [["First", 8, 0, "No"], ["Second", 0, 18, "No"], ["Mean", 4, 9, "Separate summaries"]],
              [21, 20, 20, 39])
     y = section(y, "Resolve names before ranking", "A search for ACKR3 in the original expression matrix misses the CXCR7 row. That row is positive in 909 primary malignant cells. Keep the original identifier, document the conversion and flag duplicate destinations before pooling counts.")
@@ -297,7 +297,7 @@ def cellchat(d):
     y = note(y, "Compare the same direction in non-lesional skin", f"The count falls to {b['count'][i][j]} and total weight to {b['weight'][i][j]:.6f}, even as the CXCL12–CXCR4 score rises to {z['value']:.6f}. These are pooled summaries. A claim about condition differences needs sample-level inference.", True)
     end(y, (18, 19, 24, 25, 27, 28, 29))
 
-    y = begin("cellchat2", "C   /   Run audit", "What survives a refit?",
+    y = begin("cellchat2", "C   /   Run audit", "Sensitivity to model settings",
               "Use normalized, nonnegative RNA, aligned labels and the human secreted-signaling database. Reuse one overexpression screen within each tissue when changing the summary or the abundance term.", "#case/cellchat?model=tri")
     y = grid(y, ["Study and setting", "Screened", "Positive", "p < .05", "p = .05"],
              [[name, len(r[k]["tested"]), len(r[k]["positives"]), r[k]["total"], r[k]["boundary"]]
@@ -315,7 +315,7 @@ def cellchat(d):
 def nichenet(d):
     n, v = d["nichenet"], d["vignette"]
     u = n["info"]
-    y = begin("nichenet", "D   /   NicheNet   ·   head and neck tumors", "Which ligand fits the response?",
+    y = begin("nichenet", "D   /   NicheNet   ·   head and neck tumors", "Ligands associated with the response",
               "A receiver program is a set of genes of interest. Here it represents partial epithelial–mesenchymal transition (p-EMT). Ask whether a ligand’s prior target weights put those genes near the top.", "#case/nichenet")
     y = section(y, "Reconstruct the tutorial", f"Keep the authors’ {u['caf']} cancer-associated fibroblasts (CAFs) and {u['malignant']:,} malignant cells across {u['samples']} tumor labels. Require log2(mean TPM + 1) ≥ 4 in the relevant group. This means at least 15 transcripts per million on average. Retain a ligand if at least one linked receptor passes and a prior column exists.")
     y = grid(y, ["Rank", "Ligand", "AUPR", "Corrected AUPR", "AUROC"],
@@ -350,12 +350,12 @@ def nichenet(d):
               for rows, name in ((v["scores"], "Literal replay"), (n["focused"], "Distinct symbols"),
                                  (n["agnostic"], "Any sender"), (n["broad"], "All mapped features"))
               for z in [next(t for t in rows if t["ligand"] == "TGFB2")]], [36, 20, 20, 24], 25)
-    y = note(y, "Which part changed?", "Starting from distinct symbols, allowing any sender adds TGFB1 above TGFB2 without changing the TGFB2 score. Expanding the background changes the classification task itself. A larger score in a different universe needs a fresh interpretation.", True)
+    y = note(y, "Contributions to the change in rank", "Starting from distinct symbols, allowing any sender adds TGFB1 above TGFB2 without changing the TGFB2 score. Expanding the background changes the classification task itself. A larger score in a different universe needs a fresh interpretation.", True)
     end(y, (7, 9, 10, 13, 14, 15, 16))
 
 
 def compare(d):
-    y = begin("compare", "E   /   Matched head and neck cells", "Why do the methods disagree?",
+    y = begin("compare", "E   /   Matched head and neck cells", "Two models on the same cells",
               "Match the cells first. Here both tools use the same CAFs and malignant cells in the same direction. The original GEO group and the ten-tumor CAF subset remain distinct.", "#case/compare")
     n = d["nichenet"]
     u = n["info"]
@@ -379,7 +379,7 @@ def compare(d):
 
 def paired(d):
     p, ct = d["paired"], d["contrast"]
-    y = begin("pairs", "F   /   Human cutaneous squamous cell carcinoma", "Which samples can we compare?",
+    y = begin("pairs", "F   /   Human cutaneous squamous cell carcinoma", "Eligible tissue pairs",
               "In GSE144236, ten people contributed tumor and normal skin. Count cells by specimen and label before comparing fibroblasts and epithelial cells. Treat each person as one replicate.", "#case/paired")
     n, a = len(p["labels"]), p["sizes"]
     rows = []
@@ -433,7 +433,7 @@ def multi(d):
     y = begin("multi", "F   /   MultiNicheNet", "From RNA to a priority list",
               "This custom analysis uses original GEO counts for the cells labeled in the four-group tutorial. It fits each cell type with a participant term and keeps the two contrast directions separate.", "#case/paired?analysis=multi")
     a = d["assay"]
-    y = section(y, "Why return to the original matrix?", f"The supplied count totals match the SCT metadata for {a['sameSCT']:,} cells but the RNA totals for only {a['sameRNA']}. An exact join to the raw release recovers all {a['fullCheck']:,} RNA library totals and detected gene counts. The refit starts with {a['rawGenes']:,} original genes.")
+    y = section(y, "Original counts and sample identity", f"The supplied count totals match the SCT metadata for {a['sameSCT']:,} cells but the RNA totals for only {a['sameRNA']}. An exact join to the raw release recovers all {a['fullCheck']:,} RNA library totals and detected gene counts. The refit starts with {a['rawGenes']:,} original genes.")
     m = d["multi"]
     y = grid(y, ["Label", "Cells", "Libraries", "Pairs", "Rank", "Residual df"],
              [[k["label"], f"{k['cells']:,}", k["libraries"], k["pairs"], k["rank"], k["residual"]]
@@ -472,7 +472,7 @@ def multi(d):
 
 def spatial(d):
     s = d["spatial"]
-    y = begin("space", "G   /   Mouse cortex   ·   Visium", "Could the cells meet?",
+    y = begin("space", "G   /   Mouse cortex   ·   Visium", "Spatial opportunity in cortex",
               "A separate public tutorial supplies one anterior section. Use this example to reason about distance in spot spacings. It cannot establish the location of the human tumor cells.", "#case/spatial")
     points = [(col, math.sqrt(3)*row, kind, mask) for row, col, kind, _, mask in s["spots"]]
     xmin, xmax = min(p[0] for p in points), max(p[0] for p in points)
@@ -495,7 +495,7 @@ def spatial(d):
 
 
 def validation(d):
-    y = begin("validation", "H   /   Biological interpretation", "Which isoform was tested?",
+    y = begin("validation", "H   /   Biological interpretation", "The TGF-β3 response in SCC9",
               "Return to head and neck cancer. A model nominates TGFB2. The published SCC9 experiment tested TGF-β3. Distinguishing the two changes the claim.", "#case/validation")
     for i, (title, body) in enumerate([
         ("Group expression", "Some primary fibroblasts have TGFB2 RNA. Some malignant cells have transcripts for both receptor subunits. Protein abundance, activation and surface binding remain unknown."),
@@ -517,10 +517,10 @@ def methods(d):
     for k in range(0, len(items), 5):
         y = begin("methods" if not k else "methods"+str(k), "Reference   /   Method chooser",
                   "Choose a method" if not k else "Resources and spatial tools",
-                  "Start with the question, check the required inputs and identify the output’s unit. Comparative entries describe published methods. Only the named worked examples are local fits.", "#methods")
+                  "Each method links an analysis goal to the required inputs and its output. Comparative entries describe published methods. Only the named worked examples are local fits.", "#methods")
         for item in items[k:k+5]:
             text(L, y+9, item["name"], 13.5, "Bold", TEAL, 158)
-            y = para(L+170, y+9, item["q"], SPAN-170, 12.4, 16, "Serif") + 4
+            y = para(L+170, y+9, item["goal"], SPAN-170, 12.4, 16, "Serif") + 4
             for label, field in (("Input", "input"), ("Output", "output"), ("Check", "stop")):
                 text(L, y, label, 10, "Bold", GRAY)
                 y = para(L+53, y, item[field], SPAN-53, 10.4, 13.4)
@@ -542,30 +542,24 @@ def glossary(d):
         end(y)
 
 
-def practice(d, explain):
+def worked_examples(d):
     items = d["exercises"]
-    dest, other = ("answers", "practice") if explain else ("practice", "answers")
-    for k in range(0, len(items), 6):
-        block = items[k:k+6]
-        suffix = str(k) if k else ""
-        y = begin(dest+suffix, "Practice   /   " + ("Answer key" if explain else "Independent work"),
-                  ("Solutions " if explain else "Exercises ") + block[0]["id"]+"–"+block[-1]["id"],
-                  "Select an exercise number to return to the questions." if explain else
-                  "Choose one answer per question. Select an exercise number to check the solutions for this page.", "#exercises")
+    groups = ["Cells and receptor detection", "Aliases and expression summaries",
+              "Saturation and filtering", "Aggregation and gene backgrounds",
+              "Scores and sample support", "Limits of the evidence"]
+    for k, heading in enumerate(groups):
+        block = items[3*k:3*k+3]
+        section = "examples" if not k else f"examples{k}"
+        y = begin(section, "Worked examples", heading, "", "#exercises")
         for v in block:
-            text(L, y+10, v["id"], 11, "Bold", TEAL)
-            link(L, y-6, 38, 24, other+suffix)
-            if explain:
-                a = v["answer"]
-                y = para(L+43, y+10, chr(a+65)+"  ·  "+v["options"][a], SPAN-43, 11.1, 15.5, "Bold") + 5
-                y = para(L+43, y, v["why"], SPAN-43, 10.8, 15.5)
-            else:
-                y = para(L+43, y+10, v["q"], SPAN-43, 11, 14.75, "Bold") + 4
-                for i, option in enumerate(v["options"]):
-                    text(L+43, y, chr(i+65), 9.4, "Bold", VIOLET)
-                    y = para(L+62, y, option, SPAN-62, 10.5, 13.5)
+            text(L, y+12, v["id"], 11, "Bold", TEAL)
+            link(L, y-6, 38, 24, BASE+"#exercise/"+v["id"])
+            y = para(L+43, y+12, v["title"], SPAN-43, 15.5, 20, "Serif") + 6
+            y = para(L+43, y, v["context"], SPAN-43, 11.2, 16) + 7
+            y = para(L+43, y, v["result"], SPAN-43, 11.2, 16, "Bold") + 7
+            y = para(L+43, y, v["interpretation"], SPAN-43, 11.2, 16)
             line(L, y+3, R, y+3)
-            y += 13
+            y += 20
         end(y, sorted({index[key] for v in block for key in v["sources"]}))
 
 
@@ -574,7 +568,7 @@ def sources(d):
     for k in range(0, len(items), 8):
         block = items[k:k+8]
         y = begin("sources" if not k else "sources"+str(k), "Reference   /   Public evidence",
-                  f"Sources {block[0]['id']}–{block[-1]['id']}", "Select a title to open the source online. The evidence archive includes URLs, source notes, input fingerprints and package versions.", "#sources")
+                  f"Sources {block[0]['id']}–{block[-1]['id']}", "The evidence archive includes URLs, source notes, input fingerprints and package versions." if not k else "", "#sources")
         for row in block:
             c.bookmarkHorizontalAbsolute("ref"+str(row["id"]), H-y+30)
             text(L, y+10, f"[{row['id']}]", 11, "Bold", TEAL)
@@ -599,8 +593,7 @@ def draw(d):
     contents()
     for part in (expression, receptors, cellchat, nichenet, compare, paired, multi, spatial, validation, methods, glossary):
         part(d)
-    practice(d, False)
-    practice(d, True)
+    worked_examples(d)
     sources(d)
     c.save()
     print(f"Rendered {c.getPageNumber()-1} pages in {OUT.name}")

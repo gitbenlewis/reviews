@@ -34,7 +34,6 @@ const intro = (tag,title,lead,action='') => `<div class="intro"><div class="eyeb
 const idLine = row => `<span class="identifier">${h(row.id)}</span>`;
 const status = (n,all,unit='records') => `${n} of ${all} ${unit}`;
 const count = (rows,all) => `<p class="hint" role="status">${status(rows.length,all.length)}</p>`;
-const answers = new Map();
 const sources = new Map(D.sources.map((s,i)=>[s.id,{...s,n:i+1}]));
 const heading = n => D.chapters.find(c=>c.number===n);
 const protein = gene => D.isoforms.find(p=>p.gene===gene && p.name!=='KRAS4A');
@@ -196,7 +195,7 @@ function home(state) {
     <div class="hero-copy">
       <div class="eyebrow">Molecular oncology <span class="rule"></span> Interactive review</div>
       <h1>RAS signaling <br><em>in cancer</em></h1>
-      <p class="standfirst">How does a change at one amino acid shape a tumor’s response? Follow KRAS, NRAS and HRAS from the molecular switch to patient studies.</p>
+      <p class="standfirst">A single amino acid change can alter the RAS switch. Its consequences depend on the variant, the tissue and the treatment. Follow KRAS, NRAS and HRAS from the molecular switch to patient studies.</p>
       <div class="tools"><a class="primary" href="#chapters">Browse ${D.chapters.length} chapters <span aria-hidden="true">→</span></a>${go('cases','Explore six cases')}</div>
       <p class="edition">Evidence through 22 December 2026</p>
     </div>
@@ -243,12 +242,12 @@ const guide = [
   ['structures/8V3A','Inspect dual-state inhibition'],['structures/7RPZ/12','Find Asp12'],['structures/9BG6/12','Inspect a three-part complex'],
   ['drugs/t-drug-bi3406/t-drug-bi1701963','Compare SOS1 inhibitors'],['drugs/t-drug-setidegrasib/t-drug-eli002','Compare degradation and vaccination'],
   ['resistance','Examine resistance'],['combinations','Compare trial designs'],['authorizations','Check US FDA actions'],
-  ['biomarkers','Investigate biomarker selection'],['exercises','Try the worked examples']
+  ['biomarkers','Investigate biomarker selection'],['exercises','Worked examples']
 ];
 const part = n => n<=7?'Molecular foundations':n<=11?'Tumors and their context':n<=17?'Therapeutic strategies':'Translation and analysis';
 
 function chaptersPage() {
-  view.innerHTML=tabs('chapters')+intro('Reading guide','Chapters','Start at the beginning or choose a question. Each chapter includes two knowledge checks and an interactive companion.',go('chapter/1','Start reading'))+
+  view.innerHTML=tabs('chapters')+intro('Reading guide','Chapters','RAS signaling links nucleotide exchange and membrane localization to tumor biology, drug response and resistance.',go('chapter/1','Start reading'))+
     `<div class="filters">${search('chapter-search','Find a chapter')}
     ${choices('part','Section',uniq(D.chapters.map(c=>part(c.number))),'','All sections')}<button id="clear">Clear</button></div>
     <div id="contents"></div>`;
@@ -257,7 +256,7 @@ function chaptersPage() {
     $('#contents').innerHTML=`<p class="hint" role="status">${status(rows.length,D.chapters.length,'chapters')}</p>`+
       (rows.length?uniq(rows.map(c=>part(c.number))).map(key=>`<section class="chapter-group">
         <h2>${key}</h2><div>${rows.filter(c=>part(c.number)===key).map(c=>`<a href="#chapter/${c.number}">
-        <span class="ordinal">${pad(c.number)}</span><div><h3>${h(c.title)}</h3><p>${h(c.question)}</p></div><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`).join(''):empty);
+        <span class="ordinal">${pad(c.number)}</span><div><h3>${h(c.title)}</h3><p>${h(c.takeaway)}</p></div><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`).join(''):empty);
   }
   $('#chapter-search').oninput=$('#part').onchange=filter;
   $('#clear').onclick=()=>{clearFilters($('.filters'));filter();};
@@ -268,41 +267,21 @@ function readChapter(number,anchor) {
   const c=heading(Number(number))||D.chapters[0],n=c.number;
   const previous=heading(n-1),next=heading(n+1);
   view.innerHTML=`<div class="reader"><div class="chapter-head">
-    <div class="eyebrow">${link('chapters','Chapters')} / ${part(n)} / ${pad(n)} of ${D.chapters.length}</div>
-    <h1>${h(c.title)}</h1><p>${h(c.question)}</p></div>
+    <div class="eyebrow">${link('chapters','Chapters')} / ${part(n)}</div>
+    <h1>${h(c.title)}</h1><p>${h(c.takeaway)}</p></div>
     <div class="reader-body"><aside>
       <div class="kicker">In this chapter</div>
-      <nav aria-label="Chapter outline">${c.sections.map((s,i)=>link(`chapter/${n}/${i+1}`,s.title)).join('')}
-        ${link(`chapter/${n}/quiz`,'Knowledge checks')}</nav>
+      <nav aria-label="Chapter outline">${c.sections.map((s,i)=>link(`chapter/${n}/${i+1}`,s.title)).join('')}</nav>
       <div class="companion">${go(...guide[n-1])}</div>
       <label>Jump to chapter<select id="chapter-select">${D.chapters.map(ch=>option(ch.number,`${pad(ch.number)} · ${ch.title}`,n)).join('')}</select></label>
     </aside><article>
       ${c.sections.map((s,i)=>`<section id="section-${i+1}" tabindex="-1"><h2>${h(s.title)}</h2><p>${h(s.text)} ${cite(s.refs)}</p></section>`).join('')}
-      <div class="takeaway"><div class="kicker">Takeaway</div><p>${h(c.takeaway)}</p>${go(...guide[n-1])}</div>
-      <section id="section-quiz" tabindex="-1"><h2>Knowledge checks</h2>
-        ${c.quizzes.map((q,i)=>`<fieldset data-quiz="${i}"><legend>${i+1}. ${h(q.question)}</legend>
-          ${q.choices.map((label,j)=>`<button data-choice="${j}" aria-pressed="false"><span>${String.fromCharCode(65+j)}</span>${h(label)}</button>`).join('')}
-          <div class="feedback" role="status"></div></fieldset>`).join('')}</section>
-      <nav class="step" aria-label="Chapter progress">
-        ${previous?link(`chapter/${n-1}`,`← ${pad(n-1)} · ${previous.title}`):link('chapters','← All chapters')}
-        ${next?go(`chapter/${n+1}`,`${pad(n+1)} · ${next.title}`):go('exercises','Practice with data')}</nav>
+      <div class="companion" id="section-quiz" tabindex="-1">${go(...guide[n-1])}</div>
+      <nav class="step" aria-label="Chapter navigation">
+        ${previous?link(`chapter/${n-1}`,`← ${previous.title}`):link('chapters','← All chapters')}
+        ${next?go(`chapter/${n+1}`,next.title):go('exercises','Data analysis examples')}</nav>
     </article></div></div>`;
   $('#chapter-select').onchange=e=>location.hash='chapter/'+e.target.value;
-  $$('[data-quiz]').forEach((group,i)=>{
-    const q=c.quizzes[i],key=`${n}-${i}`;
-    function choose(value) {
-      const success=value===q.correct;
-      $$('[data-choice]',group).forEach((btn,j)=>{
-        btn.setAttribute('aria-pressed',value===j);
-        btn.classList.toggle('solution',q.correct===j);
-        btn.classList.toggle('incorrect',value===j&&!success);
-      });
-      $('.feedback',group).innerHTML=`<strong>${success?'Correct.':`Answer ${String.fromCharCode(65+q.correct)}. `}</strong> ${h(q.explanation)} ${cite(q.refs)}`;
-      answers.set(key,value);
-    }
-    $$('[data-choice]',group).forEach((btn,j)=>btn.onclick=()=>choose(j));
-    if(answers.has(key)) choose(answers.get(key));
-  });
   if(anchor==='quiz'||(Number(anchor)>0&&Number(anchor)<=c.sections.length))return document.getElementById('section-'+anchor);
 }
 
@@ -336,7 +315,7 @@ function relatedRecords(id) {
     }
   }
   for(const c of D.chapters) {
-    if(c.sections.concat(c.quizzes).some(s=>s.refs.includes(id))) out.push(go('chapter/'+c.number,`${pad(c.number)} · ${c.title}`));
+    if(c.sections.some(s=>s.refs.includes(id))) out.push(go('chapter/'+c.number,`${pad(c.number)} · ${c.title}`));
   }
   for(const group of uniq(D.assays.filter(a=>a.refs.includes(id)).map(r=>r.group)))out.push(go('assays/'+group,'Assay · '+group));
   for(const c of D.cohorts.filter(r=>r.refs.includes(id))) out.push(go('landscape/'+c.id,c.disease));
@@ -349,7 +328,7 @@ function source(id) {
     `<div class="narrow">${sourceInfo(s)}${relatedRecords(id)}</div>`;
 }
 function references() {
-  view.innerHTML=tabs('sources')+intro('Evidence and scope','Source index','A narrative review of selected studies available through 22 December 2026. External records require internet access. Use the stable ID to cross-reference the guide and data tables.',go('downloads','Download citations'))+
+  view.innerHTML=tabs('sources')+intro('Evidence and scope','Source index','A narrative review of selected studies available through 22 December 2026. Use the stable ID to cross-reference the guide and data tables.',go('downloads','Download citations'))+
   `<div class="filters">${search('source-search','Find a source or ID')}${choices('source-kind','Evidence type',uniq(D.sources.map(r=>r.kind)).sort(),'','All types')}
     ${choices('source-year','Year',uniq(D.sources.map(r=>r.year)).sort().reverse(),'','All years')}<button id="clear">Clear</button></div>
     <div id="source-count" class="hint" role="status"></div><div id="references" class="narrow"></div><button id="more">Show more sources</button>`;
@@ -482,7 +461,7 @@ const studies={'johnson-2017':'Johnson · wild-type RAS (2017)','hunter-2015':'H
 const conditions={alone:'RAS alone','raf-rbd':'With RAF domain',p120gap:'With p120GAP','raf-rbd-crd':'With RAF RBD + CRD',nf1:'With NF1'};
 function assays(id,initial) {
   let group=Object.hasOwn(studies,id)?id:'johnson-2017';
-  view.innerHTML=tabs('genes')+intro('Matched biochemical measurements','How quickly does RAS hydrolyze GTP?','Compare proteins within one experiment. Different studies used different constructs, assay conditions and units. A fitted hydrolysis rate cannot predict a tumor’s signaling output.',read(4))+
+  view.innerHTML=tabs('genes')+intro('Matched biochemical measurements','Rates of GTP hydrolysis','Compare proteins within one experiment. Different studies used different constructs, assay conditions and units. A fitted hydrolysis rate cannot predict a tumor’s signaling output.',read(4))+
     `<div class="tools assay-controls">${choices('assay-group','Study',Object.entries(studies),group)}
       <div class="tools" id="conditions" role="group" aria-label="Assay condition"></div></div>
     <section id="genes" class="paper assay"><div id="assay-label"></div><div id="rates"></div><div class="axis"></div>
@@ -597,7 +576,7 @@ function pathways(id) {
     article:r=>`<div class="kicker">${r.gene} · ${h(r.allele)}</div><h2>${h(r.branch)}</h2>
       ${fields(r,[['context','System'],['intervention','Intervention']])}
       ${flow(r.nodes)}
-      ${fields(r,[['observation','What was measured'],['interpretation','What it suggests']])}
+      ${fields(r,[['observation','Measurement'],['interpretation','Interpretation']])}
       ${caution(r.limitation)}<div class="metadata">${uniq(r.refs.map(id=>sources.get(id).kind)).join(' · ')}</div>${cite(r.refs)}
       ${drilldowns(r)}<div class="tools">${D.pathways.filter(o=>o!==r&&o.gene===r.gene&&o.allele===r.allele&&(o.branch===r.branch||o.context===r.context))
         .map(o=>go('pathways/'+o.id,'Compare · '+(o.context===r.context?o.intervention:o.context))).join('')}
@@ -656,7 +635,7 @@ function cases(id) {
 
 const pilot=['lung','colorectal','leukemia','head-neck'];
 function evidence(active) {
-  view.innerHTML=tabs('evidence')+intro('Four original observations','Who enters the denominator?','Compare three response estimates with one diagnostic survey. These historical observations come from studies published through 2022.',go('trials','Browse all studies'))+
+  view.innerHTML=tabs('evidence')+intro('Four original observations','Response rates and diagnostic yield','Compare three response estimates with one diagnostic survey. These historical observations come from studies published through 2022.',go('trials','Browse all studies'))+
     `<div class="tools filter-chips" role="group" aria-label="Filter evidence by gene">${buttonGroup('filter',[['all','All'],['KRAS','KRAS'],['NRAS','NRAS'],['HRAS','HRAS']],'all')}</div>
     <p id="count" role="status" class="hint"></p>
     <table class="pilot"><thead><tr><th>Cancer</th><th>Study population</th><th>Observation</th><th>Interpretation</th></tr></thead>
@@ -668,7 +647,7 @@ function evidence(active) {
         <td>${h(t.endpoint)}<strong>${pct(t.positive,t.total)}</strong>${number(t.positive)} of ${number(t.total)}<small>${h(t.uncertainty)}</small></td>
         <td>${h(t.limitation)}<small>${h(t.cutoff)}</small>${go('trials/'+t.id,'Full analysis')}</td></tr>`;
     }).join('')}</tbody></table>
-    <details><summary>Can the KRAS cohorts establish which cancer responds better?</summary>
+    <details><summary>Limits of comparing the KRAS cohorts</summary>
     <p>CodeBreaK 100 followed separate single-arm cohorts. Prior treatment, eligibility and follow-up differed. Each estimate belongs to its own population.</p>
     <p>A separate model study found stronger recovery of ERK phosphorylation in colorectal cancer lines. The authors implicated signaling through the epidermal growth factor receptor. A cell experiment cannot establish why individual participants responded. ${cite(['p34096690','p34919824','p32430388'])}</p>
     ${go('pathways/b-path-egfr','Inspect EGFR feedback')}</details>`;
@@ -1200,13 +1179,13 @@ function comutations(id,requested) {
 function exercises(id) {
   const ex=byId(D.exercises,id),rows=D.examples[ex.file],columns=Object.keys(rows[0]);
   const pack=D.downloads.find(f=>f.name==='RAS-examples.zip');
-  view.innerHTML=tabs('exercises')+intro('Computational biology','Work through the data','These small, synthetic datasets illustrate analytical choices. View the input, work through a method and check the interpretation.',read(22))+
-    `<div class="tools exercise-select">${choices('exercise','Exercise',D.exercises.map((r,i)=>[r.id,pad(i+1)+' · '+r.name]),ex.id)}
+  view.innerHTML=tabs('exercises')+intro('Computational biology','Worked analyses','Small synthetic datasets illustrate how the choice of denominator, model and unit of analysis affects a result.',read(22))+
+    `<div class="tools exercise-select">${choices('exercise','Analysis',D.exercises.map((r,i)=>[r.id,pad(i+1)+' · '+r.name]),ex.id)}
       ${pack?`<a class="primary" href="${pack.uri}" download="${pack.name}">Code and inputs ↓</a>`:go('downloads','Download examples')}</div>
     <div class="split exercise" data-record="${ex.id}"><section>
       <div class="kicker">Synthetic example</div><h2>${h(ex.question)}</h2><p>${h(ex.example)}</p>
       <h3>Method</h3><p>${h(ex.method)}</p><div id="calculator"></div>
-      <details><summary>Reveal the worked answer</summary><p>${h(ex.answer)}</p>${caution(ex.limitation)}</details>
+      <h3>Interpretation</h3><p>${h(ex.answer)}</p>${caution(ex.limitation)}
       <details><summary>Compare the code and results</summary><example-code exercise="${h(ex.id)}"></example-code></details>
       ${cite(ex.refs)}
     </section><aside><div class="kicker">Input · ${rows.length} rows</div><h3>${h(ex.file.split('/').pop())}</h3>

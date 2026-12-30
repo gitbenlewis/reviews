@@ -56,7 +56,7 @@ class Delivery(unittest.TestCase):
                     self.assertEqual(set(exported), set(source))
                     for key, value in source.items():
                         cell = exported[key]
-                        if key in ("visual", "choices"):
+                        if key == "visual":
                             self.assertEqual(json.loads(cell), value)
                         elif isinstance(value, list):
                             self.assertEqual(cell.split(), value)
@@ -84,7 +84,10 @@ class Delivery(unittest.TestCase):
         flat = re.sub(r"\s+", " ", " ".join(text))
         for l in self.source["lessons"]:
             self.assertIn(l["title"], flat)
-            self.assertIn(l["ask"], flat)
+            self.assertIn(l["limit"], flat)
+        for e in self.source["exercises"]:
+            self.assertIn(e["result"], flat)
+            self.assertIn(e["reason"], flat)
         self.assertEqual(seen, {r["url"] for r in self.source["sources"]})
         self.assertEqual(len(self.pdf.outline), len(self.pdf.pages))
 

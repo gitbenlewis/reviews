@@ -401,7 +401,6 @@
     {
       "number": 12,
       "title": "Tumor microenvironment and antitumor immunity",
-      "question": "Whose response changes when a farnesyltransferase inhibitor reaches a tumor?",
       "takeaway": "Tumor cells, neighboring stromal cells and immune cells can all respond. The effect on tumor control depends on which cell population changes and how that change affects the others.",
       "sections": [
         {
@@ -414,7 +413,7 @@
         },
         {
           "title": "Signals from the marrow niche",
-          "text": "Stromal cells provide local signals to surrounding cells. A conference report described lower secretion of the chemokine CXCL12 when investigators exposed mouse bone marrow stromal cultures to tipifarnib. This observation raised a clinical question. Could a baseline CXCL12 measurement identify people likely to respond? The mature peripheral T-cell lymphoma study did not support using the proposed CXCL12 marker for response selection. A change in secreted protein, a baseline gene variant and clinical benefit are different measurements. A study connecting them would need to show how each relates to the next in the same patients.",
+          "text": "Stromal cells provide local signals to surrounding cells. A conference report described lower secretion of the chemokine CXCL12 when investigators exposed mouse bone marrow stromal cultures to tipifarnib. This observation motivated interest in baseline CXCL12 as a potential response marker. The mature peripheral T-cell lymphoma study did not support using the proposed CXCL12 marker for response selection. A change in secreted protein, a baseline gene variant and clinical benefit are different measurements. A study connecting them would need to show how each relates to the next in the same patients.",
           "refs": [
             "c-stroma",
             "c-ptcl"
@@ -436,33 +435,19 @@
           ]
         },
         {
-          "title": "What would support a checkpoint strategy?",
+          "title": "Evidence for checkpoint combinations",
           "text": "In head and neck tumor models, adding an antibody against PD-1 to tipifarnib and alpelisib prolonged progression-free survival in mice. In a separate bladder cancer case, investigators profiled a patient-derived tumor growing in mice and found immune-related changes after tipifarnib. The patient later responded to a PD-L1 inhibitor. The first study tested a simultaneous combination in animals. The second described a treatment sequence in one person. Neither estimates how much adding checkpoint blockade would help a group of patients.",
           "refs": [
             "c-immune",
             "c-bladder"
           ]
         }
-      ],
-      "quiz": {
-        "question": "Which observation gives the strongest evidence that CD8 T cells contributed to tipifarnib activity in a particular mouse tumor model?",
-        "choices": [
-          "More CD8 T cells appeared inside treated tumors.",
-          "Removing CD8 T cells weakened tumor control during treatment.",
-          "Treated tumors had higher PD-L1 expression."
-        ],
-        "correct": 1,
-        "explanation": "Removing the proposed mediator tested whether it contributed to the response. Cell counts and marker changes alone can accompany a response for other reasons.",
-        "refs": [
-          "c-immune"
-        ]
-      }
+      ]
     },
     {
       "number": 14,
       "title": "Resistance and compensatory signaling",
-      "question": "When tumor growth resumes, which step has escaped inhibition?",
-      "takeaway": "Trace the drug’s effect from enzyme to substrate, then through signaling to cell fate. The first step where sensitive and resistant samples diverge gives a testable explanation for escape.",
+      "takeaway": "Sensitive and resistant cells can diverge at the enzyme, the modified substrate or a downstream response. The earliest difference can suggest a mechanism of escape.",
       "sections": [
         {
           "title": "An alternative lipid can preserve membrane binding",
@@ -474,7 +459,7 @@
           ]
         },
         {
-          "title": "Did the target itself change?",
+          "title": "Alteration of the drug target",
           "text": "One escape route changes the enzyme’s susceptibility to an inhibitor. In a lonafarnib resistance screen, substitutions clustered around the binding site. Investigators also found variants at implicated positions in samples from patients receiving lonafarnib and imatinib. Some substitutions at tyrosine 361 were present before treatment. To call a variant acquired, compare tumor samples before treatment and at progression, with enough baseline sensitivity to detect a rare clone. A functional test must also show that the variant changes inhibitor sensitivity while retaining the enzyme activity needed by the cell.",
           "refs": [
             "c-target",
@@ -498,7 +483,7 @@
           ]
         },
         {
-          "title": "Follow a response through time",
+          "title": "Early and late responses",
           "text": "Consider a tumor in which an early sample shows reduced processing of a marker protein, followed by recovery of phosphorylated ERK during treatment. First check drug exposure and processing of the relevant tumor substrate at both times. If suppression persists, compare receptor signaling and downstream activity in the same cellular compartment. If inhibition also persists downstream, ask whether the surviving cells evade apoptosis. At progression, compare paired genomic data and test any candidate mechanism independently. One late biopsy cannot determine when the change arose.",
           "refs": [
             "c-thyroid",
@@ -507,26 +492,12 @@
             "b-lymphoid"
           ]
         }
-      ],
-      "quiz": {
-        "question": "Tipifarnib leaves HDJ-2 unprocessed in a resistant leukemia cell line, but caspases remain inactive. Which conclusion is justified?",
-        "choices": [
-          "All farnesylated proteins have lost membrane binding.",
-          "The cells have acquired a mutation in farnesyltransferase.",
-          "A substrate still reports drug activity, but the death response has become uncoupled."
-        ],
-        "correct": 2,
-        "explanation": "The HDJ-2 shift establishes a processing change for that protein. K562/RR cells retained this change despite a weak apoptotic response and no detected mutation in either enzyme subunit gene.",
-        "refs": [
-          "c-escape"
-        ]
-      }
+      ]
     },
     {
       "number": 15,
       "title": "Biomarkers and patient selection",
-      "question": "Does a marker report drug action, indicate prognosis or predict extra benefit from treatment?",
-      "takeaway": "Define when and where the marker is measured, which outcome it should predict and which comparison would support that claim.",
+      "takeaway": "A marker measured before treatment can inform selection. A change after dosing may instead describe the drug’s effect on a substrate.",
       "sections": [
         {
           "title": "Three questions for the same assay",
@@ -554,7 +525,7 @@
           ]
         },
         {
-          "title": "What happened in prospective selection?",
+          "title": "Prospective biomarker selection",
           "text": "In a study of tipifarnib plus etoposide, a ratio above 5.2 was associated with remission in a 40-patient biomarker subset. Both randomized regimens contained both drugs. A separate prospective single-agent study required a marrow ratio of at least 5. Of 62 people who consented, 21 met the ratio criterion and 18 were evaluable. Two achieved complete remission. The trial missed its prespecified continuation rule. Differences in assay thresholds, treatment and patient mix limit comparison. Neither design established an interaction between the marker and treatment benefit.",
           "refs": [
             "c-etoposide",
@@ -564,33 +535,19 @@
           ]
         },
         {
-          "title": "Read the direction of a percentage",
+          "title": "RHOA mutation frequency by response group",
           "text": "Among patients with angioimmunoblastic T-cell lymphoma who had sequencing data, RHOA mutations appeared in nine of 15 responders and four of 11 nonresponders. The first fraction answers how often responders had the mutation. To ask how often patients with the mutation responded, rearrange the same counts. Nine of the 13 mutation carriers responded in that subset. Neither fraction estimates benefit relative to a control. The limited tissue sample, correlated mutations and exploratory subgroup analysis all matter before proposing an enrollment test.",
           "refs": [
             "c-ptcl",
             "c-prognosis"
           ]
         }
-      ],
-      "quiz": {
-        "question": "A pretreatment marker is associated with longer survival in a single-arm tipifarnib trial. What would best test whether it predicts benefit from tipifarnib?",
-        "choices": [
-          "Compare tipifarnib with a randomized control in both marker groups and test the interaction.",
-          "Compare survival between marker groups only among patients given tipifarnib.",
-          "Repeat the marker assay after dosing to confirm a biochemical effect."
-        ],
-        "correct": 0,
-        "explanation": "The treatment-by-marker interaction tests whether the treatment contrast differs by marker status. Within-arm survival differences may reflect prognosis, and a post-dose assay can document drug action.",
-        "refs": [
-          "c-prognosis"
-        ]
-      }
+      ]
     },
     {
       "number": 16,
       "title": "Clinical development and historical failures",
-      "question": "How can an inhibitor produce measurable responses yet fail a survival trial?",
-      "takeaway": "Begin with the population, comparator and primary endpoint. Keep the response denominator and assessor attached to each percentage, and distinguish regulatory indications from investigational findings.",
+      "takeaway": "Differences in eligibility, comparator and endpoint help explain why response rates from development studies can be hard to reconcile. The assessor and analysis population also matter.",
       "sections": [
         {
           "title": "An informative negative result in older adults",
@@ -633,38 +590,22 @@
             "c-label"
           ]
         }
-      ],
-      "quiz": {
-        "question": "Which number answers the primary response question in AIM-HN?",
-        "choices": [
-          "11/20, the investigator-assessed result in the earlier selected cohort.",
-          "10/50, the independently reviewed result among treated patients with high HRAS variant frequency.",
-          "15/50, the investigator-assessed result in the same AIM-HN group."
-        ],
-        "correct": 1,
-        "explanation": "AIM-HN specified independent review in the high-frequency treated population. The other two values are genuine observations from a different study or reviewer.",
-        "refs": [
-          "c-ho",
-          "c-aim",
-          "c-aim-registry"
-        ]
-      }
+      ]
     },
     {
       "number": 17,
       "title": "Combination therapies",
-      "question": "Which escape route is the partner drug meant to close, and how would we know whether adding the inhibitor helped?",
       "takeaway": "A convincing combination has a mechanism, a comparison against the component drugs, evidence of target engagement and an acceptable safety profile at the exposure actually achieved.",
       "sections": [
         {
-          "title": "Start with a mechanism that can be challenged",
+          "title": "Apoptosis in cell models of combination therapy",
           "text": "Lonafarnib increased apoptosis from docetaxel in ovarian cancer cells and from tamoxifen in breast cancer cells. Investigators then changed the lipid-accepting tail of RHEB so it could use a different lipid. This engineered RHEB preserved a downstream signal and removed the extra apoptotic effect. The rescue supports a contribution from RHEB in those models. It also illustrates a practical distinction. A mechanistic rescue can identify a pathway required for a combination effect, while a clinical comparison must determine whether that effect improves patient outcomes.",
           "refs": [
             "b-rheb"
           ]
         },
         {
-          "title": "Close a feedback loop after PI3Kα inhibition",
+          "title": "Feedback after PI3Kα inhibition",
           "text": "In selected head and neck cancer models, alpelisib initially suppressed downstream growth signaling, then mTOR signaling recovered. Adding tipifarnib blunted this recovery. Depleting HRAS and RHEB reproduced key signaling changes. In KURRENT-HN, four of 14 patients with PIK3CA alterations at one dose level had confirmed responses. That fraction describes a subgroup of a 45-patient dose-escalation study. Grade 3 or worse events attributed to tipifarnib and alpelisib occurred in 21 and 26 of the 45, respectively. A patient can appear in both counts.",
           "refs": [
             "c-pi3k",
@@ -693,7 +634,7 @@
           ]
         },
         {
-          "title": "Design a comparison that can answer the question",
+          "title": "Controls for resistance reversal",
           "text": "For a combination proposed to reverse resistance, define resistance to the partner before enrollment. Keep partner exposure comparable between groups and document dose reductions, discontinuations and the patients who never reach a first scan. Compare the partner plus the inhibitor against an appropriate partner-based control using a prespecified endpoint. The pancreatic trial illustrates the value of this design. Adding tipifarnib to gemcitabine did not improve survival and increased severe neutropenia. Responses in a single-arm combination study could have arisen from the partner alone.",
           "refs": [
             "c-pancreas",
@@ -701,26 +642,12 @@
             "c-kurrent"
           ]
         }
-      ],
-      "quiz": {
-        "question": "Why can the responses reported with darlifarnib and cabozantinib in FIT-001 support further study yet leave the added effect uncertain?",
-        "choices": [
-          "A post-baseline scan makes the comparison equivalent to randomization.",
-          "The overall safety set can serve as an untreated response comparator.",
-          "The dose cohorts included both agents and lacked a comparable cabozantinib-only arm."
-        ],
-        "correct": 2,
-        "explanation": "Activity in a selected dose cohort cannot separate the effects of the two drugs. Eligibility and follow-up also differ between the highlighted response cohorts and the overall safety population.",
-        "refs": [
-          "c-renal"
-        ]
-      }
+      ]
     },
     {
       "number": 18,
-      "title": "Computational biology and translational research",
-      "question": "How can dependency screens, RNA profiles and protein measurements distinguish mechanism from a correlated signal?",
-      "takeaway": "Use the patient or independent model as the biological replicate. Link a specific substrate change to an early signaling event, a later cell phenotype and a separately evaluated clinical endpoint.",
+      "title": "Translational analyses of substrate dependence",
+      "takeaway": "Substrate modification, early signaling, cell phenotype and clinical outcomes represent successive levels of evidence. Biological replication comes from independent models or patients.",
       "sections": [
         {
           "title": "A hypothetical dependency and drug-response study",
@@ -733,7 +660,7 @@
           ]
         },
         {
-          "title": "Separate baseline expression from treatment response",
+          "title": "Baseline expression and treatment response",
           "text": "A pretreatment RNA signature can be tested as a selection tool. A profile obtained after growth arrest may simply describe the cells that remain. In T-cell leukemia and lymphoma lines, RNA sequencing after 72 hours of tipifarnib showed reductions in cell-cycle, metabolic and ribosomal programs. To study prediction, keep post-treatment measurements out of the baseline model. Split samples by donor before selecting genes or tuning a cutoff. Balance lineage, tumor content and processing batch, then freeze the assay for independent testing. The RASGRP1/APTX studies show why a new clinical setting deserves a new evaluation.",
           "refs": [
             "c-rna",
@@ -743,7 +670,7 @@
           ]
         },
         {
-          "title": "Measure the lipid and the phosphosite separately",
+          "title": "Lipid and phosphosite measurements",
           "text": "Chemical proteomics with distinct farnesyl and geranylgeranyl probes can reveal substrate switching. Fractionation measures redistribution. Phosphoproteomics measures changes at many phosphorylation sites, which may follow the localization change. Compare each phosphopeptide with its parent protein, because falling protein abundance alone can lower phosphopeptide intensity. Record missing values and sample timing. An early fall and later recovery of ERK or S6 phosphorylation could disappear in a single late measurement. Protein arrays in HRAS-mutant models provide a focused example of feedback, while a global phosphoproteomic study would test additional sites.",
           "refs": [
             "b-probes",
@@ -753,7 +680,7 @@
           ]
         },
         {
-          "title": "Keep the patient as the unit of inference",
+          "title": "The patient as the unit of inference",
           "text": "In a bladder cancer case, single-cell RNA sequencing separated residual human tumor cells from supporting cells in mouse xenografts after tipifarnib. Increased PD-L1 expression in surviving tumor cells suggested a checkpoint hypothesis. A follow-up study across patients could sum counts within each donor, cell type and time point. This is called pseudobulk analysis. Compare paired samples within donors and analyze changes in cell proportions separately. Thousands of cells from one patient improve resolution within that specimen. They cannot establish how consistently other patients would respond.",
           "refs": [
             "c-bladder",
@@ -761,7 +688,7 @@
           ]
         },
         {
-          "title": "Build a study that could disprove the model",
+          "title": "Evidence for recovery of mTOR signaling",
           "text": "Suppose the hypothesis is that tipifarnib prevents recovery of mTOR signaling after alpelisib. Compare each drug alone with the combination and an appropriate control in independent models. Link exposure, HRAS and RHEB localization, early and late pathway activity and eventual cell fate using stable sample identifiers. Include a rescue test. If mTOR output recovers despite sustained substrate displacement, investigate an alternative input. For a clinical extension, specify the assay and endpoint before examining outcomes, account for missing biopsies and test benefit against a comparator. Keep that analysis separate from discovery.",
           "refs": [
             "c-pi3k",
@@ -770,21 +697,7 @@
             "c-kurrent"
           ]
         }
-      ],
-      "quiz": {
-        "question": "A study profiles 5,000 cells from one patient before and after treatment. What would most strengthen a claim that the same change occurs across patients?",
-        "choices": [
-          "Obtain paired samples from additional independent patients and compare changes within each cell type by donor.",
-          "Treat the 5,000 cells as independent patient replicates.",
-          "Divide each specimen into more technical batches and count the batches as patients."
-        ],
-        "correct": 0,
-        "explanation": "Cells from one patient share biology and sample handling. Donor-level replication supports population inference, while paired measurements separate treatment-associated changes from baseline variation.",
-        "refs": [
-          "c-singlecell",
-          "c-bladder"
-        ]
-      }
+      ]
     }
   ],
   "trials": [

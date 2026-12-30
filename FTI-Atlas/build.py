@@ -103,20 +103,12 @@ def read_data(root):
     if [c["number"] for c in data["chapters"]] != list(range(1, 19)):
         raise ValueError("Expected one chapter for each number from 1 through 18")
     for chapter in data["chapters"]:
-        fields(chapter, "number title question takeaway sections quiz", nested=("number", "sections", "quiz"))
+        fields(chapter, "number title takeaway sections", nested=("number", "sections"))
         if type(chapter["number"]) is not int or not chapter["sections"]:
             raise ValueError(f"Check number or sections for {chapter['title']}")
         for section in chapter["sections"]:
             fields(section, "title text refs", nested=("refs",))
             check_refs(section)
-        quiz = chapter["quiz"]
-        fields(quiz, "question choices correct explanation refs", nested=("choices", "correct", "refs"))
-        check_refs(quiz)
-        choices, answer = quiz["choices"], quiz["correct"]
-        text_list(choices, "choices")
-        if (len(set(choices)) != len(choices) or len(choices) < 2
-                or type(answer) is not int or not 0 <= answer < len(choices)):
-            raise ValueError(f"Invalid quiz choices or answer in chapter {chapter['number']}")
     if unused := sources.keys() - cited:
         raise ValueError(f"Uncited sources {sorted(unused)}")
 

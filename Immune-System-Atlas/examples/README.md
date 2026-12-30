@@ -1,4 +1,4 @@
-# Six immune system exercises
+# Six simulated immune system analyses
 
 **Exercises 1–6 use simulated inputs and outputs.** The examples use invented people, visits, cell counts and outcomes. They are separate from the human studies in the atlas. Repeated letters in different files refer to different fictional people.
 
@@ -14,7 +14,7 @@
    Rscript --vanilla immune_lab.R 2
    ```
 
-3. Check the full output against the answer key. On macOS or Linux, each command below should print nothing when the values and labels match.
+3. Check the full output against the expected output. On macOS or Linux, each command below should print nothing when the values and labels match.
 
    ```sh
    python3 -B immune_lab.py | diff -u expected.tsv -
@@ -25,7 +25,7 @@
 
 ## Read the answers
 
-[exercises.json](exercises.json) contains each question, method, answer, limitation, lab number and input filename. [expected.tsv](expected.tsv) contains the numerical answers as tab-separated text. The scripts round to at most four decimal places at output.
+[exercises.json](exercises.json) contains each description, method, result, limitation, lab number and input filename. [expected.tsv](expected.tsv) contains the numerical answers as tab-separated text. The scripts round to at most four decimal places at output.
 
 | Output field | Meaning |
 | --- | --- |
@@ -48,7 +48,7 @@ In [counts.csv](inputs/counts.csv), `sample` identifies a whole-blood specimen. 
 
 The second specimen has twice as many lymphocytes per microliter as the first. Its B cell percentage can therefore halve while its B cell count stays the same. The third specimen shows why equal percentages need not mean equal counts.
 
-## 2. A typical recovered cell or a typical donor?
+## 2. Pooled cells and donor averages
 
 In [tissue.csv](inputs/tissue.csv), `tissue`, `donor` and `sample` identify the site, fictional contributor and specimen. For a measured sample, `total` counts recovered immune cells. `b_cells` and `t_cells` count two of the cell classes. Other classes can account for the balance.
 
@@ -77,10 +77,10 @@ Children have 40/400 B cells among recovered PBMCs, and younger adults have 60/6
 
 In [vaccine.csv](inputs/vaccine.csv), each `participant` received a fictional vaccine. `baseline_au` and `day28_au` measure serum binding antibodies in AU. `day1_rna_log2` is the base-2 logarithm of a blood RNA signal divided by its own day 0 signal. A zero means an unchanged signal. A blank means the result is missing.
 
-| Question | Included people | Answer |
+| Measurement | Included people | Result |
 | --- | --- | --- |
-| Can we subtract baseline from day 28? | A, B, C, F | Changes of +30, +20, +15 and −10 AU average **+13.75 AU**. |
-| Do we also have day 1 RNA? | A, B, F | **3 of 4** pairs. B has a measured zero. C lacks the RNA result. |
+| Day 28 minus baseline | A, B, C, F | Changes of +30, +20, +15 and −10 AU average **+13.75 AU**. |
+| Paired observations with day 1 RNA | A, B, F | **3 of 4** pairs. B has a measured zero. C lacks the RNA result. |
 
 D lacks a day 28 result. E lacks baseline antibody. Comparing the two visit averages without pairing would use different people. A relationship with an antibody change alone cannot show how many infections a vaccine prevented.
 
@@ -102,7 +102,7 @@ The assumed addition happens instantly. Real recall responses take time. This mo
 
 [risk.csv](inputs/risk.csv) describes a separate fictional trial. Within each `arm`, `events` counts people who had at least one symptomatic infection. `people` counts everyone followed for the full period in `months`. Each person counts at most once. No participant is lost to follow-up.
 
-| Quantity | Calculation | Answer |
+| Quantity | Calculation | Result |
 | --- | --- | ---: |
 | Six-month control risk | 40 / 1,000 | 4% |
 | Six-month vaccine risk | 10 / 1,000 | 1% |

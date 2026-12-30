@@ -80,7 +80,7 @@ function mechanism(mode='base',route='hras/mechanism'){
    <div class="switch">${chip(route+'/base','Usual processing',!blocked)}${chip(route+'/block','Block FTase',blocked)}</div>
    <svg viewBox="0 0 520 309" role="img" aria-label="${blocked?'HRAS membrane association falls. KRAS and NRAS can retain an alternative lipid.':'Farnesyl groups support membrane association of all three RAS isoforms.'}">
     <g text-anchor="middle" font-family="Arial,sans-serif"><text x="260" y="19" font-size="15" fill="#254441">Cell membrane</text>${membrane}${protein(123,'HRAS',false)}${protein(379,'KRAS / NRAS',true)}</g>
-   </svg><p class="small">Schematic · selected processing steps in cell models ${cite('whyte ras')}</p>
+   </svg><p class="small">Selected processing steps in cell models ${cite('whyte ras')}</p>
   </div><div aria-live="polite"><div class="tag">Farnesyltransferase (FTase)</div>
    <h2>${blocked?'Two paths after inhibition':'A lipid helps anchor RAS'}</h2>
    <p>${blocked?'In the cited cell systems, HRAS lost efficient lipid attachment. KRAS and NRAS could use geranylgeranyltransferase I to attach another lipid. This is a possible bypass.':'FTase attaches a farnesyl group at the protein’s tail. It is an early step toward membrane localization. Additional processing and targeting signals also matter.'} ${cite('whyte ras')}</p>
@@ -100,7 +100,7 @@ function hras(id='emc',mode){
     `<div class="tabs">${chip('hras/emc','Two tumors',focus==='reports')}${chip('hras/mechanism','Mechanism',focus==='mechanism')}${chip('hras/evidence','Evidence timeline',focus==='evidence')}</div>`+
     body[focus]()+
     `<div class="actions">${anchor('studies/tip/fit','Tipifarnib and darlifarnib','btn')}${anchor('labs/X10','Read the selected table','ghost')}</div>
-    <section class="block">${section('Dedicated course','Eight questions about *HRAS*')}${contents(D.chapters.filter(c=>c.id.startsWith('H')))}</section>
+    <section class="block">${section('Molecular evidence','*HRAS* in salivary tumors')}${contents(D.chapters.filter(c=>c.id.startsWith('H')))}</section>
     <p class="small">Optional background online &nbsp; <a href="https://gitbenlewis.github.io/reviews/Ras-atlas/" target="_blank" rel="noopener">RAS atlas ↗</a> &nbsp; · &nbsp; <a href="https://gitbenlewis.github.io/reviews/FTI-Atlas/" target="_blank" rel="noopener">Farnesyltransferase inhibitors ↗</a></p>`;
 }
 
@@ -118,7 +118,7 @@ function reportGraphic(r){
      [count('pr'),'Partial response',`${count('sd')} stable and ${count('pd')} progressive among the other evaluable participants`]])}
     <p>Different analyses used overlapping sets. ${count('tq')} of ${count('tip')} treated people had p.Q61R, ${count('vafset')} were evaluable for the variant fraction analysis and ${count('adjust')} needed a dose change because of toxicity. ${cite('hanna')}</p>
     ${anchor('labs/X09','Reconcile the response groups')}</section>`;
-  if(r.id==='fit')return `<section class="panel"><div class="tag">Darlifarnib · Monotherapy · 15 Aug 2025</div><h2>Which cases appear in Table 4?</h2>
+  if(r.id==='fit')return `<section class="panel"><div class="tag">Darlifarnib · Monotherapy · 15 Aug 2025</div><h2>Selection of cases in Table 4</h2>
     ${flow([[count('fith'),'HRAS-mutant tumors treated',`Across tumor sites, within ${count('fit')} treated participants`],
       [count('fithe'),'Response evaluable','Within HRAS-mutant tumors'],
       [count('fitb'),'Selected for clinical benefit','A condition based on outcome'],

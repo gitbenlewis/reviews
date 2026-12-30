@@ -31,28 +31,25 @@ function home() {
   return `<section class="hero"><div>
     ${tag('A field guide to human immunology')}
     <h1>The immune <br>system</h1>
-    <p>Follow the cells that meet each breath, remember an infection and help a wound heal. Explore how innate and adaptive immunity work together.</p>
-    <div class="flow">${link('case/1','Start with the airway','btn primary')}${go('course','Browse 48 chapters','btn')}</div>
+    <p>Innate defenses respond as a virus reaches the airway. Antibodies and memory cells change what happens when it returns.</p>
+    <div class="flow">${link('case/1','A first encounter','btn primary')}${go('course','Browse 48 chapters','btn')}</div>
   </div>
   <figure class="cover"><img src="${D.cover}" width="560" height="560" alt="Illustration of a branching blue-green dendritic cell meeting a round amber T cell."><figcaption><span>01</span> A dendritic cell meets a T cell</figcaption></figure></section>
   <section class="band">
-   ${tag('Guided introduction   /   about 15 min')}${sectionHead('Three encounters, one airway','cases','All 12 cases')}
+   ${tag('Fictional cases')}${sectionHead('Three encounters, one airway','cases','All 12 cases')}
    <div class="introGrid"><div>
-    <p>Keep the airway in view. Change what arrives and what the immune system remembers.</p>
+    <p>The same airway encounters a virus twice and then a different trigger, pollen. Each response depends on which defenses are already present.</p>
     ${D.cases.slice(0,3).map(c=>`<button class="line" type="button" data-preview="${c.id}" aria-pressed="${c.id===1}"><b>${pad(c.id)}</b><span>${esc(c.title)}</span><i>→</i></button>`).join('')}
     <div id="previewLink">${link('case/1','Open the first encounter')}</div>
-   </div><figure class="diagram" id="airPreview">${airwayScene(1)}<figcaption>${esc(D.cases[0].prompt)}</figcaption></figure></div>
+   </div><figure class="diagram" id="airPreview">${airwayScene(1)}<figcaption>${esc(D.cases[0].setup)}</figcaption></figure></div>
   </section>
   <section class="band">${tag('Cell portraits')}${sectionHead('Follow a cell','labs/cells','Compare cells')}
   <div class="portraits">${['dendritic','neutrophil','nk','bcell','tcell'].map(key=>`<a href="#cell/${key}">${pic(key,D.cells.find(c=>c.icon===key).name)}</a>`).join('')}</div></section>
-  <section class="band">${tag('Eight parts   /   48 illustrated chapters')}${sectionHead('Explore the course','course','Full contents')}<div class="partLinks">${D.parts.map(p=>`<a href="#chapter/${(p.id-1)*6+1}" class="line"><b>${pad(p.id)}</b><span>${esc(p.name)}</span><i>↗</i></a>`).join('')}</div></section>
-  <section class="callout">${icon('assay')}<div>${tag('Data and methods')}<h2>What can a blood sample tell us?</h2><p>Compare tissues, interpret an age study and work through the difference between a vaccine response and protection.</p><div class="flow">${link('labs/tissue','Explore the data','btn primary')}${link('library','Guide and downloads')}</div></div></section>`;
+  <section class="band">${tag('Eight parts   /   48 illustrated chapters')}${sectionHead('Immunity across tissues and time','course','Full contents')}<div class="partLinks">${D.parts.map(p=>`<a href="#chapter/${(p.id-1)*6+1}" class="line"><b>${pad(p.id)}</b><span>${esc(p.name)}</span><i>↗</i></a>`).join('')}</div></section>
+  <section class="callout">${icon('assay')}<div>${tag('Data and methods')}<h2>Cells in blood and tissue</h2><p>Compare tissues, interpret an age study and work through the difference between a vaccine response and protection.</p><div class="flow">${link('labs/tissue','Explore the data','btn primary')}${link('library','Guide and downloads')}</div></div></section>`;
 }
 function chFigure(f){
   return `<figure class="triptych"><h3>${esc(f.title)}</h3><div class="steps">${f.steps.map((s,i)=>`<div>${icon(s.icon)}<b>${esc(s.label)}</b><p>${esc(s.detail)}</p></div>`).join('')}</div><figcaption>${esc(f.caption)}</figcaption></figure>`;
-}
-function quiz(q,i) {
-  return `<fieldset class="quiz" data-quiz="${i}"><legend>${esc(q.prompt)}</legend>${q.choices.map((x,j)=>`<button type="button" data-answer="${j}" aria-pressed="false"><b>${'ABC'[j]}</b>${esc(x)}</button>`).join('')}<div class="feedback" role="status"></div></fieldset>`;
 }
 function pager(prev,next){
   return `<div class="pager">${prev?go(prev[0],'← '+prev[1]):'<span></span>'}${next?link(next[0],next[1]):''}</div>`;
@@ -61,12 +58,11 @@ function chapterView(c){
   const p=partOf(c.id),cs=D.cases.filter(a=>a.chapters.includes(c.id)), more=D.labs.filter(l=>l.chapters.includes(c.id)&&l.id!==c.lab);
   const vocab=D.terms.filter(t=>t.chapter===c.id);
   const ch=(n)=>chapter(n)?['chapter/'+n,chapter(n).title]:['course','Contents'];
-  return `${head('Part '+pad(p.id)+'   /   Chapter '+pad(c.id)+' of 48',c.title,c.question,back('course',p.name))}
+  return `${head(p.name,c.title,'',back('course','Chapter index'))}
    <div class="reading"><article class="chapter"><p class="lead">${esc(c.lead)}</p>
      ${c.sections.map((s,i)=>`<h2>${esc(s.title)}</h2><p>${esc(s.text)} ${refs(s.refs)}</p>${i===0?chFigure(c.figure):''}`).join('')}
-     ${details('Look closer · '+c.zoom.title,`<p>${esc(c.zoom.text)} ${refs(c.zoom.refs)}</p>`)}
-     ${summary('What to remember',c.takeaway)}
-     ${sectionHead('Check your understanding')}${c.quiz.map(quiz).join('')}
+     ${details(c.zoom.title,`<p>${esc(c.zoom.text)} ${refs(c.zoom.refs)}</p>`)}
+     <p>${esc(c.summary)}</p>
     </article>
     <aside class="rail">
     ${tag('In the lab')}${link('labs/'+lab(c.lab).slug,lab(c.lab).title,'sideLink')}
@@ -89,18 +85,18 @@ function followCell(c){
 }
 const labArt=['airway','memory','neutrophil','complement','mhc','node','antibody','injury','pollen','lymph','blood','vaccine'];
 function indexPage(cases) {
-  return (cases?head('Twelve fictional stories','Cases','Make a prediction, see what happened and decide what the evidence leaves open. Begin with the first three encounters and try the paper cut as a fourth challenge.'):
-    head('Twelve interactive investigations','Labs','Trace a route, compare two cells or explore a human study. Each lab lets you change a condition and check your interpretation.'))+
-    `<div class="indexGrid">${(cases?D.cases:D.labs).map((x,i)=>`<a class="tile" href="#${cases?'case/'+x.id:'labs/'+x.slug}">${icon(cases?x.icon:labArt[i])}<div>${tag((cases?'Case ':x.id>=10?'Data lab ':'Lab ')+pad(x.id))}<h2>${esc(x.title)}</h2><p>${esc(cases?x.prompt:x.question)}</p></div><i>↗</i></a>`).join('')}</div>`;
+  return (cases?head('Twelve fictional stories','Cases','These fictional cases connect immune mechanisms to observations in tissues, laboratory tests and clinical studies.'):
+    head('Twelve interactive investigations','Labs','Interactive diagrams and data tables compare immune cells, antibody structures and published human studies.'))+
+    `<div class="indexGrid">${(cases?D.cases:D.labs).map((x,i)=>`<a class="tile" href="#${cases?'case/'+x.id:'labs/'+x.slug}">${icon(cases?x.icon:labArt[i])}<div>${tag((cases?'Case ':x.id>=10?'Data lab ':'Lab ')+pad(x.id))}<h2>${esc(x.title)}</h2><p>${esc(cases?x.setup:x.description)}</p></div><i>↗</i></a>`).join('')}</div>`;
 }
 function encounterTrack(n){
   const story=D.encounters.find(e=>e.id===n);
   const labels=Object.fromEntries(story.stages.map((v,i)=>[String(i+1),v[0]]));
   const k=Number(pick('stage',labels)), row=story.stages[k-1];
   const sites={marrow:'Bone marrow and tissues',airway:'Airway lining',lymph:'Lymphatic vessel',node:'Lymph node',blood:'Blood and airway',tissue:'Local tissue'};
-  const next=n===3?'Apply it to a paper cut':'Next encounter';
+  const next=D.cases[n].title;
   return `<section id="response" tabindex="-1" class="trackStory">
-   ${tag('Follow the response   /   '+k+' of '+story.stages.length)}
+   ${tag('Timeline')}
    <h2>${esc(story.title)}</h2>
    ${choices('stage','Choose a moment',labels)}
    <div class="trackBlock"><figure>${plate(row.slice(5),'',false)}<figcaption>${esc(sites[row[4]])} · ${esc(row[1])}</figcaption></figure>
@@ -110,18 +106,15 @@ function encounterTrack(n){
   </section>`;
 }
 function caseView(c){
-  const picked=params.get('pick'), done=['0','1'].includes(picked), n=c.id, short=n<5, result=Number(picked)===c.answer;
-  return `${head('Case '+pad(n)+'   /   Fictional'+(short?'   /   Guided introduction '+n+' of 4':''),c.title,c.setup,back('cases','All cases'))}
+  const n=c.id;
+  return `${head('Fictional case',c.title,c.setup,back('cases','All cases'))}
   <div class="caseGrid"><figure class="diagram">${n<=3?airwayScene(n):icon(c.icon,'largeArt')}
   <figcaption>${esc(n<=3?['A first encounter at the airway lining','A new exposure after memory forms','An example of IgE-mediated sensitization'][n-1]:'Illustration · '+c.title)}</figcaption></figure>
-  <div>${tag('Predict')}<fieldset class="quiz"><legend>${esc(c.prompt)}</legend>
-    ${c.choices.map((choice,i)=>`<button type="button" data-key="pick" data-val="${i}" aria-pressed="${picked===String(i)}"><b>${'AB'[i]}</b>${esc(choice)}</button>`).join('')}</fieldset>
-    ${done?`<div id="caseResult">${tag(result?'Supported by this story':'Reconsider · '+('AB'[c.answer])+' fits the evidence')}<p>${esc(c.observe)}</p><p>${esc(c.reason)} ${refs(c.refs)}</p>
-    ${summary('What remains uncertain',c.limit)}<p class="prompt">${esc(c.transfer)}</p>
-    ${n<4?'<button type="button" class="btn primary" data-track>Follow the response ↓</button>':n===4?link('course','Continue to the full course','btn primary'):''}
-    <button class="textBtn" data-reset>Try again</button></div>`:`<p class="hint">Choose a prediction to reveal the evidence and explanation.</p>`}
+  <div id="caseResult"><p>${esc(c.observe)}</p><p>${esc(c.reason)} ${refs(c.refs)}</p>
+    ${summary('Limits of interpretation',c.limit)}
+    ${n<=3?'<button type="button" class="btn primary" data-track>Follow the response ↓</button>':''}
   </div></div>
-  ${n<=3&&done?encounterTrack(n):''}
+  ${n<=3?encounterTrack(n):''}
   <section class="band">${tag('Explore the mechanisms')}<div class="flow">${lLink(c.lab)}${c.chapters.map(cLink).join('')}</div></section>
   ${pager(n>1?['case/'+(n-1),D.cases[n-2].title]:null,n<12?['case/'+(n+1),D.cases[n].title]:['cases','All cases'])}`;
 }
@@ -140,47 +133,46 @@ const filterBox=(what)=>`<label class="filter"><span>Filter ${esc(what)}</span><
 function library() {
   return head('Reading room','Library','Use the printable field guide, inspect the original studies or compare calculations in Python, R, Rust and Python + Rust.')+
     `<div class="downloads">
-     <section>${tag('01  /  Reference')}<h2>Illustrated guide</h2><p>Chapter maps, case notes, lab explanations, reference sheets and answer keys.</p><a class="download" href="output/pdf/Immune-System-reference-guide.pdf" download>PDF guide ↓</a></section>
+     <section>${tag('01  /  Reference')}<h2>Illustrated guide</h2><p>Chapter maps, case discussions, study tables and molecular diagrams.</p><a class="download" href="output/pdf/Immune-System-reference-guide.pdf" download>PDF guide ↓</a></section>
      <section>${tag('02  /  Tables')}<h2>Evidence archive</h2><p>Study tables, cell and mechanism summaries, references, definitions and provenance.</p>${download('Immune-System-evidence.zip','Download CSV archive')}</section>
-     <section>${tag('03  /  Code')}<h2>Worked exercises</h2><p>Six simulations with expected results, plus a separate check of public Human Cell Atlas counts.</p>${download('Immune-System-examples.zip','Download code and inputs')}</section>
+     <section>${tag('03  /  Code')}<h2>Worked analyses</h2><p>Six simulations with expected results, plus a separate check of public Human Cell Atlas counts.</p>${download('Immune-System-examples.zip','Download code and inputs')}</section>
     </div><p class="hint">The HTML contains the reader, labs and both ZIP archives. For offline reading, keep the PDF in its accompanying output/pdf folder or save a separate copy.</p>
     <nav class="flow books" aria-label="Reference">${link('glossary','Glossary','chip')}${link('sources','Source index','chip')}${link('about','Methods and limits','chip')}</nav>
     <section class="band">${tag('Reference sheets')}<h2>Two ways to recruit help</h2>${D.reference.map(r=>details(r.title,table(r.headers,r.rows,r.subtitle)+summary('Key idea',r.takeaway)+refs(r.refs)+lLink(r.lab))).join('')}</section>
-    <section class="band">${tag('Evidence')}<h2>Who was measured?</h2><p>Read the study population, specimen and outcome before interpreting a plot. Each study opens with its own denominators.</p>
+    <section class="band">${tag('Evidence')}<h2>Study populations and measurements</h2><p>Read the study population, specimen and outcome before interpreting a plot. Each study opens with its own denominators.</p>
     ${D.studies.map(s=>`<a href="#study/${s.id}" class="line">${icon(labArt[s.lab-1])}<span>${esc(s.title)}</span><i>↗</i></a>`).join('')}</section>
-    <section class="band">${tag('Evidence   /   Human Cell Atlas')}<h2>Do the specimen counts agree?</h2>
+    <section class="band">${tag('Evidence   /   Human Cell Atlas')}<h2>Specimen counts across snapshots</h2>
     <p>Compare the archived public totals against a second snapshot. The README explains how to query the live service.</p>
     ${details('Check the public counts',`<example-code exercise="hca">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>`)}</section>
-    <section class="band">${tag('Practice   /   Simulated data')}<h2>Six worked exercises</h2>
-    <p>Extract the exercise archive and open its folder. To run just the first exercise, use <code>python3 immune_lab.py 1</code> or <code>Rscript immune_lab.R 1</code>. Omit the number to run all six.</p>
-    ${D.exercises.map(x=>details(pad(x.id)+'  ·  '+x.title,`<h3>${esc(x.question)}</h3><p>${esc(x.method)}</p>${download(x.input,'Simulated input CSV')}${details('Worked answer',`<p>${esc(x.answer)}</p><p>${esc(x.limit)}</p><example-code exercise="${x.id}">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>`)}${lLink(x.lab)}`)).join('')}</section>`;
+    <section class="band">${tag('Simulated data')}<h2>Six worked analyses</h2>
+    <p>Extract the examples archive and open its folder. To run just the first analysis, use <code>python3 immune_lab.py 1</code> or <code>Rscript immune_lab.R 1</code>. Omit the number to run all six.</p>
+    ${D.exercises.map(x=>details(pad(x.id)+'  ·  '+x.title,`<p>${esc(x.description)}</p><p>${esc(x.method)}</p><p>${esc(x.result)}</p><p>${esc(x.limit)}</p>${download(x.input,'Simulated input CSV')}<example-code exercise="${x.id}">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>${lLink(x.lab)}`)).join('')}</section>`;
 }
 function references(glossary){
   const what=glossary?'terms':'sources';
-  return head('Reference',glossary?'Glossary':'Source index',glossary?'Jump from a definition to a chapter that uses it.':'Filter by title, author or reference number to find the original work. External links need a connection.',back('library','Library'))+filterBox(what)+
+  return head('Reference',glossary?'Glossary':'Source index',glossary?'Jump from a definition to a chapter that uses it.':'Filter by title, author or reference number to find the original work.',back('library','Library'))+filterBox(what)+
     `<div id="records" class="records">${glossary?D.terms.map(t=>`<article><h3>${esc(t.term)}</h3><p>${esc(t.definition)}</p>${link('chapter/'+t.chapter,'Chapter '+pad(t.chapter))}</article>`).join(''):D.sources.map(sourceItem).join('')}</div>`;
 }
 function about() {
   return head('Scope and methods','About this atlas','An illustrated introduction to the human immune system, with optional molecular detail and ways to examine evidence.',back('library','Library'))+
-  `<article class="chapter narrow"><h2>How to read the evidence</h2>
+  `<article class="chapter narrow"><h2>Sources and scope</h2>
   <p>This selective educational review includes literature available through 28 December 2026. It combines textbook principles and specialist reviews with primary human studies, experimental models and selected structural records. It is not a systematic review. Generalizations are qualified when evidence comes from a particular tissue, organism or study design.</p>
-  <p>Numbered references beside a passage open the relevant source and its location. In a case, references support the mechanism. The people and outcomes are invented. Cell diagrams are schematic and sizes do not indicate relative abundance. The cover is an AI-generated illustration.</p>
-  <h2>Counts, units and dates</h2><p>Published observations have their own tables. Practice data are simulated. Counts of captured cells, specimens, visits and people answer different questions. A blank measurement is never assigned zero. The examples use stated eligibility and keep repeated samples together when summarizing donors.</p>
+  <p>In a case, references support the mechanism. The people and outcomes are invented. Cell diagrams are schematic and sizes do not indicate relative abundance. The cover is an AI-generated illustration.</p>
+  <h2>Counts, units and dates</h2><p>Published observations have their own tables. The worked examples use simulated data. Counts of captured cells, specimens, visits and people answer different questions. A blank measurement is never assigned zero. The examples use stated eligibility and keep repeated samples together when summarizing donors.</p>
   <h2>How the models work</h2><p>Interactive diagrams explain a selected path through an immune response. They omit many feedback loops. The structure viewer projects observed protein backbone coordinates in angstroms, rounded to two decimals. Missing segments stay open. Colored shapes elsewhere are qualitative. No illustration estimates a personal risk or provides a clinical recommendation.</p>
-  <h2>Reading offline</h2><p>The chapter, lab, source and case content is stored in this page. Search stays on this device. Use the address of a lab to return to the same settings. The original articles need an internet connection. The PDF is a companion file.</p>
+  <h2>Reading offline</h2><p>The chapter, lab, source and case content is stored in this page. Search stays on this device. Use the address of a lab to return to the same settings. The PDF is a companion file.</p>
   <div class="flow">${link('sources','Inspect references')}${link('library','Get the tables')}</div></article>`;
 }
-let params=new URLSearchParams(),page='',slug='',activeQuiz=[];
+let params=new URLSearchParams(),page='',slug='';
 function render(keep=false) {
   const [route,query]=location.hash.slice(1).split('?');
   [page,slug]=route.split('/'); params=new URLSearchParams(query);
   const item=D.cases.find(x=>x.id===+slug), c=chapter(slug), liveLab=D.labs.find(x=>x.slug===slug),
         cell=D.cells.find(x=>x.icon===slug),study=D.studies.find(x=>x.id===slug);
   let html, tab=page;
-  activeQuiz=[];
   if(!page||page==='home') html=home();
-  else if(page==='course') html=head('The complete course','Chapters','Begin with the airway or choose a question. Every chapter includes a diagram, a closer molecular view and two checks.')+courseList();
-  else if(page==='chapter'&&c) {tab='course';activeQuiz=c.quiz;html=chapterView(c);}
+  else if(page==='course') html=head('Illustrated review','Chapters','The review follows innate and adaptive immunity from tissue barriers to the clinical effects of altered immune responses.')+courseList();
+  else if(page==='chapter'&&c) {tab='course';html=chapterView(c);}
   else if(page==='cell'&&cell) {tab='labs';html=followCell(cell);}
   else if(page==='cases') html=indexPage(true);
   else if(page==='case'&&item) {tab='cases';html=caseView(item);}
@@ -211,20 +203,20 @@ function revise(key,value,trigger) {
     control.focus({preventScroll:true});
     if(top!==undefined)window.scrollBy(0,control.getBoundingClientRect().top-top);
   }else view.focus({preventScroll:true});
-  if(!key) view.querySelector('#labBody,.quiz')?.scrollIntoView({block:'nearest'});
-  $('#live').textContent=key==='pick'?$('#caseResult').innerText.slice(0,230):key?'Comparison updated. '+(control?.textContent||''):'The starting conditions are restored.';
+  if(!key) view.querySelector('#labBody')?.scrollIntoView({block:'nearest'});
+  $('#live').textContent=key?'Comparison updated. '+(control?.textContent||''):'The starting conditions are restored.';
 }
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‐–—-]/g,' ');
 const matches=(s,q)=>q.trim().split(/\s+/).every(w=>normalize(s).includes(normalize(w)));
 function search(q){
   const entries=[
-    ...D.chapters.map(c=>['Chapter '+pad(c.id),c.title,'chapter/'+c.id,[c.question,c.lead,...c.sections.map(s=>s.text),c.zoom.text].join(' ')]),
+    ...D.chapters.map(c=>['Chapter '+pad(c.id),c.title,'chapter/'+c.id,[c.summary,c.lead,...c.sections.map(s=>s.text),c.zoom.text].join(' ')]),
     ...D.terms.map(t=>['Term · Ch. '+pad(t.chapter),t.term,'chapter/'+t.chapter,t.definition]),
-    ...D.labs.map(l=>['Lab',l.title,'labs/'+l.slug,l.question+' '+l.lesson]),
-    ...D.cases.map(c=>['Case',c.title,'case/'+c.id,c.setup]),
+    ...D.labs.map(l=>['Lab',l.title,'labs/'+l.slug,l.description+' '+l.interpretation]),
+    ...D.cases.map(c=>['Case',c.title,'case/'+c.id,[c.setup,c.observe,c.reason].join(' ')]),
     ...D.cells.map(c=>['Cell',c.name,'cell/'+c.icon,c.family]),
     ...D.studies.map(s=>['Human data',s.title,'study/'+s.id,s.summary]),
-    ['Library','PDF, tables and exercises','library','guide downloads print data R Python Rust PyO3 Python + Rust'],
+    ['Library','PDF, tables and analyses','library','guide downloads print data R Python Rust PyO3 Python + Rust'],
     ['Reference','Glossary','glossary','definitions'],['Reference','Source index','sources','citations sources papers']
   ];
   const hits=q.trim()?entries.filter(e=>matches(e.join(' '),q)).sort((a,b)=>Number(matches(b[1],q))-Number(matches(a[1],q))):entries.filter(e=>['chapter/1','chapter/9','chapter/15','labs/cells','labs/structure','labs/tissue','library'].includes(e[2]));
@@ -268,20 +260,15 @@ document.addEventListener('click',e=>{
   if(el.tagName==='A'&&modal.open)modal.close();
   if(d.dialog)openSearch();
   if(d.close!==undefined)modal.close();
-  if(d.source)openModal('Reading the evidence',sourceItem(sourceFor(d.source)));
+  if(d.source)openModal('Source '+sourceFor(d.source).number,sourceItem(sourceFor(d.source)));
   if(d.key)revise(d.key,d.val,el);
   if(d.reset!==undefined)revise('',null,el);
   if(d.copy!==undefined)copyAddress(el);
   if(d.preview){
     for(const b of document.querySelectorAll('[data-preview]'))b.setAttribute('aria-pressed',b===el);
     const i=Number(d.preview);
-    $('#airPreview').innerHTML=airwayScene(i)+`<figcaption>${esc(i===3?'Can two people with pollen-specific IgE experience the same walk differently?':D.cases[i-1].prompt)}</figcaption>`;
+    $('#airPreview').innerHTML=airwayScene(i)+`<figcaption>${esc(D.cases[i-1].setup)}</figcaption>`;
     $('#previewLink').innerHTML=link('case/'+i,'Open this encounter');
-  }
-  if(d.answer!==undefined){
-    const box=el.closest('[data-quiz]'), q=activeQuiz[+box.dataset.quiz], right=Number(d.answer)===q.answer;
-    box.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',b===el);b.classList.toggle('correct',i===q.answer);});
-    box.querySelector('.feedback').innerHTML=`<b>${right?'Correct.':'Look at choice '+('ABC'[q.answer])+'.'}</b> ${esc(q.explain)}`;
   }
 });
 window.addEventListener('hashchange',()=>{if(modal.open)modal.close();render();});

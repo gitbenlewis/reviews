@@ -126,8 +126,9 @@ class Delivery(unittest.TestCase):
         for group in ("lessons", "cases", "studies", "labs"):
             for row in self.data[group]:
                 self.assertIn(row["title"].replace("–", "-"), whole, row["id"])
-        for row in self.data["questions"] + self.data["steps"]:
-            self.assertIn(row["question"].replace("–", "-"), whole, row["id"])
+        self.assertNotIn("Check your understanding", whole)
+        for row in self.data["steps"]:
+            self.assertIn(row["heading"].replace("–", "-"), whole, row["id"])
 
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ function render(reset=false) {
     });
     const focus=rememberKey?document.getElementById(rememberKey):[...root.querySelectorAll("button")].find(b=>
        focusKey?b.dataset.set===focusKey&&b.dataset.value===focusValue:selector?b.dataset.pair===selector:
-       active?.dataset?.action?active.dataset.action===b.dataset.action:active?.dataset?.answer!=null&&b.dataset.answer===active.dataset.answer);
+       active?.dataset?.action&&active.dataset.action===b.dataset.action);
     focus?.focus({preventScroll:true});
     window.scrollTo(0,previousScroll);
   }else{
@@ -89,9 +89,9 @@ async function copyValue(text) {
 }
 const searchIndex=[
  ...cases.map(c=>["case/"+c.slug,c.label+" · "+c.title,c.desc+" "+c.study,"Investigation"]),
- ...D.lessons.map(l=>["lesson/"+l.id,l.id+" · "+l.title,l.body+" "+l.task,"Lesson"]),
- ...D.exercises.map(e=>["exercise/"+e.id,e.id+" · "+e.q,e.why,"Exercise"]),
- ...methods.map((m,i)=>["methods?goal="+(["network","response","multi","network","network","resource","multi","space","space","space"][i]),m.name,m.q+" "+m.input,"Method"]),
+ ...D.lessons.map(l=>["lesson/"+l.id,l.title,l.id+" "+l.body+" "+l.note,"Topic"]),
+ ...D.exercises.map(e=>["exercise/"+e.id,e.title,e.id+" "+e.context+" "+e.result+" "+e.interpretation,"Worked example"]),
+ ...methods.map((m,i)=>["methods?goal="+(["network","response","multi","network","network","resource","multi","space","space","space"][i]),m.name,m.goal+" "+m.input,"Method"]),
  ...glossary.map(([k,v])=>["glossary",k,v,"Glossary"]),
  ...D.sources.map(s=>["source/"+s.key,s.author+" · "+s.title,s.note,"Source"]),
  ...D.nichenet.agnostic.map(r=>["case/nichenet?scope=agnostic&gene="+encodeURIComponent(r.ligand),r.ligand,"NicheNet ligand","Gene"])
@@ -133,7 +133,6 @@ document.addEventListener("click",e=>{
   if(!button)return;
   const d=button.dataset;
   if(d.set){fieldChange(d.set,d.value);return}
-  if(d.answer!=null){activeAnswers.set(part,+d.answer);render();return}
   if(d.pair){
     const [i,j]=d.pair.split(",").map(Number), groups=D.chat.runs.LS.groups;
     update({from:groups[i],to:groups[j]});return;
@@ -144,7 +143,6 @@ document.addEventListener("click",e=>{
   }
   const field=k=>document.getElementById("f-"+k).value;
   switch(d.action){
-    case "reset-answer":activeAnswers.delete(part);render();break;
     case "search":openSearch();break;
     case "close":searchbox.close();break;
     case "offline":saveFile(new Blob([snapshot],{type:"text/html;charset=utf-8"}),"Communication-Atlas.html");break;

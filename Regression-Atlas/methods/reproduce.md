@@ -37,4 +37,4 @@ python3 -B analysis/aml.py
 
 7. The fictional LUMEN-301 case runs offline. The [four-language walkthrough](aml.md) covers Rust 1.101.0, a Python standard-library bridge, and independent Python and R fits. Rust needs no third-party crates for this case. The default Python analysis also estimates the participant-level mixed model and saves scores and checked survival curves. To refresh the four projected tables in a full repository checkout, run `python3 -B analysis/aml.py --source ../clinical_trial_data/data/adam` from the atlas root. The source is read only. The frozen projections in the download are sufficient for reproduction.
 
-Analysis scripts overwrite only their generated data files and caches in the reproduction directory. The evidence archive contains the source records used by the reader, including lesson references. The smaller exercise archive is independent of these refits.
+Analysis scripts overwrite only their generated data files and caches in the reproduction directory. The evidence archive contains the source records used by the reader, including references for each topic. The smaller exercise archive is independent of these refits.

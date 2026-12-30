@@ -8,10 +8,10 @@ const shortcuts=[
   ['methylation/compare','Compare K562 CpGs','Two WGBS files · coverage and strand'],
   ['structure','Genome structure','Hi-C, Micro-C, multiway contacts and imaging'],
   ['structure/matrix','Hi-C contact lab','Raw counts, balancing, viewpoints and loops'],
-  ['choose','Choose an assay','Start with a biological question'],
+  ['choose','Choose an assay','Select a measurement goal'],
   ['assays/compare','Compare methods','Compare two different measurements'],
-  ['lessons','Lessons','Browse the full course'],
-  ['practice','Guided cases','Practice decisions'],
+  ['lessons','Topics','Chromatin biology and measurement'],
+  ['practice','Case studies','Public data and interpretation'],
   ['labs','Calculations','Worked results from public data'],
   ['glossary','Glossary','Terms and definitions'],
   ['files','File guide','Start with a file format'],
@@ -24,10 +24,10 @@ const searchItems=[
   ...Object.entries(D.sites.labels).map(([k,v])=>[labelRoute(k),v.replaceAll('*',''),'Histone label · '+k]),
   ...D.histones.extensions.map(v=>['histones/labels',v.name,'Related chemistry and structural changes',v.note]),
   ...primers.map(p=>['histones/'+p.name,p.name,p.meaning+' · '+p.protein,p.note]),
-  ...D.lessons.map(v=>['lesson/'+v.id,v.title,v.id+' · '+v.question,v.read+' '+v.decide]),
+  ...D.lessons.map(v=>['lesson/'+v.id,v.title,v.lead,v.id+' '+v.read+' '+v.decide]),
   ...assays.map(v=>[methodRoute(v.id),v.name,v.group+' · '+v.alias,v.measure]),
-  ...D.cases.map(c=>['cases/'+c.slug,c.title,c.id+' · Guided case',c.opening]),
-  ...D.exercises.map(x=>['lab/'+x.id,x.title,x.id+' · '+x.question,x.method+' Python R Rust PyO3 Cargo Python + Rust']),
+  ...D.cases.map(c=>['cases/'+c.slug,c.title,'Case study',c.id+' '+c.opening]),
+  ...D.exercises.map(x=>['lab/'+x.id,x.title,x.lead,x.id+' '+x.method+' Python R Rust PyO3 Cargo Python + Rust']),
   ...D.formats.map(x=>['files/'+x.id,x.name,'File guide · '+x.unit]),
   ...D.guide.terms.map(x=>['lesson/'+x.lesson,x.name,x.definition]),
   ...region.genes.map(g=>['locus/'+g.name,g.name,'GRCh38 · '+g.id,g.gene]),
@@ -47,7 +47,7 @@ function search() {
 }
 
 function missing() {
-  return heading('Page unavailable','This view could not be found','Try searching by method, lesson number or file name.')+cta('home','Return to the atlas');
+  return heading('Page unavailable','This view could not be found','Search for a method, topic or file name.')+cta('home','Return to the atlas');
 }
 const finder=$('#finder');
 function openSearch() {
@@ -96,7 +96,7 @@ function render() {
     case 'lab':view=labPage(a);if(a==='X18') bind=bindProjection;active='practice';break;
     case 'cases': {
       const stage=Number(b||1);
-      view=casePage(a,stage);bind=()=>bindCase(a,stage);active='practice';break;
+      view=casePage(a,stage);active='practice';break;
     }
     case 'assays':
       if (!a||['compare','structure'].includes(a)) {view=assayPage(a,b);bind=()=>bindAssay(a);}
@@ -166,7 +166,7 @@ for (const dialog of $$('dialog')) dialog.addEventListener('click',e=>{
   }
 });
 $('#lookup').oninput=search;
-// Include lesson and case answers in print without expanding long reference tables.
+// Include supporting details in print without expanding long reference tables.
 window.addEventListener('beforeprint',()=>{
   for (const panel of $$('.reading details:not([open])')) {
     panel.dataset.printOpened='true';

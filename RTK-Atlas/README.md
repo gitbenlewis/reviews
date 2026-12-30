@@ -2,22 +2,22 @@
 
 ## Receptor tyrosine kinases in health and cancer
 
-[Open the atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/) · [Read the 66-page guide](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Download 21 evidence tables](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Browse the sources](REFERENCES.md)
+[Open the atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/) · [Read the 66-page guide](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Download 20 evidence tables](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Browse the sources](REFERENCES.md)
 
 **Review through 22 December 2026 · Focused update on 29 December 2026**
 
-A pathologist sees a positive KIT stain. Does the tumor depend on KIT? What evidence would show whether a drug helps? [Follow the same observation through four paths](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths). Each path includes four investigations. Change the inputs, make a prediction and open the worked example to check your interpretation.
+A positive KIT stain establishes protein expression. The evidence for receptor dependence and drug benefit comes from different kinds of studies. [Four research themes](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths) connect that distinction to molecular and clinical evidence.
 
-| Reading path | Try an investigation |
+| Research theme | Interactive example |
 | --- | --- |
 | [A · Biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/A) | [Identify the source of stem cell factor](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/A1/marrow/marrow) in the bone marrow. Change the receiving cell and check which pair the study tested. |
-| [B · Molecular biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/B) | [Find KIT residue 446](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/B1/2E9W/446). Compare it with 381 and 530. Why might a position lack coordinates? |
+| [B · Molecular biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/B) | [Find KIT residue 446](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/B1/2E9W/446). Positions 381, 446 and 530 illustrate the limits of the deposited coordinates. |
 | [C · Cancer biology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/C) | [Compare ERBB2 sequence events and amplification](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/C3/ERBB2/combined/amplification). Hold the six overlapping specimens fixed and change the denominator. |
-| [D · Pharmacology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/D) | [Simulate removal of free ligand](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/D1/10/10/0.01). Why can two ligands with the same equilibrium affinity leave at different rates? Then [compare three KIT studies](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/D4). |
+| [D · Pharmacology](https://gitbenlewis.github.io/reviews/RTK-Atlas/#paths/D) | [Simulate removal of free ligand](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/D1/10/10/0.01). Ligands with the same equilibrium affinity can dissociate at different rates. A separate example [compares three KIT studies](https://gitbenlewis.github.io/reviews/RTK-Atlas/#lab/D4). |
 
-For paper study, start with the [activity map on page 29](output/pdf/RTK-reference-guide.pdf#page=29). Pages 30–45 have space for your answers. Compare them with the worked interpretations on pages 46–49. The numbered source list starts on page 50.
+The guide includes a [map of the examples on page 29](output/pdf/RTK-reference-guide.pdf#page=29). Pages 30–45 present the comparisons. Pages 46–49 explain the interpretations and limits. The numbered source list starts on page 50.
 
-### Start with KIT
+### KIT signaling
 
 [Explore the KIT example](https://gitbenlewis.github.io/reviews/RTK-Atlas/#kit). KIT, also called CD117, helps explain how a protein that spans a cell membrane turns a signal outside the cell into a response inside it. The [print guide](output/pdf/RTK-reference-guide.pdf) shows the extracellular complex on page 6 and compares the kinase structures and trials on pages 25–26.
 
@@ -28,23 +28,23 @@ For paper study, start with the [activity map on page 29](output/pdf/RTK-referen
 
 ### Compare three tests for HER2
 
-What does “HER2 positive” mean? In one study of lung adenocarcinoma, investigators tested 148 specimens for mutations, 175 for gene amplification and 25 for protein expression. Change the [test on the opening diagram](https://gitbenlewis.github.io/reviews/RTK-Atlas/#home/sequence) to see which part of the receptor each measurement describes and why the denominators differ. Check the [original study](https://pubmed.ncbi.nlm.nih.gov/26723242/) before drawing conclusions from a zero.
+The meaning of “HER2 positive” depends on the assay. In one study of lung adenocarcinoma, investigators tested 148 specimens for mutations, 175 for gene amplification and 25 for protein expression. Change the [test on the opening diagram](https://gitbenlewis.github.io/reviews/RTK-Atlas/#home/sequence) to see which part of the receptor each measurement describes and why the denominators differ. Check the [original study](https://pubmed.ncbi.nlm.nih.gov/26723242/) before drawing conclusions from a zero.
 
-The 36 [chapters](https://gitbenlewis.github.io/reviews/RTK-Atlas/#chapters) contain 228 sections and 72 questions with cited explanations. The [source index](REFERENCES.md) lists 493 records. The directory covers 58 human proteins in 20 historical families. Biology, structures, drugs, trials and US regulatory actions are selected examples. This educational review does not give treatment advice.
+The 36 [chapters](https://gitbenlewis.github.io/reviews/RTK-Atlas/#chapters) contain 228 sections with linked sources. The [source index](REFERENCES.md) lists 493 records. The directory covers 58 human proteins in 20 historical families. Biology, structures, drugs, trials and US regulatory actions are selected examples. This educational review does not give treatment advice.
 
 ## Use the atlas offline
 
-Open [index.html](index.html) in a browser with JavaScript enabled. That one file contains the text, figures, models, questions, PDF, archive and individual tables. Original publications, registries and databases require an internet connection.
+Open [index.html](index.html) in a browser with JavaScript enabled. That one file contains the text, figures, models, PDF, archive and individual tables.
 
 Use **Menu** for the full directory. Press `/` or select **Find** to look for a gene, drug, study or source. Select a citation number to see its reference and where to look in the paper. Copy the address after selecting a record to return to it in the same copy of the atlas.
 
-| Question | Start here | Try this |
+| Topic | Start here | Worked example |
 | --- | --- | --- |
-| How can a receptor change a cell without activating RAS? | [Pathways](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pathways/b-path-insr-glut4) and chapters 1–5 | Follow insulin signaling to glucose transport. Compare [FLT3 and STAT5](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pathways/b-path-flt3-stat5) and [EphA4 and the cytoskeleton](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pathways/b-path-epha4-rho). Open the experiment for the model and limits. |
-| What can a sequence tell me? | [Receptor families](https://gitbenlewis.github.io/reviews/RTK-Atlas/#families/r-family-erbb) and chapters 2 and 6 | Find [Ala775 in HER2](https://gitbenlewis.github.io/reviews/RTK-Atlas/#receptors/ERBB2/775). Compare the kinase domain and the extracellular region in the [pertuzumab structure](https://gitbenlewis.github.io/reviews/RTK-Atlas/#structures/1S78). Check what the construct omits. |
-| Are a sequence event and amplification interchangeable? | [Assays](https://gitbenlewis.github.io/reviews/RTK-Atlas/#assays/r-test-her2-sequence) and chapters 7–8 | Change the denominator in [breast carcinoma](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pairs/ERBB2/r-tcga-brca/intersection/givenSequence). Switch to the portal’s combined list. The underlying study stays the same. |
-| Can a ligand still bind after a residue changes? | [Osimertinib in 6JXT](https://gitbenlewis.github.io/reviews/RTK-Atlas/#structures/6JXT/797) and chapters 9–12 | Compare [6LUD at position 797](https://gitbenlewis.github.io/reviews/RTK-Atlas/#structures/6LUD/797). Check the atoms in the deposited construct and the [evidence on allelic phase](https://gitbenlewis.github.io/reviews/RTK-Atlas/#resistance/t-res-phase). |
-| Does the clinical study answer my question? | [Cases](https://gitbenlewis.github.io/reviews/RTK-Atlas/#cases/c-case-met) and chapters 13–20 | Compare the MET assay, population, endpoint and control. Try the [acute myeloid leukemia case](https://gitbenlewis.github.io/reviews/RTK-Atlas/#cases/c-case-transplant) and distinguish the full study from a subgroup. Then check the dates and scope of the [US regulatory records](https://gitbenlewis.github.io/reviews/RTK-Atlas/#authorizations). |
+| Signaling beyond RAS | [Pathways](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pathways/b-path-insr-glut4) and chapters 1–5 | Follow insulin signaling to glucose transport. Compare [FLT3 and STAT5](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pathways/b-path-flt3-stat5) and [EphA4 and the cytoskeleton](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pathways/b-path-epha4-rho). Open the experiment for the model and limits. |
+| Sequence and domain evidence | [Receptor families](https://gitbenlewis.github.io/reviews/RTK-Atlas/#families/r-family-erbb) and chapters 2 and 6 | Find [Ala775 in HER2](https://gitbenlewis.github.io/reviews/RTK-Atlas/#receptors/ERBB2/775). Compare the kinase domain and the extracellular region in the [pertuzumab structure](https://gitbenlewis.github.io/reviews/RTK-Atlas/#structures/1S78). Check what the construct omits. |
+| Sequence variants and amplification | [Assays](https://gitbenlewis.github.io/reviews/RTK-Atlas/#assays/r-test-her2-sequence) and chapters 7–8 | Change the denominator in [breast carcinoma](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pairs/ERBB2/r-tcga-brca/intersection/givenSequence). Switch to the portal’s combined list. The underlying study stays the same. |
+| Ligand contacts and residue changes | [Osimertinib in 6JXT](https://gitbenlewis.github.io/reviews/RTK-Atlas/#structures/6JXT/797) and chapters 9–12 | Compare [6LUD at position 797](https://gitbenlewis.github.io/reviews/RTK-Atlas/#structures/6LUD/797). Check the atoms in the deposited construct and the [evidence on allelic phase](https://gitbenlewis.github.io/reviews/RTK-Atlas/#resistance/t-res-phase). |
+| Clinical comparisons | [Cases](https://gitbenlewis.github.io/reviews/RTK-Atlas/#cases/c-case-met) and chapters 13–20 | Compare the MET assay, population, endpoint and control. Use the [acute myeloid leukemia case](https://gitbenlewis.github.io/reviews/RTK-Atlas/#cases/c-case-transplant) and distinguish the full study from a subgroup. Then check the dates and scope of the [US regulatory records](https://gitbenlewis.github.io/reviews/RTK-Atlas/#authorizations). |
 
 In **Structures**, drag the model or focus it and use the arrow keys. Choose **Contact** to inspect two atoms or **Whole complex** for context. Enter a canonical protein position to locate a modeled residue. The inspector distinguishes the residue in the human sequence from the residue in the experimental construct. Read the selected distances and the missing-coordinate notes alongside the image.
 
@@ -92,7 +92,7 @@ python3 -B python_rust.py ERBB2
 | [Clinical evidence](data/clinical.json) | Trial analyses, cases and selected US regulatory actions. Several rows can describe one trial. |
 | [Browser inputs](src/), [builder](build.py) and [guide renderer](build_guide.py) | Inputs for the single-file reader, linked guide, [source index](REFERENCES.md), [CSV tables and archive](output/data/). |
 
-The expanded edition keeps the original 18 table headers and adds three tables.
+The evidence archive contains 20 tables, including the following three additions.
 
 | Table | Unit of observation |
 | --- | --- |
@@ -100,7 +100,7 @@ The expanded edition keeps the original 18 table headers and adds three tables.
 | [measurements.csv](output/data/measurements.csv) | One reported value with its system, units, assay conditions and interpretation. Compare like measurements within an experiment. |
 | [investigations.csv](output/data/investigations.csv) | One activity linked by chapter number, with instructions, a worked example and the limit of the inference. Simulated values illustrate assumptions and cannot determine a dose. |
 
-The CSVs use UTF-8 with a byte order mark. Use a CSV reader that respects quoted line breaks. Within a row, each line of `refs` corresponds to the same line of `locators` and `urls`. Join each source ID to `id` in [sources.csv](output/data/sources.csv). In [quizzes.csv](output/data/quizzes.csv), `correct` is the zero-based index into the line-separated choices. In [trials.csv](output/data/trials.csv), blank count fields mean the row supplies no single numerator and denominator. Read the endpoint, assessment and text estimate before using a number.
+The CSVs use UTF-8 with a byte order mark. Use a CSV reader that respects quoted line breaks. Within a row, each line of `refs` corresponds to the same line of `locators` and `urls`. Join each source ID to `id` in [sources.csv](output/data/sources.csv). In [trials.csv](output/data/trials.csv), blank count fields mean the row supplies no single numerator and denominator. Read the endpoint, assessment and text estimate before using a number.
 
 ## Rebuild and check
 

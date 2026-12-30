@@ -3,11 +3,11 @@ from common import check, values
 
 v = values()
 
-# How many of the 43 registry participants tried quinidine?
+# Quinidine exposure in the registry
 check("M28", 100 * v["qUsed"] / v["qReg"])
 
-# What fraction of exposed registry participants exceeded 50% reduction?
+# Exposed participants with more than 50% reduction
 check("M29", 100 * v["qResp"] / v["qUsed"])
 
-# What share met the review’s wider benefit definition in EIMFS?
+# Broader benefit definition in EIMFS
 check("M30", 100 * v["qBen"] / v["qRev"])

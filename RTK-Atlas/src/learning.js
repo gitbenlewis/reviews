@@ -1,26 +1,26 @@
-// Chapters keep their original numbers. A learning path supplies an alternative reading order.
+// Each theme links the relevant chapters and interactive examples.
 function learningTools({D,view,heading,cite,esc,link,opts,select,href,replace}) {
   const routes = [
-    {id:'A', name:'Biology', question:'Which cell sends the signal?', order:[1,21,5,22,23,24],
-      kit:'scf', focus:'Start in a normal tissue',
-      text:'A mast cell, a marrow stem cell and an interstitial cell of Cajal can all express KIT. Start with the tissue. In mouse marrow, cells around blood vessels supply the stem cell factor (SCF) that supports blood-forming stem cells.',
+    {id:'A', name:'Biology', question:'Local sources of the ligand in different tissues', order:[1,21,5,22,23,24],
+      kit:'scf', focus:'KIT in normal tissue',
+      text:'A mast cell, a marrow stem cell and an interstitial cell of Cajal can all express KIT. In mouse marrow, cells around blood vessels supply the stem cell factor (SCF) that supports blood-forming stem cells.',
       gap:'The stain alone cannot identify the source of SCF or show that signaling is required.',
-      refs:['p22281595','p7530333','p27619074'], action:['lab/A1','Find the neighboring cell']},
-    {id:'B', name:'Molecular biology', question:'How does binding change a kinase?', order:[2,25,26,3,27,4,28,11],
-      kit:'juxtamembrane', focus:'Follow the receptor across the membrane',
+      refs:['p22281595','p7530333','p27619074'], action:['lab/A1','Neighboring cells and SCF']},
+    {id:'B', name:'Molecular biology', question:'Receptor binding and kinase activation', order:[2,25,26,3,27,4,28,11],
+      kit:'juxtamembrane', focus:'KIT across the membrane',
       text:'SCF brings together two KIT ectodomains. Just inside the membrane, a regulatory segment can restrain the kinase. The binding site, receptor contacts and phosphorylation of Tyr703 come from complementary structural and cellular evidence.',
       gap:'A crystal structure cannot supply the time course between binding and phosphorylation.',
-      refs:['p17662946','p15123710','p36943885'], action:['lab/B1','Locate a residue in the structure']},
-    {id:'C', name:'Cancer biology', question:'Does the tumor depend on it?', order:[6,29,30,7,8,31,32,12],
-      kit:'loop', focus:'Identify the cell and the alteration',
+      refs:['p17662946','p15123710','p36943885'], action:['lab/B1','Residues in the structure']},
+    {id:'C', name:'Cancer biology', question:'Tumor markers and evidence of dependency', order:[6,29,30,7,8,31,32,12],
+      kit:'loop', focus:'Cell identity and activating alterations',
       text:'Compare a juxtamembrane change in a gastrointestinal stromal tumor (GIST) with KIT D816V in a mast cell disorder. One alters a regulatory segment. The other lies in the activation loop. A KIT stain cannot distinguish them.',
       gap:'Expression, an activating variant and a requirement for tumor survival need different tests.',
-      refs:['p14606094','p9438854','p16741248'], action:['lab/C2','Examine the stain and the genotype']},
-    {id:'D', name:'Pharmacology', question:'What does the intervention change?', order:[9,33,34,10,35,12,13,36,14,15,16,17,18,19,20],
-      kit:'pocket', focus:'Follow drug binding to an outcome',
+      refs:['p14606094','p9438854','p16741248'], action:['lab/C2','Stains and genotypes']},
+    {id:'D', name:'Pharmacology', question:'From drug binding to clinical outcomes', order:[9,33,34,10,35,12,13,36,14,15,16,17,18,19,20],
+      kit:'pocket', focus:'Drug binding and clinical outcomes',
       text:'An inhibitor can occupy the KIT kinase pocket. To ask about benefit, identify who received the drug, what the other group received and what was measured. Compare a genotype analysis, a progression endpoint and a symptom score.',
       gap:'A binding contact cannot establish an improvement in survival, symptoms or tolerability.',
-      refs:['pdb1T46','p18955451','c-fda-bezuclastinib','p38320129'], action:['lab/D4','Decide what the trials establish']}
+      refs:['pdb1T46','p18955451','c-fda-bezuclastinib','p38320129'], action:['lab/D4','Clinical study comparisons']}
   ];
   const byNumber = n=>D.chapters.find(ch=>ch.number===n);
   const forChapter = n=>D.investigations.find(l=>l.chapter===n);
@@ -37,61 +37,57 @@ function learningTools({D,view,heading,cite,esc,link,opts,select,href,replace}) 
     return `<svg width="62" height="43" viewBox="0 0 62 43" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">${mark}</svg>`;
   }
   function menu(active) {
-    return `<nav class="learning-menu" aria-label="Learning paths">${routes.map(r=>`<a href="#${pathLink(r)}" data-route="${r.id}" ${active===r?'aria-current="page"':''}>
-      <span>${icon(r.id)}<b>Path ${r.id}</b></span><strong>${r.name}</strong><p>${r.question}</p></a>`).join('')}</nav>`;
+    return `<nav class="learning-menu" aria-label="Research themes">${routes.map(r=>`<a href="#${pathLink(r)}" data-route="${r.id}" ${active===r?'aria-current="page"':''}>
+      <span>${icon(r.id)}</span><strong>${r.name}</strong><p>${r.question}</p></a>`).join('')}</nav>`;
   }
   function home(){
-    return `<section class="learning-overview"><div class="lesson-head"><h2>Four paths through the atlas</h2>${link('chapters','Browse all '+D.chapters.length+' chapters')}</div>${menu()}</section>`;
+    return `<section class="learning-overview"><div class="lesson-head"><h2>KIT from four perspectives</h2>${link('chapters','Browse all '+D.chapters.length+' chapters')}</div>${menu()}</section>`;
   }
   function unknown() {
-    document.title='Choose a learning path · RTK Atlas';
-    view.innerHTML=heading('Learning paths','This activity could not be found','Use a path below to select an investigation.')+menu();
+    document.title='Research themes · RTK Atlas';
+    view.innerHTML=heading('Research themes','This example could not be found','The examples are grouped by theme.')+menu();
   }
   function paths(id,...extra){
     const r=routes.find(t=>t.id===(id??'A'));
     if(!r||extra.length)return unknown();
     document.title=r.name+' · RTK Atlas';
     const detail=kitRegions[r.kit];
-    view.innerHTML=heading('Learning paths · KIT','A cell stains for KIT. What does that tell us?',
-      'A stain detects the protein. Pick a question to see what additional evidence would let you go further.')+menu(r)+
-      `<section class="kit-lesson" data-path="${r.id}"><figure><div role="img" aria-label="${esc(detail.description)}">${kitMap(r.kit)}</div><figcaption>Human KIT · schematic · ${esc(detail.site)} ${cite(['r-uni-P10721'])}</figcaption></figure>
-        <div><div class="kicker">Path ${r.id} · ${r.name}</div><h2>${r.focus}</h2><p>${r.text} ${cite(r.refs)}</p>
-        <p class="lesson-limit"><strong>What is still unknown?</strong> ${r.gap}</p><div class="lesson-actions">${action(...r.action)}${link('kit/'+r.kit,'Explore the KIT diagram')}</div></div></section>
-      <section class="path-guide"><div><div class="kicker">Suggested order</div><h2>${r.name}</h2>
-      <p>Read in order or open any investigation. Chapter numbers stay the same across paths.</p>
+    view.innerHTML=heading('Research themes · KIT','The meaning of a positive KIT stain',
+      'A stain detects the protein. Ligand supply, receptor activation, tumor dependence and treatment benefit each require different evidence.')+menu(r)+
+      `<section class="kit-lesson" data-path="${r.id}"><figure><div role="img" aria-label="${esc(detail.description)}">${kitMap(r.kit)}</div><figcaption>Human KIT · ${esc(detail.site)} ${cite(['r-uni-P10721'])}</figcaption></figure>
+        <div><div class="kicker">${r.name}</div><h2>${r.focus}</h2><p>${r.text} ${cite(r.refs)}</p>
+        <p class="lesson-limit"><strong>Limits of the evidence.</strong> ${r.gap}</p><div class="lesson-actions">${action(...r.action)}${link('kit/'+r.kit,'Explore the KIT diagram')}</div></div></section>
+      <section class="path-guide"><div><div class="kicker">Related sections</div><h2>${r.name}</h2>
       ${link('downloads','Guide and evidence tables')}</div>
       <ol>${r.order.map(n=>{
         const lab=forChapter(n), ch=byNumber(n);
-        return `<li>${href('chapter/'+n,'Ch. '+n+' · '+ch.title)}${lab?link('lab/'+lab.id,lab.id+' · '+lab.title):''}</li>`;
+        return `<li>${href('chapter/'+n,ch.title)}${lab?link('lab/'+lab.id,lab.title):''}</li>`;
       }).join('')}</ol></section>
-      <div class="lesson-end">${link('chapters','All chapters')}${link('paths/'+routes[(routes.indexOf(r)+1)%routes.length].id,'Explore the next path')}</div>`;
+      <div class="lesson-end">${link('chapters','All chapters')}${link('paths/'+routes[(routes.indexOf(r)+1)%routes.length].id,'Next theme')}</div>`;
   }
   function chapterLinks(n){
     const lab=forChapter(n);
-    return `<nav class="chapter-trail" aria-label="Continue on a learning path">${lab?action('lab/'+lab.id,'Try '+lab.id+' · '+lab.title):''}
-       ${routes.filter(r=>r.order.includes(n)).map(r=>{
-         const next=r.order[r.order.indexOf(n)+1];
-         return `<div>${href(pathLink(r),'Path '+r.id+' · '+r.name)}${next?link('chapter/'+next,'Next on this path · '+byNumber(next).title):'<span>End of path</span>'}</div>`;
-       }).join('')}</nav>`;
+    return `<nav class="chapter-trail" aria-label="Related themes and examples">${lab?action('lab/'+lab.id,lab.title):''}
+       ${routes.filter(r=>r.order.includes(n)).map(r=>href(pathLink(r),r.name)).join('')}</nav>`;
   }
   function lab(id,...params){
     const entry=D.investigations.find(l=>l.id===id);
     if(!entry)return unknown();
     const r=routes.find(route=>route.id===id[0]);
     const next=D.investigations[D.investigations.indexOf(entry)+1];
-    document.title=id+' · '+entry.title+' · RTK Atlas';
-    view.innerHTML=`<nav class="lesson-crumb" aria-label="Investigation navigation">${href(pathLink(r),'← '+r.name)}
-      ${select('lesson-select','Investigation',opts(D.investigations,l=>l.id,l=>l.id+' · '+l.title,id))}</nav>
+    document.title=entry.title+' · RTK Atlas';
+    view.innerHTML=`<nav class="lesson-crumb" aria-label="Example navigation">${href(pathLink(r),'← '+r.name)}
+      ${select('lesson-select','Example',opts(D.investigations,l=>l.id,l=>l.title,id))}</nav>
       <section class="lesson" data-lesson="${id}">
-        <header><div><div class="kicker">Investigation ${id} · Chapter ${entry.chapter}</div><h1>${esc(entry.title)}</h1></div>
+        <header><div><div class="kicker">${esc(r.name)}</div><h1>${esc(entry.title)}</h1></div>
         <button type="button" id="lesson-reset" class="plain">Reset</button></header>
         <p class="lesson-question">${esc(entry.question)}</p><p class="lesson-task">${esc(entry.action)}</p>
         <div class="lab-body"></div>
-        <details class="lesson-answer"><summary>Worked example and interpretation</summary>
+        <section class="lesson-answer"><h2>Worked example</h2>
           <p>${esc(entry.example)}</p><p>${esc(entry.answer)}</p><p class="lesson-limit">${esc(entry.limitation)}</p>
-          ${evidence(entry.refs)}</details>
-        <nav class="lesson-end" aria-label="Continue learning">${link('chapter/'+entry.chapter,'Read chapter '+entry.chapter+' · '+byNumber(entry.chapter).title)}
-        ${next?link('lab/'+next.id,'Next · '+next.id+' '+next.title):link('paths','Return to the learning paths')}</nav>
+          ${evidence(entry.refs)}</section>
+        <nav class="lesson-end" aria-label="Related reading">${link('chapter/'+entry.chapter,byNumber(entry.chapter).title)}
+        ${next?link('lab/'+next.id,next.title+' →'):link('paths','Research themes')}</nav>
       </section>`;
     const root=view.querySelector('.lab-body');
     const renderer=id[0]==='D'?renderPharmacologyLab:id[0]==='C'?renderCancerLab:renderBiologyLab;
@@ -100,7 +96,6 @@ function learningTools({D,view,heading,cite,esc,link,opts,select,href,replace}) 
     view.querySelector('#lesson-select').onchange=e=>{location.hash='lab/'+e.target.value;};
     view.querySelector('#lesson-reset').onclick=()=>{
       replace('lab/'+id);
-      view.querySelector('.lesson-answer').open=false;
       load([]);
       root.querySelector('select,input,button')?.focus();
     };
@@ -215,11 +210,11 @@ function renderCancerLab(root,id,params,{D,cite,esc,link,opts,select,replace}){
               <ellipse rx="${type==='gist'?31:14}" ry="10" fill="#4368a1"/>
               ${(type==='gist'?[-44,-60,54,79]:[-25,19,29,-17]).map((x,j)=>`<circle cx="${x}" cy="${j%2?8:-7}" r="4" fill="#a9422e"/>`).join('')}</g>`).join('')}
           </svg>
-          <div class="kicker">${s.cell}</div><figcaption>${s.map} · schematic, not a specimen image</figcaption>
+          <div class="kicker">${s.cell}</div><figcaption>${s.map} · Not a specimen image</figcaption>
         </figure>
         <div>${lines.map(([name,txt,ids])=>`<section class="case-line"><h3>${esc(name)}</h3><p>${esc(txt)} ${cite(ids)}</p></section>`).join('')}
           <p class="lesson-limit">${s.gap} ${type==='gist'?cite(['p16998931']):''}</p>
-          ${stage==='study'?link('trials/'+t.id,'Read the comparison'):link(type==='vessel'?'experiments/'+s.evidence:'alterations/'+s.evidence,'Inspect the model')}</div></div>`;
+          ${stage==='study'?link('trials/'+t.id,t.study):link(type==='vessel'?'experiments/'+s.evidence:'alterations/'+s.evidence,'Inspect the model')}</div></div>`;
     });
   }else if(id==='C3'){
     const cohort=byId(D.cohorts,'r-tcga-brca');
@@ -232,7 +227,6 @@ function renderCancerLab(root,id,params,{D,cite,esc,link,opts,select,replace}){
       const seq=given==='sequence';
       const d=p.both+(seq?p.mutationOnly:p.amplificationOnly);
       const start=seq?'with a qualifying sequence call':'with a high-level amplification';
-      const outcome=seq?'high-level amplification':'a qualifying sequence call';
       const cell=(n,inside)=>`<td class="${inside?'included':''}">${format(n)}</td>`;
       return `<div class="cancer-panel"><figure>
         <div class="kicker">${esc(gene)} · ${format(p.eligible)} specimens</div>
@@ -241,9 +235,9 @@ function renderCancerLab(root,id,params,{D,cite,esc,link,opts,select,replace}){
           <tbody><tr><th scope="row">Sequence call</th>${cell(p.both,true)}${cell(p.mutationOnly,seq)}</tr>
           <tr><th scope="row">No qualifying call</th>${cell(p.amplificationOnly,!seq)}${cell(p.neither,false)}</tr></tbody></table>
         <figcaption>Outlined cells form the denominator. Amplified means GISTIC +2. Numeric copy calls are required.</figcaption></figure>
-        <div><div class="kicker">Conditional fraction</div><h2>Of those ${start}, how many also have ${outcome}?</h2>
+        <div><div class="kicker">Conditional fraction</div><h2>${seq?'High-level amplification':'A qualifying sequence call'} among specimens ${start}</h2>
           <p id="overlap-answer"><b>${format(p.both)} / ${format(d)}</b> · ${d?(100*p.both/d).toFixed(1)+'%':'Undefined'}</p>
-          <p>${d?`The shared count is ${p.both}. Start with that cell and add the ${seq?'sequence':'amplification'}-only count of ${seq?p.mutationOnly:p.amplificationOnly} to get ${format(d)}.`:'No specimen meets the starting condition. With an empty denominator, a percentage cannot be calculated.'}</p>
+          <p>${d?`The denominator includes ${p.both} specimens with both findings and ${seq?p.mutationOnly:p.amplificationOnly} with ${seq?'a sequence call':'amplification'} alone.`:'No specimen meets the starting condition. With an empty denominator, a percentage cannot be calculated.'}</p>
           <p class="lesson-limit">These are specimens, not individual cells. The lists overlap and must not be pooled.</p>${ref(p.refs)}
           ${link('pairs/'+gene+'/'+cohort.id+'/'+list+'/'+(seq?'givenSequence':'givenCopy'),'Explore the full study table')}</div></div>`;
     });

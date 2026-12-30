@@ -742,12 +742,11 @@
   "chapters": [
     {
       "number": 1,
-      "title": "How RAS became an oncogene family",
-      "question": "What did an experiment have to show to connect a mouse tumor virus, a human DNA sequence and a defective molecular switch?",
-      "takeaway": "The link took several kinds of evidence. Sequence comparison established relatedness, gene transfer tested transformation, and measurements of the protein revealed how a single substitution could change signaling.",
+      "title": "The discovery of cellular RAS oncogenes",
+      "takeaway": "Viral sequences pointed to related genes in vertebrate cells. Gene transfer experiments linked those genes to transformation, and protein measurements revealed how a single substitution could alter signaling.",
       "sections": [
         {
-          "title": "Begin with the phenotype",
+          "title": "Early observations of tumor formation",
           "text": "In 1964, J. J. Harvey reported rapid tumor development in mice associated with an unidentified virus. Kirsten and Mayer later described different disease patterns, including sarcomas, in animal studies of a murine virus. These observations preceded the identification of RAS as a human cancer gene. The names Harvey and Kirsten survive in H-Ras and K-Ras. They mark the origins of the molecular investigation.",
           "refs": [
             "p14243400",
@@ -757,14 +756,14 @@
           ]
         },
         {
-          "title": "Find related genes in normal DNA",
-          "text": "The Harvey and Kirsten viruses made related proteins of about 21 kilodaltons, then called p21. If the two viral genes were effectively identical, probes made from them should have recognized the same sequences in a host genome. Ellis and colleagues found distinct sets of related sequences in normal vertebrate DNA. A family of cellular genes could therefore be the source of the viral sequences. Their presence in normal DNA also raised a new question. What distinguishes a transforming copy?",
+          "title": "Related genes in normal DNA",
+          "text": "The Harvey and Kirsten viruses made related proteins of about 21 kilodaltons, then called p21. If the two viral genes were effectively identical, probes made from them should have recognized the same sequences in a host genome. Ellis and colleagues found distinct sets of related sequences in normal vertebrate DNA. A family of cellular genes could therefore be the source of the viral sequences. The presence of related genes in normal DNA made the differences between normal and transforming copies the focus of subsequent work.",
           "refs": [
             "p6265801"
           ]
         },
         {
-          "title": "Change one residue",
+          "title": "HRAS G12V in bladder carcinoma",
           "text": "The human bladder carcinoma studies separated two possibilities. An oncogene might make too much protein, or an altered protein might act differently. Tabin and colleagues localized a lesion that changed protein structure without increasing expression in their comparison. Reddy and colleagues traced activation in T24 cells to a single DNA substitution that replaces glycine at position 12 with valine. Today that protein change is called HRAS G12V. A transformation assay demonstrated activity under the tested conditions. It could not reconstruct the order of events in the original tumor.",
           "refs": [
             "p6290897",
@@ -773,7 +772,7 @@
           ]
         },
         {
-          "title": "Distinguish a related gene from a related mutation",
+          "title": "Gene identity and mutation identity",
           "text": "Colon and lung carcinoma lines carried activated forms of the human Kirsten homolog. Different substitutions at the same codon could confer transforming activity. DNA from a neuroblastoma line also induced transformed colonies, but its transforming sequence differed from both known genes. Comparison of the genes and their products identified a third relative, N-Ras. A shared residue number now needed two qualifiers, the protein in which it occurs and the amino acid replacing the original residue.",
           "refs": [
             "p6308467",
@@ -782,7 +781,7 @@
           ]
         },
         {
-          "title": "Measure what the protein does",
+          "title": "GTP hydrolysis by RAS",
           "text": "The relevant chemical reaction is removal of the terminal phosphate from guanosine triphosphate (GTP) to form guanosine diphosphate (GDP). Sweet and colleagues measured about tenfold less intrinsic GTPase activity in the T24 protein than in its normal counterpart. Trahey and McCormick then showed that a factor in the cytoplasm greatly accelerated hydrolysis by normal N-Ras while two transforming variants remained GTP loaded. The cell helps determine how long a signal lasts.",
           "refs": [
             "p6148703",
@@ -790,7 +789,7 @@
           ]
         },
         {
-          "title": "Look for a usable state",
+          "title": "A binding pocket in the RAS switch",
           "text": "Early structures made the nucleotide switch visible. Much later, Ostrem and colleagues found that compounds attached to the mutant cysteine in KRAS G12C could occupy a pocket beneath switch II and shift nucleotide preference toward GDP. In 2026, Wang and colleagues reported a different principle in KRAS Q61 mutants. Small molecules could help restore GTP hydrolysis in experimental systems. Neither binding nor a change in the reaction rate alone predicts how patients will respond.",
           "refs": [
             "p2406906",
@@ -798,46 +797,16 @@
             "p42587080"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A probe from each of two tumor viruses recognizes a different set of related sequences in healthy vertebrate DNA. Which inference is supported?",
-          "choices": [
-            "Each positive band must be a transforming mutation.",
-            "The viral sequences have distinct cellular relatives.",
-            "Both proteins must hydrolyze GTP at the same rate."
-          ],
-          "correct": 1,
-          "explanation": "The hybridization patterns support a family of related cellular genes. A functional test is needed to establish transformation or catalytic activity.",
-          "refs": [
-            "p6265801"
-          ]
-        },
-        {
-          "question": "Which result most directly connected the T24 protein alteration to a change in the nucleotide cycle?",
-          "choices": [
-            "Reduced hydrolysis by the purified T24 protein compared with its normal counterpart",
-            "A point mutation in T24 DNA",
-            "A related gene in neuroblastoma cells"
-          ],
-          "correct": 0,
-          "explanation": "The substitution identified a candidate cause. Measuring the release of phosphate established a biochemical consequence that could prolong occupancy of the GTP state.",
-          "refs": [
-            "p6148703",
-            "p7133135"
-          ]
-        }
       ]
     },
     {
       "number": 2,
-      "title": "Three genes, four protein forms",
-      "question": "A report lists KRAS G12D. Which parts of the protein does that label identify, and which details are still missing?",
-      "takeaway": "Attach a gene, transcript and reference protein to each observation. A shared catalytic residue can be present in two splice forms that reach membranes by different routes.",
+      "title": "Three RAS genes and four protein forms",
+      "takeaway": "Two KRAS splice forms share catalytic residues yet reach membranes by different routes. The transcript and reference protein determine how to interpret a variant.",
       "sections": [
         {
-          "title": "Start at the gene",
-          "text": "The standard human symbols refer to distinct loci. KRAS is on chromosome 12, NRAS on chromosome 1 and HRAS on chromosome 11. The HUGO Gene Nomenclature Committee (HGNC) assigns each a stable identifier. A tumor result that names a gene tells you where a sequence change was found. It does not establish whether the altered transcript is abundant, whether the protein reaches a membrane or which effector binds it.",
+          "title": "HRAS, NRAS and KRAS",
+          "text": "The standard human symbols refer to distinct loci. KRAS is on chromosome 12, NRAS on chromosome 1 and HRAS on chromosome 11. The HUGO Gene Nomenclature Committee (HGNC) assigns each a stable identifier. A gene name in a tumor report identifies the locus of the sequence change. It does not establish whether the altered transcript is abundant, whether the protein reaches a membrane or which effector binds it.",
           "refs": [
             "b-hgnc-kras",
             "b-hgnc-nras",
@@ -845,7 +814,7 @@
           ]
         },
         {
-          "title": "Follow the last coding exons",
+          "title": "Alternative terminal exons in KRAS",
           "text": "Two terminal coding exons at the KRAS locus give rise to alternative proteins. KRAS4A and KRAS4B both contain the common cancer hotspots at residues 12, 13 and 61. An assay covering just those residues cannot identify the splice form. Tsai and colleagues used transcript-specific measurements and a protein comparison to show that KRAS4A could be appreciable in cancer cells, even reaching or exceeding KRAS4B in several tested lines.",
           "refs": [
             "p6308466",
@@ -854,7 +823,7 @@
           ]
         },
         {
-          "title": "Resolve an accession before using a structure",
+          "title": "Sequence accessions and structure records",
           "text": "The displayed sequence of human UniProtKB entry P01116 is the 189-residue KRAS4A protein, P01116-1. The 188-residue KRAS4B sequence is P01116-2. One corresponding RefSeq transcript and protein pair is NM_033360.4 and NP_203524.1 for 4A, or NM_004985.5 and NP_004976.2 for 4B. A structural database may cite only the parent entry. Compare the actual construct sequence and its reported end residue before assigning an isoform.",
           "refs": [
             "b-uniprot-kras",
@@ -862,7 +831,7 @@
           ]
         },
         {
-          "title": "Find the first sequence differences",
+          "title": "Sequence divergence among RAS proteins",
           "text": "Count from the initial methionine as residue 1. The first 86 residues match in all four sequences. This shared stretch contains both switch regions. Their next stretch carries differences within the catalytic domain. The first difference between the two human KRAS sequences is at residue 151, where 4A has arginine and 4B has glycine. A construct ending at 166 can still distinguish them. The displayed tail begins at 167, a useful convention for the region after that construct.",
           "refs": [
             "b-uniprot-kras",
@@ -872,7 +841,7 @@
           ]
         },
         {
-          "title": "Decide which form a result represents",
+          "title": "Isoform specificity of the measurement",
           "text": "G12D means that glycine at position 12 has been replaced by aspartate. By itself the shorthand could describe a change in any of these proteins. The combination KRAS G12D narrows the gene, yet the altered common coding sequence can be present in both KRAS splice forms. Here NRAS and HRAS refer to the conventional 189-residue proteins. The atlas selects four forms for comparison and leaves other annotated transcripts outside that comparison.",
           "refs": [
             "b-uniprot-kras",
@@ -882,52 +851,22 @@
           ]
         },
         {
-          "title": "Recognize another family member in the network",
+          "title": "MRAS in the signaling network",
           "text": "A pathway diagram may also show MRAS. This related GTPase can assemble with the scaffolding protein SHOC2 and the phosphatase PP1C. Structural and activity measurements showed that the active form of MRAS supports formation of a complex that removes an inhibitory phosphate from RAF. This gives a GTPase a role in preparing a kinase for activation as well as the familiar role of recruiting a kinase to a membrane.",
           "refs": [
             "p36175670",
             "p37516774"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A researcher maps an isolated human KRAS structure to P01116. What should they check before assigning KRAS4B?",
-          "choices": [
-            "Whether the sample came from a lung tumor",
-            "Whether the structure contains glycine at position 12",
-            "Whether the modeled sequence includes distinguishing residues such as 151 and matches P01116-2"
-          ],
-          "correct": 2,
-          "explanation": "The parent entry displays 4A. Gly12 is shared. A short fragment might leave the isoform unresolved even when the gene assignment is secure.",
-          "refs": [
-            "b-uniprot-kras"
-          ]
-        },
-        {
-          "question": "A DNA assay finds KRAS G12D in a common coding exon. What would directly address whether both splice forms are expressed?",
-          "choices": [
-            "Transcript measurements that distinguish the alternative terminal coding regions",
-            "A second assay restricted to KRAS codon 12",
-            "A pooled measurement of ERK phosphorylation"
-          ],
-          "correct": 0,
-          "explanation": "A common hotspot can be transcribed into both splice forms. Form-specific RNA measurements address expression, although the abundance of each altered protein would require further evidence.",
-          "refs": [
-            "p6308466",
-            "p25561545"
-          ]
-        }
       ]
     },
     {
       "number": 3,
-      "title": "What a RAS structure can show",
-      "question": "Can two GTP-bound RAS molecules present different surfaces to an effector?",
-      "takeaway": "Bound nucleotide, switch conformation, domain contacts and membrane orientation are separate observations. A useful structural comparison specifies all four where the evidence permits.",
+      "title": "RAS structure and conformational state",
+      "takeaway": "The nucleotide in the binding pocket, the shape of the switches and the contacts between domains each constrain a structural interpretation. A soluble construct can leave membrane orientation unresolved.",
       "sections": [
         {
-          "title": "Locate the nucleotide in the fold",
+          "title": "The nucleotide-binding fold",
           "text": "The catalytic G-domain wraps around a guanine nucleotide. A phosphate-binding loop, often called the P-loop, spans residues 10–17 and includes Gly12 and Gly13. Farther along the chain, residues 116–119 and 143–147 help recognize and hold the guanine nucleotide. Sequence distance can therefore be misleading. Lys117 and Ala146 sit much closer to the nucleotide in the folded protein than a linear sequence diagram might suggest.",
           "refs": [
             "p28630043",
@@ -935,7 +874,7 @@
           ]
         },
         {
-          "title": "Ask what the terminal phosphate changes",
+          "title": "The terminal phosphate and the switch regions",
           "text": "Milburn and colleagues compared eight crystal structures across four lattices. The largest differences between GDP and a triphosphate analogue involved two exposed regions. They described switch I at residues 30–38 and switch II at 60–76. Some papers extend the first interval through residue 40. In the triphosphate geometry, Thr35 and Gly60 help organize contacts at the terminal phosphate. Its loss changes the surface available to partner proteins.",
           "refs": [
             "p2406906",
@@ -944,14 +883,14 @@
           ]
         },
         {
-          "title": "Read the active site cautiously",
+          "title": "Active-site geometry in a nucleotide analogue complex",
           "text": "A high-resolution H-Ras structure with the triphosphate analogue GppNp placed magnesium and bound waters in the pocket. Gln61 could approach a water molecule positioned for attack on the terminal phosphate. The same study found mobility in residues 61–65. The structure supports a possible catalytic arrangement. The position of one water molecule cannot settle every step of proton transfer or reveal the rate of the reaction.",
           "refs": [
             "p2196171"
           ]
         },
         {
-          "title": "Separate GTP loading from effector readiness",
+          "title": "GTP loading and effector binding",
           "text": "Solution nuclear magnetic resonance (NMR) allowed Spoerner and colleagues to examine Ras bound to natural GTP. The protein exchanged between a less populated state 1 with poor effector affinity and a dominant state 2 with higher affinity. Both carried GTP. State 1 and state 2 describe conformations within a nucleotide state. A partner that prefers one conformation can shift this distribution and change the behavior measured in an assay.",
           "refs": [
             "p20937837",
@@ -959,7 +898,7 @@
           ]
         },
         {
-          "title": "Check how much of RAF is present",
+          "title": "RAF constructs in structural models",
           "text": "A RAS-binding domain (RBD) from RAF recognizes the switch surface. The neighboring cysteine-rich domain (CRD) also engages KRAS. Perturbing the CRD interface reduced RAF1 activation more than it reduced binding in the study by Tran and colleagues. In another experiment, cryo-electron microscopy captured KRAS on BRAF while BRAF retained inhibitory contacts with its partners. Binding, recruitment and kinase activation can be separated experimentally.",
           "refs": [
             "p8332195",
@@ -968,52 +907,23 @@
           ]
         },
         {
-          "title": "Inspect a pocket in the right chemical state",
+          "title": "Pocket geometry and nucleotide state",
           "text": "Ostrem and colleagues found that a ligand attached to the cysteine introduced by G12C could expose a pocket below switch II. The compounds changed both switches and interfered with RAF binding. When looking at a structure, first identify the variant, nucleotide or analogue and other bound molecules. Then ask whether the residues of interest have coordinates. A loop missing from a model leaves its local geometry unresolved.",
           "refs": [
             "p24256730",
             "p2196171"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A solution experiment detects two interconverting populations in a sample containing Ras bound to GTP. Must one population have released phosphate?",
-          "choices": [
-            "Yes, each nucleotide has exactly one conformation.",
-            "No, GTP-bound Ras itself can populate states with different effector affinities.",
-            "Yes, the lower-affinity state is always nucleotide-free."
-          ],
-          "correct": 1,
-          "explanation": "NMR with the physiological nucleotide detected more than one conformation within the GTP-bound population. A separate measurement is needed to identify phosphate release.",
-          "refs": [
-            "p20937837"
-          ]
-        },
-        {
-          "question": "A variant preserves most of the measured KRAS–RAF1 binding but sharply reduces kinase activation. Which experiment gives a precedent?",
-          "choices": [
-            "Perturbing the KRAS interface with the RAF1 cysteine-rich domain",
-            "Counting KRAS transcripts in a tumor",
-            "Measuring the mass of a free nucleotide"
-          ],
-          "correct": 0,
-          "explanation": "Changes at this interface had a larger impact on activation than on measured binding. A binding-only screen could miss an important functional defect.",
-          "refs": [
-            "p33608534"
-          ]
-        }
       ]
     },
     {
       "number": 4,
-      "title": "Exchange, hydrolysis and the lifetime of a signal",
-      "question": "If a cell has more RAS-GTP, did RAS load GTP faster or lose it more slowly?",
-      "takeaway": "Occupancy is the fraction of RAS carrying a particular nucleotide. A rate describes change over time. Distinguish exchange, intrinsic hydrolysis and stimulated hydrolysis before assigning the cause of a higher active fraction.",
+      "title": "Exchange, hydrolysis and signal duration",
+      "takeaway": "Two cells with the same fraction of GTP-bound RAS can reach that state through different rates of nucleotide exchange and hydrolysis.",
       "sections": [
         {
-          "title": "Balance entry against exit",
-          "text": "Imagine 100 RAS molecules. A snapshot with 60 carrying GTP gives the same occupancy whether two molecules or twenty enter and leave that pool each minute. This is a teaching example. In an actual cell, replacement of bound GDP by GTP can replenish the active pool as hydrolysis returns molecules to GDP. A single measurement of RAS-GTP cannot identify the two opposing rates.",
+          "title": "Rates of activation and inactivation",
+          "text": "In a hypothetical pool of 100 RAS molecules, 60 carry GTP. The same occupancy is possible whether two molecules or twenty enter and leave the GTP-bound pool each minute. In an actual cell, replacement of bound GDP by GTP can replenish the active pool as hydrolysis returns molecules to GDP. A single measurement of RAS-GTP cannot identify the two opposing rates.",
           "refs": [
             "p2821624",
             "p9690470",
@@ -1021,14 +931,14 @@
           ]
         },
         {
-          "title": "Open the nucleotide pocket",
+          "title": "Nucleotide release",
           "text": "A guanine nucleotide exchange factor (GEF) speeds release of a bound nucleotide. In the H-Ras complex with Son of sevenless (SOS), a helix from SOS moves switch I aside. Changes around switch II make the pocket less favorable for the phosphate groups and magnesium. The binding sites for the base and sugar remain accessible. A new nucleotide can enter. Exchange therefore allows GDP to be replaced by GTP without attaching a phosphate directly to bound GDP.",
           "refs": [
             "p9690470"
           ]
         },
         {
-          "title": "Connect the receptor to the exchange factor",
+          "title": "Receptor coupling to the exchange factor",
           "text": "In Rat-1 fibroblasts, epidermal growth factor (EGF) promoted association of its receptor with SOS and the adaptor GRB2. A distinct second site on SOS can also bind RAS-GTP and favor further nucleotide release from another RAS molecule. This is positive feedback. In a membrane reconstitution, surface density strongly influenced exchange. The same concentration in a tube can correspond to very different local conditions at a membrane.",
           "refs": [
             "p8490966",
@@ -1037,7 +947,7 @@
           ]
         },
         {
-          "title": "Bring in a catalytic partner",
+          "title": "Catalytic assistance from a GAP",
           "text": "RAS can hydrolyze GTP slowly on its own. A GTPase-activating protein (GAP) accelerates that reaction. In a structure with GDP and aluminium fluoride mimicking the transition state, p120GAP contributes Arg789 close to Gly12 and Gln61 of H-Ras. A bulky side chain at residue 12 can interfere with this geometry. The GAP domain of neurofibromin, encoded by NF1, also stimulated normal H-Ras but failed to stimulate the G12V protein in the reported assay.",
           "refs": [
             "p6148703",
@@ -1046,59 +956,29 @@
           ]
         },
         {
-          "title": "Read a matched rate experiment",
+          "title": "Phosphate release from purified G-domains",
           "text": "Johnson and colleagues followed phosphate release from purified human G-domains under single-turnover conditions. Each labeled substrate reports a hydrolysis event. The experiment avoids repeated cycles of nucleotide loading that could obscure the reaction being studied. At 37 °C the fitted rates for K-Ras4B, N-Ras and H-Ras alone were 6, 6 and 16 in units of 10⁻³ min⁻¹. The authors reported asymmetric 68% confidence limits, which are retained in the assay explorer.",
           "refs": [
             "p28630043"
           ]
         },
         {
-          "title": "Interpret the RAF comparison",
+          "title": "Differences in RAF binding",
           "text": "With the RAF binding domain present, the K-Ras4B estimate rose from 6 to 11 in the same units. The N-Ras fit stayed at 6, and H-Ras gave 14. The authors found an effect on K-Ras but did not assign one to the other two proteins. For scale, 11 × 10⁻³ min⁻¹ means 0.011 per minute. It measures hydrolysis in that particular complex. The experiment used a binding fragment and cannot determine how rapidly a complete RAF kinase phosphorylates MEK.",
           "refs": [
             "p28630043",
             "p8413257"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Two samples have the same RAS-GTP fraction at one time point. How could you test whether their cycles run at different rates?",
-          "choices": [
-            "Measure total RAS in the same samples only.",
-            "Assume equal occupancy implies equal hydrolysis.",
-            "Follow nucleotide exchange and phosphate release separately over time."
-          ],
-          "correct": 2,
-          "explanation": "A snapshot gives a fraction. Independent time courses can separate rates that balance one another at that fraction.",
-          "refs": [
-            "p9690470",
-            "p28630043"
-          ]
-        },
-        {
-          "question": "In the Johnson experiment, which statement describes K-Ras4B with the RAF binding domain?",
-          "choices": [
-            "The fitted hydrolysis rate was 0.011 min⁻¹, with reported 68% limits of 0.010–0.013 min⁻¹.",
-            "RAF phosphorylated 11% of cellular MEK each minute.",
-            "The whole-cell hydrolysis rate was 11 min⁻¹ with 95% limits."
-          ],
-          "correct": 0,
-          "explanation": "Apply the 10⁻³ scale to the estimate and both limits. The measurement concerns an isolated G-domain under single-turnover conditions.",
-          "refs": [
-            "p28630043"
-          ]
-        }
       ]
     },
     {
       "number": 5,
-      "title": "How RAS reaches and organizes a membrane",
-      "question": "Why can two prenylated proteins have different cellular addresses and different signaling outputs?",
-      "takeaway": "Follow the protein through chemical processing, delivery to a compartment and local organization within its membrane. Each step calls for a different readout.",
+      "title": "Processing, trafficking and membrane organization",
+      "takeaway": "Chemical modification of the RAS tail helps determine which membranes the protein reaches. Local organization then shapes its access to signaling partners.",
       "sections": [
         {
-          "title": "Modify the end of the chain",
+          "title": "Processing at the carboxyl terminus",
           "text": "The final four residues of a newly made RAS protein form a CaaX motif. The cysteine receives a farnesyl group through a sulfur linkage. RCE1 removes the last three residues, exposing the carboxyl group of the modified cysteine. ICMT methylates that group. Fibroblasts lacking either processing enzyme showed altered localization of farnesylated Ras reporters. A protein may therefore carry a lipid and still fail to reach its normal destination.",
           "refs": [
             "p15659645",
@@ -1107,7 +987,7 @@
           ]
         },
         {
-          "title": "Find a second targeting signal",
+          "title": "A second signal for membrane targeting",
           "text": "The prenyl group increases affinity for membranes throughout a cell. H-Ras and N-Ras use additional palmitoyl groups, while K-Ras4B uses a positively charged stretch rich in lysine. K-Ras4A combines palmitoylation with two basic regions. Disrupting just one route in K-Ras4A left some plasma membrane targeting. A perturbation effective against the 4B tail may leave a significant fraction of 4A at the membrane.",
           "refs": [
             "p2208277",
@@ -1115,7 +995,7 @@
           ]
         },
         {
-          "title": "Follow reversible palmitoylation",
+          "title": "Reversible palmitoylation",
           "text": "Palmitate can be added and removed. In the H-Ras and N-Ras trafficking study by Rocks and colleagues, removing palmitate redistributed protein over internal membranes. Replacement at the Golgi trapped it for another trip to the cell surface. Individual sites can do different jobs. In H-Ras mutants carrying only one palmitate, modification at Cys181 supported efficient transport beyond the Golgi. A palmitate at Cys184 alone supported that step poorly.",
           "refs": [
             "p15705808",
@@ -1123,7 +1003,7 @@
           ]
         },
         {
-          "title": "Consider the cost of maintaining location",
+          "title": "Maintenance of plasma membrane localization",
           "text": "A cell contains far more membrane than the plasma membrane alone. A protein that binds lipids can become dispersed. Schmick and colleagues combined living-cell measurements with a spatial model in which the carrier PDEδ extracts misplaced K-Ras, Arl2 helps unload it and recycling vesicles restore surface enrichment. In the splice-form comparison, PDE6δ extracted K-Ras4B much more readily than K-Ras4A. A trafficking mechanism established for one tail needs testing on the other.",
           "refs": [
             "p24725411",
@@ -1131,7 +1011,7 @@
           ]
         },
         {
-          "title": "Measure organization within the surface",
+          "title": "Organization within the membrane",
           "text": "Nanoclusters are small local groups of membrane-associated molecules. Researchers labeled Ras on membrane sheets and asked whether the observed positions were more concentrated than a random spatial distribution would predict. Activated H-Ras and K-Ras occupied distinct domains. In another study, disturbing the actin cytoskeleton disrupted K-Ras G12V clusters and signaling while H-Ras G12V was less dependent on actin. The analysis asks how molecules are arranged at a given density.",
           "refs": [
             "p12527752",
@@ -1139,7 +1019,7 @@
           ]
         },
         {
-          "title": "Test the lipids and the orientation",
+          "title": "Lipid composition and protein orientation",
           "text": "In cells depleted of phosphatidylserine, adding back selected lipids with unequal fatty-acid chains restored K-Ras G12V clustering. Other species were less effective despite sharing a headgroup. A separate nanodisc experiment showed how a membrane could mask an effector surface on K-Ras4B. G12D favored a more exposed arrangement and faster association with an ARAF binding domain. Lipid preference and presentation of a binding surface are distinct physical effects.",
           "refs": [
             "p28041850",
@@ -1147,40 +1027,11 @@
           ]
         },
         {
-          "title": "Interpret a change in lipid identity",
-          "text": "In COS cells treated with farnesyltransferase inhibitors, N-Ras and both K-Ras splice forms could acquire a geranylgeranyl group and remain in the membrane fraction. H-Ras processing and membrane association were sensitive to the inhibitors. A separate K-Ras study found that geranylgeranylation failed to support the same clustering as farnesylation. To evaluate escape, ask three questions. Which lipid was attached? Where did the protein go? What signaling remained?",
+          "title": "Consequences of an alternative lipid modification",
+          "text": "In COS cells treated with farnesyltransferase inhibitors, N-Ras and both K-Ras splice forms could acquire a geranylgeranyl group and remain in the membrane fraction. H-Ras processing and membrane association were sensitive to the inhibitors. A separate K-Ras study found that geranylgeranylation failed to support the same clustering as farnesylation. Lipid identity, membrane localization and residual signaling therefore provide complementary evidence of escape.",
           "refs": [
             "p9162087",
             "p12527752"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A farnesyltransferase inhibitor leaves K-Ras in a membrane fraction. What is the most informative next comparison?",
-          "choices": [
-            "Conclude that the drug missed its enzyme target.",
-            "Identify the attached lipid and assess clustering and signaling separately.",
-            "Assume H-Ras remained in the same compartment."
-          ],
-          "correct": 1,
-          "explanation": "Alternative lipid attachment can preserve a membrane fraction while changing the finer organization that supports signaling.",
-          "refs": [
-            "p9162087",
-            "p12527752"
-          ]
-        },
-        {
-          "question": "A K-Ras4A construct loses its palmitoylation site but retains some surface localization. Which observation helps explain this?",
-          "choices": [
-            "It has two basic regions that can contribute to membrane delivery.",
-            "It carries exactly the same C-terminal sequence as K-Ras4B.",
-            "RCE1 converts any nearby lysine into a palmitoyl group."
-          ],
-          "correct": 0,
-          "explanation": "The 4A tail integrates palmitoylation with a bipartite basic signal. Experiments perturbing each signal separately resolved their contributions.",
-          "refs": [
-            "p25561545"
           ]
         }
       ]
@@ -1188,11 +1039,10 @@
     {
       "number": 6,
       "title": "Signaling branches and feedback",
-      "question": "Why can ERK activity return while a selective RAS inhibitor is still present?",
-      "takeaway": "Trace what each experiment perturbs and measures. RAF recruitment, kinase activity, phosphorylation of ERK and cell survival occur at different points. Feedback can change the inputs between an early measurement and a late one.",
+      "takeaway": "Recruitment of RAF, kinase activity, ERK phosphorylation and survival measure different stages of signaling. Feedback can change the inputs between early and late measurements.",
       "sections": [
         {
-          "title": "Follow the input to RAS",
+          "title": "Receptor input to RAS",
           "text": "An activated epidermal growth factor receptor can bring the adaptor GRB2 and the exchange factor SOS into a complex. SOS helps load RAS with GTP. SHP2, a protein phosphatase, can support this receptor input. In cells exposed to a SHP2 inhibitor, directing SOS1 to the membrane restored signaling to ERK under the tested conditions. This bypass experiment places at least part of the effect upstream of productive exchange. SHP2 can also act on phosphorylated RAS itself.",
           "refs": [
             "p8490966",
@@ -1201,7 +1051,7 @@
           ]
         },
         {
-          "title": "Separate binding from activation",
+          "title": "Binding and activation",
           "text": "GTP-bound RAS can capture RAF through its RAS-binding domain. A second contact with the cysteine-rich domain of RAF1 contributes to activation. In a structure with intact BRAF, KRAS could bind while BRAF remained inhibited. Membrane recruitment helped complete activation in the corresponding biochemical system. A separate complex of active MRAS, SHOC2 and the phosphatase PP1C facilitates removal of an inhibitory phosphate from RAF. Active RAF can phosphorylate MEK, which in turn activates ERK.",
           "refs": [
             "p8332195",
@@ -1212,7 +1062,7 @@
           ]
         },
         {
-          "title": "Find the returning signal",
+          "title": "Feedback to the receptor",
           "text": "With growth factor still present, an initial burst of RAS activity can subside. In the experiment by Langlois and colleagues, this decline accompanied phosphorylation of SOS and separation of SOS from GRB2. Blocking MEK prevented both changes and prolonged RAS activation. The result supports negative feedback through the kinase cascade. Blocking output can therefore increase input. In pancreatic cancer cells carrying KRAS G12C, the SOS1 inhibitor BI-3406 blunted the rise in phosphorylated MEK observed during treatment with trametinib.",
           "refs": [
             "p7592690",
@@ -1220,7 +1070,7 @@
           ]
         },
         {
-          "title": "Resolve the source of a rebound",
+          "title": "Wild-type RAS and signaling rebound",
           "text": "A G12C inhibitor can suppress one mutant protein while leaving wild-type H-Ras and N-Ras able to respond to receptors. In a panel of G12C models, the wild-type proteins regained or increased GTP loading during treatment. SHP2 inhibition curtailed the response. The relevant receptor varied across models. A separate comparison found more ERK rebound in colorectal than in lung cancer lines, with a prominent contribution from EGFR in the colorectal systems. An ERK measurement alone cannot identify the RAS protein responsible.",
           "refs": [
             "p31776128",
@@ -1228,7 +1078,7 @@
           ]
         },
         {
-          "title": "Ask what else PI3K needs",
+          "title": "Additional inputs to PI3K",
           "text": "Disrupting contact between RAS and the catalytic p110α subunit of phosphoinositide 3-kinase (PI3K) reduced tumor development in mouse models. In KRAS-mutant lung cancer lines, maintaining PI3K and AKT signaling also required input from the insulin-like growth factor 1 receptor. Farther downstream, a separate insulin study showed that AKT phosphorylation of TSC2 displaced a RHEB-inhibitory complex from lysosomes. This permits RHEB to stimulate mTOR complex 1 when nutrients also support its localization there. Each link has its own experimental context.",
           "refs": [
             "p17540175",
@@ -1237,7 +1087,7 @@
           ]
         },
         {
-          "title": "Look beyond the main kinase cascades",
+          "title": "The RalGDS branch",
           "text": "RalGDS binds RAS and promotes nucleotide exchange on another GTPase, Ral. RalGDS cooperated with activated RAF in a fibroblast transformation assay without a comparable increase in MAP kinase output. Phospholipase C epsilon (PLCε) is a different effector. GTP-bound H-Ras stimulated phospholipid cleavage by PLCε in a membrane reconstitution. Another group saw stimulation in cells and no activation in their purified assay. Membrane presentation is one experimental difference to examine before generalizing a negative result.",
           "refs": [
             "p8663585",
@@ -1247,7 +1097,7 @@
           ]
         },
         {
-          "title": "Distinguish dependence from direct contact",
+          "title": "Functional dependence and physical contact",
           "text": "Removing the GTPase RAC1 impaired tumor formation in a mouse lung model driven by activated Kras. That genetic result establishes a requirement in this setting without identifying a direct binding event. In the pancreas, transcriptional regulators YAP1 and TAZ supported early tissue remodeling through JAK–STAT3 signaling in mice. In a different model, some established pancreatic tumors relapsed after mutant Kras was switched off. Extra copies of Yap1 supported a growth program with TEAD2 and E2F. A pathway can assist initiation and later permit escape.",
           "refs": [
             "p17804720",
@@ -1255,47 +1105,15 @@
             "p24954535"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "After G12C inhibition, ERK phosphorylation recovers at 48 hours. Which measurement would distinguish feedback through other RAS proteins from recovery of K-Ras activity?",
-          "choices": [
-            "Quantify total ERK in the starting cells.",
-            "Resolve GTP loading of K-Ras, H-Ras and N-Ras at early and late time points.",
-            "Repeat the late ERK measurement with a second antibody only."
-          ],
-          "correct": 1,
-          "explanation": "Separate measurements can reveal a rise in active wild-type H-Ras or N-Ras even while the K-Ras signal remains low. The identity of the upstream receptor still needs separate evidence.",
-          "refs": [
-            "p31776128",
-            "p32430388"
-          ]
-        },
-        {
-          "question": "Which finding gives the clearest evidence that KRAS binding alone can leave BRAF inactive?",
-          "choices": [
-            "A structure captured KRAS on an inhibited BRAF complex, and biochemical activation still required membrane recruitment.",
-            "RAC1 loss impaired lung tumor formation in mice.",
-            "Some pancreatic tumors acquired extra copies of Yap1."
-          ],
-          "correct": 0,
-          "explanation": "The structural and functional measurements address recruitment and kinase activation in the same system. Genetic dependencies elsewhere cannot resolve that physical step.",
-          "refs": [
-            "p37516774",
-            "p17804720",
-            "p24954535"
-          ]
-        }
       ]
     },
     {
       "number": 7,
-      "title": "What changes when a single residue changes?",
-      "question": "Can two oncogenic variants at the same position reach the active state by different routes?",
-      "takeaway": "Match the gene, residue, protein construct and regulator. One allele can alter exchange, hydrolysis and partner recognition by different amounts. A comparison of rates only makes sense against the right control.",
+      "title": "Allele-specific effects on RAS activity",
+      "takeaway": "A single substitution can affect nucleotide exchange, hydrolysis and partner recognition to different degrees. The measured effect depends on the protein construct and regulator.",
       "sections": [
         {
-          "title": "Start with the absolute rate",
+          "title": "Absolute hydrolysis rates",
           "text": "Hunter and colleagues compared purified KRAS proteins under matched conditions. In units of 10⁻⁵ s⁻¹ the intrinsic hydrolysis estimates were 68 for wild type, 49 for G12C, 19 for G12D, 4.2 for G12V, 1.8 for G12R and 1.3 for G12A. Each mutant was much less active than wild type with p120GAP present. G12C still hydrolyzes GTP on its own, giving it a route back to the GDP state recognized by early covalent inhibitors.",
           "refs": [
             "p26037647",
@@ -1303,7 +1121,7 @@
           ]
         },
         {
-          "title": "Compare routes into the active pool",
+          "title": "Routes into the GTP-bound pool",
           "text": "The A146T substitution shifts switch I away from the nucleotide pocket. In a K-Ras4B comparison, GDP departed about twelve times faster than from wild type and SOS1 accelerated exchange further. Sensitivity to GAP stimulation was largely preserved. K117N provides a useful caution. A transfection study found more RAS-GTP than with wild type. A low-expression breast epithelial model found no significant increase after growth factor stimulation. Neither cellular measurement gives the isolated exchange constant for K117N.",
           "refs": [
             "p30952657",
@@ -1312,7 +1130,7 @@
           ]
         },
         {
-          "title": "Keep a conflict visible",
+          "title": "Conflicting observations for G13D",
           "text": "G13D exchanged nucleotide rapidly in a nuclear magnetic resonance experiment. Its response to the GAP neurofibromin remains disputed. Rabara and colleagues reported a G13D rate about 69% of the wild-type estimate, with wide uncertainty. McFall and colleagues found about 0.4% of their wild-type rate. They also separated wild-type N-Ras and H-Ras from the K-Ras signal in colorectal cells. Compare the protein preparations, assay range and individual RAS signals before inferring an effect on mutant K-Ras from total RAS-GTP.",
           "refs": [
             "p34725361",
@@ -1321,7 +1139,7 @@
           ]
         },
         {
-          "title": "Test the regulator at codon 61",
+          "title": "Regulation of KRAS Q61H",
           "text": "Replacing catalytic Gln61 can impair hydrolysis. With KRAS Q61H, the tested SOS1 and RASA1 fragments failed to accelerate exchange and hydrolysis, respectively. Some pancreatic cancer models retained phosphorylated ERK during SHP2 inhibition. Q61L still showed some SOS1 responsiveness in the same exchange study. In 2026 Wang and colleagues showed that a chemical group supplied by a small molecule could help restore hydrolysis across Q61H, Q61K, Q61L and Q61R. Their maximum twentyfold increase describes the panel. Individual variants need their own estimates.",
           "refs": [
             "p34725361",
@@ -1329,7 +1147,7 @@
           ]
         },
         {
-          "title": "Identify the missing interaction",
+          "title": "Impaired interactions of KRAS G12R",
           "text": "KRAS G12R interacted poorly with the p110α subunit of PI3K. The SOS1 catalytic fragment also had little effect, although another exchange factor, RASGRP1, could still act. In a pancreatic injury model, G12R and G12V produced weaker AKT and RAC1 responses than G12D. Sustained AKT activation restored the ability of G12R to promote tumor formation in that model. This links an early tissue phenotype to a specific signaling deficit. Established cancers can have additional adaptations.",
           "refs": [
             "p31649109",
@@ -1337,7 +1155,7 @@
           ]
         },
         {
-          "title": "Reconcile two N-Ras experiments",
+          "title": "Two measurements of N-Ras binding",
           "text": "For isolated N-Ras, the reported dissociation constants for the BRAF binding domain were 0.08 μM with G12D and 0.28 μM with Q61R. Lower values indicate tighter binding in that assay. Yet a cellular energy-transfer assay found stronger relative BRAF engagement with Q61R than with G12D. Nucleotide occupancy, full-length binding partners and cellular context differ. In the mouse comparison, Q61R and Q61K promoted melanoma initiation more efficiently than Q61H. Established tumors showed much less separation in growth rates.",
           "refs": [
             "p25252692",
@@ -1345,41 +1163,10 @@
           ]
         },
         {
-          "title": "Respect the detection limit",
+          "title": "Limits of detection",
           "text": "In a matched H-Ras experiment, adding a RAF fragment containing both the RAS-binding and cysteine-rich domains barely changed the fitted rate for G12V. For Q61L, the fitted rate was 0.00061 min⁻¹ alone and fell below detection with RAF. Any positive rate sufficiently close to zero could give that result. The assay explorer retains the detection limit and leaves the second value empty. A ratio using zero in that position would misrepresent the measurement.",
           "refs": [
             "p21098031"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A G13D sample gives a lower total RAS-GTP signal after a receptor inhibitor. Which result would support a contribution from other RAS proteins?",
-          "choices": [
-            "Only the total cellular protein concentration changed.",
-            "The same sample contained a G13D DNA variant before treatment.",
-            "N-Ras-GTP and H-Ras-GTP fell while K-Ras-GTP was unchanged."
-          ],
-          "correct": 2,
-          "explanation": "The last result separates changes in different RAS proteins. Resolving the K-Ras mutant from any wild-type K-Ras in the same sample may need an additional measurement.",
-          "refs": [
-            "p33153459",
-            "p31611389"
-          ]
-        },
-        {
-          "question": "What distinguishes the evidence for KRAS A146T from the cellular K117N comparisons?",
-          "choices": [
-            "Both studies directly measured the same twelvefold rise in intrinsic hydrolysis.",
-            "A146T was tested in a GDP-release assay that isolated an exchange step.",
-            "A146T eliminated the need to measure GAP activity."
-          ],
-          "correct": 1,
-          "explanation": "The direct release experiment and GAP comparison support enhanced exchange for A146T. A cell-based pull-down integrates several influences on the GTP-loaded pool.",
-          "refs": [
-            "p30952657",
-            "p20570890",
-            "p25705018"
           ]
         }
       ]
@@ -1387,18 +1174,17 @@
     {
       "number": 11,
       "title": "Nutrients, neighboring cells and immune responses",
-      "question": "Which dependencies belong to a RAS-mutant cell, and which emerge only in the tissue around it?",
-      "takeaway": "A tumor combines several types of cells. Track the source and fate of a nutrient, the cells producing and receiving a signal, and how these relationships change during treatment.",
+      "takeaway": "The same nutrient can pass between several cell types in a tumor. The source of a metabolite or signal and the cells that receive it can change during treatment.",
       "sections": [
         {
-          "title": "Follow glucose beyond uptake",
+          "title": "Glucose metabolism beyond uptake",
           "text": "In mice with pancreatic ductal adenocarcinoma driven by inducible Kras G12D, withdrawal of the oncogene changed glucose metabolism. One important destination for glucose carbon was ribose, a building block for nucleotides. The tumors used the nonoxidative branch of the pentose phosphate pathway to rearrange sugar intermediates into ribose. This route can supply ribose independently of NADPH production in the oxidative branch. High glucose uptake alone would have missed the difference.",
           "refs": [
             "p22541435"
           ]
         },
         {
-          "title": "Separate carbon supply from redox control",
+          "title": "Carbon supply and redox control",
           "text": "In pancreatic cancer models studied by Son and colleagues, glutamine supplied aspartate. In the cytoplasm, the enzyme GOT1 converted aspartate to oxaloacetate. Conversion through malate to pyruvate helped maintain reducing capacity through NADPH. Interrupting the pathway raised reactive oxygen species and lowered reduced glutathione. In a different setting, isotope tracing in mice with lung tumors showed little entry of glutamine carbon into the tricarboxylic acid cycle. Glucose contributed substantially. Which tissue was sampled and which metabolic product was measured both matter.",
           "refs": [
             "p23535601",
@@ -1406,7 +1192,7 @@
           ]
         },
         {
-          "title": "Consider whole proteins as nutrients",
+          "title": "Whole proteins as nutrients",
           "text": "Macropinocytosis brings extracellular fluid and its contents into a cell in large vesicles. Breaking down the captured proteins supplied amino acids to RAS-transformed cells, reducing their dependence on free glutamine. The mechanism varied by allele. KRAS G12R interacted poorly with PI3Kα and failed to drive uptake as effectively as G12D or G12V in a controlled comparison. Yet some established G12R pancreatic cancer lines maintained uptake through elevated PI3Kγ activity independent of mutant KRAS.",
           "refs": [
             "p23665962",
@@ -1414,21 +1200,21 @@
           ]
         },
         {
-          "title": "Trace the contribution of neighboring cells",
+          "title": "Contributions from neighboring cells",
           "text": "In models of pancreatic cancer, nearby stellate cells supplied alanine. The cancer cells promoted autophagy, a cellular recycling process, in the stellate cells. Those cells released alanine that cancer cells could use to supply carbon to the tricarboxylic acid cycle and to make other amino acids and lipids. This exchange gives a concrete reason to distinguish a nutrient requirement in an isolated cell line from its dependence on nutrients available in tissue.",
           "refs": [
             "p27509858"
           ]
         },
         {
-          "title": "Identify both ends of an immune signal",
+          "title": "Sources and recipients of GM-CSF",
           "text": "Pancreatic ductal cells expressing Kras G12D produced more granulocyte–macrophage colony-stimulating factor (GM-CSF) in a mouse study. This signal recruited myeloid cells bearing Gr1 and CD11b. Reducing GM-CSF production impaired growth of the pancreatic cells in mice, and that effect depended on CD8 T cells. The study also observed increased GM-CSF in human precursor lesions. The human staining establishes expression. The mouse perturbations provide the evidence for how those cells influenced one another.",
           "refs": [
             "p22698407"
           ]
         },
         {
-          "title": "Distinguish immune memory from target binding",
+          "title": "Immune memory and target binding",
           "text": "After immune-competent mice cleared KRAS G12C tumors during AMG 510 treatment, they could reject closely related tumors bearing G12D. The shared tumor background makes acquired immunity to shared antigens a plausible explanation. G12D lacks the cysteine that AMG 510 targets. Tumor rejection in this setting therefore gives no evidence that the compound binds G12D directly. The observation also leaves open whether an analogous immune response will occur in people.",
           "refs": [
             "p31666701",
@@ -1436,41 +1222,11 @@
           ]
         },
         {
-          "title": "Account for time and allele",
+          "title": "Timing and allele specificity",
           "text": "In mouse pancreatic cancers, early G12D inhibition with MRTX1133 brought more CD11c-positive cells and T cells close to cancer cells. The pattern reversed during prolonged treatment. McAndrews and colleagues implicated CDK8, increased CXCL2 secretion and reduced FAS expression in resistance. A December 2026 report described a separate, cell-intrinsic mechanism. In G12V models, mutant KRAS interacted with JAK1 and dampened responses to interferon gamma. The studies describe different alleles and systems. Neither establishes a clinical test for selecting immunotherapy.",
           "refs": [
             "p42436354",
             "p43171494"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A tracer study finds little glutamine carbon in the tricarboxylic acid cycle of a mouse lung tumor. What can it establish?",
-          "choices": [
-            "Glutamine contributed little carbon to that measured pool under the study conditions.",
-            "Pancreatic cancers cannot use glutamine to maintain redox balance.",
-            "All glutamine-dependent processes in all cells of the lung tumor were absent."
-          ],
-          "correct": 0,
-          "explanation": "A tracer follows a defined molecule into a defined product. The pancreatic study examined a different tissue and a pathway that supports reducing capacity.",
-          "refs": [
-            "p23535601",
-            "p26853747"
-          ]
-        },
-        {
-          "question": "Why does rejection of a related G12D tumor after clearance of a G12C tumor require an immune interpretation?",
-          "choices": [
-            "The G12D protein necessarily carries a second cysteine at residue 12.",
-            "The result proves that the small molecule inhibits every RAS allele.",
-            "The related tumors share antigens, while G12D lacks the cysteine used for drug attachment."
-          ],
-          "correct": 2,
-          "explanation": "The challenge experiment supports immunity to a shared feature of the tumors. A direct drug effect on G12D would require independent evidence of binding and activity.",
-          "refs": [
-            "p31666701",
-            "p24256730"
           ]
         }
       ]

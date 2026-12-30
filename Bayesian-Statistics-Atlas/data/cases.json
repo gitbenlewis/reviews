@@ -2,97 +2,93 @@
   {
     "id": "inspections",
     "title": "Five inspections",
-    "question": "Why do two analysts disagree?",
-    "story": "An inspector finds three successes in five attempts. Both analysts began at an average of one success in two. One was much more certain. Your task is to reserve places for the next ten successes or failures.",
+    "story": "An inspector counts three passes in five attempts. Two analysts both started at 50% but assigned that expectation different weights. The shipping decision concerns the next ten items.",
     "steps": [
       [
         1,
-        "Start with three in five. Switch from four to forty prior units. Record both means. Flip the first outcome and check which mean moves more."
+        "Three passes give posterior means of 5/9 or 23/45 under prior concentrations of four or forty. Reversing one outcome moves the first mean by 1/9 and the second by 1/45."
       ],
       [
         2,
-        "A colleague repeats a flag from the same report. Compare that with independent confirmation. Explain which denominator changes."
+        "A second copy of the same flag adds no evidence. A genuinely independent inspection with the same performance multiplies the odds again."
       ],
       [
         3,
-        "Before revealing the observations, choose what would surprise you under each prior. Treat the 8/10 example as a different batch."
+        "In a separate batch, eight or more passes in ten would be rare under Beta(2, 8). The threshold was set before the observations."
       ],
       [
         4,
-        "Return to the original five inspections. Contrast a shortage charge of four with equal costs. Which places would you reserve?"
+        "The original Beta(5, 4) forecast favors eight places when a shortage costs four times as much as an empty slot. Equal costs favor six."
       ]
     ],
     "reading": "The 90% interval describes a rate. The batch forecast describes ten new outcomes. With four units per shortage, seven places cover about 79.86% of the forecast. That falls short of 80%, even though the rounded percentage may look sufficient.",
-    "prompt": "Record the five outcomes, prior strength, posterior interval, forecast tail, loss and capacity. What breaks if the equipment changes midway?"
+    "heading": "Prior weight and shipping capacity"
   },
   {
     "id": "sites",
     "title": "Six sites",
-    "question": "What travels from one site to another?",
-    "story": "Site A reports two successes from two attempts. Site D reports 31 from 50. You need a forecast for a new team and a forecast for another attempt at A. The small denominators are part of the evidence.",
+    "story": "Site A reports two successes from two attempts. Site D reports 31 from 50. A forecast for another attempt at A can use information that is unavailable for a new team.",
     "steps": [
       [
         5,
-        "Warm up with a different unit problem. Keep the event count fixed while converting exposure from hours to minutes."
+        "Exposure plays the role of a denominator for event rates. Changing hours to minutes leaves the forecast for the same time window unchanged."
       ],
       [
         6,
-        "Compare uncertainty about a mean with uncertainty for one new observation. Say which prediction a new team needs."
+        "A new observation adds measurement noise to uncertainty about the mean. A forecast for a new team likewise has to allow for variation across teams."
       ],
       [
         7,
-        "Hide site A. Change only the scoreable count and watch the training weights. Repeat with D. Decide whether information can transfer if E records a different outcome."
+        "At A, the model gives a pass probability of 0.67217 with all six sites and 0.56548 when A is withheld. Revising the withheld outcome affects the score alone."
       ],
       [
         8,
-        "Check an ordered sample from a separate process. A total alone cannot diagnose a broken independence assumption."
+        "A separate ordered sample shows why even matching totals can conceal a failure of independence. The two sequences have one and eleven switches."
       ]
     ],
     "reading": "A group-level forecast averages over uncertainty in a new rate. At a known site, its own previous results also update its rate. A changed definition may invalidate this exchange even if the model can fit every total.",
-    "prompt": "Name the target site, denominator, holdout unit, score and shared assumptions. State one operational difference that would change your model."
+    "heading": "Forecasts for existing and new sites"
   },
   {
     "id": "chains",
     "title": "A convincing failure",
-    "question": "Which simulation would you withhold?",
-    "story": "You know the target from the five inspections. Someone presents a reassuring pooled mean and very high acceptance. Check what each chain actually explored before signing off.",
+    "story": "The five inspections give an exact posterior. A simulation appears to agree with its mean, yet high acceptance can coexist with very short moves.",
     "steps": [
       [
         1,
-        "Compute the analytic target and compare a fresh batch of independent draws with its Monte Carlo error."
+        "Three successes and two failures update Beta(2, 2) to Beta(5, 4). Its mean of 5/9 provides a benchmark for a simulated mean."
       ],
       [
         8,
-        "Use the switch statistic to explain how the wrong pattern can hide behind a reasonable total."
+        "Two sequences can agree on a total yet have very different switch counts. Pooled draws can conceal a similar loss of information about the order of samples."
       ],
       [
         9,
-        "Compare three runs on the same axes. Read the ranks and autocorrelations. Then compare calibration across many simulated datasets."
+        "The tiny-step run has an R-hat near 3.46. The tuned run is near 1.00027. Chain ranks and autocorrelation show the difference in exploration."
       ]
     ],
     "reading": "The small proposal can make almost every transition acceptable while leaving the chains near their starting values. A precise-looking average does not repair unexplored regions. Changing a sampler can address exploration. Changing an observation model addresses a different problem.",
-    "prompt": "Record the target, seed, chain means, R-hat, effective sizes and error of the mean. Which problems need a computational change and which need new assumptions?"
+    "heading": "Poor mixing behind a plausible average"
   },
   {
     "id": "aml",
     "title": "Evidence and decisions",
-    "question": "What does a threshold promise?",
-    "story": "This investigation uses three separate fictional datasets. First decide whether two studies are comparable. Then audit a one-arm rule. Finally use the two arms of the fictional acute myeloid leukemia study LUMEN-301 to ask how the outcome definition changes a result.",
+    "story": "Three fictional datasets address distinct decisions. Historical comparability matters for borrowing, the analysis schedule affects a one-arm rule, and the endpoint changes a two-arm contrast in LUMEN-301.",
     "steps": [
       [
         10,
-        "Compare an aligned and conflicting current study. Keep no borrowing on the page alongside the discounted and mixture estimates."
+        "The historical component receives a weight of about 0.224 with three successes in ten, compared with about 0.708 with seven in ten. The current study alone remains the baseline."
       ],
       [
         11,
-        "Specify a rule before opening its operating characteristics. At a true rate of one half, count paths that cross for the first time."
+        "At a true rate of one half, a final analysis at 20 gives a 5.7659% chance of declaring success. Adding a look at ten raises this to 8.8888% at the same 0.95 threshold."
       ],
       [
         12,
-        "Keep the planned assignments. Compare both day-60 outcomes at zero and five percentage points. Vary both arms’ priors together."
+        "The probability of a benefit larger than five percentage points drops from 0.64788 for broad response to 0.49360 for strict complete remission under the original priors."
       ]
     ],
-    "reading": "A posterior statement conditions on one dataset. A repeated-study probability depends on the decision schedule. The two-arm comparison uses a different population and a different quantity. Historical results in lab 10 never enter LUMEN-301.",
-    "prompt": "Save the rule, threshold, false-positive probability, power and expected sample size. Then identify the separate AML population, endpoint, margin and sensitivity analysis."
+    "reading": "A posterior statement conditions on one dataset. A repeated-study probability depends on the decision schedule. The two-arm comparison uses a different population and a different quantity. Historical results from the borrowing example never enter LUMEN-301.",
+    "heading": "Three ways to define success in a trial"
   }
 ]

@@ -20,7 +20,7 @@
     ["6", "A slope with a prior", "normal_slope", "The slope moves from 0.7 to a posterior mean of 0.5. At x = 2 the mean response has variance 4/14 and a new response has variance 1 + 4/14."],
     ["7", "Six sites and the next site", "site_prediction", "With A included, its next outcome has success probability 0.672170. With A held out, two successes in two trials have probability 0.352753 and log score −1.041986."],
     ["8", "The total and the sequence", "switch_counts", "The clustered sequence switches once. The predictive probability of at most one switch is 0.016699. Conditional on six successes, it is 2/924."],
-    ["9", "Find the unreliable chain", "chain_comparison", "On the exercise stream, narrow proposals give a pooled mean of 0.560046 near 5/9. The four chain means still span 0.188905 to 0.924575."],
+    ["9", "Agreement across Markov chains", "chain_comparison", "On the exercise stream, narrow proposals give a pooled mean of 0.560046 near 5/9. The four chain means still span 0.188905 to 0.924575."],
     ["10", "When the historical sample disagrees", "historical_weight", "Half borrowing gives a mean of 0.50. The mixture assigns 0.224448 weight to the historical component and gives a mean of 0.384769."],
     ["11", "A posterior threshold and repeated studies", "stopping_rule", "The boundaries are 8/10 and 14/20. At a true rate of one half the declaration probability rises from 0.057659 with one look to 0.088888 with two."],
     ["12", "A Bayesian reading of LUMEN-301", "arm_difference", "The broad response difference exceeds 0.05 with probability 0.647875. The strict complete remission difference exceeds it with probability 0.493600."]

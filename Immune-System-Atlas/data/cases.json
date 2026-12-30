@@ -5,16 +5,9 @@
       "title": "A first breath",
       "icon": "airway",
       "setup": "A respiratory virus reaches the ciliated lining of a previously unexposed airway. Assume there is no useful pre-existing antibody or T cell memory against this virus.",
-      "prompt": "What can act before a rare matching T cell has multiplied?",
-      "choices": [
-        "Local barriers and antiviral signals",
-        "Newly matured high-affinity antibodies"
-      ],
-      "answer": 0,
       "observe": "An epithelial cell detects viral material and releases interferon. Nearby cells adjust their defenses. A local dendritic cell collects material and travels to a draining lymph node.",
       "reason": "In the node, a dendritic cell displays a peptide and provides context to a matching T cell. T cells expand. Some help B cells, while others can return to infected tissue. Antibodies can intercept free virus and cytotoxic cells can remove infected cells.",
       "limit": "A local signal can precede clonal expansion. The processes overlap, and the order differs with the infection and tissue.",
-      "transfer": "What would already be present if the same virus arrived months later?",
       "chapters": [
         1,
         8,
@@ -31,16 +24,9 @@
       "title": "The return visit",
       "icon": "memory",
       "setup": "Months later, a similar exposure occurs at the same surface. Imagine that some locally active antibody and resident memory cells remain.",
-      "prompt": "Which feature could change the very first moments?",
-      "choices": [
-        "Production of entirely new memory cells",
-        "Antibody already in the airway"
-      ],
-      "answer": 1,
       "observe": "Antibody in the mucus binds some particles before they reach cells. A few cells still become infected. Nearby memory T cells can respond to local recognition while epithelial sensing continues.",
       "reason": "Memory B cells can expand and form antibody-secreting descendants later. The airway and a blood sample can tell different stories. Human upper-airway samples have revealed local populations of memory B and T cells.",
       "limit": "A faster response can reduce injury without blocking every infection. Finding a memory cell does not predict a particular outcome.",
-      "transfer": "Which observation would distinguish prevention of infection from faster clearance?",
       "chapters": [
         22,
         23,
@@ -58,16 +44,9 @@
       "title": "Pollen season",
       "icon": "pollen",
       "setup": "Two neighbors take the same spring walk. Both have detectable IgE against a grass pollen. Only one notices repeated sneezing and itching during the season.",
-      "prompt": "Which conclusion does the antibody result support on its own?",
-      "choices": [
-        "Both are sensitized",
-        "Both have symptomatic allergy"
-      ],
-      "answer": 0,
-      "observe": "The neighbors have different symptom histories despite the same category of test result. In an IgE-mediated response, allergen can bridge IgE on a mast cell and prompt rapid release of mediators such as histamine.",
-      "reason": "Mast cells are tissue residents. Antibodies made by the adaptive response can change what activates them. Compare both neighbors with a third walker who has no detected sensitization and no symptoms.",
+      "observe": "Both neighbors are sensitized. Only one experiences symptoms in this example. In an IgE-mediated response, allergen can bridge IgE on a mast cell and prompt rapid release of mediators such as histamine.",
+      "reason": "Mast cells are tissue residents. Antibodies made by the adaptive response can change what activates them. A third walker has no detected sensitization and no symptoms.",
       "limit": "Exposure history and symptoms matter. Absence of symptoms alone cannot reveal how a person remains well.",
-      "transfer": "How does an antibody direct the behavior of an innate cell here?",
       "chapters": [
         11,
         21,
@@ -83,16 +62,9 @@
       "title": "A paper cut",
       "icon": "injury",
       "setup": "The edge of a sheet of paper breaks the skin. In this story, no microbe establishes an infection. The edge of the wound still becomes warm.",
-      "prompt": "Must a pathogen be present for inflammation to start?",
-      "choices": [
-        "Yes, only microbes trigger tissue sentinels",
-        "No, damage can release alarm signals"
-      ],
-      "answer": 1,
       "observe": "A broken barrier and damaged cells change the local environment. Immune cells and surrounding tissue signal to blood vessels, allowing fluid and cells to arrive.",
       "reason": "As the wound closes, macrophages clear dying cells and help coordinate recovery. If infection had become established, microbial sensing and removal would add another task.",
       "limit": "Resolution involves active clearance and repair. Warmth alone cannot tell these scenarios apart.",
-      "transfer": "What changes when the trigger persists after tissue is damaged?",
       "chapters": [
         2,
         7,
@@ -110,16 +82,9 @@
       "title": "Breakfast in the gut",
       "icon": "gut",
       "setup": "A meal delivers unfamiliar proteins to a gut already inhabited by many microbes. The person feels well and absorbs nutrients as usual.",
-      "prompt": "Which explanation fits a healthy intestinal surface?",
-      "choices": [
-        "The gut never samples its contents",
-        "Sampling and restraint can coexist"
-      ],
-      "answer": 1,
       "observe": "Mucus, the epithelium and secretory IgA help organize the boundary. Antigen can still reach immune cells associated with the intestine.",
       "reason": "The setting in which food antigen is encountered can favor regulatory responses. A protective response to an invasive organism remains possible. Food tolerance and the management of resident microbes involve overlapping but distinct processes.",
       "limit": "A quiet gut can require continuous communication. Symptoms alone cannot identify which cells are responsible.",
-      "transfer": "How could a damaged surface change the context of the same meal?",
       "chapters": [
         3,
         22,
@@ -137,16 +102,9 @@
       "title": "Borrowed protection",
       "icon": "placenta",
       "setup": "Soon after birth, a newborn has circulating IgG against an antigen that the infant has yet to encounter directly.",
-      "prompt": "Which explanation can account for this observation?",
-      "choices": [
-        "Maternal IgG crossed the placenta",
-        "The infant must have formed a memory clone"
-      ],
-      "answer": 0,
       "observe": "Placental transfer can put maternal IgG into fetal circulation. After birth, secretory IgA in milk can act on mucosal surfaces, including the intestine.",
       "reason": "Existing antibody can help while the infant’s own defenses develop. Transferred antibody levels can decline, and their presence alone gives no evidence that the infant generated matching memory cells.",
       "limit": "The source of antibody, where it acts and how long it lasts are separate questions.",
-      "transfer": "How would active immunization change the origin of later antibody?",
       "chapters": [
         22,
         34,
@@ -163,16 +121,9 @@
       "title": "After the booster",
       "icon": "vaccine",
       "setup": "A study records an early change in a blood RNA signal, then a later rise in binding antibodies after vaccination. It does not count infections.",
-      "prompt": "Which question can these measurements address directly?",
-      "choices": [
-        "How many infections the vaccine prevented",
-        "Whether the measured immune responses changed"
-      ],
-      "answer": 1,
       "observe": "Some participants provided serum before the booster and again on day 28. A separate early visit measured blood RNA on day 1. The paired antibody comparison needs both serum results.",
       "reason": "A rise in a binding signal can reflect a response. A study of protection needs a defined clinical outcome, population, comparator and follow-up, or separate evidence establishing a suitable correlate.",
       "limit": "An association can help predict another measurement. Its relationship to clinical protection still needs evidence.",
-      "transfer": "What happens to the denominator when a third measurement is required?",
       "chapters": [
         23,
         44,
@@ -190,16 +141,9 @@
       "title": "Another infection",
       "icon": "shield",
       "setup": "A child has had several respiratory infections. A relative wonders whether the frequency establishes an inherited immune disorder.",
-      "prompt": "What would make the pattern more informative?",
-      "choices": [
-        "The number alone, without context",
-        "Sites, severity, timing, exposures and recovery"
-      ],
-      "answer": 1,
       "observe": "Several household members have also been ill. The child’s infection history covers different seasons and exposures. A calendar count can reflect exposure as well as host defenses.",
       "reason": "Repeated severe or unusual infections can raise different questions from repeated mild illnesses. A blood count describes circulating cells, while function and tissue defenses require other evidence. Acquired causes and anatomic factors may also matter.",
       "limit": "This story leaves the cause open. Neither a tally nor one ordinary blood count settles immune competence.",
-      "transfer": "What distinction would be lost by measuring only percentages of cells?",
       "chapters": [
         40,
         41,
@@ -215,16 +159,9 @@
       "title": "A thyroid under scrutiny",
       "icon": "thyroid",
       "setup": "In an established case of Hashimoto’s disease, a report describes thyroid-directed antibodies and lymphocytes in the gland.",
-      "prompt": "Which result would address a different question from these immune findings?",
-      "choices": [
-        "A measurement of thyroid function",
-        "Another record of the same antibody"
-      ],
-      "answer": 0,
       "observe": "The gland contains immune cells and the blood carries evidence of self-recognition. These observations describe the immune process. Levels of thyroid-related hormones speak to how well regulation and hormone production are working.",
       "reason": "Self-reactive cells can survive early selection. Later restraint by other cells and inhibitory signals helps limit damage. Failure of several controls may contribute to organ-specific disease.",
       "limit": "An antibody measurement alone cannot assign every mechanism of injury or quantify remaining organ function.",
-      "transfer": "At which stages can the immune system limit responses to self?",
       "chapters": [
         31,
         32,
@@ -240,16 +177,9 @@
       "title": "Fever without a new infection",
       "icon": "cytokine",
       "setup": "A person with established familial Mediterranean fever has recurrent bouts of fever and inflammation of the thin lining of the abdomen. The example focuses on an episode without a detected infection.",
-      "prompt": "Where does this disorder direct our attention first?",
-      "choices": [
-        "A new allergen-specific IgE response",
-        "Regulation of innate inflammatory signaling"
-      ],
-      "answer": 1,
       "observe": "The MEFV gene encodes pyrin, a protein involved in the control of inflammation. A shift in this regulation can permit episodes of inflammation in the absence of an invading organism.",
       "reason": "Inflammatory mediators can recruit additional cells and affect the whole body. Compare that starting point with adaptive recognition of a thyroid protein. Both routes can converge on tissue injury.",
       "limit": "Autoinflammation and autoimmunity can overlap. A fever by itself provides no reliable distinction.",
-      "transfer": "Which parts of an inflammatory response can be shared despite different triggers?",
       "chapters": [
         7,
         8,
@@ -265,16 +195,9 @@
       "title": "A donated kidney",
       "icon": "organ",
       "setup": "A transplanted kidney carries proteins inherited from the donor. The recipient’s lymphocytes can respond to differences in tissue identity.",
-      "prompt": "Whose immune cells can attack the organ in rejection?",
-      "choices": [
-        "The recipient’s",
-        "Only cells from the donated kidney"
-      ],
-      "answer": 0,
       "observe": "Recipient T cells can recognize donor HLA molecules or respond to donor-derived material presented by recipient cells. Antibodies can contribute to injury as well.",
-      "reason": "Now reverse the direction. After a donor blood-forming cell transplant, donor immune cells can react to the recipient’s tissues. This is graft-versus-host disease.",
+      "reason": "After a donor blood-forming cell transplant, donor immune cells can react to the recipient’s tissues. This is graft-versus-host disease.",
       "limit": "These examples describe different directions of recognition. A mechanism alone cannot establish the cause of an individual graft problem.",
-      "transfer": "Which tissue acts as the target in each direction?",
       "chapters": [
         15,
         46,
@@ -290,16 +213,9 @@
       "title": "A brake on a T cell",
       "icon": "tumor",
       "setup": "A tumor contains T cells. Some recognize material associated with the tumor, but inhibitory signals can restrain their response.",
-      "prompt": "What can blocking an inhibitory checkpoint do?",
-      "choices": [
-        "Specify an entirely new target for every T cell",
-        "Reduce a restraint on existing responses"
-      ],
-      "answer": 1,
       "observe": "A checkpoint interaction can dampen signaling in a T cell. Interrupting that interaction can allow a stronger response in some settings. Recognition and the surrounding tissue still matter.",
       "reason": "The same restraints help protect healthy tissues. Changes in immune regulation can therefore also lead to inflammation in other organs.",
       "limit": "A visible contact between molecules cannot predict an individual clinical benefit. Outcomes and harms need clinical evidence.",
-      "transfer": "Where else in this course did restraint protect a tissue?",
       "chapters": [
         16,
         32,

@@ -49,8 +49,8 @@ async function smoke(page) {
   await follow(page, 'kcnt1/cohorts/new');
   assert.deepEqual(await metrics.allTextContents(), ['26.7%', '50.0%']);
   await follow(page, 'chapter/K01');
-  await page.locator('.choices button').first().press('Enter');
-  assert.match(await page.locator('.feedback').first().innerText(), /Correct|Review the evidence/);
+  assert.equal(await page.locator('main [data-choice]').count(), 0);
+  assert.deepEqual(await page.locator('.ascertainment tbody td:last-child').allInnerTexts(), ['36/135\n26.7%', '36/93\n38.7%', '152/248\n61.3%']);
   await fits(page);
 }
 module.exports = smoke;
@@ -102,12 +102,12 @@ async function controls(page) {
   assert.equal(await page.locator('#source .reference[id]').count(), 0);
   await page.keyboard.press('Escape');
   await go(page, 'labs/X08/M23');
-  await page.locator('details.answer summary').press('Enter');
+  assert.ok(await page.locator('details.answer[open]').count());
   assert.equal(await page.locator('strong.answerValue').innerText(), '38.7%');
   await go(page, 'chapter/K11');
   await page.emulateMedia({media:'print'});
-  assert.ok(await page.locator('.check .printonly').first().isVisible());
-  assert.ok(await page.locator('.choices').first().isHidden());
+  assert.ok(await page.locator('article .printonly').first().isVisible());
+  assert.ok(await page.locator('.turnpage').isHidden());
   assert.ok((await page.pdf({format:'Letter'})).subarray(0,5).equals(Buffer.from('%PDF-')));
   await page.emulateMedia({media:'screen'});
 }
@@ -146,8 +146,8 @@ async function allViews(page) {
       }
     }
     for (const term of data.glossary) routes.add('glossary/'+term.id);
-    const pending = new Set([...data.questions, ...data.steps, ...data.calculations].map(r=>r.id));
-    const prompts = new Map([...data.questions, ...data.steps].map(r=>[r.id,r]));
+    const pending = new Set([...data.steps, ...data.calculations].map(r=>r.id));
+    const findings = new Map(data.steps.map(r=>[r.id,r]));
     const failures = [];
     for (const route of routes) {
       const check = (ok, msg) => { if (!ok) failures.push(route+' '+msg); };
@@ -158,15 +158,11 @@ async function allViews(page) {
       check(!main.innerHTML.includes('>undefined') && !main.innerHTML.includes('#undefined'), 'missing label');
       const ids = [...document.querySelectorAll('[id]')].map(e=>e.id);
       check(ids.length===new Set(ids).size, 'duplicate id');
-      for (const question of main.querySelectorAll('[data-q]')) {
-        const p = prompts.get(question.dataset.q);
-        for (const button of question.querySelectorAll('[data-choice]')) {
-          button.click();
-          check(button.classList.contains(p.answer===button.dataset.choice?'right':'wrong'), p.id+' choice');
-          check(question.querySelector('.feedback').textContent.includes(p.why), p.id+' explanation');
-          check(question.querySelectorAll('[aria-pressed="true"]').length===1, p.id+' pressed');
-        }
-        pending.delete(p.id);
+      check(!main.querySelector('[data-choice]'), 'unexpected quiz');
+      for (const section of main.querySelectorAll('[data-finding]')) {
+        const finding = findings.get(section.dataset.finding);
+        check(section.textContent.includes(finding.interpretation), finding.id+' interpretation');
+        pending.delete(finding.id);
       }
       if (route.startsWith('labs/')) {
         const [,lab,id] = route.split('/');
@@ -188,7 +184,7 @@ async function allViews(page) {
   });
   assert.deepEqual(summary.pending, []);
   assert.deepEqual(summary.failures, [], summary.width+'px '+JSON.stringify(summary.failures.slice(0,8)));
-  console.log('PASS', summary.views, 'views, questions and calculations at', summary.width+'px');
+  console.log('PASS', summary.views, 'views, cases and calculations at', summary.width+'px');
 }
 
 async function run() {
@@ -243,8 +239,9 @@ async function run() {
         await ready(page,'practice');
         await page.locator('a[href="#cases/spasms/1"]').tap();
         await ready(page,'cases/spasms/1');
-        await page.locator('[data-choice="B"]').tap();
-        await page.locator('.feedback p').waitFor();
+        assert.match(await page.locator('[data-finding="spasms-2"]').innerText(), /15 percentage points/);
+        await go(page,'cases/spasms/3');
+        await page.locator('[data-finding="spasms-3"]').waitFor();
         await fits(page);
       }
       await allViews(page);

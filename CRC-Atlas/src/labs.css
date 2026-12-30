@@ -32,8 +32,8 @@
 .lr-plate {background:var(--tone)}
 .lr-plate>.lr-caption:first-child {text-align:center;margin-bottom:15px}
 .lr-plate>.lr-picks {margin-bottom:18px}
-.lr-stack,.lr-answers,.lr-list {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.lr-answers,.lr-list {gap:9px;margin:16px 0}
+.lr-stack,.lr-list {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.lr-list {gap:9px;margin:16px 0}
 .lr-list:last-child {margin-bottom:0}
 .lr-observation {border-left:3px solid var(--teal);padding:21px clamp(16px,2.5cqi,29px);background:var(--mint)}
 .lr-numbers {align-items:stretch;gap:10px;margin:16px 0 21px}
@@ -120,11 +120,9 @@
 #lab .lr-tools select {min-width:0}
 #lab .lr-matrix {table-layout:fixed}
 #lab .lr-matrix :is(th,td) {padding-inline:5px}
-#lab .lr-answers button {text-align:left;justify-content:start;line-height:1.5}
 #lab .lr-duo p+.lr-tools {margin-top:19px}
 #lab .lr-molecule .lr-picks {gap:6px}
 #lab .lr-molecule [data-key=residue] {padding:7px 10px}
-#lr-new,.cr-verdict {scroll-margin-top:95px}
 #lr-new>.smallcap {padding-top:10px}
 .cr-fig {margin:0}
 .cr-fig svg {display:block;width:100%;height:auto;max-width:520px;margin:6px auto 16px}

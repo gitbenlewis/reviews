@@ -48,7 +48,7 @@ function globinPage(part){
     stats([[inside?m.value:m.denominator,inside?'inside peaks':'motif occurrences'],[pct(m.value,m.denominator),'inside peaks']])+
     '<p>Each rectangle counts one TGACCA occurrence. Teal sites fall within CUT&amp;RUN peaks. The display groups the sites by evidence, without assigning genomic positions.</p>'+refs([2]))}
     <div class="stack">${info('Follow the promoter','A recognition sequence indicates where a protein could bind. A regional peak adds evidence for nearby binding. A local footprint asks whether the exact motif is protected. HBG1 and HBG2 are separate promoters with closely related sequences. '+cites([2]))}
-    ${quiz('motifs','What is the denominator of 34.3%?',['All expressed genes','Motif occurrences in this locus','Cells with BCL11A expression'],1,'The paper counts 12 sites inside peaks among 35 motif occurrences in its chosen locus.',[2])}</div></div>`;
+    <p>The 34.3% value counts 12 occurrences inside peaks out of 35 motif occurrences across the locus. ${cites([2])}</p></div></div>`;
  }
  if(mode==='footprint'){
    const rows=['WT','D3'].map(k=>byId(D.evidence,k));
@@ -58,24 +58,24 @@ function globinPage(part){
    ${table(['Context','Inside motif','In window','Fraction'],rows.map(o=>[o.context,o.value,o.denominator,pct(o.value,o.denominator,2)]),'CUT&RUN cleavage counts')}
    <p>More cutting inside the motif indicates a loss of local protection in D3. A cut is a molecular event, not an independent biological replicate. ${cites([2])}</p>`)}
    <div class="stack">${info('Why the peak looks stronger','The regional signal appears stronger in clone D3 even as protection at the altered motif weakens. The authors discuss increased accessibility and changes in chromatin contacts as possible explanations. The local and regional observations concern different scales. '+cites([2]),true)}
-   ${quiz('footprint','Which observation is closest to the proposed binding site?',['The fraction of cuts inside the precise motif','The whole regional peak height'],0,'A footprint uses the pattern within the motif. The surrounding peak integrates signal across a larger interval.',[2])}</div></div>`;
+   <p>The footprint describes protection within the motif, whereas the peak integrates signal across a larger interval. ${cites([2])}</p></div></div>`;
  }
  if(mode==='expression'){
    body=`<div class="pair">${[['hbf','Flow cytometry','Cells positive for fetal hemoglobin'],['hbg','RNA measurement','γ-globin share of β-like globin RNA']].map(([id,t,what],i)=>{
     const o=byId(D.evidence,id);
     return panel(t,tag('A4 · Clone D3')+stats([[o.value+'%',what]])+track('Fraction',o.value/100,o.value+'%',inks[i])+`<p>Denominator: ${o.population.toLowerCase()}. ${o.meaning} ${cites(o.refs)}</p>`);
-   }).join('')}</div><div class="mt">${quiz('readouts','Can we subtract 77 from 97 to estimate a treatment effect?',['Yes, it is a 20-point improvement.','No, the underlying quantities differ.'],1,'One value counts positive cells, the other measures a pool of transcripts. These are measurements in one experimental clone.',[2])}</div>`;
+   }).join('')}</div><div class="mt"><p>The two readouts use different denominators. One counts positive cells, the other measures the composition of a transcript pool in the same clone. Their difference cannot estimate a treatment effect. ${cites([2])}</p></div>`;
  }
  if(mode==='stages'){
   const rows=D.erythroid.filter(x=>x.gene===ui.stageGene);
   body=`<div class="workspace">${panel('Adult erythroid maturation',field('stageGene','Gene',uniq(D.erythroid.map(r=>r.gene)))+
    lineChart(rows.map(r=>r.stage),[{label:ui.stageGene,values:rows.map(r=>r.logCPM),color:inks[0]}],-1,'Mean log₂(1 + CPM)')+
    '<p>For each RNA library divide counts by the library sum, multiply by one million and take log₂(1 + CPM). Average repeat libraries within each donor and stage, then average donors equally.</p>'+refs([3,4]))}
-   ${panel('Who contributes?',table(['Stage','RNA profiles','Donors','Mean'],rows.map(r=>[r.stage,r.profiles,r.donors,fmt(r.logCPM,3)]),'Sorted cell populations')+
+   ${panel('RNA profiles and donors by stage',table(['Stage','RNA profiles','Donors','Mean'],rows.map(r=>[r.stage,r.profiles,r.donors,fmt(r.logCPM,3)]),'Sorted cell populations')+
     `<p>The eight sorted stages represent adult maturation. These 28 paired RNA and accessibility profiles come from three donors, with two or three contributing to each stage. The study matches populations across assays. It cannot establish a fetal-to-adult effect. ${cites([3,4,5])}</p>`)}</div>`;
  }
  const next=choices[choices.findIndex(r=>r[0]===mode)+1];
- return caseHead('globin')+steps('case/globin',choices,mode)+body+`<div class="tools">${next?link('case/globin/'+next[0],'Next · '+next[1],'button'):link('case/p53','Next case · p53','button')}${link('lab/'+(mode==='motif'?'E01':mode==='stages'?'E05':'E02'),'Try an exercise')}${link('lesson/M05','How enhancers find targets')}</div>`;
+ return caseHead('globin')+steps('case/globin',choices,mode)+body+`<div class="tools">${next?link('case/globin/'+next[0],'Next · '+next[1],'button'):link('case/p53','Next case · p53','button')}${link('lab/'+(mode==='motif'?'E01':mode==='stages'?'E05':'E02'),'Worked example')}${link('lesson/M05','How enhancers find targets')}</div>`;
 }
 
 function lineChart(xs,series,index,unit,axis,byHour=false){
@@ -112,7 +112,7 @@ function pulsePage(part){
    `<p class="small mt">Mean of two matched series from the public file, excluding p53 knockdown and Nutlin. Straight lines connect samples. No samples are plotted between 12 and 24 h. FPKM adjusts for transcript length and library size. ${cites([6,7])}</p>`)}
   <div class="stack">${panel('At '+ui.time+' hours',stats(series.map(s=>[fmt(s.values[p],2),s.label+' · FPKM']))+
   series.map(s=>`<p>${s.label} reaches its highest observed mean at ${times[s.values.indexOf(Math.max(...s.values))]} h. At the selected time it is ${fmt(s.values[p]/s.values[0],2)} times its own baseline.</p>`).join('')+refs([7]))}
-  ${info('One cell or a population?','Each time point combines cells. Live imaging can show separate p53 pulses in individual cells. A population average may flatten peaks that occur at different times. TP53 RNA is not the protein input used by the published model. '+cites([6,8,17]),true)}</div></div>
+  ${info('Population averages and single cells','Each time point combines cells. Live imaging can show separate p53 pulses in individual cells. A population average may flatten peaks that occur at different times. TP53 RNA is not the protein input used by the published model. '+cites([6,8,17]),true)}</div></div>
   ${link('case/p53/binding','Compare binding with RNA at each hour')}
   ${details('Inspect both replicate series',table(['Hour',...series.flatMap(s=>[s.label+' 1',s.label+' 2',s.label+' mean'])],times.map((t,i)=>[t,...series.flatMap(s=>[s.rows[i].rep1,s.rows[i].rep2,fmt(s.rows[i].mean,3)])]),'RNA data in FPKM',p))}`;
  }else if(mode==='binding')body=matchedP53();
@@ -136,7 +136,7 @@ function pulsePage(part){
 function lossStudy(){
  const h=Number(ui.lossTime),hours=Array.from({length:13},(_,i)=>i);
  const series=D.decay.map((r,i)=>({label:r.gene,color:inks[i],values:hours.map(t=>100*(1-r.kd)**t)}));
- return `<div class="homeblock"><h2>Four fits, one common input</h2><p class="lead mt">What would remain if production stopped? Start each RNA at 100% and apply the published hourly loss term. These curves are calculated scenarios. ${cites([6,91])}</p></div>
+ return `<div class="homeblock"><h2>Four fits, one common input</h2><p class="lead mt">Each curve starts at 100% of the RNA present when production stops. The calculated scenarios use the published hourly loss term. ${cites([6,91])}</p></div>
  <div class="pair mt">${panel('Hourly model',`<div class="controls">${field('lossTime','Hours without new production',hours)}</div>${lineChart(hours,series,h,'RNA remaining · %','Hours without production')}
  ${table(['Gene','Remaining at '+h+' h','Half-time'],D.decay.map((r,i)=>[r.gene,fmt(series[i].values[h],2)+'%',fmt(Math.log(.5)/Math.log(1-r.kd),2)+' h']),'Zero-input calculations')}`)}
  ${panel('Use the right time step',`<pre>m(t) = (1 − k_d)m(t − 1)
@@ -175,9 +175,9 @@ function matchedP53(){
  </div><div class="stack">
  ${panel('At '+ui.sampleTime+' h',table(['Signal','Value','Unit'],lines.map((s,i)=>[s.label,shown(s.values[mark]),i<2?'Normalized reads':'FPKM']),'Selected time point')+
   `<p>The dashed marker is shared across plots. Dots mark observations. Connecting lines guide the eye. A dash indicates that this series has no observation here. The selected pulsed RNA replicates exclude extra single samples at 2.5 and 7.5 h. ${cites([7,92,93])}</p>`)}
- ${panel('How well did the model predict the second condition?',stats([[fmt(fit.r2,3),'R² · original fit'],[fmt(sustained[0].r2,3),'R² · new condition']])+
+ ${panel('Prediction under the second condition',stats([[fmt(fit.r2,3),'R² · original fit'],[fmt(sustained[0].r2,3),'R² · new condition']])+
   `<p>The authors fitted production and loss under pulsed p53. They reused those parameters with a sustained protein input to predict RNA. The reported R² values describe different response series. Both RNA curves here show measurements. ${cites([6,91,93])}</p>`)}
- ${panel('What changes at single-cell resolution?',scale+summary)}
+ ${panel('Variation between individual cells',scale+summary)}
  ${info('Follow the readout','A ChIP peak, the protein signal that drives the model, mature RNA and p21 protein each report a different step. A nearby peak alone cannot prove regulation. '+cites([6,17]),true)}
  </div></div>
  ${details('Compare every sampled time',table(['Hour','p53 ChIP','Input','Pulsed RNA','Sustained RNA'],tableRows,'Normalized ChIP and input reads and RNA in FPKM',mark)+

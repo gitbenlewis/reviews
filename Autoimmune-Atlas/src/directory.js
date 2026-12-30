@@ -14,7 +14,7 @@ function boundaries(){
 }
 function directory(groupID){
   const chosen=D.portfolio.groups[+groupID-1]?+groupID:0;
-  return `<div class="crumb">${go('diseases','Diseases')} / Wider index</div><h1>What belongs in the atlas?</h1>
+  return `<div class="crumb">${go('diseases','Diseases')} / Wider index</div><h1>Scope of the atlas</h1>
     <p class="deck">The NIH research portfolio includes conditions that can coexist with autoimmune disease. Inclusion alone cannot establish an autoimmune cause. ${cite(['scope','portfolio','nase'])}</p>
     <details><summary>How to read the index</summary>
     <p>NIH describes 144 conditions and 15 groups. We counted ${D.portfolio.terms.length} named entries in its June 2025 table after joining wrapped lines. Some entries combine several names or overlap. We do not know exactly how the counts reconcile. Neither total counts confirmed autoimmune diseases.</p>
@@ -35,11 +35,11 @@ function updateTerms(){
 function searchItems(){
   return [
     ...D.profiles.map(p=>['Profile',p.name,'profile/'+p.id,[p.aliases,p.target,p.mechanism,p.organs.map(k=>organs[k]),p.readout,p.biology,p.evidence].join(' ')]),
-    ...D.lessons.map(l=>['Lesson '+pad(l.id),l.title,'lesson/'+l.id,l.body+' '+l.example]),
-    ...D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).map(v=>['Antibody comparison',v.label,'case/antibody/'+v.key,[v.name,v.answer,v.limit].join(' ')]),
+    ...D.lessons.map(l=>['Review topic',l.title,'lesson/'+l.id,l.body+' '+l.example]),
+    ...D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).map(v=>['Antibody comparison',v.label,'case/antibody/'+v.key,[v.name,v.interpretation,v.limit].join(' ')]),
     ...D.panels.map(p=>['Evidence',p.title,'case/'+p.caseId+'/'+p.id,[p.tab,p.body,p.limit].join(' ')]),
     ...D.labs.map(l=>['Investigation',l.title,'case/'+l.id,l.intro]),
-    ...D.exercises.map(x=>['Exercise',x.title,'exercise/'+x.id,x.prompt+' Python R Rust PyO3 Cargo Python + Rust']),
+    ...D.exercises.map(x=>['Analysis',x.title,'exercise/'+x.id,x.prompt+' Python R Rust PyO3 Cargo Python + Rust']),
     ...D.glossary.map((g,i)=>['Glossary',g.term,'term/'+i,g.meaning]),
     ...D.portfolio.terms.map((t,i)=>['Portfolio',t.term,'entry/'+i,[t.name,t.note,t.category,D.portfolio.groups[t.group-1]].join(' ')]),
     ...D.boundaries.map((t,i)=>['Comparison',t.name,'boundary/'+i,t.note]),

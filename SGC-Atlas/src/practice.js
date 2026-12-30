@@ -1,10 +1,10 @@
 function practiceIndex(kind){
   const labs=kind==='labs', items=labs?D.exercises:D.cases;
-  return (labs?intro('Practice','Reproducible labs','Explore the evidence, change a condition and check your interpretation. Compare Python, R, Rust and Python + Rust on the same tables.'):
-    intro('Practice','Case walkthroughs','Follow a report or examine a published claim. Each case has three decisions with explanations and links to the underlying evidence.'))+
+  return (labs?intro('Data analysis','Reproducible examples','Compare Python, R, Rust and Python + Rust on the same tables.'):
+    intro('Clinical evidence','Case studies','Each report links the observations to their interpretation, supporting evidence and limitations.'))+
    `<div class="cards">${items.map((r,i)=>`<a class="card" href="#${kind}/${r.id}"><span class="tag">${labs?r.id:'Case '+(i+1)} · ${fmt(r.origin)}</span>
     <h3>${fmt(labs?r.title:r.name)} ${arrow}</h3><p>${fmt(labs?r.prompt:r.lead)}</p></a>`).join('')}</div>
-   <div class="actions">${labs?fileLink('SGC-examples.zip','All scripts and inputs'):anchor('labs','Reproducible labs','btn')}${anchor('chapters','Chapter index')}</div>`;
+   <div class="actions">${labs?fileLink('SGC-examples.zip','All scripts and inputs'):anchor('labs','Reproducible examples','btn')}${anchor('chapters','Chapter index')}</div>`;
 }
 function cases(id,state){
   if(!id)return practiceIndex('cases');
@@ -12,15 +12,14 @@ function cases(id,state){
   if(!c||!r)return missing();
   const base='cases/'+id+'/', last=r===steps.at(-1);
   return intro(c.origin,c.name,c.lead,'cases','Cases')+
-    `<div class="tabs">${steps.map(q=>chip(base+q.step,q.step+' · '+q.title,r===q)).join('')}</div>
-     <div class="reading"><article class="panel"><div class="tag">Step ${r.step} of ${steps.length}</div>
-      <h2>${fmt(r.title)}</h2><p class="lead">${fmt(r.story)} ${cite(r.sources)}</p>${quiz(r)}${caseExtra(r.id)}
-      ${last?`<details><summary>Case conclusion and limit</summary><p>${fmt(c.takeaway)}</p><p>${fmt(c.limit)} ${cite([...new Set(steps.flatMap(s=>s.sources.split(' ')))].join(' '))}</p></details>`:''}
-      <div class="actions">${last?anchor('cases','All cases','btn'):anchor(base+(r.step+1),'Continue','btn')}
-       ${r.step>1?anchor(base+(r.step-1),'Previous step'):''}</div></article>
-     <aside class="rail"><div class="tag">Explore this finding</div>${anchor(r.route,routeLabel(r.route))}
-     ${anchor('chapter/'+c.chapter,get('chapters',c.chapter).title)}
-     <a class="textlink" href="#cases/${id}/1" data-restart>Restart case ${arrow}</a></aside></div>`;
+    `<div class="tabs">${steps.map(q=>chip(base+q.step,q.title,r===q)).join('')}</div>
+     <div class="reading"><article class="panel">
+      <h2>${fmt(r.title)}</h2><p class="lead">${fmt(r.story)} ${cite(r.sources)}</p><p class="case-interpretation">${fmt(r.explain)}</p>${caseExtra(r.id)}
+      ${last?`<section class="case-conclusion"><h3>Interpretation and limits</h3><p>${fmt(c.takeaway)}</p><p>${fmt(c.limit)} ${cite([...new Set(steps.flatMap(s=>s.sources.split(' ')))].join(' '))}</p></section>`:''}
+      <div class="actions">${last?anchor('cases','All cases','btn'):anchor(base+(r.step+1),steps[r.step].title,'btn')}
+       ${r.step>1?anchor(base+(r.step-1),steps[r.step-2].title):''}</div></article>
+     <aside class="rail"><div class="tag">Related evidence</div>${anchor(r.route,routeLabel(r.route))}
+     ${anchor('chapter/'+c.chapter,get('chapters',c.chapter).title)}</aside></div>`;
 }
 function routeLabel(route){
   const [name,id]=route.split('/');
@@ -40,16 +39,16 @@ function exercise(id,state){
   const r=get('exercises',id);
   if(!r)return missing();
   const route='labs/'+id, idx=D.exercises.indexOf(r);
-  return intro(id+' · '+r.origin,r.title,r.prompt,'labs','Labs')+
+  return intro(r.origin,r.title,r.prompt,'labs','Labs')+
     labView(id,state,route)+
     `<div class="labfoot"><div><div class="tag line">Interpretation</div><p>${fmt(r.interpretation)} ${cite(r.sources)}</p>
     ${anchor('chapter/'+r.chapter,get('chapters',r.chapter).title)}</div>
     <aside><div class="tag">Reproduce ${id}</div><p class="small">Run python3 ${id}.py or Rscript ${id}.R inside the extracted folder.</p>
-    <details><summary>Expected result · ${esc(r.origin)}</summary><p class="expected">${esc(r.expected)}</p></details>
+    <p class="expected">${esc(r.expected)}</p>
     <div class="actions">${fileLink('SGC-examples.zip','Scripts + inputs')}${r.inputs.split(' ').map(t=>fileLink(t+'.csv',t+'.csv')).join('')}</div></aside></div>
     <details><summary>Compare the code and results</summary><example-code exercise="${id}"></example-code></details>
-    <div class="between">${anchor(route,'Reset exercise')}
-     ${idx+1<D.exercises.length?anchor('labs/'+D.exercises[idx+1].id,'Next · '+D.exercises[idx+1].title):anchor('labs','All exercises')}</div>`;
+    <div class="between">${anchor(route,'Reset example')}
+     ${idx+1<D.exercises.length?anchor('labs/'+D.exercises[idx+1].id,'Next · '+D.exercises[idx+1].title):anchor('labs','All examples')}</div>`;
 }
 function labView(id,state,route){
   const switches=(items,content)=>{

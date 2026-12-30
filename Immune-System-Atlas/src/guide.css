@@ -23,14 +23,12 @@ p{margin:.5em 0}
 p:last-child{margin-bottom:0}
 .stand,.ask{font-size:1.22em;line-height:1.32;letter-spacing:-.013em;color:var(--deep)}
 .stand{margin:.4em 0 .8em}
-.ask{font-style:italic}
 .lead{font-weight:400;font-size:1.075em;margin-top:0;line-height:1.36}
 .small,.limit,figcaption{font-size:.885em;line-height:1.37;color:var(--muted)}
 .citations{font:600 .78em var(--sans);color:var(--deep);vertical-align:.1em}
 .take,.zoom{padding:.78em 1.05em;margin:.9em 0 .6em;background:var(--mint);border-left:2px solid var(--deep)}
 .take b{color:var(--deep)}
 .zoom{background:var(--cream);border-left-color:var(--warm)}
-.zoom .tag{margin:0 0 .22em}
 .zoom h3{margin:0;font-size:1.18em}
 .zoom p{margin:.2em 0 0}
 .trail{font-size:.88em;margin-top:1.1em}
@@ -96,12 +94,6 @@ thead th{background:var(--mint);color:var(--deep)}
 .human th:nth-child(4){width:29%}
 .human th:nth-child(5){width:24%}
 .work pre{font:.89em/1.6 Menlo,monospace;background:var(--cream);padding:.6em 1em}
-.answer{border-top:1px solid var(--light);margin:.86em 0 0}
-.answer h3{margin:.56em 0 .48em}
-.answer div{margin:.64em 0}
-.answer p{margin:.12em 0 0}
-.answer b{color:var(--deep);font-weight:400;font-style:italic}
-.answers .copy{font-size:15px}
 .gloss .copy{font-size:14.8px}
 .gloss h1{font-size:2em;margin-bottom:.72em}
 .term{display:grid;grid-template-columns:25% 1fr 8%;gap:1em;line-height:1.3;border-top:1px solid var(--light);padding:.61em .15em}

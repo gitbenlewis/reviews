@@ -75,18 +75,14 @@ class Evidence(unittest.TestCase):
             if l.get("exercise"):
                 self.assertIn(DATA["exercises"][l["exercise"] - 1]["lab"], (l["id"], "ana"))
         for l in DATA["lessons"]:
-            self.assertTrue(l["qs"] and l["steps"] and l["refs"])
-            for q in l["qs"]:
-                self.assertIsInstance(q["answer"], bool)
-                self.assertTrue(q["statement"] and q["why"])
-        questions = [l["check"] for l in DATA["labs"] if l.get("check")]
+            self.assertTrue(l["body"] and l["example"] and l["limit"] and l["steps"] and l["refs"])
+            self.assertNotIn("qs", l)
         for a in DATA["antibody"]:
-            questions.append(a)
-            if "contrast" in a:
-                questions.append(a["contrast"])
-        for q in questions:
-            self.assertIn(q["correct"], range(len(q["options"])))
-            self.assertTrue(q["answer"])
+            for contrast in ([a, a["contrast"]] if "contrast" in a else [a]):
+                self.assertTrue(contrast["interpretation"] and contrast["limit"] and contrast["refs"])
+        for lab in DATA["labs"]:
+            self.assertTrue(lab["intro"] and lab["refs"])
+            self.assertNotIn("check", lab)
         for g in DATA["glossary"]:
             self.assertIn(g["lesson"], {l["id"] for l in DATA["lessons"]})
 

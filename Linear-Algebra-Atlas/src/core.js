@@ -3,7 +3,6 @@ const $$ = (selector, parent = document) => Array.from(parent.querySelectorAll(s
 const D = JSON.parse($('#atlas-data').textContent);
 const result = D.results;
 const lessons = D.lessons.flatMap(part => part.lessons);
-const allChecks = lessons.flatMap(l => l.checks);
 const reader = $('#reader');
 const num = n => String(n).padStart(2, '0');
 const safe = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -73,38 +72,12 @@ function arrow(x,y,u,v,color='var(--teal)') {
 }
 const duo=(l,r)=>`<div class="duo"><div>${l}</div><div>${r}</div></div>`;
 const crumb=(section,url)=>`<div class="crumb">${go(url,'← '+section)}</div>`;
-const storeKey='linear-algebra-v1';
-let memoryOnly=false;
-function saved() {
-  try {return JSON.parse(localStorage.getItem(storeKey)||'{}')||{};}
-  catch {memoryOnly=true;return {};}
-}
-let progress=saved();
-function sync(){
-  try {localStorage.setItem(storeKey,JSON.stringify(progress));} catch {memoryOnly=true;}
-  updateCount();
-}
-function countChecks(ls=lessons){
-  let attempted=0,correct=0;
-  for(const l of ls) l.checks.forEach((q,i)=>{
-    const value=progress[`${l.id}_${i}`];
-    if(Number.isInteger(value)&&q.options[value]!==undefined){attempted++;correct+=Number(value===q.answer);}
-  });
-  return {attempted,correct};
-}
-function updateCount(){
-  const el=$('#check-count');
-  const {attempted}=countChecks();
-  el.textContent=`${attempted}/${allChecks.length}`;
-  el.setAttribute('aria-label',`Progress, ${attempted} of ${allChecks.length} checks attempted`);
-}
 const paths={
-  all:['All lessons',D.lessons.map(p=>p.part)],
-  core:['First visit',[1,2,3,4,5,6]],
+  all:['All topics',D.lessons.map(p=>p.part)],
+  core:['Foundations',[1,2,3,4,5,6]],
   ml:['Machine learning',[1,2,3,4,5,6,7,10]],
   bio:['Bioinformatics',[1,2,3,4,5,6,8,9,10]]
 };
 const filters={lessons:'',labs:'',reference:'',search:'',sources:''};
 let pathName='all';
 let current='start';
-const answerKey = (l,i)=>`${l.id}_${i}`;

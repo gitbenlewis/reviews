@@ -207,7 +207,7 @@ class Guide:
         self.para(213, 'From the site of a tumor to its tissue pattern and molecular evidence, with a dedicated section on HRAS-mutant disease.', 14, BODY, GRAY, width=L-28)
         anatomy(self.c, X+10, 258, L-20)
         self.text(X, 637, 'FIG. 01', 9, BOLD, RUST)
-        self.text(X+52, 634, 'Major salivary glands and selected minor glands. Original schematic.', 10.6, BODY, GRAY)
+        self.text(X+52, 634, 'Major salivary glands and selected minor glands.', 10.6, BODY, GRAY)
         self.cites(655, 'site image anat', X+52)
         self.line(685)
         self.text(X, 703, 'Read the chapters', 13, BOLD, GREEN, 'contents')
@@ -217,7 +217,7 @@ class Guide:
 
     def contents(self):
         self.page('contents', 'Reading guide', 'Chapters',
-                  'Choose a title or use the PDF bookmarks. Each chapter ends with worked answers. Numbered citations link to the sources.')
+                  'The contents and PDF bookmarks link to the review sections. Numbered citations link to the sources.')
         for i, r in enumerate(self.data['chapters']):
             col, row = divmod(i, 16)
             left, top = X+col*268, 141+row*35.8
@@ -230,7 +230,7 @@ class Guide:
         self.text(X+268, 718, 'H   HRAS-mutant disease', 9, BOLD, RUST)
 
     def tools(self):
-        y = self.page('tools', 'Using this guide', 'Find a question',
+        y = self.page('tools', 'Using this guide', 'Evidence by topic',
                       'Start with an observation. Keep its source, unit and limitations alongside each conclusion.')
         items = [
             ('tissue', 'One allele, two patterns', 'Compare the ductal structures of two fictional tumors.'),
@@ -269,7 +269,7 @@ class Guide:
             self.para(top+13, interpretation, 11.7, BODY, INK, x, 246)
             self.text(x, 585, 'Read '+key, 11, BOLD, GREEN, key)
         self.line(619)
-        self.para(638, 'Original schematics. Purple marks nuclei. The white center represents a lumen. The illustrations emphasize architecture and cannot substitute for histopathology.', 11.3, BODY, GRAY)
+        self.para(638, 'Purple marks nuclei. The white center represents a lumen. The illustrations emphasize architecture and cannot substitute for histopathology.', 11.3, BODY, GRAY)
         self.cites(700, 'who emc urano sdc origin')
 
     def chapter(self, r):
@@ -277,16 +277,9 @@ class Guide:
         y = self.page(key, key + ('   /   HRAS focus' if key.startswith('H') else '   /   General disease'),
                       r['title'], r['lead'])
         for field in ('body', 'detail'):
-            y = self.para(y, r[field], 11.65)+10
+            y = self.para(y, r[field], 12.4)+15
         y = self.panel(y+2, 'Worked interpretation', r['example'])+8
-        y = self.panel(y, 'Keep in mind', r['caution'], WARM)+20
-        self.text(X, y, 'CHECK YOUR UNDERSTANDING', 9.3, BOLD, GREEN)
-        y += 19
-        for n, q in enumerate([q for q in self.data['questions'] if q['chapter'] == key], 1):
-            self.text(X, y, f'{n:02}', 11.4, BOLD, RUST)
-            y = self.para(y, q['ask'], 11.4, BOLD, INK, X+28, L-28, 1.27)+3
-            solution = q[q['answer']].rstrip('.')
-            y = self.para(y, solution+'. '+q['explain'], 10.85, BODY, GRAY, X+28, L-28, 1.29)+11
+        y = self.panel(y, 'Limitations', r['caution'], WARM)+20
         self.check(y+75)
         section, _, item = r['next'].partition('/')
         other = {'glands': ('cover', 'Gland map'), 'types': ('profiles', 'Tumor profiles'),
@@ -301,8 +294,7 @@ class Guide:
             name = item+'   '+r['link']
         else:
             target, name = other[section]
-        self.text(X, 654, 'EXPLORE NEXT', 9.2, BOLD, RUST)
-        self.text(X+95, 651, name, 11.7, BOLD, GREEN, target)
+        self.text(X, 651, name, 11.7, BOLD, GREEN, target)
         self.line(695)
         self.cites(710, r['sources'])
 
@@ -338,13 +330,10 @@ class Guide:
             self.c.bookmarkPage('cases')
         for step in [s for s in self.data['steps'] if s['caseId'] == r['id']]:
             self.line(y)
-            self.text(X, y+11, f"{step['step']:02}", 11.2, BOLD, RUST)
-            self.text(X+28, y+7, step['title'], 15.3, SERIF)
-            self.cites(y+11, step['sources'], X+295)
-            y = self.para(y+31, step['story'], 11.4, BODY, GRAY, X+28, L-28, 1.3)+6
-            y = self.para(y, step['ask'], 11.2, BOLD, INK, X+28, L-28, 1.3)+3
-            solution = step[step['answer']].rstrip('.')+'. '+step['explain']
-            y = self.para(y, solution, 11.1, BODY, INK, X+28, L-28, 1.3)+14
+            y = self.para(y+9, step['title'], 15.3, SERIF)+5
+            y = self.para(y, step['story'], 11.4, BODY, GRAY, spacing=1.3)+6
+            y = self.para(y, step['explain'], 11.1, BODY, INK, spacing=1.3)+7
+            y = self.cites(y, step['sources'])+12
         y = self.panel(y+1, 'Conclusion and limit', r['takeaway']+' '+r['limit'])+11
         ref = next(c for c in self.data['chapters'] if c['id'] == r['chapter'])
         y = self.para(y, ref['id']+'    '+ref['title'], 11.5, BOLD, GREEN, target=ref['id'])
@@ -454,16 +443,15 @@ class Guide:
                 lines.append((ids, 9.5, BODY, GRAY, r['url']))
             if r['update']:
                 lines.append((f"Published correction [{self.refs[r['update']]}]", 9.6, BOLD, RUST, 'ref-'+r['update']))
-            h = 19 + sum(len(simpleSplit(s, font, size, L-39))*size*1.25 + 2
+            h = 24 + sum(len(simpleSplit(s, font, size, L-39))*size*1.25 + 2
                          for s, size, font, _, _ in lines)
             if y+h > 736:
                 y = self.page('bibliography' if not i else f'sources-{i}', 'Bibliography',
-                              f'Sources  /  {i+1:02} onward',
-                              'Select a title to open the original item online. Numbers match the reader.')
+                              f'Sources  /  {i+1:02} onward')
             self.c.bookmarkHorizontalAbsolute('ref-'+r['id'], H-y)
             self.line(y)
-            self.text(X, y+7, f'[{i+1}]', 11.2, BOLD, RUST)
-            top = y+7
+            self.text(X, y+10, f'[{i+1}]', 11.2, BOLD, RUST)
+            top = y+10
             for s, size, font, color, url in lines:
                 top = self.para(top, s, size, font, color, X+39, L-39, 1.25, url)+2
             y += h

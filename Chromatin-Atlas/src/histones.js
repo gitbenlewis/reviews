@@ -39,7 +39,7 @@ function chemicalIndex() {
         (n?`<a href="#${labelRoute(label,families[i])}" aria-label="${fmt(n)} ${families[i]} cells · ${q(label)}">${fmt(n)}</a>`:'0')),
       '<small aria-hidden="true">All</small>'+fmt(hits.length)];
   });
-  return heading('02 · Histone inventory','Chemical labels by family',
+  return heading('Histone inventory','Chemical labels by family',
     'Compare labels in the public human histone workbook. Select a label for all variants or choose a family count to open those cells.')+
     histoneTabs('histones/labels')+
     `<section class="panel">
@@ -59,11 +59,11 @@ function extensions() {
 
 function histonePage(name) {
   const m=primers.find(v=>norm(v.name)===norm(name||'H3K27ac'));
-  return heading('02 · Histones & occupancy','Histone modifications',
+  return heading('Histones & occupancy','Histone modifications',
     'Look up human histone variants and chemical states. Compare a conventional site with its position in the source sequence, then inspect the evidence behind each label.')+histoneTabs('histones')+
     `<section class="panel">
       <div class="section-head"><label class="stack">Worked example<select id="primer">${choices([['','Choose a mark'],...primers.map(r=>[r.name,r.name+' · '+r.meaning])],m?.name||'')}</select></label>
-        ${link('lessons/H','14 lessons on marks and occupancy →')}</div>
+        ${link('lessons/H','Histone marks and occupancy →')}</div>
       ${primer(m)}
     </section>
     <section class="panel" id="catalog">
@@ -89,14 +89,14 @@ function histonePage(name) {
     ${histAudit()}
     ${extensions()}
     ${details('Compare protein and histone assays',methodLinks(D.assays.filter(a=>a.group.startsWith('Occupancy')||a.id==='histone-proteomics')))}
-    ${details('Histone and occupancy lessons',lessonList('H'))}
-    <div class="actions">${cta('cases/marks','Test the numbering')}${cta('lab/X07','Reconcile the totals','outline')}</div>`;
+    ${details('Histones and occupancy',lessonList('H'))}
+    <div class="actions">${cta('cases/marks','Two numbers for H3 lysine 4')}${cta('lab/X07','Histone workbook totals','outline')}</div>`;
 }
 
 function histAudit() {
   const published=Object.fromEntries(D.reported.filter(r=>r.lab==='X07').map(r=>[r.key,r.value]));
   const codes={'3':'ltp','2':'htp','1a':'isd','1b':'iss'};
-  return `<section class="panel"><h2>What is counted?</h2>
+  return `<section class="panel"><h2>Counting annotated sites</h2>
     <p>Ma and colleagues report 31 modification types and two UV-induced crosslink types across 64 human histone variants. The workbook uses ${Object.keys(D.sites.labels).length} labels, including state-specific and ambiguous forms. ${cite('chhm','chwb')}</p>
     ${table(['Evidence class','Article entries','Workbook cells'],[...Object.entries(evidenceNames).map(([key,v])=>['CL'+key+' · '+q(v),fmt(published[codes[key]]),fmt(siteRows.filter(x=>x.level===key).length)]),
       ['Total',fmt(scores.X07[2]),fmt(siteRows.length)]],'Evidence reconciliation')}
@@ -124,12 +124,12 @@ function countingPage() {
     return ['CL'+k,fmt(all),fmt(flagged),fmt(all-flagged),fmt(reported),fmt(all-flagged-reported)];
   });
   const label=v=>q(v[4])+' · CL'+v[6]+' · '+q(v[7]);
-  return heading('Histone inventory · X07','How many marks are there?',
+  return heading('Histone inventory','Variants, residues and chemical labels',
     'A variant, a residue on that variant and a chemical label are three different counting units.',
     cta('histones','Explore residues','outline'))+
     histoneTabs('histones/counts')+stats([['Human variants',fmt(Object.keys(proteins).length)],['Variant positions',fmt(calc.unique(siteRows.map(x=>x.acc+':'+x.seq)))],
       ['Labeled cells',fmt(siteRows.length)],['Paper entries',fmt(scores.X07[2])]])+
-    `<section class="panel"><h2>What if a label overlaps a more specific record?</h2>
+    `<section class="panel"><h2>Overlapping records and chemical specificity</h2>
     <p>Ma and colleagues report nonredundant entries in Table 2. We counted every labeled workbook cell, including uncertain chemical states. Each cell has its own accession, sequence position and label. ${cite('chhm','chwb','manual')}</p>
     <p>For a sensitivity check, consider only retrieved records (CL3, CL2 and CL1a) when identifying overlaps. At the same accession and sequence position, flag a broad label once if any of the following labels also occurs.</p>
     ${table(['Broad label','More specific label at the same position'],[
@@ -137,7 +137,7 @@ function countingPage() {
       ['sym/asym me2','sym me2 or asym me2']],'Methylation labels being compared')}
     <p>CL1b marks additional inferences made by the authors. These remain in the totals and do not trigger a flag. The comparison subtracts only flagged cells. All original labels and support codes remain in the explorer and downloads.</p>
     ${table(['Family','Proteins','Positions','Cells','Flagged','After subtraction','Article'],summary,'Family reconciliation')}
-    ${callout('What changed?',`Subtracting ${fmt(count.length)} overlapping cells gives ${fmt(scores.X07[6])} records. The resulting family totals agree with the article. The evidence levels below show why this agreement alone cannot identify the authors’ counting rule.`)}
+    ${callout('Agreement across histone families',`Subtracting ${fmt(count.length)} overlapping cells gives ${fmt(scores.X07[6])} records. The resulting family totals agree with the article. The evidence levels below show why this agreement alone cannot identify the authors’ counting rule.`)}
     ${table(['Class','Cells','Flagged','After subtraction','Article','Difference'],evidence,'Evidence classes after subtraction')}
     <p>Difference is the comparison count minus the article count. A broad label can have stronger evidence than a specific label at the same residue. Keep the evidence attached to its original claim. For example, confirming dimethylation does not establish its symmetry.</p>
     <div class="actions">${cta('lab/X07','Reproduce the calculation')}${link('downloads','Download the source tables')}</div></section>

@@ -44,7 +44,7 @@ PAGES = [
     ("06", "What an alteration changes"),
     ("07", "When molecular tests disagree"),
     ("08", "Counting overlapping events"),
-    ("08", "Which specimens were eligible?"),
+    ("08", "Specimen eligibility"),
     ("09", "A drug and its competitors"),
     ("10", "Two surfaces on HER2"),
     ("11", "A measurement inside the kinase"),
@@ -54,7 +54,7 @@ PAGES = [
     ("15", "HER2 in breast cancer"),
     ("15", "One comparator in two comparisons"),
     ("16", "A fusion travels with its context"),
-    ("17", "Which FGFR, which disease?"),
+    ("17", "FGFR alterations by disease"),
     ("18", "FLT3 in acute myeloid leukemia"),
     ("02 / 19", "KIT from stem cell factor to resistance"),
     ("19", "KIT, PDGFRA and clinical endpoints"),
@@ -329,7 +329,7 @@ class Guide:
         self.text(431, 461, "Kinase domains", 11.3, BOLD, white)
         self.line(392, 512, 421, 512, MINT)
         self.text(431, 516, "Docking sites", 11.3, BOLD, white)
-        self.text(L+23, 561, "A paired receptor at the cell membrane   /   Concept sketch, schematic scale", 10, BODY, MINT)
+        self.text(L+23, 561, "Not to scale", 10, BODY, MINT)
         self.text(L, 619, "Start with the measurement", 21, SERIF)
         self.cite("p20602996", R, 618)
         self.para(L, 633, "A receptor can bind a partner, activate a kinase and recruit signaling proteins. "
@@ -363,8 +363,8 @@ class Guide:
                 y += 16.4
             y += 10
         self.line(L, y, R, y, BLUE)
-        for label, page in [("Four learning paths and 16 investigations", WORKBOOK),
-                            ("Worked answers", self.answers), ("Source index and study locations", self.index)]:
+        for label, page in [("KIT and related examples", WORKBOOK),
+                            ("Interpretations", self.answers), ("Source index and study locations", self.index)]:
             self.text(L+10, y+15, label, 11, BOLD, BLUE)
             self.text(R-10, y+15, page, 11, BOLD, BLUE, "right")
             self.link(f"page-{page}", L, y, WIDTH, 19)
@@ -410,7 +410,7 @@ class Guide:
         y = self.section(y, "Why the three denominators differ",
                          "Only 25 specimens had tissue available for staining. Zero is a result for those 25. A specimen with no stain remains unclassified. None of the four tumors with an insertion met the amplification criterion, but the incomplete testing prevents a three-way classification of the entire series.",
                          "p26723242")
-        self.end(self.note(y, "What would a positive result mean in another tissue?",
+        self.end(self.note(y, "Tissue context of a positive result",
                            "In a small series of 15 micropapillary urothelial carcinomas, six had ERBB2 mutations. All six lacked both amplification and protein overexpression. Each assay can carry information the others miss. The icons above illustrate the assays.", "p24192927"))
 
 
@@ -490,7 +490,7 @@ class Guide:
         self.para(L+280, top+64, "Each EGF molecule (red) engages one receptor. A receptor arm reaches across to the partner.", 227, 10.8, 13.6)
         self.text(L+280, top+128, "Cytoplasmic contact", 11.6, BOLD, INK)
         self.para(L+280, top+134, "One kinase lobe contacts the other kinase and favors an active shape. The two positions have different roles.", 227, 10.8, 13.6)
-        y = self.section(y, "What changes when partners are already paired?",
+        y = self.section(y, "Activation in preassembled pairs",
                          "In an insulin receptor preparation, the chains were linked before insulin arrived. Binding changed the arrangement of the extracellular regions and brought the membrane spans closer. The observation to seek in this model is a shift in geometry. A count of pairs alone could stay constant.",
                          "p29453311")
         y = self.section(y, "HER3 can supply a docking surface",
@@ -527,7 +527,7 @@ class Guide:
         y = self.section(y, "More than one route can reach a kinase readout",
                          "GRB2 couples EGFR to SOS, which promotes nucleotide exchange on RAS. A separate endothelial model implicated a phospholipase. Changing Tyr1175 on vascular endothelial growth factor receptor 2 (VEGFR2) removed the observed phospholipase Cγ phosphorylation response and diminished MAP kinase phosphorylation and DNA synthesis.",
                          "p8490966 p11387210")
-        self.end(self.note(y, "What if the receptor still has kinase activity?",
+        self.end(self.note(y, "Retained kinase activity",
                            "In a model of FLT3 with an internal tandem duplication, replacing Tyr589 and Tyr591 left kinase activity intact. STAT5 activation and the original disease phenotype in mice were lost. This establishes a requirement for the sites in that model. A direct physical contact with STAT5 remains a separate hypothesis.",
                            "p16627759"))
 
@@ -557,7 +557,7 @@ class Guide:
             ("Mouse Flt1", "Removal of the kinase domain with ligand binding retained", "Vessels developed. Macrophage migration toward the growth factor was impaired.", "p9689083"),
             ("Human FLT4", "Inherited missense changes in the lymphatic receptor VEGFR3", "Impaired signaling in studies of families with primary lymphedema.", "p10835628"),
         ], [97, 168, 207, 54])
-        y = self.section(y, "Can ligand capture have a function by itself?",
+        y = self.section(y, "Ligand capture as a receptor function",
                          "The Flt1 comparison supports a developmental contribution from ligand binding even when the receptor lacks its kinase domain. The migration result shows that the same perturbation can still matter for a different phenotype. Comparing Flt1 with loss of Flk1 changes both the receptor and the perturbation.",
                          "p9689083 p7596435")
         top = y
@@ -570,11 +570,11 @@ class Guide:
                            "p15496425"))
 
         top = self.begin("A variant changes a particular part of a receptor. State a testable consequence before assigning a general label such as activating or resistant.")
-        y = self.table(top, ["Alteration", "Model observation", "Question left open", "Study"], [
-            ("HER2 L755S", "Breast cancer models showed lapatinib resistance without meeting the study’s activation criteria.", "Which drug and activation assay were used?", "p23220880"),
-            ("FGFR2 S252W", "The FGFR2c splice form responded to FGF7 and FGF10 in experiments on Apert syndrome.", "Which ligand can meet this splice form in the tissue?", "p11121055"),
-            ("MET exon 14 skipping", "Loss of a regulatory segment removes Tyr1003. Replacing that residue reproduced several effects in models.", "How does the change affect receptor turnover?", "p37468447"),
-            ("ETV6-NTRK3", "A self-association region from ETV6 joins the NTRK3 kinase in congenital fibrosarcoma.", "Is the in-frame fusion transcript expressed?", "p10702799"),
+        y = self.table(top, ["Alteration", "Model observation", "Unresolved issue", "Study"], [
+            ("HER2 L755S", "Breast cancer models showed lapatinib resistance without meeting the study’s activation criteria.", "Drug and activation assay used.", "p23220880"),
+            ("FGFR2 S252W", "The FGFR2c splice form responded to FGF7 and FGF10 in experiments on Apert syndrome.", "Tissue ligands available to the splice form.", "p11121055"),
+            ("MET exon 14 skipping", "Loss of a regulatory segment removes Tyr1003. Replacing that residue reproduced several effects in models.", "Effect on receptor turnover.", "p37468447"),
+            ("ETV6-NTRK3", "A self-association region from ETV6 joins the NTRK3 kinase in congenital fibrosarcoma.", "Expression of an in-frame fusion transcript.", "p10702799"),
         ], [107, 211, 151, 57])
         y = self.section(y, "Two branches can matter in one fusion model",
                          "In fibroblasts expressing ETV6-NTRK3, interfering with either the RAS-ERK route or the PI3K-AKT route reduced colony formation. This supports dependence on both routes in that assay. It cannot establish how often the fusion occurs or which drug would improve a clinical outcome.",
@@ -600,13 +600,13 @@ class Guide:
                 self.line(L+245, h+13, L+407, h+13, BLUE, 2)
                 self.dot(L+326, h+13, 4, BLUE)
         self.para(L+17, top+140, "The exon numbers identify portions of the transcript. Different DNA alterations can produce the same 13-to-15 junction. Exon lengths are schematic.", WIDTH-34, 10.6, 13.6, MUTED)
-        y = self.section(y, "Which specimens could the two assays classify?",
+        y = self.section(y, "Coverage by both assays",
                          "In 286 paired specimens, an RNA assay detected ten MET exon 14 skipping events. Six of the ten had escaped detection by the DNA assay. Two DNA-positive specimens yielded poor-quality RNA. Keeping an uninterpretable category prevents an assay failure from turning into a negative result. Ten detections in the tested series describe yield. Sensitivity needs an independent reference set.",
                          "p30639620")
         y = self.section(y, "A negative DNA panel can select the next study group",
                          "In a lung adenocarcinoma series, 275 tumors without a driver identified by a DNA panel had tissue available. Of those, 254 had sufficient material for further testing. RNA analysis identified 36 previously undetected alterations across multiple genes. Tissue availability and prior DNA screening both shaped this group.",
                          "p31028088")
-        self.end(self.note(y, "What would a TRK stain leave unresolved?",
+        self.end(self.note(y, "Limits of a TRK stain",
                            "A stain can detect protein without identifying its fusion partner. For an NTRK rearrangement, ask about coverage of the breakpoint, the expressed junction, reading frame and retention of the kinase region. Staining performance in one series varied with both tissue and gene.",
                            "p31375766"))
 
@@ -741,7 +741,7 @@ class Guide:
             self.line(x, top+113, x, top+118, MUTED)
             self.text(x, top+130, tick, 9, BODY, MUTED, "center")
         self.text(L+17, top+153, "Apparent Michaelis constant for ATP (µM). Bars show point estimates. Values include reported error.", 10.25, BODY, MUTED)
-        y = self.section(y, "What changed in the double mutant?",
+        y = self.section(y, "The double mutant",
                          "The apparent ATP Michaelis constant fell from 148 to 8.4 micromolar. Under the assay conditions, ATP became a stronger competitor. Direct binding of gefitinib to T790M-containing protein remained in the low nanomolar range. A proposed clash in the pocket would miss the difference between the two measurements.",
                          "p18227510")
         y = self.table(y, ["Quantity", "What it measures", "Context to preserve", "Source"], [
@@ -943,7 +943,7 @@ class Guide:
         y = self.section(top, "RET in two randomized trials",
                          "LIBRETTO-431 enrolled advanced RET fusion-positive non-small cell lung cancer. In 212 of 261 participants whose planned control included pembrolizumab, median progression-free survival was 24.8 months with selpercatinib versus 11.2 with chemotherapy and pembrolizumab. LIBRETTO-531 instead enrolled 291 people with progressive RET-mutant medullary thyroid cancer and used cabozantinib or vandetanib as control.",
                          "p37870973 p37870969")
-        y = self.table(y, ["Study", "Which patients?", "What was measured?", "Source"], [
+        y = self.table(y, ["Study", "Population", "Measurement", "Source"], [
             ("CROWN", "296 with previously untreated advanced ALK-positive non-small cell lung cancer.", "At five years, investigator-assessed progression-free survival was 60% with lorlatinib versus 8% with crizotinib.", "p38819031"),
             ("TRIDENT-1", "ROS1 fusion-positive non-small cell lung cancer. Prior kinase inhibitor exposure defined the groups.", "Central response to repotrectinib in 56/71 without prior ROS1 inhibition and 21/56 after one such drug and no chemotherapy.", "p38197815"),
             ("Pooled TRK studies", "55 people with TRK fusion-positive tumors across three prospective protocols.", "Larotrectinib response was 75% by independent review and 80% by investigator review in the same people.", "p29466156"),
@@ -951,7 +951,7 @@ class Guide:
         y = self.section(y, "Where the safety rate comes from",
                          "TRIDENT-1 reported treatment-related dizziness in 58% of 426 people receiving the phase 2 dose across cohorts. Neither ROS1 response denominator describes that entire safety group.",
                          "p38197815")
-        self.end(self.note(y, "How far does a cross-tissue indication reach?",
+        self.end(self.note(y, "Scope of a tissue-agnostic indication",
                            "The July 2026 US traditional approval of selpercatinib for RET fusion-positive advanced solid tumors reaches patients aged two years and older under specified prior-treatment or alternative-therapy conditions. A RET substitution alone leaves the fusion requirement unmet.",
                            "c-fda-selpercatinib-fusion"))
 
@@ -1106,11 +1106,10 @@ class Guide:
 
 
     def workbook(self):
-        """Each investigation has a standalone plate and a two-way link to its worked answer."""
-        self.frame("Four learning paths", "INVESTIGATIONS", TEAL)
-        self.text(L, 87, "Four learning paths", 27, SERIF)
-        self.para(L, 101, "A cell stains for KIT. What else would you need to see before calling it a drug target? "
-                  "Pick a path. The chapter sequence refers to the reader. Each activity links to a printed example.",
+        """Each figure links to the corresponding evidence and limits."""
+        self.frame("KIT and related examples", "WORKED EXAMPLES", TEAL)
+        self.text(L, 87, "KIT and related examples", 27, SERIF)
+        self.para(L, 101, "KIT staining detects the protein. The evidence for a therapeutic target also depends on the tissue, receptor state and clinical setting. Each theme links to its figures and interpretations.",
                   size=12, step=16, color=MUTED)
         for i, (letter, name, route, color) in enumerate(PATHS):
             y = 160 + i*143
@@ -1125,12 +1124,12 @@ class Guide:
                 self.text(R-100, top+13, f'Chapter {lab["chapter"]}', 10, BODY, MUTED, "right")
                 self.text(R-10, top+13, f"p. {page}", 10.6, BOLD, BLUE, "right")
                 self.link(f"page-{page}", L, top, WIDTH, 19)
-            self.text(L+10, y+124, "Worked answers", 10.6, BOLD, BLUE)
+            self.text(L+10, y+124, "Interpretations", 10.6, BOLD, BLUE)
             self.text(R-10, y+124, f"p. {self.answers+i}", 10.6, BOLD, BLUE, "right")
             self.link(f"page-{self.answers+i}", L, y+109, WIDTH, 20)
         self.end(724)
 
-        # Each exercise has a companion reading from the corresponding chapter.
+        # Each figure includes a passage from the corresponding chapter.
         reading = {"A1": 3, "A2": 4, "A3": 4, "A4": 2,
                    "B1": 5, "B2": 2, "B3": 4, "B4": 2,
                    "C1": 5, "C2": 3, "C3": 4, "C4": 5,
@@ -1143,25 +1142,22 @@ class Guide:
             self.text(L, 88, key+"   /   "+lab["title"], 24, SERIF)
             y = self.para(L, 101, lab["question"], size=12.5, step=16.6, color=MUTED) + 18
             y = self.activity_figure(key, y)
-            y = self.section(y, "Try this comparison", lab["example"], lab["refs"])
+            y = self.section(y, "Worked example", lab["example"], lab["refs"])
             section = chapter["sections"][reading[key]-1]
             y = self.section(y, section["title"], section["text"], section["refs"])
-            y = self.note(y, "Before checking the answer", lab["action"], [])
-            if y > 654:
-                raise ValueError(f"Activity {key} reaches its response area at {y:.1f}")
+            y = self.note(y, "Comparison", lab["action"], [])
+            if y > 688:
+                raise ValueError(f"Figure {key} extends into the page links at {y:.1f}")
             answer = self.answers+n//4
-            self.text(L, 682, "Your interpretation", 10.3, BOLD, MUTED)
-            self.line(L+106, 685, R, 685, RULE)
-            self.text(L, 717, "Back to paths   /   p. "+str(WORKBOOK), 10.8, BOLD, BLUE)
+            self.text(L, 717, "Examples   /   p. "+str(WORKBOOK), 10.8, BOLD, BLUE)
             self.link(f"page-{WORKBOOK}", L, 699, 130, 25)
-            self.text(R, 717, f"Check {key}   /   p. {answer}", 10.8, BOLD, BLUE, "right")
-            self.link(f"page-{answer}", R-130, 699, 130, 25)
+            self.text(R, 717, f"Evidence for {key}   /   p. {answer}", 10.8, BOLD, BLUE, "right")
+            self.link(f"page-{answer}", R-168, 699, 168, 25)
             self.end(721)
 
         for i, (letter, name, _, color) in enumerate(PATHS):
-            self.frame(f"{letter}   /   Worked answers", "ANSWER KEY", color)
-            self.text(L, 87, name+"   /   Worked answers", 25, SERIF)
-            self.text(L, 112, "Compare the observation with the limit below it. Select a title to return to its activity.", 11.6, BODY, MUTED)
+            self.frame(f"{letter}   /   Interpretations", "EVIDENCE AND LIMITS", color)
+            self.text(L, 87, name+"   /   Interpretations", 25, SERIF)
             y = 133
             for j, lab in enumerate(self.labs[i*4:i*4+4]):
                 page = WORKBOOK+1+i*4+j
@@ -1212,7 +1208,7 @@ class Guide:
                     self.line(x-10, y+111, x+10, y+131, RED, 2)
                     self.line(x-10, y+131, x+10, y+111, RED, 2)
                 self.text(x, y+152, desc, 10.4, BODY, INK, "center")
-            self.text(L+15, y+179, "Schematic. Compare vessel formation and migration as separate outcomes.", 10.4, BODY, MUTED)
+            self.text(L+15, y+179, "Compare vessel formation and migration as separate outcomes.", 10.4, BODY, MUTED)
             return end
         if key == "A4":
             end = self.figure(y, 196, "Two windows on normal tissue", "p24742461 p42777963 p17403932", MINT)
@@ -1404,8 +1400,6 @@ class Guide:
             label = f"Sources   /   {page[0][0]} to {page[-1][0]}"
             self.frame(label, "SOURCE INDEX", BLUE)
             self.text(L, 83, label, 23, SERIF)
-            self.text(L, 104, "Numbers match the atlas. Open a title for the source or a page number for its first use here.",
-                      10.6, BODY, MUTED)
             y = 117
             for number, first_page, name, title, locator, url, height in page:
                 self.pdf.bookmarkPage(f"ref-{number}", fit="FitH", top=H-y+15)

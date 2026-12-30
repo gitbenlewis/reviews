@@ -49,7 +49,7 @@ pub fn root_cells(cells: &[(u32, f64, f64)]) -> LabResult<(u32, u32)> {
     Ok((low.0, beta.0))
 }
 
-// E04 and E11 are discussions. Return the original prompt and explanation.
+// E04 and E11 return the interpretation of the worked example.
 pub fn discussion(id: &str, markdown: &str) -> LabResult<String> {
     let heading = format!("{id} · ");
     markdown

@@ -221,30 +221,13 @@ async function checkNavigation(page) {
 
 async function checkReading(page) {
   for (const chapter of data.chapters) {
-    await route(page, 'chapter/' + chapter.number, '.quiz');
+    await route(page, 'chapter/' + chapter.number, 'article [data-section="1"]');
     await contains(page, chapter.title, chapter.takeaway, ...chapter.sections.map(s => s.text));
     for (const [i, section] of chapter.sections.entries()) {
       const cites = page.locator('[data-section="' + (i + 1) + '"] [data-cite]');
       assert.deepEqual(await attrList(cites, 'data-cite'), section.refs);
     }
-    const cards = page.locator('.quiz');
-    assert.equal(await cards.count(), chapter.quizzes.length);
-    for (const [i, q] of chapter.quizzes.entries()) {
-      const card = cards.nth(i);
-      assert.ok(words(await card.locator('legend').innerText()).includes(words(q.question)));
-      const buttons = card.locator('[data-choice]');
-      assert.equal(await buttons.count(), q.choices.length);
-      for (const [j, choice] of q.choices.entries()) {
-        assert.ok(words(await buttons.nth(j).innerText()).includes(words(choice)), q.question);
-        await buttons.nth(j).press('Enter');
-        assert.equal(await buttons.nth(j).getAttribute('aria-pressed'), 'true');
-        const feedback = card.locator('.feedback');
-        const headline = j === q.correct ? 'Correct.' : 'Review option ' + String.fromCharCode(65 + q.correct) + '.';
-        assert.equal(await feedback.locator('b').innerText(), headline, q.question);
-        assert.ok(words(await feedback.innerText()).includes(words(q.explanation)), q.question);
-        assert.deepEqual(await attrList(feedback.locator('[data-cite]'), 'data-cite'), q.refs);
-      }
-    }
+    assert.equal(await page.locator('article [data-choice]').count(), 0);
     await checkPage(page);
   }
 }
@@ -405,7 +388,7 @@ async function checkClinical(page) {
   const example = record('cases', 'c-case-met');
   await route(page, 'cases/' + example.id, '.case-reports');
   assert.deepEqual(await attrList(page.locator('.case-reports a'), 'href'), example.trialIds.map(id => '#trials/' + id));
-  await page.locator('.case-answer summary').press('Enter');
+  await page.locator('.finding').first().waitFor();
   await contains(page, example.interpretation, example.limitation);
   await page.locator('.case-reports a[href="#trials/c-luminosity"]').press('Enter');
   const selector = page.locator('#trials-select');
@@ -455,13 +438,13 @@ async function checkLearning(page) {
     await first.selectOption({index:1});
     assert.ok(current().startsWith('#lab/' + lab.id + '/'), current());
     await checkPage(page);
-    await page.locator('.lesson-answer summary').press('Enter');
+    assert.ok(await page.locator('.lesson-answer').isVisible());
     await contains(page, lab.example, lab.answer, lab.limitation);
     assert.deepEqual(await attrList(page.locator('.lesson-answer [data-cite]'), 'data-cite'), lab.refs);
     await page.locator('#lesson-reset').press('Enter');
     assert.equal(current(), '#lab/' + lab.id);
     assert.equal(await first.inputValue(), initial);
-    assert.equal(await page.locator('.lesson-answer[open]').count(), 0);
+    await contains(page, lab.example, lab.answer);
   }
   await route(page, 'lab/A1/marrow/gut', '#bio-sender');
   assert.equal(await page.locator('.lab-body').getAttribute('data-match'), 'false');
@@ -512,21 +495,19 @@ async function checkLearning(page) {
   await contains(page, '50.00%');
   await route(page, 'lab/D2/cetuximab/external', '#pharm-agent');
   assert.equal(await control('#pharm-agent').inputValue(), 'cetuximab');
-  await route(page, 'lab/D3/2/unknown', '#pharm-tissue');
+  await route(page, 'lab/D3/2/unknown', '#pharm-hour');
   assert.equal(await control('#pharm-hour').inputValue(), '2');
-  assert.equal(await control('#pharm-tissue').inputValue(), 'unknown');
+  await contains(page, 'no brain measurements');
   await route(page, 'lab/D4/untreated/c-s0033', '#pharm-claim');
-  await control('#pharm-insufficient').press('Enter');
-  assert.equal(await control('#pharm-grade').getAttribute('data-correct'), 'true');
+  await contains(page, 'None of the four studies provides this comparison');
   await control('#pharm-claim').selectOption('progression');
   await control('#pharm-study').selectOption('c-peak');
-  await control('#pharm-match').press('Enter');
-  assert.equal(await control('#pharm-grade').getAttribute('data-correct'), 'true');
+  await contains(page, 'This study addresses the selected comparison');
   await contains(page, record('trials','c-peak').estimate);
   await route(page, 'lab/Z9', '.learning-menu');
   await contains(page, 'could not be found');
   await page.keyboard.press('/');
-  await page.locator('#find-q').fill('turn the denominator around');
+  await page.locator('#find-q').fill('overlap and conditional frequencies');
   await page.locator('#find-results a[href="#lab/C3"]').press('Enter');
   await page.locator('#overlap-answer').waitFor();
   await checkPage(page);
@@ -586,7 +567,7 @@ async function checkDirectories(page, part, parts) {
 }
 
 async function checkDownloads(page, part, parts) {
-  const tables = [...Object.keys(data), 'quizzes'];
+  const tables = Object.keys(data);
   const names = [...tables.map(name => name + '.csv'), 'RTK-evidence.zip', 'RTK-examples.zip', 'RTK-reference-guide.pdf'].sort();
   assert.deepEqual((await attrList(page.locator('a[download]'), 'download')).sort(), names);
   for (const [i, name] of names.entries()) {

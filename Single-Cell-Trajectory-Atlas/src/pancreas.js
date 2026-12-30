@@ -55,12 +55,12 @@ function pancreas(){
  ${table(['Within '+cohort,'Position'],[['Lower quartile',num(quant(local,.25),3)],['Median',num(quant(local,.5),3)],['Upper quartile',num(quant(local,.75),3)]],'Current group pseudotime')}
  <p class="small">${count(cells.length)} cells in this group. Distances on this scale have no units of hours.</p>
  ${link('Inspect this cell’s RNA',contextLink('velocity'),'go')}</section></div>
- <div class="box stack"><h2>What changes with the root?</h2>
+ <div class="box stack"><h2>Sensitivity to the root</h2>
  <p>Read the same cell across six orderings. The last two columns compare ranks with the Ngn3-low reference across all shared cells and within the selected annotation.</p>
  ${table(['Ordering','This cell','All · ρ','Group · ρ'],rows,'Spearman rank agreement by run',root)}
- ${notice('How much did the neighborhood change?',`When we rebuilt the graph on the larger cohort, ${cellName(i).toLowerCase()} retained ${pct(A.keep[i])} of its original neighbors. The mean across ${count(total)} cells was ${pct(mean(A.keep))}. A stable global order can hide local changes.`)}
+ ${notice('Neighborhood retention',`When we rebuilt the graph on the larger cohort, ${cellName(i).toLowerCase()} retained ${pct(A.keep[i])} of its original neighbors. The mean across ${count(total)} cells was ${pct(mean(A.keep))}. A stable global order can hide local changes.`)}
  ${textRef('Scanpy DPT on 10 diffusion components. The root comparison uses a fixed 20-neighbor graph. A correlated ordering offers limited independent validation.',[16,17])}</div>
- <div class="split balanced"><section class="box stack"><h2>Who was sampled?</h2>
+ <div class="split balanced"><section class="box stack"><h2>Cells in each release</h2>
  ${table(['Annotation','Full','Shared','Removed'],audit.cohort.map(([label,f,s])=>[label==='Pre-endocrine'?'Pre-endocrine / Fev+':label,count(f),count(s),count(f-s)]).concat([['Total','3,696','2,531','1,165']]),'Cell-set crosswalk')}
  <p>The 70 Delta annotations go from 1.89% to 2.77% of the sample. The apparent increase comes from the denominator.</p>
  ${detail('Compare the observed count layers',table(['Layer','Full','Shared'],[['Spliced',...totals.spliced.map(count)],['Unspliced',...totals.unspliced.map(count)],['Unspliced share',...totals.spliced.map((v,j)=>pct(totals.unspliced[j]/(v+totals.unspliced[j]),2))]],'Raw pooled molecules')+'<p class="small">The pooled fraction weights deeper cells more heavily. Both layers agreed exactly in matched cells.</p>')}</section>
@@ -103,6 +103,6 @@ function velocity(){
  <div class="split balanced"><section class="box stack"><h2>Two RNA pools</h2><div class="formula">du/dt = α(t) − βu<br>ds/dt = βu − γs</div>
  <p>Transcription adds precursor RNA <i>u</i>. Splicing at rate β feeds the processed pool <i>s</i>, which decays at rate γ. In this model, <i>s</i> rises above the line <i>u = (γ/β)s</i> in a plot with precursor on the vertical axis.</p>
  <p class="small">A point in a portrait represents one sampled cell. Following the shape through a cloud of points is an inference across cells.</p></section>
- <section class="box stack"><h2>Which genes contribute?</h2>${table(['Gene','Release status','Fit'],D.genes.map(g=>[`<button data-key="gene" data-val="${g.name}">${g.name}</button>`,masks[g.status],num(g.fit,3)]),'Velocity feature status',D.genes.indexOf(g))}
+ <section class="box stack"><h2>Contributing genes</h2>${table(['Gene','Release status','Fit'],D.genes.map(g=>[`<button data-key="gene" data-val="${g.name}">${g.name}</button>`,masks[g.status],num(g.fit,3)]),'Velocity feature status',D.genes.indexOf(g))}
  <p class="small">The gene panel is a selection from two releases. A finite likelihood alone does not establish kinetic reliability.</p></section></div>`,['V02','V03','V05','V07']);
 }

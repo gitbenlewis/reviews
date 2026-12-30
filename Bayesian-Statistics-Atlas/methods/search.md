@@ -6,7 +6,7 @@ The author checked these methods on 29 December 2026 UTC. This is an applied tea
 
 1. Start with a question a reader can check. Prefer methods papers for definitions, open worked examples for exposition, implementation documentation for numerical conventions, and the regulator's own site for document status.
 2. Resolve author manuscripts against journal records where possible. Keep the journal DOI and the accessible version together. Count a journal article and its author copy as one work. Distinguish documentation snapshots, abstracts, indexed excerpts, teaching data and full worked examples.
-3. Follow the S01–S13 claim links in the reader or `data/sources.json`. Each record supplies the affected lesson range, review date and scope limit. Its numbered subrecords supply the claim, source, year, locator, access category and URL. See `tables/claims.csv` in the evidence archive for one row per claim. Some lessons cite more than one source family. The calculations, diagrams and invented data belong to the atlas.
+3. Follow the S01–S13 claim links in the reader or `data/sources.json`. Each record supplies the relevant topic range, review date and scope limit. Its numbered subrecords supply the claim, source, year, locator, access category and URL. See `tables/claims.csv` in the evidence archive for one row per claim. Some topics cite more than one source family. The calculations, diagrams and invented data belong to the atlas.
 4. Keep prior sensitivity separate from choosing a prior after seeing an outcome. Distinguish time origins, fixed values, simulated draws and fictional study counts. Recheck links and the official draft status before a future release.
 
 ## Search log

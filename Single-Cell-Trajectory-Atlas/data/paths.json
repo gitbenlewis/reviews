@@ -1,9 +1,9 @@
 [
-  {"id":"F","name":"From cells to a graph","intro":"Identify what each observation measures and what can connect it to another cell."},
-  {"id":"P","name":"Pseudotime and branches","intro":"Choose an origin, recover an ordering and test which conclusions depend on the path."},
-  {"id":"G","name":"Genes along a trajectory","intro":"Distinguish changes within a branch from changes in the mix of cells."},
-  {"id":"V","name":"RNA velocity","intro":"Follow a transcript through splicing, kinetic modeling and projection."},
-  {"id":"C","name":"Cell fate prediction","intro":"Build a transition model and test its dependence on the proposed endpoints."},
-  {"id":"L","name":"Time and lineage","intro":"Ask what was actually sampled later and which outcomes can test a prediction."},
-  {"id":"Q","name":"Validation and reporting","intro":"Choose an evaluation that matches the observation and write a defensible claim."}
+  {"id":"F","name":"From cells to a graph","intro":"A cell profile records a sample. The graph, collection time and lineage labels supply different ways to connect profiles."},
+  {"id":"P","name":"Pseudotime and branches","intro":"The starting cell and graph connectivity determine how an ordering relates to a proposed developmental path."},
+  {"id":"G","name":"Genes along a trajectory","intro":"Changes within a branch can be obscured by shifts in the mixture of cells."},
+  {"id":"V","name":"RNA velocity","intro":"Spliced and unspliced transcripts constrain models of local expression change. A projected arrow summarizes several fitted rates."},
+  {"id":"C","name":"Cell fate prediction","intro":"A transition model turns local moves into probabilities of reaching specified endpoints."},
+  {"id":"L","name":"Time and lineage","intro":"Later collections and recovered relatives supply distinct outcomes against which a prediction can be evaluated."},
+  {"id":"Q","name":"Validation and reporting","intro":"Different scores measure errors in order, direction, phase or composition. Their interpretation depends on the observed outcome."}
 ]

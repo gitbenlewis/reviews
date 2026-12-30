@@ -19,8 +19,13 @@ async function smoke(page){
   await page.keyboard.press('Escape');
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.ref),'C1');
   await which('[href="#chapter/1"]').click();
-  await which('.quiz [data-answer]').press('Enter');
-  assert.match(await which('.feedback').innerText(),/Look again|Correct/);
+  const detail=page.locator('.reading details');
+  await detail.locator('summary').press('Enter');
+  assert.match(await detail.locator('p').innerText(),/biological origins/);
+  assert.ok(await detail.locator('p').isVisible());
+  await which('[href="#case/1"]').click();
+  await page.locator('.reading').filter({hasText:'61 of 92'}).waitFor();
+  assert.equal(await page.locator('[data-answer]').count(),0);
   await which('nav [href="#technology"]').click();
   await page.locator('[name=q]').fill('AUTO3');
   await which('a[href="#variant/v-auto3"]').click();
@@ -66,7 +71,15 @@ async function inspect(page,wide){
         if(document.documentElement.scrollWidth>innerWidth+1)issues.push('Overflow '+r+' '+document.documentElement.scrollWidth);
         const allIDs=Array.from(document.querySelectorAll('[id]'),x=>x.id);
         if(new Set(allIDs).size!==allIDs.length)issues.push('Duplicate ID '+r);
+        if(main.querySelector('[data-answer], .quiz'))issues.push('Unexpected quiz '+r);
+        if(r.startsWith('case/')){
+          const c=A.cases.find(c=>'case/'+c.part===r);
+          if(![c.current,c.alt,c.decision].every(s=>main.textContent.includes(s)))issues.push('Missing case evidence '+r);
+        }
         if(r.startsWith('chapter/')){
+          const c=A.chapters.find(ch=>'chapter/'+ch.id===r);
+          const summary=main.querySelector('.reading details summary');
+          if(!c.detailTitle||summary?.textContent!==c.detailTitle)issues.push('Missing detail title '+r);
           const fig=main.querySelector('figure svg');
           if(!fig||!fig.getAttribute('aria-label')||!fig.querySelector('path,circle,rect'))issues.push('Empty chapter figure '+r);
           for(const t of fig.querySelectorAll('text')){

@@ -1,75 +1,47 @@
 [
   {
     "id": "M01",
-    "title": "What does an arrow claim?",
+    "title": "Evidence for a regulatory link",
     "point": "A gene regulatory network maps proposed influences on gene expression. Each link needs an actor, a target, a context and evidence.",
     "body": "The name BCL11A can refer to a DNA locus, an RNA measurement or a protein. Only the protein in this example physically occupies the γ-globin promoter. A gene-level network compresses all three into one label. Expand it back into molecules before deciding which assay could support the arrow.",
     "limit": "A signed fitted coefficient describes a statistical relationship. It does not prove direct activation or repression.",
-    "icon": "net",
-    "figure": "One regulator can have many targets. Each spoke needs its own evidence.",
     "route": "case/globin",
     "action": "Inspect the globin circuit",
-    "tryIt": "Choose R4 and inspect the protein and promoter. Switch to the matrix. Read the same link from its source row to its target column.",
     "exercise": "E03",
-    "prompt": "Which physical actor can bind promoter DNA?",
-    "options": [
-      "The BCL11A protein",
-      "The BCL11A expression value"
-    ],
-    "answer": 0,
-    "feedback": "An expression value is a measurement. The protein is the molecular actor.",
     "refs": [
       1,
       2,
       52,
       88
-    ]
+    ],
+    "example": "In the globin circuit, edge R4 connects BCL11A protein to promoter DNA. In the corresponding matrix the source is the row and the target is the column. A measured RNA concentration cannot occupy a binding site."
   },
   {
     "id": "M02",
-    "title": "How does a motif become evidence?",
+    "title": "Motif matches and protein occupancy",
     "point": "A motif describes sequence preferences. A match identifies a place to investigate.",
     "body": "Promoters support transcription initiation. Enhancers and silencers can influence it at a distance. Insulators can restrict which elements interact. A short sequence may occur many times. Protein concentration, sequence context, competitors and chromatin access all affect binding. A motif score estimates sequence compatibility, while a footprint measures local protection under an assay model.",
     "limit": "A sequence match at an accessible site can occur without occupancy. Binding can occur without a measurable regulatory effect.",
-    "icon": "helix",
-    "figure": "A binding profile summarizes sequence preferences across positions in the DNA.",
     "route": "case/globin/motif",
     "action": "Inspect the globin circuit",
-    "tryIt": "Count motif occurrences at the globin locus. Compare 35 possible sites with 12 that overlap peaks. Then inspect one local footprint.",
     "exercise": "E01",
-    "prompt": "Which claim follows from a motif match?",
-    "options": [
-      "The site mediates repression.",
-      "The sequence is a candidate recognition site."
-    ],
-    "answer": 1,
-    "feedback": "A motif is a sequence hypothesis. Establishing function requires other evidence.",
     "refs": [
       2,
       55,
       71,
       88
-    ]
+    ],
+    "example": "At the globin locus, 12 of 35 motif occurrences overlap peaks. A match identifies a candidate site. Its promoter context and local binding measurements determine how far that observation can support a functional claim."
   },
   {
     "id": "M03",
-    "title": "Why can the same DNA behave differently?",
+    "title": "Chromatin context and local protection",
     "point": "A factor needs an opportunity to reach DNA. Chromatin state and partner proteins change that opportunity.",
     "body": "DNA wraps around histones in nucleosomes. Remodeling can alter exposure, and some pioneer factors can engage sites within nucleosomal DNA. Accessibility, DNA methylation and histone modifications report distinct features of chromatin. Compare these measurements in matched cell states before assigning direction. In the globin example, the scale of the measurement changes the interpretation.",
     "limit": "A regional signal can grow when a specific local contact becomes less protected. A mark alone cannot establish which event came first.",
-    "icon": "bridge",
-    "figure": "Local contacts occupy a small part of an unevenly accessible region.",
     "route": "case/globin/footprint",
     "action": "Inspect the globin circuit",
-    "tryIt": "Compare the regional observation with the fraction of cuts inside the distal motif in wild type and D3.",
     "exercise": "E02",
-    "prompt": "Which signal is most local to the altered motif?",
-    "options": [
-      "The within-window cut fraction",
-      "Total RNA in the cell"
-    ],
-    "answer": 0,
-    "feedback": "The cut fraction addresses local protection. RNA is further downstream.",
     "refs": [
       2,
       20,
@@ -77,181 +49,118 @@
       55,
       86,
       88
-    ]
+    ],
+    "example": "Cuts within the distal motif account for a larger fraction of the local signal in clone D3 than in wild type. That loss of protection can coexist with increased signal across the surrounding region."
   },
   {
     "id": "M04",
-    "title": "Who acts together at a regulatory element?",
-    "point": "Factors can cooperate, compete or recruit a cofactor that changes transcription.",
-    "body": "A single enhancer can integrate multiple inputs. GATA1 and TAL1 binding at the BCL11A enhancer is one example. In a different system, STAT1, STAT2 and IRF9 form an interferon-responsive complex. Related DNA-binding domains can recognize similar sequences. The presence of a family motif may leave the identity of the active factor unresolved.",
-    "limit": "Co-occupancy alone cannot specify an AND rule, the order of recruitment or the contribution of each protein.",
-    "icon": "net",
-    "figure": "Shared targets can reflect a complex or several independently acting factors.",
-    "route": "case/paired",
-    "action": "Explore paired donors",
-    "tryIt": "Choose STAT1 and then ISG15 in CD14+ monocytes. Compare RNA changes before making a claim about protein activity.",
-    "exercise": "E07",
-    "prompt": "Can overlapping target programs identify one active complex member?",
-    "options": [
-      "Always, using the largest RNA change.",
-      "No. Shared targets can make the assignment ambiguous."
-    ],
-    "answer": 1,
-    "feedback": "Subunit abundance, activation and the readout of the complex differ.",
+    "title": "Cooperation and competition at an enhancer",
+    "point": "At the erythroid BCL11A enhancer, a single DNA variant is associated with differences in the binding of two transcription factors.",
+    "body": "The study compared the two alleles of rs1427407 in five heterozygous erythroblast samples. GATA1 and TAL1 each showed allele-specific binding at the enhancer.",
+    "limit": "A shared transcriptional response also leaves the active factor uncertain. STAT1, STAT2 and IRF9 form an interferon-responsive complex. Changes in STAT1 and ISG15 RNA alone cannot isolate the contribution of a single subunit.",
+    "route": "case/globin/circuit",
+    "action": "GATA1 and TAL1 at the enhancer",
+    "exercise": "E03",
     "refs": [
       1,
       13,
       16,
       71
-    ]
+    ],
+    "example": "Several mechanisms could produce this pattern. GATA1 and TAL1 might cooperate, compete for access, or bind independently in response to local chromatin. Neither the order of recruitment nor the role of a cofactor follows from the binding measurements alone."
   },
   {
     "id": "M05",
-    "title": "How does an enhancer find its target?",
+    "title": "Enhancer targets across two chromosomes",
     "point": "A regulatory element can skip the nearest promoter. A promoter can integrate several elements.",
     "body": "Cis regulation acts on the same DNA molecule. A trans-acting protein can affect a different chromosome. Distance gives a starting hypothesis. Chromatin contact describes proximity. An activity-by-contact model combines regulatory activity with interaction frequency. An element perturbation with an expression readout asks whether the proposed connection is functional in that setting.",
     "limit": "Neither physical proximity nor a high prediction score proves an exclusive target. A missing response can reflect redundancy or limited sensitivity.",
-    "icon": "bridge",
-    "figure": "The arc represents a proposed contact across intervening DNA.",
     "route": "case/globin",
     "action": "Inspect the globin circuit",
-    "tryIt": "Trace the enhancer on chromosome 2 to BCL11A. Follow the protein to the HBG promoters on chromosome 11. Name the cis step and the trans step.",
     "exercise": "E09",
-    "prompt": "Which observation tests an enhancer assignment most directly?",
-    "options": [
-      "The nearest promoter in base pairs",
-      "A measured target response after an element perturbation in context"
-    ],
-    "answer": 1,
-    "feedback": "A functional test addresses the effect of the element. Alternative routes can still contribute.",
     "refs": [
       1,
       2,
       54,
       56,
       88
-    ]
+    ],
+    "example": "At the erythroid BCL11A enhancer on chromosome 2, the local effect on BCL11A expression acts in cis. BCL11A protein can then regulate the HBG promoters on chromosome 11 in trans. Each step needs its own evidence."
   },
   {
     "id": "M06",
-    "title": "What does RNA leave out?",
+    "title": "Transcript abundance and protein activity",
     "point": "A transcript snapshot mixes production, processing and decay. It only indirectly reflects active protein.",
     "body": "Polymerase initiation, pausing and elongation contribute to RNA production. Bursts can leave genetically similar cells with different counts. Splicing changes transcript identity, and microRNAs can affect decay or translation. Protein modification, localization and turnover can alter activity even when RNA is stable. Use a time series to see how one layer smooths a change in another.",
     "limit": "An RNA maximum is not the time of greatest protein activity. Distinct turnover rates can reshape the signal.",
-    "icon": "wave",
-    "figure": "A downstream readout can lag its input and spread over time.",
     "route": "case/p53/series",
     "action": "Open the p53 case",
-    "tryIt": "Compare TP53 and CDKN1A transcripts. Use the live-cell study to identify which quantities require protein imaging.",
     "exercise": "E04",
-    "prompt": "Can a stable RNA level coexist with changing TF activity?",
-    "options": [
-      "Yes, through protein-level regulation.",
-      "No, stable RNA fixes the activity."
-    ],
-    "answer": 0,
-    "feedback": "A protein may be activated or removed independently of its transcript.",
     "refs": [
       6,
       17,
       53,
       88
-    ]
+    ],
+    "example": "In the p53 system, protein imaging resolves pulses of p53 activity that a TP53 transcript measurement alone cannot identify. CDKN1A RNA reports one downstream response on its own time scale."
   },
   {
     "id": "S01",
-    "title": "Which graph am I looking at?",
+    "title": "Edge direction and network representation",
     "point": "Direction, sign and weight describe three separate properties of a link.",
     "body": "In this atlas each row of an adjacency matrix identifies the source and each column the target. A cell can carry a binary edge, a sign or a continuous weight. Out-degree counts outgoing links and in-degree incoming ones. In a co-expression graph correlation is symmetric, so either endpoint can be placed first. Weighted connectivity sums incident weights after excluding self-links.",
     "limit": "A hub depends on the eligible nodes, the graph definition and the filter. It can be a consequence of regulation.",
-    "icon": "matrix",
-    "figure": "Symmetry across the diagonal is expected for correlation. A directed network can be asymmetric.",
     "route": "case/globin/circuit",
     "action": "Inspect the globin circuit",
-    "tryIt": "Trace one edge in all three views. Count the returning and outgoing steps before assigning a regulatory direction.",
     "exercise": "E03",
-    "prompt": "Which quantity measures the number of targets of a factor?",
-    "options": [
-      "Out-degree in a directed TF graph",
-      "In-degree of that factor"
-    ],
-    "answer": 0,
-    "feedback": "Count edges leaving the selected source in this convention.",
     "refs": [
       18,
       35,
       38
-    ]
+    ],
+    "example": "Out-degree counts the links leaving a selected source in a directed graph. A row sum in a signed matrix can hide opposing effects, even when the number of outgoing links is large."
   },
   {
     "id": "S02",
-    "title": "Can different circuits explain one association?",
+    "title": "Alternative circuits behind a correlation",
     "point": "A shared cause and a direct link can produce similar expression patterns.",
     "body": "Consider a chain X → Y → Z and a fork X ← Y → Z. Under simple assumptions conditioning on Y can block either path. In a collider X → Y ← Z, conditioning on the common effect Y can instead create an association. Mixing two cell populations adds an unobserved cause if proportions vary between samples. Adjustments need a biological rationale.",
     "limit": "Conditional association can still reflect an unmeasured variable or a selection effect. An undirected pattern rarely selects one causal diagram.",
-    "icon": "net",
-    "figure": "A hub can be a common cause, a common effect or an intermediate. Arrow direction matters.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Compare the captured mixture with one annotated population. Ask which changes in cell frequency could affect the pooled comparison.",
     "exercise": "E07",
-    "prompt": "Is adjusting for every correlated variable always safer?",
-    "options": [
-      "Yes, it removes all indirect paths.",
-      "No, conditioning on a shared effect can introduce an association."
-    ],
-    "answer": 1,
-    "feedback": "Which variables to condition on depends on the proposed structure.",
     "refs": [
       58,
       61,
       64,
       84
-    ]
+    ],
+    "example": "In a mixture of cell types, a shift in their relative frequency can change a pooled association. A comparison within one annotated population removes that particular source of variation, subject to the accuracy of the annotations."
   },
   {
     "id": "S03",
-    "title": "When does a feed-forward loop delay a response?",
+    "title": "Timing in feed-forward circuits",
     "point": "A regulator can reach a target directly and through an intermediate. Both path signs and the promoter rule matter.",
     "body": "In a coherent feed-forward loop both paths predict the same sign. An AND gate can delay activation until the indirect input arrives. With OR logic the delayed input can instead prolong expression. An incoherent loop has opposing paths. Fast activation followed by slower repression can produce a pulse. Autoregulation is a separate motif in which an output feeds back on its own production.",
     "limit": "Timing requires assumptions about rates and thresholds. Finding a motif alone does not specify a pulse duration.",
-    "icon": "wave",
-    "figure": "A delayed intermediate can allow or oppose a direct response.",
     "route": "case/p53/logic",
     "action": "Open the p53 case",
-    "tryIt": "Keep the direct input on and the delayed input off. Switch from AND to OR. Then turn off the direct input and leave the intermediate on.",
     "exercise": "E03",
-    "prompt": "Both paths activate the target. Which rule waits for the slower path?",
-    "options": [
-      "AND",
-      "OR"
-    ],
-    "answer": 0,
-    "feedback": "AND requires both inputs. OR can respond immediately to the first.",
     "refs": [
       48,
       49
-    ]
+    ],
+    "example": "An AND gate delays a response until both inputs are present. Under an OR rule the direct input can trigger an immediate response, and the intermediate can sustain it after the direct input ends."
   },
   {
     "id": "S04",
-    "title": "Why can negative feedback produce pulses?",
+    "title": "Negative feedback in the p53–MDM2 circuit",
     "point": "A negative loop opposes a change. Delays and sufficiently strong feedback can allow overshoot and oscillation.",
     "body": "p53 induces MDM2 transcription. The resulting protein promotes p53 turnover. A delayed return can permit a transient excursion before recovery. Other parameter choices can settle to a steady level. Adaptation means returning toward the previous output despite a sustained input. Positive feedback or mutual repression can support two stable states and history-dependent switching, called hysteresis.",
     "limit": "A negative sign around a loop is insufficient to establish oscillation. Check the time scale of each molecular step and the behavior of individual cells.",
-    "icon": "wave",
-    "figure": "An averaged population can hide pulses with different timing in individual cells.",
     "route": "case/p53/circuit",
     "action": "Open the p53 case",
-    "tryIt": "Find the protein turnover step P3. Compare it with the downstream CDKN1A arm and decide which path closes the loop.",
     "exercise": "E03",
-    "prompt": "Which edge closes the negative loop?",
-    "options": [
-      "CDKN1A RNA → p21",
-      "MDM2 protein → p53 turnover"
-    ],
-    "answer": 1,
-    "feedback": "Only the MDM2 arm returns to change p53 abundance.",
     "refs": [
       6,
       8,
@@ -259,266 +168,176 @@
       48,
       50,
       85
-    ]
+    ],
+    "example": "The MDM2 arm feeds back through p53 turnover. The parallel CDKN1A response does not close this loop. Delayed removal of p53 changes the timing of subsequent activity."
   },
   {
     "id": "S05",
-    "title": "How do arrows become equations?",
+    "title": "Production, degradation and relaxation",
     "point": "A model must specify an update rule, state variables and a time scale.",
     "body": "A Boolean rule maps on/off inputs to an output. A graded activating Hill curve xⁿ/(Kⁿ + xⁿ) reaches half maximum at x = K for positive n. A differential equation adds production and decay to describe accumulation. At a fixed point the rates balance. In the simple constant-input model, a small displacement relaxes at the positive loss rate.",
     "limit": "Different inputs and rate constants can fit the same trace. Report what was measured and which parameters the observations can actually identify.",
-    "icon": "wave",
-    "figure": "Production adds RNA while decay removes a fraction of the remaining pool.",
     "route": "case/p53/decay",
     "action": "Open the p53 case",
-    "tryIt": "Turn production off in the mathematical example. Compare one, two and three half-lives with the normalized value at the start.",
     "exercise": "E04",
-    "prompt": "How much RNA remains after two half-lives without production?",
-    "options": [
-      "One quarter",
-      "One half"
-    ],
-    "answer": 0,
-    "feedback": "Each interval halves what remains. The factors multiply.",
     "refs": [
       6,
       48,
       49,
       50,
       85
-    ]
+    ],
+    "example": "With production off and a fixed fractional loss, each half-life removes half of the amount still present. Two half-lives leave a quarter of the initial RNA and three leave an eighth."
   },
   {
     "id": "S06",
-    "title": "Is a cluster a stable cell state?",
+    "title": "Cell-state stability and displacement",
     "point": "An attractor draws nearby states toward it under the specified dynamics. A cluster only describes where observations accumulated.",
     "body": "In a deterministic model, stability concerns the fate of small deviations. Recovery supports local stability, whereas growing deviations suggest instability. Molecular noise can move cells between basins. Sampling, proliferation and survival can also change density. A convincing stability claim needs dynamics, a reference state and evidence about recovery.",
     "limit": "A two-dimensional projection discards information. An apparent gap, branch or dense island can change when the representation changes.",
-    "icon": "cells",
-    "figure": "Dots grouped on a map indicate similarity. Motion and recovery require additional information.",
     "route": "case/celloracle/score",
     "action": "Open CellOracle",
-    "tryIt": "Change the orientation of a predicted shift. Decide whether a vector opposite to pseudotime proves that cells return to an earlier state.",
     "exercise": "E12",
-    "prompt": "What would strengthen an attractor hypothesis?",
-    "options": [
-      "A larger cluster on a projection",
-      "Measured return toward the state after a displacement"
-    ],
-    "answer": 1,
-    "feedback": "Stability is a property of trajectories near a state.",
     "refs": [
       18,
       51,
       58,
       85
-    ]
+    ],
+    "example": "A vector that opposes an inferred ordering describes a direction. Evidence for stability would instead come from observing trajectories return toward a state after displacement."
   },
   {
     "id": "B01",
-    "title": "What is independently replicated?",
+    "title": "Independent donors and repeated measurements",
     "point": "A column might be a person, a library, an aliquot or a repeat measurement. The study design determines the unit of inference.",
     "body": "The GD462 bulk matrix has a distinct manifest individual per column. The adult erythroid series contains repeat preparations from the same donor and eight sorted populations. Counting every column as a different person would distort uncertainty. Start with a table of people, populations, batches and repeated measures.",
     "limit": "Perfect confounding cannot be removed by a software option. If every condition uses a different batch, a condition effect cannot be separated from that batch effect.",
-    "icon": "cells",
-    "figure": "Groups of observations can share a biological source. Count independent units for the claim.",
     "route": "case/globin/stages",
     "action": "Inspect the globin circuit",
-    "tryIt": "Compare the RNA profile count with the number of donors at P1 and P5. Identify where repeat measurements enter the mean.",
     "exercise": "E05",
-    "prompt": "How many independent people contributed to P5?",
-    "options": [
-      "Two",
-      "Four"
-    ],
-    "answer": 0,
-    "feedback": "Four P5 RNA profiles come from two people.",
     "refs": [
       3,
       4,
       9,
       10,
       59
-    ]
+    ],
+    "example": "Four RNA profiles at erythroid stage P5 come from two people. Repeated measurements within each donor improve the description of that donor without adding independent people to the comparison."
   },
   {
     "id": "B02",
-    "title": "Which matrix belongs in the method?",
+    "title": "Expression matrices and model inputs",
     "point": "Preserve the count matrix and make a separate, documented working layer for correlations.",
     "body": "Raw RNA-seq counts depend strongly on library depth and mean expression. For association analysis, choose a transformation that reduces this dependency. Inspect zeros, outliers, sample structure and covariates. The public GD462 file is processed and contains negative entries. The atlas uses it directly. Raw-count models would require the original counts instead.",
     "limit": "Filtering for response before building an ostensibly unsupervised network can build the outcome into the result. Adjusting away a meaningful biological driver also changes the question.",
-    "icon": "matrix",
-    "figure": "A gene-by-sample table, a gene correlation matrix and a directed edge matrix carry different units.",
     "route": "case/bulk/workflow",
     "action": "Explore bulk RNA",
-    "tryIt": "Trace an input through the two data orientations. Use a named gene and a named sample while checking the transpose.",
     "exercise": "E05",
-    "prompt": "Which input is appropriate for a count likelihood?",
-    "options": [
-      "Residual expression with negative entries",
-      "The original nonnegative counts with the study design"
-    ],
-    "answer": 1,
-    "feedback": "Residuals are continuous. The distributional assumptions of a count model require count data.",
     "refs": [
       9,
       10,
       36,
       73,
       78
-    ]
+    ],
+    "example": "Transposing a matrix preserves the gene–sample pairs. Replacing counts with residuals changes their statistical meaning. A count model requires the original nonnegative counts and an appropriate design."
   },
   {
     "id": "B03",
-    "title": "How do genes form a module?",
+    "title": "Weighted gene connectivity and modules",
     "point": "Start with a correlation, turn it into a nonnegative weight and ask which genes share neighbors.",
     "body": "Pearson correlation measures linear co-variation, Spearman compares ranks and robust correlations reduce some outlier effects. WGCNA can transform these relationships into weighted networks. Topological overlap incorporates shared neighbors. A module eigengene is the first principal component of a module’s expression profiles. A gene’s correlation with that component is one measure of membership.",
     "limit": "A color or group number is only a label. Our small panel and fixed cut illustrate the definitions. They cannot establish a stable genome-wide partition.",
-    "icon": "matrix",
-    "figure": "A block of similar values suggests a co-expression group. Verify the pattern after resampling.",
     "route": "case/bulk",
     "action": "Explore bulk RNA",
-    "tryIt": "Choose ISG15 and IFIT1. Switch signed to unsigned adjacency. Watch connectivity change while the independently fitted tree ranking stays fixed.",
     "exercise": "E06",
-    "prompt": "Which edge contributes to ordinary within-panel connectivity?",
-    "options": [
-      "A gene’s self-correlation",
-      "The weight between two distinct panel genes"
-    ],
-    "answer": 1,
-    "feedback": "The self-link is removed before summing the incident weights.",
     "refs": [
       35,
       36,
       37,
       39
-    ]
+    ],
+    "example": "An ISG15–IFIT1 edge contributes to connectivity, whereas the ISG15 self-link is excluded. Changing the adjacency definition alters connectivity without refitting the independent tree model."
   },
   {
     "id": "B04",
-    "title": "Which factors help predict a target?",
+    "title": "Predictor importance and network hubs",
     "point": "A tree ensemble estimates how useful a predictor is for reconstructing target expression.",
     "body": "GENIE3 fits a regression for each target. GRNBoost2 uses boosting. The atlas fits a small Extra Trees baseline to demonstrate the ranking. ARACNe uses mutual information to capture statistical dependence and prunes some indirect paths. Partial correlation conditions on selected genes. Regularized regression shrinks coefficients to manage correlated or numerous predictors.",
     "limit": "Choosing predictors and a response imposes a direction on prediction. A positive importance value supplies neither an activation sign nor proof of a causal effect.",
-    "icon": "net",
-    "figure": "The central response can be modeled using several candidate regulators. Candidates must be specified.",
     "route": "case/bulk",
     "action": "Explore bulk RNA",
-    "tryIt": "Compare the top ISG15 predictor with the gene of greatest connectivity. Check whether both were allowed as predictors.",
     "exercise": "E06",
-    "prompt": "Does an importance of 0.25 mean 25% activation?",
-    "options": [
-      "No, it is a model-specific importance share.",
-      "Yes, that is the expected RNA increase."
-    ],
-    "answer": 0,
-    "feedback": "Impurity reduction reflects predictive contribution and has no activation unit.",
     "refs": [
       38,
       40,
       41,
       42,
       75
-    ]
+    ],
+    "example": "In the bulk panel, IRF7 leads the tree ranking for ISG15. IFI44L has the highest weighted connectivity under the stated network definition. The tree algorithm only considers its eligible predictors, and its importance scores have no activation units."
   },
   {
     "id": "B05",
-    "title": "How can targets reveal activity?",
+    "title": "Target-set scores and regulator activity",
     "point": "A regulator can change activity through protein modification even if its own RNA barely changes.",
     "body": "A regulon is a set of proposed targets of one regulator. Methods such as decoupleR and VIPER summarize target behavior against a prior. Preserve regulator, target and sign. Scoring expression separately for each sample yields sample estimates. Scoring a single differential-expression statistic per gene summarizes a contrast and cannot recover donor-level uncertainty.",
     "limit": "Coverage, common targets and context-dependent signs matter. An interferon response does not isolate the action of one STAT protein.",
-    "icon": "net",
-    "figure": "Concordant downstream genes provide a footprint of a program. The regulator may have other targets.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Compare STAT1 with IFIT1, IFIT3 and MX1 in the same type. Separate the summaries of individual transcripts from a fixed target-set score.",
     "exercise": "E08",
-    "prompt": "Does a single contrast score give one estimate per donor?",
-    "options": [
-      "Yes, all genes are donors.",
-      "No, it describes the contrast supplied."
-    ],
-    "answer": 1,
-    "feedback": "The unit of a score depends on the column or statistic being scored.",
     "refs": [
       16,
       44,
       45,
       46,
       65
-    ]
+    ],
+    "example": "In a single population, the change in STAT1 RNA can differ from the changes in its target transcripts. The inferred score summarizes its input contrast. It cannot establish the biochemical activity of each member of a complex."
   },
   {
     "id": "B06",
-    "title": "Has a network changed between conditions?",
+    "title": "Differential expression and network rewiring",
     "point": "A change in a gene’s mean, a change in association and a change in regulator activity are distinct hypotheses.",
-    "body": "Choose an estimand, for example the difference in correlation for the same pair in two groups. Resample independent units while preserving pairing. If using a permutation null, exchange only labels allowed by the design. Check unequal variances, cell composition, sample balance and multiplicity across links. Module preservation is a separate question about the group as a whole.",
+    "body": "A change in correlation can be estimated for the same pair in two groups by resampling independent units while preserving pairing. A permutation analysis depends on which labels the design makes exchangeable. Unequal variances, composition, sample balance and multiplicity all affect the comparison. Module preservation describes the group as a whole.",
     "limit": "A threshold crossed in only one group does not test the difference between groups. Eight donor pairs cannot supply thousands of independent observations.",
-    "icon": "wave",
-    "figure": "Profiles can move together while the level changes. Compare correlation and mean separately.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Inspect the paired signal and ask which type of change was actually measured. Compare with a module stability calculation in the bulk case.",
     "exercise": "E07",
-    "prompt": "Is a changing score on a frozen target set evidence that its edges changed?",
-    "options": [
-      "No. The same targets may change expression.",
-      "Yes. A score change proves rewiring."
-    ],
-    "answer": 0,
-    "feedback": "The score can change with fixed membership. Differential edges require a different test.",
     "refs": [
       37,
       59,
       60,
       61
-    ]
+    ],
+    "example": "A fixed target set can change its mean expression even when membership stays constant. Testing whether an edge has changed requires an estimate for the relationship in each condition."
   },
   {
     "id": "C01",
-    "title": "How did each cell enter the analysis?",
+    "title": "Cell inclusion and transcript detection",
     "point": "A count of zero can arise from sampling. A nonzero count can include ambient RNA or a second captured cell.",
-    "body": "Check depth, empty droplets, multiplet flags, batch, label quality and which populations disappear after filtering. In the public interferon example the deposit includes ambiguous droplets and doublets. We restrict to annotated singlets and report attrition before calculating a change. The quality of the original labels still matters.",
+    "body": "Sequencing depth, empty droplets, multiplets, batch effects and annotation quality all influence which populations survive filtering. The public interferon deposit includes ambiguous droplets and doublets. The example restricts the analysis to annotated singlets and reports attrition before estimating a change.",
     "limit": "An undetected transcript is not a direct assay of absent protein. Applying different filters can change the composition of retained cells.",
-    "icon": "cells",
-    "figure": "Points in the same group can differ in capture depth and gene detection.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Choose individual cells. Compare the number of positive cells with the total number and gene counts in each condition.",
     "exercise": "E07",
-    "prompt": "What does a zero in the observed count layer establish?",
-    "options": [
-      "No molecule was counted for that gene in that cell.",
-      "The gene had no protein activity."
-    ],
-    "answer": 0,
-    "feedback": "Count detection depends on sampling and cannot establish protein inactivity.",
     "refs": [
       13,
       14,
       15,
       59
-    ]
+    ],
+    "example": "A zero count means no molecule of that transcript was recorded in that cell. The depth of sampling and the set of retained cells affect the observed fraction of positive cells."
   },
   {
     "id": "C02",
-    "title": "When should cells be combined?",
+    "title": "Pseudobulk aggregation and donor pairing",
     "point": "Use individual cells to describe distributions and the biological replicate to make a claim about people.",
     "body": "A metacell pools similar local profiles and can stabilize co-expression. Pseudobulk sums raw counts over a defined set of cells, often within donor, condition and type. Normalize after summing for the chosen method. For paired questions keep both conditions connected to the same donor. A missing group has no measured library.",
     "limit": "Pooling hides cell-to-cell variation. Overlapping metacells share information. Using either as additional independent donors can exaggerate precision.",
-    "icon": "cells",
-    "figure": "Cells, metacells and donor libraries represent different levels of a sampling hierarchy.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Move between individual detections, the pooled library and paired changes. Watch the unit printed under each number.",
     "exercise": "E07",
-    "prompt": "Eight donors each provided two conditions. How many complete pairs are possible?",
-    "options": [
-      "Sixteen",
-      "Eight"
-    ],
-    "answer": 1,
-    "feedback": "Pairing uses the two conditions from each person together.",
     "refs": [
       13,
       15,
@@ -527,261 +346,171 @@
       60,
       66,
       67
-    ]
+    ],
+    "example": "The interferon comparison has eight paired donors. Summing counts within a cell type, donor and condition creates a library per combination. The paired contrast then compares the two conditions within each donor."
   },
   {
     "id": "C03",
-    "title": "When does a pooled association mislead?",
+    "title": "Cell composition and pooled expression",
     "point": "The captured mixture can change because cell frequencies shift, because expression changes within a type, or both.",
     "body": "Even if two genes vary independently within a type, both may be more abundant in that type than in others. Mixing them creates an association. A pooled count also weights deeper libraries more heavily. In the paired calculation we first form a normalized quantity per donor and condition and then give each donor the same weight.",
     "limit": "Within-cell-type estimates can still mix substates. A difference between pooled and paired summaries has several possible explanations.",
-    "icon": "matrix",
-    "figure": "A block pattern can reflect group composition even without a direct molecular connection.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Select ISG15. Compare the captured mixture and CD14+ monocytes using the same summary. Then hold the cell type fixed and change the unit.",
     "exercise": "E07",
-    "prompt": "Which change isolates the effect of aggregation in the displayed comparison?",
-    "options": [
-      "Keep the population fixed and switch the summary.",
-      "Change both population and summary."
-    ],
-    "answer": 0,
-    "feedback": "Changing one choice at a time clarifies what drives the difference.",
     "refs": [
       13,
       59,
       60,
       61
-    ]
+    ],
+    "example": "For ISG15, the difference between a mixture and CD14+ monocytes depends on the captured populations. At a fixed cell type, differences between the pooled mean and the mean of donor contrasts reflect a change in weighting."
   },
   {
     "id": "C04",
-    "title": "How does SCENIC build a regulon?",
+    "title": "Regulon construction and enrichment in SCENIC",
     "point": "The SCENIC workflow separates candidate discovery, motif-based pruning and per-cell enrichment.",
     "body": "A co-expression stage proposes genes associated with a factor. cisTarget checks for enriched binding motifs and prunes genes without the chosen motif support. AUCell then ranks each cell’s expressed genes and measures how quickly the retained targets are recovered near the top. In the original mouse brain example 1,046 candidate modules yielded 151 regulons.",
     "limit": "Motif enrichment supports a regulatory hypothesis. It does not prove binding at every target. A recovery area is different from a classification ROC area.",
-    "icon": "net",
-    "figure": "Pruning changes the membership of a target set. Scoring holds the remaining membership fixed.",
     "route": "tool/scenic",
     "action": "Follow SCENIC",
-    "tryIt": "Use the SCENIC example to compare the module denominator with the factor denominator. Then inspect the human melanoma example separately.",
     "exercise": "E08",
-    "prompt": "Which stage assigns per-cell enrichment scores?",
-    "options": [
-      "Motif enrichment",
-      "AUCell"
-    ],
-    "answer": 1,
-    "feedback": "AUCell reads the cell-specific rank list after the candidate genes have been selected.",
     "refs": [
       30,
       68
-    ]
+    ],
+    "example": "The fraction of starting modules that survive filtering and the fraction of factors retained use different denominators. AUCell evaluates the selected targets against each cell’s ranked expression after this selection."
   },
   {
     "id": "C05",
-    "title": "Can a regulatory program generalize?",
+    "title": "Generalization across donors",
     "point": "To ask about another person, reserve entire donors before learning features, target sets or thresholds.",
     "body": "Estimate a regulon on discovery donors, record the mapping and freeze the genes. Check overlap with detected genes in each held-out donor. Score the frozen set and summarize within cell type. A prior from another tissue is another source of context mismatch. A sensitivity analysis that omits one donor is useful but has a different purpose from an untouched validation cohort.",
     "limit": "An evaluation can leak information through preprocessing, tuning, transferred labels or a prior built from the test study. Randomly held-out cells can share donors with training cells.",
-    "icon": "cells",
-    "figure": "Splitting individual dots can leave both training and test groups with cells from the same person.",
     "route": "case/paired",
     "action": "Explore paired donors",
-    "tryIt": "Use the leave-one-donor-out range. Ask whether it evaluated a newly trained model or the sensitivity of a fixed descriptive estimate.",
     "exercise": "E07",
-    "prompt": "How should repeated samples from one held-out donor be treated?",
-    "options": [
-      "Keep the person’s observations together.",
-      "Randomly scatter cells across folds."
-    ],
-    "answer": 0,
-    "feedback": "The split unit must match the generalization question.",
     "refs": [
       34,
       59,
       60,
       63,
       65
-    ]
+    ],
+    "example": "Leaving out one donor tests sensitivity to that person. A claim about performance on a new donor requires fitting all learned steps without that donor’s observations."
   },
   {
     "id": "C06",
-    "title": "Is pseudotime a clock?",
+    "title": "Pseudotime, direction and elapsed time",
     "point": "Pseudotime orders cells along an inferred path. Its numerical scale does not directly measure elapsed time.",
     "body": "A root and a trajectory model determine the reference direction. Branches can make a global ordering misleading. RNA velocity uses additional assumptions about transcription, splicing and decay to estimate a direction of change. CellOracle projects a modeled change in expression through neighboring states. These are distinct estimates.",
     "limit": "A snapshot lacks a direct observation of the same cell at the next time. Neither ordering nor an arrow establishes a lineage relationship on its own.",
-    "icon": "wave",
-    "figure": "Timing in a measured trace and position along a trajectory need separate axis labels.",
     "route": "case/celloracle/score",
     "action": "Open CellOracle",
-    "tryIt": "Reverse a direction in the geometry exercise. Decide what would happen to the sign if the pseudotime gradient were reversed.",
     "exercise": "E12",
-    "prompt": "Does a pseudotime change of 0.2 mean 0.2 hours?",
-    "options": [
-      "Yes, for any trajectory.",
-      "Only a separate time calibration could justify that."
-    ],
-    "answer": 1,
-    "feedback": "The inferred ordering has no universal conversion to hours.",
     "refs": [
       18,
       58,
       81,
       87
-    ]
+    ],
+    "example": "Reversing the reference gradient changes the sign of its dot product with a fixed displacement. Neither orientation supplies a conversion from inferred position to hours."
   },
   {
     "id": "O01",
-    "title": "What goes into CellOracle?",
+    "title": "CellOracle expression and prior inputs",
     "point": "CellOracle builds a model of regulatory influences within a cell population, then asks how a modeled expression change could shift cell identity.",
     "body": "In the Morris lab example, the Paul mouse expression object contains 2,671 cells and 1,999 features. Its raw_count layer supplies unscaled counts. The louvain_annot labels determine the fitting groups and X_draw_graph_fa stores the two-dimensional layout. The model estimates relationships using expression data. The layout helps interpret projected shifts.",
     "limit": "Coordinates are a visualization of similarity. The original paper’s count of 2,730 cells and the processed example’s 2,671 cells refer to different records. Do not infer a particular exclusion mechanism by subtraction.",
-    "icon": "cells",
-    "figure": "The map is an arrangement of expression profiles. It is not a lineage movie.",
     "route": "case/celloracle/map",
     "action": "Open CellOracle",
-    "tryIt": "Select Ery_4 and Gata1. Compare the number of cells in the group with the count in which the transcript is detected. Change to RNA detection coloring.",
     "exercise": "E11",
-    "prompt": "Which part of the object is the intended expression input here?",
-    "options": [
-      "The raw_count layer",
-      "The two layout coordinates"
-    ],
-    "answer": 0,
-    "feedback": "The embedding positions cells for viewing. It cannot replace the expression matrix.",
     "refs": [
       18,
       19,
       21,
       23,
       89
-    ]
+    ],
+    "example": "For Gata1 in Ery_4, the number of cells in the cluster and the subset with a detected transcript describe different quantities. The embedding supplies coordinates for the plot. The model uses expression and prior regulatory information."
   },
   {
     "id": "O02",
-    "title": "Which edges can the model consider?",
+    "title": "Candidate edges from complementary priors",
     "point": "The base GRN is a list of possibilities. Deciding which transcription factors may predict each gene constrains the fitted result.",
     "body": "The mouse example combines motif evidence in a separate accessibility atlas with links to genes. A promoter prior can provide a different starting point. The tutorial also imports a dictionary of known candidates, organized by target for the model. Check gene symbols, genome assembly, motif source and the prior’s overlap with the expression panel before interpreting an absent edge.",
     "limit": "Motif-positive regions assigned to a gene are evidence for eligibility. They are not measurements of occupancy in the Paul cells. A separate target dictionary can introduce links missing from the accessibility table.",
-    "icon": "bridge",
-    "figure": "The same proposed regulatory link can enter through a region assignment or an additional target list.",
     "route": "case/celloracle/network",
     "action": "Open CellOracle",
-    "tryIt": "Use the Cebpa → Hp shortcut. In GMP_0 the model includes this link even though the mm9 table alone does not support the pair. Locate the second prior.",
     "exercise": "E09",
-    "prompt": "How can a fitted pair have zero matching regions in this prior?",
-    "options": [
-      "The regression proves that no region was required in vivo.",
-      "The tutorial also admitted targets from a separate dictionary."
-    ],
-    "answer": 1,
-    "feedback": "The supplied dictionary contains Hp as a candidate Cebpa target. The measurement and prior are separate.",
     "refs": [
       18,
       20,
       21,
       23,
       83
-    ]
+    ],
+    "example": "The GMP_0 model includes Cebpa → Hp even though the mm9 region table alone lacks that pair. The additional target dictionary supplies the candidate link."
   },
   {
     "id": "O03",
-    "title": "How does a fitted link get its weight?",
+    "title": "Cell-group-specific weights and filtering",
     "point": "CellOracle fits a separate expression model within each selected group. The Links object stores source, target, coefficients and other summaries.",
     "body": "The tutorial uses principal components and neighbor smoothing before bagged ridge regression. Ridge regularization shrinks coefficients. Bagging repeats fits on resampled inputs. The displayed Links snapshot orders retained edges by absolute mean coefficient. In Ery_4, Gata1 → Ube2c has a mean coefficient near +0.123 and is third across the group. That ranking differs from counting all retained targets.",
     "limit": "Smoothing can create shared information. Group size, regularization, alternative predictors and filtering affect the result. The coefficient is neither a causal effect size nor a probability.",
-    "icon": "net",
-    "figure": "An outgoing edge has a signed weight. A count of such edges measures connectivity.",
     "route": "case/celloracle/network",
     "action": "Open CellOracle",
-    "tryIt": "Switch between Ery_4 and MEP_0. Compare Gata1 detection, the target counts and the intersection. Select a negative link, then change the group.",
     "exercise": "E11",
-    "prompt": "If a target vanishes from the filtered list, what coefficient should we report?",
-    "options": [
-      "Unknown in that filtered list",
-      "Exactly zero"
-    ],
-    "answer": 0,
-    "feedback": "The filter can omit a weak or unsupported estimate. It does not supply a measured zero.",
     "refs": [
       18,
       21,
       23,
       89
-    ]
+    ],
+    "example": "The retained Gata1 targets in Ery_4 and MEP_0 overlap only partly. A missing link in a filtered table can reflect insufficient support or a small estimate. Its absence does not establish a measured effect of zero."
   },
   {
     "id": "O04",
-    "title": "How does a virtual change propagate?",
+    "title": "Propagation of a simulated perturbation",
     "point": "Discovery selects a network. A separate refit uses those candidate links to model how a change in a regulator might affect many genes.",
     "body": "The tutorial refits ridge models with the selected predictors in each group. For the Gata1 example, the software imposes a change in the input expression and propagates changes through the network. Downstream shifts can travel through intermediates, so the largest predicted response need not be a direct binding target. Compare with randomized connections and a calculation without propagation.",
     "limit": "Iterations are computational steps. They are not elapsed time. An extreme modeled state may be poorly supported by the observed neighbors. Sensitivity to the number of steps can differ between factors.",
-    "icon": "net",
-    "figure": "A signal can reach a gene over several paths with competing signs.",
     "route": "case/celloracle/shift",
     "action": "Open CellOracle",
-    "tryIt": "Compare the paper’s fitted, randomized and no-propagation results. What part of the method does each control remove?",
     "exercise": "E12",
-    "prompt": "Is the discovery edge table the complete simulation model?",
-    "options": [
-      "Yes, the displayed coefficients directly give positions.",
-      "No, a separate refit and projection are needed."
-    ],
-    "answer": 1,
-    "feedback": "Filtered candidates constrain a further model. The projection then uses observed neighborhoods.",
     "refs": [
       18,
       21,
       22,
       89
-    ]
+    ],
+    "example": "The randomized network changes the structure through which a signal propagates. A second control changes Gata1 alone without propagating the response. Their differences help separate the influence of fitted links from the initial perturbation."
   },
   {
     "id": "O05",
-    "title": "What does a CellOracle arrow mean?",
+    "title": "Direction and support in a projected field",
     "point": "The projected vector summarizes which observed neighbors resemble a predicted change in expression.",
     "body": "The algorithm compares a simulated expression shift with the differences to nearby observed cells. It converts these similarities into transition weights and projects them into the chosen layout. Local averaging makes a field easier to read. The reported perturbation score compares a projected direction with a reference gradient of pseudotime using an inner product.",
     "limit": "Coordinate scale, neighborhood choice, density masks and root selection can affect the display. A long arrow is not a measured physical distance, rate of differentiation or fate probability.",
-    "icon": "wave",
-    "figure": "A direction in the chosen map carries different information from a measured time series.",
     "route": "case/celloracle/score",
     "action": "Open CellOracle",
-    "tryIt": "Compare opposite and perpendicular vectors. Mask the region and explain why missing support differs from an exact zero score.",
     "exercise": "E12",
-    "prompt": "What does a negative inner product mean?",
-    "options": [
-      "The projected change opposes the chosen gradient.",
-      "The factor directly represses every target."
-    ],
-    "answer": 0,
-    "feedback": "The score describes geometry relative to a reference direction, not the biochemical sign of individual links.",
     "refs": [
       18,
       22,
       81
-    ]
+    ],
+    "example": "Opposite vectors have a negative dot product. Perpendicular vectors give zero. A location excluded by the density mask has no supported estimate and must remain distinct from either result."
   },
   {
     "id": "O06",
-    "title": "How would you challenge a prediction?",
+    "title": "Experimental evidence for a prediction",
     "point": "Start with a falsifiable claim and a control that can distinguish a network-based prediction from an expression pattern.",
     "body": "The Gata1 comparison spans distinct mouse and human data. The original paper describes a difference in the granulocyte prediction, with cell-state coverage as one possible explanation. Check the reference population, target coverage, randomization and stability under alternative neighborhoods. If a withheld perturbation dataset covers the same system, state the expected readout before scoring it.",
-    "limit": "A K562 edge-overlap exercise tests agreement with a reference list. It cannot independently verify a mouse differentiation trajectory. A good activity estimate also does not certify every edge.",
-    "icon": "cells",
-    "figure": "Two collections of cells may sample different parts of a developmental process.",
+    "limit": "A K562 edge-overlap comparison tests agreement with a reference list. It cannot independently verify a mouse differentiation trajectory. A good activity estimate also does not certify every edge.",
     "route": "case/benchmark",
     "action": "Compare rankings",
-    "tryIt": "Restrict both methods to shared pairs, then choose both references. Identify which positive labels disappeared before making a performance claim.",
     "exercise": "E10",
-    "prompt": "Which evidence best tests a predicted change in cell state?",
-    "options": [
-      "A second diagram made from the same coordinates",
-      "An independent, comparable measured perturbation outcome"
-    ],
-    "answer": 1,
-    "feedback": "A comparable measured outcome tests the specific prediction. Coverage and study overlap still matter.",
     "refs": [
       18,
       22,
@@ -789,218 +518,147 @@
       25,
       64,
       65
-    ]
+    ],
+    "example": "Restricting a benchmark to shared pairs can remove positives from either reference. Even a high score on the remaining pairs cannot substitute for an independent measurement of the corresponding perturbation."
   },
   {
     "id": "X01",
-    "title": "What is in an accessible region?",
+    "title": "Accessibility, motif families and occupancy",
     "point": "ATAC-seq measures how accessible DNA is to an assay. Motif analysis adds a hypothesis about which factor could act there.",
     "body": "Motif counts can vary with sequence composition, peak selection and library depth. chromVAR compares accessibility over motif-bearing sites with matched backgrounds. A deviation can reflect activity associated with a motif family. Footprint analysis examines local patterns of cleavage or protection and requires attention to assay-specific biases.",
     "limit": "Accessibility, motif presence and physical occupancy represent different evidence. Several related factors can recognize similar sequences.",
-    "icon": "helix",
-    "figure": "A potential binding site becomes informative only in its regulatory and assay context.",
     "route": "case/globin/footprint",
     "action": "Inspect the globin circuit",
-    "tryIt": "Compare site-specific protection with the larger regional signal. Name the observation most relevant to occupancy.",
     "exercise": "E02",
-    "prompt": "Does an accessible motif uniquely identify the bound protein?",
-    "options": [
-      "No, several factors may share that preference.",
-      "Yes, if the region is open."
-    ],
-    "answer": 0,
-    "feedback": "A motif can point to a family. Occupancy needs independent support.",
     "refs": [
       2,
       20,
       33,
       71
-    ]
+    ],
+    "example": "A binding motif can be shared by several family members. A local protection pattern and the regional accessibility signal describe different scales, and neither alone identifies the protein."
   },
   {
     "id": "X02",
-    "title": "Can we link a factor, region and gene?",
+    "title": "Linking a factor, a regulatory region and a gene",
     "point": "A triplet makes two proposals. A factor may act at a particular region, and that region may affect a target gene.",
     "body": "In the published SCENIC+ example, an element linked to SPP1 is accessible in HepG2 cells. The authors cite signals for HNF4A, FOXA2 and CEBPB. Motif and occupancy evidence address the first proposal. Region–gene association addresses the second. Matched RNA and ATAC measurements can strengthen alignment between modalities, while separate samples introduce additional uncertainty.",
     "limit": "A model ranking and a ChIP signal do not prove the functional necessity of this element for SPP1. Multiple genes or factors could be involved.",
-    "icon": "bridge",
-    "figure": "A proposed enhancer connects a factor to a promoter. Removing either relationship leaves a partial model.",
     "route": "tool/scenicplus",
     "action": "Inspect the triplet",
-    "tryIt": "Inspect the published HNF4A example. Turn off region-to-gene evidence while leaving TF evidence in place.",
     "exercise": "E09",
-    "prompt": "If region-to-gene evidence is removed, what remains?",
-    "options": [
-      "A complete triplet",
-      "A candidate TF–region relationship"
-    ],
-    "answer": 1,
-    "feedback": "The target assignment still needs support.",
     "refs": [
       31,
       32,
       54,
       69,
       79
-    ]
+    ],
+    "example": "In the HNF4A example, evidence for binding at a region can survive the loss of support for a region–gene assignment. The link to SPP1 then remains unresolved."
   },
   {
     "id": "X03",
-    "title": "What changes after a perturbation?",
+    "title": "Direct and indirect responses to perturbation",
     "point": "A response after a measured intervention supports an effect under the study conditions. Directness is a separate claim.",
     "body": "A factor perturbation can affect many targets through several steps. An element perturbation tests one piece of the regulatory landscape. A genetic association links natural variation to a trait and can follow a linked marker. Compare the time scale, control, assay and cellular context before combining results.",
     "limit": "An indirect response can be reproducible. A failed response can reflect weak power, incomplete measurement or redundant regulation.",
-    "icon": "net",
-    "figure": "A downstream node can respond when any one of several upstream paths is disturbed.",
     "route": "case/globin/expression",
     "action": "Inspect the globin circuit",
-    "tryIt": "Separate the two expression readouts in clone D3. Ask what other measurement supports a local promoter mechanism.",
     "exercise": "E02",
-    "prompt": "Does a responsive gene have to be a directly bound target?",
-    "options": [
-      "No, an intermediate can mediate the response.",
-      "Yes, a response proves direct occupancy."
-    ],
-    "answer": 0,
-    "feedback": "Combine response and binding evidence for a more specific mechanistic claim.",
     "refs": [
       1,
       2,
       56,
       57
-    ]
+    ],
+    "example": "In clone D3, globin RNA composition and the fraction of positive cells describe different outcomes. Evidence for local promoter occupancy helps distinguish a direct regulatory mechanism from an indirect response."
   },
   {
     "id": "X04",
-    "title": "What can a computational perturbation tell us?",
+    "title": "Interpretation of computational perturbations",
     "point": "A model can make a conditional prediction even when the original samples contain no measured intervention.",
     "body": "CellOracle uses a regulatory prior and cell-specific expression neighborhoods. Other approaches use different models of differentiation or enhancer activity. A prediction should name the original population, the simulated change, the proposed outcome and a measurement that could challenge it. State which factors were available to the model.",
     "limit": "An unusual prediction outside the observed state space is especially uncertain. Agreement with training information cannot substitute for a separate test.",
-    "icon": "cells",
-    "figure": "A projection can only compare a modeled displacement with states represented in the data.",
     "route": "case/celloracle/shift",
     "action": "Open CellOracle",
-    "tryIt": "Compare the intact and randomized networks. Ask what the randomized result can tell you about model dependence.",
     "exercise": "E12",
-    "prompt": "Which phrase describes CellOracle output precisely?",
-    "options": [
-      "A measured developmental trajectory",
-      "A model-predicted shift relative to the supplied data"
-    ],
-    "answer": 1,
-    "feedback": "The model provides a conditional prediction that can be compared with observations.",
     "refs": [
       18,
       22,
       31,
       64
-    ]
+    ],
+    "example": "A difference between intact and randomized networks shows dependence on the model structure. A measured response in an appropriate biological context would address whether the predicted change occurs in cells."
   },
   {
     "id": "V01",
-    "title": "Which pairs could have been tested?",
+    "title": "Candidate universes and reference coverage",
     "point": "Define the candidate universe before judging how many links a method recovered.",
-    "body": "Separate the list of eligible TFs and genes, returned ranked pairs, assayed pairs and positive reference links. Remove self-pairs only under a declared rule. When the same TF–gene pair occurs through several regions, decide how to combine rows. In the K562 exercise the highest absolute reported score is retained for each ordered pair.",
+    "body": "Eligible pairs, ranked pairs, assayed pairs and positive reference links form different sets. A stated rule for self-pairs and repeated links is essential. In the K562 example, when several regions yield the same ordered TF–gene pair, the highest absolute reported score represents that pair.",
     "limit": "A missing positive label can mean untested, missed or absent. It is not automatically a measured negative. Direction and context must agree across the comparison.",
-    "icon": "matrix",
-    "figure": "Rows and columns set the candidate space. Only some entries have a reference label.",
     "route": "case/benchmark",
     "action": "Compare rankings",
-    "tryIt": "Compare the complete and shared rankings. Read the counts of duplicate rows, unique pairs and matches before looking at scores.",
     "exercise": "E10",
-    "prompt": "What does an unlisted pair mean here?",
-    "options": [
-      "It lacks a match in the selected positive list.",
-      "It was conclusively tested and rejected."
-    ],
-    "answer": 0,
-    "feedback": "The public lists support a recovery exercise without complete negative labels.",
     "refs": [
       24,
       25,
       26,
       62,
       63
-    ]
+    ],
+    "example": "The K562 rankings contain repeated pairs and different sets of candidates. A missing reference match indicates that the selected positive list lacks the pair. Many such pairs have no confirmed negative label."
   },
   {
     "id": "V02",
-    "title": "What makes a ranking useful?",
+    "title": "Precision and recall with incomplete labels",
     "point": "A useful ranking must recover relevant evidence near the top under a stated evaluation rule.",
     "body": "Precision at k divides matched labels in the first k eligible pairs by k. Recall divides recovered positives by eligible positives. Average precision weights precision at each distinct score by the recall gained there. The reference-positive proportion gives a prevalence baseline for precision. Changing the sampling design changes this baseline.",
     "limit": "Average precision and trapezoidal area can differ. If a selected comparison contains no reference positives, recall is undefined. The atlas explicitly withholds average precision in that case.",
-    "icon": "rank",
-    "figure": "The position of recovered labels matters as well as their total number.",
     "route": "case/benchmark",
     "action": "Compare rankings",
-    "tryIt": "Use 25 shared pairs at the top of the CellOracle ranking. Compare binding, perturbation and the intersection of the two references.",
     "exercise": "E10",
-    "prompt": "What happens to recall when there are no eligible positives?",
-    "options": [
-      "It is exactly one.",
-      "Its denominator is zero."
-    ],
-    "answer": 1,
-    "feedback": "Without a positive reference instance we cannot calculate recall or its increments.",
     "refs": [
       24,
       25,
       26,
       77
-    ]
+    ],
+    "example": "At the top 25 shared CellOracle pairs, binding and perturbation each have matches. The joint reference has no positive among the shared candidates. Recall is undefined for this intersection, so the atlas withholds average precision."
   },
   {
     "id": "V03",
-    "title": "Will a result survive a new study?",
+    "title": "Stability across samples and studies",
     "point": "Resampling within one dataset tests sensitivity. Independent replication asks whether the result travels to new material.",
     "body": "Repeat the estimation with changed seeds and resampled independent units. Use entire donors or studies for external checks. Holding out regulators tests yet another question. If a binding list entered the prior, evaluating the model on that same list measures agreement. Track both datasets and their upstream origins.",
     "limit": "Stable rankings can still encode shared bias. Different tissue, developmental coverage and assay strength can change the comparison.",
-    "icon": "cells",
-    "figure": "A split by study or donor protects a different boundary from a random cell split.",
     "route": "case/bulk",
     "action": "Explore bulk RNA",
-    "tryIt": "Inspect co-clustering over 100 resampled sets of people. Compare this stability measure with a paired sensitivity analysis in the interferon case.",
     "exercise": "E07",
-    "prompt": "What does repeated co-clustering show?",
-    "options": [
-      "Stability under that resampling scheme",
-      "Independent proof of direct regulation"
-    ],
-    "answer": 0,
-    "feedback": "Resampling checks sensitivity to the observed sample. It cannot supply a new intervention.",
     "refs": [
       37,
       59,
       62,
       63,
       64
-    ]
+    ],
+    "example": "Co-clustering over 100 resampled sets of people and a paired sensitivity analysis both describe dependence on the observed sample. Independent cohorts address generalization to another study."
   },
   {
     "id": "V04",
-    "title": "What claim can you defend?",
+    "title": "Evidence limits in a regulatory claim",
     "point": "Name the biological context, the evidence actually observed, the proposed link and the best remaining alternative.",
     "body": "For the human erythroid example, BCL11A promoter occupancy, local protection and the functional expression result together support repression in that context. A coefficient from another tissue would support a narrower prediction. A shared module is compatible with common regulation. A clear results sentence tells the reader which of these applies.",
     "limit": "Do not combine a mouse cell-state prediction, a human bulk correlation and a cell-line reference as if they were independent observations of one mechanism.",
-    "icon": "net",
-    "figure": "Read each edge as a claim with its own species, material, assay and limitations.",
     "route": "case/globin",
     "action": "Inspect the globin circuit",
-    "tryIt": "Revisit R4. Write one sentence from RNA alone and another after examining the promoter and expression data. Underline the words that changed.",
     "exercise": "E03",
-    "prompt": "Which verb fits a model with expression data alone?",
-    "options": [
-      "Proves",
-      "Predicts"
-    ],
-    "answer": 1,
-    "feedback": "Report what the method supports. A mechanistic statement requires additional relevant evidence.",
     "refs": [
       1,
       2,
       18,
       24,
       38
-    ]
+    ],
+    "example": "An RNA model can predict a change in expression. At the globin promoter, binding measurements and the observed expression response provide additional evidence about the proposed mechanism."
   }
 ]

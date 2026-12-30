@@ -13,7 +13,7 @@ const link = (hash, name, style='link', icon=true) => `<a class="${style}" href=
 const dot = (color, name) => `<span><i class="dot" style="--dot:${color}"></i>${html(name)}</span>`;
 const cites = refs => uniq(refs).map(n=>`<a class="cite" href="#source-${n}" aria-label="Source ${n}, ${html(D.sources[n-1].title)}">[${n}]</a>`).join(' ');
 const refs = ns => `<div class="citations"><span>Sources</span>${cites(ns)}</div>`;
-const head = (type,title,subtitle,ns=[]) => `<div class="head"><div class="eyebrow">${html(type)}</div><h1>${html(title)}</h1><p class="lead">${html(subtitle)}</p>${ns.length?refs(ns):''}</div>`;
+const head = (type,title,subtitle,ns=[]) => `<div class="head">${type?`<div class="eyebrow">${html(type)}</div>`:''}<h1>${html(title)}</h1><p class="lead">${html(subtitle)}</p>${ns.length?refs(ns):''}</div>`;
 const crumb = (...links) => `<div class="crumb"><a href="#home">Overview</a>${links.map(([href,name])=>`<span aria-hidden="true">/</span>${href?`<a href="#${href}">${html(name)}</a>`:html(name)}`).join('')}</div>`;
 const panel = (title,content,extra='') => `<section class="panel ${extra}">${title?`<h3>${html(title)}</h3>`:''}${content}</section>`;
 const info = (title,content,warm=false) => `<aside class="info${warm?' warm':''}">${tag(title)}<p>${content}</p></aside>`;
@@ -26,7 +26,7 @@ const sublinks = (prefix,options,selected,label) => `<div class="tabs" role="gro
 const track = (title,ratio,value,color='#007668') => `<div class="meter"><span>${html(title)}</span><span class="barTrack" aria-hidden="true"><i style="--bar:${color};width:${Math.min(100,Math.max(0,ratio*100))}%"></i></span><span class="num">${html(value)}</span></div>`;
 const SVG = (w,h,label,content,classes='flow') => `<svg class="${classes}" role="img" aria-label="${html(label)}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
 const labelSVG = (x,y,text,color='#123b3b',size=14,anchor='middle',more='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" ${more}>${html(text)}</text>`;
-const anchors = (what,lab) => `<div class="tools">${link('lesson/'+what,'Read '+what, 'button ghost')}${link('lab/'+lab,'Try '+lab,'button')}</div>`;
+const anchors = (what,lab) => `<div class="tools">${link('lesson/'+what,byId(D.lessons,what).title, 'button ghost')}${link('lab/'+lab,byId(D.exercises,lab).title,'button')}</div>`;
 const ui = {
   projection:'0', gridPoint:'', fitCluster:'Ery_4', hero:'Ery_4', cluster:'Ery_4', factor:'Gata1', metric:'lineage', edgeLimit:'8', score:'against', sim:'intact', compareCluster:'MEP_0',
   motifs:'all',periods:'2', lossTime:'3',bclEdge:'R1',pEdge:'P1', stageGene:'BCL11A', graphMode:'graph',
@@ -36,29 +36,22 @@ const ui = {
   prior:'all', budget:'all', comparison:'scenic', pruning:'pruned', layer:'both', program:'STAT1',
   task:'all', modality:'all', language:'all', design:'all', library:'all', chosen:'', other:'', filter:'', glossary:'', libraryFilter:''
 };
-const answers = new Map(), read = new Set();
 const inks=['#006e63','#cb542e','#8262a7','#3568a0','#a2770c','#096889','#9c435b'];
-function quiz(id, prompt, options, correct, feedback, ns=[]) {
-  const chosen=answers.get(id);
-  return `<div class="question" data-quiz="${id}" data-correct="${correct}">${tag('Check your reasoning')}<h3>${html(prompt)}</h3>
-    ${options.map((o,i)=>`<button class="option" data-choice="${i}" aria-pressed="${chosen===i}" ${chosen===i&&chosen!==correct?'data-incorrect':''}>${String.fromCharCode(65+i)}. ${html(o)}</button>`).join('')}
-    <div class="answer" aria-live="polite" data-feedback="${html(feedback)}">${chosen==null?'':chosen===correct?'Correct. '+html(feedback):'Try again. '+html(feedback)}</div>${ns.length?refs(ns):''}</div>`;
-}
 function caseHead(slug) {
   const c=caseOf(slug);
-  return crumb(['cases','Cases'],['',c.title])+head(`Case ${c.id} · ${c.title}`,c.question,c.detail,c.refs);
+  return crumb(['cases','Cases'],['',c.title])+head(`Case ${c.id} · ${c.title}`,c.heading,c.detail,c.refs);
 }
 function steps(prefix,items,value) {
   return `<div class="strip">${items.map(([key,name],i)=>`<a href="#${prefix}/${key}"${value===key?' aria-current="step"':''}><span class="num">${String(i+1).padStart(2,'0')}</span>${html(name)}</a>`).join('')}</div>`;
 }
 function findKey(list, key, fallback) {return list.some(x=>x[0]===key)?key:fallback;}
 function card(c) {
-  return `<a class="tile" href="#case/${c.slug}">${stamp(c.icon)}${tag('Case '+c.id+' · '+c.title)}<h3>${html(c.question)}</h3><p>${html(c.detail)}</p><span class="link">Open case ${arrow}</span></a>`;
+  return `<a class="tile" href="#case/${c.slug}">${stamp(c.icon)}${tag('Case '+c.id+' · '+c.title)}<h3>${html(c.heading)}</h3><p>${html(c.detail)}</p><span class="link">Open case ${arrow}</span></a>`;
 }
 function sectionItem(s) {
-  return `<a href="#lessons/${s.id}" class="item" style="--tone:${s.color}"><span class="badge">${s.id}</span><h3>${html(s.title)}</h3><p>${html(s.question)}</p>${arrow}</a>`;
+  return `<a href="#lessons/${s.id}" class="item" style="--tone:${s.color}"><span class="badge">${s.id}</span><h3>${html(s.title)}</h3><p>${html(s.heading)}</p>${arrow}</a>`;
 }
 function lessonsIn(id){return D.lessons.filter(x=>x.id.startsWith(id));}
 function lessonLinks(id) {
-  return lessonsIn(id).map(l=>`<a class="step" href="#lesson/${l.id}"><span class="num">${l.id}</span><span>${html(l.title)}</span></a>`).join('');
+  return lessonsIn(id).map(l=>`<a class="step" href="#lesson/${l.id}"><span>${html(l.title)}</span></a>`).join('');
 }

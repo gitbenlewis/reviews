@@ -1,7 +1,7 @@
 const bases=['C','5mC','5hmC','5fC','5caC'];
 function methylPage(tab) {
-  const headingHtml=heading('03 · Methylation','DNA methylation','Follow the chemistry from the original base to its sequencing readout. Compare two public WGBS files without treating a missing call as zero.')+
-    pick([['methylation','Chemistry'],['methylation/compare','Compare K562 CpGs'],['methylation/labels','Other substrates'],['lessons/M','12 lessons']],tab,'Methylation sections');
+  const headingHtml=heading('Methylation','DNA methylation','Follow the chemistry from the original base to its sequencing readout. Compare two public WGBS files without treating a missing call as zero.')+
+    pick([['methylation','Chemistry'],['methylation/compare','Compare K562 CpGs'],['methylation/labels','Other substrates'],['lessons/M','Methylation topics']],tab,'Methylation sections');
   if (tab==='methylation/compare') return headingHtml+cgPage();
   if (tab==='methylation/labels') return headingHtml+
     `<div class="grid2">${[
@@ -9,9 +9,9 @@ function methylPage(tab) {
       ['Introduced methyl labels','NOMe-seq labels accessible GpC sites. Fiber-seq can record exposed adenines. DiMeLo-seq targets labeling near a selected protein. Preserve label origin and ambiguous sequence contexts.','A12',['nome','fiber0','dime']],
       ['Protein methylation','H3K27me3 describes trimethylated lysine 27 on histone H3. Sequencing can locate enriched chromatin fragments but the modified substrate is a protein.','H02',['chwb','eHI']],
       ['RNA methylation','An RNA m⁶A assay asks about adenosine in RNA. Evaluate transcript abundance, antibody specificity or conversion bias and the unit of localization.','I02',['rnachem']]
-    ].map(([a,b,l,s])=>part(a,`<p>${b} ${refs(s)}</p>${link('lesson/'+l,'Related lesson →')}`)).join('')}</div>`;
+    ].map(([a,b,l,s])=>part(a,`<p>${b} ${refs(s)}</p>${link('lesson/'+l,'Related topic →')}`)).join('')}</div>`;
   return headingHtml+`<section class="panel">
-    <div class="section-head"><div><span class="eyebrow">Cytosine-bearing strand</span><h2>Which bases look alike?</h2></div>
+    <div class="section-head"><div><span class="eyebrow">Cytosine-bearing strand</span><h2>Indistinguishable bases after conversion</h2></div>
       <label>Original base<select id="base">${choices(bases.map((v,i)=>[i,v]),2)}</select></label></div>
     <p>Follow a column down the table. Each letter is the expected sequencing readout under ideal conversion. Highlighted cells show the selected starting base. Rare derivatives may contribute to channels usually interpreted as 5mC or 5hmC.</p>
     <div id="chem"></div>
@@ -22,9 +22,9 @@ function methylPage(tab) {
     <p class="caption">C · cytosine. 5mC · methyl. 5hmC · hydroxymethyl. 5fC · formyl. 5caC · carboxyl. A complementary read must first be put on the analytical strand. These ideal responses are not measured efficiencies. ${cite('mchem','joint','em')}</p>
     </section>
     <div class="pair">${part('From individual sites to regions',`<p>Match the callable sites before pooling. Compare positions, promoter or enhancer intervals, CpG islands and flanking shores, gene bodies or broad domains under a stated selection rule. Keep coverage and biological replication visible. ${cite('dmr','wg','pmd')}</p>${cta('methylation/compare','Compare matched CpGs')}`)}
-    ${part('Beyond chemical conversion',`<p>Choose long reads for molecule-level phasing, capture for regional enrichment, arrays for selected probes or mass spectrometry for overall abundance. The unit changes with the assay. ${cite('phase','meth','epic','mchem')}</p>${link('cases/chemistry','Try the platform comparison →')}`)}</div>
+    ${part('Beyond chemical conversion',`<p>Choose long reads for molecule-level phasing, capture for regional enrichment, arrays for selected probes or mass spectrometry for overall abundance. The unit changes with the assay. ${cite('phase','meth','epic','mchem')}</p>${link('cases/chemistry','Platform comparison →')}`)}</div>
     ${details('Browse DNA and RNA measurement methods',methodLinks(D.assays.filter(a=>a.group.includes('methylation')||a.group.startsWith('Methylation'))))}
-    ${details('Explore the methylation course',lessonList('M'))}`;
+    ${details('DNA methylation topics',lessonList('M'))}`;
 }
 
 function bindChemistry() {
@@ -38,7 +38,7 @@ function bindChemistry() {
     for (const el of $$('[data-chem]')) el.onclick=()=>{a.value=el.dataset.chem;update();$('[data-chem="'+a.value+'"]').focus({preventScroll:true});};
     const one=methods[+a.value], two=methods[+b.value];
     const others=bases.filter((s,j)=>j!==k && one.states[j]===one.states[k] && two.states[j]===two.states[k]);
-    $('#chem-readout').innerHTML=callout('What changed?',`For <strong>${bases[k]}</strong>, ${q(one.id)} reads <b>${one.states[k]}</b> and ${q(two.id)} reads <b>${two.states[k]}</b>. ${others.length?'The same pattern is expected for '+others.join(', ')+'.':'The other four states have different paired patterns in this ideal table.'} Separate aliquots estimate population fractions. A paired pattern here does not identify the original base on an individual molecule.`)+
+    $('#chem-readout').innerHTML=callout('Interpretation',`For <strong>${bases[k]}</strong>, ${q(one.id)} reads <b>${one.states[k]}</b> and ${q(two.id)} reads <b>${two.states[k]}</b>. ${others.length?'The same pattern is expected for '+others.join(', ')+'.':'The other four states have different paired patterns in this ideal table.'} Separate aliquots estimate population fractions. A paired pattern here does not identify the original base on an individual molecule.`)+
       `<div class="pair">${uniq([one,two]).map(c=>`<div><h3>${q(c.id)} · ${q(c.name)}</h3><p>${q(c.control)} ${refs(c.sources)}</p></div>`).join('')}</div>`;
   }
   a.onchange=b.onchange=t.onchange=update;
@@ -57,7 +57,7 @@ function cgPage() {
       <label>Context<select id="context"><option value="ref">Reference CG</option><option value="both">Also called CG in each</option></select></label>
       <label>Regional summary<select id="weight"><option value="site">Equal site weights</option><option value="weighted">Weight by coverage</option></select></label>
     </div>
-    <div class="presets"><span>Try minimum coverage</span>${[1,5,10].map(i=>action(i+'×','depth',i)).join('')}</div>
+    <div class="presets"><span>Minimum coverage</span>${[1,5,10].map(i=>action(i+'×','depth',i)).join('')}</div>
     <div id="cg-summary" aria-live="polite"></div>
     <div class="scroll landscape" tabindex="0" role="region" aria-label="Strand-specific WGBS profiles"><div id="cg-profile"></div></div>
     <p class="caption">Each plotted point is an observed percentage on shared support. Circle · plus strand. Triangle · minus strand. Ticks along the lower margin mark entries missing from a source file. No line fills the gaps.</p>
@@ -129,7 +129,7 @@ function bindCg() {
     }
     content+='<text x="95" y="254">5,230,000</text><text x="500" y="254" text-anchor="middle">GRCh38 · chr11 · BED start</text><text x="905" y="254" text-anchor="end">5,310,000</text>';
     $('#cg-profile').innerHTML=n?svg(922,263,content,'Observed WGBS percentages on '+n+' matched keys. Table below.','tracks'):'<p>No shared keys meet these conditions. No mean can be calculated.</p>';
-    $('#cg-change').innerHTML=callout('What changed?',`${fmt(n)} of ${fmt(scores.X11[2])} initially shared reference-CG keys remain after applying strand, context and coverage choices. ${key==='weighted'?'The weighted mean divides the sum of percentage times coverage by total coverage separately in each file. Integer percentages only approximate a pooled read fraction.':'The site mean gives each retained key equal weight, regardless of read coverage.'} ${n?'The two denominators in reads are '+fmt(result.averages[0].coverage)+' and '+fmt(result.averages[1].coverage)+'.':'The dash indicates missing support.'}`);
+    $('#cg-change').innerHTML=callout('Interpretation',`${fmt(n)} of ${fmt(scores.X11[2])} initially shared reference-CG keys remain after applying strand, context and coverage choices. ${key==='weighted'?'The weighted mean divides the sum of percentage times coverage by total coverage separately in each file. Integer percentages only approximate a pooled read fraction.':'The site mean gives each retained key equal weight, regardless of read coverage.'} ${n?'The two denominators in reads are '+fmt(result.averages[0].coverage)+' and '+fmt(result.averages[1].coverage)+'.':'The dash indicates missing support.'}`);
     filterRows();
   }
   for (const el of $$('[data-act="depth"]')) el.onclick=()=>{depth.value=el.dataset.key;update();};

@@ -3,8 +3,8 @@ const pages=[];
 const gotoPage=(key,title)=>`<a href="#guide-${key}">${e(title)} <span class="pg" data-page="${key}"></span></a>`;
 const pointers=ids=>[...new Set(ids.map(k=>sourceById[k]))].map(s=>
   `<a href="#guide-ref-${s.number}">[${s.number}]</a>`).join(' ');
-const lessonRef=k=>gotoPage('lesson-'+k,'Lesson '+digits(k)+' · p.');
-const exampleRef=k=>gotoPage('pair-'+k,'Exercise '+digits(k)+' · p.');
+const lessonRef=k=>gotoPage('lesson-'+k,'Method · p.');
+const exampleRef=k=>gotoPage('pair-'+k,exercises[k-1]+' · p.');
 const fig=(title,unit,labels,series,caption='',kind='bar')=>plot({title,unit,labels,series,caption,kind,guide:true});
 function add(id,group,body,px=17.5,extra=''){
   pages.push({id,group,body,px,extra});
@@ -16,30 +16,30 @@ function introduction(){
   art.innerHTML=heroChart();
   add('cover','Field guide',`<p class="eyebrow">Benjamin Lewis · An illustrated field guide</p>
     <h1>Regression and<br><em>statistical learning</em></h1>
-    <p class="lead">A model predicts daily bike rentals perfectly. Would you use it to plan tomorrow’s staffing?</p>
+    <p class="lead">A flexible curve can fit noise along with the signal. Across repeated samples, training error and prediction error can move in opposite directions.</p>
     <div class="cover-plot">${art.querySelector('.hero-chart').outerHTML}
     <p class="caption">Twenty simulated responses in orange. A cubic fit in green follows one sample, pale lines follow eight others, and the dashed line traces the true mean. Across 320 samples, mean squared error is 0.52 in training and 0.76 on new data. ${lessonRef(21)}</p></div>
-    <div class="cols"><div><h3>Read for a decision</h3><p>Choose a model, test it against a fair baseline and explain which claim the evidence supports.</p></div>
-    <div><h3>Read for a calculation</h3><p>Use 50 worked lessons, 20 hands-on labs, 10 four-language exercises and 100 questions with explained answers.</p></div></div>
+    <div class="cols"><div><h3>Forecasts</h3><p>Capital Bikeshare records show how timing and information leakage can change a model comparison.</p></div>
+    <div><h3>Repeated observations</h3><p>Voice recordings and growth trajectories illustrate the difference between new people and later observations.</p></div></div>
     <p>${gotoPage('contents','Open the linked contents · p.')}　 ${gotoPage('forecast','Investigate the forecast · p.')}</p>`,18,'cover');
   const columns=[0,5].map(offset=>`<div>${parts.slice(offset,offset+5).map(([title],i)=>{
     const k=i+offset;
-    return `<div class="block"><h3>${digits(k+1)} · ${e(title)}</h3>${D.lessons.slice(k*5,k*5+5).map(l=>gotoPage('lesson-'+l.id,digits(l.id)+'  '+l.title)).join('')}</div>`;
+    return `<div class="block"><h3>${e(title)}</h3>${D.lessons.slice(k*5,k*5+5).map(l=>gotoPage('lesson-'+l.id,l.title)).join('')}</div>`;
   }).join('')}</div>`).join('');
-  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Lab and code exercises'],['models-1','Side-by-side methods'],['quiz-1','Questions and answer key'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust']];
-  add('contents','Contents',topic('How to use this guide','Contents')+`<p>Select a title to open its page. Each footer returns here. Bracketed numbers link to the sources.</p><div class="cols">${columns}</div><div class="extras">${extras.map(([id,t])=>gotoPage(id,t)).join('')}</div>`,16.5,'index');
+  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust']];
+  add('contents','',`<h2>Contents</h2><div class="cols">${columns}</div><div class="extras">${extras.map(([id,t])=>gotoPage(id,t)).join('')}</div>`,16.5,'index');
   const first=D.bike[0];
-  add('forecast','Case study',topic('Begin with the clock','A perfect prediction after closing')+
+  add('forecast','Case study',topic('Forecast timing','A perfect prediction after closing')+
     `<p class="lead">On 1 January 2011, Capital Bikeshare recorded 331 casual rentals and 654 registered rentals. Their sum is the target, 985.</p>
     <p>This identity holds on all ${D.overview.days} dates. For a morning staffing decision, both counts come too late. Remove them along with the day’s realized weather. Keep calendar fields and finalized totals from earlier dates. ${pointers(['D1','D5'])}</p>
     <div class="pair"><div>${plot({...D.lessons[0].figure,guide:true})}</div>
-    <div><h3>Try a fair forecast</h3><p>On ${first.date} the previous week’s count was ${first.seasonal}. The actual count was ${first.actual}. Using that earlier count predicts ${first.actual-first.seasonal} too few rentals. The residual is positive and the signed forecast error is negative.</p>
-    <p>What would a larger miss cost? Choose the loss before comparing models.</p></div></div>
-    <h3>Before looking at the last period</h3>
+    <div><h3>A weekly baseline</h3><p>On ${first.date} the previous week’s count was ${first.seasonal}. The actual count was ${first.actual}. Using that earlier count predicts ${first.actual-first.seasonal} too few rentals. The residual is positive and the signed forecast error is negative.</p>
+    <p>The relative cost of overstaffing and understaffing determines the appropriate loss.</p></div></div>
+    <h3>Development windows</h3>
     <p>Use the first seven days as lag history. Fit on earlier dates only. Each of three 90-day validation windows follows the preceding training window. The comparison below uses the same 270 validation dates for every method.</p>
     ${grid(scoreHead,modelKeys.map(k=>[familyNames[k],...measures(D.forecast.scores.development[k])]),'Development scores')}
     <p>Errors are in rentals. Signed error averages forecast minus observed. R² uses the mean in the evaluation sample. Ridge leads by only 1.55 rentals in mean absolute error over OLS. This gap alone says little about the next period.</p>
-    ${callout('Try the short route','Follow the data clock, reproduce the bias–variance comparison, then audit the claim before opening the final comparison.')}
+    ${callout('Assessment on future dates','The final period tests a procedure chosen on earlier dates. A model revised after examining the final errors needs a new assessment period.')}
     <div class="next">${exampleRef(1)}${exampleRef(5)}${exampleRef(10)}</div>`);
   const branches=[
     ['Continuous mean','Start with OLS','Check the residual shape and rank. If curvature remains, add a prespecified interaction or a smooth term. Use ridge when instability matters more than an unpenalized slope.',6],
@@ -49,8 +49,8 @@ function introduction(){
     ['Dependent visits','Separate two targets','Estimate a population trend and, if justified, group-specific departures. Define whether a new group or a known group’s future response matters. A marginal contrast may suit GEE.',35],
     ['Censored duration','Define the risk set','Choose the time origin, event and treatment of competing outcomes. Check proportional hazards. Consider a time interaction, time ratio or absolute risk at a supported horizon.',38]
   ];
-  add('choice','Decision tree',topic('Choose the target first','Which family fits the question?')+
-    `<p class="lead">What does one outcome represent? Then ask which rows are independent and which predictors can actually be observed.</p>
+  add('choice','Decision tree',topic('Outcome scale','Model families by prediction target')+
+    `<p class="lead">The units of the outcome, dependence among observations and the information available at prediction time constrain the model.</p>
     <div class="decision">${branches.map(([k,title,t,l])=>`<div><span class="meta">${k}</span><h3>${title}</h3><p>${t}</p><div class="refs">${lessonRef(l)} · ${pointers(D.lessons[l-1].refs)}</div></div>`).join('')}</div>
     ${callout('Stop when the target is unclear','A request to change an outcome needs an intervention, timing and identification assumptions. Selecting the model with lower forecast error cannot supply these.','caution')}
     <div class="next">${gotoPage('models-1','Compare method pairs · p.')}${gotoPage('splits','Next · choose a split · p.')}</div>`);
@@ -62,7 +62,7 @@ function introduction(){
     ['A small final difference','Pair losses on identical observations. Resample people or defensible blocks of dates. Shared training data make fold losses dependent.',48],
     ['A claim beyond this setting','Describe the new population, date range and direction of drift. A new split of the same study cannot demonstrate transport to another system.',49]
   ];
-  add('splits','Decision tree',topic('Choose the assessment','What will be new?')+
+  add('splits','Decision tree',topic('Model evaluation','Holdout units and prediction targets')+
     '<p class="lead">Set the unit, time, available inputs and loss before drawing a boundary. Recreate those conditions inside every training loop.</p>'+
     splitRows.map(([title,t,l])=>`<div class="list-row"><div><h3>${title}</h3><div class="refs">${lessonRef(l)}</div></div><p>${t}</p></div>`).join('')+
     callout('A frozen comparison','Inspect final data only after completing model choices. If you adapt the pipeline to those results, label it exploratory and find fresh observations.','caution')+
@@ -78,7 +78,7 @@ function introduction(){
   ];
   add('formulas','Formula reference',topic('Quick reference','Read the scale before the number')+quick.map(([title,formula,t,l])=>`<div class="list-row"><div><h3>${title}</h3><p>${formula}</p><div class="refs">${lessonRef(l)}</div></div><p>${t}</p></div>`).join(''));
   const z=D.diagnostics.examples;
-  add('diagnosis','Diagnostic plots',topic('Four deliberately constructed examples','What did the line miss?')+
+  add('diagnosis','Diagnostic plots',topic('Four deliberately constructed examples','Residual patterns and model assumptions')+
     '<p class="lead">A residual is the observed value minus its fitted mean. Look for structure before attaching an interpretation to the slope.</p>'+
     '<div class="plate-grid">'+[['ordinary','Original line','The slope is '+num(z.ordinary.coef[1])+'. Check residuals by order and by fitted value.'],['unusual','Distant point','The added point moves the slope to '+num(z.unusual.coef[1])+'. Verify its source before considering exclusion.'],['curve','Missing curvature','A bend in residuals suggests changing the mean specification. A more robust SE cannot supply the missing shape.'],['fan','Changing spread','Inspect residual spread and the variance assumption. Compare conventional and HC3 uncertainty on the same fit.']].map(([key,title,caption])=>{
       const q=z[key],raw=['ordinary','unusual'].includes(key);
@@ -91,17 +91,16 @@ function introduction(){
 function lessonPages(){
   for(const l of D.lessons){
     const i=Math.floor((l.id-1)/5),pair=Math.ceil(l.lab/2);
-    add('lesson-'+l.id,'Part '+digits(i+1)+' · '+parts[i][0],
-      topic('Lesson '+digits(l.id)+' of 50',l.title)+
-      `<p class="question">${e(l.question)}</p><p class="lead">${e(l.lead)}</p>
+    add('lesson-'+l.id,parts[i][0],
+      topic('Regression and statistical learning',l.title)+
+      `<p class="lead">${e(l.lead)}</p>
       ${l.explain.map(t=>'<p>'+e(t)+'</p>').join('')}
       <div class="pair">${plot({...l.figure,guide:true})}<div>
       <div class="formula">${formulaMarkup(l.formula)}</div><p>${e(l.math)}</p></div></div>
       ${callout('Worked example',l.worked)}
-      ${callout('What can go wrong',l.caution,'caution')}
+      ${callout('Interpretation and limits',l.caution,'caution')}
       <div class="refs">Read further　${pointers(l.refs)}</div>
-      <div class="next">${gotoPage('pair-'+pair,'Lab '+digits(l.lab)+' · '+D.labs[l.lab-1].title+' · p.')}
-      ${gotoPage('quiz-'+Math.ceil(l.id/2),'Check your reasoning · p.')}</div>`,18,'lesson-page');
+      <div class="next">${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
   }
 }
 
@@ -109,68 +108,59 @@ function workbooks(){
   const f=D.features.paths.find(p=>p.rho===.98&&p.mix===.5);
   const h=D.survival, m=D.mixed.voice;
   const cases=[
-    ['A clock on each prediction','Choose the features a dispatcher can know. Compare yesterday, last week and a fitted forecast on the same date.',
+    ['A clock on each prediction','Three forecasts use information available to the dispatcher before opening.',
       grid(['Date','Yesterday','Last week','Ridge','Observed'],D.bike.slice(0,5).map(r=>[r.date,r.lag1,r.seasonal,num(r.ridge,1),r.actual]),'First five development forecasts'),
       'All dates use earlier counts. The first forecast uses parameters fitted through 4 October 2011. A lag is available because the previous count is finalized before the next prediction.'],
-    ['Where does the error belong?','At x = 1, 2 and 3 hundred pages the jobs take 2, 2 and 5 minutes. Start with a slope of one. Then try the line through the least squares solution.',
+    ['Residuals around a fitted line','At x = 1, 2 and 3 hundred pages the jobs take 2, 2 and 5 minutes. A slope of one provides a comparison with the least squares solution.',
       grid(['x','Observed','Fitted','Residual','Residual²'],[[1,2,1.5,.5,.25],[2,2,3,-1,1],[3,5,4.5,.5,.25]],'Least squares check'),
       'The mean-only residual sum of squares is 6. The new line reduces it to 1.5. Check the residual sum and the sum weighted by x. Both vanish. The fitted slope changes if the last response changes.'],
-    ['An encoder needs a fallback','Fit a vocabulary on the training rows. Retain levels seen at least three times. Combine the rare levels C and D. Inspect the first row with level E.',
+    ['An encoder needs a fallback','The training vocabulary retains levels seen at least three times and combines rare levels C and D. The first row with level E tests the fallback rule.',
       grid(['Level','Training rows','Line','At x = 3'],[['A',4,'2 + 3x',11],['B',4,'4 + 4x',16],['C and D',2,'3 + 2x',9],['E',0,'Use rare group',9]],'Conditional predictions by level'),
       'The E prediction relies on an assumption about similarity to C and D. Its own effect cannot be identified. The B minus A contrast at x = 3 is 5 under either reference coding.'],
-    ['A change of scale','Compare the same rate multiplier over different exposures. For the separate probability problem, double the odds at 10% and at 50%.',
+    ['A change of scale','Exposure changes the expected count at a fixed rate. In the probability example, the same odds ratio acts on baseline probabilities of 10% and 50%.',
       grid(['Team','Weeks','Calls','Expected','Rate / week'],D.links.exposure.map((v,i)=>[i%2?'B':'A',v,D.links.counts[i],D.links.expected[i],D.links.expected[i]/v]),'Exposure-adjusted means'),
       'The expected count can double without any rate change. Doubling odds produces probabilities of 18.18% and 66.67% from the two starting points. A multiplier needs a reference.'],
-    ['Four fits, two new outcomes','At the same input, tomorrow’s response is equally likely to be 8 or 12. Average over the four possible training sets with equal weights.',
+    ['Four fits, two new outcomes','At the same input, tomorrow’s response is equally likely to be 8 or 12. The four possible training sets have equal weight.',
       grid(['Predictions','Bias²','Variance','Noise','MSE'],D.simulation.exact.map(r=>[r.values.join(', '),r.bias2,r.variance,r.noise,r.mse]),'Finite bias and variance decomposition'),
       'The unbiased rule is the most variable. In the separate elastic net path at mix 0.5 and predictor correlation '+num(f.corr,3)+', validation MSE is smallest at λ = '+f.best+'. The one-SE rule takes λ = '+f.one+'.'],
-    ['Screening on the wrong side','Use the same held-out rows to compare valid pipelines and an intentionally invalid one. Repeat after permuting all responses.',
+    ['Screening on the wrong side','The comparison uses the same held-out rows before and after permuting the responses. One screening rule improperly uses held-out labels.',
       grid(['Outcome','Screen within fold','All labels · invalid','Inner tuning'],['signal','permutation'].map(k=>[k,...['fixed','leaked','nested'].map(a=>num(D.features.genes.scores.find(q=>q.kind===k&&q.method===a).mse,3))]),'Simulated 500-feature mean squared errors'),
       'Each outer fold holds out 24 of 120 rows. The lower loss from the contaminated screen is an artifact even with permuted labels. Never enter that pipeline in a model competition.'],
-    ['Who was actually new?','Predict an interpolated motor score from voice features. The two partitions use the same 42 people but only one holds out people completely.',
+    ['Generalization to new speakers','Predict an interpolated motor score from voice features. The two partitions use the same 42 people but only one holds out people completely.',
       grid(['Split','Shared people per fold','Person MAE','Recording MAE'],['row','person'].map(k=>[k,m[k].folds[0].overlap,num(m[k].ridge.macro,3),num(m[k].ridge.row,3)]),'Repeated recordings'),
       'This historical example estimates interpolated scores. To model later visits, use the separate constructed visits with known earlier histories and no future outcomes.'],
     ['Risk sets before ratios','In the small exercise A and B fail on day 3. C is censored at the same time. Eight are at risk. At a zero coefficient, the Efron denominator is 8 × 7. Here are separate results from the R lung dataset.',
       grid(['Horizon','Cases','Known beyond','AUC','Brier','Mean risk'],h.summary.map(r=>[r.day+' days',r.cases,r.controls,num(r.area,3),num(r.brier,3),pct(r.predicted)]),'Historical held-out survival scores'),
       'Use status 2 for a death and age in decades with sex as a second covariate. Within each training fold, estimate both baseline hazard and censoring. The prediction scores require censoring and follow-up assumptions.'],
-    ['Give noise enough chances','Pick the lowest error on 20 outcomes and inspect the winner on another 80. All candidates and responses are independent standard normal draws.',
+    ['Selection on noise','The lowest error on 20 outcomes selects a model for evaluation on another 80. All candidates and responses are independent standard normal draws.',
       grid(['Candidates','Selected MSE','Fresh MSE','Fresh SE'],D.evaluation.tuning.map(v=>[v.k,num(v.val,3),num(v.test,3),num(v.se,3)]),'Noise search over 320 independent draws'),
       'Adding candidates cannot increase the minimum on the same validation outcomes. The new outcomes remain unpredictable. Use a nested loop when comparing selection rules.'],
-    ['A report with limits','Freeze the bike pipeline before the reveal. Compare the four locked configurations on 184 days from 1 July through 31 December 2012.',
+    ['Forecasts on future dates','Four models selected during development predict daily demand on 184 days from 1 July through 31 December 2012.',
       grid(scoreHead,modelKeys.map(k=>[familyNames[k],...measures(D.forecast.scores.final[k])]),'Final assessment'),
       'Ridge MAE fell by 250.45 rentals relative to the weekly baseline. A descriptive 95% interval for the change runs from −483.69 to −70.10 using 2,000 paired seven-day block draws. Comparisons condition on fixed fits. One system and half a year cannot establish performance elsewhere.']
   ];
   cases.forEach(([title,lead,table,conclusion],i)=>{
     const labs=D.labs.slice(i*2,i*2+2);
-    add('pair-'+(i+1),'Practical exercises · '+digits(i+1)+' / 10',
-      topic('Exercise '+digits(i+1)+' · '+exercises[i],title)+
+    add('pair-'+(i+1),'Worked analyses',
+      topic(exercises[i],title)+
       `<p class="lead">${e(lead)}</p>${table}<p>${e(conclusion)}</p>
-      <div class="cols">${labs.map(l=>`<div><span class="meta">Lab ${digits(l.id)}</span><h3>${e(l.title)}</h3>
+      <div class="cols">${labs.map(l=>`<div><h3>${e(l.title)}</h3>
         <p>${e(l.action)}</p><p>${e(l.limit)}</p><div class="refs">${lessonRef(l.lessons[0])} · ${pointers(l.refs)}</div></div>`).join('')}</div>
-      <div class="commands"><b>Reproduce the exercise</b><code>python3 -B exercises.py ${i+1} --details</code><code>Rscript --vanilla exercises.R ${i+1} --details</code></div>
-      <p>${e(exerciseNotes[i])} Extract the ZIP. Python requires NumPy. R uses survival for exercise 8. For Rust and Python + Rust, follow the README with ID ${i+1}. Full fits are in the evidence download.</p>`,18,'lab-sheet');
+      <div class="commands"><b>Reproduce the analysis</b><code>python3 -B exercises.py ${i+1} --details</code><code>Rscript --vanilla exercises.R ${i+1} --details</code></div>
+      <p>${e(exerciseNotes[i])} The examples ZIP includes the inputs and Rust instructions for ID ${i+1}. Python requires NumPy.${i===7?' R requires survival.':''} The evidence download contains the full fits.</p>`,18,'lab-sheet');
   });
 }
 function methodPages(){
   const pairs=[['ols','ridge'],['lasso','elastic'],['pcr','pls'],['logit','probit'],['cloglog','poisson'],['nb','gamma'],['quantile','smooth'],['boost','ols'],['lmm','gee'],['glmm','gee'],['cox','varying'],['aft','cox']];
-  const questions=['How much shrinkage?','How sparse a predictor?','Which directions matter?','Which probability scale?','An event or an event rate?','A count or a positive value?','A percentile or a smooth mean?','Which shape can travel?','Which repeated mean?','Conditional or marginal?','Is one ratio credible?','How does time enter?'];
+  const comparisons=['Ordinary least squares and ridge','Sparsity in lasso and elastic net','Principal components and partial least squares','Logit and probit probabilities','Events and event rates','Counts and positive measurements','Quantiles and smooth means','Predictive shape and transfer','Repeated measurements','Conditional and marginal effects','Proportional and varying hazards','Survival time and event rates'];
   pairs.forEach(([left,right],i)=>{
     const panel=key=>{
       const m=D.methods.find(q=>q.key===key);
       return `<article><h3>${e(m.name)}</h3><dl>${modelRows.map(([k,t])=>`<div><dt>${e(t)}</dt><dd>${k==='formula'?formulaMarkup(m[k]):e(m[k])}</dd></div>`).join('')}</dl><p class="refs">${lessonRef(m.lesson)} · ${pointers(D.lessons[m.lesson-1].refs)}</p></article>`;
     };
-    add('models-'+(i+1),'Compare models',topic('Comparison '+digits(i+1)+' of 12',questions[i])+
+    add('models-'+(i+1),'Compare models',topic('Model comparison',comparisons[i])+
       `<div class="methods">${panel(left)}${panel(right)}</div>`,17.5,'method-sheet');
   });
-}
-function answers(){
-  for(let i=0;i<D.lessons.length;i+=2){
-    const lessons=D.lessons.slice(i,i+2);
-    add('quiz-'+(i/2+1),'Practice and answers',topic('Questions '+(2*i+1)+'–'+(2*i+4),'Check your reasoning')+
-      lessons.map(l=>`<section class="answer"><h3>${gotoPage('lesson-'+l.id,digits(l.id)+' · '+l.title+' · p.')}</h3><div class="checks">
-      ${l.quiz.map((q,j)=>`<div><h4>${(l.id-1)*2+j+1}. ${e(q.q)}</h4><ol type="A">${q.options.map(v=>'<li>'+e(v)+'</li>').join('')}</ol>
-      <div class="key"><b>${'ABC'[q.answer]}.</b> ${e(q.why)}</div></div>`).join('')}</div></section>`).join(''),17.5,'quiz-sheet');
-  }
 }
 function backMatter(){
   for(let i=0;i<D.terms.length;i+=13){
@@ -182,14 +172,14 @@ function backMatter(){
   for(let i=0;i<list.length;i+=7){
     const items=list.slice(i,i+7);
     add('sources-'+(i/7+1),'References and data',topic('Sources checked 29 December 2026','References '+(i+1)+'–'+(i+items.length))+
-      (i===0?'<p>Open a title to visit the source. Links require internet access. Software labels refer to the version used or the cited edition. Live manuals can change.</p>':'')+
+      (i===0?'<p>Software labels refer to the version used or the cited edition. Live manuals can change.</p>':'')+
       '<section class="references">'+items.map(r=>sourceItem(r).replace('<article class="source">','<article class="source" id="guide-ref-'+r.number+'">')).join('')+'</section>',16.5);
   }
   add('colophon','Data notes',topic('Provenance and limits','What the examples can support')+
-    `<p class="lead">This is a teaching review of selected methods. It offers no individual clinical guidance. Data sources and modeling choices constrain every interpretation.</p>
+    `<p class="lead">This review covers selected statistical methods. It offers no individual clinical guidance. Data sources and modeling choices constrain every interpretation.</p>
     <h3>Reused data</h3>
     <p>Bike Sharing, Hadi Fanaee-T (2013), and Parkinsons Telemonitoring, A. Tsanas and M. Little (2009), UCI Machine Learning Repository. ${pointers(['D1','D2'])} Used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes include line endings in the daily file, feature engineering, folds, fitted values, summaries and displays. No individual voice records accompany this guide.</p>
-    <p>The R datasets ChickWeight and NCCTG lung support the growth and survival examples. ${pointers(['D3','D4'])} Follow-up is uneven. Use the original datasets to reproduce study fits. The other experiments are constructed or simulated. No lab score certifies a deployed model.</p>
+    <p>The R datasets ChickWeight and NCCTG lung support the growth and survival examples. ${pointers(['D3','D4'])} Follow-up is uneven. Use the original datasets to reproduce study fits. The other experiments are constructed or simulated. The examples do not validate a deployed model.</p>
     ${callout('Check the comparison','Ask when inputs were measured, which observations shared an identity and which cases informed a choice. Report raw denominators, uncertainty, missingness and the cost of mistakes.')}
     <h3 style="margin-top:1em">Survival scoring</h3>
     <p>In the five training folds, estimate the baseline hazard and the probability G of staying uncensored. For the weighted Brier score, deaths by horizon h receive weight 1/G just before death and observations beyond h receive 1/G(h). Earlier censoring contributes zero. Divide by the full assessment count.</p>
@@ -205,7 +195,6 @@ function makeGuide(){
   lessonPages();
   workbooks();
   methodPages();
-  answers();
   backMatter();
   const numbering=new Map(pages.map(({id},i)=>[id,i+1]));
   document.title='Regression and statistical learning · Reference guide';
@@ -247,8 +236,8 @@ function amlPages(){
   const end=(i,refs,l)=>`<div class="refs">Sources ${pointers(refs)}　${lessonRef(l)}</div>
     <div class="next">${i===1?gotoPage('contents','Contents · p.'):ref(i-1)}${i===6?ref(1):ref(i+1)}</div>`;
   const part=(i,title,text,refs,lesson)=>add('aml-'+i,'LUMEN-301 · Fictional AML trial',
-    topic('Fictional AML trial · '+i+' of 6',title)+text+end(i,refs,lesson),18,'aml-sheet');
-  part(1,'Which deaths count?',`
+    topic('Fictional AML trial',title)+text+end(i,refs,lesson),18,'aml-sheet');
+  part(1,'Survival at the analysis cutoff',`
     <p class="lead">A fictional acute myeloid leukemia study includes ${a.completeDeaths} recorded death dates, but only ${a.OS.events} overall survival events. Follow ${e(person.USUBJID)} to find out why.</p>
     <p>Use the default rules from Clinical Trial Data Fundamentals. Each Analysis Data Model (ADaM) table answers a different question. Join by study and participant. Select the endpoint before joining, so repeated rows do not duplicate people.</p>
     ${grid(['Table','Unit','Example for participant 016'],[
@@ -260,7 +249,7 @@ function amlPages(){
     <h3>The date that matters</h3>
     <p>The full extract records death on 30 July 2026. On 30 June, the analysis cutoff, this date lay in the future. The course censors the participant on 4 June, the last known alive date. Count randomization as day 1. The person contributes to risk sets through day 505.</p>
     ${callout('Reconcile the counts','Seven recorded deaths occur after the cutoff. Of '+a.n+' randomized participants, '+a.OS.events+' die by the cutoff and '+(a.n-a.OS.events)+' are censored. Derive event status from the endpoint row, using 1 − CNSR.')}
-    <h3>Which group belongs in the model?</h3>
+    <h3>Treatment group for the analysis</h3>
     <p>Participant 003 received an experimental kit after assignment to control. Participant 002 received no dose. Both stay in control for the randomized endpoints. The laboratory comparison uses the first actual treatment among the ${a.safety} treated participants. Only ${v.people} contribute selected neutrophil values.</p>
     ${callout('Scope','All records are invented. They illustrate analysis choices and supply no clinical evidence.','caution')}`,amlRefs.records,2);
 
@@ -268,7 +257,7 @@ function amlPages(){
   const pr=(age,arm)=>1/(1+Math.exp(-(resp.effects.beta[0]+resp.effects.beta[1]*(age-60)/10+resp.effects.beta[2]*arm)));
   const x=seq(resp.ageRange[1]-resp.ageRange[0]+1).map(i=>resp.ageRange[0]+i);
   part(2,'From a remission flag to odds',`
-    <p class="lead">Which outcome did you mean by remission? Use one analysis flag per person by day 60. Changing the outcome changes the model.</p>
+    <p class="lead">Each participant contributes one analysis flag by day 60. The outcome definition changes the model.</p>
     ${grid(['Flag','Definition','Control','Experimental','Total'],['RESP','CR'].map(k=>[k,k==='RESP'?'CR, CRh or CRi':'CR only',...a[k].byArm.map(z=>z.yes+' / '+z.n),a[k].successes+' / '+a.n]),'Day-60 outcomes')}
     <p>CR denotes complete remission. CRh and CRi allow incomplete blood count recovery under different criteria. The course counts a missing qualifying response as no. Do not turn repeated assessment rows into extra participants.</p>
     <div class="formula">log[p / (1 − p)] = β₀ + β₁ (age − 60)/10 + β₂ arm</div>
@@ -294,7 +283,7 @@ function amlPages(){
     return [code,...z.arms.map(s=>s.events+' / '+s.n),num(b.ratio[1],3),num(b.low[1],3)+'–'+num(b.high[1],3),num(z.ph[2],3)];
   });
   part(4,'One death, two departures',`
-    <p class="lead">On day 118 in the control arm, one participant dies and another leaves follow-up. How many people belong in the denominator?</p>
+    <p class="lead">On day 118 in the control arm, one participant dies and another leaves follow-up. Both are in the risk set just before that day.</p>
     <div class="pair">${plot({title:'Overall survival',unit:'Kaplan–Meier estimate',axis:'Days from randomization',ylim:[0,1],xlim:[0,533],cursor:118,
       series:a.OS.arms.map(({steps},i)=>series(a.arms[i],[1,...steps.map(s=>s.s)],{x:[0,...steps.map(s=>s.day)],step:true})),guide:true})}
     <div><h3>Start with 55</h3>
@@ -303,10 +292,10 @@ function amlPages(){
     <p>Overall survival (OS) counts death. The course’s event-free survival (EFS) includes induction failure, relapse and death. Its rules assign 25 induction failures and four deaths before remission to day 1 and censor six unevaluable participants that day. This timing comes from the definition.</p>
     ${grid(['Endpoint','Control events','Experimental','Arm HR','95% interval','PH test p'],armRows,'Fitted hazard ratios and global proportional hazards tests')}
     <p>The curves are unadjusted. The Cox models compare experimental with control at equal age using Efron weights for ties. For d tied events, remove successive fractions 0/d through (d−1)/d of the tied event weights from the risk sums.</p>
-    ${callout('What is the ratio comparing?','The hazard ratio (HR) compares instantaneous rates among those still at risk. It does not specify a survival probability. A global Schoenfeld residual test can miss changes in the HR over time. Check the proportional hazards (PH) assumption and the size of late risk sets.','caution')}`,amlRefs.survival,38);
+    ${callout('Hazard ratio interpretation','The hazard ratio (HR) compares instantaneous rates among those still at risk. It does not specify a survival probability. A global Schoenfeld residual test can miss changes in the HR over time. Check the proportional hazards (PH) assumption and the size of late risk sets.','caution')}`,amlRefs.survival,38);
 
   part(5,'Hold out people, then score',`
-    <p class="lead">A model can explain patterns in these data and still fail to improve a prediction for someone new. Which baseline should it beat?</p>
+    <p class="lead">A model can explain patterns in these data and still fail to improve a prediction for someone new. The training fraction provides a baseline for the response predictions.</p>
     <p>Assign each randomized person to one of five folds, balancing planned arms. Keep all visits from that person together. Fit on the other four folds and repeat until each person has held-out predictions.</p>
     ${grid(['Held out','Randomized','With selected labs','Measurements'],v.folds.map(s=>[s.fold,a.folds[s.fold],s.people,s.visits]),'Participants and measurements by fold')}
     <h3>Binary flags at day 60</h3>
@@ -334,5 +323,5 @@ function amlPages(){
       const b=a[k].effects,j=i<2?2:1;
       return [k,i<2?'Odds':'Hazard',num(b.beta[j],5),num(b.se[j],5),num(b.ratio[j],4),num(b.low[j],3)+'–'+num(b.high[j],3)];
     }),'Assigned-arm contrast checks')}
-    ${callout('Try a change','Vary one age in a copy of models.csv. Run both Rust routes on that copy and compare their new results. The independent fits continue to read the original tables.')}`,amlRefs.code,50);
+    ${callout('Sensitivity to the input file','Changing one age in a copy of models.csv affects both Rust routes that read the copy. The independent fits continue to read the original tables.')}`,amlRefs.code,50);
 }

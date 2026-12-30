@@ -94,6 +94,6 @@ def reference_tables(data):
         "extensions.csv": export(data["histones"]["extensions"], ["name", "context", "note", "sources"]),
         "formats.csv": export(data["formats"], ["id", "name", "unit", "can", "need", "lesson", "sources"]),
         "glossary.csv": export(data["guide"]["terms"], ["name", "definition", "lesson"]),
-        "lessons.csv": export(data["lessons"], ["id", "title", "question", "read", "decide", "risk", "lab", "sources"]),
+        "lessons.csv": export(data["lessons"], ["id", "title", "lead", "read", "decide", "risk", "lab", "sources"]),
         "cases.csv": export(data["cases"], ["id", "slug", "title", "opening", "lessons", "labs", "sources"]),
     }

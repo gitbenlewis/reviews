@@ -2,7 +2,6 @@
   {
     "id": "X01",
     "title": "One locus, two conventions",
-    "question": "Can the RRBS and ATAC intervals be displayed together?",
     "method": "Compare assembly identifiers. For the GRCh38 span subtract start from end, then add one to the start for a one-based inclusive display.",
     "read": "The interval length is invariant. The hg19 RRBS series needs independent remapping and CpG validation before comparison. A coordinate shift alone is insufficient.",
     "fields": [
@@ -32,12 +31,12 @@
       "ENCFF001TOL",
       "uc"
     ],
-    "view": "locus"
+    "view": "locus",
+    "lead": "The GRCh38 ATAC interval retains its length when converted to one-based coordinates. The hg19 RRBS file uses a different reference."
   },
   {
     "id": "X02",
     "title": "Three summits in one span",
-    "question": "How many summit positions are recorded at the first ATAC interval?",
     "method": "Select every row sharing the starting span. Add each nonnegative narrowPeak offset to its zero-based start and sort the positions.",
     "read": "All three calls are informative for a summit analysis. Counting only distinct spans loses two local maxima. Keep the right endpoint excluded.",
     "fields": [
@@ -61,12 +60,12 @@
       "ENCFF333TAT",
       "uc"
     ],
-    "view": "locus"
+    "view": "locus",
+    "lead": "Three peak rows share the same boundaries. Each summit has its own offset from that shared start."
   },
   {
     "id": "X03",
     "title": "The denominator behind a percentage",
-    "question": "How much of the window is accessible under this call set?",
     "method": "Clip ATAC intervals, sort and merge before summing lengths. Divide by the 80 kb length. Read the separate pooled FRiP. For each alignment divide mitochondrial reads by mitochondrial plus non-mitochondrial reads.",
     "read": "Bases in the window, eligible reads in the peak analysis and reads in an alignment are three different populations. Replicate 2 leads both mitochondrial fraction and TSS enrichment. Inspect several QC measures together.",
     "fields": [
@@ -128,12 +127,12 @@
       "ENCFF077FBI",
       "frip"
     ],
-    "view": "accessibility/atac"
+    "view": "accessibility/atac",
+    "lead": "The union of clipped intervals gives the fraction of the 80 kb window covered by ATAC calls."
   },
   {
     "id": "X04",
-    "title": "Compare expected recovery",
-    "question": "What fraction of expected unique fragments falls in peaks at saturation?",
+    "title": "Expected fragment recovery at saturation",
     "method": "For each protocol divide the expected in-peak count per cell by its expected unique count. Compare 10x v2 with multiome within the peripheral blood benchmark.",
     "read": "A ratio of expected counts can differ from the median of per-cell ratios. Similar fractions can conceal different absolute yields. These estimates have no universal QC cutoff.",
     "fields": [
@@ -151,12 +150,12 @@
     "sources": [
       "scat"
     ],
-    "view": "lesson/A09"
+    "view": "lesson/A09",
+    "lead": "The ratio of expected unique fragments in peaks to expected unique fragments overall describes recovery under the study’s saturation model."
   },
   {
     "id": "X05",
     "title": "False calls under a null contrast",
-    "question": "How widely did the three reported medians vary?",
     "method": "Rank the medians from the bone marrow benchmark under random replicate assignments. Subtract the smallest from the largest. Compare with the reported bound for pseudobulk methods.",
     "read": "The range is conditional on the paper’s 5% false discovery rate analysis within cell types. The number of cells can overstate information if the model ignores their shared sample.",
     "fields": [
@@ -189,12 +188,12 @@
     "sources": [
       "scda"
     ],
-    "view": "lesson/A11"
+    "view": "lesson/A11",
+    "lead": "The range of three reported medians summarizes apparent discoveries after splitting equivalent samples."
   },
   {
     "id": "X06",
-    "title": "Find H3K4 in the sequence",
-    "question": "Which row numbers identify the same H3.1 lysine?",
+    "title": "H3K4 in the H3.1 sequence",
     "method": "Select P68431 K4me3 in the workbook and compare Site Location No. with AA Residue No. Group protein accessions by family to count variants.",
     "read": "The sequence includes the initiating methionine. Validate each accession before translating a position. The family counts concern protein variants, independent of how many genomic peak files exist.",
     "fields": [
@@ -244,12 +243,12 @@
       "chhm",
       "manual"
     ],
-    "view": "histones/H3K4me3"
+    "view": "histones/H3K4me3",
+    "lead": "The site and sequence rows use different numbering conventions for the same lysine."
   },
   {
     "id": "X07",
-    "title": "Reconcile evidence levels",
-    "question": "How many reported records have experimental support?",
+    "title": "Evidence levels in the histone workbook",
     "method": "Add CL3 and CL2 for experimental support, CL1a for retrieved records and CL1b for the article total. As a sensitivity check, flag each less-specific methyl label with a more specific label on the same accession and residue among retrieved records. Count a flagged cell only once.",
     "read": "Subtracting the flagged cells matches all five family totals in Table 2. The confidence-class subtotals still differ. This comparison cannot establish the authors’ counting rule or upgrade support for a specific state. We retain all cells.",
     "fields": [
@@ -294,12 +293,12 @@
       "manual",
       "chwb"
     ],
-    "view": "histones/counts"
+    "view": "histones/counts",
+    "lead": "Published family totals can be compared with workbook counts before and after excluding flagged entries."
   },
   {
     "id": "X08",
-    "title": "Compare two histone FRiPs",
-    "question": "Do these peak fractions establish the more abundant modification?",
+    "title": "Peak fractions for two histone marks",
     "method": "For each file divide nreads_in_peaks by nreads. Multiply by 100 for percent. Use the file’s own eligible reads as the denominator.",
     "read": "Peak geometry, antigen recovery, controls and depth differ. These fractions describe the selected libraries. A calibrated comparison needs an appropriate reference.",
     "fields": [
@@ -319,12 +318,12 @@
       "ENCFF909PMV",
       "frip"
     ],
-    "view": "lesson/H12"
+    "view": "lesson/H12",
+    "lead": "The fraction of reads in peaks (FRiP) describes enrichment within each library’s own set of calls."
   },
   {
     "id": "X09",
     "title": "Two reproducibility cutoffs",
-    "question": "How many more calls are in the optimal IDR summary?",
     "method": "Read N_optimal and N_conservative from the CTCF quality record. Subtract the latter from the former.",
     "read": "A difference in cardinality cannot locate gains or prove membership of every conservative call in the other list. Test actual coordinates to ask about a locus.",
     "fields": [
@@ -348,12 +347,12 @@
       "ENCFF843VHC",
       "eTF"
     ],
-    "view": "lesson/A06"
+    "view": "lesson/A06",
+    "lead": "The difference in call counts quantifies the change between conservative and optimal IDR summaries."
   },
   {
     "id": "X10",
-    "title": "Look beneath a missing peak",
-    "question": "How much of the same 80 kb is called for each histone mark?",
+    "title": "Histone peaks across an 80 kb interval",
     "method": "For each selected file intersect the calls with the region, merge the clipped spans, sum lengths and divide by the window size.",
     "read": "The zero for H3K27me3 applies to this file and window. Look at the separate continuous profile. Reconstructing a chromatin state needs the trained model, bins and required inputs.",
     "fields": [
@@ -379,12 +378,12 @@
       "ENCFF031FSF",
       "ENCFF928NWQ"
     ],
-    "view": "locus"
+    "view": "locus",
+    "lead": "Interval coverage and continuous signal describe different features of the same locus."
   },
   {
     "id": "X11",
-    "title": "Join strand-specific CpGs",
-    "question": "How many positions are callable in both WGBS files?",
+    "title": "CpGs shared between two files",
     "method": "Restrict to reference CG. Join on chromosome, zero-based start and strand. Count each set, intersection and union. Repeat with called CG in both files.",
     "read": "A strand-specific key is different from a CpG dyad. The stricter context filter changes the sites under comparison. Check variant and calling evidence before interpreting a mismatch.",
     "fields": [
@@ -419,12 +418,12 @@
       "ENCFF610YDF",
       "ENCSR765JPC"
     ],
-    "view": "methylation/compare"
+    "view": "methylation/compare",
+    "lead": "A strand-specific join identifies positions callable in both WGBS files."
   },
   {
     "id": "X12",
-    "title": "Raise the coverage requirement",
-    "question": "What remains if both tracks must meet the minimum?",
+    "title": "Coverage thresholds and site retention",
     "method": "For each threshold apply the minimum separately to each file and then count the shared strand-specific reference CG keys.",
     "read": "These are sensitivity points, not recommended thresholds. A smaller set can have a different sequence composition and depth distribution. Use the live controls to change the cutoff.",
     "fields": [
@@ -448,12 +447,12 @@
       "ENCFF750NZN",
       "ENCFF610YDF"
     ],
-    "view": "methylation/compare"
+    "view": "methylation/compare",
+    "lead": "Requiring a minimum depth in both tracks reduces the set of eligible CpGs."
   },
   {
     "id": "X13",
-    "title": "Average sites or average reads?",
-    "question": "Why does the mean change when coverage is used?",
+    "title": "Site means and read-weighted means",
     "method": "Use the same shared reference keys. Average the stored percent values. Separately divide the sum of coverage × percent by total coverage within each file.",
     "read": "The first gives each retained key equal weight. The second approximates a read-weighted percentage. Integer rounding in the source prevents exact reconstruction of methylated counts.",
     "fields": [
@@ -483,12 +482,12 @@
       "ENCFF610YDF",
       "fmt"
     ],
-    "view": "methylation/compare"
+    "view": "methylation/compare",
+    "lead": "Weighting each retained key by its depth gives high-coverage sites more influence on the regional estimate."
   },
   {
     "id": "X14",
-    "title": "Keep the analysis population",
-    "question": "What fraction of tested sites differed between two platforms?",
+    "title": "Platform differences among tested sites",
     "method": "Divide significant CpGs by all CpGs tested in the first EM-seq and WGBS comparison. Recalculate separately after the paper’s prefilter. Report percentages to six decimals.",
     "read": "The second analysis changed selection and the multiplicity burden. Neither proportion measures overall methylation or a platform error rate. The linked correction addresses the EPIC turnaround entry.",
     "fields": [
@@ -507,12 +506,12 @@
       "methyl",
       "err1"
     ],
-    "view": "lesson/M09"
+    "view": "lesson/M09",
+    "lead": "Each proportion uses the sites eligible for that particular platform comparison."
   },
   {
     "id": "X15",
-    "title": "Describe recovery two ways",
-    "question": "Which denominator produces the larger Hi-C yield?",
+    "title": "Hi-C yield at two processing stages",
     "method": "From the same QC record divide hic_contacts by sequenced_read_pairs, then by total_unique. Retain the original counts before rounding.",
     "read": "The first estimates yield per sequenced pair. The second conditions on unique pairs. Reporting only the larger percentage hides the earlier losses.",
     "fields": [
@@ -545,12 +544,12 @@
     "sources": [
       "ENCFF080DPJ"
     ],
-    "view": "structure/matrix"
+    "view": "structure/matrix",
+    "lead": "The same contact count produces two yields when divided by sequenced pairs and by unique pairs."
   },
   {
     "id": "X16",
-    "title": "Reconcile cis and trans",
-    "question": "What fraction of cis contacts is long-range?",
+    "title": "Short-range, long-range and trans contacts",
     "method": "Add intra_chromosomal and inter_chromosomal. Divide cis by the sum. Then divide long_range_greater_than_20kb by cis.",
     "read": "The two percentages have different denominators. These genome-wide quality statistics come from the full matrix record. The local map shows only one intrachromosomal region.",
     "fields": [
@@ -588,12 +587,12 @@
     "sources": [
       "ENCFF080DPJ"
     ],
-    "view": "structure/matrix"
+    "view": "structure/matrix",
+    "lead": "Long-range cis contacts can be expressed as a fraction of all cis contacts or of the wider set of valid pairs."
   },
   {
     "id": "X17",
-    "title": "Which end touches the region?",
-    "question": "How many loops satisfy either-anchor and both-anchor tests?",
+    "title": "Loop anchors inside the window",
     "method": "For each BEDPE end require start below the window end and end above the window start on chr11. Combine flags with OR, then AND. Count overlapping domain intervals separately.",
     "read": "The three loops reach outside the 80 kb view. The matched calls derive from ENCFF080DPJ. The alternative ENCFF693XIL has a different parent, ENCFF616PUW, and stays separate.",
     "fields": [
@@ -620,12 +619,12 @@
       "ENCFF693XIL",
       "ENCFF616PUW"
     ],
-    "view": "structure/matrix"
+    "view": "structure/matrix",
+    "lead": "Requiring both anchors to overlap the region excludes loops whose other end lies outside it."
   },
   {
     "id": "X18",
-    "title": "Project a multiway event",
-    "question": "How much weight does one five-locus observation receive?",
+    "title": "Pairwise projections of a multiway event",
     "method": "For k distinct loci compute k × (k − 1) / 2 unordered pairs. Compare with k − 1 immediate links in an ordered walk. Use the contact orders discussed in Figure 3.",
     "read": "These are possible projections per event. They are not observed event frequencies. Repeated fragments and unordered complexes require an explicit projection policy.",
     "fields": [
@@ -659,12 +658,12 @@
       "multi",
       "pore"
     ],
-    "view": "lesson/D13"
+    "view": "lesson/D13",
+    "lead": "The weight assigned to a single five-locus observation depends on how its fragments become pairs."
   },
   {
     "id": "X19",
-    "title": "Count loop ends per anchor",
-    "question": "How connected are the two union graphs?",
+    "title": "Loop ends per distinct anchor",
     "method": "For each cell line double the number of loops and divide by the number of distinct anchors. Treat each endpoint as an incidence.",
     "read": "The mean reflects multiple methods and a common merging policy in the 4D Nucleome study. It cannot count simultaneous contacts in any nucleus.",
     "fields": [
@@ -682,12 +681,12 @@
     "sources": [
       "nuc"
     ],
-    "view": "lesson/D16"
+    "view": "lesson/D16",
+    "lead": "Counting both ends of each loop gives the mean number of incident ends per anchor in each union graph."
   },
   {
     "id": "X20",
-    "title": "Intersect three layers",
-    "question": "How much ATAC-covered DNA also has histone calls?",
+    "title": "Overlap among three chromatin tracks",
     "method": "Form the base union for each file. Intersect ATAC with H3K27ac and divide by the ATAC union length. Then intersect those shared bases with H3K4me3.",
     "read": "The overlap describes separate K562 maps in GRCh38. Test a matched genomic background and independent functional evidence before assigning an enhancer, a target gene or simultaneous occupancy.",
     "fields": [
@@ -718,6 +717,7 @@
       "ENCFF909PMV",
       "abc"
     ],
-    "view": "locus"
+    "view": "locus",
+    "lead": "The ATAC-covered bases define the denominator for overlap with H3K27ac and H3K4me3 calls."
   }
 ]

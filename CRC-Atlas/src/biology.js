@@ -313,7 +313,7 @@ function stainPair(){
 }
 function outcomePair(){
   return `<div class="outcome-pair">
-    <div class="smallcap">Where does follow-up begin?</div>
+    <div class="smallcap">Starting points for follow-up</div>
     <div data-timing="colon"><h3>A · Colon</h3>
       <ol><li>Surgery</li><li><strong>Start</strong>Randomization</li><li>Recurrence or death</li></ol>
     </div>
@@ -360,20 +360,20 @@ function readingPlate(number){
   const [,draw,path,title,prompt]=entry;
   return `<figure class="reading-plate"><a href="#${path}">
     <span>${draw()}</span>
-    <span><span class="smallcap">Interactive figure</span><b>${title}</b>${prompt}</span>
+    <span><b>${title}</b>${prompt}</span>
     <span aria-hidden="true">→</span>
     </a></figure>`;
 }
 
-function reader({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,questionMarkup,wireQuestions,replace,byId,parts}){
+function reader({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,replace,byId,parts}){
 const references=r=>`<div class="source-line">Sources ${cite(r.refs)}</div>`;
 const openings=[
   {id:'colon',letter:'A',name:'Colon',site:'b-ascending',trial:'c-atomic',
-    anatomy:'The surgeon removed a stage III tumor from the ascending colon. The specimen shows deficient DNA mismatch repair (dMMR). Will the cancer return?',
+    anatomy:'The surgeon removed a stage III tumor from the ascending colon. The specimen shows deficient DNA mismatch repair (dMMR). ',
     endpoint:'ATOMIC measured disease-free survival after colon surgery. The clock began at randomization and ran to recurrence or death.',
     detail:['labs/trials/c-atomic/c-azur-icr','Compare the trials']},
   {id:'rectum',letter:'B',name:'Rectum',site:'b-rectum',trial:'c-azur-icr',
-    anatomy:'A locally advanced stage III rectal tumor remains in place. A biopsy shows deficient DNA mismatch repair (dMMR). How long can a complete clinical response last?',
+    anatomy:'A locally advanced stage III rectal tumor remains in place. A biopsy shows deficient DNA mismatch repair (dMMR).',
     endpoint:'In AZUR-1, independent reviewers assessed whether a complete clinical response lasted 12 months. Clinical assessment alone cannot establish that all tumor cells are gone.',
     detail:['labs/response','Compare the assessments']}
 ];
@@ -382,12 +382,12 @@ function paths(){
       <div class="third-case">
         ${vial()}
         <div><span class="smallcap">A third fictional case</span><h2>A clue in the blood</h2>
-          <p>After treatment aimed at EGFR, a new blood result raises a question. What changed in the tumor, and what can the test establish?</p>
+          <p>A blood sample taken after EGFR treatment can reveal a possible resistance mechanism. The finding depends on which lesions release DNA into plasma.</p>
           ${links([['cases/e-escape','Follow the case'],['chapter/17','Read about resistance'],['labs/structures/5SX5/468','Inspect EGFR with panitumumab']])}
         </div>
       </div>
       <div class="course">
-        <span class="smallcap">The complete course</span>
+        <span class="smallcap">Contents</span>
         <h2>${D.chapters.length} chapters in ${parts.length} parts</h2>
         <div>${parts.map(([a,b,name],i)=>`<a href="#chapters/part-${i+1}"><span>${String(a).padStart(2,'0')}–${b}</span>${name}<b aria-hidden="true">→</b></a>`).join('')}</div>
       </div>
@@ -403,7 +403,7 @@ function home(site,section){
       <div class="opening-title">
         <div class="eyebrow review-date">Evidence through 28 December 2026</div>
         <h1>Colorectal <em>cancer</em></h1>
-        <p>Two tumors have the same repair defect. <em>What counts as success?</em></p>
+        <p>Two tumors have the same repair defect. <em>The studies measure different outcomes.</em></p>
       </div>
       <section class="opening-stage" aria-label="Two fictional cases">
         <div class="opening-controls">
@@ -519,18 +519,18 @@ function sites(id,plane){
 
 
 function assays(id){
-  browse({route:'assays',id,title:'What can the test establish?',
+  browse({route:'assays',id,title:'Diagnostic tests and their limits',
     intro:'Check which material was tested, how the result was observed and which interpretations remain possible.',
     hint:'Test, stain or material',
     article:r=>`<div class="smallcap">Test and specimen</div><h2>${esc(r.name)}</h2>
       <p class="record-lead">${esc(r.material)}</p>${fields(r,{observation:'Observation',interpretation:'Interpretation'})}
       ${limit(r)}${references(r)}${links([['specimens','Read a specimen'],['subtypes','Compare tumor types'],
-        ['labs/diagnostics','Try the diagnostic lab'],['chapter/14','Read about assays']])}`
+        ['labs/diagnostics','Diagnostic comparisons'],['chapter/14','Read about assays']])}`
   });
 }
 function specimens(id){
   const row=byId(D.specimens,id)||D.specimens[0],n=D.specimens.indexOf(row);
-  view.innerHTML=sectionNav('specimens')+heading('Pathology exercise','Read a specimen','Each report is fictional. Read the findings, then decide which interpretation the evidence supports.')+
+  view.innerHTML=sectionNav('specimens')+heading('Pathology','Specimen interpretation','These fictional reports pair the findings in each specimen with the evidence for an interpretation and its limits.')+
     `<div class="specimens">
       <div class="slides"><nav aria-label="Fictional specimens">${D.specimens.map((s,i)=>
         `<a href="#specimens/${esc(s.id)}" ${s===row?'aria-current="page"':''}><span>${i+1}</span>${esc(s.name)}</a>`).join('')}</nav>
@@ -538,16 +538,16 @@ function specimens(id){
           <p>${esc(row.presentation)}</p>${fields(row,{findings:'Reported findings'})}${references(row)}
         </div>
       </div>
-      <article id="specimen-question" data-record="${esc(row.id)}">${questionMarkup(row)}
+      <article data-record="${esc(row.id)}">
+        <h2>${esc(row.interpretation)}</h2><p>${esc(row.explanation)}</p>
         ${links([['labs/diagnostics/'+row.id,'Examine this specimen in stages'],['assays','Review the tests'],
           D.specimens[n+1]&&['specimens/'+D.specimens[n+1].id,'Next specimen'],['chapter/5','Read about histology']])}
       </article>
     </div>`;
-  wireQuestions(row.id,[row]);
 }
 function subtypes(id){
-  browse({route:'subtypes',id,title:'How is a tumor type defined?',
-    intro:'Compare the tissue features with the molecular evidence. Which findings support the diagnosis, and which require confirmation?',
+  browse({route:'subtypes',id,title:'Tumor classification',
+    intro:'Tissue features and molecular findings can support a diagnosis or indicate the need for further testing.',
     hint:'Tumor, gene or finding',
     article:r=>`<div class="smallcap">Tumor profile</div><h2>${esc(r.name)}</h2>
       <p class="record-lead">${esc(r.finding)}</p>${fields(r,{gene:'Genes',mechanism:'Mechanism',context:'Context',assay:'Test and interpretation'})}
@@ -612,7 +612,7 @@ function variants(id){
 function pathways(id){
   const row=byId(D.pathways,id)||D.pathways[0];
   view.innerHTML=sectionNav('pathways')+heading('Molecular biology','Follow a pathway',
-    'Read each sequence alongside the model used in the study. Which steps were measured directly?')+
+    'Each pathway links observations from a particular model to a proposed mechanism.')+
     `<div class="path-select">
       <div role="group" aria-label="Pathway models">${D.pathways.map(r=>`<button data-path="${esc(r.id)}" type="button">${esc(r.name)}</button>`).join('')}</div>
       ${picker('pathways-select','Pathway model',choose(D.pathways,r=>r.name,row.id))}

@@ -105,25 +105,19 @@ async function controls(page) {
 }
 
 async function practice(page) {
-  const cases = await page.evaluate(() => D.steps.map(s => [s.caseId, s.step]));
-  for (const [id, step] of cases) {
+  const cases = await page.evaluate(() => D.steps.map(s => [s.caseId, s.step, s.explain]));
+  for (const [id, step, explanation] of cases) {
     await go(page, `cases/${id}/${step}`);
     assert.ok(await page.locator('.rail a').first().isVisible());
-    await page.locator('button[data-answer="a"]').click();
-    assert.ok(await page.locator('.feedback a').count());
+    assert.equal(await page.locator('.case-interpretation').textContent(), explanation.replaceAll('*',''));
+    assert.ok(await page.locator('article .lead [data-cite]').count());
     if (await page.locator('.experiment').count()) {
       await page.locator('.experiment summary').click();
       const text = await page.locator('.experiment p:visible').innerText();
       await page.locator('[data-contrast="1"]').check();
       assert.notEqual(await page.locator('.experiment p:visible').innerText(), text);
     }
-    if (step === 3) {
-      await page.locator('details:not(.experiment) summary').click();
-      assert.ok(await page.locator('details[open]:not(.experiment) p').first().isVisible());
-      await page.locator('[data-restart]').click();
-      await route(page, `cases/${id}/1`);
-      assert.equal(await page.locator('.feedback').innerText(), '');
-    }
+    if (step === 3) assert.ok(await page.locator('.case-conclusion p').first().isVisible());
   }
   const trials = {
     X01: ['8.9%','25.6%'], X02: ['4 specimens','5 specimens'], X03: ['1/2','2/3'],
@@ -177,18 +171,11 @@ async function walk(page, exhaustive) {
         if (!el.textContent.trim() && !el.getAttribute('aria-label') && !el.labels?.length)
           errors.push('Unnamed control '+p);
       }
-      if (full) {
-        for (const el of view.querySelectorAll('.question')) {
-          const id = el.dataset.question, question = get('questions',id)||get('steps',id);
-          for (const option of el.querySelectorAll('[data-answer]')) {
-            option.click();
-            const chosen = option.dataset.answer === question.answer;
-            const feedback = el.querySelector('.feedback').textContent;
-            if (feedback.startsWith('Correct.') !== chosen || !feedback.includes(question.explain.replaceAll('*','')))
-              errors.push('Question '+id);
-          }
-          checked++;
-        }
+      if (full && p.startsWith('chapter/')) {
+        const chapter = get('chapters', p.split('/')[1]);
+        if (!view.innerText.includes(chapter.example.replaceAll('*','')) || view.querySelector('[data-answer]'))
+          errors.push('Worked example '+p);
+        checked++;
       }
     }
     render();
@@ -196,7 +183,7 @@ async function walk(page, exhaustive) {
   }, exhaustive);
   assert.deepEqual(result.errors, []);
   console.log(`PASS ${result.count} views at ${page.viewportSize().width} px` +
-              (exhaustive ? ` and both choices across ${result.checked} rendered questions` : ''));
+              (exhaustive ? ` and ${result.checked} worked interpretations` : ''));
 }
 
 async function downloads(page) {

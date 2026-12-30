@@ -101,9 +101,8 @@
 .specimen-label h2 {margin:11px 0 17px}
 .specimen-label .smallcap {color:var(--teal)}
 .specimen-label .record-facts>div {grid-template-columns:1fr;gap:6px}
-#specimen-question {padding:clamp(18px,2.4vw,35px);background:#f1ede9}
-#specimen-question .quiz {margin-top:0}
-#specimen-question legend {font:normal clamp(24px,2.05vw,30px)/1.2 var(--serif)}
+.specimens article {padding:clamp(18px,2.4vw,35px);background:#f1ede9}
+.specimens article h2 {margin-bottom:14px;font:normal clamp(24px,2.05vw,30px)/1.2 var(--serif)}
 .exon-plate {border-block:1px solid #c8c0c0;padding:14px 0 16px}
 .map-bar {display:flex;align-items:center;justify-content:space-between;gap:10px 26px;padding-bottom:14px}
 .map-bar .control {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;width:min(62%,610px)}

@@ -32,19 +32,19 @@ function menu(expanded){
 }
 const searchItems=[
  ...D.cases.map(c=>['Investigation',c.name,'case/'+c.id,[c.tag,c.intro,c.study].join(' ')]),
- ...D.lessons.map(l=>['Lesson '+l.id,l.title,'lesson/'+l.id,[l.idea,l.detail,l.task].join(' ')]),
+ ...D.lessons.map(l=>['Topic',l.title,'lesson/'+l.id,[l.id,l.idea,l.detail,l.note].join(' ')]),
  ...D.tools.map(t=>['Method',t.name,'lesson/'+t.lesson,t.output+' '+t.tip]),
- ...D.labs.map(l=>['Exercise '+l.id,l.title,'lab/'+l.id,l.prompt+' Python R Rust PyO3 Cargo Python + Rust']),
+ ...D.labs.map(l=>['Worked example',l.title,'lab/'+l.id,l.id+' '+l.context+' '+l.result+' Python R Rust PyO3 Cargo Python + Rust']),
  ...D.genes.map(g=>['Gene',g.name,'case/velocity?gene='+g.name,'pancreas phase portrait velocity']),
  ...D.sources.map(s=>['Source '+s.id,s.title,'source-'+s.id,s.note]),
- ['Download','Guide, data, code and exercises','downloads','PDF ZIP HTML Python R Rust PyO3 Python + Rust']
+ ['Download','Guide, data, code and examples','downloads','PDF ZIP HTML Python R Rust PyO3 Python + Rust']
 ];
 const searchDialog=$('#find'),searchField=$('#search');
 function searchResults(){
  const term=searchField.value.trim().toLowerCase();
  let hits=searchItems.filter(row=>row.join(' ').toLowerCase().includes(term));
  if(term)hits.sort((a,b)=>Number(b[1].toLowerCase().includes(term))-Number(a[1].toLowerCase().includes(term)));
- $('#hits').innerHTML=hits.slice(0,36).map(([label,title,href])=>`<a href="#${href}"><small>${label}</small>${esc(title)}</a>`).join('')||'<p class="small">No match. Try a gene name, an analysis tool or a lesson number.</p>';
+ $('#hits').innerHTML=hits.slice(0,36).map(([label,title,href])=>`<a href="#${href}"><small>${label}</small>${esc(title)}</a>`).join('')||'<p class="small">No match. Search by gene name, analysis tool or topic.</p>';
 }
 function openSearch(){menu(false);searchField.value='';searchResults();searchDialog.showModal();searchField.focus();}
 function saveFile(file,blob){
@@ -80,7 +80,6 @@ document.addEventListener('click',e=>{
    case 'close':searchDialog.close();break;
    case 'menu':menu(!$('#nav').classList.contains('open'));break;
    case 'reset':if(params.size)location.hash=route;else render();break;
-   case 'reveal':setParam('answer',D.labs.find(l=>route==='lab/'+l.id).correct);break;
    case 'back':if(visited)history.back();else location.hash='sources';break;
  }
 });

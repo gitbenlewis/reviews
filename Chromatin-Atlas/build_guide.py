@@ -155,18 +155,17 @@ class Book:
 
     def contents(self):
         self.page("contents", "How to use this guide", "Reference map", outline=True)
-        self.para("Choose a section below. Each lesson links to a calculation. Select a source number to reach the corresponding reference and public record.", size=12, step=17)
         self.y += 22
         parts = [("01", "A close look at K562", "locus", "Measurements in one region")]
         for i, group in enumerate(self.d["guide"]["groups"], 2):
             first = group["id"] + "01"
             ids = [x["id"] for x in self.d["lessons"] if x["id"][0] == group["id"]]
             parts.append((f"{i:02}", group["title"], first, f"{first} – {ids[-1]}"))
-        parts.extend([("08", "Guided cases", "C01", "C01 – C12"),
+        parts.extend([("08", "Case studies", "C01", "C01 – C12"),
                       ("09", "Worked calculations", "X01", "X01 – X20"),
                       ("10", "Assay index", "methods", "Method, observable and caveat"),
                       ("11", "Mark guide", "marks", "Selected states by protein"),
-                      ("12", "Glossary", "glossary", "Terms and lesson links"),
+                      ("12", "Glossary", "glossary", "Terms and topic links"),
                       ("13", "Sources", "sources", "Numbered public references")])
         for number, title, dest, hint in parts:
             self.text(number, M, self.y, 10, BOLD, TEAL, dest)
@@ -176,10 +175,10 @@ class Book:
             self.y += 31
         self.y += 15
         self.label("Reading boundary")
-        self.para("The examples use public cell-line files and aggregate results. They are teaching comparisons, not replicate-level reanalyses. The HTML reader provides the full residue lookup, filters and coverage tables. Its ZIP downloads include the original field definitions, attributions and runnable examples.", size=10.8, color=GRAY)
+        self.para("The examples compare public cell-line files and aggregate results. Replicate-level reanalysis is outside the scope of the guide. The HTML reader provides the full residue lookup, filters and coverage tables. Its ZIP downloads include the original field definitions, attributions and runnable examples.", size=10.8, color=GRAY)
 
     def dashboards(self):
-        self.page("locus", "Read the same region five ways", "K562    /    Locus", outline=True)
+        self.page("locus", "Five signals in the β-globin region", "K562    /    Locus", outline=True)
         locus = self.d["locus"]
         self.para("GRCh38, chr11:5,230,001–5,310,000. A shared cell-line label allows a coordinate comparison. Separate experiments can differ in cell composition and handling.")
         self.y += 12
@@ -201,7 +200,7 @@ class Book:
         self.text("5,270,000", 327, self.y, 9, SANS, GRAY)
         self.text("5,310,000", 523, self.y, 9, SANS, GRAY)
         self.y += 41
-        self.label("Do the calls overlap?")
+        self.label("Overlap among call sets")
         x = self.results["X20"]
         self.para(f"ATAC and H3K27ac share {x[1]:,} of {x[0]:,} ATAC-covered bases ({x[2]:.2f}%). "
                   f"Adding H3K4me3 leaves {x[3]:,} bases. This establishes overlap of the chosen maps. "
@@ -212,7 +211,7 @@ class Book:
         self.text("Reproduce the intersection   >   X20", M, 685, 10.5, BOLD, TEAL, "X20")
         self.refs_line([k for t in locus["tracks"] for k in (t["id"], t["signal"])])
 
-        self.page("atac", "Which library would you keep?", "K562    /    ATAC-seq")
+        self.page("atac", "Quality across ATAC-seq libraries", "K562    /    ATAC-seq")
         self.para("These three biological replicate alignments share a pooled pseudoreplicated peak file. "
                   "Read each quality score with its own unit and denominator.")
         self.y += 21
@@ -246,7 +245,7 @@ class Book:
         self.para(f"The window has {x[0]} rows and {x[1]} distinct spans. The union covers {x[3]:.2f}% "
                   f"of 80 kb. The pooled file reports {x[4]:.2f}% FRiP among eligible read observations. "
                   "Mitochondrial fractions use the alignment’s mitochondrial plus non-mitochondrial reads.")
-        self.text("Try the summit case   >   C02", M, 685, 10.5, BOLD, TEAL, "C02")
+        self.text("Summits and shared intervals   >   C02", M, 685, 10.5, BOLD, TEAL, "C02")
         self.refs_line(["ENCSR868FGK", "ENCFF333TAT", *bams, "eAT", "frip"])
 
         self.page("levels", "Two levels of histone evidence", "K562    /    Histones", ORANGE)
@@ -286,7 +285,7 @@ class Book:
         self.text("Compare the totals   >   X07", 350, 686, 10.5, BOLD, ORANGE, "X07")
         self.refs_line(["chhm", "manual", "chwb", "ab", "ENCFF038DDS"])
 
-        self.page("chemistry", "Which cytosines look alike?", "K562    /    DNA methylation", PURPLE)
+        self.page("chemistry", "Cytosines with shared readouts", "K562    /    DNA methylation", PURPLE)
         self.para("Expected sequence letters on the original cytosine-bearing strand under ideal conversion. "
                   "Actual efficiency, protection and the contribution of rare oxidized bases require controls.")
         self.y += 22
@@ -329,7 +328,7 @@ class Book:
                   f"{totals[1]:,}. Count each unordered pair once. The diagonal includes events whose two ends "
                   f"fall in one bin. Loop 1 has {self.d['locus']['loopObserved'][0]} contacts at its reported "
                   "10 kb anchor width. Each 5 kb midpoint bin covers only half an anchor.")
-        self.text("Which anchors overlap?   >   C10", M, 685, 10.5, BOLD, BLUE, "C10")
+        self.text("Overlap of loop anchors   >   C10", M, 685, 10.5, BOLD, BLUE, "C10")
         self.refs_line(["ENCFF080DPJ", "ENCFF134HIZ", "ENCFF173VDJ", "cool"])
 
     def maps(self, m):
@@ -367,6 +366,12 @@ class Book:
             self.c.rect(left+(col+.5)*164/n-3, H-self.y-9-(row+.5)*164/n-3, 6, 6)
         self.y += 199
 
+    def result_line(self, lab):
+        return "   ·   ".join(
+            field["label"] + " " + format(value, f',.{field["decimals"]}f') + field["unit"]
+            for field, value in zip(lab["fields"], self.results[lab["id"]], strict=True)
+        )
+
     def lessons(self):
         groups = {g["id"]: g["name"] for g in self.d["guide"]["groups"]}
         labs = {l["id"]: l for l in self.d["exercises"]}
@@ -377,55 +382,48 @@ class Book:
             if key.endswith("01"):
                 self.c.addOutlineEntry(label, key)
             self.c.addOutlineEntry(f"{key}   {row['title']}", key, level=1)
-            self.para(row["question"], 14.5, step=19, font=ITALIC, color=self.color)
+            self.para(row["lead"], 14.5, step=19, font=ITALIC, color=self.color)
             self.y += 16
-            for field, title in [("read", "Observation"), ("decide", "Analysis decision"), ("risk", "Interpretation risk")]:
+            for field, title in [("read", "Measurement"), ("decide", "Analysis"), ("risk", "Limits")]:
                 self.label(title)
                 self.para(row[field], size=11.3, step=16)
                 self.y += 13
+            lab = labs[row["lab"]]
             self.y += 4
             self.box(M, self.y-13, WIDTH, 1, LINE)
-            self.label("Two checks")
-            for prompt, answer in row["checks"]:
-                self.para(prompt, 10.8, font=BOLD, color=NAVY, step=15)
-                self.para(answer, 10.8, step=15)
-                self.y += 8
-            if self.y > 650:
-                raise ValueError(f"Lesson too long on {key}: {self.y}")
-            lab = labs[row["lab"]]
+            self.label("Related calculation")
+            self.para(lab["lead"], 11.3, step=16)
+            self.y += 6
+            self.para(self.result_line(lab), 10.6, step=15, font=BOLD, color=TEAL)
+            if self.y > 636:
+                raise ValueError(f"Topic too long on {key}: {self.y}")
             self.box(M, 646, WIDTH, 47, PALE, 5)
-            self.text("CALCULATION    /    "+lab["id"], M+13, 665, 8.5, BOLD, TEAL, lab["id"])
+            self.text("METHOD AND RESULTS    /    "+lab["id"], M+13, 665, 8.5, BOLD, TEAL, lab["id"])
             self.text(lab["title"]+"   >", M+13, 682, 11, BOLD, NAVY, lab["id"])
             self.refs_line(row["sources"])
 
     def cases(self):
         for i, case in enumerate(self.d["cases"]):
-            self.page(case["id"], case["title"], "Guided case    /    "+case["id"], ORANGE)
+            self.page(case["id"], case["title"], "Case study    /    "+case["id"], ORANGE)
             if i == 0:
-                self.c.addOutlineEntry("Guided cases", case["id"])
+                self.c.addOutlineEntry("Case studies", case["id"])
             self.c.addOutlineEntry(case["title"], case["id"], level=1)
             self.para(case["opening"], 12, step=17)
             self.y += 21
-            for step, info in enumerate(case["steps"], 1):
-                self.para(f'{step}    {info["question"]}', 12.5, step=18, font=BOLD, color=NAVY)
-                self.y += 4
-                for letter, text in zip("ABC", info["choices"], strict=True):
-                    self.text(letter, M, self.y, 10, BOLD, self.color)
-                    self.para(text, x=M+24, width=WIDTH-24, size=10.6, step=15.5)
-                    self.y += 3
-                self.y += 13
-            self.box(M, self.y-8, WIDTH, 1, LINE)
-            self.y += 15
-            self.label("Reasoning")
-            for j, info in enumerate(case["steps"], 1):
-                self.text(f"{j}{'ABC'[info['correct']]}", M, self.y, 10.6, BOLD, self.color)
-                self.para(info["why"], x=M+30, width=WIDTH-30, size=10.7, step=15.2)
-                self.y += 9
+            for note in case["observations"]:
+                self.para(note["heading"], 14, step=19, font=BOLD, color=NAVY)
+                self.y += 6
+                self.para(note["text"], 12, step=17)
+                self.y += 21
+            self.label("Worked calculations")
+            for lab in self.d["exercises"]:
+                if lab["id"] in case["labs"]:
+                    self.text(lab["title"]+"   >", M, self.y, 11.5, BOLD, self.color, lab["id"])
+                    self.y += 20
+                    self.para(self.result_line(lab), 10.6, step=15.2)
+                    self.y += 8
             if self.y > 670:
                 raise ValueError(f"Case too long on {self.key}: {self.y}")
-            x = self.text("Reproduce   ", M, 686, 10, BOLD, GRAY)
-            for k in case["labs"]:
-                x = self.text(k, x+9, 686, 10.5, BOLD, self.color, k)
             self.refs_line(case["sources"])
 
     def exercises(self):
@@ -435,7 +433,7 @@ class Book:
             if j == 0:
                 self.c.addOutlineEntry("Worked calculations", key)
             self.c.addOutlineEntry(f"{key}   {lab['title']}", key, level=1)
-            self.para(lab["question"], 14, step=19, font=ITALIC, color=BLUE)
+            self.para(lab["lead"], 14, step=19, font=ITALIC, color=BLUE)
             self.y += 14
             self.label("Method")
             self.para(lab["method"])
@@ -510,7 +508,7 @@ class Book:
             if not part or self.y+height > 746:
                 part += 1
                 self.page("sources" if part == 1 else "sources-"+str(part), "Sources and records",
-                          "Select a title for its public record", TEAL, outline=part == 1)
+                          f"References   /   {part:02}", TEAL, outline=part == 1)
             self.c.bookmarkHorizontalAbsolute(key, H-self.y+15)
             self.para(title, 10.7, font=BOLD, color=TEAL, step=14, url=s["url"])
             self.para(meta, 9.5, step=13, color=NAVY)

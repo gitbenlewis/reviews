@@ -42,7 +42,7 @@
       "input": "observations.csv · synthetic",
       "task": "Columns a and b are DNA and RNA calls. Column c labels the reported event if any. Count positive RNA results only among valid DNA negatives with readable RNA.",
       "answer": "F1 adds a finding, F4 stays negative. F2 had no DNA coverage, F3 failed RNA testing, F5 was DNA positive and F6 had no RNA test.",
-      "caveat": "A conditional yield in this exercise cannot measure clinical sensitivity.",
+      "caveat": "A conditional yield in this example cannot measure clinical sensitivity.",
       "sources": "rna cyt"
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "id": "7",
-      "title": "Choose the unit of analysis",
+      "title": "Unit of analysis",
       "input": "observations.csv · synthetic",
       "task": "Divide the number of cells of interest a by the captured cells b for each donor. Compare the mean donor fraction with the pooled fraction.",
       "answer": "The pool gives 29/115. Each donor weighted equally gives (0.8 + 0.2 + 0.2)/3 = 0.4. The high-yield donor dominates the pool.",

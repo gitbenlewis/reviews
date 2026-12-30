@@ -6,7 +6,7 @@ Reviewed on 29 December 2026 UTC. This report covers the public-data snapshot an
 
 | Area | Result |
 | --- | --- |
-| Learning material | 40 lessons with 80 explained questions, 32 linked profiles, 12 investigations, 12 boundary discussions and 46 glossary entries |
+| Review | 40 topics, 32 linked profiles, 12 investigations, 12 boundary discussions and 46 glossary entries |
 | Directory | 131 displayed terms across 15 NIH groups. 110 have a short note. The other 21 link directly to a detailed profile. Some notes also link to profiles. |
 | Sources | 171 distinct source URLs and five linked correction notices. The retraction notice is historical only. |
 | Deliverables | A self-contained reader, 204-page illustrated PDF, 21 CSV files in the evidence archive, eight pairs of Python and R examples with expected output and nine input tables |
@@ -14,7 +14,7 @@ Reviewed on 29 December 2026 UTC. This report covers the public-data snapshot an
 
 ## Scientific checks
 
-1. Checked profile, lesson, glossary, exercise and evidence links, index coverage, arm denominators, uncertainty intervals, overlapping groups, retraction status and missing values. Each full profile has a contrasting profile and a route back to a lesson.
+1. Checked profile, topic, glossary, analysis and evidence links, index coverage, arm denominators, uncertainty intervals, overlapping groups, retraction status and missing values. Each full profile has a contrasting profile and a link to a related topic.
 2. The [ANA study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3330150/) reported a 13.8% weighted prevalence. Dividing 670 positive samples by 4,754 tested gives 14.1%. The exercise reproduces the crude percentage and retains the published survey estimate.
 3. [TULIP-1](https://clinicaltrials.gov/study/NCT02446912?tab=results) and [TULIP-2](https://clinicaltrials.gov/study/NCT02446899?tab=results) had different primary outcomes. In the latter, 57/182 gives 31.3% for placebo. The [label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6203302-2128-41a7-b0b4-0e6c0704d4dc) reports 31.5% after adjustment. The crude difference is 16.5 percentage points and the reported difference is 16.3. The calculation cannot reconstruct the adjustment from group totals.
 4. The [TN-10 registry](https://clinicaltrials.gov/study/NCT01030861?tab=results) labels 43 and 72 as events per 100 participant-years. Those values also equal the rounded percentages for 19/44 and 23/32. The [primary report](https://pubmed.ncbi.nlm.nih.gov/31180194/) gives annualized rates of 14.9% and 35.9%. The unit conflict is unresolved. No calculation treats the registry values as validated person-time rates. [PROTECT](https://clinicaltrials.gov/study/NCT03875729?tab=results) uses a separate population and transformed C-peptide outcome.
@@ -30,8 +30,8 @@ Reviewed on 29 December 2026 UTC. This report covers the public-data snapshot an
 | `node build_guide.cjs --check` | Recreated the PDF from the same data and diagrams and matched its bytes in the stated environment. Every sheet passed the layout check. |
 | `python3 -B -m unittest discover -s tests -v` | Eight tests passed. Extracted the example archive in a temporary directory. All 16 scripts matched the eight expected files, totaling 39 lines per language. |
 | `python3 -B tests/check_sources.py` | Compared selected protocol, primary outcome and safety fields with six public ClinicalTrials.gov v2 records. Reproduced the GEO aggregate from the checked workbook. |
-| `node tests/smoke.cjs` | Followed 592 generated routes at 320, 390, 768 and 1,280 CSS pixels. Checked keyboard answers, citations, focus return, search, Back, navigation, mobile menu taps and a wide table. Both embedded ZIP downloads matched the files on disk. A local PDF link opened the neighboring file. The HTTP download matched its bytes. |
-| PDF inspection | Checked text and consecutive folios on every page, 1,355 internal link annotations, the source and correction URLs, and representative targets. Visually inspected the cover, contents, lesson, profile, antibody, trial, directory and reference layouts. |
+| `node tests/smoke.cjs` | Followed 583 generated routes at 320, 390, 768 and 1,280 CSS pixels. Checked keyboard navigation, interpretations, citations, focus return, search, Back, navigation, mobile menu taps and a wide table. Both embedded ZIP downloads matched the files on disk. A local PDF link opened the neighboring file. The HTTP download matched its bytes. |
+| PDF inspection | Checked text and consecutive folios on every page, 1,364 internal link annotations, the source and correction URLs, and representative targets. Visually inspected the cover, contents, review topic, profile, antibody, trial, directory and reference layouts. |
 | Root checks | Verified draft exclusion, then the generated catalog, standalone files, links and interactions on the release copy with `python3 -B scripts/build_catalog.py --check`, `python3 -B tests/catalog.py`, `python3 -B scripts/build_atlases.py --check` and `node tests/site.cjs`. |
 
 ## Standalone Rust and Python + Rust

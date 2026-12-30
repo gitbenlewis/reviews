@@ -98,10 +98,10 @@ async function checkActions(page, model) {
   await visit(page, 'lesson/P06/family');
   await page.locator('#jump').selectOption('lesson/P24/family');
   await page.waitForURL(/#lesson\/P24\/family$/);
-  await page.getByRole('heading',{name:'What does a regulatory milestone mean?'}).waitFor();
+  await page.getByRole('heading',{name:'Regulatory decisions and their limits'}).waitFor();
   await page.locator('.stepper a.btn').press('Enter');
   await page.waitForURL(/#lesson\/P25\/family$/);
-  await page.getByRole('heading',{name:'What would participation involve?'}).waitFor();
+  await page.getByRole('heading',{name:'Participation and care partner support'}).waitFor();
   await page.keyboard.press('/');
   await page.locator('#query').fill('NCT06944522');
   await page.locator('#results a[href="#trials/expdite2"]').click();
@@ -149,17 +149,14 @@ async function checkActions(page, model) {
   }
 }
 
-async function checkQuestionsAndLinks(page, model) {
+async function checkAnalysesAndLinks(page, model) {
   for (const e of model.exercises) {
     await visit(page,'lab/'+e.id);
-    for (const [i] of e.choices.entries()) {
-      await page.locator('[data-answer="'+i+'"]').press('Enter');
-      const result = await page.locator('#feedback').innerText();
-      assert.equal(result.startsWith('Correct.'),i===e.correct,e.id+' choice '+i);
-      assert.equal(await page.locator('#solution').evaluate(el=>el.open),i===e.correct);
-      await page.locator('[data-reset]').click();
-      assert.equal(await page.locator('#feedback').innerText(),'');
-    }
+    assert.equal(await page.locator('.analysis h2').innerText(),e.result);
+    const analysis=await page.locator('.analysis').innerText();
+    assert.ok(analysis.includes(e.reason) && analysis.includes(e.limit),e.id);
+    assert.equal(await page.locator('example-code').getAttribute('exercise'),e.id);
+    assert.equal(await page.locator('[data-answer], [data-reset]').count(),0);
   }
   await visit(page,'sources');
   for (const s of model.sources) {
@@ -222,7 +219,7 @@ async function run() {
       }
       await checkRoutes(page,routes);
       await checkActions(page,model);
-      if(w===390 || w===1360) await checkQuestionsAndLinks(page,model);
+      if(w===390 || w===1360) await checkAnalysesAndLinks(page,model);
       await page.goto(url+'#source-2');
       await page.reload();
       await page.locator('#reference[open]').waitFor();

@@ -2,34 +2,12 @@
   {
     "id": "C01",
     "slug": "coordinates",
-    "title": "The shifted overlay",
+    "title": "Chromosome 11 across two assemblies",
     "opening": "The K562 ATAC peaks and a reduced representation bisulfite file both say chromosome 11. One uses GRCh38 and one uses hg19.",
     "sources": [
       "ENCFF333TAT",
       "ENCFF001TOL",
       "uc"
-    ],
-    "steps": [
-      {
-        "question": "What should happen when you try to overlay them?",
-        "choices": [
-          "Add one to every hg19 coordinate",
-          "Keep the older assembly separate",
-          "Display both unchanged because they share a cell line"
-        ],
-        "correct": 1,
-        "why": "Changing the coordinate convention changes labels within one reference. A genome build changes the reference itself."
-      },
-      {
-        "question": "After a validated remapping, what else matters?",
-        "choices": [
-          "Check that target CpGs and the sampled regions are comparable",
-          "Fill all missing CpGs with zero",
-          "Expect the same sample coverage from both assays"
-        ],
-        "correct": 0,
-        "why": "Restriction fragments select a subset of sites. Confirm CpG sequence and eligible coverage after remapping, even for uniquely mapped positions."
-      }
     ],
     "lessons": [
       "F01",
@@ -43,6 +21,16 @@
     ],
     "labs": [
       "X01"
+    ],
+    "observations": [
+      {
+        "heading": "Coordinates within a reference",
+        "text": "The older assembly stays separate. Changing the coordinate convention relabels positions within one reference. A genome build changes the reference itself."
+      },
+      {
+        "heading": "CpG identity after remapping",
+        "text": "Restriction fragments select a subset of sites. Even uniquely mapped positions need a comparison of the CpG sequence and eligible coverage between the two datasets."
+      }
     ]
   },
   {
@@ -54,28 +42,6 @@
       "ENCFF333TAT",
       "uc"
     ],
-    "steps": [
-      {
-        "question": "Which representation preserves local maxima?",
-        "choices": [
-          "Average all three offsets",
-          "Keep one coordinate pair",
-          "Keep the original summit offsets"
-        ],
-        "correct": 2,
-        "why": "Each original call supplies a separate local coordinate. A mean can create a position that no caller reported."
-      },
-      {
-        "question": "Now the question is base coverage. What changes?",
-        "choices": [
-          "Sum the lengths of all rows",
-          "Clip the spans and take their union",
-          "Count only the three summit bases"
-        ],
-        "correct": 1,
-        "why": "The full set has 36 calls and 22 distinct spans. Partially overlapping spans still share bases, so removing exact duplicates is insufficient."
-      }
-    ],
     "lessons": [
       "A05",
       "A06",
@@ -86,38 +52,26 @@
     "labs": [
       "X02",
       "X03"
+    ],
+    "observations": [
+      {
+        "heading": "Summit positions",
+        "text": "The original offsets recover three distinct local coordinates. Averaging the offsets can create a position that no caller reported."
+      },
+      {
+        "heading": "Covered bases",
+        "text": "The full set contains 36 calls and 22 distinct spans. Partially overlapping spans still share bases. Clipping the spans to the window and taking their union counts each base once."
+      }
     ]
   },
   {
     "id": "C03",
     "slug": "cells",
-    "title": "More cells, more discoveries?",
+    "title": "Cell counts and independent samples",
     "opening": "A peripheral blood benchmark reports different expected numbers of unique fragments in two assays. Another study randomly separated equivalent bone marrow replicates and still found many apparent changes.",
     "sources": [
       "scat",
       "scda"
-    ],
-    "steps": [
-      {
-        "question": "What do similar in-peak fractions establish?",
-        "choices": [
-          "A similar ratio of expected counts in that comparison",
-          "Equal numbers of fragments per cell",
-          "Equivalent sensitivity to every rare cell state"
-        ],
-        "correct": 0,
-        "why": "The 10x v2 and multiome estimates have different denominators. Their ratios of expectations do not determine per-cell recovery distributions."
-      },
-      {
-        "question": "How should you test a cell-type contrast across donors?",
-        "choices": [
-          "Treat each cell as an independent donor",
-          "Pool all samples in each group before testing",
-          "Aggregate by sample within cell type and model the sample design"
-        ],
-        "correct": 2,
-        "why": "Preserve sample-level variation. The null comparisons illustrate how ignoring shared biology can inflate apparent discoveries even at a stated false discovery rate."
-      }
     ],
     "lessons": [
       "A09",
@@ -133,39 +87,27 @@
     "labs": [
       "X04",
       "X05"
+    ],
+    "observations": [
+      {
+        "heading": "Fragment recovery",
+        "text": "The 10x v2 and multiome estimates give similar ratios of expected counts using different denominators. These ratios leave the distribution of per-cell recovery unresolved."
+      },
+      {
+        "heading": "Apparent discoveries under the null",
+        "text": "Aggregating counts by sample within cell type preserves sample-level variation for the model. The null comparisons illustrate how treating cells from one sample as independent can inflate discoveries even at a stated false discovery rate."
+      }
     ]
   },
   {
     "id": "C04",
     "slug": "marks",
-    "title": "Two lysine numbers",
+    "title": "Two numbers for H3 lysine 4",
     "opening": "A peptide label says H3K4me3. The H3.1 sequence in the human histone workbook has a lysine at amino acid number 5.",
     "sources": [
       "chwb",
       "chhm",
       "manual"
-    ],
-    "steps": [
-      {
-        "question": "How can the labels agree?",
-        "choices": [
-          "Every lysine in H3 has four methyl groups",
-          "The sequence row includes initiator methionine",
-          "The fourth genomic base is modified"
-        ],
-        "correct": 1,
-        "why": "The workbook separates its site location and sequence rows. Confirm the P68431 residue and the me3 row before comparing with another source."
-      },
-      {
-        "question": "Does a colored workbook cell establish a genomic peak?",
-        "choices": [
-          "No, obtain a compatible localization assay",
-          "Yes, if the entry has low-throughput support",
-          "Yes, if it appears in several databases"
-        ],
-        "correct": 0,
-        "why": "The evidence level concerns a chemical annotation. A genomic map requires a sample, reference, target-specific measurement and processing record."
-      }
     ],
     "lessons": [
       "H01",
@@ -180,12 +122,22 @@
     "labs": [
       "X06",
       "X07"
+    ],
+    "observations": [
+      {
+        "heading": "Sequence numbering",
+        "text": "The sequence row includes the initiating methionine. In the workbook, the P68431 sequence, site location and me3 row together identify the conventionally numbered lysine."
+      },
+      {
+        "heading": "Genomic localization",
+        "text": "The evidence level describes a chemical annotation. A map of H3K4me3 across the genome requires a sample, reference, target-specific localization assay and processing record."
+      }
     ]
   },
   {
     "id": "C05",
     "slug": "occupancy",
-    "title": "A higher peak fraction",
+    "title": "Peak fractions for H3K27ac and H3K4me3",
     "opening": "The H3K27ac and H3K4me3 peak files have FRiPs of about 44% and 35%. The CTCF analysis instead offers two IDR summaries.",
     "sources": [
       "ENCFF038DDS",
@@ -193,28 +145,6 @@
       "ENCFF843VHC",
       "frip",
       "co"
-    ],
-    "steps": [
-      {
-        "question": "What can you compare directly?",
-        "choices": [
-          "The absolute number of modified histones using FRiP",
-          "The affinity of all three antibodies using IDR",
-          "Each fraction with its own read denominator"
-        ],
-        "correct": 2,
-        "why": "FRiP summarizes signal within a particular call set. IDR addresses reproducibility of ranked discoveries. Neither calibrates absolute protein abundance across antibodies."
-      },
-      {
-        "question": "A collaborator also sees H3K4me3 and H3K27me3 overlap elsewhere. What would probe bivalency?",
-        "choices": [
-          "Intersect the same two files again with narrower bins",
-          "Use a controlled linked assay at the intended fragment resolution",
-          "Compare the total number of peaks"
-        ],
-        "correct": 1,
-        "why": "Bulk coincidence can reflect cells, alleles or adjacent nucleosomes. A linked assay addresses a different unit of evidence."
-      }
     ],
     "lessons": [
       "H09",
@@ -227,40 +157,28 @@
     "labs": [
       "X08",
       "X09"
+    ],
+    "observations": [
+      {
+        "heading": "Enrichment and reproducibility",
+        "text": "Each FRiP has its own read denominator and call set. IDR measures reproducibility of ranked discoveries. Neither measure calibrates absolute protein abundance across antibodies."
+      },
+      {
+        "heading": "Evidence for co-occurrence",
+        "text": "Bulk overlap can combine cells, alleles or adjacent nucleosomes. A controlled linked assay can test whether both marks occur on the same fragment at a specified resolution."
+      }
     ]
   },
   {
     "id": "C06",
     "slug": "states",
-    "title": "The empty track",
+    "title": "Continuous signal without a called peak",
     "opening": "The selected H3K27me3 peak file contributes no intervals, while the continuous signal file contains values within the same 80 kb.",
     "sources": [
       "ENCFF031FSF",
       "ENCFF928NWQ",
       "state",
       "road"
-    ],
-    "steps": [
-      {
-        "question": "Which statement is defensible?",
-        "choices": [
-          "There are no overlapping calls in this call set",
-          "The sample lacks H3K27me3 everywhere",
-          "The antibody necessarily failed"
-        ],
-        "correct": 0,
-        "why": "A recorded interval count of zero is distinct from missing signal. Look at input, background and domain-calling choices."
-      },
-      {
-        "question": "Can the three local marks reproduce a published chromatin state?",
-        "choices": [
-          "Yes, label every accessible site active",
-          "Yes, label every uncalled region repressed",
-          "Only with the appropriate trained model and required inputs"
-        ],
-        "correct": 2,
-        "why": "A state is inferred from a defined set of observations, transitions and emissions. Model and tissue identity affect the result."
-      }
     ],
     "lessons": [
       "H14",
@@ -270,39 +188,27 @@
     ],
     "labs": [
       "X10"
+    ],
+    "observations": [
+      {
+        "heading": "Interval coverage",
+        "text": "The selected call set has zero overlapping intervals. Interpreting the continuous signal also depends on the input control, local background and domain-calling criteria."
+      },
+      {
+        "heading": "Chromatin state assignment",
+        "text": "A trained state model uses a defined set of observations, transitions and emissions. Its required inputs, version and tissue context determine whether a state can be assigned here."
+      }
     ]
   },
   {
     "id": "C07",
     "slug": "cpg",
-    "title": "The disappearing CpGs",
+    "title": "CpGs lost during coverage filtering",
     "opening": "Two K562 WGBS files overlap at 1,093 strand-specific reference-CpG keys. The files have different coverage and called contexts.",
     "sources": [
       "ENCFF750NZN",
       "ENCFF610YDF",
       "ENCSR765JPC"
-    ],
-    "steps": [
-      {
-        "question": "What should you match first?",
-        "choices": [
-          "Only the percentage field",
-          "Reference, chromosome, position and strand",
-          "Any two nearby cytosines"
-        ],
-        "correct": 1,
-        "why": "Keep strand-specific keys until the dyad and context policies are explicit. Nearby positions can have different sequence and coverage."
-      },
-      {
-        "question": "At least 10 reads in each file leaves 134 shared keys. How should you report the new mean?",
-        "choices": [
-          "Describe this smaller eligible population and its coverage",
-          "Report an estimate for every CpG in the original window",
-          "Replace the excluded positions with measured zeroes"
-        ],
-        "correct": 0,
-        "why": "Coverage selection changes support and potentially composition. Report counts before and after filtering and compare sensitivity to a less restrictive rule."
-      }
     ],
     "lessons": [
       "M01",
@@ -314,41 +220,29 @@
     "labs": [
       "X11",
       "X12"
+    ],
+    "observations": [
+      {
+        "heading": "Strand-specific matching",
+        "text": "The join uses reference, chromosome, position and strand. Combining complementary strands requires explicit rules for CpG dyads and sequence context. Even neighboring sites can have different coverage."
+      },
+      {
+        "heading": "The eligible population",
+        "text": "The stricter filter reduces the number of sites and may change their composition. Comparing counts and coverage before and after filtering shows how sensitive the result is to that choice."
+      }
     ]
   },
   {
     "id": "C08",
     "slug": "chemistry",
-    "title": "When a C has two meanings",
-    "opening": "Two methods agree on most tested CpGs in matched blood samples. You need to know whether a protected CpG contains 5mC or 5hmC.",
+    "title": "Two meanings of a protected cytosine",
+    "opening": "Two methods agree on most tested CpGs in matched blood samples. Their agreement still leaves two distinct questions about chemical identity and allelic origin.",
     "sources": [
       "methyl",
       "err1",
       "ox",
       "phase",
       "joint"
-    ],
-    "steps": [
-      {
-        "question": "Which design addresses the distinction?",
-        "choices": [
-          "Increase ordinary WGBS read depth alone",
-          "Round the published percentages to whole counts",
-          "Compare matched conventional and oxidative bisulfite channels with controls"
-        ],
-        "correct": 2,
-        "why": "Shared protection can persist at any depth. A selective assay supplies the missing contrast. Check calibration of the relevant channels."
-      },
-      {
-        "question": "What if you also need haplotype assignment?",
-        "choices": [
-          "Use the larger of the two regional means",
-          "Require reads or phased evidence linking calls to alleles",
-          "Treat the two DNA strands as the two alleles"
-        ],
-        "correct": 1,
-        "why": "Phasing needs informative variation and linkage. A modification caller must also resolve the relevant states. Method agreement alone guarantees neither property."
-      }
     ],
     "lessons": [
       "M05",
@@ -363,39 +257,27 @@
     "labs": [
       "X13",
       "X14"
+    ],
+    "observations": [
+      {
+        "heading": "Chemical selectivity",
+        "text": "A protected CpG can contain 5mC or 5hmC. Sequencing more deeply preserves that ambiguity. Matched conventional and oxidative bisulfite channels supply a selective contrast when calibrated with appropriate controls."
+      },
+      {
+        "heading": "Allelic assignment",
+        "text": "An allele-specific claim also needs informative variation and reads or phased evidence linking the call to that allele. The caller must resolve the relevant modification states."
+      }
     ]
   },
   {
     "id": "C09",
     "slug": "contacts",
-    "title": "Two valid Hi-C yields",
+    "title": "Two yields from the same Hi-C library",
     "opening": "One report says that 64.13% of pairs became contacts. A second reports 78.08% from the same Hi-C experiment.",
     "sources": [
       "ENCFF080DPJ",
       "hic",
       "pairs"
-    ],
-    "steps": [
-      {
-        "question": "Where should you look first?",
-        "choices": [
-          "Check sequenced versus unique pair denominators",
-          "Choose the larger number as more accurate",
-          "Average the two percentages"
-        ],
-        "correct": 0,
-        "why": "The numerator is identical. Each denominator answers a question about a different processing stage."
-      },
-      {
-        "question": "The 10 kb image is denser than the 5 kb image. How can you verify the underlying counts?",
-        "choices": [
-          "Sum every cell in both symmetric displays",
-          "Compare the largest displayed color",
-          "Coarsen the upper triangle once and compare every cell"
-        ],
-        "correct": 2,
-        "why": "Mirroring repeats off-diagonal counts. Fine pairs within a coarse bin move to its diagonal. The matched local raw totals both equal 114,425."
-      }
     ],
     "lessons": [
       "D01",
@@ -408,12 +290,22 @@
     "labs": [
       "X15",
       "X16"
+    ],
+    "observations": [
+      {
+        "heading": "Recovery at successive stages",
+        "text": "Both percentages count the same contacts. The smaller yield uses all sequenced pairs as its denominator. The larger one describes the fraction retained among unique pairs."
+      },
+      {
+        "heading": "Comparing matrix resolutions",
+        "text": "Summing each upper-triangle pair once avoids double counting. Pairs within a coarse bin move to its diagonal. The matched local raw totals both equal 114,425, and a cell-by-cell comparison tests the spatial correspondence."
+      }
     ]
   },
   {
     "id": "C10",
     "slug": "anchors",
-    "title": "Three loops leave the window",
+    "title": "Three loops with distant partners",
     "opening": "The loop file contains three pairs with an end in the 80 kb window. Its neighboring domain track also contains three overlapping records.",
     "sources": [
       "ENCFF134HIZ",
@@ -423,28 +315,6 @@
       "ENCFF616PUW",
       "cap",
       "err2"
-    ],
-    "steps": [
-      {
-        "question": "Which comparison tests whether both loop ends are visible?",
-        "choices": [
-          "Compare loop count to domain count",
-          "Apply the overlap condition to each end and require both",
-          "Use a single span from the left start to the right end"
-        ],
-        "correct": 1,
-        "why": "The three pairs each have a partner outside. A domain is an interval and cannot stand in for a second anchor."
-      },
-      {
-        "question": "How should you follow up a particular promoter?",
-        "choices": [
-          "Check parent matrix, anchor coordinates and the proposed bait design",
-          "Mix the newer loop list with the older matrix without checking",
-          "Assume a promoter capture file covers every distal pair equally"
-        ],
-        "correct": 0,
-        "why": "The displayed loops and domains share ENCFF080DPJ as parent. A different analysis may change calls. Capture adds its own selection and background."
-      }
     ],
     "lessons": [
       "D07",
@@ -456,39 +326,27 @@
     ],
     "labs": [
       "X17"
+    ],
+    "observations": [
+      {
+        "heading": "Either anchor versus both anchors",
+        "text": "Each of the three loops has a partner outside the window, so none meet the two-anchor criterion. A domain is an interval and cannot stand in for a second anchor."
+      },
+      {
+        "heading": "Matrix provenance and capture",
+        "text": "The displayed loops and domains share parent matrix ENCFF080DPJ. A different analysis can change the calls. A capture experiment also depends on which anchor coordinates the baits target and the resulting background."
+      }
     ]
   },
   {
     "id": "C11",
     "slug": "multiway",
-    "title": "The crowded anchor",
+    "title": "Connectivity in a pooled contact graph",
     "opening": "A multiway study preserves several fragments on a read. A separate 4D Nucleome analysis reports about four loop-end incidences per distinct anchor in union graphs.",
     "sources": [
       "multi",
       "pore",
       "nuc"
-    ],
-    "steps": [
-      {
-        "question": "How should a five-locus event be represented before projection?",
-        "choices": [
-          "Store ten independent observations",
-          "Store only the two most distant loci",
-          "Keep one event ID, all fragments and order where available"
-        ],
-        "correct": 2,
-        "why": "Ten possible pairs come from one event. Removing the ID erases dependence and makes recovery of multiway evidence impossible."
-      },
-      {
-        "question": "Does the union graph show four partners present together?",
-        "choices": [
-          "Yes, if all loop calls pass their cutoffs",
-          "No, its edges pool observations across assays and cells",
-          "Yes, if the average rounds to four"
-        ],
-        "correct": 1,
-        "why": "The statistic describes endpoint incidences per distinct anchor. It carries no direct information on coexistence in one cell or molecule."
-      }
     ],
     "lessons": [
       "D13",
@@ -500,12 +358,22 @@
     "labs": [
       "X18",
       "X19"
+    ],
+    "observations": [
+      {
+        "heading": "Five fragments from one event",
+        "text": "All ten possible pairs share one event ID. Retaining that identifier, the fragments and their order where available preserves their dependence and the original multiway evidence."
+      },
+      {
+        "heading": "Connectivity across measurements",
+        "text": "The graph statistic counts endpoint incidences per distinct anchor across assays and cells. Coexistence of all those contacts in one nucleus or molecule remains unresolved."
+      }
     ]
   },
   {
     "id": "C12",
     "slug": "regulation",
-    "title": "Make a regulatory claim",
+    "title": "Regulatory evidence at the globin locus",
     "opening": "ATAC and H3K27ac calls share 7,373 bases near the globin genes. Adding H3K4me3 leaves 5,931. A CTCF profile and Hi-C data are also available.",
     "sources": [
       "ENCFF333TAT",
@@ -515,28 +383,6 @@
       "ENCFF080DPJ",
       "k562",
       "abc"
-    ],
-    "steps": [
-      {
-        "question": "Which claim follows from this intersection?",
-        "choices": [
-          "These selected maps overlap in the same GRCh38 region",
-          "They prove all marks occur in one nucleus",
-          "The closest gene must be the enhancer target"
-        ],
-        "correct": 0,
-        "why": "The measurements come from different experiments. Cell subpopulations, promoter activity and copy number remain plausible explanations for parts of the pattern."
-      },
-      {
-        "question": "Which result would best distinguish a functional target?",
-        "choices": [
-          "More sequencing of the same peak list",
-          "A second nearest-gene annotation",
-          "A replicated target RNA response after a controlled element perturbation"
-        ],
-        "correct": 2,
-        "why": "Use matched controls and examine alternative target genes. A response supports function under those conditions. Generalization across cell states requires further evidence."
-      }
     ],
     "lessons": [
       "I01",
@@ -554,6 +400,16 @@
     ],
     "labs": [
       "X20"
+    ],
+    "observations": [
+      {
+        "heading": "Shared genomic coordinates",
+        "text": "The selected K562 maps overlap in the same GRCh38 region but come from different experiments. Cell subpopulations, promoter activity and copy number could each account for part of the pattern."
+      },
+      {
+        "heading": "Evidence for a target gene",
+        "text": "A replicated RNA response after a controlled perturbation of the element would support function in that context. Matched controls and measurements of alternative target genes help assess specificity. Other cell states require further evidence."
+      }
     ]
   }
 ]

@@ -8,10 +8,10 @@ function ring(n,d,label) {
 }
 function overviewCount(state='all',route='home'){
   const only=state==='malignant', n=count('mec'),d=count(only?'malignant':'all');
-  return `<section class="primer" id="counts"><div><div class="tag line">The first question</div>
-   <h2>Why do 508 cases give<br> two different percentages?</h2>
+  return `<section class="primer" id="counts"><div><div class="tag line">Tumor frequency</div>
+   <h2>One series, two reference populations</h2>
    <p>In an international series, 508 tumors were mucoepidermoid carcinomas. Change the group you count them in. ${cite('series')}</p>
-   ${route!=='chapter/G03'?anchor('chapter/G03','Read the case'):anchor('labs/X01','Run the exercise')}</div>
+   ${route!=='chapter/G03'?anchor('chapter/G03','Read the case'):anchor('labs/X01','Data and analysis')}</div>
    <div class="chooser"><div class="switch" aria-label="Choose a denominator" role="group">
     ${chip(route+'/all','All tumors',!only)}${chip(route+'/malignant','Malignant only',only)}
    </div><div class="ratioRow" role="status">${ring(n,d,only?'malignant tumors':'salivary gland tumors')}</div>
@@ -36,17 +36,17 @@ function twoReports(id){
   const emc=id!=='sdc';
   return `<section class="panel split"><div><div class="tag">Fictional reports · Both HRAS <span class="allele">p.Q61R</span></div>
    <div class="switch">${chip('hras/emc','Report A',emc)}${chip('hras/sdc','Report B',!emc)}</div>
-   ${ducts(emc?'emc':'sdc')}<p class="small">Original schematic · ${emc?'Two layers around a central lumen':'A crowded duct with large granular cells'} ${cite(emc?'emc':'sdc who')}</p></div>
+   ${ducts(emc?'emc':'sdc')}<p class="small">${emc?'Two layers around a central lumen':'A crowded duct with large granular cells'} ${cite(emc?'emc':'sdc who')}</p></div>
    <div><h2>${emc?'Two cell layers':'Apocrine features'}</h2>
     <p>${emc?'A small inner duct is surrounded by clear myoepithelial cells. The outer cells stain for p63.':'Large cells have abundant pink cytoplasm and prominent nucleoli. Androgen receptor staining is strong.'}</p>
-    <p>What would the variant alone leave unresolved?</p>
+    <p>Histologic context for the variant</p>
     <details><summary>Reveal the diagnosis</summary><p><b>${emc?'Epithelial–myoepithelial carcinoma (EMC)':'Salivary duct carcinoma (SDC)'}</b></p>
      <p>${emc?'The nested pattern and the distribution of the two cell types support this diagnosis. A Q61R stain cannot test every HRAS allele.':'Ductal architecture and the apocrine appearance matter. A concurrent PIK3CA finding would not make the lesion an EMC.'} ${cite(emc?'emc urano':'sdc origin')}</p>${anchor(emc?'chapter/H02':'chapter/H03','Read the pathology')}</details>
     ${anchor('chapter/H06','Review the tipifarnib cohort')}</div></section>`;
 }
 function tipSummary(){
   const total=count('eval');
-  return `<section class="panel"><div class="tag">Tipifarnib · Salivary cohort · 6 Jan 2020</div><h2>Who had an evaluable scan?</h2>
+  return `<section class="panel"><div class="tag">Tipifarnib · Salivary cohort · 6 Jan 2020</div><h2>Participants with evaluable scans</h2>
   <p>${count('protocol')} on protocol and ${count('access')} through individual access made ${count('tip')} treated participants. One person had bone-only disease that could not be assessed centrally. ${cite('hanna tipreg')}</p>
   <div class="outcomes">${['pr','sd','pd'].map(k=>`<div><strong>${count(k)}/${total}</strong><div>${get('cohorts',k).label}</div><span>${pct(count(k),total)}</span></div>`).join('')}</div>
   <p>Only the partial response counts toward objective response here. The study lacked a concurrent control. ${cite('hanna recist')}</p></section>`;

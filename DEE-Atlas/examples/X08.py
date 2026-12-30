@@ -1,13 +1,13 @@
-"""X08 · Turn the question around"""
+"""X08 · EIMFS and KCNT1 ascertainment"""
 from common import check, values
 
 v = values()
 
-# Among people selected for EIMFS, what fraction had a KCNT1 cause?
+# KCNT1 among all EIMFS cases
 check("M22", 100 * v["ek"] / v["eim"])
 
-# Among those with a genetic cause, what fraction had KCNT1 involvement?
+# KCNT1 among genetically explained EIMFS
 check("M23", 100 * v["ek"] / v["solved"])
 
-# In the KCNT1 series, how common was EIMFS?
+# EIMFS among KCNT1 cases
 check("M24", 100 * v["ke"] / v["kAll"])

@@ -39,15 +39,15 @@ PAGES = [
     ("04", "Exchange and hydrolysis"),
     ("05", "Membrane targeting"),
     ("06", "Branches and feedback"),
-    ("07", "What changes at one residue?"),
-    ("08", "How common is a variant?"),
+    ("07", "A single residue change"),
+    ("08", "Variant frequency"),
     ("09", "Co-mutation and dependency"),
     ("10", "Blood cancers and clonal change"),
     ("11", "Nutrients, stroma and immunity"),
     ("12", "Finding a drug-binding pocket"),
     ("13", "G12C across the nucleotide cycle"),
     ("14", "Different chemistry at G12D and G12V"),
-    ("15", "How broad is broad inhibition?"),
+    ("15", "The scope of RAS inhibition"),
     ("16", "Indirect inhibition and synthetic lethality"),
     ("17", "Protein removal and immune recognition"),
     ("18", "When signaling returns"),
@@ -395,7 +395,7 @@ class Guide:
             self.link(f"page-{n}", x, y, 253, 22)
             self.line(x, y+22, x+254, y+22)
         y = self.section(558, "Follow a claim to its source",
-            "Select a page title above, a bracketed reference or a footer link. References are numbered in first-use order. The source index gives the atlas identifier, study location and first page of use. Only external source links need a connection.", "")
+            "References are numbered in first-use order. The source index gives the atlas identifier, study location and first page of use.", "")
         y = self.note(y, "Scope",
             "The guide selects examples through 22 December 2026. Assays, specimen frequencies and clinical responses use different denominators. Study status can change. Laboratory findings and synthetic teaching data cannot guide individual treatment.")
         self.end(y)
@@ -603,7 +603,7 @@ class Guide:
             "Count a specimen once per gene for a missense call at codon 12, 13, 61, 117 or 146. The denominator is the study’s sequenced sample list. Membership does not guarantee callable bases at every position. A zero means no qualifying call in the profile. Gene columns can overlap.", "r-cbio-api")
         self.end(y)
 
-        y = self.begin("Co-mutation", "A tumor with KRAS and STK11 calls raises three questions. How often do they occur together? Are both alterations in the same cells? Does either change a functional dependency?")
+        y = self.begin("Co-mutation", "A tumor can have both KRAS and STK11 calls. Their co-occurrence across samples, their presence in the same cells and their effect on functional dependence are three different observations.")
         entry = next(r for r in self.data["comutations"] if r["cohortId"]=="r-tcga-luad"
                      and r["gene"]=="KRAS" and r["partner"]=="STK11")
         a, b, c, d = (entry[k] for k in ("both", "rasOnly", "partnerOnly", "neither"))
@@ -673,7 +673,7 @@ class Guide:
 
 
     def therapeutics(self):
-        y = self.begin("Drug discovery", "A cell contains abundant GDP and GTP. Both bind RAS tightly. Can a drug engage the protein while the nucleotide is still present?")
+        y = self.begin("Drug discovery", "Cells contain abundant GDP and GTP. Both bind RAS tightly. Some inhibitors can engage RAS with a nucleotide still bound.")
         end = self.fig(y, "A neighboring site   /   KRAS G12C with GDP and sotorasib", "pdb6OIM", 180)
         self.molecule("6OIM", L+9, y+34, 254, 126, pocket=True)
         self.text(L+281, y+52, "6OIM   /   Chain A", 13.2, BOLD, PINE)
@@ -698,7 +698,7 @@ class Guide:
             ("Adagrasib", "180,000", "Undetected", "6UT0 places a different scaffold at the same cysteine.", "pdb6UT0"),
             ("BBO-8520", "2,743,000", "20,000", "8V3A and 8V39 show binding with GDP and a GTP analogue.", "pdb8V3A pdb8V39"),
         ], (106, 93, 94, 235))
-        y = self.section(y, "How to read the numbers",
+        y = self.section(y, "Inactivation efficiency",
             "These are apparent inactivation efficiencies (kinact/KI), in inverse molar per second, measured by mass spectrometry with purified KRAS G12C. Larger values indicate faster inactivation per unit concentration in the low-concentration limit. Undetected activity depends on the assay’s sensitivity.", "p39642212 p35753348")
         y = self.section(y, "Exchange competes with trapping",
             "GDP can leave before a drug captures the protein. Increasing nucleotide exchange can therefore reduce the time available for capture. The fraction of protein in each state, exposure and tissue context all influence cellular activity. The table cannot rank clinical treatments.", "p26841430")
@@ -753,11 +753,11 @@ class Guide:
 
 
         y = self.begin("Indirect strategies", "A growth defect after blocking a nearby protein has several explanations. Rescue by a resistant form of that protein helps connect an intervention to its intended target.")
-        y = self.table(y, ("Intervention", "What changed in a model", "A question to ask next"), [
-            ("SOS1", "BI-3406 interfered with SOS1–KRAS contact. Resistant SOS1 variants reduced the effect on ERK phosphorylation and growth.", "Which alternative exchange factors remain available in the cell?", "p32816843"),
-            ("SHP2", "After G12C inhibition, signals from receptors can travel through SHP2 to activate wild-type RAS again.", "Which RAS family member recovers GTP loading when ERK rebounds?", "p31776128"),
-            ("Farnesyltransferase", "Blocking the enzyme can redirect KRAS and NRAS to an alternative lipid, a geranylgeranyl group.", "Does full-length protein still reach a membrane even when a peptide assay shows inhibition?", "p9162087"),
-            ("RAF", "An ATP-site inhibitor occupying one member of a RAF dimer can activate its partner in RAS-active cells with wild-type BRAF.", "Does ERK output rise at exposures where the isolated kinase appears inhibited?", "p20179705"),
+        y = self.table(y, ("Intervention", "What changed in a model", "Unresolved mechanism"), [
+            ("SOS1", "BI-3406 interfered with SOS1–KRAS contact. Resistant SOS1 variants reduced the effect on ERK phosphorylation and growth.", "Availability of alternative exchange factors in the cell.", "p32816843"),
+            ("SHP2", "After G12C inhibition, signals from receptors can travel through SHP2 to activate wild-type RAS again.", "Identity of the RAS family member that recovers GTP loading during ERK rebound.", "p31776128"),
+            ("Farnesyltransferase", "Blocking the enzyme can redirect KRAS and NRAS to an alternative lipid, a geranylgeranyl group.", "Membrane localization of the full-length protein despite inhibition in the peptide assay.", "p9162087"),
+            ("RAF", "An ATP-site inhibitor occupying one member of a RAF dimer can activate its partner in RAS-active cells with wild-type BRAF.", "ERK output at exposures that inhibit the isolated kinase.", "p20179705"),
         ], (122, 216, 190))
         y = self.section(y, "Synthetic lethality requires an interaction",
             "Consider two matched cell populations, one carrying an activating KRAS allele. Perturb a candidate gene in each and compare survival with each group’s own control. A lethal effect specific to the mutant background would support an interaction. Lower counts in untreated mutant cells could otherwise create a misleading difference.", "p19490892 p21742770")
@@ -810,9 +810,9 @@ class Guide:
             ("KRYSTAL-10", "In second-line metastatic colorectal cancer, more patients responded to adagrasib plus cetuximab than to chemotherapy.", "The conference report did not show superiority on either primary endpoint, progression-free or overall survival.", "c-krystal10"),
             ("RAMP 201", "After initial randomization, investigators expanded a selected combination in recurrent low-grade serous ovarian cancer.", "The US response analysis used a selected combination cohort. A later update follows the same program.", "p40644648 p42748602"),
         ], (119, 216, 193))
-        y = self.section(y, "Could patients tolerate enough of both drugs?",
+        y = self.section(y, "Tolerability of both agents",
             "In the phase 1 SHERPA study of SHP2 and ERK inhibition, 24 patients received treatment and 19 were evaluable for dose-limiting toxicity. Phosphorylated S6 fell, but toxicity limited exposure and no radiological responses occurred. This tests the achievable regimen as well as the underlying hypothesis.", "p42114409")
-        y = self.note(y,"Which control answers the question?",
+        y = self.note(y,"Control arms and attribution",
             "To isolate an antibody’s contribution, compare a fixed inhibitor regimen with and without the antibody in comparable randomized groups. To choose between complete regimens, compare the combination with the relevant alternative. Those designs estimate different effects.", "p37870968")
         self.end(y)
 
@@ -832,7 +832,7 @@ class Guide:
             a = actions["c-action-" + key]
             rows.append((a["date"], a["regimen"] + " · " + action, scope, refs))
         y = self.table(y, ("Action date", "Regimen and action", "Population or limit"), rows, (91, 150, 287), 10.5, 13.5)
-        y = self.section(y, "What supported the ovarian cancer action?",
+        y = self.section(y, "Evidence behind the ovarian cancer action",
             "At the 30 June 2024 cutoff, blinded central review in RAMP 201 showed 25/57 confirmed responses (43.9%, 95% CI 30.7–57.6%) in measurable disease after treatment including platinum. Few duration events limited precision. Adverse reactions included visual impairment.", "c-fda-ramp-review c-fda-avutometinib")
         y = self.note(y,"Dating the colorectal withdrawal",
             "FDA’s original notice gives 21 June 2024 for approval. The withdrawal list prints 1 June 2024. This table uses the original notice for approval and the subsequent register for withdrawal. All four G12C indications above required an FDA-approved test.", "c-fda-adagrasib-crc c-fda-adagrasib-withdrawal")
@@ -868,7 +868,7 @@ class Guide:
 
     def analysis(self):
         examples = self.data["examples"]
-        y = self.begin("Synthetic data   /   DNA", "A tumor sample has 24 alternate reads among 100 reads at KRAS G12D. Hold this variant allele fraction at 0.24. What fraction of cancer cells carries the change?")
+        y = self.begin("Synthetic data   /   DNA", "At KRAS G12D, 24 of 100 reads carry the variant. The inferred cancer cell fraction depends on purity and copy number.")
         end = self.fig(y, "A simple mixture   /   normal cells carry two copies", "p22544022 p34416171", 104)
         self.text(L+14, y+49, "Cancer cell fraction  =  0.24 × [2 × (1 − p) + p × C] / (p × m)", 14.4, BOLD, PINE)
         self.para(L+14, y+61, "Purity p is the fraction of cells that are tumor cells. Each tumor cell has C copies at this position. Each carrier has m mutant copies. The bracket gives average copies per cell across the entire sample.", WIDTH-28, 10.95, 14.3)
@@ -882,9 +882,9 @@ class Guide:
             rows.append((f"{p:.0%}", str(c), str(m), f"{copies:.2f}", f"{fraction:.2f}", ""))
         y = self.table(end, ("Purity p", "Tumor copies C", "Mutant copies m", "Mean copies", "Cell fraction"),
                        rows, (82,122,117,106,101))
-        y = self.section(y, "Why keep a value above one?",
+        y = self.section(y, "Estimates above one",
             "The 1.04 estimate signals a conflict between the assumptions and the observed fraction. Check purity, copy number, mutant multiplicity and sampling noise before interpreting it. Rounding the estimate down to one would hide the conflict. Even an exact value of one cannot prove clonality.", "p22544022 p34416171")
-        y = self.section(y, "How many cells could carry both markers?",
+        y = self.section(y, "Overlap between two carrier groups",
             "For two exact cancer cell fractions a and b, the overlap ranges from the larger of 0 and a + b − 1 to the smaller of a and b. The two marrows below are separate synthetic samples. These bounds alone cannot establish mutation order.", "p33398189 p34416171")
         rows = []
         for sample in examples["data/examples/clones.csv"]:
@@ -894,7 +894,7 @@ class Guide:
         y = self.table(y, ("Sample", "NRAS Q61R", "NPM1", "Both markers"), rows, (122, 126, 102, 178))
         self.end(y)
 
-        y = self.begin("Synthetic data   /   protein and RNA", "Has ERK phosphorylation recovered at 24 hours? Two ways of summarizing the same readings give different answers. Choose the denominator before interpreting the result.")
+        y = self.begin("Synthetic data   /   protein and RNA", "The extent of ERK phosphorylation recovery at 24 hours depends on the denominator. Two summaries of the same readings illustrate the difference.")
         end = self.fig(y, "Signal relative to baseline   /   fold change", "p21551504", 216)
         self.box(L+14, y+37, 11, 9, CLAY)
         self.text(L+31, y+46, "Phosphosignal alone", 10.6, BOLD, INK)
@@ -918,7 +918,7 @@ class Guide:
         self.text(L+14, y+204, "Left of each pair, phosphosignal / total ERK in arbitrary units. Both ratios use their own baseline.", 10.2, BODY, MUTED)
 
 
-        y = self.section(end,"What recovered?",
+        y = self.section(end,"Recovery relative to baseline",
             "At 24 hours the phosphosignal is 20, half its starting value. Total ERK also fell by half, so the ratio of the two signals returns to baseline. That ratio cannot establish the absolute fraction of modified protein, the route of feedback or whether cells survived.", "p21551504")
         y = self.section(y,"A transcript can fall without losing reads",
             "Pair A in rna.csv has 160 DUSP6 reads both before and after treatment. The libraries contain one million and two million reads, respectively. That gives 160 and 80 reads per million. The relative abundance halved. A change in library composition could affect this comparison.", "p25516281")
@@ -938,7 +938,7 @@ class Guide:
     def cases(self):
         cases = {c["id"]: c for c in self.data["cases"]}
         y = self.begin("KRAS G12C   /   measurable disease", cases["c-case-lung"]["question"] +
-            " The answer depends on whether the endpoint is a tumor response or a treatment-related event.")
+            " Response and treatment-related events use different populations.")
         lung = self.trials["c-lung"]
         end = self.fig(y, f"CodeBreaK 100   /   phase 2   /   {lung['registry']}", "p34096690", 129)
         self.text(L+14, y+51, f"{lung['positive']}/{lung['total']} ({lung['positive']/lung['total']:.1%})", 20.2, SERIF, PINE)
@@ -946,7 +946,7 @@ class Guide:
         self.text(L+14, y+94, "15 March 2021 cutoff", 10.4, BODY, MUTED)
         self.text(L+14, y+110, "15.3 months median follow-up", 10.4, BODY, MUTED)
         self.para(L+202, y+34, "Independent reviewers found measurable disease in 124 of 126 previously treated patients with advanced disease. Sotorasib produced four complete and 42 partial responses. Safety used all 126, with grade 3 treatment-related events in 25 and grade 4 in one.", 309, 11.1, 14.4)
-        y = self.section(end,"What changed with randomization?",
+        y = self.section(end,"The randomized comparison",
             "Two phase 3 trials tested a direct inhibitor against docetaxel after platinum and PD-1 or PD-L1 blockade. Each used blinded central review of progression-free survival. Medians below are in months, inhibitor first. A hazard ratio (HR) below one favors the inhibitor for progression or death.", "p36764316 p40783289")
         y = self.table(y, ("Trial", "Randomized", "Median and HR (95% CI)", "Follow-up"), [
             ("CodeBreaK 200", "Sotorasib 171 vs docetaxel 174", "5.6 vs 4.5 months. HR 0.66 (0.51–0.86).", "Median 17.7 months to 2 August 2022.", "p36764316"),
@@ -1008,7 +1008,7 @@ class Guide:
             self.text(L+388, y0+4, f"{hr:.2f} ({low:.2f}–{high:.2f})", 10.6, BOLD, color)
         self.line(L+14,y+116,L+236,y+116)
         self.text(L+14,y+218, "Hazard ratios on a log scale. Whiskers show 95% intervals. Values below one favor daraxonrasib.", 10.25, BODY, MUTED)
-        y = self.section(end,"Whose outcomes are represented?",
+        y = self.section(end,"The analysis population",
             "The dual primary endpoints were overall and progression-free survival in the G12 subset. Key secondary analyses included everyone. Median follow-up was 8.5 months at the 10 February 2026 cutoff. Grade 3 or higher events after treatment began occurred in 61.8% versus 69.6%, regardless of attribution.", "p42223072 c-fda-daraxonrasib-label")
         y = self.note(y, "The US indication is broader",
             "On 26 August 2026 FDA approved daraxonrasib for adults with metastatic pancreatic adenocarcinoma after at least one systemic therapy or if multiagent treatment is unsuitable. No RAS mutation is required. The trial cannot estimate a separate effect in untreated patients unsuitable for multiagent therapy.", "c-fda-daraxonrasib c-fda-daraxonrasib-label")
@@ -1017,7 +1017,7 @@ class Guide:
 
         y = self.begin("NRAS and KRAS   /   clones", cases["c-case-leukemia"]["question"] +
             " First separate two diagnostic cohorts. Then look for change in repeated measurements from the same patients.")
-        y = self.table(y, ("Diagnostic cohort", "Who counted as positive?", "Observed frequency"), [
+        y = self.table(y, ("Diagnostic cohort", "Criteria for a positive result", "Observed frequency"), [
             ("NRAS hotspot screen", "Patients with an NRAS alteration around one of three codons.", self.trials["c-leukemia"]["estimate"], "p16434492"),
             ("Central profiling", "Patients with an NRAS or KRAS alteration. Count people with both only once.", "1,775/8,553 (21%)", "p42886676"),
         ], (138, 232, 158))
@@ -1035,7 +1035,7 @@ class Guide:
             "A substudy used 35 serial specimens from 12 patients with relapsed or refractory FLT3-mutated leukemia receiving venetoclax and gilteritinib. Five had detectable NRAS- or KRAS-mutant clones before treatment. Nine pre-existing clones expanded in four of those five people. A clone, a patient and a specimen are three distinct counting units.", "p42224378")
         y = self.section(y, "Why a negative baseline can mislead",
             "Bulk testing missed RAS alterations in two of the five. Single-cell assays can resolve small populations, but sampling still matters. RAS-associated transcription can also increase without an identifiable new mutation. These selected cases cannot quantify resistance risk for newly diagnosed patients.", "p42224378")
-        y = self.note(y, "Which evidence addresses treatment?",
+        y = self.note(y, "Evidence for treatment effects",
             "Experiments with RMC-7977 in resistant cells and mouse xenografts support a mechanistic hypothesis. They leave the clinical benefit of that compound in leukemia unmeasured. The diagnostic cohorts also provide no randomized evidence about treatment benefit.", "p41144772")
         self.end(y)
 
@@ -1048,7 +1048,7 @@ class Guide:
             ("Safety", "52/269", "0/114", "Grade 3–4 creatine phosphokinase elevation. Safety denominators differ.", "p28284557"),
         ], (113, 116, 115, 184))
         y = self.para(L, y-4,"Median follow-up was 1.7 months as reported. The comparator cannot establish relative efficacy against immune checkpoint blockade.", WIDTH, 10.7, 14, MUTED) + 17
-        y = self.section(y, "Why 80 profiles for a 41-person expansion?",
+        y = self.section(y, "Eighty profiles from 41 participants",
             "Investigators reported 8/41 objective responses (19.5%, 95% CI 8.8–34.9%) in a phase 2 expansion of binimetinib plus ribociclib. Of the 41, 35 had prior immunotherapy. A post hoc analysis across phases included 80 profiled people. By 21 May 2018, 13/40 with a CDKN2A, CDK4 or CCND1 alteration responded (32.5%, 95% CI 20.1–48.0%) versus 4/40 without one (10%, 95% CI 4.0–23.1%). Everyone received the combination, so the added value of ribociclib remains unresolved.", "p35294522")
         y = self.note(y, "The experiment that changed immune function",
             "Removing CD4 and CD8 T cells in melanoma models limited regression and durability during RMC-7977 treatment. The same report described responses in two people with NRAS Q61R melanoma receiving the related drug daraxonrasib. Those observations cannot estimate a clinical response rate.", "p41186497")
@@ -1114,7 +1114,7 @@ class Guide:
             self.frame()
             self.text(L, 74, "References and study locations", 20.5, SERIF, PINE)
             self.text(R, 73, f"SOURCES    {group[0][0]:03}–{group[-1][0]:03}", 10.35, BOLD, CLAY, "right")
-            self.text(L, 92, "Select a title to open its source online. Page numbers return to first use. Each locator starts with the atlas ID.", 10.1, BODY, MUTED)
+            self.text(L, 92, "Each locator starts with the atlas ID.", 10.1, BODY, MUTED)
             y = 104
             pad = min(10, (633 - sum(r[-1] for r in group)) / len(group))
             for number, key, page, lines, locator, height in group:

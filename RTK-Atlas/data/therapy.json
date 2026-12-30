@@ -1238,8 +1238,7 @@
     {
       "number": 9,
       "title": "Small molecules, kinase states and selectivity",
-      "question": "How can a kinase still bind a drug tightly after becoming resistant to it?",
-      "takeaway": "A useful potency statement specifies the protein, its state, the assay endpoint and the comparator. A change in any one can alter the conclusion.",
+      "takeaway": "The measured potency of a kinase inhibitor depends on the protein construct, kinase state and assay endpoint. Selectivity also depends on which other proteins were tested.",
       "sections": [
         {
           "title": "Two molecules compete for the same site",
@@ -1249,7 +1248,7 @@
           ]
         },
         {
-          "title": "Which number belongs on the axis?",
+          "title": "Assay endpoints and units",
           "text": "A dissociation constant, Kd, describes equilibrium binding. A Michaelis constant, Km, is the substrate concentration at half-maximal reaction velocity under a Michaelis–Menten model. The concentration that reduces a measured activity by half, IC50, depends on the experiment. A cell growth IC50 already combines entry, target engagement and the consequences of pathway inhibition over time. Keep separate columns for endpoint, protein construct, substrate conditions, exposure time and units. A shared unit such as nM is insufficient reason to put enzyme inhibition and cell death on one potency axis.",
           "refs": [
             "t-enzyme-manual",
@@ -1294,41 +1293,11 @@
           ]
         },
         {
-          "title": "Choose a selectivity comparison that can be answered",
+          "title": "Comparability of selectivity measurements",
           "text": "Tucatinib showed a greater than 1,000-fold difference favoring HER2 over EGFR in a cellular signaling comparison. In another study, zongertinib showed approximately 100-fold separation in a growth assay comparing cells dependent on a HER2 insertion with cells dependent on reference EGFR. Ranking the drugs by these two numbers would discard the different endpoints and receptor forms. Selectivity for a mutant over the reference sequence, for one receptor family member over another, and for tumor cells over normal tissues each require a different comparison.",
           "refs": [
             "p32241871",
             "p39248702"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A kinase retains gefitinib binding, yet the apparent Km for ATP falls substantially. Which effect can contribute to resistance?",
-          "choices": [
-            "A larger gatekeeper must exclude all drug",
-            "ATP can compete more effectively under the assay conditions",
-            "The cell must have lost the receptor"
-          ],
-          "correct": 1,
-          "explanation": "The paired EGFR experiment directly measured binding and kinetics. A change in substrate competition can reduce effective inhibition without abolishing direct drug binding.",
-          "refs": [
-            "p18227510"
-          ]
-        },
-        {
-          "question": "Which observation best supports a type II binding interpretation for quizartinib?",
-          "choices": [
-            "The inhibitor reaches a pocket exposed by the displaced DFG motif",
-            "The sample came from acute myeloid leukemia",
-            "The measured IC50 uses nanomolar units"
-          ],
-          "correct": 0,
-          "explanation": "The binding geometry and dependence on an inactive kinase configuration matter. An outward DFG snapshot alone is less informative, as the separate gilteritinib comparison illustrates.",
-          "refs": [
-            "p25837374",
-            "p31692922",
-            "pdb4XUF"
           ]
         }
       ]
@@ -1336,11 +1305,10 @@
     {
       "number": 10,
       "title": "Antibodies, conjugates and ligand interception",
-      "question": "What does a positive biomarker tell us about the molecule a drug recognizes?",
-      "takeaway": "Distinguish the feature used to select a tumor, the surface recognized by the antibody, and the mechanism that injures the cell. A single gene name may describe only one of these.",
+      "takeaway": "In an antibody–drug conjugate, the antibody recognizes a cell-surface antigen and the payload mediates injury. A different biomarker may define eligibility for treatment.",
       "sections": [
         {
-          "title": "Start with two surfaces on HER2",
+          "title": "Two antibody-binding surfaces on HER2",
           "text": "Compare the structures of HER2 with the antigen-binding fragments, or Fabs, of trastuzumab and pertuzumab. Trastuzumab engages domain IV near the membrane end of the extracellular region. Pertuzumab engages domain II near the surface used to pair with another receptor. In the pertuzumab study, substitutions in the receptor helped connect a structural footprint to binding and HER2–HER3 pairing. The two crystals show where recognition occurs. Neither includes the intact membrane, immune cells or the antibody Fc region that can recruit immune effectors.",
           "refs": [
             "p12610629",
@@ -1350,7 +1318,7 @@
           ]
         },
         {
-          "title": "Count epitopes and receptors separately",
+          "title": "Epitope and receptor counts",
           "text": "An epitope is the part of an antigen that an antibody recognizes. Zanidatamab is biparatopic. Its two recognition sites bind different epitopes on HER2. In cell models with abundant HER2, the investigators observed receptor clustering and complement-dependent killing that differed from a mixture of two HER2 antibodies. Zenocutuzumab uses a different arrangement, with one specificity for HER2 and one for HER3. A fusion of the ligand gene NRG1 can drive signaling through this receptor pair. The rearranged gene and the two receptor antigens have three separate roles.",
           "refs": [
             "p36914633",
@@ -1358,7 +1326,7 @@
           ]
         },
         {
-          "title": "Ask which cells must be present",
+          "title": "Cellular context of amivantamab activity",
           "text": "Amivantamab recognizes EGFR and MET. Isolated tumor cells showed limited receptor loss in one study. Adding immune cells increased that loss. Monocytes and macrophages removed fragments of the tumor-cell membrane bearing antibody-bound receptor, a process called trogocytosis. Experiments disrupting Fc-dependent activity helped distinguish immune-mediated removal from receptor binding alone. This explains why a culture that measures only rapid changes in tumor-cell phosphorylation can miss part of the mechanism. The relative contributions of these effects in an individual tumor remain uncertain.",
           "refs": [
             "p32747419",
@@ -1374,7 +1342,7 @@
           ]
         },
         {
-          "title": "Follow the payload across a cell boundary",
+          "title": "Payload transfer between cells",
           "text": "Trastuzumab emtansine carries a microtubule-directed agent through a stable linker. Its lysine-containing breakdown product crosses membranes poorly. Trastuzumab deruxtecan releases a more permeable inhibitor of topoisomerase I after linker cleavage. In experiments with admixed cells, the latter conjugate also affected HER2-negative neighbors. A negative tumor implanted on the opposite side of the same animal provided a spatial control. That distant implant lacked the effect seen in the mixture. This finding supports local bystander activity and leaves the effective distance in a human tumor open.",
           "refs": [
             "p19010901",
@@ -1382,7 +1350,7 @@
           ]
         },
         {
-          "title": "Separate delivery from payload sensitivity",
+          "title": "Drug delivery and sensitivity to the payload",
           "text": "A cell can express HER2 yet receive little released drug. In a 2026 spatial analysis of metastatic breast cancer, resistant regions with low HER2 expression contained cancer cells farther from blood vessels. The investigators also found less spatial overlap between HER2 and enzymes that could cleave the linker. Their estimates of local payload concentration came from modeling. A separate progression study of several conjugates identified variants in TOP1, the payload target. Antigen abundance, tissue distribution and susceptibility to the released agent require different measurements.",
           "refs": [
             "p43063936",
@@ -1391,7 +1359,7 @@
           ]
         },
         {
-          "title": "Intercept a signal before the receptor binds it",
+          "title": "Interception of VEGF-A",
           "text": "VEGF-A can activate endothelial receptors. Bevacizumab binds the ligand itself. Aflibercept acts as a soluble decoy made from domain 2 of VEGFR1, domain 3 of VEGFR2 and an Fc region. Binding assays detected capture of VEGF-B and placental growth factor as well as VEGF-A. Open 1FLT to see the VEGFR1 recognition domain with VEGF-A. The crystal shows only one part of the decoy design. Then open 4AG8 to see axitinib at the intracellular kinase of VEGFR2. The same angiogenic pathway offers several distinct points of intervention.",
           "refs": [
             "p15886877",
@@ -1403,46 +1371,16 @@
             "pdb4AG8"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A tumor is selected for an NRG1 fusion in a zenocutuzumab study. Which pair does the antibody recognize?",
-          "choices": [
-            "NRG1 and its fusion partner",
-            "Two sites on HER2",
-            "HER2 and HER3"
-          ],
-          "correct": 2,
-          "explanation": "The fusion product can drive the receptor pair. The antibody engages the two receptor proteins. Zanidatamab illustrates recognition of two sites on HER2.",
-          "refs": [
-            "p35135829",
-            "p36914633"
-          ]
-        },
-        {
-          "question": "Which comparison best tests whether neighboring HER2-positive cells contribute to killing HER2-negative cells?",
-          "choices": [
-            "Admixed and spatially separated tumor implants in the same animal",
-            "Two measurements of receptor RNA in the same bulk sample",
-            "A kinase sequence before and after treatment"
-          ],
-          "correct": 0,
-          "explanation": "Separating the implants tests whether proximity matters while both tumors share systemic exposure. The result supports a local bystander effect in that model.",
-          "refs": [
-            "p27166974"
-          ]
-        }
       ]
     },
     {
       "number": 11,
-      "title": "Reading a structure as evidence",
-      "question": "A ligand appears beside a resistance hotspot. What can the coordinates establish?",
-      "takeaway": "Start with the experimental construct and chain. Map the residue to the reference sequence, identify which atoms were modeled and separate measured geometry from the mechanism that still needs testing.",
+      "title": "Constructs and contacts in receptor structures",
+      "takeaway": "Residue numbering can differ between a crystallographic chain and the reference protein. The atoms present in the model determine which distances can be measured.",
       "sections": [
         {
-          "title": "Read the deposit before rotating it",
-          "text": "Start with Protein Data Bank entry 4XUF. This X-ray model of FLT3 with quizartinib has two kinase copies in the asymmetric unit, the part of a crystal represented before symmetry operations. The viewer uses chain A. The construct has a shortened kinase insert and lacks the internal tandem duplication common in the leukemia models studied elsewhere. The nominal resolution is 3.2 Å. A distance displayed to two decimal places describes a calculation on fitted coordinates. The final digits exceed the certainty with which individual atoms can be placed.",
+          "title": "The deposited construct",
+          "text": "The X-ray model of FLT3 with quizartinib in Protein Data Bank entry 4XUF has two kinase copies in the asymmetric unit, the part of a crystal represented before symmetry operations. The viewer uses chain A. The construct has a shortened kinase insert and lacks the internal tandem duplication common in the leukemia models studied elsewhere. The nominal resolution is 3.2 Å. A distance displayed to two decimal places describes a calculation on fitted coordinates. The final digits exceed the certainty with which individual atoms can be placed.",
           "refs": [
             "pdb4XUF",
             "p25837374",
@@ -1450,7 +1388,7 @@
           ]
         },
         {
-          "title": "Find the same residue under two names",
+          "title": "Alternative residue numbering",
           "text": "On the extracellular surface of EGFR in 1YY9, author Ser468 corresponds to Ser492 of UniProt P00533. The difference is 24 residues, the length of the signal peptide. S492R was identified in colorectal cancer after cetuximab and tested in binding assays. On HER2 in 1S78 the offset changes to 22. Author His296 is precursor His318. A nearby tyrosine on antibody chain D carries author label 99B. The letter B is an insertion code within that chain. Do not apply the receptor offset to the antibody.",
           "refs": [
             "pdb1YY9",
@@ -1463,7 +1401,7 @@
           ]
         },
         {
-          "title": "Use a common atomic measurement",
+          "title": "A shared measure of atomic distance",
           "text": "Compare two EGFR structures using the terminal nitrogen of Lys745 and the nearer carboxyl oxygen of Glu762 in precursor numbering. With erlotinib in 1M17 the distance is about 3.05 Å. With lapatinib in 1XKK it is about 13.50 Å. Glu762 travels with the αC helix, so this pair gives a reproducible description of the movement even if the two models face different directions. The authors also measured how slowly inhibitors dissociated. A single protein–ligand distance cannot supply that rate.",
           "refs": [
             "pdb1M17",
@@ -1474,7 +1412,7 @@
           ]
         },
         {
-          "title": "Trace a covalent bond to its two atoms",
+          "title": "Atoms in a covalent bond",
           "text": "In 6JXT the deposit explicitly links sulfur SG of EGFR Cys797 to C9 of the osimertinib component YY3. The atoms are about 1.80 Å apart. The title describes wild-type EGFR, yet the construct includes three engineered substitutions at positions 865–867. Position 865 is unresolved. In 6LUD, L858R, T790M and C797S accompany those changes. Osimertinib is still present. A backbone nitrogen of Ser797 lies about 3.13 Å from a ligand oxygen. That proximity cannot replace the missing sulfur attachment. A crystal containing drug can therefore be compatible with loss of cellular sensitivity.",
           "refs": [
             "pdb6JXT",
@@ -1485,7 +1423,7 @@
           ]
         },
         {
-          "title": "Confirm that the compound matches the claim",
+          "title": "Compound identity in the model",
           "text": "Open 9PWI and identify Cys775. This October 2026 deposit links its sulfur to atom C34 of the experimental probe ZNL-1, about 1.77 Å away. A separate example, 5D41, places EAI001 beside a bound nucleotide analogue and magnesium. The simultaneous occupancy helps locate an allosteric pocket, a site distinct from the nucleotide site. The investigators tested a related molecule, EAI045, with cetuximab in mouse models. The structure and the animal experiment belong to the same discovery program but use different compounds.",
           "refs": [
             "pdb9PWI",
@@ -1495,7 +1433,7 @@
           ]
         },
         {
-          "title": "Treat a gap as an unanswered question",
+          "title": "Missing coordinates",
           "text": "The viewer traces the backbone through modeled alpha carbons, written Cα. It includes selected heavy atoms at binding surfaces. It keeps positive-occupancy atoms with a blank or A alternate-location label and omits solvent, glycans and unrelated molecules. Some gaps already exist in the original model. For example, enter FLT3 Asp835 in 4XUF, then inspect the same position in 6JQR. The second crystal lacks a modeled Asp835. The sequence still contains the residue. A distance from that side chain to gilteritinib cannot be measured from this deposit.",
           "refs": [
             "pdb4XUF",
@@ -1506,7 +1444,7 @@
           ]
         },
         {
-          "title": "Ask whether two changes share one chain",
+          "title": "Variants on the same chain",
           "text": "At the solvent-facing edge of the ALK pocket, 4CLI contains Gly1202 beside lorlatinib. In 9GBE, Arg1202 lies beside neladalkib and the same chain also contains Met1196. Two features changed together, the protein sequence and the inhibitor. A comparison of these pictures cannot isolate the effect of either substitution. The engineered double mutant fixes both changes on one molecule. In a patient sample with two variant calls, evidence linking the changes to the same allele would be needed before assuming this configuration.",
           "refs": [
             "pdb4CLI",
@@ -1515,54 +1453,22 @@
             "p29650534"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A progression report lists EGFR S492R. Which position should you inspect on EGFR in the cetuximab deposit 1YY9?",
-          "choices": [
-            "Author 492 because all Protein Data Bank entries use precursor numbering",
-            "Author 470 after subtracting the HER2 offset",
-            "Author 468 after subtracting the EGFR offset"
-          ],
-          "correct": 2,
-          "explanation": "Subtract 24 for this EGFR chain. HER2 uses a different offset, and many kinase-domain deposits already use precursor numbering.",
-          "refs": [
-            "pdb1YY9",
-            "r-uni-P00533",
-            "p22270724"
-          ]
-        },
-        {
-          "question": "The viewer displays no Cα at FLT3 Asp835 in 6JQR. What can you conclude?",
-          "choices": [
-            "Gilteritinib deletes Asp835",
-            "The deposit cannot supply a distance from Asp835 to the ligand",
-            "The residue lies beyond the binding site in every FLT3 state"
-          ],
-          "correct": 1,
-          "explanation": "The activation loop was incompletely resolved. The absence of fitted atoms leaves the distance unknown.",
-          "refs": [
-            "pdb6JQR",
-            "p31692922"
-          ]
-        }
       ]
     },
     {
       "number": 12,
-      "title": "Resistance, bypass and the logic of combinations",
-      "question": "When a tumor grows again, how can you distinguish failure at the drug target from recovery of signaling elsewhere?",
-      "takeaway": "Reconstruct the exposure, time point, specimen and denominator before assigning a resistance mechanism. Then inspect what the comparator can establish about the combination.",
+      "title": "Resistance, bypass and combination therapy",
+      "takeaway": "An alteration detected after treatment may explain escape from an inhibitor. The history of drug exposure and the sampled lesion constrain that interpretation.",
       "sections": [
         {
-          "title": "Reconstruct the baseline clone",
+          "title": "The baseline clone",
           "text": "In an early osimertinib study of non-small cell lung cancer, 15 people had detectable EGFR T790M in pretreatment plasma and serial samples for analysis. Six acquired detectable C797S. Five retained T790M without C797S, and four lost detectable T790M while the activating alteration remained. Detection depends on which clones release DNA into plasma. A newly detected alteration may have been present below the earlier detection limit. The denominator here is the selected serial group with T790M at baseline. Applying six of 15 to a first-line population would change the question.",
           "refs": [
             "p25939061"
           ]
         },
         {
-          "title": "Determine whether the variants are in cis",
+          "title": "Evidence for variants in cis",
           "text": "Cis means two changes occur on the same allele. Trans places them on different alleles. In engineered EGFR models, T790M and C797S in trans left different receptor copies vulnerable to different inhibitors. A first- and third-generation inhibitor together suppressed signaling more effectively in that arrangement than when both changes occurred in cis. Two variant calls in plasma could also originate from separate clones. This experiment gives a reason to investigate phase and clonal origin. It cannot supply a clinical estimate of benefit for a combination.",
           "refs": [
             "p25964297",
@@ -1571,14 +1477,14 @@
           ]
         },
         {
-          "title": "Test whether a second receptor restores the signal",
+          "title": "Signaling through a second receptor",
           "text": "In gefitinib-resistant lung cancer cells, amplified MET maintained signaling through ERBB3 and phosphoinositide 3-kinase despite EGFR inhibition. Adding MET inhibition restored sensitivity in that model. The investigators also found MET amplification in four of 18 resistant tumor specimens after gefitinib or erlotinib. The cell experiment tested whether a second receptor could sustain the pathway. The specimens established that the genomic alteration occurred in human disease. Neither result measures the effect of adding a MET inhibitor to a clinical regimen after osimertinib.",
           "refs": [
             "p17463250"
           ]
         },
         {
-          "title": "Identify the actual comparator",
+          "title": "The comparator in SACHI",
           "text": "SACHI enrolled 211 participants in China with EGFR-mutant non-small cell lung cancer and MET amplification after an EGFR inhibitor. SAFFRON required progression during osimertinib and either MET staining of 3+ in at least 90% of tumor cells, at least ten MET copies by fluorescence in situ hybridization, or both. SAFFRON assigned 171 participants to osimertinib plus savolitinib and 167 to platinum–pemetrexed. The hazard ratio for progression or death was 0.55 with a 95% confidence interval of 0.42–0.72. The comparison measures the difference between regimens. Both arms would have needed osimertinib to isolate the incremental effect of adding savolitinib to that backbone.",
           "refs": [
             "p41544643",
@@ -1586,7 +1492,7 @@
           ]
         },
         {
-          "title": "Compare two ways to target one receptor",
+          "title": "Two strategies against one receptor",
           "text": "In gastrointestinal stromal tumor, different lesions can acquire secondary KIT changes affecting the ATP pocket or activation loop. Cell models showed contrasting sensitivity patterns across these regions. A combination of inhibitors with complementary coverage could therefore affect different subclones. Early PLX9486 studies combined kinase measurements, xenografts and nonrandomized clinical groups. The later PEAK trial compared bezuclastinib, also known as PLX9486, plus sunitinib against sunitinib alone. The shared backbone makes the added intervention interpretable. Explaining its effect in every lesion would still require sampling those lesions.",
           "refs": [
             "p15930355",
@@ -1597,7 +1503,7 @@
           ]
         },
         {
-          "title": "Keep the mutation denominator visible",
+          "title": "Selection of cases with FLT3 substitutions",
           "text": "An early series identified secondary FLT3 substitutions in eight selected cases of acute myeloid leukemia with acquired quizartinib resistance. A 2026 study enrolled 18 people, treated 15 and evaluated seven for mutation changes. Four of those seven had a newly detected mutation, one each in FLT3, NRAS, NF1 and CSF3R. Two lost the detectable FLT3 duplication. These groups may overlap. Separate gilteritinib studies found RAS mutations during single-agent therapy and a RAS-associated transcriptional program during combination therapy with venetoclax. A cell state can change without a detectable new coding mutation.",
           "refs": [
             "p22504184",
@@ -1607,8 +1513,8 @@
           ]
         },
         {
-          "title": "Allow more than one route in each sample",
-          "text": "After MET inhibitor resistance in non-small cell lung cancer with MET exon 14 alterations, seven of 20 patients had an on-target finding and nine had an off-target finding. One had both. The union is 15, leaving five without an identified mechanism. In a separate lirafugratinib cohort, eight of 16 patients without prior FGFR inhibition had polyclonal FGFR2 alterations and nine had bypass alterations. At least one patient must belong to both groups. The counts alone cannot tell you whether the same cells carried both findings.",
+          "title": "Coexisting mechanisms in a sample",
+          "text": "After MET inhibitor resistance in non-small cell lung cancer with MET exon 14 alterations, seven of 20 patients had an on-target finding and nine had an off-target finding. One had both. The union is 15, leaving five without an identified mechanism. In a separate lirafugratinib cohort, eight of 16 patients without prior FGFR inhibition had polyclonal FGFR2 alterations and nine had bypass alterations. At least one patient must belong to both groups. The counts alone cannot establish whether the same cells carried both findings.",
           "refs": [
             "p32034073",
             "p41571046",
@@ -1616,7 +1522,7 @@
           ]
         },
         {
-          "title": "Choose a measurement for the failure you suspect",
+          "title": "Measurements for different resistance mechanisms",
           "text": "A plasma panel can detect kinase substitutions or variants in a payload target such as TOP1. It cannot show the histologic transformation identified by paired tissue studies after osimertinib. In the DAISY study of trastuzumab deruxtecan for metastatic breast cancer, HER2 staining declined in 13 of 20 paired cases. Spatial studies ask a further question about drug delivery within each biopsy. A useful resistance report names the sampled lesion, assay and treatment interval, then lists plausible mechanisms that those measurements leave unresolved.",
           "refs": [
             "p31911548",
@@ -1625,45 +1531,15 @@
             "p39745368"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Seven of 20 patients have an on-target finding, nine have an off-target finding and one has both. How many have neither?",
-          "choices": [
-            "Five",
-            "Four",
-            "Six"
-          ],
-          "correct": 0,
-          "explanation": "The union contains seven plus nine minus one, or 15 people. The other five lack an identified mechanism in this analysis. Their biology remains unresolved.",
-          "refs": [
-            "p32034073"
-          ]
-        },
-        {
-          "question": "Which design estimates the effect of adding an experimental inhibitor to a fixed treatment backbone?",
-          "choices": [
-            "Two uncontrolled studies in different biomarker groups",
-            "Random assignment to the same backbone with or without the inhibitor",
-            "A combination compared with an unrelated chemotherapy regimen"
-          ],
-          "correct": 1,
-          "explanation": "PEAK kept sunitinib in both arms. SAFFRON addressed a different question by comparing the two-drug regimen with chemotherapy. Both comparisons can be informative for their specified populations.",
-          "refs": [
-            "c-fda-bezuclastinib",
-            "p42929693"
-          ]
-        }
       ]
     },
     {
       "number": 33,
-      "title": "What does potency mean?",
-      "question": "Why might an inhibitor bind tightly in a purified system yet have little effect on a cell?",
-      "takeaway": "Record the molecule, system, time, substrate and measured endpoint with every number. Equal units do not make two measurements interchangeable.",
+      "title": "Interpreting potency estimates",
+      "takeaway": "Identical units can conceal differences in assay system, exposure time, substrate and endpoint. These differences matter when ranking compounds.",
       "sections": [
         {
-          "title": "Start at equilibrium",
+          "title": "Binding at equilibrium",
           "text": "Imagine one reversible binding site for an inhibitor. At equilibrium half the sites are occupied when the free concentration equals the dissociation constant Kd. In this simple model the occupied fraction is free concentration divided by the sum of free concentration and Kd. A smaller Kd means tighter binding under the same conditions. Living cells add competitors, transport and changing target abundance.",
           "refs": [
             "t-binding-manual",
@@ -1672,7 +1548,7 @@
           ]
         },
         {
-          "title": "Name the half-maximum",
+          "title": "Half-maximal concentrations",
           "text": "Ki is an inhibition constant defined by a kinetic model. For simple competitive inhibition it describes binding to free enzyme. IC50 is the concentration giving half-inhibition in a specified assay. EC50 locates the midpoint of a concentration–response curve between its baseline and maximum. Two agents can reach their midpoints at the same concentration and have different maximal effects. Inspect the top, bottom and timing of each curve.",
           "refs": [
             "t-enzyme-manual",
@@ -1681,7 +1557,7 @@
           ]
         },
         {
-          "title": "Let ATP compete",
+          "title": "Competition with ATP",
           "text": "For a reversible competitive inhibitor in a simple Michaelis–Menten system, IC50 is approximately Ki × (1 + [ATP]/Km) under the usual initial-rate and negligible-depletion assumptions. A higher ATP concentration or a smaller ATP Km can shift the apparent potency. Applying this equation to a cell viability curve or to an irreversible inhibitor would change the question.",
           "refs": [
             "t-enzyme-manual",
@@ -1690,14 +1566,14 @@
           ]
         },
         {
-          "title": "Pair quantities from one experiment",
+          "title": "Paired quantities from a single experiment",
           "text": "Gefitinib bound purified EGFR L858R and L858R/T790M with Kd values of 2.4 and 10.9 nM, respectively. The apparent ATP Km fell from 148 to 8.4 µM. ATP can therefore compete more effectively in the double mutant. Keep the nanomolar binding measurement and the micromolar substrate measurement in separate columns. Neither alone predicts clinical response.",
           "refs": [
             "p18227510"
           ]
         },
         {
-          "title": "Change the cellular context",
+          "title": "Dependence on cellular context",
           "text": "In a three-day MOLM-13 viability assay, the quizartinib growth IC50 was 1.6 nM without added FLT3 ligand and 5.6 nM with added ligand. The ratio of point estimates is 3.5. A changed growth endpoint can reflect how the cell uses its receptors. Selectivity panels also depend on which kinases, concentrations and readouts were included. Repeat the comparison in cells before assuming a biochemical profile holds there.",
           "refs": [
             "p31692922",
@@ -1707,52 +1583,22 @@
           ]
         },
         {
-          "title": "Hold affinity constant and wash out",
+          "title": "Washout at matched affinity",
           "text": "In a single reversible step, Kd equals the dissociation rate divided by the association rate. Slow both rates tenfold and Kd stays fixed. After complete washout with no rebinding, residence time is the reciprocal of the dissociation rate. The time to lose half the bound molecules is shorter, at ln(2) times that residence time. This model assumes equilibrium before washout and ignores new receptor synthesis.",
           "refs": [
             "p36040645",
             "p31030171"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A free concentration of 10 nM equals Kd at a single reversible site. What is the equilibrium occupancy in this model?",
-          "choices": [
-            "Ten percent",
-            "Fifty percent",
-            "All sites"
-          ],
-          "correct": 1,
-          "explanation": "The fraction is 10 divided by 10 + 10. This result requires equilibrium and the free concentration.",
-          "refs": [
-            "t-binding-manual",
-            "p36040645"
-          ]
-        },
-        {
-          "question": "Which conclusion follows from the two MOLM-13 growth IC50 estimates?",
-          "choices": [
-            "The drug dissociated 3.5 times faster.",
-            "Each patient requires 3.5 times the exposure.",
-            "The midpoint of the measured growth response shifted under added ligand."
-          ],
-          "correct": 2,
-          "explanation": "The endpoint is a three-day cellular response. No dissociation rate or individual treatment exposure was measured.",
-          "refs": [
-            "p31692922"
-          ]
-        }
       ]
     },
     {
       "number": 34,
-      "title": "Where does an intervention act?",
-      "question": "A receptor has lost its extracellular epitope but retains its kinase. Which mechanisms can still be proposed?",
-      "takeaway": "Track the physical contact, the machinery the intervention needs and the endpoint that would verify its action. A retained site establishes a possibility.",
+      "title": "Sites and mechanisms of intervention",
+      "takeaway": "A retained binding site gives an intervention a possible point of contact. Activity also depends on the machinery that links binding to a cellular effect.",
       "sections": [
         {
-          "title": "Enter the ATP cleft",
+          "title": "Binding in the ATP cleft",
           "text": "Reversible competitors can favor different kinase arrangements. Compare erlotinib-bound EGFR with lapatinib-bound EGFR. Look at the αC helix as well as the activation segment. Type I binding generally accommodates a DFG-in kinase, while a type II inhibitor such as quizartinib can extend into a pocket exposed by DFG-out. Several inactive arrangements exist. One label cannot specify every contact.",
           "refs": [
             "p12196540",
@@ -1764,7 +1610,7 @@
           ]
         },
         {
-          "title": "Change the chemistry or location",
+          "title": "Covalent binding and alternative sites",
           "text": "Osimertinib first recognizes EGFR and can then form a covalent bond at Cys797. Both recognition and reaction matter. An allosteric inhibitor uses a distinct pocket. In 5D41, EAI001 and a nucleotide analogue are visible together. Functional experiments with the related EAI045 concern another molecule. Preserve compound identity when connecting a structural image to an assay.",
           "refs": [
             "p24893891",
@@ -1775,7 +1621,7 @@
           ]
         },
         {
-          "title": "Separate broad targeting from variant coverage",
+          "title": "Target breadth and variant coverage",
           "text": "Sunitinib can act on several receptor kinases. Within KIT, susceptibility depends on the initiating change and the later resistance allele. A kinase panel addresses breadth across targets. A panel of KIT variants addresses coverage within a target. A response to a multikinase agent alone cannot identify which cell type or receptor contributed most.",
           "refs": [
             "p19164557",
@@ -1785,7 +1631,7 @@
           ]
         },
         {
-          "title": "Block the receptor or capture its ligand",
+          "title": "Receptor blockade and ligand capture",
           "text": "Cetuximab recognizes an external EGFR surface. Removing the relevant epitope prevents that contact in a schematic even when an intracellular ATP pocket remains. Aflibercept instead uses receptor-derived domains to capture extracellular ligands. Its direct binding partner can be soluble VEGF. Tracking ligand availability and tracking a receptor pocket require different experiments.",
           "refs": [
             "p15837620",
@@ -1796,7 +1642,7 @@
           ]
         },
         {
-          "title": "Count arms, epitopes and cells",
+          "title": "Antibody arms, epitopes and cell types",
           "text": "A bispecific antibody can recognize two antigens. Amivantamab engages EGFR and MET. A biparatopic antibody can recognize two distinct sites on one target. Surface downregulation and immune-cell-mediated removal can contribute alongside interference with receptor signaling. A purified kinase assay omits those cell-surface and immune functions.",
           "refs": [
             "p32747419",
@@ -1806,7 +1652,7 @@
           ]
         },
         {
-          "title": "Deliver a payload",
+          "title": "Payload delivery",
           "text": "An antibody–drug conjugate joins a targeting antibody, a linker and a cytotoxic payload. For trastuzumab deruxtecan, examine access to HER2, internalization, release and sensitivity to the topoisomerase I payload. A released compound can also reach neighboring cells. A recent retrospective series included people who received at least two conjugates. Its selected population cannot establish which sequence is best for everyone starting a first agent.",
           "refs": [
             "p27166974",
@@ -1816,48 +1662,15 @@
             "p43233924"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A hypothetical EGFR lacks its entire ectodomain. Which interaction is directly lost?",
-          "choices": [
-            "Cetuximab binding to the receptor surface",
-            "Every possible interaction with the kinase",
-            "Aflibercept binding to soluble VEGF"
-          ],
-          "correct": 0,
-          "explanation": "The cetuximab footprint lies in the removed region. The retained kinase still needs a binding and activity test.",
-          "refs": [
-            "p15837620",
-            "pdb1YY9",
-            "p12177445"
-          ]
-        },
-        {
-          "question": "A tumor retains antigen after progression on a conjugate. Which question remains open?",
-          "choices": [
-            "Did the stain prove that the payload reached every cell?",
-            "Did uptake, processing or payload susceptibility change?",
-            "Does antigen retention guarantee that retreatment will work?"
-          ],
-          "correct": 1,
-          "explanation": "An antigen measurement cannot verify the later steps in payload delivery and action.",
-          "refs": [
-            "p37488289",
-            "p39745368",
-            "p43063936"
-          ]
-        }
       ]
     },
     {
       "number": 35,
       "title": "From exposure to effect",
-      "question": "Two samples contain the same total concentration of a kinase inhibitor. How different could the responses be?",
-      "takeaway": "Separate pharmacokinetics, the course of drug concentration, from pharmacodynamics, the course of its effects. Measure each in the relevant cells and tissue.",
+      "takeaway": "Pharmacokinetics describes drug concentrations over time. Pharmacodynamics describes the effects that follow exposure in the relevant cells and tissues.",
       "sections": [
         {
-          "title": "Reconstruct the concentration curve",
+          "title": "Concentration over time",
           "text": "Absorption determines how much drug reaches the circulation and how quickly. Distribution, metabolism and elimination then shape the curve. A peak, the area under that curve and the time above a specified level summarize different features. A single plasma value can come from the rising or falling part of the profile. Specify the compound and time relative to administration.",
           "refs": [
             "p31030171",
@@ -1866,14 +1679,14 @@
           ]
         },
         {
-          "title": "Move from total to free",
+          "title": "Total and unbound drug",
           "text": "If a sample contains 100 nM total drug and 10% is unbound, the free concentration is 10 nM. At 2% unbound it is 2 nM. These are synthetic examples. For a small molecule the unbound concentration near the target is often the useful starting point. Membrane transport, binding, metabolism and incomplete equilibration can separate tissue exposure from free plasma concentration.",
           "refs": [
             "p31266753"
           ]
         },
         {
-          "title": "Ask what the brain scan sees",
+          "title": "Brain distribution of radiolabeled osimertinib",
           "text": "Eight healthy men underwent positron emission tomography with carbon-11-labeled osimertinib. The mean ratio of brain to blood tracer area under the curve over 90 minutes was 3.8, with a range of 3.3–4.1. The scan supports brain entry of tracer in that setting. It cannot quantify free drug in a metastasis, the fraction of mutant EGFR occupied or a clinical benefit.",
           "refs": [
             "p31006308",
@@ -1881,7 +1694,7 @@
           ]
         },
         {
-          "title": "Observe the target directly",
+          "title": "Direct evidence of target engagement",
           "text": "A live-cell competition assay can follow displacement of a labeled tracer from a kinase. Intracellular ATP can change the apparent engagement of different targets. Next ask whether a substrate loses phosphorylation. Finally measure a cell behavior. A parallel route can restore ERK or AKT even while a receptor remains inhibited.",
           "refs": [
             "p29174542",
@@ -1890,7 +1703,7 @@
           ]
         },
         {
-          "title": "Explain a lag",
+          "title": "Delay between exposure and response",
           "text": "A reversible inhibitor can remain bound after free concentration falls. A covalent inhibitor may leave modified protein behind until it is replaced. Signal turnover and feedback can delay a biomarker, and a cellular effect may follow later still. Rising and falling exposure can therefore give different responses at the same concentration. The shape of a curve alone does not identify the cause.",
           "refs": [
             "p31030171",
@@ -1900,41 +1713,13 @@
           ]
         },
         {
-          "title": "Place toxicity on a separate curve",
+          "title": "Toxicity as a separate exposure–response curve",
           "text": "The therapeutic window depends on the exposures associated with benefit and with unacceptable harm. On-target toxicity can arise when a normal tissue needs the inhibited pathway. Elevated blood pressure with VEGF pathway inhibition illustrates the vascular concern. Lower urinary cyclic GMP in a cross-sectional study is consistent with reduced nitric oxide signaling. Inhibition of other targets is a separate possibility for a multikinase drug. A blood pressure change is insufficient evidence of tumor benefit.",
           "refs": [
             "p21146124",
             "p20956731",
             "p33048459",
             "p32241871"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "At the same total concentration of 100 nM, which sample has more free drug?",
-          "choices": [
-            "Both are necessarily equal.",
-            "The sample with 2% unbound",
-            "The sample with 10% unbound"
-          ],
-          "correct": 2,
-          "explanation": "Ten percent yields 10 nM and two percent yields 2 nM. Tissue exposure is still unknown.",
-          "refs": [
-            "p31266753"
-          ]
-        },
-        {
-          "question": "What did the carbon-11 osimertinib scan directly support?",
-          "choices": [
-            "Brain distribution of tracer in healthy volunteers",
-            "Sustained occupancy of EGFR in every brain metastasis",
-            "An improvement in overall survival"
-          ],
-          "correct": 0,
-          "explanation": "A tracer distribution study in healthy participants and a clinical outcome study in people with cancer answer separate questions.",
-          "refs": [
-            "p31006308"
           ]
         }
       ]
@@ -3548,7 +3333,7 @@
     {
       "id": "t-res-phase",
       "gene": "EGFR",
-      "name": "Does C797S occur on the same allele as T790M?",
+      "name": "Allele phase of C797S and T790M",
       "route": "Target · covalent attachment",
       "drugId": "t-drug-osimertinib",
       "disease": "Non-small cell lung cancer",
@@ -3585,7 +3370,7 @@
     {
       "id": "t-res-met-trial",
       "gene": "MET",
-      "name": "Which assay defines a bypass-selected population?",
+      "name": "Assay selection for bypass signaling",
       "route": "Combination · randomized comparator",
       "drugId": "t-drug-savolitinib",
       "disease": "Non-small cell lung cancer",
@@ -3756,7 +3541,7 @@
     {
       "id": "t-res-flt3-sampling",
       "gene": "FLT3",
-      "name": "Who contributed paired mutation data?",
+      "name": "Participants with paired mutation data",
       "route": "Selection · kinase and alternate routes",
       "drugId": "t-drug-quizartinib",
       "disease": "Acute myeloid leukemia",

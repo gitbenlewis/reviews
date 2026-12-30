@@ -102,8 +102,10 @@ async function interact(page) {
   await select(page,"marker","Dll1");
   assert.match(await page.locator("main").innerText(),/Contact requires finer resolution/);
   await go(page,"case/validation");
-  await click(page,"claim","response");
-  assert.match(await page.locator("main").innerText(),/Supported by the experiment/);
+  assert.match(await page.locator("main").innerText(),/pathway inhibitor cannot distinguish the ligand isoforms/);
+  assert.equal(await page.locator('[data-set="claim"]').count(),0);
+  await go(page,"case/validation?claim=response");
+  assert.match(await page.locator("main").innerText(),/SCC9 responsiveness/);
   await go(page,"methods");
   await select(page,"goal","multi");
   assert.match(await page.locator(".recommend").innerText(),/independent biological replication/);
@@ -117,9 +119,7 @@ async function interact(page) {
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("dialog").isVisible(),false);
   await go(page,"exercise/E09");
-  await page.locator('[data-answer="0"]').click();
-  await action(page,"reset-answer");
-  assert.equal(await page.locator('.answers [aria-pressed="true"]').count(),0);
+  assert.match(await page.locator(".result").innerText(),/cell-count filter/);
   await page.locator('a[href*="exercise=E09"]').click();
   await root(page,"case/cellchat").waitFor();
   assert.match(await page.locator("main").innerText(),/Group filtered/);
@@ -154,8 +154,14 @@ async function audit(page) {
     for(const target of await verifyLayout(page))linked.add(target);
     if(route.startsWith("exercise/")) {
       const e=read("exercises").find(x=>route==="exercise/"+x.id);
-      await page.locator('[data-answer="'+e.answer+'"]').click();
-      assert.equal(await page.locator('[aria-live] h3').innerText(),"Correct");
+      assert.equal(await page.locator('h1').innerText(),e.title);
+      assert.ok((await page.locator('.result').innerText()).includes(e.result));
+      assert.ok((await page.locator('main').innerText()).includes(e.interpretation));
+      assert.equal(await page.locator('[data-answer],[data-action=reset-answer]').count(),0);
+    }else if(route.startsWith("lesson/")){
+      const topic=read("lessons").find(x=>route==="lesson/"+x.id);
+      assert.equal(await page.locator('h1').innerText(),topic.title);
+      assert.ok((await page.locator('main').innerText()).includes(topic.note));
     }
   }
   for(const route of linked)assert.ok(routes.has(route),"Broken internal link "+route);
@@ -176,7 +182,7 @@ async function audit(page) {
   await go(page,"case/cellchat");
   await page.locator(".jump").selectOption("nichenet");
   await root(page,"case/nichenet").waitFor();
-  console.log("Checked",routes.size,"reader routes, exercise keys, internal links and responsive layouts.");
+  console.log("Checked",routes.size,"reader routes, worked examples, internal links and responsive layouts.");
 }
 
 async function downloads(page) {

@@ -274,9 +274,8 @@
   "chapters": [
     {
       "number": 15,
-      "title": "Which tumors count?",
-      "question": "A colleague finds 94 tumors with a KRAS variant. Is the denominator 224, 276 or the entire colon project?",
-      "takeaway": "Name the study, the unit counted and the test that could reveal the event. Show exclusions before reporting a fraction.",
+      "title": "Eligible tumors and assay coverage",
+      "takeaway": "Excluded specimens and untested genes affect reported frequencies. The unit counted and the assay used define the population in which a finding could be observed.",
       "sections": [
         {
           "title": "A study has several populations",
@@ -288,7 +287,7 @@
           ]
         },
         {
-          "title": "Follow a case through two assays",
+          "title": "Cases with two assays",
           "text": "The Genomic Data Commons (GDC) organizes data by project, case, specimen and file. At the review snapshot, the colon project had 461 cases. Of these, 458 had an open STAR RNA count file, 428 had a masked somatic mutation file and 459 had at least one of the two. Adding 458 and 428 counts each shared case twice. Subtract 459 once to obtain 427 cases with both. Before comparing DNA with RNA, a researcher still has to match the specimens and check assay quality.",
           "refs": [
             "g-tcga-coad",
@@ -313,7 +312,7 @@
           ]
         },
         {
-          "title": "Ask who might appear twice",
+          "title": "Overlapping study populations",
           "text": "A study comparing earlier and later onset at MSK reused many of the same source keys. The two collections share 926 exact specimen keys and 946 person keys. Two biopsies can come from one person even when their specimen keys differ. The age study also distinguishes an analysis limited to microsatellite-stable disease. Within that selection, the age categories and panel coverage change again. These samples describe selected clinical series, so a difference between age groups cannot explain changing incidence in the population.",
           "refs": [
             "g-age-portal",
@@ -329,46 +328,16 @@
             "g-tcga-paper"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why does the 2012 portal calculation use 224 as its KRAS denominator?",
-          "choices": [
-            "All tumors outside that list lacked KRAS variants.",
-            "Those tumors entered exome sequencing.",
-            "That was the number of rectal tumors."
-          ],
-          "correct": 1,
-          "explanation": "A specimen needs an eligible assay to contribute to this calculation. Unmeasured specimens remain separate.",
-          "refs": [
-            "g-tcga-portal"
-          ]
-        },
-        {
-          "question": "A case has surgery RNA and mutation calls from a later biopsy. What can a case-level intersection establish?",
-          "choices": [
-            "Both kinds of files exist for that case.",
-            "The two assays used the same tissue.",
-            "The later clone was present at surgery."
-          ],
-          "correct": 0,
-          "explanation": "Case-level matching can locate candidates for further work. Specimen identifiers, collection dates and assay coverage are still needed.",
-          "refs": [
-            "g-api",
-            "g-tcga-coad"
-          ]
-        }
       ]
     },
     {
       "number": 16,
-      "title": "Whose RNA is in the tube?",
-      "question": "Two sections of one tumor give different expression profiles. Did the cancer cells change state, or did the sections contain different neighbors?",
-      "takeaway": "A bulk signal reflects both cell state and composition. Compare like measurements and preserve pairing when samples share a person.",
+      "title": "Cell composition in bulk RNA measurements",
+      "takeaway": "A bulk signal reflects both cell state and tissue composition. Paired samples from one person carry information about within-person changes.",
       "sections": [
         {
           "title": "Several voices in one specimen",
-          "text": "Imagine a biopsy through crowded malignant glands and another along a fibrotic edge. Each supplies RNA from epithelial cells, fibroblasts, immune cells and other neighbors. A bulk assay sums those contributions. An increase in a matrix transcript can reflect more fibroblast RNA, more transcription per fibroblast, or both. The mixture lab holds each cell profile fixed so you can see the first explanation in isolation. Its weights are shares of RNA. Unequal RNA yields can separate these from the shares of cells.",
+          "text": "Imagine a biopsy through crowded malignant glands and another along a fibrotic edge. Each supplies RNA from epithelial cells, fibroblasts, immune cells and other neighbors. A bulk assay sums those contributions. An increase in a matrix transcript can reflect more fibroblast RNA, more transcription per fibroblast, or both. The mixture model isolates the first explanation by holding each cell profile fixed. Its weights are shares of RNA. Unequal RNA yields can separate these from the shares of cells.",
           "refs": [
             "e-cms",
             "e-single"
@@ -382,14 +351,14 @@
           ]
         },
         {
-          "title": "Change the unit from a tissue to a cell",
+          "title": "From tissue measurements to single cells",
           "text": "Joanito and colleagues studied 373,058 single-cell transcriptomes from 63 people, focusing on 49,155 epithelial cells. They described two intrinsic malignant epithelial states, iCMS2 and iCMS3. A fibrotic CMS4 tumor could contain either. A microsatellite-stable tumor could have iCMS3 epithelium. This helps explain why two scales of classification can agree on some features and differ on others. Many cells from one biopsy still share one patient’s history.",
           "refs": [
             "e-single"
           ]
         },
         {
-          "title": "Read matched tissues",
+          "title": "Matched tissues in the Human Tumor Atlas Network",
           "text": "In the Human Tumor Atlas Network study, surgeons sampled normal colon, a primary tumor and metastases. The paper’s collection involved 31 people. Its cBioPortal view here contains 83 specimens from 29 people. For the expression profile, counts were summed across cells in each specimen, normalized per million and transformed with log1p, the logarithm of one plus the value. This pooled measure is called pseudobulk. It cannot reveal which individual cells coexpressed two genes.",
           "refs": [
             "g-htan-paper",
@@ -397,7 +366,7 @@
           ]
         },
         {
-          "title": "Pair before subtracting",
+          "title": "Within-person differences in KRT20",
           "text": "For KRT20, take the median within each person and tissue first. Among the 25 people with both primary and metastatic measurements, the primary median is 5.178 and the metastatic median is 5.146. Subtract those two summaries and the result is −0.032. Instead subtract each person’s primary value from their metastatic value and then take the median. That gives −0.420 on the same log1p scale. These are different questions. The person in the middle of one distribution need not be in the middle of the other.",
           "refs": [
             "g-htan-portal",
@@ -405,51 +374,22 @@
           ]
         },
         {
-          "title": "Look for the missing measurement",
+          "title": "Missing measurements and zero values for KRT5",
           "text": "Switch to KRT5. The median across some tissue groups is zero even though some paired values differ. Switch to MUC2. The selected portal profile returned no measurements for this gene, so the atlas leaves its medians blank. Neither observation establishes that a protein is absent from a particular cell. Tissue preparation, therapy, selection for surgery and the distribution of metastatic sites all affect what the study can show.",
           "refs": [
             "g-htan-portal",
             "g-htan-paper"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A CMS4 sample has iCMS2 malignant cells. How can both be true?",
-          "choices": [
-            "The bulk sample and the malignant epithelial subset describe different levels of organization.",
-            "The pathologist must have switched the samples.",
-            "Every CMS4 sample contains only fibroblasts."
-          ],
-          "correct": 0,
-          "explanation": "Fibrosis can contribute to a CMS4 profile with either intrinsic epithelial state.",
-          "refs": [
-            "e-single"
-          ]
-        },
-        {
-          "question": "A person contributes three metastases and one primary. How does the paired expression table handle this?",
-          "choices": [
-            "Select only the highest metastasis.",
-            "Count the primary three times.",
-            "Summarize within each tissue for that person before subtracting."
-          ],
-          "correct": 2,
-          "explanation": "The within-person tissue medians give one difference for each person who has both tissue types. The rule limits unequal weighting and can hide regional variation.",
-          "refs": [
-            "g-htan-portal"
-          ]
-        }
       ]
     },
     {
       "number": 17,
-      "title": "A resistance result has a date",
-      "question": "The primary tumor tested negative for a RAS alteration. Months later a plasma report lists a new EGFR change. Can both reports be right?",
-      "takeaway": "Read a specimen together with its collection date, prior exposure and assay limits. A variant can become detectable through selection or better sampling.",
+      "title": "Timing of resistance testing",
+      "takeaway": "A variant that appears after treatment may have become detectable through selection or improved sampling. The collection date and assay limits help interpret that change.",
       "sections": [
         {
-          "title": "Trace the specimen first",
+          "title": "Specimen collection over time",
           "text": "Build a timeline with one row per collection. Record the site, the method and what treatment occurred before that sample. A primary biopsy samples one region at one time. A later plasma sample can include DNA from several metastases in unequal proportions. A newly reported variant could have been rare or outside the earlier specimen. If the earlier assay omitted that gene or exon, the first result says nothing about when the change appeared.",
           "refs": [
             "e-esmo",
@@ -457,7 +397,7 @@
           ]
         },
         {
-          "title": "Separate the receptor from the signal below it",
+          "title": "EGFR and downstream signaling",
           "text": "Cetuximab and panitumumab bind the extracellular portion of the epidermal growth factor receptor, EGFR. A change in that surface may disrupt one antibody’s binding. A change in RAS can instead sustain signaling downstream even if the antibody still binds. Several mechanisms may coexist in one person. Finding a plausible surface change leaves open what drives growth in other lesions.",
           "refs": [
             "m-cet",
@@ -478,7 +418,7 @@
           ]
         },
         {
-          "title": "Look again after treatment changes",
+          "title": "Clonal changes during treatment",
           "text": "A clone is a population of cells descended from a common ancestor. When exposure changes, its relative contribution can change too. Serial plasma studies found that some alterations associated with resistance became less abundant after withdrawal of EGFR blockade. A population decay curve cannot give a date when one person’s lesions have all lost resistance. An apparent disappearance can also reflect low overall tumor DNA in the tube.",
           "refs": [
             "e-decay",
@@ -486,7 +426,7 @@
           ]
         },
         {
-          "title": "Read the screening funnel",
+          "title": "Plasma selection in CHRONOS",
           "text": "CHRONOS used plasma testing to select people for another course of EGFR blockade, this time with panitumumab. Eligibility also required an earlier objective response followed by progression on an EGFR-directed regimen, then treatment without EGFR blockade. Of 52 screened, 16 had a monitored resistance change. Of the 36 molecularly eligible people, six failed other clinical criteria and three received different care. Eight of the 27 treated had a partial response, including two unconfirmed responses. No randomized control group measured the benefit of the screening strategy itself.",
           "refs": [
             "e-ch"
@@ -500,46 +440,15 @@
             "m-adapt"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why do S492R in a report and S468R in 5SX5 refer to the same EGFR change?",
-          "choices": [
-            "They are two mutations in neighboring domains.",
-            "The structure uses numbering after a 24-residue signal peptide.",
-            "Arginine has 24 more atoms than serine."
-          ],
-          "correct": 1,
-          "explanation": "The deposited chain mapping aligns position 468 to precursor residue 492. The offset is specific to this sequence convention.",
-          "refs": [
-            "m-src-5SX5",
-            "m-pan",
-            "m-res"
-          ]
-        },
-        {
-          "question": "Which denominator supports the reported CHRONOS treatment response?",
-          "choices": [
-            "52 screened",
-            "36 molecularly eligible",
-            "27 treated under the protocol"
-          ],
-          "correct": 2,
-          "explanation": "The nine additional molecularly eligible people were outside the treatment analysis. A response among treated participants does not measure the effect of screening all 52.",
-          "refs": [
-            "e-ch"
-          ]
-        }
       ]
     },
     {
       "number": 18,
-      "title": "What can a blood result predict?",
-      "question": "If a positive test flags a high risk of recurrence, does treating at that moment improve the outcome?",
-      "takeaway": "Specify the population, test, clock and intervention. Prognostic information and the benefit of acting on it require different evidence.",
+      "title": "Blood biomarkers and recurrence risk",
+      "takeaway": "A marker may predict recurrence in a particular population. Evidence for benefit from acting on the result requires a comparison of management strategies.",
       "sections": [
         {
-          "title": "Name the intended use",
+          "title": "Intended use of plasma testing",
           "text": "Cell-free DNA consists of fragments released into blood. Circulating tumor DNA (ctDNA) is the portion that came from cancer cells. A screening assay asks whether a person without symptoms might have a lesion. After surgery, an assay can look for molecular residual disease before a lesion appears on imaging. In metastatic disease, it can look for a resistance variant. Each setting changes what was measured, who was tested and which comparison would establish usefulness.",
           "refs": [
             "e-eclipse",
@@ -548,7 +457,7 @@
           ]
         },
         {
-          "title": "Ask what the assay tracked",
+          "title": "Features tracked by the assay",
           "text": "A tumor-informed assay selects features from a known tumor. A plasma-only approach may examine a predefined set of variants, methylation patterns or other signals. A panel optimized for known changes can miss a newly acquired resistance mechanism. Some changes in cell-free DNA come from expanding blood cell clones, a process called clonal hematopoiesis. Comparing white blood cells with plasma can help identify this source. A plasma variant alone cannot prove an inherited syndrome.",
           "refs": [
             "e-chip",
@@ -557,7 +466,7 @@
           ]
         },
         {
-          "title": "Inspect a quiet tube",
+          "title": "Interpretation of a negative result",
           "text": "A negative result means that the assay did not detect its target in that draw. The amount of tumor DNA reaching blood depends on disease burden and location. Research in peritoneal metastases found less tumor DNA in plasma than in liver-dominant comparisons. A 2026 secondary analysis also highlighted isolated peritoneal relapse among recurrences with negative blood tests. A missed visit, a failed assay and a valid negative test must occupy different fields.",
           "refs": [
             "e-fluid",
@@ -565,8 +474,8 @@
           ]
         },
         {
-          "title": "Start the clock at a common point",
-          "text": "Suppose a study groups patients using a sample due twelve weeks after surgery. A person who relapsed at week eight could never enter the recurrence-free week-twelve group. Starting follow-up at surgery while assigning groups from later tests would use future information. In a landmark analysis, specify the assessment time, restrict the analysis to people still observed and event-free then, and compare subsequent outcomes. Report separately who lacked a valid result. Moving the landmark changes the population.",
+          "title": "A common starting point for follow-up",
+          "text": "Suppose a study groups patients using a sample due twelve weeks after surgery. A person who relapsed at week 8 could never enter the recurrence-free week-12 group. Starting follow-up at surgery while assigning groups from later tests would use future information. In a landmark analysis, specify the assessment time, restrict the analysis to people still observed and event-free then, and compare subsequent outcomes. Report separately who lacked a valid result. Moving the landmark changes the population.",
           "refs": [
             "e-galaxy",
             "e-altair",
@@ -574,7 +483,7 @@
           ]
         },
         {
-          "title": "Separate risk from clinical utility",
+          "title": "Prognostic evidence from GALAXY",
           "text": "GALAXY followed resected patients and linked postoperative ctDNA detection with subsequent recurrence. The observational design leaves treatment choices open to confounding. DYNAMIC-III randomized a testing strategy in stage III colon cancer. Its negative-stratum de-escalation comparison missed the prespecified noninferiority criterion, and escalation in the positive stratum did not improve recurrence-free survival. A strong risk marker can identify a difficult problem even when a tested response to it falls short.",
           "refs": [
             "e-galaxy",
@@ -582,40 +491,10 @@
           ]
         },
         {
-          "title": "Read the primary analysis first",
+          "title": "The primary analysis in ALTAIR",
           "text": "ALTAIR asked a later question. Patients had detectable ctDNA after the relevant treatment period and no radiological recurrence. Randomization compared trifluridine–tipiracil with placebo. The trial did not meet its primary disease-free survival endpoint. An additional central review after the database was locked serves a different evidentiary role. Before acting on an earlier signal, ask whether the intervention changes how long people live or remain well, and what harms earlier exposure adds.",
           "refs": [
             "e-altair"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A blood draw was missed, and a later draw passed quality checks with no signal. How should these appear?",
-          "choices": [
-            "Missing, then undetected",
-            "Two negative samples",
-            "Two relapses"
-          ],
-          "correct": 0,
-          "explanation": "A missed draw provides no assay result. A valid negative describes only the tested sample and the assay’s detection limit.",
-          "refs": [
-            "e-esmo",
-            "e-shed"
-          ]
-        },
-        {
-          "question": "A person relapsed at week 8. Can that person enter a recurrence-free week-12 landmark comparison?",
-          "choices": [
-            "Yes, as a negative result.",
-            "Yes, if a stored sample tests positive.",
-            "No. The event came before the comparison began."
-          ],
-          "correct": 2,
-          "explanation": "The week-12 analysis asks about subsequent risk among people who reached that point event-free. Earlier recurrences must be reported separately.",
-          "refs": [
-            "e-galaxy",
-            "e-time"
           ]
         }
       ]
@@ -625,7 +504,7 @@
     {
       "id": "e-screen",
       "name": "A positive stool test",
-      "question": "Has a cancer already been diagnosed?",
+      "question": "A positive screening result requires diagnostic evidence to establish cancer.",
       "stages": [
         {
           "time": "Invitation",
@@ -654,7 +533,7 @@
     {
       "id": "e-young",
       "name": "Symptoms at age 37",
-      "question": "Does a future screening date settle a present symptom?",
+      "question": "A screening schedule and the evaluation of a current symptom serve different purposes.",
       "stages": [
         {
           "time": "First visit",
@@ -684,7 +563,7 @@
     {
       "id": "e-family",
       "name": "Two missing proteins",
-      "question": "Does loss of MLH1 and PMS2 establish a familial syndrome?",
+      "question": "Loss of MLH1 and PMS2 in a tumor leaves the inherited cause unresolved.",
       "stages": [
         {
           "time": "Biopsy",
@@ -714,7 +593,7 @@
     {
       "id": "e-polyp",
       "name": "An interrupted deep edge",
-      "question": "Can this specimen establish complete local removal?",
+      "question": "An interrupted deep edge can leave completeness of excision uncertain.",
       "stages": [
         {
           "time": "Procedure",
@@ -745,7 +624,7 @@
     {
       "id": "e-colon",
       "name": "Case A · After colon surgery",
-      "question": "Which endpoint fits a resected tumor?",
+      "question": "After colon surgery, the study endpoint concerns subsequent events.",
       "stages": [
         {
           "time": "Colectomy",
@@ -782,7 +661,7 @@
     {
       "id": "e-rectum",
       "name": "Case B · The primary remains",
-      "question": "What can a year of clinical follow-up establish?",
+      "question": "A year of clinical follow-up describes response over a defined interval.",
       "stages": [
         {
           "time": "Pelvic staging",
@@ -819,7 +698,7 @@
     {
       "id": "e-blood",
       "name": "A signal before a scan",
-      "question": "Does detecting recurrence sooner establish benefit from early treatment?",
+      "question": "Earlier detection alone cannot establish a benefit from early treatment.",
       "stages": [
         {
           "time": "Week 4",
@@ -838,7 +717,7 @@
         }
       ],
       "conclusion": "A trial must compare actions triggered by detection and measure outcomes and harms.",
-      "limitation": "This course illustrates timing. It cannot demonstrate that all positive signals become radiological recurrences.",
+      "limitation": "This fictional timeline illustrates the timing of detection. It cannot demonstrate that all positive signals become radiological recurrences.",
       "refs": [
         "e-galaxy",
         "e-time",
@@ -849,7 +728,7 @@
     {
       "id": "e-liver",
       "name": "Two lesions in the liver",
-      "question": "Is the word metastatic enough to describe the options?",
+      "question": "The distribution of metastases adds information beyond the stage label.",
       "stages": [
         {
           "time": "Staging",
@@ -876,8 +755,8 @@
     },
     {
       "id": "e-side",
-      "name": "Where did the biopsy come from?",
-      "question": "Does a liver sample make the primary right-sided?",
+      "name": "The biopsy site and primary location",
+      "question": "The liver biopsy site and the side of the primary tumor are distinct.",
       "stages": [
         {
           "time": "Referral",
@@ -906,7 +785,7 @@
     {
       "id": "e-braf",
       "name": "A V600E result in two settings",
-      "question": "Does one variant always answer the same question?",
+      "question": "The significance of BRAF V600E depends on the setting.",
       "stages": [
         {
           "time": "Original tissue",
@@ -937,7 +816,7 @@
     {
       "id": "e-kras",
       "name": "A dated approval notice",
-      "question": "Can an old approval page establish current US status?",
+      "question": "An earlier approval notice records status at a particular date.",
       "stages": [
         {
           "time": "Report",
@@ -966,7 +845,7 @@
     {
       "id": "e-escape",
       "name": "A new signal after cetuximab",
-      "question": "Can an EGFR result identify the lesion that is growing?",
+      "question": "A plasma EGFR result may not locate the lesion that is growing.",
       "stages": [
         {
           "time": "Baseline",
@@ -1048,7 +927,7 @@
     },
     {
       "id": "e-lab-cohorts",
-      "name": "Who enters the denominator?",
+      "name": "Assay coverage and denominators",
       "summary": "Count people, specimens and assays. Compare two file filters, explore panel membership or inspect matched primary and metastatic RNA measurements.",
       "limitation": "These collections overlap and use different selection rules. Missing measurements remain unavailable. Counts describe the named collection, with no adjustment for referral or treatment history.",
       "refs": [
@@ -1059,9 +938,9 @@
     },
     {
       "id": "e-lab-mixture",
-      "name": "Whose signal changed?",
+      "name": "Cell mixture and expression",
       "summary": "Keep the expression programs of three cell populations fixed. Change their shares of the RNA in a fictional sample.",
-      "limitation": "Arbitrary linear RNA units and invented pure profiles. Each weight represents a share of input RNA. This exercise does not fit a classifier or infer the fraction of cells.",
+      "limitation": "Arbitrary linear RNA units and invented pure profiles. Each weight represents a share of input RNA. This model does not fit a classifier or infer the fraction of cells.",
       "refs": [
         "e-cms",
         "e-single"
@@ -1079,7 +958,7 @@
     },
     {
       "id": "e-lab-response",
-      "name": "When has a response lasted a year?",
+      "name": "Response duration at one year",
       "summary": "Change the assessor, inspect the eligible denominator and compare the start of two clinical clocks.",
       "limitation": "The two assessments come from one single-arm study. Their eligible sets can overlap. A confidence interval describes sampling uncertainty under a binomial model. It cannot remove selection or measurement bias.",
       "refs": [
@@ -1101,7 +980,7 @@
     },
     {
       "id": "e-lab-trials",
-      "name": "Can the studies be compared?",
+      "name": "Trial populations and endpoints",
       "summary": "Select any two analysis records. Align population, comparator, assessor, follow-up, uncertainty and harms before reading the result.",
       "limitation": "A single trial can contribute multiple analyses and follow-up reports. Side-by-side estimates cannot rank treatments across different studies.",
       "refs": [
@@ -2071,141 +1950,141 @@
       "id": "e-read-1",
       "first": "c-atomic",
       "second": "c-azur-icr",
-      "question": "What does a favorable result mean in each trial?",
+      "question": "Different definitions of a favorable outcome",
       "answer": "Both involve defective repair. ATOMIC randomized patients after colon resection and followed recurrence or death. AZUR-1 followed a clinical response over time with the rectal primary initially in place. Their endpoints have different clocks and comparators."
     },
     {
       "id": "e-read-2",
       "first": "c-azur-icr",
       "second": "c-azur-inv",
-      "question": "Why do two reviews of a single trial give different percentages?",
+      "question": "Two assessments within one trial",
       "answer": "Response calls and the date of first qualifying response can change who has enough follow-up. Use the paired numerator and denominator printed for each assessor. Aggregate counts do not show patient-level agreement."
     },
     {
       "id": "e-read-3",
       "first": "c-azur-icr",
       "second": "c-msk-rectal",
-      "question": "Can the two series be combined as a single response rate?",
+      "question": "Limits of pooling response series",
       "answer": "Keep trial, assessment schedule, eligibility, response definition and maturity separate. Even striking responses in a single-arm series do not establish a comparative survival benefit."
     },
     {
       "id": "e-read-4",
       "first": "c-atomic",
       "second": "c-niche2",
-      "question": "How does surgery change what can be measured?",
+      "question": "Surgery and measurable outcomes",
       "answer": "In a preoperative study the resected tissue can reveal treatment response. After complete resection investigators must follow participants for recurrence or death. The regimens and designs also differ."
     },
     {
       "id": "e-read-5",
       "first": "c-dynamic",
       "second": "c-dynamic3",
-      "question": "Does a successful stage II strategy settle the question for stage III?",
+      "question": "Stage II and stage III treatment strategies",
       "answer": "Different risk groups, treatment rules and noninferiority criteria make these separate questions. A negative postoperative test does not imply zero recurrence risk."
     },
     {
       "id": "e-read-6",
       "first": "c-galaxy",
       "second": "c-altair",
-      "question": "Does risk separation establish benefit from an intervention?",
+      "question": "Risk separation and intervention benefit",
       "answer": "GALAXY observed outcomes by molecular status. ALTAIR randomized an intervention in people with molecular detection and no radiological recurrence. Both sit within CIRCULATE-Japan. Avoid treating their reports as independent cohorts for a pooled count."
     },
     {
       "id": "e-read-7",
       "first": "c-altair",
       "second": "c-altair-central",
-      "question": "Why does a different assessment change the interpretation?",
+      "question": "Prespecified and alternative assessments",
       "answer": "The prespecified investigator analysis governs the primary conclusion. A later central reassessment changed classification in some cases. A nominal result in that additional analysis cannot silently replace the primary endpoint."
     },
     {
       "id": "e-read-8",
       "first": "c-ascolt",
       "second": "c-alascca",
-      "question": "Do the aspirin trials ask the same question?",
+      "question": "Eligibility and dosing in the aspirin trials",
       "answer": "Selection for a PI3K pathway alteration, dose, disease setting and endpoint matter. Keep recurrence and disease-free survival distinct and review bleeding risk. The data cannot establish an individual indication."
     },
     {
       "id": "e-read-9",
       "first": "c-prospect",
       "second": "c-opra-long",
-      "question": "Which part of local treatment was being reconsidered?",
+      "question": "Local treatment components under study",
       "answer": "PROSPECT allowed selected patients to avoid routine radiation within a strategy that included surgery. OPRA randomized treatment sequence and used response to guide organ preservation. It did not randomize complete responders to observation versus surgery."
     },
     {
       "id": "e-read-10",
       "first": "c-rapido",
       "second": "c-prodige23",
-      "question": "Can shorter and longer radiation schedules be ranked from these two trials?",
+      "question": "Radiation schedules in different study designs",
       "answer": "Eligibility, chemotherapy, ordering of treatment and endpoints differ. Inspect distant events, local control and long-term toxicity separately. A composite outcome can conceal opposing components."
     },
     {
       "id": "e-read-11",
       "first": "c-kn177",
       "second": "c-cm8hw",
-      "question": "Who qualified for the immunotherapy comparison?",
+      "question": "Eligibility for the immunotherapy comparison",
       "answer": "Look for assay confirmation, treatment history and the randomized control. Multiple CheckMate 8HW comparisons share patients. Comparing results across trials cannot rank regimens."
     },
     {
       "id": "e-read-12",
       "first": "c-breakwater-orr",
       "second": "c-breakwater",
-      "question": "Was the response analysis performed in the full time-to-event population?",
+      "question": "Response and time-to-event analysis populations",
       "answer": "The early response report used the first randomized participants in each comparison group. The later analysis followed a larger randomized population. Keep the cutoff and the endpoint attached to the estimate."
     },
     {
       "id": "e-read-13",
       "first": "c-breakwater",
       "second": "c-breakwater-folfiri",
-      "question": "Does the backbone change the evidence?",
+      "question": "Evidence with different chemotherapy backbones",
       "answer": "The FOLFIRI cohort and the mFOLFOX6 comparison have distinct participants and endpoints. A common targeted pair does not make these two cohorts a randomized comparison of chemotherapy backbones."
     },
     {
       "id": "e-read-14",
       "first": "c-krystal1",
       "second": "c-krystal10",
-      "question": "Why keep a withdrawn indication in the history?",
+      "question": "The history of a withdrawn indication",
       "answer": "A response signal in a selected previously treated group and a randomized second-line comparison answer different questions. Read the subsequent US withdrawal with both studies. A historical regulatory action is not a current indication."
     },
     {
       "id": "e-read-15",
       "first": "c-krystal10",
       "second": "c-codebreak300",
-      "question": "Are the two KRAS G12C programs interchangeable?",
+      "question": "Differences between the KRAS G12C programs",
       "answer": "These combinations, prior therapy requirements and comparators differ. Check the dated decision for each drug pair. An indirect contrast cannot determine superiority."
     },
     {
       "id": "e-read-16",
       "first": "c-paradigm",
       "second": "c-chronos",
-      "question": "What changed between first exposure and re-exposure to EGFR blockade?",
+      "question": "First exposure and re-exposure to EGFR blockade",
       "answer": "PARADIGM studied initial treatment under defined RAS and sidedness criteria. CHRONOS reselected previously treated patients using plasma findings. The latter has no randomized comparator."
     },
     {
       "id": "e-read-17",
       "first": "c-sunlight",
       "second": "c-fresco2",
-      "question": "How do later-line populations differ?",
+      "question": "Prior therapy in later-line populations",
       "answer": "Check refractory disease definitions and previous exposure, particularly to trifluridine–tipiracil or regorafenib. The control groups differ. A pair of survival medians does not tell a reader which treatment to give first."
     },
     {
       "id": "e-read-18",
       "first": "c-azur-icr",
       "second": "c-azur2",
-      "question": "Does the rectal response result tell us how often people with colon cancer will remain event-free?",
+      "question": "Rectal response and event-free outcomes in colon cancer",
       "answer": "AZUR-1 measured sustained clinical response in the rectum. AZUR-2 randomizes people with resectable colon cancer and plans to measure event-free survival with independent review. Surgery is part of its design. The AZUR-2 protocol supplies the question. The AZUR-1 percentage cannot supply its answer."
     },
     {
       "id": "e-read-19",
       "first": "c-circulate",
       "second": "c-circulate-us",
-      "question": "Do these CIRCULATE records describe the same trial?",
+      "question": "Distinct trials using the CIRCULATE name",
       "answer": "The German and Austrian trial reported a stage II comparison among people with detectable postoperative tumor DNA. CIRCULATE-US has a different registration, admits selected stage II and III disease and separates the initial blood results into distinct treatment comparisons. Read the planned outcomes in each group before looking for an estimate."
     }
   ],
   "exercises": [
     {
       "id": "e-ex-screening",
-      "name": "Following a positive result",
-      "question": "How do 100 and 1,000 cancers among 20,000 screened change the fraction of positive tests that identify cancer?",
+      "name": "Positive screening results",
+      "question": "The fraction of positive tests identifying cancer differs between 100 and 1,000 cancers among 20,000 people screened.",
       "method": "Use the two fictional rows with 80% sensitivity and 95% specificity. Calculate a two-by-two table, then divide true positives by all positive tests.",
       "interpretation": "At the lower frequency, 80 of 1,075 positive screens identify cancer (7.4%). At the higher frequency, 800 of 1,750 do (45.7%). Accuracy assumptions are fixed. The populations differ.",
       "refs": [
@@ -2216,8 +2095,8 @@
     },
     {
       "id": "e-ex-overlap",
-      "name": "Counting two assays",
-      "question": "How many cases have both STAR RNA counts and masked mutation files?",
+      "name": "Assay overlap",
+      "question": "The intersection counts cases with both STAR RNA counts and masked mutation files.",
       "method": "Use the two GDC projects separately. Add the two single-assay counts, subtract the union, then calculate each of the other three cells.",
       "interpretation": "427 of 461 colon and 152 of 172 rectal cases had both file types. Use specimen-level identifiers before attempting a matched analysis.",
       "refs": [
@@ -2228,8 +2107,8 @@
     },
     {
       "id": "e-ex-selection",
-      "name": "Before dividing by the full study",
-      "question": "Which clinical sequencing specimens could show a TCF7L2 alteration?",
+      "name": "TCF7L2 coverage",
+      "question": "Only some clinical sequencing specimens had an opportunity to show a TCF7L2 alteration.",
       "method": "In the Yaeger MSK series, compare all-sample KRAS and TCF7L2 for any qualifying call. Reconcile off-panel exclusions, then calculate fractions by eligible specimen and person.",
       "interpretation": "The TCF7L2 numerator is 124 of 920 specimens and 122 of 900 people. The smaller panel omitted this gene. A person counts once if any eligible sample has the change.",
       "refs": [
@@ -2239,8 +2118,8 @@
     },
     {
       "id": "e-ex-mixture",
-      "name": "An expression change with fixed cells",
-      "question": "Can the matrix signal double while the profile of every cell group remains fixed?",
+      "name": "Expression changes with fixed cell profiles",
+      "question": "A change in composition can double the matrix signal while the profile of every cell group stays fixed.",
       "method": "Multiply the fictional linear profiles by epithelial, stromal and immune RNA shares of 60/25/15%, then 30/55/15%. Add contributions within markers.",
       "interpretation": "The matrix signal rises from 23.85 to 50.25. The shared marker stays at 30. These invented input weights describe RNA contributions, not measured cell counts.",
       "refs": [
@@ -2250,8 +2129,8 @@
     },
     {
       "id": "e-ex-blood",
-      "name": "A clock set after surgery",
-      "question": "Who can enter a postoperative week-4 or week-12 analysis of subsequent recurrence?",
+      "name": "Follow-up after surgery",
+      "question": "Postoperative analyses at weeks 4 and 12 define separate populations for subsequent recurrence.",
       "method": "For each landmark, remove prior recurrences, then people no longer observed, then missing draws. Tally later events, event-free follow-up through week 52 and unknown outcomes by result.",
       "interpretation": "Ten fictional participants enter at week 4 and eight at week 12. Earlier recurrences and short follow-up change the groups. Avoid converting incomplete observation into a negative outcome.",
       "refs": [
@@ -2261,8 +2140,8 @@
     },
     {
       "id": "e-ex-response",
-      "name": "Rebuilding an interval",
-      "question": "Which AZUR-1 interval agrees with the two-sided exact calculation?",
+      "name": "The AZUR-1 interval",
+      "question": "The reported intervals can be compared with a two-sided exact calculation.",
       "method": "Use each assessment’s reported numerator and eligible denominator. Recompute the 95% Clopper–Pearson interval and compare it with Table 13. Keep the 154 treated people in view.",
       "interpretation": "54/116 gives 46.6% with limits 37.2–56.0%. The notice prints 27% as the lower limit. The label and calculation agree at 37% when rounded. The separate investigator estimate is 98/144.",
       "refs": [

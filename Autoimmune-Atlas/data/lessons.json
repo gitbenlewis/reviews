@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "What happens after an antibody binds?",
+    "title": "Antibody binding and tissue function",
     "organ": "thyroid",
     "steps": [
       "Antibody",
@@ -10,7 +10,7 @@
     ],
     "body": "An antibody recognizes a molecular feature. What happens next depends on where it binds and what the target normally does. An antibody can activate a receptor, disorganize it, mark a cell for removal or simply reveal that recognition occurred.",
     "example": "Thyroid cells respond to a signal by making hormone. In Graves’ disease a stimulating antibody can imitate that signal. At a nerve–muscle junction, losing usable receptors can make the muscle less likely to respond.",
-    "limit": "Ask which measurement establishes binding and which demonstrates a change in function. A positive binding assay can answer only the first question.",
+    "limit": "A binding assay shows recognition of the target. Demonstrating a change in tissue function requires a separate measurement.",
     "profiles": [
       10,
       21
@@ -21,23 +21,11 @@
       "mg",
       "mg2",
       "ana"
-    ],
-    "qs": [
-      {
-        "statement": "A stimulating antibody can increase organ output.",
-        "answer": true,
-        "why": "A receptor can respond to an antibody as if its normal signal had arrived."
-      },
-      {
-        "statement": "Binding always causes tissue damage.",
-        "answer": false,
-        "why": "Functional effects vary, and a measured antibody can be a marker without a demonstrated damaging role."
-      }
     ]
   },
   {
     "id": 2,
-    "title": "How does the immune system tolerate its own tissues?",
+    "title": "Tolerance to the body’s own tissues",
     "organ": "immune",
     "steps": [
       "Developing cell",
@@ -56,23 +44,11 @@
       "path",
       "aps1",
       "ipex"
-    ],
-    "qs": [
-      {
-        "statement": "A single self-reactive lymphocyte establishes disease.",
-        "answer": false,
-        "why": "Self-reactivity and tissue injury are different observations."
-      },
-      {
-        "statement": "Immune regulation continues after cells leave their site of development.",
-        "answer": true,
-        "why": "Peripheral control remains important because initial selection is incomplete."
-      }
     ]
   },
   {
     "id": 3,
-    "title": "Is every inflammatory disease autoimmune?",
+    "title": "Autoimmunity and other forms of inflammation",
     "organ": "immune",
     "steps": [
       "Trigger",
@@ -95,23 +71,11 @@
       "crohn",
       "scope",
       "basics"
-    ],
-    "qs": [
-      {
-        "statement": "An innate inflammatory pathway can cause disease without an identified self-antigen.",
-        "answer": true,
-        "why": "This is a defining idea behind autoinflammation."
-      },
-      {
-        "statement": "A condition listed in the NIH portfolio must have proven autoimmune causation.",
-        "answer": false,
-        "why": "The portfolio also includes coexisting and related conditions."
-      }
     ]
   },
   {
     "id": 4,
-    "title": "When does one disease affect several organs?",
+    "title": "Multiorgan disease",
     "organ": "kidney",
     "steps": [
       "Immune response",
@@ -132,23 +96,11 @@
       "diabetes",
       "hashi",
       "conrad"
-    ],
-    "qs": [
-      {
-        "statement": "Lupus nephritis always represents a second independent disease.",
-        "answer": false,
-        "why": "Kidney involvement can be part of the same systemic illness."
-      },
-      {
-        "statement": "One person can contribute to two disease-specific totals.",
-        "answer": true,
-        "why": "Separate disease counts can overlap even in a single study."
-      }
     ]
   },
   {
     "id": 5,
-    "title": "What evidence supports a causal claim?",
+    "title": "Evidence for causation",
     "organ": "muscle",
     "steps": [
       "Association",
@@ -167,23 +119,11 @@
       "proof",
       "mg2",
       "satoh"
-    ],
-    "qs": [
-      {
-        "statement": "A direct effect on a receptor gives information beyond an association.",
-        "answer": true,
-        "why": "It provides a possible functional link between recognition and altered signaling."
-      },
-      {
-        "statement": "A positive response to broad immune suppression identifies the unique cause.",
-        "answer": false,
-        "why": "Several cell types and signals can change at once."
-      }
     ]
   },
   {
     "id": 6,
-    "title": "How does HLA shape recognition?",
+    "title": "HLA and antigen recognition",
     "organ": "gut",
     "steps": [
       "Peptide",
@@ -201,23 +141,11 @@
       "gluten",
       "celiac",
       "path"
-    ],
-    "qs": [
-      {
-        "statement": "The antigen in every celiac antibody assay is the same peptide recognized by a T cell.",
-        "answer": false,
-        "why": "Gluten peptides and the enzyme transglutaminase are distinct targets."
-      },
-      {
-        "statement": "An HLA association can be biologically informative without predicting an individual outcome.",
-        "answer": true,
-        "why": "Molecular binding helps explain susceptibility but leaves other factors unresolved."
-      }
     ]
   },
   {
     "id": 7,
-    "title": "Can two diseases share a genetic signal?",
+    "title": "Shared genetic associations",
     "organ": "gene",
     "steps": [
       "Marker",
@@ -236,23 +164,11 @@
       "stat",
       "statfull",
       "gwas"
-    ],
-    "qs": [
-      {
-        "statement": "Two phenotypes can share an associated locus.",
-        "answer": true,
-        "why": "The STAT4 region is one example of a signal reported for two conditions."
-      },
-      {
-        "statement": "The nearest gene must cause the association.",
-        "answer": false,
-        "why": "Linked variants can affect regulation at a distance or tag another change."
-      }
     ]
   },
   {
     "id": 8,
-    "title": "What can a rare genetic disorder teach us?",
+    "title": "Single-gene disorders of immune regulation",
     "organ": "gene",
     "steps": [
       "Gene function",
@@ -271,23 +187,11 @@
       "aps1",
       "ipex",
       "path"
-    ],
-    "qs": [
-      {
-        "statement": "AIRE and FOXP3 describe interchangeable checkpoints.",
-        "answer": false,
-        "why": "AIRE supports antigen display during selection, while FOXP3 is central to regulatory T cells."
-      },
-      {
-        "statement": "A rare disorder can reveal a mechanism relevant to more common disease.",
-        "answer": true,
-        "why": "It can identify a pathway without explaining every case of a common disorder."
-      }
     ]
   },
   {
     "id": 9,
-    "title": "Does an exposure before disease prove causation?",
+    "title": "Exposure, timing and causality",
     "organ": "brain",
     "steps": [
       "Exposure",
@@ -306,23 +210,11 @@
       "ebv",
       "ms",
       "path"
-    ],
-    "qs": [
-      {
-        "statement": "Stored samples can help establish temporal order.",
-        "answer": true,
-        "why": "The samples were taken before the clinical event being studied."
-      },
-      {
-        "statement": "Exposure history alone identifies who will develop multiple sclerosis.",
-        "answer": false,
-        "why": "Even a strong population association leaves substantial individual uncertainty."
-      }
     ]
   },
   {
     "id": 10,
-    "title": "Whose experience reaches a cohort?",
+    "title": "Representation in clinical cohorts",
     "organ": "pregnancy",
     "steps": [
       "Life stage",
@@ -343,23 +235,11 @@
       "conrad",
       "abend",
       "satoh"
-    ],
-    "qs": [
-      {
-        "statement": "The first code in a health record dates the first immune change.",
-        "answer": false,
-        "why": "The first recorded encounter may occur years later."
-      },
-      {
-        "statement": "Access to testing can change recorded incidence.",
-        "answer": true,
-        "why": "Detecting cases depends in part on who reaches a clinician and what gets measured."
-      }
     ]
   },
   {
     "id": 11,
-    "title": "What does a self-reactive T cell do?",
+    "title": "Self-reactive T cells",
     "organ": "pancreas",
     "steps": [
       "Recognition",
@@ -377,23 +257,11 @@
       "path",
       "diabetes",
       "stages"
-    ],
-    "qs": [
-      {
-        "statement": "Islet antibodies directly count tissue T cells.",
-        "answer": false,
-        "why": "The assay detects circulating antibodies, a separate component of the response."
-      },
-      {
-        "statement": "T cells can contribute through several routes.",
-        "answer": true,
-        "why": "Direct injury and support of other immune cells are distinct functions."
-      }
     ]
   },
   {
     "id": 12,
-    "title": "Can antibodies persist after B cells fall?",
+    "title": "Persistent antibodies after B-cell depletion",
     "organ": "immune",
     "steps": [
       "B cell",
@@ -411,23 +279,11 @@
     "refs": [
       "bcells",
       "mg2"
-    ],
-    "qs": [
-      {
-        "statement": "Existing antibody can persist after a fall in circulating B cells.",
-        "answer": true,
-        "why": "Plasma cells may remain and antibodies already in circulation take time to clear."
-      },
-      {
-        "statement": "A blood count describes every B cell in tissue.",
-        "answer": false,
-        "why": "The sampled compartment limits what the measurement represents."
-      }
     ]
   },
   {
     "id": 13,
-    "title": "Can an antibody turn a signal up or down?",
+    "title": "Receptor stimulation and blockade",
     "organ": "thyroid",
     "steps": [
       "Binding site",
@@ -446,23 +302,11 @@
       "graves",
       "mg2",
       "lung"
-    ],
-    "qs": [
-      {
-        "statement": "All receptor antibodies switch signaling off.",
-        "answer": false,
-        "why": "Some can act like an activating signal."
-      },
-      {
-        "statement": "An antibody can change receptor abundance.",
-        "answer": true,
-        "why": "At the neuromuscular junction, some antibodies accelerate receptor loss."
-      }
     ]
   },
   {
     "id": 14,
-    "title": "Where do immune complexes go?",
+    "title": "Immune complexes and tissue deposition",
     "organ": "kidney",
     "steps": [
       "Antigen and antibody",
@@ -483,23 +327,11 @@
       "complement",
       "gbm",
       "path"
-    ],
-    "qs": [
-      {
-        "statement": "Severe inflammation can occur with little visible immunoglobulin deposition.",
-        "answer": true,
-        "why": "A pauci-immune pattern can accompany destructive vessel inflammation."
-      },
-      {
-        "statement": "All kidney antibodies produce granular deposits.",
-        "answer": false,
-        "why": "Binding to a continuous basement membrane can produce linear staining."
-      }
     ]
   },
   {
     "id": 15,
-    "title": "What can a cytokine signature tell us?",
+    "title": "Cytokine signaling and gene expression",
     "organ": "immune",
     "steps": [
       "Cell signal",
@@ -521,23 +353,11 @@
       "jak",
       "psor",
       "ssc"
-    ],
-    "qs": [
-      {
-        "statement": "A high RNA signature directly measures a drug’s clinical benefit.",
-        "answer": false,
-        "why": "It reflects a molecular pattern, while benefit requires an outcome measured in people."
-      },
-      {
-        "statement": "A shift in cell mixture can change a blood signature.",
-        "answer": true,
-        "why": "Whole-blood RNA combines contributions from different cell populations."
-      }
     ]
   },
   {
     "id": 16,
-    "title": "Why can lupus look different across organs?",
+    "title": "Organ involvement in lupus",
     "organ": "kidney",
     "steps": [
       "Circulating markers",
@@ -558,23 +378,11 @@
       "monitor",
       "t1",
       "t2"
-    ],
-    "qs": [
-      {
-        "statement": "Two people with the same broad diagnosis can have different active organs.",
-        "answer": true,
-        "why": "A shared disease label allows more than one organ pattern."
-      },
-      {
-        "statement": "An unchanged antibody result proves stable kidney function.",
-        "answer": false,
-        "why": "A blood marker cannot directly measure kidney filtration."
-      }
     ]
   },
   {
     "id": 17,
-    "title": "Who is in an inflamed joint?",
+    "title": "Cells in the inflamed joint",
     "organ": "joint",
     "steps": [
       "Joint lining",
@@ -593,23 +401,11 @@
       "amp",
       "joint",
       "granzyme"
-    ],
-    "qs": [
-      {
-        "statement": "A larger cell count always means more independent participants.",
-        "answer": false,
-        "why": "Many captured cells may come from the same tissue specimen."
-      },
-      {
-        "statement": "Filtering to T cells changes the denominator.",
-        "answer": true,
-        "why": "A fraction among T cells differs from a fraction among all cells in the joint."
-      }
     ]
   },
   {
     "id": 18,
-    "title": "Why can gland tests and fatigue disagree?",
+    "title": "Gland function and fatigue in Sjögren’s",
     "organ": "gland",
     "steps": [
       "Gland inflammation",
@@ -618,7 +414,7 @@
     ],
     "body": "Tear and salivary glands support reading, chewing, speaking and oral health. Sjögren’s disease can affect these glands and other organs. Dryness, pain and fatigue can overlap without moving together.",
     "example": "A standardized saliva collection measures secretion in one setting. A biopsy samples a small region of tissue. A patient-reported fatigue measure concerns the person’s experience over a specified period. The three tools emphasize different features.",
-    "limit": "A treatment study can improve one outcome without establishing improvement in the others. Check which outcomes were primary and how many participants supplied each result.",
+    "limit": "A treatment can improve one outcome without affecting another. Interpretation depends on which outcome was primary and how many participants contributed to each result.",
     "profiles": [
       2,
       1
@@ -628,23 +424,11 @@
       "sjogren",
       "sjogren2",
       "ro"
-    ],
-    "qs": [
-      {
-        "statement": "A symptom measure can add information beyond a biopsy.",
-        "answer": true,
-        "why": "A tissue specimen cannot describe how fatigue affects daily life."
-      },
-      {
-        "statement": "Anti-Ro alone measures the volume of saliva produced.",
-        "answer": false,
-        "why": "It detects antibody recognition rather than flow."
-      }
     ]
   },
   {
     "id": 19,
-    "title": "What does stable lung function mean in systemic sclerosis?",
+    "title": "Lung function in systemic sclerosis",
     "organ": "lung",
     "steps": [
       "Vessel injury",
@@ -663,23 +447,11 @@
       "ssc",
       "series",
       "castle"
-    ],
-    "qs": [
-      {
-        "statement": "Absence of progression proves fibrosis disappeared.",
-        "answer": false,
-        "why": "A stable measurement can coexist with substantial existing damage."
-      },
-      {
-        "statement": "A comparator helps interpret an apparently stable course.",
-        "answer": true,
-        "why": "It helps estimate what might have happened over the same interval without the intervention."
-      }
     ]
   },
   {
     "id": 20,
-    "title": "Is weakness a complete measure of myositis?",
+    "title": "Muscle weakness and other features of myositis",
     "organ": "muscle",
     "steps": [
       "Muscle injury",
@@ -698,23 +470,11 @@
       "myositis",
       "ild",
       "castle"
-    ],
-    "qs": [
-      {
-        "statement": "A muscle test can miss a major source of disability.",
-        "answer": true,
-        "why": "Lung or skin involvement may require its own measure."
-      },
-      {
-        "statement": "A response in a combined myositis group gives the response rate for every subtype.",
-        "answer": false,
-        "why": "The subgroup composition and outcomes would need to be reported separately."
-      }
     ]
   },
   {
     "id": 21,
-    "title": "Can autoimmunity increase an organ’s output?",
+    "title": "Thyroid stimulation in Graves’ disease",
     "organ": "thyroid",
     "steps": [
       "Control signal",
@@ -734,23 +494,11 @@
       "graves",
       "hashi",
       "adrenal"
-    ],
-    "qs": [
-      {
-        "statement": "All autoimmune endocrine disease reduces hormone production.",
-        "answer": false,
-        "why": "Receptor stimulation can increase thyroid hormone output."
-      },
-      {
-        "statement": "Measuring a hormone and identifying antibodies answer separate questions.",
-        "answer": true,
-        "why": "One describes current output and the other provides evidence about immune recognition."
-      }
     ]
   },
   {
     "id": 22,
-    "title": "When does a diabetes study start its clock?",
+    "title": "Disease stage in diabetes trials",
     "organ": "pancreas",
     "steps": [
       "Islet immunity",
@@ -768,23 +516,11 @@
       "stages",
       "tn",
       "protect"
-    ],
-    "qs": [
-      {
-        "statement": "Two studies of the same antibody therapy can address different disease stages.",
-        "answer": true,
-        "why": "The eligibility criteria and time origin define the question."
-      },
-      {
-        "statement": "A longer median time to diagnosis proves lifetime prevention.",
-        "answer": false,
-        "why": "A median describes the observed distribution within a study period."
-      }
     ]
   },
   {
     "id": 23,
-    "title": "Which digestive structure is affected?",
+    "title": "Sites of injury in digestive disease",
     "organ": "gut",
     "steps": [
       "Exposure",
@@ -806,23 +542,11 @@
       "gluten",
       "aih",
       "pbc"
-    ],
-    "qs": [
-      {
-        "statement": "A trigger and an autoantigen must be identical.",
-        "answer": false,
-        "why": "Celiac disease illustrates how two molecular roles can be linked yet distinct."
-      },
-      {
-        "statement": "The anatomical site helps select an interpretable outcome.",
-        "answer": true,
-        "why": "The structure of small intestinal villi cannot tell us how well bile drains."
-      }
     ]
   },
   {
     "id": 24,
-    "title": "What separates two kinds of blister?",
+    "title": "Blister formation within and beneath the epidermis",
     "organ": "skin",
     "steps": [
       "Cell connection",
@@ -844,23 +568,11 @@
       "bull",
       "vit",
       "alopecia"
-    ],
-    "qs": [
-      {
-        "statement": "Two similar-looking skin findings can arise at different tissue levels.",
-        "answer": true,
-        "why": "Cell-to-cell junctions and the basement membrane are separate structures."
-      },
-      {
-        "statement": "A visible change in skin always reflects broken cell adhesion.",
-        "answer": false,
-        "why": "Pigment loss and hair loss illustrate other processes."
-      }
     ]
   },
   {
     "id": 25,
-    "title": "Why can a low platelet count accompany clotting?",
+    "title": "Thrombocytopenia and clotting",
     "organ": "blood",
     "steps": [
       "Platelet supply",
@@ -880,23 +592,11 @@
       "itp",
       "ttp",
       "warm"
-    ],
-    "qs": [
-      {
-        "statement": "A low platelet count always indicates the same process.",
-        "answer": false,
-        "why": "Clearance, impaired production and consumption can each lower a count."
-      },
-      {
-        "statement": "Red-cell injury can help distinguish mechanisms of low platelets.",
-        "answer": true,
-        "why": "Fragmentation points toward a different tissue process from isolated immune clearance."
-      }
     ]
   },
   {
     "id": 26,
-    "title": "What can a kidney biopsy reveal?",
+    "title": "Kidney biopsy and patterns of injury",
     "organ": "kidney",
     "steps": [
       "Blood marker",
@@ -917,23 +617,11 @@
       "renal",
       "gbm",
       "anca"
-    ],
-    "qs": [
-      {
-        "statement": "Sparse immune staining can accompany severe disease.",
-        "answer": true,
-        "why": "Inflammation can damage vessels without leaving many deposits."
-      },
-      {
-        "statement": "A linear pattern directly measures filtration.",
-        "answer": false,
-        "why": "The stain locates immune material rather than quantifying organ function."
-      }
     ]
   },
   {
     "id": 27,
-    "title": "How should a pregnancy outcome be counted?",
+    "title": "Pregnancy outcomes and their denominators",
     "organ": "pregnancy",
     "steps": [
       "Antibody context",
@@ -951,23 +639,11 @@
     "refs": [
       "aps",
       "ro"
-    ],
-    "qs": [
-      {
-        "statement": "A pregnancy count must equal the participant count.",
-        "answer": false,
-        "why": "Repeat pregnancies or multiple births can change the relationship."
-      },
-      {
-        "statement": "Two antibody-related pregnancy questions can involve different targets.",
-        "answer": true,
-        "why": "Antiphospholipid antibodies and anti-Ro antibodies illustrate different pathways."
-      }
     ]
   },
   {
     "id": 28,
-    "title": "Does optic neuritis identify a single illness?",
+    "title": "Optic neuritis across disorders",
     "organ": "eye",
     "steps": [
       "Optic pathway",
@@ -987,23 +663,11 @@
       "ms",
       "nmo",
       "mog"
-    ],
-    "qs": [
-      {
-        "statement": "A target can be on a supporting cell.",
-        "answer": true,
-        "why": "Aquaporin-4 is expressed on astrocytes in the central nervous system."
-      },
-      {
-        "statement": "A single optic attack establishes the future relapse rate.",
-        "answer": false,
-        "why": "Follow-up and the underlying disease pattern are needed."
-      }
     ]
   },
   {
     "id": 29,
-    "title": "Where can a movement signal fail?",
+    "title": "Neuromuscular transmission",
     "organ": "nerve",
     "steps": [
       "Signal release",
@@ -1026,23 +690,11 @@
       "lems",
       "gbs",
       "cidp"
-    ],
-    "qs": [
-      {
-        "statement": "All fatigable weakness reflects a lack of acetylcholine release.",
-        "answer": false,
-        "why": "The postsynaptic response can also be impaired."
-      },
-      {
-        "statement": "An impulse can fail before it reaches the junction.",
-        "answer": true,
-        "why": "Peripheral nerve damage can impair conduction upstream."
-      }
     ]
   },
   {
     "id": 30,
-    "title": "When does the sampled compartment matter?",
+    "title": "Antibodies in blood and cerebrospinal fluid",
     "organ": "brain",
     "steps": [
       "Symptom pattern",
@@ -1060,23 +712,11 @@
     "refs": [
       "nmda",
       "ear"
-    ],
-    "qs": [
-      {
-        "statement": "A functional measurement can be valuable without proving cause.",
-        "answer": true,
-        "why": "A change in hearing is real evidence about function even if its mechanism remains unresolved."
-      },
-      {
-        "statement": "All antibody tests work equally well in blood and spinal fluid.",
-        "answer": false,
-        "why": "Assay interpretation depends on both the target and the compartment."
-      }
     ]
   },
   {
     "id": 31,
-    "title": "How common is autoimmune disease?",
+    "title": "Population estimates of autoimmune disease",
     "organ": "people",
     "steps": [
       "Eligible population",
@@ -1095,23 +735,11 @@
     "refs": [
       "conrad",
       "abend"
-    ],
-    "qs": [
-      {
-        "statement": "The study with the longer list must yield the higher rate.",
-        "answer": false,
-        "why": "Population selection and case rules matter as well as the list."
-      },
-      {
-        "statement": "The same individual can contribute to two disease-specific estimates.",
-        "answer": true,
-        "why": "Co-occurrence is a reason to calculate the union of people directly."
-      }
     ]
   },
   {
     "id": 32,
-    "title": "How should a positive ANA be read?",
+    "title": "Antinuclear antibodies in context",
     "organ": "blood",
     "steps": [
       "Assay",
@@ -1130,23 +758,11 @@
       "satoh",
       "ana",
       "criteria"
-    ],
-    "qs": [
-      {
-        "statement": "A population survey can measure antibody positivity without diagnosing lupus.",
-        "answer": true,
-        "why": "The measured outcome is binding in an assay."
-      },
-      {
-        "statement": "A research classification rule should automatically make a personal diagnosis.",
-        "answer": false,
-        "why": "Classification and clinical judgment have different purposes."
-      }
     ]
   },
   {
     "id": 33,
-    "title": "Which outcome matters to the person?",
+    "title": "Symptoms and patient-reported outcomes",
     "organ": "lung",
     "steps": [
       "Tissue change",
@@ -1167,23 +783,11 @@
       "sjogren2",
       "adapt",
       "castle"
-    ],
-    "qs": [
-      {
-        "statement": "Improvement on imaging guarantees symptom relief.",
-        "answer": false,
-        "why": "The study needs a symptom measure to answer that question."
-      },
-      {
-        "statement": "Missing visits can affect interpretation.",
-        "answer": true,
-        "why": "People unable to return may have a different course from completers."
-      }
     ]
   },
   {
     "id": 34,
-    "title": "How many different people supplied the samples?",
+    "title": "Repeated samples and independent participants",
     "organ": "blood",
     "steps": [
       "Participants",
@@ -1192,7 +796,7 @@
     ],
     "body": "A longitudinal study takes measurements over time. A technical repeat measures material again to understand the assay. Repeated biological visits and technical repeats both add records, but their information is different.",
     "example": "A pediatric lupus study profiled 924 whole-blood samples from 158 participants with lupus. The GEO record also includes healthy samples and technical repeats. Its platform is a gene expression microarray.",
-    "limit": "The authors accounted for repeated measurements and treatment in their analysis. The counting exercise here audits the design only. It does not reproduce the model or turn an expression pattern into a clinical prediction.",
+    "limit": "The authors accounted for repeated measures and treatment. “People, visits and repeat measurements” examines only the study design. It does not reproduce the model or turn an expression pattern into a clinical prediction.",
     "profiles": [
       1
     ],
@@ -1200,23 +804,11 @@
     "refs": [
       "blood",
       "ped"
-    ],
-    "qs": [
-      {
-        "statement": "One person can contribute several biological visits.",
-        "answer": true,
-        "why": "The number of arrays can exceed the number of participants."
-      },
-      {
-        "statement": "A technical repeat adds another independently recruited participant.",
-        "answer": false,
-        "why": "Repeated material informs measurement variation."
-      }
     ]
   },
   {
     "id": 35,
-    "title": "What does a neighborhood of cells mean?",
+    "title": "Cell neighborhoods in a UMAP projection",
     "organ": "joint",
     "steps": [
       "Tissue sample",
@@ -1235,23 +827,11 @@
       "granzyme",
       "amp",
       "gwas"
-    ],
-    "qs": [
-      {
-        "statement": "The horizontal axis measures elapsed disease time.",
-        "answer": false,
-        "why": "These coordinates are a projection of expression similarity."
-      },
-      {
-        "statement": "Independent methods can strengthen a cell-state interpretation.",
-        "answer": true,
-        "why": "Protein measurements can test an interpretation suggested by RNA."
-      }
     ]
   },
   {
     "id": 36,
-    "title": "What does the intervention actually replace?",
+    "title": "Replacement therapy and immune intervention",
     "organ": "thyroid",
     "steps": [
       "Lost function",
@@ -1260,7 +840,7 @@
     ],
     "body": "Hormone replacement supplies something an organ normally makes. Symptom-directed measures address a consequence such as dryness. An immune intervention aims to alter a cell, pathway or process linked to damage. Those goals can coexist.",
     "example": "Compare restoration of circulating thyroid hormone with a reduction in inflammation in a tissue biopsy. Both can be useful, but they sit at different points in the causal chain. The first can occur while an immune marker persists.",
-    "limit": "Ask whether a study measures an intermediate biological effect, a meaningful functional benefit or both. Record adverse effects using the population exposed to the intervention.",
+    "limit": "Studies may measure an intermediate biological effect, a functional benefit or both. The exposed population provides the denominator for adverse effects.",
     "profiles": [
       11,
       2
@@ -1270,23 +850,11 @@
       "hashi",
       "sjogren2",
       "path"
-    ],
-    "qs": [
-      {
-        "statement": "Function can improve without removing an autoantibody.",
-        "answer": true,
-        "why": "Replacing a missing hormone can act downstream of the injury."
-      },
-      {
-        "statement": "An intervention’s molecular target defines its clinical benefit.",
-        "answer": false,
-        "why": "Clinical outcomes require measurement in the relevant population."
-      }
     ]
   },
   {
     "id": 37,
-    "title": "Which messages use the same switch?",
+    "title": "Shared JAK–STAT signaling pathways",
     "organ": "immune",
     "steps": [
       "Cytokine",
@@ -1295,7 +863,7 @@
     ],
     "body": "Some cytokine receptors use Janus kinases (JAKs) and STAT proteins to relay messages to the nucleus. Different receptors use different combinations. Blocking a shared relay can affect several messages, while blocking a receptor is more selective at the point of binding.",
     "example": "Type I interferon receptors signal through JAKs. TNF acts through a different receptor family. Another approach can change how immune cells reach tissue. A fall in circulating cells and a change in tissue entry should be interpreted separately.",
-    "limit": "A pathway drawing predicts a biological effect. It cannot rank therapies across diseases or estimate an adverse event rate. Check trial reports and dated labels for those questions.",
+    "limit": "Pathway diagrams describe biological effects. Comparisons of clinical benefit and estimates of harm require trial results and dated product information.",
     "profiles": [
       5,
       1,
@@ -1307,23 +875,11 @@
       "bcells",
       "t2",
       "saph"
-    ],
-    "qs": [
-      {
-        "statement": "All cytokines act through one JAK pathway.",
-        "answer": false,
-        "why": "Different receptor families recruit different intracellular machinery."
-      },
-      {
-        "statement": "Sharing a signaling protein can broaden the effects of an intervention.",
-        "answer": true,
-        "why": "More than one receptor can depend on the same relay."
-      }
     ]
   },
   {
     "id": 38,
-    "title": "Where can antibody-related injury be interrupted?",
+    "title": "Targets along the antibody pathway",
     "organ": "muscle",
     "steps": [
       "Antibody supply",
@@ -1342,23 +898,11 @@
       "mg2",
       "adapt",
       "bcells"
-    ],
-    "qs": [
-      {
-        "statement": "Altering IgG recycling and removing B cells act at different steps.",
-        "answer": true,
-        "why": "One acts on circulating protein turnover, the other on cells."
-      },
-      {
-        "statement": "Every antibody-mediated process depends equally on complement.",
-        "answer": false,
-        "why": "Different antibodies can alter receptor organization and signaling through other mechanisms."
-      }
     ]
   },
   {
     "id": 39,
-    "title": "Which clock defines success?",
+    "title": "Time to diagnosis, response and relapse",
     "organ": "people",
     "steps": [
       "Starting event",
@@ -1381,23 +925,11 @@
       "tr2",
       "withdraw",
       "kdigo"
-    ],
-    "qs": [
-      {
-        "statement": "A participant without an observed event is guaranteed never to have one.",
-        "answer": false,
-        "why": "Observation ends even when risk continues."
-      },
-      {
-        "statement": "A change in allowed medication can alter a composite response.",
-        "answer": true,
-        "why": "The rules can classify some participants as nonresponders even when a symptom improves."
-      }
     ]
   },
   {
     "id": 40,
-    "title": "What would establish durable immune change?",
+    "title": "Durability after CD19-directed cell therapy",
     "organ": "immune",
     "steps": [
       "Cell therapy",
@@ -1417,18 +949,6 @@
       "series",
       "castle",
       "basket"
-    ],
-    "qs": [
-      {
-        "statement": "Different diseases can have different endpoints in one trial.",
-        "answer": true,
-        "why": "The basket used specified clinical outcomes for each disease group."
-      },
-      {
-        "statement": "Time off treatment during a short study proves lifelong remission.",
-        "answer": false,
-        "why": "Continued observation would be needed to see later relapse or harm."
-      }
     ]
   }
 ]

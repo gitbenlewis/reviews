@@ -1,11 +1,9 @@
 [
   {
     "id": 1,
-    "title": "Through the body",
+    "title": "Antigen routes through the body",
     "slug": "map",
-    "question": "Where will a local encounter be noticed?",
     "instruction": "Start in an organ, follow a cell or a soluble antigen, and compare that route with blood entering the spleen.",
-    "lesson": "A draining lymph node collects lymph from a region. The spleen samples circulating blood. These are different routes into organized immune tissue.",
     "limit": "A real organ has multiple drainage paths. This simplified map follows one representative path and does not trace every cell.",
     "chapters": [
       3,
@@ -16,15 +14,15 @@
       "i-drain",
       "i-traffic",
       "i-organs"
-    ]
+    ],
+    "description": "Tissue drainage and blood flow bring antigens to different lymphoid organs.",
+    "interpretation": "A draining lymph node collects lymph from a region. The spleen samples circulating blood. These are different routes into organized immune tissue."
   },
   {
     "id": 2,
     "title": "First contact and recall",
     "slug": "time",
-    "question": "What could act before a new clone expands?",
     "instruction": "Compare the same moment across three histories. Move from the instant before exposure through recovery.",
-    "lesson": "An antibody can already be in position when a new exposure begins. Memory cells can then add a response that takes time to develop.",
     "limit": "These are overlapping phases in a fictional respiratory encounter. Timing and the degree of protection vary. Passive antibody alone does not teach the recipient’s cells.",
     "chapters": [
       1,
@@ -36,15 +34,15 @@
       "i-resp",
       "f-memory",
       "f-vaccines"
-    ]
+    ],
+    "description": "Local barriers, antibodies and memory cells can act before a new clone expands.",
+    "interpretation": "An antibody can already be in position when a new exposure begins. Memory cells can then add a response that takes time to develop."
   },
   {
     "id": 3,
-    "title": "Meet the cells",
+    "title": "Immune cell comparisons",
     "slug": "cells",
-    "question": "Can two cells do similar work for different reasons?",
-    "instruction": "Choose a pair, compare the signals each can read and follow either cell into the course.",
-    "lesson": "A natural killer cell and a cytotoxic T cell can both kill a target. One integrates a balance of signals, while the other uses a selected receptor to read a peptide with MHC.",
+    "instruction": "Choose a pair, compare the signals each can read and follow either cell to a related chapter.",
     "limit": "Some innate-like lymphocytes share features of both branches. For instance, a MAIT cell can respond rapidly and uses a restricted set of rearranged receptors to recognize microbial metabolites displayed by MR1.",
     "chapters": [
       4,
@@ -59,15 +57,15 @@
       "i-adaptive",
       "i-phago",
       "i-mait"
-    ]
+    ],
+    "description": "Two cells can perform similar functions in response to different signals.",
+    "interpretation": "A natural killer cell and a cytotoxic T cell can both kill a target. One integrates a balance of signals, while the other uses a selected receptor to read a peptide with MHC."
   },
   {
     "id": 4,
     "title": "Three paths into complement",
     "slug": "complement",
-    "question": "Which steps are shared when the starting signal changes?",
     "instruction": "Switch the entry route, then follow one outcome downstream of the central protein C3.",
-    "lesson": "Complement can tag surfaces for uptake, recruit inflammatory activity and damage some membranes. Surface regulators help protect host cells.",
     "limit": "The diagram separates routes for clarity. Alternative pathway amplification can strengthen responses begun by the other pathways. Terminal effects depend on the target.",
     "chapters": [
       9,
@@ -77,15 +75,15 @@
       "f-complement",
       "i-paths",
       "i-complement"
-    ]
+    ],
+    "description": "Different starting signals converge on the activation of complement component C3.",
+    "interpretation": "Complement can tag surfaces for uptake, recruit inflammatory activity and damage some membranes. Surface regulators help protect host cells."
   },
   {
     "id": 5,
-    "title": "What the receptor sees",
+    "title": "Molecular recognition",
     "slug": "structure",
-    "question": "Does a receptor see a whole protein or a displayed fragment?",
     "instruction": "Turn the deposited structures and highlight a chain to identify recognition partners.",
-    "lesson": "The Fab fragment binds a folded protein directly. The conventional T cell receptor in the second example meets a peptide in an HLA class I molecule.",
     "limit": "These are engineered crystallographic fragments, not whole cells. The traces show observed alpha-carbon positions. A contact alone cannot establish cell activation or clinical benefit.",
     "chapters": [
       14,
@@ -95,15 +93,15 @@
     "refs": [
       "f-fab",
       "f-tcr"
-    ]
+    ],
+    "description": "Receptors recognize different forms of antigen, from intact proteins to displayed peptides.",
+    "interpretation": "The Fab fragment binds a folded protein directly. The conventional T cell receptor in the second example meets a peptide in an HLA class I molecule."
   },
   {
     "id": 6,
-    "title": "A meeting in the node",
+    "title": "T-cell activation in the lymph node",
     "slug": "node",
-    "question": "Does recognition alone activate a new T cell?",
     "instruction": "Change the signals available to a naive helper T cell, then see where a helper cell can act.",
-    "lesson": "A matching peptide and MHC complex, co-stimulation and local signals play different roles. Activated helpers can in turn support B cells or macrophages.",
     "limit": "This example follows a conventional CD4 T cell. Previously activated cells can have different requirements. The switches cannot predict an individual cell’s fate.",
     "chapters": [
       13,
@@ -118,15 +116,15 @@
       "i-signal",
       "i-cd28",
       "i-linked"
-    ]
+    ],
+    "description": "Antigen recognition and signals from the presenting cell shape the response of a naive T cell.",
+    "interpretation": "A matching peptide and MHC complex, co-stimulation and local signals play different roles. Activated helpers can in turn support B cells or macrophages."
   },
   {
     "id": 7,
-    "title": "One target, different jobs",
+    "title": "Antibody classes and functions",
     "slug": "antibody",
-    "question": "Can an antibody keep its target and change what happens next?",
     "instruction": "Keep the binding region fixed while choosing an antibody class. Then consider what changing the binding region would do.",
-    "lesson": "Class switching replaces the heavy-chain constant region. The binding region can be retained while distribution and interactions with other cells change.",
     "limit": "These are selected human examples. Subclasses, multimeric form, antigen geometry and local context all affect function.",
     "chapters": [
       20,
@@ -137,15 +135,15 @@
       "i-iga",
       "i-switching",
       "i-structureab"
-    ]
+    ],
+    "description": "A change in antibody class can alter effector functions while preserving antigen binding.",
+    "interpretation": "Class switching replaces the heavy-chain constant region. The binding region can be retained while distribution and interactions with other cells change."
   },
   {
     "id": 8,
     "title": "Inflammation and repair",
     "slug": "repair",
-    "question": "If redness remains after an injury, what could it mean?",
     "instruction": "Follow a cut with or without a local infection and compare the work of repair.",
-    "lesson": "Tissue damage can release local warning signals even without infection. Removing dying cells and restoring the barrier are active parts of recovery.",
     "limit": "The trajectories deliberately overlap. A visual sign alone cannot identify an infection or predict healing.",
     "chapters": [
       7,
@@ -157,15 +155,15 @@
       "f-resolution",
       "i-clear",
       "i-innate"
-    ]
+    ],
+    "description": "Tissue damage and infection can both produce redness as repair begins.",
+    "interpretation": "Tissue damage can release local warning signals even without infection. Removing dying cells and restoring the barrier are active parts of recovery."
   },
   {
     "id": 9,
-    "title": "Quiet exposure or allergy?",
+    "title": "Sensitization and allergy",
     "slug": "allergy",
-    "question": "What does an IgE result tell you about a day outdoors?",
     "instruction": "Compare the evidence in three pollen encounters and one intestinal encounter.",
-    "lesson": "A positive specific IgE test supports sensitization. Relating it to symptoms requires the exposure history and clinical context.",
     "limit": "These fictional snapshots illustrate distinct processes. A symptom-free encounter cannot identify a specific tolerance mechanism.",
     "chapters": [
       11,
@@ -177,15 +175,15 @@
       "i-allergy",
       "i-food",
       "i-mast"
-    ]
+    ],
+    "description": "A pollen-specific IgE result establishes sensitization. Clinical allergy also depends on the history of symptoms and exposure.",
+    "interpretation": "A positive specific IgE test supports sensitization. Relating it to symptoms requires the exposure history and clinical context."
   },
   {
     "id": 10,
-    "title": "Blood or tissue?",
+    "title": "Blood and tissue samples",
     "slug": "tissue",
-    "question": "Do you want to describe the recovered cells or the donors?",
-    "instruction": "Inspect the archived specimens by tissue. For simulated practice, choose a tissue and cell class. Compare a pooled fraction with the mean of one fraction per contributing donor.",
-    "lesson": "The pooled result gives more weight to donors contributing more cells. Equal donor weighting asks about a typical donor in this sample.",
+    "instruction": "Inspect the archived specimens by tissue. For the simulation, choose a tissue and cell class. Compare a pooled fraction with the mean of one fraction per contributing donor.",
     "limit": "Cell recovery depends on collection, processing and capture. Neither summary is an estimate of the true composition of an entire organ.",
     "chapters": [
       4,
@@ -196,15 +194,15 @@
     "refs": [
       "q-tissue",
       "q-hca"
-    ]
+    ],
+    "description": "A pooled fraction of recovered cells and the average donor fraction give different weight to each sample.",
+    "interpretation": "The pooled result gives more weight to donors contributing more cells. Equal donor weighting asks about a typical donor in this sample."
   },
   {
     "id": 11,
     "title": "Immunity across life",
     "slug": "age",
-    "question": "Does the same percentage imply the same cell count?",
-    "instruction": "Switch between two assays and compare the ages they cover. For simulated practice, compare a fraction from recovered blood cells with a concentration from whole blood. Check who had each measurement.",
-    "lesson": "A fraction depends on the other cells included. A concentration counts cells in a specified blood volume. Different assays can also have different participants.",
+    "instruction": "Switch between two assays and compare the ages they cover. For the simulation, compare a fraction from recovered blood cells with a concentration from whole blood. Check who had each measurement.",
     "limit": "A comparison between age groups cannot show how an individual changes over time. Blood does not represent all tissues.",
     "chapters": [
       35,
@@ -214,15 +212,15 @@
     ],
     "refs": [
       "q-age"
-    ]
+    ],
+    "description": "Two age groups with the same B-cell percentage can have different absolute cell counts.",
+    "interpretation": "A fraction depends on the other cells included. A concentration counts cells in a specified blood volume. Different assays can also have different participants."
   },
   {
     "id": 12,
-    "title": "What did the vaccine study measure?",
+    "title": "Vaccine studies and missing visits",
     "slug": "vaccine",
-    "question": "What happens to the comparison when a participant misses a visit?",
-    "instruction": "Choose a study, then compare the groups with each measurement. For simulated practice, choose the required measurements, inspect paired values and switch to a separate trial with a clinical endpoint.",
-    "lesson": "Antibody change, an early RNA signal and clinical protection are different observations. Each analysis needs a clearly defined population and time window.",
+    "instruction": "Choose a study, then compare the groups with each measurement. For the simulation, choose the required measurements, inspect paired values and switch to a separate trial with a clinical endpoint.",
     "limit": "The example trial is separate from the paired measurements. Neither simulation reports the efficacy of any actual vaccine.",
     "chapters": [
       44,
@@ -232,6 +230,8 @@
       "q-vaccine",
       "q-resource",
       "q-influenza"
-    ]
+    ],
+    "description": "Requiring multiple measurements can change which participants contribute to a comparison.",
+    "interpretation": "Antibody change, an early RNA signal and clinical protection are different observations. Each analysis needs a clearly defined population and time window."
   }
 ]

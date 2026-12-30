@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--navy);padding:2.5rem 0 2rem;color:var(--muted)
 .fourths{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pair{grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(1.6rem,4vw,3.5rem)}
 .grid>*,.pair>*,.layout>*,.row>*,.thirds>*,.hero>*,.resultGrid>*,.fourths>*,.partgrid>*{min-width:0}
-.card,.panel,.quiz,.cut,.wash,.exhibit{padding:clamp(1.05rem,2.2vw,1.85rem);border:1px solid var(--line);border-radius:8px;background:var(--white)}
+.card,.panel,.cut,.wash,.exhibit{padding:clamp(1.05rem,2.2vw,1.85rem);border:1px solid var(--line);border-radius:8px;background:var(--white)}
 .card{display:flex;flex-direction:column;gap:.75rem;text-decoration:none;color:var(--ink)}
 a.card:hover,.card:focus-within{border-color:var(--blue);background:#f4f8fa}
 .card p{margin:0}
@@ -161,17 +161,6 @@ input,select,textarea{background:var(--white);border:1px solid #97a0a3;border-ra
 .boxlist>li{padding:1.15rem .25rem;border-top:1px solid var(--line)}
 .boxlist h3{font-size:1.48rem;margin:.25rem 0}
 .boxlist>li>.actions{margin-top:.6rem}
-.question{font-weight:620;font-size:1.05rem}
-.quiz{margin-top:1.3rem}
-.quiz .options{display:grid;gap:.45rem;margin:.8rem 0}
-.options button{padding:.66rem .85rem;border:1px solid var(--line);border-radius:5px;line-height:1.45;font-size:1rem;display:flex;align-items:baseline;gap:.7rem;min-height:45px}
-.options button .cap{min-width:1.3rem;color:var(--blue)}
-.options button:hover{background:var(--pale)}
-.options [aria-pressed=true]{background:var(--warm);border-color:var(--rust)}
-.options .correct[aria-pressed=true]{background:var(--sea);border-color:var(--teal)}
-.feedback{padding:.95rem 1.1rem;border-left:3px solid var(--teal);font-size:.97rem;background:var(--sea)}
-.feedback:empty{display:none}
-.feedback.again{background:var(--warm);border-color:var(--rust)}
 .rail{display:flex;flex-wrap:wrap;gap:.48rem;align-items:center}
 .rail>*{flex:1 1 110px;border-top:3px solid var(--teal);padding:.8rem .6rem;background:var(--sea);border-radius:0 0 5px 5px}
 .rail>*:nth-child(2n){border-color:var(--blue);background:var(--pale)}
@@ -286,7 +275,6 @@ summary .tag{margin-left:.4rem}
  .numbers{gap:1.2rem 1.7rem}
  .mast nav a{font-size:clamp(.76rem,3.38vw,.95rem)}
  .ref{min-height:42px;padding:.4rem .7rem}
- .feedback{padding:.8rem}
  .listlink a,.linerow{min-height:44px}
  .heading{gap:.65rem}
  .card h3{font-size:1.56rem}

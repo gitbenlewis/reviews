@@ -1,14 +1,14 @@
 const kMenu = (key) => tabs('kcnt1', key,
-  [['overview','Overview'],['phenotypes','Presentations'],['cohorts','Cohorts'],['mechanism','Channel biology'],['evidence','Treatment evidence'],['course','All lessons']], 'KCNT1 topics');
+  [['overview','Overview'],['phenotypes','Presentations'],['cohorts','Cohorts'],['mechanism','Channel biology'],['evidence','Treatment evidence'],['course','All topics']], 'KCNT1 topics');
 function backgroundLinks() {
   return strip(link('chapter/G04','Read an EEG'),link('chapter/G08','Migration'),link('chapter/G16','Variant evidence'),
     link('chapter/G21','Counting seizures'),link('chapter/G22','Developmental scores'));
 }
 function kPage(view = 'overview', detail) {
-  const head = smallHead(crumb('kcnt1','KCNT1')+' / '+esc({phenotypes:'Presentations',cohorts:'Cohorts',mechanism:'Channel biology',evidence:'Treatment evidence',course:'Lessons'}[view]||'Overview'));
+  const head = smallHead(crumb('kcnt1','KCNT1')+' / '+esc({phenotypes:'Presentations',cohorts:'Cohorts',mechanism:'Channel biology',evidence:'Treatment evidence',course:'Topics'}[view]||'Overview'));
   const top = title => head + `<h1 class="secondary">${title}</h1>`+kMenu(view);
   if(view==='cohorts') return top('Reading two cohorts')+cohorts(detail);
-  if(view==='course') return top('The KCNT1 course')+courseList(true)+backgroundLinks();
+  if(view==='course') return top('KCNT1 topics')+courseList(true)+backgroundLinks();
   if(view==='phenotypes') return top('The spectrum of epilepsy')+
     `<div class="two splittext"><div><h2>Migrating focal seizures</h2><p>In epilepsy of infancy with migrating focal seizures (EIMFS), independent brain regions can become involved in sequence during one seizure. The onset criterion is under 12 months. Development can slow or regress. ${cite('eimfs eimfsEEG')}</p>
     ${link('patterns/migration','See the event sequence')}</div><div><h2>Sleep-related attacks</h2><p>Sleep-related hypermotor epilepsy (SHE) involves brief characteristic motor attacks, often in clusters. Familial and sporadic presentations occur. Nocturnal events without the characteristic motor pattern need separate consideration. ${cite('she gene family')}</p>
@@ -17,26 +17,26 @@ function kPage(view = 'overview', detail) {
     ${fraction('EIMFS','ke','kAll')}${fraction('Other DEE','kOther','kAll',true)}${fraction('SHE','kShe','kAll')}${fraction('Other','kElse','kAll',true)}</div>
     <div class="reading"><p class="kicker">Behind the groups</p><h3>More than two presentations</h3>
     <p>Spasms can occur in the wider spectrum. The authors also described other focal presentations. The series began with a genetic association. It included 182 previously published observations and 66 new ones. ${cite('bonardi')}</p>
-    ${link('labs/X09','Reconcile the counts')}</div></div>`+strip(link('chapter/K03','Phenotype lesson'),link('patterns/migration/she','Compare EIMFS and SHE'));
+    ${link('labs/X09','Reconcile the counts')}</div></div>`+strip(link('chapter/K03','Clinical features'),link('patterns/migration/she','Compare EIMFS and SHE'));
   if(view==='mechanism') return top('Inside the potassium channel')+mechanism(detail);
   if(view==='evidence') return top('Treatment evidence')+kyron(detail)+studyList('KCNT1');
   return `<div class="feature khero"><div>${smallHead('Gene focus')}<h1><i>KCNT1</i>-related epilepsy</h1>
     <p class="lead">One potassium channel, several epilepsy presentations. Start with migrating seizures in infancy, compare sleep-related attacks or follow a treatment claim back to its study.</p>
-    <div class="actions">${go('chapter/K01','Start the course')}${go('kcnt1/evidence','Treatment evidence','outline')}</div>
+    <div class="actions">${go('chapter/K01','Cohort selection')}${go('kcnt1/evidence','Treatment evidence','outline')}</div>
     <p class="caption">The spectrum extends beyond DEE. ${cite('gene bonardi')}</p></div>${channelArt()}</div>${kMenu('overview')}${cohorts()}
-    ${section('12 lessons','From phenotype to evidence',link('kcnt1/mechanism','Explore the channel'))}${courseList(true)}${backgroundLinks()}`;
+    ${section('Clinical review','From phenotype to evidence',link('kcnt1/mechanism','Explore the channel'))}${courseList(true)}${backgroundLinks()}`;
 }
 function mechanism(view = 'channel') {
   const options = {
     channel:['Channel','A gate controlled by sodium','Inside the neuron, sodium helps activate KNa1.1, also called Slack or Slo2.2. Potassium passes through the channel. Some disease-associated variants increase current magnitude or change sensitivity to sodium. The arrow illustrates outward current under suitable conditions.','current structure','chapter/K06'],
-    neurons:['Cells','Why can firing change in either direction?','In human stem-cell-derived neurons carrying P924L, firing increased. In a mouse model, a class of inhibitory interneurons showed reduced repetitive firing. Species, cell type and variant context travel with each finding.','human mouse','chapter/K07'],
+    neurons:['Cells','Direction of firing changes by cell model','In human stem-cell-derived neurons carrying P924L, firing increased. In a mouse model, a class of inhibitory interneurons showed reduced repetitive firing. Species, cell type and variant context travel with each finding.','human mouse','chapter/K07'],
     variant:['Variant','p.Arg474His or R474H','The versioned transcript NM_020822.3:c.1421G>A anchors the DNA name. ClinVar record VCV000039595.71 summarized pathogenic or likely pathogenic submissions with no conflicts. A review of classification does not predict a treatment response.','arg acmg','chapter/K05'],
-    clinical:['People','Which observations reach patients?','In a report on two children with p.Arg474His, both had seizure improvement and both developed ventricular enlargement or hydrocephalus. The small uncontrolled report cannot establish treatment efficacy, the cause of the safety observation or risk for another program.','aso','studies/rna']
+    clinical:['People','Clinical outcomes and safety signals','In a report on two children with p.Arg474His, both had seizure improvement and both developed ventricular enlargement or hydrocephalus. The small uncontrolled report cannot establish treatment efficacy, the cause of the safety observation or risk for another program.','aso','studies/rna']
   };
   const key=Object.hasOwn(options,view)?view:'channel';
   const [,title,body,refs,to]=options[key];
   return `<div class="two model">${channelArt()}<div>${tabs('kcnt1/mechanism',key,Object.entries(options).map(([k,o])=>[k,o[0]]),'Evidence level')}
-  <h2>${title}</h2><p>${body} ${cite(refs)}</p>${link(to,'Read the evidence')}</div></div>`+
+  <h2>${title}</h2><p>${body} ${cite(refs)}</p>${link(to,key==='clinical'?'RNA study':copy(lessons[to.slice(8)].title))}</div></div>`+
   note('What the model can tell us','In a functional study of 36 variants, gain of function predominated among pathogenic findings. Each result describes a property in an assay. Neither direction of current nor location in the gene alone establishes clinical significance.','current clingen');
 }
 function kyron(view = 'frequency') {
@@ -67,7 +67,7 @@ function studiesPage(view) {
   const s = D.studies.find(o=>o.id===view);
   if(s) return `<section class="narrow study">${smallHead(crumb('studies','Studies'),s.group)}
     <p class="kicker">${s.design}</p><h1>${s.title}</h1><p class="caption">${s.code} · ${s.date} ${cite(s.refs)}</p>
-    ${[['population','Who entered?'],['endpoint','What was measured?']].map(([k,h])=>`<h2>${h}</h2><p>${copy(s[k])}</p>`).join('')}
+    ${[['population','Study population'],['endpoint','Endpoint and time window']].map(([k,h])=>`<h2>${h}</h2><p>${copy(s[k])}</p>`).join('')}
     <div class="studyreading"><div><h3>Findings</h3><p>${copy(s.result)}</p></div>
     <div><h3>Safety</h3><p>${copy(s.safety)} ${cite(s.refs)}</p></div></div>
     ${note('Limits of the evidence',s.caution,s.refs)}

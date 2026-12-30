@@ -4,19 +4,19 @@
 
 [Open the interactive review](https://gitbenlewis.github.io/reviews/FTI-Atlas/) · [Print the reference guide](output/pdf/FTI-reference-guide.pdf) · [Download the evidence tables](output/data/FTI-evidence.zip)
 
-Which cellular functions depend on protein farnesylation, and when does blocking that step create a therapeutic opportunity? The 18 chapters follow the evidence from the chemistry of a protein tail to clinical endpoints in cancer and Hutchinson-Gilford progeria syndrome.
+Farnesylation helps determine where proteins act in a cell. The 18 chapters connect the chemistry of a protein tail to cellular effects beyond RAS and clinical endpoints in cancer and Hutchinson-Gilford progeria syndrome.
 
-For offline use, download [index.html](index.html) and open it in a browser with JavaScript enabled. The diagrams, chapter text, knowledge checks, citation details and downloads travel with that file. Opening an original paper, registry, label or database record requires a connection. On a small screen, tap a compound drawing, choose **Original size** and scroll inside the image to inspect individual atoms.
+For offline use, download [index.html](index.html) and open it in a browser with JavaScript enabled. The diagrams, chapter text, citation details and downloads travel with that file. On a small screen, tap a compound drawing, choose **Original size** and scroll inside the image to inspect individual atoms.
 
 ## Three routes through the review
 
-| Starting question | Where to look | What to compare |
+| Topic | Where to look | What to compare |
 | --- | --- | --- |
-| Which proteins can take a different lipid? | [Network](index.html#network) and [proteins](index.html#proteins) | Compare HRAS with KRAS, then try RHEB and RhoB. Check whether the experiment measured lipid identity, location or function. |
-| What else changes when FTase is inhibited? | [Chapters](index.html#chapters) 7–12 and [pathways](index.html#pathways) | Follow RHEB to mTOR complex 1, progerin to the nuclear envelope, Spindly to chromosome alignment and DNAJA1 to selected mutant p53 proteins. |
-| Does biochemical activity translate to patient benefit? | [Structures](index.html#structures), [compounds](index.html#compounds), [trials](index.html#trials) and [evidence](index.html#evidence) | Compare substrate processing, response and survival. Keep the disease, selection rule, assessor, analysis group and follow-up period attached to the result. |
+| Alternative prenylation | [Network](index.html#network) and [proteins](index.html#proteins) | Compare HRAS, KRAS, RHEB and RhoB. Check whether the experiment measured lipid identity, location or function. |
+| Effects beyond RAS | [Chapters](index.html#chapters) 7–12 and [pathways](index.html#pathways) | Follow RHEB to mTOR complex 1, progerin to the nuclear envelope, Spindly to chromosome alignment and DNAJA1 to selected mutant p53 proteins. |
+| Translation to clinical outcomes | [Structures](index.html#structures), [compounds](index.html#compounds), [trials](index.html#trials) and [evidence](index.html#evidence) | Compare substrate processing, response and survival. Keep the disease, selection rule, assessor, analysis group and follow-up period attached to the result. |
 
-## How to read the evidence
+## Review scope and limitations
 
 This is an educational narrative review of selected reports available through **22 December 2026**, reviewed on that date. It includes experimental studies, peer-reviewed trials, conference reports, registry results, chemical and structural records and the US lonafarnib label. It does not provide treatment recommendations, a systematic literature search or a current list of recruiting trials.
 
@@ -30,7 +30,7 @@ The printable guide summarizes the chapters and three case studies. It numbers 6
 
 | Location | Purpose |
 | --- | --- |
-| [Biology](data/biology.json), [therapeutics](data/drugs.json), [clinical and translational evidence](data/clinical.json) | Chapter prose, questions, curated data and shared source identifiers. |
+| [Biology](data/biology.json), [therapeutics](data/drugs.json), [clinical and translational evidence](data/clinical.json) | Chapter prose, curated data and shared source identifiers. |
 | [Molecular data](data/structures/) | Seven chemical diagrams and selected experimental coordinates from five structures. Individual source records describe provenance. |
 | [Browser source](src/) | HTML template, styles and interactions. |
 | [Builder](build.py) and [guide renderer](build_guide.py) | Generate the portable review, reference list, evidence archive and PDF from the curated data. |

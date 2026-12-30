@@ -41,7 +41,7 @@ class Evidence(unittest.TestCase):
             dict(id="b", url="https://example.org/protocol", locator="Design."),
             dict(id="c", url="https://example.org/study", locator="Figure 2."),
         ]
-        data["chapters"] = [dict(sections=[dict(refs=["b", "c", "a"])], quizzes=[])]
+        data["chapters"] = [dict(sections=[dict(refs=["b", "c", "a"])])]
         build.resolve_sources(data)
         self.assertEqual([s["id"] for s in data["sources"]], ["b", "a"])
         self.assertEqual(data["sources"][1]["locator"], "Table 1. Figure 2.")
@@ -139,15 +139,14 @@ class Evidence(unittest.TestCase):
                 density = 1 - row["followHu"] / row["baselineHu"]
                 self.assertEqual(row["choi"] == "Partial response", decrease >= 0.10 or density >= 0.15)
 
-    def test_stages_and_correct_answers_survive_csv_export(self):
+    def test_stages_and_specimen_interpretations_survive_csv_export(self):
         cases = table(self.csv["cases.csv"])
         for case in self.data["cases"]:
             observed = [row for row in cases if row["id"] == case["id"]]
             self.assertEqual([r["observation"] for r in observed], [r["observation"] for r in case["stages"]])
-        for name in ("specimens", "quizzes"):
-            for original, row in zip(build.rows(self.data, name), table(self.csv[name + ".csv"]), strict=True):
-                self.assertEqual(row["choices"].splitlines()[int(row["correct"])],
-                                 original["choices"][original["correct"]])
+        for original, row in zip(self.data["specimens"], table(self.csv["specimens.csv"]), strict=True):
+            self.assertEqual(row["interpretation"], original["interpretation"])
+            self.assertEqual(row["explanation"], original["explanation"])
 
     def test_only_declared_downloads_are_embedded(self):
         self.assertEqual(set(self.csv), {name + ".csv" for name in build.TABLES})

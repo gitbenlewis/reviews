@@ -643,9 +643,8 @@
   "chapters": [
     {
       "number": 8,
-      "title": "Who is in the denominator?",
-      "question": "How common is a RAS mutation, and what does finding a second alteration tell us?",
-      "takeaway": "Choose the cohort, counting unit and variant definition before comparing frequencies. Two calls in one specimen can come from different cells.",
+      "title": "RAS variant frequencies in sequenced tumors",
+      "takeaway": "Variant frequencies depend on cohort selection, assay coverage and whether the analysis counts tumors or people. Two variants in one specimen may come from different cells.",
       "sections": [
         {
           "title": "One variant, two defensible percentages",
@@ -655,7 +654,7 @@
           ]
         },
         {
-          "title": "Reconstruct the grid",
+          "title": "Sequenced samples in each TCGA study",
           "text": "Each row from The Cancer Genome Atlas (TCGA) uses its own sequenced sample list in cBioPortal. Across 32 PanCancer Atlas studies those lists contain 10,443 specimen entries. We counted reported missense substitutions at residues 12, 13, 61, 117 and 146 separately for KRAS, NRAS and HRAS. A specimen contributes once to each matching substitution and once to the gene’s combined hotspot count. In lung adenocarcinoma, adding the KRAS substitutions gives 167 observations across 164 specimens. The portal stores calls with unspecified status as well as somatic calls. We excluded explicit germline calls. These data cannot certify somatic origin or base-level coverage for every specimen.",
           "refs": [
             "r-cbio-api",
@@ -666,7 +665,7 @@
           ]
         },
         {
-          "title": "Read across tissues, then down a column",
+          "title": "Variation across tissues and genes",
           "text": "In colorectal adenocarcinoma, KRAS G12C appears in 15/534 specimens and G12D in 58/534. In pancreatic adenocarcinoma the counts are 1/179 and 49/179. Now change the gene. The five-site query finds NRAS in 119/440 cutaneous melanomas and 16/200 acute myeloid leukemia specimens. It finds HRAS in 29/515 head and neck squamous cell carcinomas. Histology, sampling and assay sensitivity can all change these proportions. A zero records no qualifying call in that collection. A missing entry means this review has no comparable measurement.",
           "refs": [
             "r-tcga-coadread-source",
@@ -677,7 +676,7 @@
           ]
         },
         {
-          "title": "What changed when the unit became a patient?",
+          "title": "Patient-level frequencies",
           "text": "AACR Project GENIE brings together clinical sequencing from multiple institutions. In its Biopharma Consortium pancreatic series, Raji and colleagues retained 1,032 patients after diagnostic and KRAS exclusions. They reported G12D in 390, G12V in 305 and G12R in 149. The two baseline tables disagree on the “other” category. The atlas keeps only the named substitutions with consistent counts. The separate regional report counts nonsynonymous KRAS calls across the gene and assigns region by sequencing center. Repeated use of GENIE can include overlapping patients. Keep those denominators separate.",
           "refs": [
             "p28572459",
@@ -694,7 +693,7 @@
           ]
         },
         {
-          "title": "Rebuild a two-by-two table",
+          "title": "The two-by-two table",
           "text": "In lung adenocarcinoma, 36 specimens had both a KRAS hotspot and a qualifying STK11 call, 128 had only the KRAS event, 38 had only the STK11 event and 364 had neither. That puts STK11 calls in 36/164 (22.0%) with the KRAS event and 38/402 (9.5%) without it. The partner filter accepts missense, nonsense, nonstop, splice-site, translation-start, frameshift and in-frame insertion or deletion calls. It excludes copy loss, rearrangements and isolated splice-region annotations. A recorded variant does not establish loss of protein function.",
           "refs": [
             "r-tcga-luad-source",
@@ -719,51 +718,21 @@
           ]
         },
         {
-          "title": "What would support a functional interaction?",
+          "title": "Evidence for a functional interaction",
           "text": "A lung cancer study went beyond counting concurrent mutations. In the experimental models, KEAP1 loss increased reliance on pyruvate carboxylase to support nucleotide production during KRAS G12C inhibition. Loss of the enzyme restored sensitivity in models with both STK11 and KEAP1 mutations. This result identifies a candidate mechanism in the tested models. The specimen matrix above measures neither enzyme activity nor patient benefit from targeting it.",
           "refs": [
             "p43223913"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "What is the fraction of sequenced lung adenocarcinoma specimens carrying KRAS G12C in the displayed TCGA study?",
-          "choices": [
-            "70/164, using all KRAS hotspot-positive specimens",
-            "70/566, using the sequenced sample list",
-            "70/167, using the sum of all KRAS substitution counts"
-          ],
-          "correct": 1,
-          "explanation": "The question includes everyone on the sequenced specimen list. The 164 specimens form a selected subgroup and 167 counts substitutions, which can overlap.",
-          "refs": [
-            "r-tcga-luad-source"
-          ]
-        },
-        {
-          "question": "In acute myeloid leukemia, five specimens have both an NRAS hotspot and a qualifying NPM1 call. Which claim follows?",
-          "choices": [
-            "Five specimens meet both call definitions",
-            "NPM1 arose before NRAS in those five specimens",
-            "Both calls are present in the same cells"
-          ],
-          "correct": 0,
-          "explanation": "The intersection is measured in bulk specimens. Establishing cellular overlap or mutation order requires other evidence.",
-          "refs": [
-            "r-tcga-laml-source",
-            "p33398189"
           ]
         }
       ]
     },
     {
       "number": 22,
-      "title": "From read counts to testable claims",
-      "question": "Which RAS conclusions survive a change in assumptions, normalization or sampling?",
-      "takeaway": "Write down what was measured, identify the independent unit and vary one plausible assumption. A conclusion that changes with that choice needs a narrower interpretation.",
+      "title": "From read counts to clonal inference",
+      "takeaway": "A read, a specimen and a patient contribute different kinds of information. Sensitivity analyses reveal which conclusions depend on assumptions about the data.",
       "sections": [
         {
-          "title": "Keep the coordinate system",
+          "title": "Genomic coordinates",
           "text": "A report that says “Q61R” has already discarded information. Both NRAS and HRAS can encode that substitution. Start with a versioned transcript, a one-based coding position and the reference and alternate bases. For a single coding substitution, check the reference base within its codon, apply the change and translate both codons. KRAS NM_004985.5:c.34G>T changes GGT to TGT. Parentheses in p.(Gly12Cys) indicate a predicted protein consequence. This leaves separate questions of origin, expression and biological effect.",
           "refs": [
             "p35388217",
@@ -775,7 +744,7 @@
         },
         {
           "title": "One reading, several cellular explanations",
-          "text": "Variant allele fraction (VAF) is the fraction of informative reads supporting a variant. Cancer cell fraction (CCF) is the estimated proportion of tumor cells carrying it. Let p denote tumor purity, C the local total copy number in tumor cells, and m the mutant copies per carrier. With a uniform copy state, diploid normal cells and unbiased sampling, CCF ≈ VAF × [pC + 2(1 − p)] / (pm). The same read fraction can have several explanations. Values above one prompt a check of sampling error, purity, multiplicity and the model. Silently clipping them hides that warning.",
+          "text": "Variant allele fraction (VAF) is the fraction of informative reads supporting a variant. Cancer cell fraction (CCF) is the estimated proportion of tumor cells carrying it. Let p denote tumor purity, C the local total copy number in tumor cells, and m the mutant copies per carrier. With a uniform copy state, diploid normal cells and unbiased sampling, CCF ≈ VAF × [pC + 2(1 − p)] / (pm). For example, 24 variant reads among 100, 60% tumor purity, two total copies and one mutant copy per carrier give CCF ≈ 0.24 × 2 / 0.60 = 0.80. Different copy states can produce the same read fraction. Values above one prompt a check of sampling error, purity, multiplicity and the model. Silently clipping them hides that warning.",
           "refs": [
             "p22544022",
             "p40629455",
@@ -783,7 +752,7 @@
           ]
         },
         {
-          "title": "How far can bulk DNA resolve a clone?",
+          "title": "Resolution of clonal structure in bulk DNA",
           "text": "Suppose two markers occur in fractions a and b of the same tumor cell population. At least max(0, a + b − 1) and at most min(a, b) of the cells must carry both. For 70% and 60% the overlap can span 30% to 60%. These bounds alone leave the ancestry unresolved. Allelic losses and uncertain copy number complicate even the input fractions. Test compatible histories against additional samples, direct joint genotyping or single-cell DNA evidence, with allowance for missed alleles.",
           "refs": [
             "p33398189",
@@ -792,7 +761,7 @@
         },
         {
           "title": "A dependency is conditional on the model",
-          "text": "A more negative DepMap Chronos gene effect indicates greater depletion after knockout. It has no units of drug dose. Record the release and join the gene-effect, mutation and model tables by their model identifiers. Keep missing genotypes separate, check repeated models and stratify by lineage before pooling. DepMap 26Q3 corrected the handling of library effects. Two releases can therefore disagree even when an underlying experiment has not changed. The exercise uses invented values to isolate the confounding effect of lineage.",
+          "text": "A more negative DepMap Chronos gene effect indicates greater depletion after knockout. It has no units of drug dose. Record the release and join the gene-effect, mutation and model tables by their model identifiers. Keep missing genotypes separate, check repeated models and stratify by lineage before pooling. DepMap 26Q3 corrected the handling of library effects. Two releases can therefore disagree even when an underlying experiment has not changed. The example uses invented values to isolate the confounding effect of lineage.",
           "refs": [
             "p34930405",
             "r-depmap",
@@ -810,7 +779,7 @@
           ]
         },
         {
-          "title": "Follow the time course across assays",
+          "title": "Measurements across assays and time points",
           "text": "A transcriptional footprint integrates an earlier signaling history. An isolated phosphopeptide intensity also changes with total protein. Pair each with its own denominator and measurement time. In KRAS G12C models, Solanki and colleagues found different adaptive signaling in epithelial and mesenchymal contexts. In 2026, Choi and colleagues linked variable cyclin D1 regulation to distinct ERK and PI3K dependencies in preclinical colorectal cancer models exposed to RMC-7977. A fall in one phosphosignal alone cannot tell us which cells will stop dividing.",
           "refs": [
             "p29295995",
@@ -820,15 +789,15 @@
           ]
         },
         {
-          "title": "Count donors before counting cells",
-          "text": "For a comparison between people, start by aggregating raw counts within donor, cell type and condition. This creates a pseudobulk profile. Thousands of cells from one donor still represent one donor for that comparison. Examine missing cell populations and cell composition separately. The exercise contrasts pooled counts with equal weighting of donor summaries. A formal test would require biological replication, a suitable design for pairing or batch and an explicit model of count variability.",
+          "title": "Donor and cell counts",
+          "text": "For a comparison between people, start by aggregating raw counts within donor, cell type and condition. This creates a pseudobulk profile. Thousands of cells from one donor still represent one donor for that comparison. Examine missing cell populations and cell composition separately. The example contrasts pooled counts with equal weighting of donor summaries. A formal test would require biological replication, a suitable design for pairing or batch and an explicit model of count variability.",
           "refs": [
             "p34584091",
             "p25516281"
           ]
         },
         {
-          "title": "Test what a negative plasma draw can exclude",
+          "title": "Detection limits in plasma",
           "text": "Plasma contains cell-free DNA from multiple sources. Compare informative molecules, collection time and assay limits across draws. Matched white blood cells can reveal hematopoietic variants. Under independent sampling, a true mutant fraction f yields zero observations with probability (1 − f)ⁿ among n informative molecules. A zero in a small draw can be common even when f stays fixed. This model omits shedding, background errors and recovery losses. Molecular fractions alone cannot stand in for tumor burden or treatment benefit.",
           "refs": [
             "p31768066",
@@ -844,40 +813,11 @@
           ]
         },
         {
-          "title": "Close the loop",
-          "text": "Choose one patient observation elsewhere in this review. Write a competing explanation, name the independent measurements that would separate the explanations and say in advance what would change your mind. For example, if an apparent return of ERK activity is due entirely to protein abundance, normalizing the phosphosignal to total ERK should remove it. If the ratio still rises, the abundance-only explanation is insufficient. The nine exercises let you check the arithmetic on synthetic data in either Python or R.",
+          "title": "Competing explanations for ERK activity",
+          "text": "An increase in phosphorylated ERK could reflect a rise in total ERK. If protein abundance explains the entire change, the phosphosignal divided by total ERK should remain stable. If the ratio still rises, the abundance-only explanation is insufficient. The accompanying analyses reproduce the calculations with synthetic data.",
           "refs": [
             "p21551504",
             "p33619172"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A KRAS variant has 24 supporting reads among 100. With 60% tumor purity, two total copies and one mutant copy per carrier, what CCF does the simple model estimate?",
-          "choices": [
-            "24%",
-            "48%",
-            "80%"
-          ],
-          "correct": 2,
-          "explanation": "The estimate is 0.24 × 2 / 0.60 = 0.80. The uncertainty in copy state and sampling remains.",
-          "refs": [
-            "p22544022",
-            "p40629455"
-          ]
-        },
-        {
-          "question": "Two donors contribute very different numbers of epithelial cells. How can you keep the donors visible in the analysis?",
-          "choices": [
-            "Pool every epithelial cell before looking at the donors",
-            "Sum counts within each donor and epithelial population, retaining separate donor labels",
-            "Treat every cell as an independent individual"
-          ],
-          "correct": 1,
-          "explanation": "Donor-level pseudobulk counts preserve the biological unit. Pooling can give one donor disproportionate influence. This two-donor demonstration cannot support population inference.",
-          "refs": [
-            "p34584091"
           ]
         }
       ]
@@ -41882,9 +41822,9 @@
     {
       "id": "r-ex-variants",
       "name": "Translate a coding substitution",
-      "question": "Why can two Q61R labels refer to different genes?",
+      "question": "Q61R across RAS genes",
       "method": "Use the transcript version and position. Subtract one before dividing by three. The quotient plus one gives the amino acid position, and the remainder selects the base within the codon. Translate both codons.",
-      "example": "In the synthetic table, compare c.182A>G in NRAS and HRAS. Then try the two KRAS substitutions.",
+      "example": "The synthetic table compares c.182A>G in NRAS and HRAS and includes two KRAS substitutions.",
       "answer": "NRAS changes CAA to CGA and HRAS changes CAG to CGG. Both predict p.(Gln61Arg). KRAS c.34G>T and c.35G>A predict p.(Gly12Cys) and p.(Gly12Asp).",
       "limitation": "The supplied reference codons were checked against RefSeq. The small dictionary only covers these examples. It cannot map genomic coordinates or determine clinical significance.",
       "file": "data/examples/variants.csv",
@@ -41899,7 +41839,7 @@
     {
       "id": "r-ex-mixtures",
       "name": "Separate reads from cells",
-      "question": "Can the same fraction of mutant reads occur in a clonal and a subclonal model?",
+      "question": "Clonal and subclonal models with the same variant fraction",
       "method": "Divide alternate reads by total reads. Multiply by the mean local copy count in the specimen and divide by purity times mutant copies per carrier.",
       "example": "Hold 24/100 synthetic KRAS G12D reads fixed. Change purity from 0.60 to 0.48 or increase tumor copy number to three.",
       "answer": "At 60% purity, two copies give 0.80. Three copies give 1.04 with one mutant copy, or 0.52 with two. At 48% purity, a diploid clonal model gives 1.00.",
@@ -41914,7 +41854,7 @@
     {
       "id": "r-ex-clones",
       "name": "Bound the overlap of two clones",
-      "question": "Do the NRAS and NPM1 markers have to occupy some of the same cells?",
+      "question": "Minimum overlap of NRAS and NPM1 markers",
       "method": "Take two cancer cell fractions in the same sample. Their sum minus one, bounded below by zero, is the minimum overlap. The smaller value is the maximum.",
       "example": "Compare synthetic marrow A (0.70, 0.60) with a separate marrow B (0.30, 0.40).",
       "answer": "At least 30% and at most 60% of A’s tumor cells carry both. The range in B is 0% to 30%. B is consistent with disjoint groups and with one group nested inside another.",
@@ -41928,7 +41868,7 @@
     {
       "id": "r-ex-dependencies",
       "name": "Stratify a dependency contrast",
-      "question": "Can pooling lineages reverse a comparison of KRAS gene effects?",
+      "question": "Lineage effects on pooled KRAS dependency",
       "method": "Compute the mean score for hotspot models minus that for reference models. Repeat within each lineage and inspect group sizes.",
       "example": "These eight synthetic models imitate the direction of the DepMap Chronos scale. Pancreatic models dominate the hotspot group and lung models dominate the reference group.",
       "answer": "The pooled difference is −0.35. Each lineage gives +0.20. The changing mixture of baseline effects reverses the comparison.",
@@ -41943,7 +41883,7 @@
     {
       "id": "r-ex-screen",
       "name": "Inspect a discordant CRISPR screen",
-      "question": "How much of the change in guide abundance also occurs in controls?",
+      "question": "Guide depletion relative to controls",
       "method": "Take log₂(end/start) for each guide and subtract the median log ratio of the control guides. Check the positive control separately.",
       "example": "Both control counts double in one synthetic model. Compare the two guides labelled KRAS and the essential-gene control.",
       "answer": "The controls center at zero. The two KRAS values are −2 and 0. The essential-gene guide is −3. A single average would hide disagreement between the KRAS guides.",
@@ -41957,7 +41897,7 @@
     {
       "id": "r-ex-rna",
       "name": "Normalize a transcript readout",
-      "question": "What happens if the number of DUSP6 reads stays fixed while the library doubles?",
+      "question": "Fixed DUSP6 counts at twice the library size",
       "method": "For each synthetic pair, divide each gene count by the corresponding library size. Compute log₂(after/before) using these proportions.",
       "example": "Pair A has 160 DUSP6 reads at both measurements. Total library size rises from one million to two million reads.",
       "answer": "DUSP6 halves in relative abundance in both pairs (log₂ ratio −1). SPRY2 gives −2 in A and 0 in B. A two-gene summary would hide the different responses.",
@@ -41971,7 +41911,7 @@
     {
       "id": "r-ex-phospho",
       "name": "Check the protein denominator",
-      "question": "Has the ERK phosphosignal recovered at 24 hours?",
+      "question": "ERK phosphosignal relative to total protein at 24 hours",
       "method": "Divide the phosphosignal by the matched total protein signal at each time, then divide each ratio by its baseline.",
       "example": "In arbitrary synthetic units, compare a baseline of 40/100 with 10/100 at one hour and 20/50 at 24 hours.",
       "answer": "The normalized signal falls to 0.25 of baseline and returns to 1.00. The raw phosphosignal at 24 hours is still half its baseline value.",
@@ -41985,7 +41925,7 @@
     {
       "id": "r-ex-cells",
       "name": "Build a donor-level pseudobulk",
-      "question": "Which donor dominates a pooled single-cell readout?",
+      "question": "Donor contributions to a pooled single-cell measurement",
       "method": "Keep epithelial cells. Sum DUSP6 counts and total counts within each donor, then scale each proportion to a million. Compare their equal-weight mean with the pooled proportion.",
       "example": "Synthetic donor A contributes three epithelial cells and B contributes one. Myeloid cells are present in both donors.",
       "answer": "A gives 12,000 and B gives 2,000 counts per million. Equal donor weighting gives 7,000. Pooling cells gives 9,500 as A contributes three times as many epithelial counts overall.",
@@ -41999,7 +41939,7 @@
     {
       "id": "r-ex-plasma",
       "name": "Interpret a zero in plasma",
-      "question": "How surprising is an empty draw if the underlying fraction stays at 1%?",
+      "question": "An empty plasma draw at a fixed fraction of 1%",
       "method": "Hold the baseline fraction fixed at 10/1,000 and compute (1 − 0.01)ⁿ for n independent informative molecules.",
       "example": "Both synthetic follow-up draws show zero KRAS G12C molecules. The first has 100 informative molecules and the repeat has 1,000.",
       "answer": "The chance of zero is about 36.6% at 100 molecules and 0.0043% at 1,000. Identical observed fractions carry different information about the fixed-fraction model.",

@@ -224,11 +224,11 @@ function tissues(){
 function ages(){
   const modes={age:'Assay coverage',count:'Blood count arithmetic'};
   const keys={Children:'Children','Younger adults':'Younger adults','Older adults':'Older adults'};
-  let h=choices('mode','Practice task',modes);
+  let h=choices('mode','Simulation',modes);
   if(pick('mode',modes)==='count'){
     const data=D.inputs.counts;
     return h+table(['Sample','Lymphocytes per µL','B cell share','B cells per µL'],data.map(x=>[x.sample,x.lymphocytes_per_ul,x.b_percent+'%',fmt(x.lymphocytes_per_ul*x.b_percent/100)]),'Fictional blood measurements')+
-      summary('Interpretation',D.exercises[0].answer+' '+D.exercises[0].limit);
+      summary('Interpretation',D.exercises[0].result+' '+D.exercises[0].limit);
   }
   const g=pick('group',keys), rows=D.inputs.age.filter(r=>r.group===g);
   const a=rows.find(r=>r.assay==='PBMC RNA'),b=rows.find(r=>r.assay==='Whole blood');
@@ -253,20 +253,20 @@ function vaccineData(){
 }
 const explorations=[geography,timeline,compareCells,complementLab,structure,nodeMeeting,classes,wound,allergy,tissues,ages,vaccineData];
 function labView(l) {
-  const modes={paper:'Published evidence',practice:'Simulated practice'};
+  const modes={paper:'Published evidence',practice:'Simulated data'};
   const paper=l.id>=10&&pick('dataset',modes)==='paper';
   const prev=lab(l.id-1),next=lab(l.id+1);
   const exercises=D.exercises.filter(e=>e.lab===l.id);
   const lessonRefs=[...new Set([...l.refs,...l.chapters.flatMap(n=>chapter(n).sections.flatMap(s=>s.refs).slice(0,1))])];
-  return head('Lab '+pad(l.id)+' of 12',l.title,l.question,back('labs','Labs'))+
+  return head(l.id>=10?'Study data':'Interactive model',l.title,l.description,back('labs','Labs'))+
     `<div id="labBody"><div class="workbench">
     <div class="tools"><p>${esc(l.instruction)}</p><div class="flow"><button data-reset>Reset</button><button data-copy>Copy link</button></div></div>
     ${l.id>=10?choices('dataset','Data source',modes):''}
-    ${paper?published(l.id):(l.id>=10?tag('Simulated practice · Fictional observations'):'')+explorations[l.id-1]()}
+    ${paper?published(l.id):(l.id>=10?tag('Simulated data · Fictional observations'):'')+explorations[l.id-1]()}
     </div></div>
-    <div class="twocol labSummary">${summary('Interpretation',l.lesson)}${summary('Limits',l.limit,'warm')}</div>
+    <div class="twocol labSummary">${summary('Interpretation',l.interpretation)}${summary('Limits',l.limit,'warm')}</div>
     <div class="sourceLine">Evidence ${refs(lessonRefs)}</div>
-    ${exercises.length?`<section class="band">${tag('Simulated exercises   /   Compare code')}${exercises.map(x=>details(x.title,`<p>${esc(x.question)}</p><p>${esc(x.method)}</p>${details('Worked answer',esc(x.answer)+' '+esc(x.limit)+`<example-code exercise="${x.id}">${download('Immune-System-examples.zip','Download code and inputs')}</example-code>`)}<div class="flow">${download(x.input,'Input CSV')}${link('library','Programs and solutions')}</div>`)).join('')}</section>`:''}
+    ${exercises.length?`<section class="band">${tag('Simulated analyses   /   Compare code')}${exercises.map(x=>details(x.title,`<p>${esc(x.description)}</p><p>${esc(x.method)}</p><p>${esc(x.result)}</p><p>${esc(x.limit)}</p><example-code exercise="${x.id}">${download('Immune-System-examples.zip','Download code and inputs')}</example-code><div class="flow">${download(x.input,'Input CSV')}${link('library','Programs and results')}</div>`)).join('')}</section>`:''}
     <section class="band">${tag('Related chapters')}${reading(l.chapters)}</section>
     ${pager(prev?['labs/'+prev.slug,prev.title]:['labs','All labs'],next?['labs/'+next.slug,next.title]:['library','Library'])}`;
 }

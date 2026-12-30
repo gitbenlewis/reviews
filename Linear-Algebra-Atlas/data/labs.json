@@ -1,142 +1,122 @@
 [
   {
     "id": 1,
-    "title": "Match by sample ID",
-    "predict": "If the first label came from S3, which condition would S1 receive by position?",
-    "task": "Switch the metadata order, then test a missing or duplicate ID. Compare the positional copy with the key-based join.",
+    "title": "Sample IDs and label order",
+    "task": "A join by sample ID preserves identity under row permutations. A missing or duplicate ID breaks the correspondence.",
     "lesson": 2
   },
   {
     "id": 2,
-    "title": "Expand a product cell",
-    "predict": "How much does C contribute to the first score for S1?",
-    "task": "Choose a sample and a weight column. Test the centered and incompatible cases.",
+    "title": "Terms in a matrix product",
+    "task": "The score for a sample is a sum of feature values multiplied by the corresponding entries of a weight column.",
     "lesson": 5
   },
   {
     "id": 3,
-    "title": "Two moving arrows",
-    "predict": "What stays fixed if only the angle changes?",
-    "task": "Turn the second arrow, stretch it and try a zero length.",
+    "title": "Vector length and angle",
+    "task": "Rotating an arrow changes its dot product with the other arrow. A zero-length arrow has no defined angle.",
     "lesson": 7
   },
   {
     "id": 4,
-    "title": "Change the nearest neighbor",
-    "predict": "Will shifting an entire column change the closest Euclidean neighbor?",
-    "task": "Change units and the common offset of the first feature. Compare distances, cosine and correlation.",
+    "title": "Nearest neighbors under rescaling",
+    "task": "A common translation preserves Euclidean distances. Rescaling a feature can change the closest neighbor.",
     "lesson": 10
   },
   {
     "id": 5,
-    "title": "Move a basis",
-    "predict": "When will the target lose unique coordinates?",
-    "task": "Drag either arrow tip or use the four sliders. Reflect the second arrow or collapse the basis.",
+    "title": "Coordinates in a changing basis",
+    "task": "The target has unique coordinates when the two basis arrows span the plane. Drag either arrow tip or use the sliders.",
     "lesson": 12
   },
   {
     "id": 6,
-    "title": "Reverse two maps",
-    "predict": "Where will (2,1) land if the shear happens first?",
-    "task": "Compare both orders of a horizontal shear and a counterclockwise quarter-turn. Apply an optional translation last.",
+    "title": "Order of rotation and shear",
+    "task": "A quarter-turn changes the direction affected by a horizontal shear. The optional translation acts last.",
     "lesson": 14
   },
   {
     "id": 7,
-    "title": "Slide along a null direction",
-    "predict": "Which coefficient sum must stay fixed to preserve the fitted expression?",
-    "task": "Duplicate condition as batch, then move the free coefficient. Try an independent batch instead.",
+    "title": "A null direction in a design matrix",
+    "task": "When batch duplicates condition, a change in one coefficient can offset a change in the other.",
     "lesson": 17
   },
   {
     "id": 8,
-    "title": "Stress a least-squares fit",
-    "predict": "Can slopes change by orders of magnitude while the residual length stays near one?",
-    "task": "Adjust the column separation δ and the final observation. Compare a QR fit, a projection and the dependent case.",
+    "title": "Sensitivity of a least squares fit",
+    "task": "The column separation δ governs how strongly a perturbation of one observation can affect the fitted coefficients.",
     "lesson": 20
   },
   {
     "id": 9,
-    "title": "Test a covariance ellipse",
-    "predict": "At which covariance will this ellipse become a line?",
-    "task": "Change the marginal variances and covariance. Compare the principal axes with constant quadratic contours and test an impossible value.",
+    "title": "The boundary of a covariance ellipse",
+    "task": "The two variances bound the allowed covariance. At the boundary the ellipse collapses onto a line.",
     "lesson": 23
   },
   {
     "id": 10,
-    "title": "Mirror a PCA plot",
-    "predict": "Do sample distances, reconstructed entries and loadings all survive a sign flip?",
-    "task": "Reflect a score together with its loading. Break the pairing. Change the units of C, find the tie and rotate within that plane.",
+    "title": "Reflections and rotations in PCA",
+    "task": "Paired signs preserve the fit. Rescaling C can exchange the leading directions or create a tie that admits rotation.",
     "lesson": 25
   },
   {
     "id": 11,
-    "title": "Choose what to keep",
-    "predict": "Which entries are lost at rank one?",
-    "task": "Select a rank, compare exact and approximate methods and inspect the residual heat map. Try a tied spectrum.",
+    "title": "Rank and reconstruction error",
+    "task": "For a fixed rank, the residual heat map shows how the exact decomposition compares with a probe and a seeded sketch.",
     "lesson": 27
   },
   {
     "id": 12,
-    "title": "Change factors, keep a product",
-    "predict": "Can a component double in scale without changing even one fitted value?",
-    "task": "Rescale one component, permute the pair and deliberately break the matching transformation.",
+    "title": "Equivalent matrix factors",
+    "task": "A component can change scale or position without changing the product if its partner changes accordingly.",
     "lesson": 30
   },
   {
     "id": 13,
-    "title": "Shrink unstable slopes",
-    "predict": "Will the smallest training residual predict the smallest validation error?",
-    "task": "Vary λ on the same nearly dependent predictors. Follow coefficient length, the free intercept and two separate errors.",
+    "title": "Ridge shrinkage and prediction",
+    "task": "The penalty λ controls coefficient length for nearly dependent predictors. Training and validation errors need not move together.",
     "lesson": 31
   },
   {
     "id": 14,
-    "title": "Mix three values",
-    "predict": "If two equal logits remain after masking, what weight does each receive?",
-    "task": "Move a query and disable keys. Inspect logits, probabilities and the weighted sum, including the empty case.",
+    "title": "Attention with masked keys",
+    "task": "The query determines logits. Masking changes the set of keys available to receive probability.",
     "lesson": 35
   },
   {
     "id": 15,
-    "title": "Cross condition and batch",
-    "predict": "How many new design rows does it take to make the condition contrast estimable?",
-    "task": "Add simulated combinations one at a time. Change the contrast and compare nuisance-adjusted lengths.",
+    "title": "Condition and batch effects",
+    "task": "A crossed design can distinguish effects that coincide in the original data. Added rows here are simulated.",
     "lesson": 38
   },
   {
     "id": 16,
-    "title": "Catch a leaking transform",
-    "predict": "Should moving S4 change any training score?",
-    "task": "Select which rows set the mean and the first axis. Shift S4 and compare against a frozen training fit.",
+    "title": "Leakage in a projection",
+    "task": "An offset applied to S4 can move the training axes only when the fitting procedure uses that row.",
     "lesson": 40
   },
   {
     "id": 17,
-    "title": "Estimate sparse storage",
-    "predict": "Will one percent density reduce storage by a factor of exactly 100?",
-    "task": "Vary shape and density without allocating the full matrix. Verify a centered product on three rows.",
+    "title": "Sparse storage and centering",
+    "task": "Shape and density determine the array sizes. The three-row example checks a centered product without allocating the large matrix.",
     "lesson": 41
   },
   {
     "id": 18,
-    "title": "Remove a graph bridge",
-    "predict": "Which nodes can receive mass from C after one step?",
-    "task": "Change k, the bridge and the starting state. Inspect components, degrees, the Laplacian and the walk.",
+    "title": "A bridge in a neighbor graph",
+    "task": "The neighbor count and the C–D bridge affect components, degrees, the Laplacian and the path of a random walk.",
     "lesson": 44
   },
   {
     "id": 19,
-    "title": "Reconstruct or predict",
-    "predict": "If PC1 explains 99% of variation, how much test error will it remove?",
-    "task": "Compare zero, one and two components on a simulated regression task. Contrast training reconstruction with held-out prediction.",
+    "title": "Reconstruction and prediction",
+    "task": "A regression with two features illustrates the gap between training reconstruction and prediction on new rows.",
     "lesson": 48
   },
   {
     "id": 20,
-    "title": "Audit an expression plot",
-    "predict": "Are swapped run labels and a mirrored plot the same error?",
-    "task": "Repair sample alignment, compare feature projectors, then identify the estimable contrast for the original duplicated design.",
+    "title": "Sample alignment in expression plots",
+    "task": "A mislabeled sample and a reflected component require different checks. The original design also limits which contrasts are estimable.",
     "lesson": 50
   }
 ]

@@ -54,18 +54,11 @@ class AtlasTests(unittest.TestCase):
             self.assertTrue(src["url"].startswith("https://"))
         for term in d["terms"]:
             self.assertIn(term["chapter"], ids)
-        questions = set()
         for c in d["chapters"]:
-            self.assertEqual(len(c["quiz"]), 2, c["title"])
-            for q in c["quiz"]:
-                self.assertNotIn(q["prompt"], questions)
-                questions.add(q["prompt"])
-                self.assertEqual(len(set(q["choices"])), 3)
-                self.assertIn(q["answer"], range(3))
-                self.assertTrue(q["explain"])
+            self.assertTrue(c["lead"] and c["summary"] and c["sections"] and c["zoom"]["text"])
+            self.assertNotIn("quiz", c)
         for c in d["cases"]:
-            self.assertIn(c["answer"],range(len(c["choices"])))
-            self.assertTrue(c["limit"] and c["observe"] and c["transfer"])
+            self.assertTrue(c["limit"] and c["observe"] and c["reason"])
         for c in [*d["cases"], *d["studies"], *d["exercises"], *d["reference"]]:
             self.assertIn(c["lab"], labs)
         for story in d["encounters"]:
@@ -160,11 +153,12 @@ class AtlasTests(unittest.TestCase):
             loc = pdf.get_destination_page_number(by_id[f'/ch-{c["id"]}'])
             lesson = simplify(pages[loc].extract_text())
             self.assertIn(simplify(c["title"]),lesson)
-            self.assertIn(simplify(c["takeaway"]),lesson)
-            key = pdf.get_destination_page_number(by_id[f'/quiz-{c["id"]}'])
-            answers = simplify(pages[key].extract_text())
-            for q in c["quiz"]:
-                self.assertIn(simplify(q["choices"][q["answer"]]),answers)
+            self.assertIn(simplify(c["summary"]),lesson)
+        for c in self.book["cases"]:
+            loc = pdf.get_destination_page_number(by_id[f'/case-{c["id"]}'])
+            content = simplify(pages[loc].extract_text())
+            for field in ("observe", "reason", "limit"):
+                self.assertIn(simplify(c[field]), content)
         raw = file.read_bytes()
         self.assertNotRegex(raw,rb"file:///|/Users/|guide\.invalid|agent_files/")
         # The stable identifiers for tagged table headers must still resolve.

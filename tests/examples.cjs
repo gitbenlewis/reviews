@@ -137,7 +137,7 @@ async function checkMeasures(page,id){
 async function checkSurvival(page,base){
   for(const lab of [15,16]){
     await page.goto(base+'#lab/'+lab);
-    const follow=page.locator('details').filter({hasText:'Try a risk set in the fictional AML trial'});
+    const follow=page.locator('details').filter({has:page.locator('a[href="#aml/survival"]')});
     await follow.locator('summary').press('Enter');
     assert.match(await follow.innerText(),/54\/55.*53.*0\.915517/);
     await follow.locator('a[href="#aml/survival"]').press('Enter');

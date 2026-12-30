@@ -9,9 +9,9 @@ const computing={moderate:'Moderate',large:'Potentially substantial'};
 const allOptions=(label,record)=>[['all',label],...Object.entries(record)];
 
 function toolsPage(){
- return head('Methods','Which tool fits the question?','Start with what you measured. A module, a predictive edge, a target-set score and a simulated displacement answer different questions.')+
+ return head('Methods','Methods by design and measurement','A module, a predictive edge, a target-set score and a simulated displacement answer different questions.')+
  `<div class="panel selector">
- <div class="controls">${field('task','Question',allOptions('All questions',problems))}${field('modality','Measurements',allOptions('All data types',measurements))}
+ <div class="controls">${field('task','Analysis',allOptions('All analyses',problems))}${field('modality','Measurements',allOptions('All data types',measurements))}
  ${field('design','Independent units',allOptions('Any design',{one:'One biological unit',replicates:'Independent samples',paired:'Paired conditions',unknown:'Unclear replication'}))}</div>
  <div class="controls">${field('prior','Prior information',allOptions('Any prior',{none:'Expression only',required:'Uses a reference'}))}
  ${field('language','Language',allOptions('All languages',{Python:'Python',R:'R',Java:'Java'}))}
@@ -61,13 +61,13 @@ function toolPage(id){
  const action=m.id==='celloracle'?link('case/celloracle','Explore CellOracle','button'):link('lesson/'+m.lesson,'Open '+m.lesson,'button');
  return crumb(['tools','Tool selector'],['',m.name])+head(problems[m.task]+' · '+m.language,m.name,m.goal,m.refs)+
  `<div class="workspace"><div class="stack">
- ${panel('What you need',`<p>${html(m.input)}</p><p>${html(m.choices)}</p><p class="small">${html(priorLabels[m.prior])}. ${computing[m.load]} computational load at scale.</p>`)}
- ${panel('What you get',`<p>${html(m.output)}</p><p><b>Try this.</b> ${html(m.example)}</p>${refs(m.refs)}`)}</div>
+ ${panel('Inputs and analysis choices',`<p>${html(m.input)}</p><p>${html(m.choices)}</p><p class="small">${html(priorLabels[m.prior])}. ${computing[m.load]} computational load at scale.</p>`)}
+ ${panel('Output and example',`<p>${html(m.output)}</p><p>${html(m.example)}</p>${refs(m.refs)}`)}</div>
  <div class="stack">${info('Interpretation',html(m.risk),true)}
  ${panel('Use and provenance',`<p>${html(m.status.replace(/\.$/,''))}.</p><p class="small">${html(m.license)} Check the terms for the version and databases you use.</p><div class="tools">
  <a href="${html(m.url)}" class="link" target="_blank" rel="noopener noreferrer">Project &amp; documentation ↗</a>${action}</div>`)}</div></div>
  ${m.id==='scenic'||m.id==='pyscenic'?scenicStudy():m.id==='scenicplus'?tripletStudy():''}
- <div class="mt">${toolComparison(m)}</div><div class="tools">${link('tools','Back to filtered tools')+link('lesson/'+m.lesson,'Lesson '+m.lesson)}</div>`;
+ <div class="mt">${toolComparison(m)}</div><div class="tools">${link('tools','Back to filtered tools')+link('lesson/'+m.lesson,byId(D.lessons,m.lesson).title)}</div>`;
 }
 function scenicStudy(){
  const stage=ui.pruning;
@@ -96,26 +96,23 @@ function tripletStudy(){
  ${table(['Proposed link','Shown','Support'],[['HNF4A → region',a?'Yes':'Hidden','Motif and occupancy context'],['Region → SPP1',b?'Yes':'Hidden','Model assignment']],'Triplet evidence state')}${refs([31])}`)}
  ${panel('What the paper shows',`<p>Figure 3m–n links an accessible region at <b>chr4:88107462–88107963</b> to SPP1. The authors also point to FOXA2 and CEBPB evidence. Coordinates follow the paper without conversion. ${cites([31])}</p>
  <p>Assess the genomic build, nearby promoters and competing explanations before transferring this link to a new cell type. This figure alone cannot rank alternative targets.</p>
- <div class="tools">${link('lab/E09','Test the evidence')+link('lesson/X02','Triplet lesson')}</div>`)}</div>
- <div class="mt">${info('Try a different study','GSE194122 includes joint RNA–ATAC measurements in bone marrow and a separate RNA–protein modality. Use matched cells, preserve donor and site keys, and verify access to fragment data before refitting. The HepG2 assignment has no marrow validation here. '+cites([69,79]))}</div></div>`;
+ <div class="tools">${link('lab/E09','Worked example')+link('lesson/X02','Factor–region–gene links')}</div>`)}</div>
+ <div class="mt">${info('Transfer to another study','GSE194122 includes joint RNA–ATAC measurements in bone marrow and a separate RNA–protein modality. Use matched cells, preserve donor and site keys, and verify access to fragment data before refitting. The HepG2 assignment has no marrow validation here. '+cites([69,79]))}</div></div>`;
 }
 
 function labsPage(){
- return head('Practice','Twelve questions you can check','Start from published observations and calculated summaries. Make a choice, inspect the arithmetic and replay it with Python, R, Rust or Python + Rust.')+
- `<div class="tools">${link('lab/E01','Start with motif sites','button')+link('downloads','Get scripts and tables')}</div>
- <div class="cardgrid mt">${D.exercises.map(e=>`<a class="tile" href="#lab/${e.id}">${tag(e.id+'  /  '+byId(D.sections,e.lesson[0]).title)}<h3>${html(e.title)}</h3><p>${html(e.prompt)}</p><span class="link">Open exercise ${arrow}</span></a>`).join('')}</div>`;
+ return head('Analysis','Worked examples','Reproducible calculations from the case studies, with inputs and code for Python, R, Rust and Python + Rust.')+
+ `<div class="tools">${link('downloads','Scripts and tables')}</div>
+ <div class="cardgrid mt">${D.exercises.map(e=>`<a class="tile" href="#lab/${e.id}">${tag(byId(D.sections,e.lesson[0]).title)}<h3>${html(e.title)}</h3><p>${html(e.result)}</p><span class="link">View calculation ${arrow}</span></a>`).join('')}</div>`;
 }
 function labPage(id){
- const i=D.exercises.findIndex(e=>e.id===id), e=D.exercises[i], next=D.exercises[i+1];
+ const e=byId(D.exercises,id);
  if(!e)return missing();
- return crumb(['labs','Exercises'],['',e.id])+head('Exercise '+e.id,e.title,'Use the inputs below or inspect the full evidence before choosing an answer.',e.refs)+
+ return crumb(['labs','Examples'],['',e.id])+head('Worked example',e.title,e.result,e.refs)+
  `<div class="workspace"><div class="stack">
- ${quiz(e.id,e.prompt,e.options,e.answer,e.solution)}
- ${details('Show the worked answer',`<p><b>${html(e.options[e.answer])}.</b></p><p>${html(e.solution)}</p>${info('Common mistake',html(e.trap),true)}${refs(e.refs)}<example-code exercise="${e.id}">${link('downloads','Get code and inputs')}</example-code>`)}
+ ${panel('Calculation',`<p>${html(e.solution)}</p><p class="mt">${html(e.trap)}</p>`)}
+ <example-code exercise="${e.id}">${link('downloads','Code and inputs')}</example-code>
  </div><div class="stack">
- ${panel('Inputs',table(['Quantity','Value'],e.rows.map(r=>r.map(html)),e.title+' inputs')+`<div class="tools">${link(e.route,'Inspect the evidence','button')+link('lesson/'+e.lesson,'Read '+e.lesson)}</div>`)}
- ${info('Reproduce this answer','Open the worked answer to compare implementations. Unpack the examples and find the output beginning with '+e.id+'. The scripts use the same exported values. '+link('downloads','Download examples'))}
- </div></div>
- <div class="between subtle">${i?link('lab/'+D.exercises[i-1].id,'← '+D.exercises[i-1].id,'link',false):link('labs','All exercises')}
- ${next?link('lab/'+next.id,'Next · '+next.id,'button'):link('lesson/V04','Closing argument · V04','button')}</div>`;
+ ${panel('Inputs',table(['Quantity','Value'],e.rows.map(r=>r.map(html)),e.title+' inputs')+`<div class="tools">${link(e.route,'Inspect the evidence','button')+link('lesson/'+e.lesson,byId(D.lessons,e.lesson).title)}</div>`)}
+ ${link('downloads','Download examples')}</div></div>`;
 }

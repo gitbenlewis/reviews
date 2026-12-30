@@ -105,5 +105,41 @@ function stamp(name){
     }
     s+=circle(120,44,16,0);
   }
-  return SVG(244,90,name+' schematic',s,'tilesvg');
+  const label={bridge:'Two sites on a DNA helix connected by an arc',helix:'DNA double helix'};
+  return SVG(244,90,label[name]||name+' schematic',s,'tilesvg');
+}
+
+function topicArt(id) {
+ const plate=(title,drawing,caption='')=>`<figure class="lessonArt">${SVG(360,178,title,drawing)}${caption?`<figcaption>${html(caption)}</figcaption>`:''}</figure>`;
+ if(id==='M04'){
+   const proteins=['GATA1','TAL1'].map((name,i)=>{
+     const x=113+134*i, ink=inks[i];
+     return `<rect x="${x-45}" y="37" width="90" height="42" rx="21" fill="${ink}"/>${labelSVG(x,63,name,'white',17)}
+       <path d="M${x} 79V99" stroke="${ink}" stroke-width="2" stroke-dasharray="3 3"/>`;
+   }).join('');
+   return plate('GATA1 and TAL1 occupancy at the erythroid BCL11A enhancer',
+     labelSVG(180,19,'Chromosome 2 · erythroid DNA')+proteins+
+     `<path d="M12 106H348 M12 116H348" stroke="#365651" stroke-width="2"/>
+       <rect x="63" y="99" width="234" height="24" rx="4" fill="#f4c888" stroke="#905719" stroke-width="1.5"/>
+       <path d="M180 123V136" stroke="#365651"/>`+labelSVG(180,154,'BCL11A enhancer',inks[0],18),
+     'The two markers locate the factors at the same enhancer. Their spacing is schematic and simultaneous binding is unresolved.');
+ }
+ if(id==='M05'){
+   return plate('Enhancer DNA in cis on chromosome 2 and in trans at the globin genes on chromosome 11',
+     `<path d="M20 46H340M20 148H340" stroke="#486e68" stroke-width="3"/>
+       <rect x="45" y="36" width="90" height="21" rx="3" fill="#f4c888"/>
+       <rect x="222" y="36" width="95" height="21" rx="3" fill="#a2d8ce"/>
+       <rect x="201" y="137" width="132" height="21" rx="3" fill="#a2d8ce"/>`+
+     labelSVG(58,20,'Chr 2 DNA')+labelSVG(88,51,'Enhancer')+labelSVG(180,34,'cis')+labelSVG(269,51,'BCL11A')+
+     `<path d="M269 57V78M269 105V131M254 131H284" fill="none" stroke="#365651" stroke-width="2"/>`+
+     labelSVG(267,97,'BCL11A protein',inks[0],16)+labelSVG(224,121,'trans')+labelSVG(78,140,'Chr 11 DNA')+labelSVG(267,153,'HBG promoters'));
+ }
+ if(id==='S02'){
+   return plate('Three directed models with common nodes X, Y and Z',
+     [['Chain','X → Y → Z'],['Fork','X ← Y → Z'],['Collider','X → Y ← Z']].map(([name,links],i)=>{
+       const y=39+56*i;
+       return labelSVG(20,y,name,'#123b3b',16,'start')+labelSVG(222,y,links,inks[0],21);
+     }).join(''),'Conditioning on Y has different effects in the three models.');
+ }
+ return '';
 }

@@ -5,20 +5,20 @@ function methodPage(m) {
   return `<nav class="trail" aria-label="Breadcrumb">${link('assays','Assay index')} / ${q(m.group)}</nav>`+
     heading(m.group,m.name,m.alias)+
     `<div class="layout"><article class="reading">
-      <h2>What enters the analysis?</h2><p>${q(m.measure)} ${refs(m.sources)}</p>
-      ${table(['Question','Evidence'],[['Unit',q(m.unit)],['Analysis',q(m.analysis)],['Scope',q(m.limit)]],m.name+' analysis guide')}
+      <h2>Measurement and analysis</h2><p>${q(m.measure)} ${refs(m.sources)}</p>
+      ${table(['Aspect','Evidence'],[['Unit',q(m.unit)],['Analysis',q(m.analysis)],['Scope',q(m.limit)]],m.name+' analysis guide')}
       ${callout('Check first',q(m.check))}
       ${m.survey?`<p>Survey cross-reference · “${q(m.survey)}” in Table 1. ${cite('t3')}</p>`:''}
-      <div class="actions">${cta('assays/compare/'+m.id,'Compare with another method','outline')}${link('lesson/'+m.lesson,'Read the lesson →')}</div>
+      <div class="actions">${cta('assays/compare/'+m.id,'Compare with another method','outline')}${link('lesson/'+m.lesson,'Related topic →')}</div>
       ${readings(m.sources)}</article><aside>
       ${part('Related methods',methodLinks(assays.filter(r=>r.group===m.group&&r.id!==m.id)))}
-      ${lineList([['files','Inspect a file'],['choose','Choose by question'],['methods','Scope and assumptions']])}</aside></div>`;
+      ${lineList([['files','Inspect a file'],['choose','Select an assay'],['methods','Scope and assumptions']])}</aside></div>`;
 }
 
 function assayPage(filter,first) {
   const selected=first&&assayIndex[first];
   return heading('Method reference','Assay index','Browse experimental methods, protocol variants and computational comparisons. Compare what each observes, which controls it needs and how to analyze it.',
-    cta('choose','Start with a question','outline'))+
+    cta('choose','Choose by measurement goal','outline'))+
     pick([['assays','All entries'],['assays/structure','Genome structure'],['assays/compare','Compare two'],['files','File guide']],
       filter?'assays/'+filter:'assays','Method views')+
     (filter==='compare'?`<div class="filters"><label>First method<select id="left-method">${assayOptions(selected?.id||'atac-seq')}</select></label>
@@ -75,12 +75,12 @@ function formatsPage(key) {
 }
 
 function glossaryPage() {
-  return heading('Quick reference','Glossary','Open a term’s lesson for the analysis context.')+
+  return heading('Quick reference','Glossary','Each definition links to the relevant measurement or analysis.')+
     `<label class="stack">Find a term<input id="term-query" type="search" placeholder="e.g. FRiP, alleles or dyad"></label><div id="definitions"></div>`;
 }
 function updateTerms() {
   const list=D.guide.terms.filter(v=>norm(v.name+' '+v.definition).includes(norm($('#term-query').value)));
-  $('#definitions').innerHTML=list.length?table(['Term','Definition','Lesson'],list.map(v=>[q(v.name),q(v.definition),link('lesson/'+v.lesson,v.lesson)]),'Glossary'):'<p>No matching terms.</p>';
+  $('#definitions').innerHTML=list.length?table(['Term','Definition','Topic'],list.map(v=>[q(v.name),q(v.definition),link('lesson/'+v.lesson,v.lesson)]),'Glossary'):'<p>No matching terms.</p>';
 }
 
 function methodsPage() {
@@ -89,7 +89,7 @@ function methodsPage() {
   `<article class="reading wide">
     <h2>Coverage and omissions</h2>
     ${table(['Area','Included','Limits'],[
-      ['Accessibility','An ATAC-seq course plus cleavage, labeling, spatial and single-molecule designs. '+cite('ocr','ata'),'Peak calls cannot recreate the underlying fragment library. No individual raw reads are bundled.'],
+      ['Accessibility','ATAC-seq, cleavage, labeling, spatial and single-molecule designs. '+cite('ocr','ata'),'Peak calls cannot recreate the underlying fragment library. No individual raw reads are bundled.'],
       ['Histones',fmt(siteRows.length)+' labeled cells across '+Object.keys(proteins).length+' human variants, with named biochemical extensions. '+cite('chwb','hdb','hist'),'A source annotation need not be experimentally established. The extract supplies three histone-mark maps. Other maps and protein-specific contexts require independent checks.'],
       ['Methylation',D.chemistries.length+' ideal readout comparisons plus enrichment, array, native-read and single-cell methods. '+cite('joint','mchem'),'The two WGBS tracks contain integer percentages. Original modified-read counts cannot be inferred exactly.'],
       ['3D and spatial data',D.structure.length+' entries including all '+D.structure.filter(a=>a.survey).length+' rows of the starting 3D survey, related assays and computational views. '+cite('t3','t4','nuc'),'Aliases share entries. Some method families encompass multiple implementations. Limited regions cannot support whole-chromosome compartment calls.']
@@ -113,7 +113,7 @@ function methodsPage() {
 }
 
 function sourcesPage() {
-  return heading('Evidence library','Sources','Look up a publication, ENCODE accession, correction or technical reference. The citation details are local. Following an external record requires a connection.')+
+  return heading('Evidence library','Sources','Look up a publication, ENCODE accession, correction or technical reference.')+
     `<div class="filters"><label>Find a source<input type="search" id="source-query" placeholder="Author, accession, DOI or topic"></label>
     <label>Type<select id="source-type">${choices([['','All sources'],...uniq(D.sources.map(v=>v.type)).map(v=>[v,v])],'')}</select></label></div>
     <p id="source-count" class="caption" aria-live="polite"></p><div id="source-index"></div>`;

@@ -445,9 +445,8 @@
   "chapters": [
     {
       "number": 25,
-      "title": "What changes as a tumor spreads?",
-      "question": "Two lesions share KRAS G12D. Why might they behave differently?",
-      "takeaway": "A shared ancestor, a shared driver and a shared drug response are three different claims.",
+      "title": "Tumor evolution during metastasis",
+      "takeaway": "Shared ancestry can explain common driver alterations across lesions. It does not guarantee that the lesions will respond alike to treatment.",
       "sections": [
         {
           "title": "A tree follows sampled descendants",
@@ -482,7 +481,7 @@
           ]
         },
         {
-          "title": "What would resolve a disagreement?",
+          "title": "Evidence needed to reconcile discordance",
           "text": "Imagine a liver lesion that grows while a lung lesion shrinks. Plasma now shows a stronger KRAS signal. Growth of a previously minor clone, a change in the number of mutant copies and a change in the fraction of circulating DNA released by cancer cells can all increase that signal. Blood alone cannot assign it to the liver. A lesion-linked measurement with adequate tumor content and a separate estimate of copy state could narrow the explanations. Negative plasma findings require the same attention to shedding.",
           "refs": [
             "e-keane",
@@ -491,42 +490,12 @@
             "e-dar"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A study sampled 26 metastases from four people. For how many independent people did it assess agreement between lesions?",
-          "choices": [
-            "26",
-            "4",
-            "30"
-          ],
-          "correct": 1,
-          "explanation": "The unit for agreement across lesions within a person is the person. Several samples improve coverage within that person.",
-          "refs": [
-            "e-mak"
-          ]
-        },
-        {
-          "question": "The same mutation appears at a higher fraction in plasma at progression. What can the fraction establish on its own?",
-          "choices": [
-            "It identifies the organ shedding most DNA.",
-            "It proves new mutant copies appeared.",
-            "It records a change in the sampled DNA mixture."
-          ],
-          "correct": 2,
-          "explanation": "Several biological changes can alter the mixture, including shedding, clone size and copy number.",
-          "refs": [
-            "e-keane",
-            "e-vaf"
-          ]
-        }
       ]
     },
     {
       "number": 26,
       "title": "From immune recognition to clinical benefit",
-      "question": "What does a vaccine study have to show after a T cell response appears?",
-      "takeaway": "Separate target recognition, persistence of the response, tumor control and benefit in a randomized comparison.",
+      "takeaway": "Recognition of a target and persistence of an immune response are intermediate observations. Tumor control and benefit in a randomized comparison require additional evidence.",
       "sections": [
         {
           "title": "Where immune access can fail",
@@ -568,42 +537,12 @@
             "e-cell"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "In a vaccine study, the immune responders lived longer without recurrence. How were the two response groups formed?",
-          "choices": [
-            "By observing a biological response after treatment",
-            "By randomizing participants to have high or low immunity",
-            "By assigning different cancer stages at surgery"
-          ],
-          "correct": 0,
-          "explanation": "The response is measured after treatment. Prognosis and ability to respond can influence this comparison.",
-          "refs": [
-            "e-rna1",
-            "e-rna2"
-          ]
-        },
-        {
-          "question": "Which result should lead a summary of AMPLIFY-7P?",
-          "choices": [
-            "The adjusted post hoc model established benefit.",
-            "The primary disease-free survival comparison did not meet its endpoint.",
-            "The immune response threshold is a validated selection test."
-          ],
-          "correct": 1,
-          "explanation": "The trial reported the primary comparison and an exploratory adjusted analysis. Their evidential roles differ.",
-          "refs": [
-            "e-amp"
-          ]
-        }
       ]
     },
     {
       "number": 27,
-      "title": "Count the people behind a percentage",
-      "question": "Why do three defensible counts of KRAS in one dataset disagree?",
-      "takeaway": "State the unit, eligibility rule and event definition before calculating a frequency.",
+      "title": "Counting patients, tumors and specimens",
+      "takeaway": "The frequency of a finding depends on which observations qualify, what counts as an event and whether the analysis counts people or samples.",
       "sections": [
         {
           "title": "Three questions in one cohort",
@@ -614,21 +553,21 @@
           ]
         },
         {
-          "title": "Inspect the denominator before a zero",
+          "title": "Denominators for zero counts",
           "text": "Each patient in this snapshot supplied one profiled tumor. Four different versions of a targeted DNA panel were used. POLD1 appears on three of them, leaving 2,319 eligible tumors. ZNRF3 appears on only the 505 panel in this series. Zero qualifying calls among 345 eligible tumors leaves 1,991 other tumors outside the comparison. A gene listed on a panel also has limits of detection. These counts cannot certify that every base was adequately read.",
           "refs": [
             "e-hub"
           ]
         },
         {
-          "title": "Count a pair without double counting",
+          "title": "Overlap between paired findings",
           "text": "Select KRAS in the cohort lab and inspect TP53. Among 2,336 tumors with both genes on panel, 1,707 carried qualifying calls in both genes, 480 only in KRAS, 69 only in TP53 and 80 in neither. Adding all four cells recovers the denominator. Conditioning on a KRAS call changes the question to how many of 2,187 KRAS-positive tumors also had a TP53 call. This descriptive overlap alone establishes neither a mechanistic interaction nor an effect on treatment.",
           "refs": [
             "e-hub"
           ]
         },
         {
-          "title": "What is missing in a dosage analysis?",
+          "title": "Missing copy number measurements",
           "text": "The MSK study resolved an integer KRAS copy state in 1,157 KRAS-altered tumors. Of these, 934 lacked whole-genome doubling and 223 showed doubling. The public dosage field is blank for eight of the latter. In the non-doubled group, 201 records carry the two-or-more category. Figure 3d omits tumors with selection for the wild-type allele and examines the gain field. Applying that rule removes 21 non-doubled tumors and leaves 180 of 913 with a gain, about 20%. The survival curves in Figure 3e use a further selection of 865. A frequency alone cannot recover a survival model.",
           "refs": [
             "e-msk",
@@ -643,51 +582,22 @@
           ]
         },
         {
-          "title": "Trace each RNA observation to its source",
+          "title": "Source of each RNA observation",
           "text": "PASS-01 randomized 160 people, but only 140 received treatment and the authors reported transcriptomes for 74%. A randomized treatment comparison and a comparison restricted to available RNA samples can have different selection effects. In Hwang and colleagues’ study, 224,988 nuclei came from 43 tumors. Digital spatial profiling covered 21 tumors, of which 18 had matching single-nucleus data. Comparing hundreds of neighboring regions as if they came from independent patients would overstate the precision of a patient-level result.",
           "refs": [
             "e-pass",
             "e-space"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which denominator describes the ZNRF3 sequence-call fraction in the complete MSK series?",
-          "choices": [
-            "2,336 participants",
-            "2,209 people classified in the KRAS group",
-            "345 tumors whose panel included ZNRF3"
-          ],
-          "correct": 2,
-          "explanation": "A lack of data for off-panel tumors conveys no result for that gene.",
-          "refs": [
-            "e-hub"
-          ]
-        },
-        {
-          "question": "How many MSK tumors had a qualifying TP53 sequence call among those with a KRAS call?",
-          "choices": [
-            "1,707 of 2,187",
-            "1,776 of 2,336",
-            "1,707 of 2,336"
-          ],
-          "correct": 0,
-          "explanation": "Only tumors with a KRAS call belong in the conditional denominator. The joint numerator stays the same.",
-          "refs": [
-            "e-hub"
-          ]
-        }
       ]
     },
     {
       "number": 28,
-      "title": "Audit the clinical comparison",
-      "question": "Does the number in a trial abstract answer the question you started with?",
-      "takeaway": "Reconstruct the patient population, start of follow-up, comparison, endpoint and analysis before interpreting a result.",
+      "title": "Interpreting clinical comparisons",
+      "takeaway": "The population, start of follow-up, comparator, endpoint and analysis together define the effect that a study estimates.",
       "sections": [
         {
-          "title": "Where does follow-up begin?",
+          "title": "Time origin for follow-up",
           "text": "A trial after resection starts from a different point in the disease course than a trial at first metastatic treatment. Maintenance studies add another gate. POLO screened 3,315 people and randomized 154 with a qualifying germline BRCA variant and metastatic pancreatic cancer controlled for at least 16 weeks on first-line platinum therapy. Those who had already progressed were outside the randomized comparison. Its time estimates refer to the maintenance decision. Adding an arbitrary duration of induction to a reported median cannot recover survival from diagnosis.",
           "refs": [
             "e-polo",
@@ -695,7 +605,7 @@
           ]
         },
         {
-          "title": "Specify what counts as an event",
+          "title": "Event definitions",
           "text": "POLO compared maintenance olaparib with placebo. Median progression-free survival was 7.4 versus 3.8 months, with a hazard ratio of 0.53 and a 95% confidence interval of 0.35 to 0.82. The final overall survival analysis reported 19.0 versus 19.2 months and a hazard ratio of 0.83 with an interval of 0.56 to 1.22. Progression and death define different endpoints. The final survival interval includes 1 and leaves room for clinically different effects. A nonsignificant difference does not establish equivalence.",
           "refs": [
             "e-polo",
@@ -720,7 +630,7 @@
           ]
         },
         {
-          "title": "What does a hazard ratio leave out?",
+          "title": "Limits of a hazard ratio",
           "text": "A hazard is an event rate at a particular time among those still at risk. A hazard ratio summarizes a relative contrast under the analysis model. A hazard ratio of 0.40 does not mean 60 extra people out of 100 will survive a year. An absolute difference at one year requires survival estimates at that time for both groups, with uncertainty and follow-up. The median identifies a time by which the estimated survival curve has reached one half. It says little about its tail.",
           "refs": [
             "e-haz",
@@ -728,40 +638,12 @@
           ]
         },
         {
-          "title": "Write the claim at the right level",
-          "text": "Start with the comparison that the protocol named in advance. Then record any subgroup, follow-up report, additional endpoint or later adjustment on its own line. A low P value in one subgroup and a higher one in another do not demonstrate that treatment effects differ. Look for a test of interaction, an appropriate plan for multiple comparisons and independent confirmation. The trial lab pairs studies so you can identify which eligibility rules or endpoints prevent a direct comparison.",
+          "title": "Scope of the prespecified comparison",
+          "text": "The protocol identifies the prespecified comparison. Subgroup analyses, additional endpoints and later adjustments can change the scope of a result. Follow-up reports may describe the same participants. A low P value in one subgroup and a higher one in another do not demonstrate that treatment effects differ. Evidence for a difference depends on the interaction test, the plan for multiple comparisons and independent confirmation. Even similar trials can use different eligibility rules or endpoints that limit direct comparison.",
           "refs": [
             "e-interact",
             "e-pass",
             "e-amp"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Why should a synthesis avoid counting 959 independent participants in RASolute 302?",
-          "choices": [
-            "Both analyses excluded anyone who received chemotherapy.",
-            "The 459-person RAS G12 group is inside the 500 randomized participants.",
-            "The 500 figure counts treatment cycles."
-          ],
-          "correct": 1,
-          "explanation": "The same randomized study supplied both populations.",
-          "refs": [
-            "e-ras"
-          ]
-        },
-        {
-          "question": "Two treatment effects differ in statistical significance across subgroups. What evidence directly tests whether the effects differ from each other?",
-          "choices": [
-            "A treatment-by-subgroup interaction analysis",
-            "The larger subgroup’s P value alone",
-            "A comparison of the two sample sizes"
-          ],
-          "correct": 0,
-          "explanation": "A direct contrast with uncertainty addresses heterogeneity. A difference between significance labels does not.",
-          "refs": [
-            "e-interact"
           ]
         }
       ]
@@ -771,7 +653,7 @@
     {
       "id": "e-head",
       "name": "Jaundice before the biopsy",
-      "question": "Can a changing marker tell us whether the tumor has shrunk?",
+      "question": "A changing marker can reflect obstruction as well as tumor burden.",
       "stages": [
         {
           "time": "First visit",
@@ -805,7 +687,7 @@
     {
       "id": "e-cyst",
       "name": "Two findings in one pancreas",
-      "question": "Did an invasive mass arise from a previously observed cyst?",
+      "question": "A cyst and an invasive mass can occur together without a demonstrated common origin.",
       "stages": [
         {
           "time": "Year 1",
@@ -834,7 +716,7 @@
     {
       "id": "e-purity",
       "name": "A faint signal in a fibrotic core",
-      "question": "Can an assay miss a mutation present in every tumor cell?",
+      "question": "Low tumor content can obscure a mutation present in every tumor cell.",
       "stages": [
         {
           "time": "Biopsy",
@@ -863,7 +745,7 @@
     {
       "id": "e-fusion",
       "name": "The missing driver",
-      "question": "What does a negative KRAS panel leave open?",
+      "question": "A negative KRAS result is limited by the panel and the specimen.",
       "stages": [
         {
           "time": "Initial profile",
@@ -898,7 +780,7 @@
     {
       "id": "e-brca",
       "name": "The maintenance clock",
-      "question": "When does the randomized POLO comparison begin?",
+      "question": "The randomized POLO comparison begins after a period of disease control.",
       "stages": [
         {
           "time": "Diagnosis",
@@ -932,7 +814,7 @@
     {
       "id": "e-fields",
       "name": "Local extension, different endpoints",
-      "question": "Which part of a clinical trial applies to this setting?",
+      "question": "A study endpoint has meaning in the setting in which it was measured.",
       "stages": [
         {
           "time": "Staging",
@@ -966,7 +848,7 @@
     {
       "id": "e-ras",
       "name": "One change in plasma, two lesions",
-      "question": "Where did the new signal arise?",
+      "question": "A new plasma signal need not identify its lesion of origin.",
       "stages": [
         {
           "time": "At trial entry",
@@ -1001,7 +883,7 @@
     {
       "id": "e-relapse",
       "name": "A blood signal after surgery",
-      "question": "Does earlier detection establish that acting earlier improves survival?",
+      "question": "Earlier detection and a survival benefit from acting earlier are distinct outcomes.",
       "stages": [
         {
           "time": "Before resection",
@@ -1047,7 +929,7 @@
         "Shared marker A"
       ],
       "uncertain": "No direct lineage test",
-      "question": "Did this exact focus seed the cancer?",
+      "question": "Origin of the cancer",
       "interpretation": "The shared driver and a fictional lineage marker are compatible with common ancestry. An unsampled sister clone could also have given rise to the invasive tumor.",
       "refs": [
         "e-yach",
@@ -1071,7 +953,7 @@
         "CDKN2A loss"
       ],
       "uncertain": "Order of suppressor events",
-      "question": "Which changes can be ordered?",
+      "question": "Order of molecular changes",
       "interpretation": "The sample carries two new tumor suppressor findings. Their order within this branch is unresolved. Complex genomic events can affect multiple loci at once.",
       "refs": [
         "e-yach",
@@ -1096,7 +978,7 @@
         "Branch marker B"
       ],
       "uncertain": "Other distant deposits",
-      "question": "Which observations support a shared lineage?",
+      "question": "Evidence for shared lineage",
       "interpretation": "The sampled primary and this metastasis share several findings. Marker B distinguishes this biopsy in the current set. Sampling cannot date the first cell that reached the liver.",
       "refs": [
         "e-yach",
@@ -1121,7 +1003,7 @@
         "Branch marker C"
       ],
       "uncertain": "Presence in unexamined sites",
-      "question": "Must the lung lesion descend from the sampled liver lesion?",
+      "question": "Ancestry of the lung lesion",
       "interpretation": "Marker C and the absence of a B call support a sister branch in this fictional tree. The later scan date does not prove later seeding. Other histories can fit limited samples.",
       "refs": [
         "e-yach",
@@ -1147,7 +1029,7 @@
         "KRAS copy gain"
       ],
       "uncertain": "When the gain first occurred",
-      "question": "Did the copy gain start during therapy?",
+      "question": "Timing of copy gain",
       "interpretation": "A later sample reveals a new signal. A rare subclone could already have carried the gain. An association with progression alone cannot prove that it caused resistance.",
       "refs": [
         "e-yach",
@@ -1172,7 +1054,7 @@
         "KRAS copy gain"
       ],
       "uncertain": "Lesion of origin and unobserved events",
-      "question": "Does a mixed plasma signal define one new clone?",
+      "question": "Mixed signals in plasma",
       "interpretation": "Blood can contain DNA from several branches. Seeing B and C in one tube does not establish that a single cell carries both. No branch is drawn from a tissue sample to plasma.",
       "refs": [
         "e-yach",
@@ -1544,8 +1426,8 @@
       "id": "e-read-nested",
       "first": "c-rasolute",
       "second": "c-rasolute-g12",
-      "question": "Can these two populations be added together?",
-      "answer": "No. The G12 group sits inside the 500 randomized participants. Overlapping analyses from one trial are not independent replications.",
+      "question": "Overlap between the two study populations",
+      "answer": "The G12 group sits inside the 500 randomized participants. Overlapping analyses from one trial are not independent replications.",
       "refs": [
         "e-ras"
       ]
@@ -1554,8 +1436,8 @@
       "id": "e-read-clock",
       "first": "c-polo",
       "second": "c-napoli3",
-      "question": "Do both medians start at first metastatic treatment?",
-      "answer": "No. POLO required a germline BRCA alteration and disease control after at least 16 weeks of platinum treatment. NAPOLI 3 started at the initial metastatic regimen.",
+      "question": "Starting points for survival after metastatic treatment",
+      "answer": "POLO required a germline BRCA alteration and disease control after at least 16 weeks of platinum treatment. NAPOLI 3 started at the initial metastatic regimen.",
       "refs": [
         "e-polo",
         "e-napoli"
@@ -1565,8 +1447,8 @@
       "id": "e-read-subgroup",
       "first": "c-pass",
       "second": "c-napoli3",
-      "question": "Can these reports tell us to choose a regimen from an RNA subtype?",
-      "answer": "No. PASS-01 examined exploratory RNA correlates in a subset. The trials used different regimens and populations. A predictive claim requires evidence that the treatment effect changes with subtype.",
+      "question": "RNA subtypes and regimen selection",
+      "answer": "PASS-01 examined exploratory RNA correlates in a subset. The trials used different regimens and populations. A predictive claim requires evidence that the treatment effect changes with subtype.",
       "refs": [
         "e-pass",
         "e-interact",
@@ -1577,8 +1459,8 @@
       "id": "e-read-device",
       "first": "c-panova",
       "second": "c-napoli3",
-      "question": "Does a shared chemotherapy backbone make these populations exchangeable?",
-      "answer": "No. PANOVA-3 evaluated the addition of a device in locally advanced disease. NAPOLI 3 compared two chemotherapy regimens in metastatic disease.",
+      "question": "Shared chemotherapy in different populations",
+      "answer": "PANOVA-3 evaluated the addition of a device in locally advanced disease. NAPOLI 3 compared two chemotherapy regimens in metastatic disease.",
       "refs": [
         "e-pano",
         "e-napoli"
@@ -1588,8 +1470,8 @@
       "id": "e-read-basket",
       "first": "c-enrgy",
       "second": "c-rasolute",
-      "question": "Is a response proportion directly comparable with a survival hazard ratio?",
-      "answer": "No. A response proportion reports how often a criterion was met in an evaluable group. A survival hazard ratio compares event rates over time between groups under an analysis model.",
+      "question": "Response proportions and survival hazard ratios",
+      "answer": "A response proportion reports how often a criterion was met in an evaluable group. A survival hazard ratio compares event rates over time between groups under an analysis model.",
       "refs": [
         "e-nrg",
         "e-ras",
@@ -1600,7 +1482,7 @@
       "id": "e-read-adjuvant",
       "first": "c-prodige24",
       "second": "c-preopanc2",
-      "question": "Which study begins after a successful resection?",
+      "question": "Randomization before or after resection",
       "answer": "PRODIGE 24 randomized after resection. PREOPANC-2 compared two preoperative strategies. Reaching resection can be part of what differs between strategies.",
       "refs": [
         "e-nci",
@@ -1612,8 +1494,8 @@
       "id": "e-read-vaccine",
       "first": "c-amplify",
       "second": "c-rasolute",
-      "question": "Does a shared interest in RAS make the trial goals the same?",
-      "answer": "No. AMPLIFY-7P tested disease-free survival after local treatment. RASolute 302 studied active metastatic disease after prior systemic therapy. Their time origins, endpoints and treatment mechanisms differ.",
+      "question": "RAS studies in distinct disease settings",
+      "answer": "AMPLIFY-7P tested disease-free survival after local treatment. RASolute 302 studied active metastatic disease after prior systemic therapy. Their time origins, endpoints and treatment mechanisms differ.",
       "refs": [
         "e-amp",
         "e-ras"
@@ -1623,7 +1505,7 @@
       "id": "e-read-maturity",
       "first": "c-rasolute",
       "second": "c-rasolute-update",
-      "question": "Why does the survival estimate change if the people are the same?",
+      "question": "Follow-up and survival estimates at two cutoffs",
       "answer": "The February and June cutoffs include different amounts of follow-up. The overall analysis observed 220 deaths in February and 293 in the later regulatory tables. As more outcomes accrue, the fitted survival curves and their medians can move. The June update is exploratory. Use the reporting date and analysis set alongside each estimate.",
       "refs": [
         "e-ras",
@@ -1635,7 +1517,7 @@
       "id": "e-read-review",
       "first": "c-enrgy",
       "second": "c-enrgy-fda",
-      "question": "Why do the article and FDA use different response denominators?",
+      "question": "Response denominators in the article and FDA analysis",
       "answer": "The publication describes 36 people with pancreatic cancer, while the FDA efficacy analysis includes 30. The article gives investigator and independent assessments. The FDA reports independent review in its own eligible set. Keep the population and assessor with the percentage. A difference between them cannot measure a change in drug activity.",
       "refs": [
         "e-nrg",
@@ -1646,7 +1528,7 @@
       "id": "e-read-endpoints",
       "first": "c-polo",
       "second": "c-polo-os",
-      "question": "Can a longer time without progression establish longer survival?",
+      "question": "Progression-free and overall survival in POLO",
       "answer": "POLO followed the same 154 randomized participants. Its primary comparison measured progression or death. The final survival analysis measured death from any cause and did not show a statistically significant difference. A later progression date and a longer lifespan are different outcomes.",
       "refs": [
         "e-polo",
@@ -1658,7 +1540,7 @@
     {
       "id": "e-exercise-compare",
       "name": "Two ways to count G12D",
-      "question": "Compare a sequence call with the investigators’ single variant label.",
+      "question": "A sequence call and the investigators’ single variant label define two counts.",
       "method": "Use alleles.csv. Subtract the overlap from each total, then count flags for low-level evidence among label-only tumors and multiply altered tumors without a single label among call-only tumors.",
       "interpretation": "All nine label-only G12D tumors have a subthreshold flag. All six call-only tumors have a blank label and multiple qualifying KRAS protein changes. Neither pattern proves why any one record was curated that way.",
       "refs": [
@@ -1668,8 +1550,8 @@
     },
     {
       "id": "e-exercise-pair",
-      "name": "Condition on the first gene",
-      "question": "What fraction of KRAS-positive tumors also had a TP53 call?",
+      "name": "TP53 among KRAS-positive tumors",
+      "question": "The denominator consists of tumors with a KRAS call.",
       "method": "Use counts.csv. Check the four-cell sum, then divide the shared cell by the sum of the shared and KRAS-only cells.",
       "interpretation": "Use the joint assay universe to avoid calling a tumor negative for an unmeasured gene.",
       "refs": [
@@ -1678,8 +1560,8 @@
     },
     {
       "id": "e-exercise-dosage",
-      "name": "One extra copy relative to what?",
-      "question": "Which mutation dosage records have an interpretable category?",
+      "name": "Mutation dosage and the reference copy number",
+      "question": "An interpretable category requires a defined reference for mutation dosage.",
       "method": "Use dosage.csv. Within each genome doubling group, remove blank dosage categories. Compare this rate with the gain field after excluding selection for the wild-type allele, as in Figure 3d.",
       "interpretation": "Raw copy-matrix amplification and gain of the mutant allele are different observations.",
       "refs": [
@@ -1689,8 +1571,8 @@
     },
     {
       "id": "e-exercise-contrasts",
-      "name": "Reconstruct a published frequency",
-      "question": "Recompute the higher- and lower-purity CDKN2A proportions and look for groups without a numerator.",
+      "name": "Published CDKN2A frequencies",
+      "question": "The higher- and lower-purity groups differ in the information available for calculating proportions.",
       "method": "Use contrasts.csv. Preserve the paper’s eligible group. A rounded percentage alone remains without a computed fraction.",
       "interpretation": "Only the rows representing non-overlapping categories within a declared group can be added.",
       "refs": [
@@ -1702,7 +1584,7 @@
     {
       "id": "e-exercise-compute",
       "name": "Two mixtures, one fraction",
-      "question": "How can two cores both produce an expected 6% variant allele fraction?",
+      "question": "Two cores can each have an expected variant allele fraction of 6%.",
       "method": "Use purity.csv. Divide mutant copies from carrier cells by all copies in a mixture of malignant cells and diploid background cells.",
       "interpretation": "A bulk fraction alone cannot separate low tumor content, a rare clone and local copy state.",
       "refs": [

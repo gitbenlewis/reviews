@@ -38,11 +38,10 @@ class LessonContract(unittest.TestCase):
             self.assertTrue(local and local <= {l["lab"] for l in part["lessons"]})
             for l in part["lessons"]:
                 self.assertIn(l["lab"], labs)
-                self.assertTrue(l["work"] and l["checks"] and l["python"] and l["r"])
-                self.assertEqual(len(l["checks"]), 2, "Calculation and interpretation")
+                self.assertTrue(l["work"] and l["comparison"] and l["python"] and l["r"])
+                self.assertNotIn("checks",l)
+                self.assertNotIn("?",l["title"]+l["summary"])
                 used.add(l["lab"])
-                for c in l["checks"]:
-                    self.assertNotIn(c["why"], c["options"])
         self.assertEqual(labs, used)
         self.assertTrue(all(g["lab"] in labs for g in data["reference"]))
 

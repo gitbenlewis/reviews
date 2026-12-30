@@ -26,14 +26,13 @@ EXAMPLES = "RCC-examples.zip"
 EXAMPLE_TABLES = ("mutations", "observations", "sampling", "pairs", "trials", "exercises", "sources")
 TABLES = {
     "sources": ("Numbered sources and locators", "number id author year title kind url locator"),
-    "chapters": ("Reading sections", "number chapter question takeaway section title text refs"),
-    "quizzes": ("Questions and explanations", "number quiz question choices correct explanation refs"),
+    "chapters": ("Reading sections", "number chapter takeaway section title text refs"),
     "sites": ("Kidney and nephron anatomy", "id name pattern clue comparison limitation refs"),
     "assays": ("Tests, stains and interpretation", "id name material observation interpretation limitation refs"),
     "subtypes": ("Renal tumor types and differential diagnoses", "id name gene finding mechanism context assay limitation refs"),
     "variants": ("Protein and transcript examples", "id gene exon region alteration role evidence limitation refs"),
     "pathways": ("Signaling and metabolism", "id name stimulus steps model evidence limitation refs"),
-    "specimens": ("Fictional pathology exercises", "id name presentation findings question choices correct explanation refs"),
+    "specimens": ("Fictional pathology examples", "id name presentation findings interpretation explanation refs"),
     "structures": ("Structures and coordinate provenance", "id pdb gene chain name species method resolution assembly drug component componentChain componentNumber componentAtoms target defaultPosition highlights overview limitation url sha256 retrieved license refs"),
     "chains": ("Chains, modeled segments and missing atoms", "id pdb chain name accession start end refs modeled segments missing incomplete"),
     "measurements": ("Nearest heavy atoms by position (Å)", "id pdb chain position residue state missingAtoms proteinAtom target targetAtom distance unit refs"),
@@ -74,15 +73,11 @@ def rows(data, table):
     if table == "sources":
         for n, source in enumerate(data[table], 1):
             yield dict(number=n, **source)
-    elif table in ("chapters", "quizzes"):
+    elif table == "chapters":
         for c in data["chapters"]:
-            if table == "chapters":
-                for n, section in enumerate(c["sections"], 1):
-                    yield dict(number=c["number"], chapter=c["title"], question=c["question"],
-                               takeaway=c["takeaway"], section=n, **section)
-            else:
-                for n, check in enumerate(c["quizzes"], 1):
-                    yield dict(number=c["number"], quiz=n, **check)
+            for n, section in enumerate(c["sections"], 1):
+                yield dict(number=c["number"], chapter=c["title"], takeaway=c["takeaway"],
+                           section=n, **section)
     elif table == "cases":
         for case in data[table]:
             for n, stage in enumerate(case["stages"], 1):
@@ -120,10 +115,10 @@ def resolve_sources(data):
         row["refs"] = ids
 
     for chapter in data["chapters"]:
-        for item in chapter["sections"] + chapter["quizzes"]:
+        for item in chapter["sections"]:
             visit(item)
     for table in TABLES:
-        if table not in ("sources", "chapters", "quizzes"):
+        if table not in ("sources", "chapters"):
             for item in data[table]:
                 visit(item)
     if lookup.keys() - used:
@@ -250,7 +245,7 @@ def validate(data):
     ids = set()
     for table, (_, cols) in TABLES.items():
         expected = set(cols.split())
-        if table != "quizzes" and not data.get(table):
+        if not data.get(table):
             raise ValueError(f"No rows for {table}")
         for row in rows(data, table):
             if row.keys() != expected:
@@ -260,15 +255,12 @@ def validate(data):
                 if not re.fullmatch("[a-z0-9-]+", key) or key in ids:
                     raise ValueError(f"Repeated or invalid ID {key}")
                 ids.add(key)
-            if "correct" in row:
-                choices = row["choices"]
-                if (len(set(choices)) < 2 or not 0 <= row["correct"] < len(choices)
-                        or not row["explanation"].strip()):
-                    raise ValueError(f"Check answer for {row['question']}")
+            if table == "specimens" and (not row["interpretation"].strip() or not row["explanation"].strip()):
+                raise ValueError(f"Incomplete interpretation for {row['id']}")
     if [r["number"] for r in data["chapters"]] != list(range(1, 31)):
         raise ValueError("The six reading groups need chapters 1 through 30 in order")
     for r in data["chapters"]:
-        if not r["sections"] or not r["quizzes"] or not r["question"]:
+        if not r["sections"] or not r["takeaway"].strip():
             raise ValueError(f"Incomplete chapter {r['number']}")
     for r in data["cases"]:
         if (r["id"] in ids or len(r["stages"]) < 3 or not r["question"]
@@ -293,7 +285,7 @@ def read_data(root=ROOT):
     for name in ("biology", "clinical", "models", "cohorts", "teaching"):
         content = json.loads(read_text(root, "data/" + name + ".json"))
         for key, items in content.items():
-            if key not in TABLES or key in ("quizzes", "measurements") or not isinstance(items, list):
+            if key not in TABLES or key == "measurements" or not isinstance(items, list):
                 raise ValueError(f"Unexpected table {key} in {name}")
             data.setdefault(key, []).extend(items)
     data["chapters"].sort(key=lambda chapter: chapter["number"])
@@ -337,7 +329,7 @@ Evidence through 28 December 2026 · Educational use
 
 Read `sources.csv` first. Its `number` matches the guide and reader. Join the IDs in `refs` to `sources.id` for exact URLs and locations. A reference identifies evidence for the topic or assumption, including when a case or model is fictional.
 
-Each UTF-8 CSV has a header and a byte-order mark. Import text identifiers and gene names as text. List fields use ` | ` between values. A blank numeric value is unavailable or inapplicable. Preserve an explicit zero. The row key is `id` except for chapter sections (`number` and `section`), quizzes (`number` and `quiz`) and case stages (`id` and `stage`). A quiz or specimen `correct` index starts at zero.
+Each UTF-8 CSV has a header and a byte-order mark. Import text identifiers and gene names as text. List fields use ` | ` between values. A blank numeric value is unavailable or inapplicable. Preserve an explicit zero. The row key is `id` except for chapter sections (`number` and `section`) and case stages (`id` and `stage`).
 
 ## How to read the measurements
 

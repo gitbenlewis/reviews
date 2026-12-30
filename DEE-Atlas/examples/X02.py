@@ -1,13 +1,13 @@
-"""X02 · Follow the diagnostic workup"""
+"""X02 · Diagnostic yield across stages"""
 from common import check, values
 
 v = values()
 
-# How many causes were identified across both stages?
+# Causes identified across both stages
 check("M03", v["initial"] + v["further"])
 
-# What proportion of analyzed infants had a cause identified?
+# Infants with an identified cause
 check("M04", 100 * v["known"] / v["evaluated"])
 
-# What fraction of the initially unresolved group underwent genetic testing?
+# Genetic testing after an unresolved assessment
 check("M05", 100 * v["tested"] / v["unresolved"])

@@ -2,21 +2,21 @@
 
 **Evidence cutoff and review date 29 December 2026 UTC**
 
-What does a negative result at one time point leave unresolved? Follow an invented plasma sample after surgery, change the next observation and decide which clinical comparison could support a claim of benefit.
+This review follows a plasma signal from an individual specimen to the clinical trials that test the value of acting on it.
 
 [Open the live atlas](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/) · [Reference guide](output/pdf/Liquid-Biopsy-reference-guide.pdf) · [Evidence and methods](output/data/Liquid-Biopsy-evidence.zip) · [Worked examples](output/data/Liquid-Biopsy-examples.zip) · [Verification](VALIDATION_REPORT.md)
 
-## Read or teach
+## Explore the review
 
-1. Open `index.html` in a modern browser with JavaScript enabled. The reader, search, charts, answer keys and three embedded downloads work offline. External publications and related reviews need internet access. Press `/` to search and Escape to close the search window.
-2. For a short introduction, use [Lab 01](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/1) to ask whether a sample can miss a target. Change the missed visit in [Lab 04](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/4). Compare assignment in [Lab 08](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/8) and finish with [Case C](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#case/C).
-3. For the methods route, rebuild [predictive values](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/5), compare [day 30 with day 150](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/6?day=150), inspect [assay definitions](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/7) and follow an [endpoint](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/9) back to its report. Lab addresses preserve selected inputs. For a local file, copy the fragment starting with `#` and append it to another copy of the reader.
-4. Complete the [claim audit](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#capstone). The answer checks stay in the current tab until reload. A completed audit can be saved as Markdown. The downloadable reader excludes answers you entered.
-5. For print, the [51-page guide](output/pdf/Liquid-Biopsy-reference-guide.pdf) includes the probability tree on page 10, the timeline on page 12, the participant comparison on page 17, the endpoint worksheet on page 18 and source locators from page 44.
+1. Open `index.html` in a modern browser with JavaScript enabled. The reader, search, charts, case studies and three embedded downloads work offline. External publications and related reviews need internet access. Press `/` to search and Escape to close the search window.
+2. The [sampling model](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/1), [timeline](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/4) and [assignment diagram](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/8) separate molecular detection, timing and study design.
+3. The [predictive values](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/5), [day 150 risk set](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/6?day=150) and [endpoint comparisons](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/9) preserve the selected inputs in the address.
+4. The [integrated case study](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#capstone) connects the fictional timeline with the limits of inference. Its analysis can be saved as Markdown.
+5. For print, the [51-page guide](output/pdf/Liquid-Biopsy-reference-guide.pdf) includes the probability tree on page 10, the timeline on page 12, the participant comparison on page 17, the endpoint interpretation guide on page 18 and source locators from page 44.
 
 ## Scope
 
-The seven units contain 28 lessons with questions, nine interactive labs, three investigations, a six-part capstone and 47 glossary entries. The atlas distinguishes a target entering a sample, a test predicting an outcome, and an intervention improving an outcome. It does not interpret a personal test, set a clinical threshold, give laboratory instructions or recommend treatment.
+Seven themes connect 28 topics, nine interactive analyses, three case studies, an integrated assessment of lead time and 47 glossary entries. The atlas distinguishes a target entering a sample, a test predicting an outcome, and an intervention improving an outcome. It does not interpret a personal test, set a clinical threshold, give laboratory instructions or recommend treatment.
 
 The [measurement records](data/assays.csv) connect the [colorectal cancer review](../CRC-Atlas/README.md) and [acute myeloid leukemia review](../AML-Atlas/README.md). The meaning of a result changes with the marker, specimen, window and unit. The AML examples draw on AML17 and can include some of the same participants. Exact individual overlap was unavailable.
 

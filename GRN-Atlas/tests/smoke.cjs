@@ -19,6 +19,14 @@ async function visit(page, key) {
 }
 
 async function smoke(page) {
+  await visit(page, 'lesson/M04');
+  const enhancer=page.locator('.lessonArt');
+  assert.ok(await enhancer.getByRole('img', {name:/GATA1 and TAL1.*BCL11A/}).isVisible());
+  assert.ok(await page.locator('.article a[href="#case/globin/circuit"]').isVisible());
+  await visit(page, 'lesson/M05');
+  const diagram = page.locator('.lessonArt');
+  assert.equal(await diagram.locator('figcaption').count(), 0);
+  assert.ok(await diagram.getByRole('img', {name: /DNA/}).isVisible());
   await visit(page, 'home');
   await page.locator('.hero a[href="#case/celloracle"]').click();
   await page.locator('#cluster').waitFor();
@@ -58,6 +66,18 @@ async function checkPages(page) {
       if(!h || main.querySelectorAll('h1').length!==1 || h.innerText.includes('Page not found'))errors.push(k+' heading');
       if(/(^|\W)(undefined|NaN|Infinity)(\W|$)/.test(main.innerText.replace(/(is|yields|leaves it) undefined/g,'')))errors.push(k+' invalid value');
       if(document.documentElement.scrollWidth>innerWidth+1)errors.push(k+' overflow '+document.documentElement.scrollWidth);
+      if(k.startsWith('tool/')){
+        const method=d.methods.find(m=>'tool/'+m.id===k);
+        if(!main.textContent.includes(method.example)||main.textContent.includes('Try this.'))errors.push(k+' method example');
+      }
+      if(k.startsWith('lesson/')){
+        const lesson=d.lessons.find(l=>'lesson/'+l.id===k);
+        if(h.textContent!==lesson.title||!main.textContent.includes(lesson.example)||!main.textContent.includes(lesson.limit))errors.push(k+' missing example or limitation');
+      }
+      if(k.startsWith('lab/')){
+        const example=d.exercises.find(e=>'lab/'+e.id===k);
+        if(!main.innerText.includes(example.result)||!main.innerText.includes(example.solution))errors.push(k+' missing result or calculation');
+      }
       const ids=Array.from(document.querySelectorAll('[id]'),n=>n.id);
       if(new Set(ids).size!==ids.length)errors.push(k+' repeated element ID');
       for(const a of main.querySelectorAll('a[href^="#"]')){
@@ -68,13 +88,7 @@ async function checkPages(page) {
       }
       for(const table of main.querySelectorAll('table')) if(!table.getAttribute('aria-label'))errors.push(k+' table name');
       for(const select of main.querySelectorAll('select')) if(!select.labels?.length||!select.value && select.id!=='gridPoint')errors.push(k+' empty select '+select.id);
-      for(const c of main.querySelectorAll('[data-quiz]')){
-        const correct=Number(c.dataset.correct);
-        c.querySelectorAll('button').forEach((button,i)=>{
-          button.click();
-          if(!c.querySelector('.answer').textContent.startsWith(i===correct?'Correct.':'Try again.'))errors.push(k+' feedback');
-        });
-      }
+      if(main.querySelector('[data-quiz],[data-choice]'))errors.push(k+' embedded quiz');
     };
     for(const key of keys)await inspect(key);
     for(const item of d.sources){

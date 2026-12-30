@@ -41,13 +41,11 @@ PLATES = {
         ("sampling", "One tumor, three cores")],
     7: [("oxygen", "Oxygen sensing and HIF activity"),
         ("structures", "Two different binding sites")],
-    17: [("cohorts", "Which samples enter the analysis?")],
+    17: [("cohorts", "Samples included in the analysis")],
     25: [("surgery", "Two questions after surgery")],
-    29: [("rare", "What counts as the same disease?")],
-    30: [("comparison", "What did the extra drug change?")],
+    29: [("rare", "Definitions of the disease group")],
+    30: [("comparison", "Effect of adding a drug")],
 }
-# Choose one worked question on pages with room for a sixth block.
-PRINT_CHECKS = {1: 0, 2: 0, 6: 1, 8: 1, 9: 1, 18: 1, 19: 0, 21: 1, 22: 1, 23: 0}
 # Longer chapters continue on the corresponding illustrated comparison.
 CONTINUATIONS = {24: "surgery", 25: "surgery", 27: "comparison", 28: "comparison",
                  29: "rare", 30: "comparison"}
@@ -409,7 +407,7 @@ class Guide:
         self.kidney(202, 190, 0.77)
         self.text(L, 286, "ONE MASS", 10, BOLD, TEAL)
         self.text(L, 302, "THREE SITES", 10, BOLD, TEAL)
-        self.paragraph(L, 335, 147, "How much of a kidney tumor can one biopsy describe?",
+        self.paragraph(L, 335, 147, "The limits of a single kidney biopsy",
                        17, 22, SERIF, INK)
         self.line(L, 476, L + 119, 476, PLUM, 1.3)
         self.paragraph(L, 492, 135, "A, B and C mark samples from one fictional tumor.", 10.5, 14, BODY, MUTED)
@@ -427,8 +425,6 @@ class Guide:
         self.page("contents", "Reference guide", "NAVIGATION   /   01")
         self.text(L, 58, "Contents", 26, SERIF, MAROON)
         self.text(R, 68, "Cases & sources    /    03", 10, BOLD, TEAL, "right", "index")
-        self.paragraph(L, 98, WIDTH, "Choose a chapter or plate. Numbers in brackets lead to source entries. "
-                       "Use the footer to return here.", 10.5, 14, BODY, MUTED)
         for i, title in enumerate(MODULES):
             x, y = (RIGHT if i % 2 else L), 132 + (i // 2) * 151
             self.line(x, y, x + COL, y, PLUM if not i % 2 else TEAL, 1.4)
@@ -476,13 +472,13 @@ class Guide:
             self.text(x + 162, y + 6, f"p. {self.folio[f'refs{i}']}", 9.5, BODY, INK, "right")
             self.link(f"refs{i}", x, y, 170, 19)
         self.line(L, 585, R, 585, TEAL, 1.4)
-        self.text(L, 599, "How to read the evidence", 15, SERIF, MAROON)
+        self.text(L, 599, "Scope and limitations", 15, SERIF, MAROON)
         self.paragraph(L, 630, COL, "Regulatory decisions refer to the United States. Guidelines, approvals and trial "
                        "eligibility address different questions. Keep the treatment setting, comparator and cutoff "
                        "with each result. Repeated reports can describe the same people.", 10.5, 14)
         self.paragraph(RIGHT, 630, COL, "All chapters appear here. The longer clinical chapters continue on the "
-                       "linked plates. The companion reader adds interactive labs, knowledge checks, evidence tables "
-                       "and code exercises. No part of a fictional case describes a real patient.", 10.5, 14)
+                       "linked plates. The companion reader adds interactive figures, evidence tables "
+                       "and reproducible analyses. No part of a fictional case describes a real patient.", 10.5, 14)
 
     def section(self, row, x, y, size, paint=True):
         head = wrap(row["title"], COL, BOLD, size + 0.9)
@@ -500,38 +496,20 @@ class Guide:
             self.citations(x + offset, end - lead + (size - 8.4) * 0.78, row["refs"])
         return end
 
-    def quiz(self, quiz, y, size, paint=True):
-        head = wrap(quiz["question"], COL - 24, BOLD, size)
-        answer = quiz["choices"][quiz["correct"]].rstrip(".") + ". " + quiz["explanation"]
-        lines = wrap(answer, COL - 24, BODY, size)
-        lead = 1.25 * size
-        height = 40 + (len(head) + len(lines)) * lead
-        if paint:
-            self.rect(RIGHT, y, COL, height, SAND)
-            self.text(RIGHT + 12, y + 10, "CHECK YOUR READING", 8.5, BOLD, RUST)
-            self.citations(R - 12, y + 10, quiz["refs"], align="right")
-            pos = self.lines(RIGHT + 12, y + 26, head, size, lead, BOLD)
-            self.lines(RIGHT + 12, pos + 5, lines, size, lead)
-        return y + height
-
     def chapter(self, n):
         row = self.ch[n]
         self.page(f"ch{n}", MODULES[(n - 1) // 5], f"CHAPTER   {n:02}")
         title_size = min(23.5, (WIDTH - 1) / measure(row["title"], SERIF, 1))
         top = self.paragraph(L, 58, WIDTH, row["title"], title_size, 26.8, SERIF, MAROON)
-        top = self.paragraph(L, top + 8, WIDTH, row["question"], 12.2, 15.8, ITALIC, TEAL)
+        top = self.paragraph(L, top + 8, WIDTH, row["takeaway"], 12.2, 15.8, ITALIC, TEAL)
         self.line(L, top + 10, R, top + 10)
         top += 23
-        summary = wrap(row["takeaway"], WIDTH - 28, BODY, 10.8)
-        bottom = 728 - (39 + len(summary) * 13.8)
+        bottom = 696 if n in CONTINUATIONS else 728
         sections = row["sections"]
-        quiz = row["quizzes"][PRINT_CHECKS[n]] if n in PRINT_CHECKS else None
         # Keep headings, paragraphs and citations together. Scale both columns equally.
         for size in (10.8, 10.6, 10.4, 10.2, 10.0, 9.8, 9.6, 9.4):
             left = [self.section(s, L, 0, size, False) for s in sections[:3]]
             right = [self.section(s, RIGHT, 0, size, False) for s in sections[3:6]]
-            if quiz:
-                right.append(self.quiz(quiz, 0, size - 0.3, False))
             space = bottom - top - max(sum(left), sum(right))
             if space >= 29:
                 break
@@ -543,16 +521,10 @@ class Guide:
             y = top
             for section in sections[offset:offset + 3]:
                 y = self.section(section, column, y, size) + gap
-            if column == RIGHT and quiz:
-                self.quiz(quiz, y, size - 0.3)
-        self.rect(L, bottom, WIDTH, 728 - bottom, MINT)
-        self.rect(L, bottom, 3, 728 - bottom, TEAL)
-        self.text(L + 14, bottom + 10, "TAKEAWAY", 9, BOLD, TEAL)
         if n in CONTINUATIONS:
             key = CONTINUATIONS[n]
-            self.text(R - 14, bottom + 9, f"Continue on p. {self.folio[key]}   /   {self.plates[key]}",
+            self.text(R, bottom + 9, f"Continue on p. {self.folio[key]}   /   {self.plates[key]}",
                       9.2, BOLD, TEAL, "right", key)
-        self.lines(L + 14, bottom + 28, summary, 10.8, 13.8)
 
     def case(self, i, y, size, paint=True):
         row = self.d["cases"][i]
@@ -610,7 +582,6 @@ class Guide:
         key = f"refs{i}"
         self.page(key, "Reference list", f"SOURCES   /   {i + 1:02}")
         self.text(L, 56, self.pages[key], 19, SERIF, MAROON)
-        self.text(R, 63, "Select a title to open its source online", 9.4, BODY, MUTED, "right")
         y = 87
         gap = (644 - sum(row[4] * 10.9 for row in entries)) / len(entries)
         for n, row, title, locator, _ in entries:
@@ -704,7 +675,7 @@ class Guide:
             name = record(self.d["sites"], key)["name"]
             self.text(x + 20, y, name, 10.3, BOLD, color)
             self.paragraph(x + 20, y + 12.5, COL - 20, description, 9.6, 11.5)
-        self.band(649, "Where did the mass begin?", "A mass reaching the central pelvis could have grown inward "
+        self.band(649, "Site of origin", "A mass reaching the central pelvis could have grown inward "
                   "from the cortex. Its current position alone cannot identify the cells of origin. The gold mass "
                   "at left is fictional.", ["b-anatomy", "b-nephron", "b-transport", "b-eau-dx", "b-pdq"], 79)
 
@@ -881,7 +852,7 @@ class Guide:
         self.paragraph(L, 611, WIDTH, "Original projections from the wwPDB archive (CC0 1.0). The two drawings "
                        "use different scales. The tables use deposited numbering and atom names. Å denotes angstroms.",
                        10.2, 13.4, BODY, MUTED)
-        self.band(650, "What was measured?", "Each value is the shortest distance between modeled heavy atoms "
+        self.band(650, "Outcome measure", "Each value is the shortest distance between modeled heavy atoms "
                   "in one conformer. Partial residues may miss closer atoms. Connectivity omits bond orders. "
                   "Rounding to 0.001 Å describes the calculation. Proximity alone cannot prove a bond or affinity.",
                   ["m-coords-1lm8", "m-coords-7w80", "m-rights"], 78)
@@ -994,8 +965,7 @@ class Guide:
                   "the hazard ratios.", final["refs"], 80)
 
     def rare(self):
-        self.plate("rare", "What can the same treatment across two disease cohorts reveal? What about different "
-                   "treatments in separate single-arm studies? Neither design randomizes the comparison.")
+        self.plate("rare", "The same treatment in two disease cohorts and different treatments in separate single-arm studies both leave the comparison unrandomized.")
         self.continuation(29, L, 149)
         self.continuation(29, RIGHT, 149, 7)
         self.line(L, 390, R, 390, TEAL, 1.2)
@@ -1014,7 +984,7 @@ class Guide:
                          TEAL if j < row["positive"] else WHITE, TEAL, 1)
             self.text(x + 12, 587, f"{row['positive']} / {row['total']}", 13, BOLD, TEAL)
             self.text(x + COL - 12, 589, row["uncertainty"].rstrip("."), 10, BOLD, MUTED, "right")
-        self.band(642, "Whose safety data?", "Across both groups, 43 of 83 participants had a treatment-related "
+        self.band(642, "The safety population", "Across both groups, 43 of 83 participants had a treatment-related "
                   "adverse event of grade 3 or higher. This count combines the two cohorts. The response counts "
                   "above keep their study-defined populations separate.", ["c-40532152", "c-fh-reg"], 86)
 

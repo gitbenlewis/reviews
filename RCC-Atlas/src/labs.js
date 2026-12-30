@@ -41,7 +41,7 @@ function render(id,host,{esc,cite,replace}){
   const edge=(title,content)=>`<details class="lr-detail"><summary>${esc(title)}</summary>${content}</details>`;
   const panels=(a,b,cls='')=>`<div class="lr-duo ${cls}"><div>${a}</div><div>${b}</div></div>`;
   host.innerHTML='<div id="lr-work"></div><div class="lr-sr" role="status" id="lr-status"></div>'+
-    `<aside class="constraint"><b>How to read this lab</b><p>${esc(lab.limitation)}</p>${refs(lab.refs)}</aside>`;
+    `<aside class="constraint"><p>${esc(lab.limitation)}</p>${refs(lab.refs)}</aside>`;
   const work=$('#lr-work');
   let onPick;
   const announce=text=>{$('#lr-status').textContent=text;};
@@ -68,8 +68,6 @@ function render(id,host,{esc,cite,replace}){
     const regions=['A','B','C'],views=[['map','Kidney map'],['matrix','Test matrix'],['tree','Lineage tree']];
     let selected=args[0]==='none'?[]:regions.filter(s=>(/^[ABC]{1,3}$/.test(args[0])?args[0]:'A').includes(s));
     let view=views.some(r=>r[0]===args[1])?args[1]:'map';
-    let answer=integer(args[2],0,2,null);
-    let revealed=answer!==null&&args[3]==='reveal';
     const features=unique(D.sampling.map(r=>r.feature));
     const cells=(name,keys)=>D.sampling.filter(r=>r.feature===name&&keys.includes(r.region));
     function matrix(truth=false){
@@ -112,72 +110,58 @@ function render(id,host,{esc,cite,replace}){
       const summary=`<p>${n?`${n===1?'This core shows':'All selected cores show'} <b>${esc(new Intl.ListFormat('en').format(shared.map(k=>k==='Chromosome 3p'?'3p loss':'a change in '+k)))}</b>.`:'No samples selected.'}
        ${n===1?'One core cannot distinguish a founding event from a local one.':n?'Different valid calls for '+esc(varied.join(', '))+'.':''}</p>
        ${gaps?'<p>The PBRM1 assay in C failed. Leave it unknown even if another region tested positive.</p>':''}`;
-      const feedback=answer===null?'':(answer===1?'Yes.':'Consider the sampled area.')+' A second core can uncover a regional difference within one tumor. Shared tests still cover only those regions.';
-      const question=`<div class="lr-box"><div class="smallcap">Predict before looking</div>
-        <h3>If you started with A alone, what could a second core add?</h3>
-        <div class="lr-answers">${['It would prove all of A’s findings are universal.','It could reveal a change absent from A.','It would count as a second tumor.'].map((s,i)=>btn('guess',i,s,answer===i)).join('')}</div>
-        ${answer===null?'<p class="quiet">Choose an answer to unlock the simulated tree.</p>':
-          `<p>${esc(feedback)}</p>
-           ${revealed?'':btn('reveal',1,'Reveal simulated ancestry')}`}</div>`;
+      const context=note('Regional sampling','A second core can reveal a change absent from the first. Findings shared by sampled cores may still be absent elsewhere in the same tumor.');
       const coreBtns=`<div class="lr-picks" role="group" aria-label="Sampled regions">${regions.map(k=>btn('core',k,'Core '+k,selected.includes(k))).join('')}</div>`;
       const toolbar=`<div class="lr-tools">${buttons('view','Sampling display',views,view)}${btn('restart',1,'Start over')}</div>`;
-      let fig=view==='map'?window.RccKidney.sampleMap(selected):view==='matrix'?matrix():revealed?lineage():question;
-      let detail=view==='map'?matrix():view==='matrix'?question:revealed?matrix(true):matrix();
+      const fig=view==='map'?window.RccKidney.sampleMap(selected):view==='matrix'?matrix():lineage();
+      const detail=view==='map'?matrix():view==='matrix'?context:matrix(true);
       show(toolbar+panels(
         `<div class="lr-plate">${view!=='map'?coreBtns:'<p class="lr-caption">Select A, B or C to add or remove a core.</p>'}${fig}</div>`,
         counts+summary+detail,'lr-core')+
-        (view==='map'?question:'')+
-        (revealed?`<div class="lr-compare" id="lr-truth" tabindex="-1">${heading('Simulated truth','The missing result matters')}
+        (view==='map'?context:'')+
+        (view==='tree'?`<div class="lr-compare" id="lr-truth">${heading('Simulated ancestry','The missing result matters')}
           <p>The PBRM1 change arose in the common ancestor of B and C. In the test matrix it can look unique to B. The failed assay in C keeps that claim unresolved.</p>
-          ${view==='tree'?matrix():panels(lineage(),matrix(true))}</div>`:'')+
+          ${matrix()}</div>`:'')+
         links(['chapter/18','Read the sampling study'],['labs/cohorts/g-tracerx','Explore TRACERx'],['downloads/e-branches','Reproduce the calls']),
-        'One tumor. '+word(n,'core')+'. '+word(gaps,'failed test')+'. '+(revealed?'Simulation revealed.':feedback),focusId);
+        'One tumor. '+word(n,'core')+'. '+word(gaps,'failed test')+'. '+views.find(r=>r[0]===view)[1],focusId);
     }
     onPick=(key,value)=>{
       if(key==='core')selected=regions.filter(r=>selected.includes(r)!==(r===value));
       if(key==='view')view=value;
-      if(key==='guess')answer=+value;
-      if(key==='reveal'){revealed=true;view='tree';}
-      if(key==='restart'){selected=['A'];view='map';answer=null;revealed=false;}
-      address(selected.join('')||'none',view,...(answer===null?[]:[answer,...(revealed?['reveal']:[])]));
-      draw(key==='reveal'?'lr-view-tree':null);
+      if(key==='restart'){selected=['A'];view='map';}
+      address(selected.join('')||'none',view);
+      draw();
     };
     draw();
   }
 
   function diagnostics(){
-    let specimen=pick(D.specimens,args[0]),step=integer(args[1],1,4,1);
-    let answer=step===4?integer(args[2],0,specimen.choices.length-1,null):null;
+    let specimen=pick(D.specimens,args[0]),step=integer(args[1],1,4,4);
+    const levels=[[1,'Presentation'],[2,'Morphology'],[3,'History'],[4,'Full report']];
     function draw(focusId){
       const detail=D.diagnosticSteps.find(r=>r.specimenId===specimen.id);
       const clues=[['Presentation',specimen.presentation],['Morphology',detail.morphology],
         ['Clinical and family history',detail.history],['Specimen and test findings',specimen.findings]];
-      const task=step===4?
-        `<h3>${esc(specimen.question)}</h3><div class="lr-answers">${specimen.choices.map((s,i)=>btn('answer',i,s,i===answer)).join('')}</div>
-          ${answer===null?'':note(answer===specimen.correct?'Supported by the findings':'Reconsider the findings',specimen.explanation)+
-            `<p><b>Best interpretation</b><br>${esc(specimen.choices[specimen.correct])}</p>`+refs(specimen.refs)+
-            btn('nextfile',1,'Next specimen')}`:
-        `<h3>What remains uncertain?</h3><p>${[
-          'Which diagnoses might fit the location? Decide what tissue you would need before reading the next observation.',
-          'What else can have this appearance? Consider how much of the mass is represented.',
-          'Which result could clarify the diagnosis? Decide what a negative or failed assay could exclude.'
-        ][step-1]}</p>${btn('next',1,'Reveal '+clues[step][0].toLowerCase())}`;
-      show(`<div class="lr-tools">${choose('file','Fictional specimen',D.specimens,specimen.id,
-          r=>'File '+String(D.specimens.indexOf(r)+1).padStart(2,'0')+' · '+r.presentation.replace(/^Fictional /,''))}
-          ${btn('start',1,'Read from the start')}</div>`+
-        panels(`<ol class="lr-notes">${clues.slice(0,step).map(([name,text],i)=>`<li ${i===step-1?'id="lr-new" tabindex="-1"':''}>
-          <div class="smallcap">${i+1} · ${esc(name)}</div><p>${esc(text)}</p></li>`).join('')}</ol>`,
-          `<div class="lr-box"><div class="smallcap">Evidence ${step} of ${clues.length}</div>${task}</div>`)+
-          links(['specimens/'+specimen.id,'Review this specimen'],['assays','Browse the tests'],['chapter/5','Read about classification']),
-          answer===null?clues[step-1].join('. '):specimen.explanation,focusId);
+      const interpretation=step===4?note(specimen.interpretation,specimen.explanation)+refs(specimen.refs):
+        note('Evidence available',[
+          'The site of the mass narrows the differential diagnosis. Its tissue of origin remains uncertain.',
+          'Different tumor types can share an appearance, and the sampled tissue may represent only part of a mass.',
+          'The clinical history can support a diagnosis. The interpretation also depends on specimen quality and test performance.'
+        ][step-1]);
+      show(`<div class="lr-tools">${choose('file','Fictional specimen',D.specimens,specimen.id)}
+          ${buttons('level','Report detail',levels,step)}</div>`+
+        panels(`<ol class="lr-notes">${clues.slice(0,step).map(([name,text])=>`<li>
+          <div class="smallcap">${esc(name)}</div><p>${esc(text)}</p></li>`).join('')}</ol>`,
+          `<div class="lr-box">${interpretation}${btn('nextfile',1,'Next specimen')}</div>`)+
+          links(['specimens/'+specimen.id,'Specimen summary'],['assays','Tests and stains'],['chapter/5','Classification']),
+          step===4?specimen.explanation:clues[step-1].join('. '),focusId);
     }
     onPick=(key,value)=>{
       if(key==='nextfile')specimen=D.specimens[(D.specimens.indexOf(specimen)+1)%D.specimens.length];
       if(key==='file')specimen=byId(D.specimens,value);
-      step=key==='next'?step+1:key==='answer'?4:1;
-      answer=key==='answer'?+value:null;
-      address(specimen.id,step,...(answer===null?[]:[answer]));
-      draw(['next','nextfile'].includes(key)?'lr-new':null);
+      if(key==='level')step=+value;
+      address(specimen.id,step);
+      draw();
     };
     draw();
   }
@@ -196,10 +180,10 @@ function render(id,host,{esc,cite,replace}){
           ${event(1,'Mark HIF-α',row.hydroxylation?'Oxygen permits prolyl hydroxylation.':'Low oxygen limits the hydroxylation mark.',row.hydroxylation)}
           ${event(2,'Recognize the mark',row.turnover?'VHL binds the marked substrate.':row.vhl==='Absent'?'No functional VHL protein is present.':'VHL is present, but HIF-α lacks the hydroxylation mark needed for recognition.',row.turnover)}
           ${event(3,'Determine protein abundance',row.stabilized?'HIF-1α and HIF-2α are stabilized.':'Ubiquitination directs both α subunits toward degradation.',row.stabilized)}
-        </ol>`,`<div class="lr-plate"><p class="lr-caption">Can the remaining α subunit pair with ARNT?</p>
+        </ol>`,`<div class="lr-plate"><p class="lr-caption">Pairing of the remaining α subunit with ARNT</p>
           ${output('HIF-1',row.hif1Active)}${output('HIF-2',row.hif2Active)}</div>`)+
         note(row.stabilized?'Protein persists':'Protein turns over',row.explanation)+refs(row.refs)+
-        `<div class="lr-tools">${btn('preset','100','Try VHL loss in oxygen') }${btn('preset','101','Then block HIF-2')}${btn('preset','110','Reset')}</div>`+
+        `<div class="lr-tools">${btn('preset','100','VHL loss in oxygen') }${btn('preset','101','VHL loss with HIF-2 blockade')}${btn('preset','110','Reset')}</div>`+
         links(['labs/structures/1LM8/111','Inspect the oxygen mark'],['labs/structures/7W80','See the inhibitor pocket'],['chapter/7','Read about ARNT']),
         row.explanation);
     }
@@ -236,7 +220,7 @@ function render(id,host,{esc,cite,replace}){
       show(panels(controls,`<div class="lr-box">${heading('Fictional staging example','Stage '+group)}
           <div class="lr-tnm">${[t,nodal,m].map((s,i)=>metric(s,['Primary','Nodes','Distant'][i])).join('')}</div>
           <p>${esc(scenario.explanation)} ${esc(why)}</p>${refs(scenario.refs)}</div>`)+
-        `<div class="lr-compare">${heading('Which question fits the setting?',context.model)}
+        `<div class="lr-compare">${heading('Clinical setting',context.model)}
           <p>${esc(context.features)}</p><p>${esc(context.caution)}</p>${refs(context.refs)}</div>`+
         links(['chapter/21','Review TNM'],['chapter/24','Read recurrence models'],['chapter/26','Interpret metastatic risk'],['cases/e-m1','After metastasectomy']),
         label+' · Stage '+group+'. '+context.model);
@@ -311,7 +295,6 @@ function render(id,host,{esc,cite,replace}){
       D.trials.find(r=>r.id!==first.id&&r.setting===first.setting)||D.trials.find(r=>r.id!==first.id);
     let pair=[first,byId(D.trials,args[1])||partner];
     if(pair[0]===pair[1])pair[1]=partner;
-    let open=args[2]==='open';
     function draw(){
       const [a,b]=pair;
       const guided=prompts.find(r=>[r.first,r.second].every(v=>pair.some(t=>t.id===v)));
@@ -323,9 +306,8 @@ function render(id,host,{esc,cite,replace}){
       const compare=`<div class="lr-tools">${select('prompt','Worked comparisons',opt('','Select a comparison',!guided?'':null)+prompts.map((r,i)=>opt(r.id,(i+1)+' · '+r.question,guided?.id)).join(''))}
          ${btn('swap',1,'Swap reports')}</div>
         <div class="lr-duo lr-select-pair">${pair.map((row,i)=>choose('trial'+i,'Report '+(i?'B':'A'),D.trials,row.id,r=>r.study+' · '+r.endpoint)).join('')}</div>`;
-      const guide=guided?`<section class="lr-comparison">${heading('Read the comparison',guided.question)}
-        ${btn('why',1,open?'Hide explanation':'Show explanation',open)}
-        ${open?`<p>${esc(guided.answer)}</p>${refs(guided.refs)}`:''}</section>`:'';
+      const guide=guided?`<section class="lr-comparison"><h2>${esc(guided.question)}</h2>
+        <p>${esc(guided.answer)}</p>${refs(guided.refs)}</section>`:'';
       const tag=i=>`<span class="lr-tag">${i?'B':'A'}</span>`;
       const labels=pair.map((r,i)=>`<div>${tag(i)} <b>${esc(r.study)}</b></div>`).join('');
       const identity=`<div class="lr-pair-head">${labels}</div>`;
@@ -340,7 +322,7 @@ function render(id,host,{esc,cite,replace}){
         ${pair.map((r,i)=>`<p>${tag(i)} ${esc(get(r))}</p>`).join('')}</div></section>`).join('');
       const details=pair.map((r,i)=>`<div>${tag(i)} <a href="#trials/${r.id}">${esc(r.study)}</a>${refs(r.refs)}</div>`);
       show(compare+note(key,msg)+guide+identity+table+panels(...details)+
-        links(['chapter/30','Assess study evidence'],['downloads/e-endpoints','Reproduce a label comparison']),a.study+'. '+b.study+'. '+key+(open&&guided?'. '+guided.answer:''));
+        links(['chapter/30','Assess study evidence'],['downloads/e-endpoints','Reproduce a label comparison']),a.study+'. '+b.study+'. '+key+(guided?'. '+guided.answer:''));
     }
     onPick=(key,value)=>{
       if(key==='prompt'){
@@ -353,8 +335,7 @@ function render(id,host,{esc,cite,replace}){
         if(pair[1-index].id===value)pair.reverse();
         else pair[index]=byId(D.trials,value);
       }
-      open=key==='why'&&!open;
-      address(...pair.map(r=>r.id),...(open?['open']:[]));
+      address(...pair.map(r=>r.id));
       draw();
     };
     draw();
@@ -437,7 +418,7 @@ function render(id,host,{esc,cite,replace}){
           <p>${esc(r.interpretation)}</p>${refs(r.refs)}</div>`,
           `<div class="lr-plate"><div class="smallcap">Other counting units in the study</div><div class="lr-list">${rows.map(x=>
           btn('measure',x.id,x.measurement+' · '+number(x),x===r)).join('')}</div></div>`);
-      const routes={'g-cptac':['labs/expression','Inspect gene-level summaries'],'g-tracerx':['labs/sampling','Try regional sampling'],
+      const routes={'g-cptac':['labs/expression','Inspect gene-level summaries'],'g-tracerx':['labs/sampling','Regional sampling'],
         'g-metastasis':['chapter/19','Trace metastatic spread'],'g-spatial':['chapter/20','Read the spatial study']};
       return {html:html+links(routes[study.id]),summary,path:[r.id]};
     }
@@ -528,7 +509,7 @@ function render(id,host,{esc,cite,replace}){
           <div class="lr-numbers lr-changes">${metric(gene.rnaLog2FC,'RNA log₂ change') }${metric(gene.proteinLog2FC,'Protein log₂ change')}</div>
           <p>Tumor relative to adjacent tissue. One log₂ unit is a twofold change within an assay. These contrasts measure a different property from correlation.</p>
           <p><b>Table S4 lists</b><br>${esc(groups)}</p>${refs(gene.refs)}</div>`)+
-        note('Which pairs were included?',source.basis+' '+source.limitation)+
+        note('Pairs in this analysis',source.basis+' '+source.limitation)+
         links(['labs/cohorts/g-cptac','Review tissue selection'],['downloads/e-pairs','Reproduce medians'],['chapter/17','Read about paired assays']),summary);
       const input=$('#lr-symbol'),menu=$('#lr-symbol-pick');
       input.oninput=()=>{

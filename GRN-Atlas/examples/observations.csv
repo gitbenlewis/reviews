@@ -12,7 +12,7 @@ p53lag,Input lag,MCF7,p53 protein input in the original model,1,,hour,Fig. 4A an
 paul,Paul cells in the paper,Mouse,Published force-directed graph,2730,,cells,Extended Data Fig. 1a,Retain the denominator used by the paper.,"[18,19]"
 tutorial,Cells in the tutorial,Mouse,Paul_etal_v202204.h5ad,2671,,cells,"Network example, AnnData shape",The tutorial dimensions are specific to this processed object.,"[21,23]"
 expr,Features in the tutorial,Mouse,Processed AnnData columns,1999,,features,"Network example, AnnData shape",The eligible features depend on preprocessing.,"[21,23]"
-neg,Sampled reference negatives per positive,BEAR-GRN,Design for the precision–recall exercise,10,1,ratio,Fig. 3,A sampling rule changes the positive fraction.,[24]
+neg,Sampled reference negatives per positive,BEAR-GRN,Design for the precision–recall analysis,10,1,ratio,Fig. 3,A sampling rule changes the positive fraction.,[24]
 kang,People in paired contrast,Human blood,Matched control and interferon-β conditions,8,,donors,Interferon comparison,Both conditions contribute observations for each person.,"[13,15]"
 qc,Samples after separate quality control,GEUVADIS,eQTL Catalogue processing,445,462,samples,Sample retention,The bulk examples use the GD462 file and its manifest.,"[9,10,11]"
 brain,Regulons and starting modules,Published SCENIC mouse brain example,Regulons retained relative to the number of starting co-expression modules,151,1046,counts,Fig. 1b–e and associated results,The ratio uses counts of regulons and modules. The fraction of transcription factors has a different denominator.,[30]

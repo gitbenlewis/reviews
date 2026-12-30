@@ -7,8 +7,8 @@ function eventPanel(id='within') {
     between: ['First seizure','Later seizure','Separate episodes'],
     interictal: ['Discharges in A','Discharges in B','Between seizures']
   }[row.id];
-  return `<section id="event-panel" class="experiment">${section('EEG concepts', 'What happened within one event?')}
-    <p class="intro">Read from left to right. These are conceptual relationships. They contain no invented waveforms, patient traces or time measurements.</p>
+  return `<section id="event-panel" class="experiment">${section('EEG concepts', 'Migration within a seizure')}
+    <p class="intro">Spacing does not indicate elapsed time. No patient traces are shown.</p>
     ${tabs('patterns/migration',row.id,D.events.map(e=>[e.id,e.label]),'Event comparison')}
     <div class="experimentbody"><div>
     <div class="eventdiagram ${row.id}" aria-hidden="true"><div>${picture[2]}</div>
@@ -30,7 +30,7 @@ function patternPage(view, sub) {
   const event = p.id==='migration' && !D.patterns.some(o=>o.id===sub);
   const cols = [['age','Age at onset'], ['seizures','Seizure pattern'],['eeg','EEG'],['development','Development'],['caution','Important context']];
   const rows = event ? [p] : [p,other];
-  return titleBlock(crumb('chapters','DEE course')+' / Patterns', 'Syndromes side by side',
+  return titleBlock(crumb('chapters','DEE topics')+' / Patterns', 'Syndromes side by side',
     'Use age as context. The ranges mix formal criteria and typical presentations, as labeled. These summaries cannot diagnose an individual.') +
     tabs('patterns',p.id,D.patterns.map(o=>[o.id,o.label]),'Primary syndrome')+
     (event ? eventPanel(sub) : '')+
@@ -39,7 +39,7 @@ function patternPage(view, sub) {
       ${D.patterns.filter(o=>o!==p).map(o=>`<option value="${o.id}" ${!event&&o===other?'selected':''}>${o.label}</option>`).join('')}</select></label></div>
     <table class="pattern"><thead><tr><th scope="col">Feature</th>${rows.map(o=>`<th scope="col">${o.label} ${cite(o.refs)}</th>`).join('')}</tr></thead>
     <tbody>${cols.map(([k,t])=>`<tr><th scope="row">${t}</th>${rows.map(o=>`<td>${copy(o[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`+
-    strip(...rows.map(o=>link('chapter/'+o.lesson,o.label+' lesson')),link('patterns/migration','Event sequence'));
+    strip(...rows.map(o=>link('chapter/'+o.lesson,o.label)),link('patterns/migration','Event sequence'));
 }
 main.addEventListener('change',e=>{
   if(e.target.id==='compare') location.hash='patterns/'+e.target.dataset.pattern+(e.target.value?'/'+e.target.value:'');

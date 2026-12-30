@@ -1,4 +1,4 @@
-"""Draw the printable companion from the reader's lesson text and numeric tables."""
+"""Draw the printable companion from the reader's topic text and numeric tables."""
 import io
 import math
 from pathlib import Path
@@ -114,8 +114,9 @@ def start(title,section,key,outline=True):
 
 def paragraph_card(y,title,body,height=91):
     box(X,y,WIDTH,height)
-    text(X+15,y+22,title,"B",11,TEAL)
-    end=para(X+15,y+42,body,WIDTH-30,10.6,14.5)
+    if title:
+        text(X+15,y+22,title,"B",11,TEAL)
+    end=para(X+15,y+(42 if title else 22),body,WIDTH-30,10.6,14.5)
     if end>y+height+7:
         raise ValueError(("Card overflow",title,end,y+height))
 
@@ -156,7 +157,7 @@ def cover():
     points(PAN["xy"],PAN["group"],(X+15,326,WIDTH-30,270),selected=INDEX,radius=2.1)
     legend(["Ngn3 low","Ngn3 high","Fev+","Alpha","Beta","Epsilon","Delta"],COLORS,641,X+7,73)
     line(X,665,R,665)
-    para(X,693,"The ring marks a single progenitor among 2,531 cells from the embryonic mouse pancreas. Follow the same cell through three models, then ask which outcomes were observed.",WIDTH-12,13,19,"S")
+    para(X,693,"The ring marks a single progenitor among 2,531 cells from the embryonic mouse pancreas. Three models describe the cell’s position, local change and predicted fate.",WIDTH-12,13,19,"S")
     jump("Open the interactive reader",X,791,BASE,11)
     text(R,791,"DECEMBER 2026","B",9,MUTED,"right")
     c.showPage()
@@ -164,7 +165,7 @@ def cover():
 
 def contents():
     start("A guide to the evidence","Contents","contents")
-    para(X,131,"Choose a case, a method or a lesson. The entries below link to sections in this guide. Numbered references lead to the original studies and software.",WIDTH-15,12.3,18)
+    para(X,131,"The entries below link to case studies, methods and examples. Numbered references lead to the original studies and software.",WIDTH-15,12.3,18)
     y=192
     for target,label,caption in PAGES:
         line(X,y,R,y)
@@ -215,7 +216,7 @@ def illustration(key):
         points(m["xy"],[r.index(max(r)) for r in p],(X+55,206,WIDTH-110,180),cols,m["roots"][0],1.25)
         legend(["Dendritic","Monocyte","Erythroid"],cols,414,X+22,130)
     elif key=="erythroid":
-        text(X+16,188,"A kinetic shift  /  Conceptual schematic","B",11,TEAL)
+        text(X+16,188,"A kinetic shift","B",11,TEAL)
         line(X+54,382,X+54,213,MUTED);line(X+54,382,R-37,382,MUTED)
         line(X+56,372,R-41,252,"#75938F",2)
         pts=[(X+86,363),(X+151,345),(X+218,325),(X+283,306),(X+324,270),(R-128,217)]
@@ -243,18 +244,18 @@ def illustration(key):
         legend(["Imaging reference","RNA estimate"],[TEAL,ORANGE],416,X+22,140)
 CASES = {
 "pancreas":("The cell under the ring","The starting example is cell 1154, the observed Ngn3-high progenitor nearest its group center in the local 30-component representation. The Ngn3-low origin gives it diffusion pseudotime 0.515. Make the selected cell the reference and its own distance becomes zero.",
-"Change one assumption","Moving the start to a mature Beta cell reverses much of the rank order (Spearman correlation -0.855). Rebuilding the graph on 3,696 cells with the original matched root gives 0.980 on shared cells. These are comparisons of ranks within one collection day."),
-"velocity":("A zero need not settle the question","The selected cell has zero observed spliced and unspliced counts for Cpe. Its neighborhood means are 0.286 and 0.153. The deposited dynamical estimate is +0.309 in model units. Neighbors supply information that was absent from this cell's raw measurement.",
-"Read the phase portrait","The sign follows incoming splicing minus loss in a simple rate model. A dynamical estimate can incorporate additional smoothing and phase information. Compare the fitted and masked gene lists before treating a named marker as directional evidence."),
+"The effect of the starting cell","Moving the start to a mature Beta cell reverses much of the rank order (Spearman correlation -0.855). Rebuilding the graph on 3,696 cells with the original matched root gives 0.980 on shared cells. These are comparisons of ranks within one collection day."),
+"velocity":("Cpe counts and neighborhood means","The selected cell has zero observed spliced and unspliced counts for Cpe. Its neighborhood means are 0.286 and 0.153. The deposited dynamical estimate is +0.309 in model units. Neighbors supply information that was absent from this cell's raw measurement.",
+"Interpreting the phase portrait","The sign follows incoming splicing minus loss in a simple rate model. A dynamical estimate can incorporate additional smoothing and phase information. Compare the fitted and masked gene lists before treating a named marker as directional evidence."),
 "fates":("Local and eventual change","The strongest modeled destination is Beta, with 75.08% of the four-endpoint mass. The same cell has only 34.89% Beta probability under the DPT kernel on a rebuilt graph. Both the input graph and the directional rule differ in this comparison.",
-"Change one boundary","The automatic selection found Alpha, Beta and Epsilon. Adding Delta imposes another stopping rule. Dropping Delta means solving the model again. First arrival is a conditional prediction. No descendants of this particular cell were followed."),
+"The Delta boundary","The automatic selection found Alpha, Beta and Epsilon. Adding Delta imposes another stopping rule. Dropping Delta means solving the model again. First arrival is a conditional prediction. No descendants of this particular cell were followed."),
 "marrow":("Two orderings on 4,142 cells","Palantir uses a CD34-informed start and three specified endpoints. Slingshot found four paths, including one without a tutorial endpoint. The matched paths contain 1,733 dendritic, 2,535 monocyte and 1,635 erythroid assignments. Cells may belong to multiple paths.",
-"Read a trend with its denominator","Within the three shared supports, rank agreement is about 0.907, 0.969 and 0.913. Shared input and prior choices limit independence. For formal gene contrasts the reader switches to a separate mouse count matrix distributed with tradeSeq."),
+"Rank comparisons by lineage","Within the three shared supports, rank agreement is about 0.907, 0.969 and 0.913. Shared input and prior choices limit independence. For formal gene contrasts the reader switches to a separate mouse count matrix distributed with tradeSeq."),
 "erythroid":("When direction looks wrong","Barile and colleagues found a velocity field that conflicted with mouse erythroid maturation. Their Figure 3 follows changing kinetic relations, including Smim1 and Hba-x. The authors identified 89 genes with multiple rate kinetics.",
-"Check the selection rule","The field changed after exclusion. Expected developmental order helped define the gene set, so the revised direction needs an independent check. Look for external observations that were reserved before choosing genes."),
-"transport":("Withhold the middle day","The serum samples contain 3,678 cells on day 17, 4,068 on day 17.5 and 3,799 on day 18. Fit 32 states using only the flanks. Map pairwise midpoints into this representation and compare the predicted distribution with the held-out one.",
+"Selection and validation","The field changed after exclusion. Expected developmental order helped define the gene set, so the revised direction needs an independent check. Look for external observations that were reserved before choosing genes."),
+"transport":("Day 17.5 as a held-out sample","The serum samples contain 3,678 cells on day 17, 4,068 on day 17.5 and 3,799 on day 18. Fit 32 states using only the flanks. Map pairwise midpoints into this representation and compare the predicted distribution with the held-out one.",
 "A simple comparison matters","An equal mixture of flanking distributions scores 0.186, slightly closer than the balanced transport estimate at 0.192. These results belong to this compact local analysis. The original Waddington-OT study uses a richer model."),
-"clones":("Define the observation","Day 2 has 28,249 cells, of which 4,638 carry a clone assignment. Of 2,672 early clones, 1,243 also have day-6 members. A destructive measurement at the early collection permits later observations of relatives. The early cell itself is gone.",
+"clones":("Units of observation","Day 2 has 28,249 cells, of which 4,638 carry a clone assignment. Of 2,672 early clones, 1,243 also have day-6 members. A destructive measurement at the early collection permits later observations of relatives. The early cell itself is gone.",
 "Prevent leakage","Hold out whole clones. Predict the distribution of four day-6 annotation groups from a day-2 profile using 30 training neighbors. Score per family. The result describes recoverable relatives in this experiment and cannot establish a single cell's eventual fate."),
 "cycle":("A phase has no privileged origin","Fluorescent reporters give an imaging-derived reference for 888 cells in six lines. A separate ridge model of 12 endogenous markers predicts sine and cosine, holding out one line at a time. The outer and inner rings show the two phase distributions.",
 "Use a circular error","For a gap g measured in turns, use the shorter of g and 1 - g. The mean angular error is 0.147 turns for the RNA model and 0.238 for the training mean. This is a local comparison, separate from the published peco analysis.")}
@@ -273,7 +274,7 @@ def cases():
             raise ValueError(("Case text",key,end))
         paragraph_card(596,second,b,114)
         jump("Open the investigation",X,743,BASE+"#case/"+key)
-        jump("Read lesson "+case["lesson"],X+183,743,case["lesson"])
+        jump("Related topic  /  "+case["lesson"],X+183,743,case["lesson"])
         text(X,766,"Sources","B",9.5,MUTED)
         for n,item in enumerate(case["refs"]):
             jump(str(item),X+51+n*27,766,"ref"+str(item),9.5)
@@ -288,8 +289,8 @@ def lesson_card(item,top):
     for body in [item["idea"],item["detail"]]:
         y=para(X,y,body,WIDTH,10.9,15)+8
     if y>top+179:
-        raise ValueError(("Lesson overflow",item["id"],y-top))
-    paragraph_card(top+186,"Try it",item["task"],76)
+        raise ValueError(("Topic overflow",item["id"],y-top))
+    paragraph_card(top+187,"",item["note"],74)
     jump("Open the case",X,top+281,BASE+"#case/"+item["example"],9.5)
     text(X+151,top+281,"Sources","B",9.5,MUTED)
     for j,s in enumerate(item["refs"]):
@@ -300,28 +301,28 @@ def lessons():
     for n,path in enumerate(DATA["paths"],1):
         items=[l for l in DATA["lessons"] if l["id"][0]==path["id"]]
         for k in range(0,len(items),2):
-            start(path["name"],f"Learning path {n:02}",path["id"]+"path"+str(k),k==0)
+            start(path["name"],"Methods and evidence",path["id"]+"path"+str(k),k==0)
             lesson_card(items[k],136)
             line(X,447,R,447)
             if k+1 < len(items):
                 lesson_card(items[k+1],481)
             else:
-                text(X,487,"Apply this path","H",21,TEAL)
+                text(X,487,"Related evidence","H",21,TEAL)
                 para(X,517,path["intro"],WIDTH-10,12.5,18)
                 if path["id"]=="F":
-                    text(X,589,"What information is missing?","B",12)
-                    para(X,615,"For a single expression snapshot, identify an observation that could support direction, a measurement that could establish elapsed time and evidence that would support an outcome. Each answers a different question.")
+                    text(X,589,"Evidence of direction and timing","B",12)
+                    para(X,615,"A local molecular estimate can constrain direction. Calibrated timing needs a clock, while fate validation needs an independently recorded outcome.")
                     jump("Compare all eight investigations",X,735,BASE+"#cases")
                 else:
-                    text(X,589,"Use a matched comparison","B",12)
-                    para(X,615,"On the human marrow map choose a common lineage. Compare Palantir order and Slingshot time for cells assigned to that curve. Document the input features, starting evidence and omitted cells before interpreting the rank correlation.")
+                    text(X,589,"Matched comparisons","B",12)
+                    para(X,615,"Palantir order and Slingshot time can be compared on cells assigned to a shared marrow lineage. Input features, starting evidence and omitted cells affect the rank correlation.")
                     jump("Compare marrow branches",X,735,BASE+"#case/marrow")
             c.showPage()
 
 
 def methods():
     for k in range(0,len(DATA["tools"]),5):
-        start("Which method fits?","Methods / "+str(k//5+1),"tools"+str(k),True if k==0 else False)
+        start("Methods by measurement","Methods / "+str(k//5+1),"tools"+str(k),True if k==0 else False)
         for i,m in enumerate(DATA["tools"][k:k+5]):
             y=138+i*128
             text(X,y,m["name"],"H",18,limit=346)
@@ -329,7 +330,7 @@ def methods():
             text(X,y+22,m["output"],"B",10.6)
             para(X,y+42,m["tip"],WIDTH-2,10.7,14)
             text(X,y+83,m["method"],"S",10,MUTED,limit=305)
-            jump("Lesson "+m["lesson"],X+324,y+83,m["lesson"],9.5)
+            jump("Topic  "+m["lesson"],X+324,y+83,m["lesson"],9.5)
             jump("Source "+str(m["link"]),R-71,y+83,"ref"+str(m["link"]),9.5)
             line(X,y+105,R,y+105)
         c.showPage()
@@ -337,23 +338,25 @@ def methods():
 
 def exercises():
     for k in range(0,len(DATA["labs"]),2):
-        start("Practice and answer key","Exercises / "+str(k//2+1),"labs"+str(k),k==0)
+        start("Worked examples","Data and interpretation","labs"+str(k),k==0)
         for j,e in enumerate(DATA["labs"][k:k+2]):
             y=135+j*330
-            text(X,y,e["id"]+"   "+e["title"],"H",18.5)
-            end=para(X,y+25,e["prompt"],WIDTH,11.5,16)
-            for a,option in enumerate(e["choices"]):
-                text(X+12,end+4+18*a,chr(a+65)+"   "+option,"S",11)
-            paragraph_card(y+150,"Answer "+chr(65+e["correct"]),e["answer"],103)
-            jump("Review "+e["lesson"],X,y+278,e["lesson"])
-            jump("Try the online exercise",X+157,y+278,BASE+"#lab/"+e["id"])
+            text(X,y,e["title"],"H",18.5,limit=WIDTH)
+            end=para(X,y+26,e["context"],WIDTH,11.5,16)
+            if end > y+85:
+                raise ValueError(("Example context",e["id"],end))
+            paragraph_card(y+86,"Result",e["result"],94)
+            end=para(X,y+208,e["interpretation"],WIDTH,11.5,16)
+            if end > y+273:
+                raise ValueError(("Example text",e["id"],end))
+            jump("Related topic  /  "+e["lesson"],X,y+286,e["lesson"])
+            jump("Code and inputs  /  "+e["id"],X+182,y+286,BASE+"#lab/"+e["id"])
         c.showPage()
 
 
 def bibliography():
     for k in range(0,len(DATA["sources"]),10):
         start("Source register","References / "+str(k//10+1),"sources"+str(k),k==0)
-        text(X,119,"Select a title to open the original source when connected.","S",10,MUTED)
         for j,s in enumerate(DATA["sources"][k:k+10]):
             y=152+j*63
             c.bookmarkPage("ref"+str(s["id"]))
@@ -368,12 +371,12 @@ def build_pdf():
     global c
     setup()
     PAGES.clear()
-    PAGES.append(("pancreas","Eight investigations","Follow the selected cell, then challenge the inference."))
+    PAGES.append(("pancreas","Eight investigations","Study designs and limits of the inference"))
     for i,entry in enumerate(DATA["paths"],1):
         items=[l for l in DATA["lessons"] if l["id"][0]==entry["id"]]
-        PAGES.append((entry["id"]+"path0",str(i)+".  "+entry["name"],items[0]["id"]+" to "+items[-1]["id"]+"   /   "+str(len(items))+" lessons"))
+        PAGES.append((entry["id"]+"path0",entry["name"],items[0]["id"]+" to "+items[-1]["id"]+"   /   "+str(len(items))+" topics"))
     PAGES.extend([("tools0","Method chooser","Inputs, outputs and common traps"),
-                  ("labs0","Exercises","Sixteen problems with answers"),
+                  ("labs0","Worked examples","Results and interpretation"),
                   ("sources0","Source register","Studies, data and software links")])
     out=io.BytesIO()
     c=Canvas(out,pagesize=A4,pageCompression=1,invariant=1)

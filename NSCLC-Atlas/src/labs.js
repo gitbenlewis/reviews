@@ -1,15 +1,15 @@
 const labs=[
-  ['rna','Which samples count?','Reproduce the RNA sequencing yields.','rna'],
+  ['rna','RNA sequencing yield','Reproduce the RNA sequencing yields.','rna'],
   ['anatomy','From lobe to biopsy','Identify the anatomical site and read a limited tissue sample.','aero morph'],
   ['landscape','Two tumor series','Compare event definitions within each histology.','luad lusc'],
-  ['oncoprint','Which samples overlap?','Select a gene pair and inspect the evaluable tumors.','camp'],
+  ['oncoprint','Overlap between gene alterations','Select a gene pair and inspect the evaluable tumors.','camp'],
   ['structure','Inside the EGFR kinase','Rotate three experimental models and measure contacts.','2ITY 2ITZ 2ITO tk cc'],
   ['signals','Routes through a cell','Follow a receptor, a downstream switch and a checkpoint.','growth pd switch'],
   ['purity','One fraction, two mixtures','Vary tumor purity, clone size and copy number.','purity'],
-  ['mixture','Cells or donors?','Weight synthetic expression and cell counts.','sc cells'],
+  ['mixture','Cell and donor weighting','Weight synthetic expression and cell counts.','sc cells'],
   ['biomarkers','Two assay scores','Change stained cells and sequenced territory separately.','tps tmb'],
   ['liquid','A blood draw can miss','Change the number of independent molecules sampled.','sample'],
-  ['landmark','Which condition comes first?','Rebuild the TRACERx postoperative table.','mrd'],
+  ['landmark','Recurrence and landmark detection','Rebuild the TRACERx postoperative table.','mrd'],
   ['survival','Construct a survival curve','Step through events, tied times and censoring.','km'],
   ['timeline','The missing interval','Align sites, tests and progression over time.','res plasma']
 ].map(([id,title,desc,sources])=>({id,title,desc,sources}));
@@ -82,7 +82,7 @@ function anatomy(key='airway'){
     }
   }
   return head+pair(panel(`<svg viewBox="0 0 400 290" role="img" aria-label="${gland?'Glands outlined by cells around pale open spaces':'Cell nests surrounding concentric keratin'}"><rect width="400" height="290" fill="#f3dbe1"/>${tissue}</svg>
-    <small>Original teaching schematic · stylized cells, no scale. This is not a histology slide.</small>`),
+    <small>Not a histology slide. Cells are not to scale.</small>`),
     panel(eyebrow('Fictional biopsy')+'<h2>'+(gland?'An open lumen':'A dense center')+'</h2>'+
       (gland?'<p>Look for a ring of tumor cells around a light cavity. Gland formation supports adenocarcinoma. An empty space alone could be a normal structure, so the lining cells matter.</p>':
       '<p>Trace the nested cells toward the orange whorl of keratin. Keratinization supports squamous differentiation. Poorly differentiated tumors may lack this pattern in a small sample.</p>')+
@@ -97,8 +97,8 @@ function landscape(key='driver'){
       return distribution(r.feature,exact?r.positive+' / '+r.cohort_size+' · '+p.toFixed(1)+'%':p+'%',p,key==='squamous'?r.definition:'');
     }).join('')+'<small>Bars run from 0% to 100%. '+(key==='all'||key==='squamous'?'Rounded values as reported.':'Percentages recalculated from reported counts.')+'</small>'),
     panel(eyebrow('Read the definition')+(key==='squamous'?
-      '<h2>Pathway or gene?</h2><p>TP53 is the initial automated mutation estimate. Additional manual review flagged potential calls. The other rows summarize groups of genes with distinct event definitions.</p><p>One tumor can appear in several rows. A pathway alteration may include a copy change.</p>':
-      '<h2>What makes a driver?</h2><p>Compare EGFR in the two views of the same resected adenocarcinoma series. A count of 26 cancer-associated events yields about 11%. A broader mutation definition gave 14%.</p><p>Both values use the publication’s definitions. Neither is a contemporary estimate for every stage or population.</p>')+
+      '<h2>Pathway and gene definitions</h2><p>TP53 is the initial automated mutation estimate. Additional manual review flagged potential calls. The other rows summarize groups of genes with distinct event definitions.</p><p>One tumor can appear in several rows. A pathway alteration may include a copy change.</p>':
+      '<h2>Driver definitions</h2><p>Compare EGFR in the two views of the same resected adenocarcinoma series. A count of 26 cancer-associated events yields about 11%. A broader mutation definition gave 14%.</p><p>Both values use the publication’s definitions. Neither is a contemporary estimate for every stage or population.</p>')+
       '<p class="note">These are independent histology series. No joint profiles were reconstructed from these margins.</p>'+download('landscape.csv')))+labEnd('08',1,key==='squamous'?'lusc':'luad');
 }
 function oncoprint(){
@@ -131,7 +131,7 @@ function signals(key='ras'){
   const [title,nodes,note,target,refs]=Object.hasOwn(pathways,key)?pathways[key]:pathways.ras;
   return labMenu('signals',Object.entries(pathways).map(([id,row])=>[id,row[0]]),key)+pair(
     panel('<div class="cascade">'+nodes.map(n=>'<span>'+n+'</span>').join('<i aria-hidden="true">↓</i>')+'</div>'),
-    panel(eyebrow('Conceptual pathway')+'<h2>'+title+'</h2><p>'+note+'</p><p class="sub">Arrows trace the argument. They omit intermediate steps, feedback and rates.</p>'+button(target==='PD-1'?'chapter/19':'targets/'+target,'Explore '+target)))+
+    panel('<h2>'+title+'</h2><p>'+note+'</p><p class="sub">Arrows omit intermediate steps, feedback and rates.</p>'+button(target==='PD-1'?'chapter/19':'targets/'+target,'Explore '+target)))+
     labEnd(key==='immune'?'19':key==='bypass'?'28':'10',0,refs);
 }
 function landmark(key='ppv'){
@@ -149,7 +149,7 @@ function timeline(k='0'){
   const rows=obs(10),i=Math.max(0,rows.findIndex(r=>r.a===k)),r=rows[i],step=D.steps.filter(s=>s.route==='progression')[[0,1,1,2,3][i]];
   return labMenu('timeline',rows.map(o=>[o.a,'Month '+o.a]),k)+pair(
     panel(eyebrow('Synthetic observation')+'<h2>'+r.item+'</h2>'+field('Baseline variant',r.b)+field('Locus',r.c)+field('Context',step.finding)),
-    panel(eyebrow('What can be inferred?')+'<p>'+step.answer+'</p>'+button('cases/progression','Open full case')))+labEnd('28',10,step.sources);
+    panel(eyebrow('Interpretation')+'<p>'+step.answer+'</p>'+button('cases/progression','Open full case')))+labEnd('28',10,step.sources);
 }
 function survival(key='7'){
   const rows=obs(8),last=Number(key);

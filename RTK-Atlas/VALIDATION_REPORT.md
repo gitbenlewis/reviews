@@ -12,7 +12,7 @@ The original review used evidence available through 22 December 2026. The focuse
 
 | Material | Included in this edition | What the reader can verify |
 | --- | --- | --- |
-| [Chapters](index.html#chapters) | 36 chapters, 228 sections, 72 questions | Each section and explanation links to sources. |
+| [Chapters](index.html#chapters) | 36 chapters, 228 sections | Each section links to sources. |
 | [Four paths](index.html#paths) | 16 [investigations](output/data/investigations.csv), four per path | Each investigation links to one of chapters 21–36, an example, an interpretation and its limits. |
 | [Proteins](index.html#receptors) | 58 proteins, 20 historical families, 965 features | Sequence, accession, version, position and available evidence codes. |
 | [Mechanisms](index.html#pathways) | 36 signaling routes, 43 experiments, 30 alterations | The stimulus, model, comparison, result and limits of the inference. |
@@ -40,12 +40,12 @@ We also looked up earlier studies by topic, identifier and structure accession w
 
 The [four views](index.html#kit) use a schematic to locate regions on [human KIT, CD117](https://www.uniprot.org/uniprotkb/P10721/entry). Domain locations and reference residues use the 976-residue precursor. The picture places the ligand above the membrane for orientation. The viewer separates observations from three X-ray constructs.
 
-| Question | Evidence and cross-check | Limit |
+| Topic | Evidence and cross-check | Limit |
 | --- | --- | --- |
-| How does stem cell factor bring KIT together? | [2E9W](index.html#structures/2E9W/381) contains two KIT ectodomains and a stem cell factor dimer. The deposited assembly uses the identity operation. Chains A and B follow P10721. Add 25 to author positions in C and D for [P21583](https://www.uniprot.org/uniprotkb/P21583/entry). All 1,197 resolved backbone positions were checked. | At 3.5 Å resolution these are fitted contacts. The membrane and intracellular kinase are absent. Compare the [cell experiment](index.html#experiments/b-exp-kit-scf) and [later structural analysis](https://pubmed.ncbi.nlm.nih.gov/36943885/). |
-| What is the regulatory segment doing? | [3G0E](index.html#structures/3G0E/557) includes Trp557 in the region next to the membrane. In [1T46](index.html#structures/1T46/557) the first mapped receptor position is Gly565. Compare the studies of [imatinib](https://pubmed.ncbi.nlm.nih.gov/15123710/) and [sunitinib](https://pubmed.ncbi.nlm.nih.gov/19164557/). | A gap in the experimental construct cannot establish loss of the segment in a tumor. |
-| Where does an inhibitor sit? | [1T46](index.html#structures/1T46/670) places the Thr670 side-chain oxygen 2.950 Å from imatinib N13. [3G0E](index.html#structures/3G0E/670) shows the same position with sunitinib. | A static contact alone cannot explain the response of a resistant lesion. See the [surgical series](https://pubmed.ncbi.nlm.nih.gov/15930355/) and [model comparisons](https://pubmed.ncbi.nlm.nih.gov/30792533/). |
-| Which variant did the investigators test? | Both drug-bound structures contain aspartate at position 816. [D816V](index.html#alterations/b-alt-kit-d816v) replaces it with valine. The [ROSA mast cell study](https://pubmed.ncbi.nlm.nih.gov/24677542/) distinguished factor-independent growth from mediator release. | A reference residue locates a change. A cell model cannot measure clinical symptom relief. |
+| KIT pairing by stem cell factor | [2E9W](index.html#structures/2E9W/381) contains two KIT ectodomains and a stem cell factor dimer. The deposited assembly uses the identity operation. Chains A and B follow P10721. Add 25 to author positions in C and D for [P21583](https://www.uniprot.org/uniprotkb/P21583/entry). All 1,197 resolved backbone positions were checked. | At 3.5 Å resolution these are fitted contacts. The membrane and intracellular kinase are absent. Compare the [cell experiment](index.html#experiments/b-exp-kit-scf) and [later structural analysis](https://pubmed.ncbi.nlm.nih.gov/36943885/). |
+| Position of the regulatory segment | [3G0E](index.html#structures/3G0E/557) includes Trp557 in the region next to the membrane. In [1T46](index.html#structures/1T46/557) the first mapped receptor position is Gly565. Compare the studies of [imatinib](https://pubmed.ncbi.nlm.nih.gov/15123710/) and [sunitinib](https://pubmed.ncbi.nlm.nih.gov/19164557/). | A gap in the experimental construct cannot establish loss of the segment in a tumor. |
+| Inhibitor contacts | [1T46](index.html#structures/1T46/670) places the Thr670 side-chain oxygen 2.950 Å from imatinib N13. [3G0E](index.html#structures/3G0E/670) shows the same position with sunitinib. | A static contact alone cannot explain the response of a resistant lesion. See the [surgical series](https://pubmed.ncbi.nlm.nih.gov/15930355/) and [model comparisons](https://pubmed.ncbi.nlm.nih.gov/30792533/). |
+| Variant identity in the experiment | Both drug-bound structures contain aspartate at position 816. [D816V](index.html#alterations/b-alt-kit-d816v) replaces it with valine. The [ROSA mast cell study](https://pubmed.ncbi.nlm.nih.gov/24677542/) distinguished factor-independent growth from mediator release. | A reference residue locates a change. A cell model cannot measure clinical symptom relief. |
 
 For the expanded [residue exercise](index.html#lab/B1/2E9W/446) we compared all 1,822 displayed Cα positions with independent copies of [2E9W](https://www.rcsb.org/structure/2E9W), [1T46](https://www.rcsb.org/structure/1T46) and [3G0E](https://www.rcsb.org/structure/3G0E). All three file hashes matched. On 2E9W chain A, residue 381 has coordinates, 446 lies within the construct but lacks coordinates and 530 lies beyond the construct. A gap in the model therefore has more than one possible explanation.
 
@@ -59,7 +59,7 @@ The optional [collector](collect_receptors.py) queries reviewed human UniProtKB 
 
 The table preserves [Evidence & Conclusion Ontology](https://www.ebi.ac.uk/ols4/ontologies/eco) identifiers when the entry supplies them. In [UniProt’s evidence system](https://www.uniprot.org/help/evidences), ECO:0000269 denotes experimental evidence, ECO:0007744 combines computation and experiment, ECO:0000255 indicates a sequence model, ECO:0000250 indicates sequence similarity and ECO:0000305 indicates curator inference. Missing feature-level codes leave the supporting method unspecified. An annotated site does not establish occupancy in a particular specimen.
 
-| Numbering question | Source convention | Canonical record |
+| Residue numbering | Source convention | Canonical record |
 | --- | --- | --- |
 | EGFR tail phosphorylation | Tyr1045, Tyr1068, Tyr1086 and Tyr1148 on the mature chain | [P00533](https://www.uniprot.org/uniprotkb/P00533/entry) includes a 24-residue signal peptide. The corresponding sites are Tyr1069, Tyr1092, Tyr1110 and Tyr1172. |
 | Insulin receptor | Arg1174Gln after signal peptide removal | [P06213](https://www.uniprot.org/uniprotkb/P06213/entry) includes 27 additional residues at the start, placing the variant at Arg1201. |
@@ -114,7 +114,7 @@ We compared the chemical component identifiers in the 15 small-molecule complexe
 
 ## Source and result checks
 
-The [source index](REFERENCES.md) has 493 distinct entries. Reference numbers follow first use in chapter sections and questions, then the remaining records in the tables. Use stable IDs for joins. Adding an earlier citation can change the numbers. The printed bibliography keeps the master numbers for the subset cited in the guide.
+The [source index](REFERENCES.md) has 493 distinct entries. Reference numbers follow first use in chapter sections, then the remaining records in the tables. Use stable IDs for joins. Adding an earlier citation can change the numbers. The printed bibliography keeps the master numbers for the subset cited in the guide.
 
 1. We checked 303 PubMed identifiers against literature metadata, including the records linked via 15 PubMed Central URLs. We reviewed first online and issue dates when they differed. The chapter sources include the published corrections to the [HER2–HER3 structural study](https://pubmed.ncbi.nlm.nih.gov/35132240/) and the [EGFR transformation study](https://pubmed.ncbi.nlm.nih.gov/39284164/). The literature set includes 25 records dated 2026.
 2. We checked the 51 registry links from the 49 analyses against 42 distinct [ClinicalTrials.gov](https://clinicaltrials.gov/) records, including the study title, phase and last update. One report can combine several trials. A registry can also have separate analyses of different endpoints, populations or follow-up times. The primary report or regulatory analysis supplies the reported result. A registry listing alone cannot establish efficacy.
@@ -155,14 +155,14 @@ The [rebuild commands](README.md#rebuild-and-check) document the software and de
 
 | Check | Outcome |
 | --- | --- |
-| Clean build | An isolated copy without generated outputs detected the missing files in check mode. After a rebuild, all 26 generated outputs matched the originals byte for byte. |
+| Clean build | An isolated copy without generated outputs detected the missing files in check mode. After a rebuild, all 25 generated outputs matched the originals byte for byte. |
 | Data integrity | All 15 Python tests passed. Coverage includes primary gene symbols, sequence coordinates, specimen membership, missing calls, duplicate events, invalid joins, archive selection, source accessions, model geometry, chapter and investigation links, measurement conditions and embedded download bytes. |
-| Evidence exports | All 3,104 rows across the 21 tables matched the selected records and ordered references. Every archive member matched its individual CSV. A missing count remained blank. Measured zero remained numeric. |
-| Reader in Chrome | The local file ran alone with the network disabled at 320, 390, 768 and 1,280 CSS pixels. Tests exercised the menu, search, keyboard, simulated touch, citations, KIT views, all chapter sections, all 16 investigations and all 216 answer choices. They checked 928 aggregate rows, all 965 features, all 20 structures and 255 displayed distances. Each of the 24 downloads matched its file on disk. |
-| Reader in macOS WebKit | An isolated WKWebView loaded the reader at 320, 375, 390, 620, 768, 1,041, 1,280 and 1,440 CSS pixels. Checks covered KIT and HER2, the path links to all 36 chapters, all 16 exercises, resets and 24 embedded file links. We checked actual downloads in Chrome. |
+| Evidence exports | All 3,032 rows across the 20 tables matched the selected records and ordered references. Every archive member matched its individual CSV. A missing count remained blank. Measured zero remained numeric. |
+| Reader in Chrome | The local file ran alone with the network disabled at 320, 390, 768 and 1,280 CSS pixels. Tests exercised the menu, search, keyboard, simulated touch, citations, KIT views, all chapter sections and all 16 worked examples. They checked 928 aggregate rows, all 965 features, all 20 structures and 255 displayed distances. Each of the 23 downloads matched its file on disk. |
+| Earlier WebKit checks | An isolated macOS WKWebView loaded the earlier edition at 320, 375, 390, 620, 768, 1,041, 1,280 and 1,440 CSS pixels. Checks covered KIT and HER2, the path links to all 36 chapters, all 16 interactive examples, resets and 24 embedded file links. We checked actual downloads in Chrome. |
 | Layout | We inspected desktop and narrow layouts. The browser checks included diagram bounds and page overflow. Separate tests of the individual components exercised 242 biology settings, 224 binding comparisons, 30 modality combinations and 48 trial comparisons. Long distance tables have their own scroll area. |
-| [Print companion](output/pdf/RTK-reference-guide.pdf) | We rendered all 66 pages and inspected their layout. The 66 bookmarks, 997 internal links and 176 external links pointed to the expected pages or source URLs. All 396 citation markers led to the correct numbered entry. Every entry linked back to the first page on which it was cited. |
-| Catalog | The local catalog checks covered 23 published entries and 83 downloads, including navigation, search, filters, keyboard and mobile layouts. |
+| [Print companion](output/pdf/RTK-reference-guide.pdf) | Checked text bounds and link destinations in the 66-page guide. All 998 internal links resolve to pages in the guide. The 176 external links point to the supporting material. |
+| Catalog | The local catalog checks covered 26 published entries and 95 downloads, including navigation, search, filters, keyboard and mobile layouts. |
 
 ### Standalone Rust and Python + Rust
 
@@ -174,10 +174,10 @@ From the repository root, `python3 -B tests/example_coverage.py RTK-Atlas` check
 
 | Release artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Standalone atlas](index.html) | 9,118,059 | `abb146eed86146e4a5a9696c9bbf9073541c367ef61b0bdae81605ac1a2c19d5` |
-| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 582,747 | `304bde55b5302cdc52ee9ffcefdedb3055b5ed494d5116f3737c59cc2782977c` |
-| [Evidence archive](output/data/RTK-evidence.zip) | 1,860,447 | `80680ed151e4f6438131ad88f55b86aa420403f689ea682846578289607f2c1c` |
-| [ERBB2 examples](output/data/RTK-examples.zip) | 545,116 | `17e3f121f0985898a004a6a10ebdb2802dbecda7a6f9eeb52f5b8b84954638c9` |
+| [Standalone atlas](index.html) | 8,877,990 | `dc6472bfac45e55f2beae2963b5d04803ff2bfd6cb00346494fae79960528e86` |
+| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 580,135 | `989c29d84bf349b7ed57faacf69e267ae56ec5d5460a67fbb24022e33e669cc0` |
+| [Evidence archive](output/data/RTK-evidence.zip) | 1,788,221 | `3b56c03756d10306594b1e61bf7b65dfa082e4e456f6afeceefe6e7d2e066020` |
+| [ERBB2 examples](output/data/RTK-examples.zip) | 545,113 | `7ea68b2be95feb707e92b84c19853df947a2384f9d182ead4e483408a84b19c4` |
 
 ### Credits and limits
 

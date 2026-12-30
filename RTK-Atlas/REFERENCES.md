@@ -224,15 +224,15 @@ The year on a registry, database or portal record may identify a snapshot. Clini
 
 110. Davies KD et al. (2019). [DNA-Based versus RNA-Based Detection of MET Exon 14 Skipping Events in Lung Cancer](<https://pubmed.ncbi.nlm.nih.gov/30639620/>). Assay comparison · `p30639620`. J Thorac Oncol · Abstract, Results. Read the 286 paired specimens separately from the two screening groups.
 
-111. Solomon JP et al. (2020). [NTRK fusion detection across multiple assays and 33,997 cases: diagnostic implications and pitfalls](<https://pubmed.ncbi.nlm.nih.gov/31375766/>). Assay comparison · `p31375766`. Mod Pathol · Abstract, panel coverage, pan-TRK staining and tissue-specific performance relative to RNA testing.
+111. US Food and Drug Administration (2025). [Accelerated approval of telisotuzumab vedotin for high c-Met expression](<https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-telisotuzumab-vedotin-tllv-nsclc-high-c-met-protein-overexpression>). US regulatory action · `c-fda-telisotuzumab`. 14 May action and companion test. LUMINOSITY efficacy population, independent response review and safety.
 
-112. Benayed R et al. (2019). [High Yield of RNA Sequencing for Targetable Kinase Fusions in Lung Adenocarcinomas with No Mitogenic Driver Alteration Detected by DNA Sequencing and Low Tumor Mutation Burden](<https://pubmed.ncbi.nlm.nih.gov/31028088/>). Assay comparison · `p31028088`. Clin Cancer Res · Abstract, Results. Follow 275 tissue-available cases into the 254 with sufficient material.
+112. Solomon JP et al. (2020). [NTRK fusion detection across multiple assays and 33,997 cases: diagnostic implications and pitfalls](<https://pubmed.ncbi.nlm.nih.gov/31375766/>). Assay comparison · `p31375766`. Mod Pathol · Abstract, panel coverage, pan-TRK staining and tissue-specific performance relative to RNA testing.
 
-113. Bergeron J et al. (2023). [The Clinical Utility of FLT3 Mutation Testing in Acute Leukemia: A Canadian Consensus](<https://pubmed.ncbi.nlm.nih.gov/38132393/>). Consensus · `p38132393`. Curr Oncol · Testing methods and reporting recommendations for FLT3 internal tandem duplications and kinase domain variants.
+113. Benayed R et al. (2019). [High Yield of RNA Sequencing for Targetable Kinase Fusions in Lung Adenocarcinomas with No Mitogenic Driver Alteration Detected by DNA Sequencing and Low Tumor Mutation Burden](<https://pubmed.ncbi.nlm.nih.gov/31028088/>). Assay comparison · `p31028088`. Clin Cancer Res · Abstract, Results. Follow 275 tissue-available cases into the 254 with sufficient material.
 
-114. Hourigan CS et al. (2026). [ELN-DAVID recommendations for NGS-based FLT3-ITD MRD testing for patients with acute myeloid leukemia](<https://pubmed.ncbi.nlm.nih.gov/42237660/>). Technical recommendations · `p42237660`. Blood · Abstract, scope of testing in remission.
+114. Bergeron J et al. (2023). [The Clinical Utility of FLT3 Mutation Testing in Acute Leukemia: A Canadian Consensus](<https://pubmed.ncbi.nlm.nih.gov/38132393/>). Consensus · `p38132393`. Curr Oncol · Testing methods and reporting recommendations for FLT3 internal tandem duplications and kinase domain variants.
 
-115. US Food and Drug Administration (2025). [Accelerated approval of telisotuzumab vedotin for high c-Met expression](<https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-telisotuzumab-vedotin-tllv-nsclc-high-c-met-protein-overexpression>). US regulatory action · `c-fda-telisotuzumab`. 14 May action and companion test. LUMINOSITY efficacy population, independent response review and safety.
+115. Hourigan CS et al. (2026). [ELN-DAVID recommendations for NGS-based FLT3-ITD MRD testing for patients with acute myeloid leukemia](<https://pubmed.ncbi.nlm.nih.gov/42237660/>). Technical recommendations · `p42237660`. Blood · Abstract, scope of testing in remission.
 
 116. Cerami E et al. (2012). [The cBio cancer genomics portal: an open platform for exploring multidimensional cancer genomics data](<https://pubmed.ncbi.nlm.nih.gov/22588877/>). Data resource · `p22588877`. Cancer Discov · Abstract, integration of multiple molecular profiles in public tumor studies.
 

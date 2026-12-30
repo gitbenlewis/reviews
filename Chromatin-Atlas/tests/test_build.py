@@ -102,6 +102,8 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(urls, {s["url"] for s in DATA["sources"]} | {"https://creativecommons.org/licenses/by/4.0/"})
         text = "\n".join(p.extract_text() for p in pdf.pages)
         self.assertNotRegex(text, r"\ufffd|agent_files|\.PLAN\.md|/Users/")
+        self.assertNotRegex(text, r"(?i)two checks|guided cases?|check your reasoning")
+        self.assertIn("CpG identity after remapping", text)
         for item in DATA["lessons"] + DATA["exercises"] + DATA["cases"]:
             self.assertRegex(text, r"\b" + re.escape(item["id"]) + r"\b")
 

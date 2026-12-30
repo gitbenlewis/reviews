@@ -1,5 +1,4 @@
 """Check study populations, links, units and the admissible calculations."""
-from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -34,12 +33,13 @@ class Evidence(unittest.TestCase):
         for s in ("burgess", "review", "resist", "sudep", "spasmDiary"):
             self.assertTrue(records[s]["correction"])
 
-    def test_course_links_and_feedback(self):
-        prompts = Counter(q["lesson"] for q in self.data["questions"])
-        for lesson in self.data["lessons"]:
-            self.assertEqual(prompts[lesson["id"]], 2, lesson["id"])
-        for row in self.data["questions"] + self.data["steps"]:
-            self.assertTrue(row["why"].strip() and row["question"].strip())
+    def test_topic_and_case_links(self):
+        self.assertNotIn("questions", self.data)
+        for topic in self.data["lessons"]:
+            self.assertIn(topic["next"], self.by_id["lessons"])
+            self.assertTrue(topic["interpretation"].strip())
+        for row in self.data["steps"]:
+            self.assertTrue(row["context"].strip() and row["interpretation"].strip())
         self.assertEqual({r["caseId"] for r in self.data["steps"]}, self.by_id["cases"].keys())
         for task in self.data["calculations"]:
             for key in task["keys"].split():

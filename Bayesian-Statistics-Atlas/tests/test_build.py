@@ -15,15 +15,19 @@ import build
 from analysis import derive
 
 
-class CourseData(unittest.TestCase):
+class ReviewData(unittest.TestCase):
     def setUp(self):
         self.data=build.content()
 
-    def test_links_and_feedback(self):
+    def test_links_and_interpretations(self):
         data=self.data
         self.assertEqual([l["id"] for l in data["lessons"]],list(range(1,37)))
         self.assertEqual([l["id"] for l in data["labs"]],list(range(1,13)))
         self.assertEqual(set(map(str,range(1,13))),{r["id"] for r in data["exercises"]})
+        for row in data["exercises"]:
+            for label in ("question", "try"):
+                self.assertTrue(row[label].strip())
+                self.assertNotIn("?",row[label])
         self.assertEqual({n for c in data["cases"] for n,_ in c["steps"]},set(range(1,13)))
         self.assertEqual(len({t["term"].casefold() for t in data["terms"]}),len(data["terms"]))
         self.assertTrue(all(1<=t["lesson"]<=36 and t["definition"].strip() for t in data["terms"]))
@@ -39,17 +43,13 @@ class CourseData(unittest.TestCase):
                 self.assertTrue(all(c[k].strip() for k in ("claim","locator","ref","year","kind")))
         for l in data["lessons"]+data["labs"]:
             self.assertTrue(l["refs"] and set(l["refs"])<=sources)
-        prompts=set()
-        for lesson in data["lessons"]:
-            self.assertTrue(lesson["formula"] and lesson["terms"])
-            self.assertEqual(len(lesson["quiz"]),2)
-            for q in lesson["quiz"]:
-                self.assertNotIn(q["q"],prompts)
-                prompts.add(q["q"])
-                self.assertEqual(len(set(q["choices"])),3)
-                self.assertEqual(len(set(q["why"])),3)
-                self.assertIn(q["answer"],(0,1,2))
-                self.assertTrue(all(x.strip() for x in q["choices"]+q["why"]))
+        for topic in data["lessons"]:
+            self.assertTrue(topic["formula"] and topic["terms"] and topic["worked"] and topic["pitfall"])
+            self.assertNotIn("quiz",topic)
+            self.assertNotIn("?",topic["title"]+topic["intro"])
+        for row in data["cases"]+data["labs"]:
+            self.assertTrue(row["heading"].strip())
+            self.assertNotIn("?",row["heading"])
 
     def test_rebuild_and_embedded_downloads(self):
         meta=build.load("chapter.json")
@@ -75,7 +75,7 @@ class CourseData(unittest.TestCase):
         evidence.remove("methods/README.md")
         evidence.add("README.md")
         evidence|={f"tables/{k}.csv" for k in ("units","terms","labs","figures","cases","exercises","claims",
-                                               "lessons","answers","arms","diagnostics","checkpoints")}
+                                               "lessons","arms","diagnostics","checkpoints")}
         examples={"examples/"+k for k in (*build.atlas_examples.NATIVE,*build.EXTRAS)}|{"data/exercises.json"}
         for kind,allow in (("examples",examples),("evidence",evidence)):
             with ZipFile(ROOT/meta["resources"][kind]) as z:

@@ -51,8 +51,6 @@ def validate(data):
                                   ('caseId', 'cases'), ('update', 'sources')]:
                 if r.get(field) and r[field] not in by_id[target]:
                     raise ValueError(f'Invalid {field} in {key}')
-            if 'answer' in r and (r['answer'] not in ('a', 'b') or r['a'] == r['b']):
-                raise ValueError(f'Invalid choices in {key}')
     for c in data['cohorts']:
         if not isinstance(c['value'], int) or c['value'] < 0:
             raise ValueError(f"Invalid count {c['id']}")

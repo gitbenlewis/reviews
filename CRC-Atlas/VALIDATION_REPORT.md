@@ -10,15 +10,15 @@ The review follows adult colorectal adenocarcinoma from tissue sampling through 
 
 | Material | Result |
 | --- | --- |
-| [Chapters](output/data/chapters.csv) and [checks](output/data/quizzes.csv) | 36 chapters in six parts, 213 cited sections and 72 questions with explanations |
+| [Chapters](output/data/chapters.csv) | 36 chapters in six parts, 213 cited sections |
 | [Anatomy](output/data/sites.csv), [lesions](output/data/subtypes.csv) and [assays](output/data/assays.csv) | 16 landmarks, 26 lesion or histology entries, 26 tests and 12 [fictional specimens](output/data/specimens.csv) |
 | [Mechanisms](output/data/pathways.csv) and [variants](output/data/variants.csv) | 15 pathways, 14 [qualitative conditions](output/data/signaling.csv) and 21 substitutions on 14 versioned transcripts |
 | [Clinical analyses](output/data/trials.csv) | 132 analysis or protocol records, 34 explicit response fractions, two protocols without posted results, 29 [therapy profiles](output/data/drugs.csv) and 21 [dated US decisions](output/data/actions.csv) |
 | [Cases](output/data/cases.csv) and [labs](output/data/labs.csv) | 12 cases with 39 stages, ten labs, 19 [worked study comparisons](output/data/trialReads.csv) and six [paired exercises](examples/README.md) |
-| [Evidence archive](output/data/CRC-evidence.zip) | 34 tables with 4,193 data rows and a guide to units and joins. Each of the 360 [source records](output/data/sources.csv) has a URL, locator and at least one citation. |
-| [Printable reference](output/pdf/CRC-reference-guide.pdf) | 82 pages with every chapter section, 13 illustrations, all cases and all source records. The guide includes selected knowledge checks. The reader contains the full set. |
+| [Evidence archive](output/data/CRC-evidence.zip) | 33 tables with 4,121 data rows and a guide to units and joins. Each of the 360 [source records](output/data/sources.csv) has a URL, locator and at least one citation. |
+| [Printable reference](output/pdf/CRC-reference-guide.pdf) | 82 pages with every chapter section, 13 illustrations, all cases and all source records. |
 
-## Which samples enter each analysis?
+## Samples included in each analysis
 
 A cohort is a group selected for a particular study or analysis. The files below describe six collections. A case, a person, a biospecimen and a reported molecular change can give different counts even in the same collection.
 
@@ -53,16 +53,16 @@ Run the [build and test commands](README.md#reproduce-the-local-build) from this
 | Check | Result on the reviewed files |
 | --- | --- |
 | [Cohort tests](tests/test_cohorts.py) and [build tests](tests/test_build.py) | All 19 tests passed with Python 3.12.16, ReportLab 4.4.10 and base R 4.5.3. The build check found no stale outputs. |
-| Clean build | Copied the data, reader sources, examples and build scripts to a new directory. The reader, reference index and 37 downloads matched the original 39 files byte for byte. All 34 CSV tables matched their input fields after parsing. |
+| Clean build | Copied the data, reader sources, examples and build scripts to a new directory. The reader, reference index and 36 downloads matched the original 38 files byte for byte. All 33 CSV tables matched their input fields after parsing. |
 | [Python](examples/crc_lab.py) and [R](examples/crc_lab.R) | Extracted the exercise archive into a new directory. The six exercises returned identical tab-separated results in both languages, with 71 data rows. |
-| [Offline browser test](tests/smoke.cjs) | Node 24.24.0, Playwright 1.62.1 and Chrome 159.0.8154.113 opened a copy of the HTML by itself at widths of 320 and 1,280 pixels. Both runs exercised navigation, keyboard controls and all ten labs. All 37 embedded files matched the originals. Saving the PDF, both archives and `trials.csv` through Chrome reproduced their bytes. |
+| [Offline browser test](tests/smoke.cjs) | Node 24.24.0, Playwright 1.62.1 and Chrome 159.0.8154.113 opened a copy of the HTML by itself at widths of 320 and 1,280 pixels. Both runs exercised navigation, keyboard controls and all ten labs. All 36 embedded files matched the originals. Saving the PDF, both archives and `trials.csv` through Chrome reproduced their bytes. |
 
-Additional checks during review covered the following areas. These checks describe the reviewed version and extend beyond the automated test suite.
+The following additional checks covered the earlier edition. The browser and clean build results above cover the current reader.
 
 1. In Chrome at 320 pixels, checked 335 screening, imaging, assay, pathway, response, blood and clinical report choices, 1,834 cohort and tissue selections and 2,072 residue positions. These 4,241 checks count interface states. The underlying study populations are described above.
 2. Followed 1,264 distinct internal destinations and all 32 reader links from the README. Across 1,469 page visits, checked for duplicate element IDs, broken label references and unnamed controls. Opened each of the 360 source dialogs and checked the displayed number and source URL. The source index linked back to 1,774 uses of the records.
-3. In macOS WebKit at 320, 390, 768 and 1,280 pixels, checked 768 page visits at each width, all 39 case stages, 72 chapter questions, 12 specimen questions, 360 sources and all 37 download checksums. No unexpected network requests, runtime errors or clipping were detected in those checks.
-4. Inspected all 82 rendered PDF pages. Checked page outlines, 1,148 internal links, 719 numbered citations and 360 external source destinations. The text and link checks found no misplaced citation, colliding text or printed text outside the page. Page 29 distinguishes experimental resolution from distances calculated between atomic positions.
+3. In macOS WebKit at 320, 390, 768 and 1,280 pixels, checked 768 page visits at each width, all 39 case stages, 12 specimens, 360 sources and all 37 download checksums. No unexpected network requests, runtime errors or clipping were detected in those checks.
+4. The current 82-page guide passed text-bound and link checks. The PDF has 1,146 internal links and 360 external source destinations. Page 29 distinguishes experimental resolution from distances calculated between atomic positions.
 
 ## Standalone Rust and Python + Rust
 

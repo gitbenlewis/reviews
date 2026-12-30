@@ -15,7 +15,7 @@ const specs={
   7:[toggle('duplicate','Use condition again as batch',true),slider('t','Coefficient shift t',-3,6,.5,0)],
   8:[select('delta','Column separation δ',[[.1,'0.1'],[.001,'0.001'],[1e-7,'0.0000001'],[0,'0 · exact duplicate']],.001),slider('shift','Change response P4 by',-3,3,.05,0)],
   9:[slider('a','Variance of feature 1',.5,4,.5,2),slider('b','Variance of feature 2',.5,4,.5,2),slider('c','Covariance',-4,4,.25,1)],
-  10:[select('flip','What changes in plot B?',[['pair','Reverse PC1 and its loading'],['none','Keep both signs'],['score','Reverse PC1 score only']]),modes(),angleControl(),rowChoice()],
+  10:[select('flip','Sign convention in plot B',[['pair','Reverse PC1 and its loading'],['none','Keep both signs'],['score','Reverse PC1 score only']]),modes(),angleControl(),rowChoice()],
   11:[select('rank','Retained rank',[[0,'0 · mean only'],[1,'1 · one direction'],[2,'2 · both directions']],1),modes(),angleControl(),
     select('method','Rank-one method',[['exact','Truncated SVD'],['hand','Probe (1, 0, 1)'],['random','Seed 17 probe']])],
   12:[slider('scale','First component scale',.5,4,.5,2),toggle('permute','Swap the two components'),toggle('paired','Apply the inverse change to H',true)],
@@ -46,15 +46,15 @@ function labPage(id){
   state=specDefaults(id);
   const l=D.labs[id-1];
   const extra=id===5?`<div class="row"><button class="secondary" data-preset="reflect">Reflect</button><button class="secondary" data-preset="collapse">Collapse</button></div>`:'';
-  return `${crumb('All investigations','labs')}${lead('Investigation L'+num(id)+' · Part '+Math.ceil(id/2),l.title,l.task)}
-    <div class="lab-layout"><div class="lab-controls">${note('Predict first',l.predict)}
+  return `${crumb('All analyses','labs')}${lead(D.lessons[Math.floor((id-1)/2)].title,l.title,l.task)}
+    <div class="lab-layout"><div class="lab-controls">
     <fieldset><legend>Change the inputs</legend>${specs[id].map(control).join('')}${extra}</fieldset>
-    <button class="secondary" data-reset-lab>Reset lab</button>
+    <button class="secondary" data-reset-lab>Reset inputs</button>
     ${id===5?'<p class="caption">Drag either handle on the diagram or focus a slider and use the arrow keys.</p>':''}</div>
-    <section class="live"><h2>What changed?</h2><p role="status" aria-atomic="true" id="lab-status"></p><div id="lab-result"></div></section></div>
-    <div class="row">${jump('lesson',l.lesson,'Read lesson '+num(l.lesson)+' · '+lessons[l.lesson-1].title)}${jump('exercise',Math.ceil(id/2),'Try the paired code')}</div>
+    <section class="live"><h2>Calculated results</h2><p role="status" aria-atomic="true" id="lab-status"></p><div id="lab-result"></div></section></div>
+    <div class="row">${jump('lesson',l.lesson,lessons[l.lesson-1].title)}${jump('exercise',Math.ceil(id/2),'Python and R example')}</div>
     <div class="refs">${cites(lessons[l.lesson-1].refs)}</div>
-    <nav class="pager" aria-label="Investigations">${id>1?jump('lab',id-1,'← L'+num(id-1)):go('labs','← All labs')}${id<20?jump('lab',id+1,'Next · '+D.labs[id].title+' →'):go('cases','Cases →')}</nav>`;
+    <nav class="pager" aria-label="Related analyses">${id>1?jump('lab',id-1,'← '+D.labs[id-2].title):go('labs','← All analyses')}${id<D.labs.length?jump('lab',id+1,D.labs[id].title+' →'):go('cases','Cases →')}</nav>`;
 }
 function updateLab(){
   for(const c of specs[activeLab]){

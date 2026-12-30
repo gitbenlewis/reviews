@@ -59,7 +59,7 @@ class Guide:
         for key, name, fn in [
             ('flow', 'The RNA sequencing denominator', self.flow),
             ('landscape', 'Two definitions of a mutation', self.landscape),
-            ('structure', 'What can a structure tell us?', self.structure),
+            ('structure', 'Evidence from an EGFR structure', self.structure),
             ('post', 'A postoperative landmark', self.post),
             ('curve', 'Risk sets and censoring', self.curve)]:
             self.add(key, name, fn)
@@ -156,7 +156,7 @@ class Guide:
         self.lungs()
         self.rect(0, 666, W, 162, DARK)
         self.label(X, 703, '32 CHAPTERS     /     10 EXERCISES     /     SOURCE DIRECTORY', BOLD, 10, GOLD)
-        self.label(X, 745, 'Start with a question. Check who was measured.', SERIF, 21, WHITE)
+        self.label(X, 745, 'Tissue, assays and clinical evidence', SERIF, 21, WHITE)
         self.label(X, 791, '28 December 2026    ·    Educational use only', BODY, 11, WHITE)
         self.jump('contents', 0, 666, W, 162)
 
@@ -212,17 +212,16 @@ class Guide:
         c.restoreState()
 
     def contents(self):
-        self.start('Read by question', 'Navigation')
-        self.text(157, 'Choose a route below. Blue-green page links and bracketed reference numbers work inside this guide. Original papers and registry records require an internet connection.', size=12, leading=17)
+        self.start('Contents', 'Navigation')
         entries = [
             ('index0','Chapters 01–16','From lung structure to molecular drivers'),
             ('index1','Chapters 17–32','From tumor ecology to trial interpretation'),
             ('flow','Worked figures','Sample loss, tumor series, kinase contacts, relapse and censoring'),
             ('measures','Study reports','Definitions, populations, comparators, outcomes and uncertainty'),
-            ('burden0','Treatment burden','Who contributed to surgery, safety and questionnaire results?'),
-            ('actions0','Dated US actions','What did the regulator consider on that date?'),
-            ('targets0','Molecular targets','Which assay and alteration does a claim require?'),
-            ('exercises0','Compare implementations','Reproduce the calculations in the separate exercise download'),
+            ('burden0','Treatment burden','Surgery, safety and patient-reported outcome populations'),
+            ('actions0','Dated US actions','The evidence for each regulatory action'),
+            ('targets0','Molecular targets','Assays and molecular selection'),
+            ('exercises0','Compare implementations','Calculations in the downloadable examples'),
             ('sources0','Evidence directory','Find a study and follow the link to its source')]
         for i, (key, title, desc) in enumerate(entries):
             y = 216+i*49
@@ -236,7 +235,7 @@ class Guide:
         self.text(719, 'Selected reports reviewed on 28 December 2026. Cases and individual profiles are fictional. This guide does not provide clinical recommendations or a complete current list of treatments. Compare findings only within their stated populations.', BODY, 10.5, 14, INK, X+14, L-28)
 
     def chapter_index(self, group):
-        self.start('Chapters '+group[0]['id']+' to '+group[-1]['id'], 'Course directory')
+        self.start('Chapters '+group[0]['id']+' to '+group[-1]['id'], 'Contents')
         for i, ch in enumerate(group):
             y=144+i*37.5
             self.line(X,y,W-X,y)
@@ -251,29 +250,18 @@ class Guide:
         y = self.start(ch['title'], f"Chapter {n:02d}   /   {group}")
         y = self.text(y, ch['lead'], SERIF, 15, 19, GREEN)+7
         for k in ('body','detail'):
-            y = self.text(y, ch[k], size=11.3, leading=15.4)+8
-        self.rect(X,y-4,L,1,LINE)
-        y += 16
-        for label,k in [('Consider','prompt'), ('Interpret','interpretation'), ('Limit','limit')]:
-            self.label(X,y,label,BOLD,10.5,RUST if k=='limit' else GREEN)
-            y = self.text(y, ch[k], BODY, 10.8, 14.5, INK, X+69,L-69)+7
+            y = self.text(y, ch[k], size=12.2, leading=17.4)+12
+        self.rect(X,y+5,L,1,LINE)
+        y += 38
+        for label,k in [('Finding','prompt'), ('Meaning','interpretation'), ('Limit','limit')]:
+            self.label(X,y,label,BOLD,11,RUST if k=='limit' else GREEN)
+            y = self.text(y, ch[k], BODY, 11.5, 16.5, INK, X+69,L-69)+16
         self.cites(ch['sources'],y)
-        y += 23
-        self.check(y,565)
-        y = max(y,508)
-        self.rect(X,y,L,764-y,LIGHT,10)
-        self.label(X+15,y+24,'CHECK YOUR REASONING',BOLD,9.5,GREEN)
-        y += 48
-        for q in [r for r in self.d['questions'] if r['chapter']==ch['id']]:
-            y=self.text(y,q['prompt'],BOLD,10.5,13.3,INK,X+15,L-30)
-            y=self.text(y+2,q['right']+'. '+q['why'],BODY,10.2,13.1,INK,X+15,L-30)
-            self.cites(q['sources'],y+1,X+15)
-            y+=23
-        self.check(y-20,758)
+        self.check(y+18,758)
 
     def flow(self):
         self.start('The RNA sequencing denominator','Figure 01   /   Reported counts')
-        y=self.text(154,'Which samples could yield an additional finding after a DNA panel detected no driver?',SERIF,15,19,GREEN)
+        y=self.text(154,'The DNA driver-negative series narrows at each stage of RNA sequencing.',SERIF,15,19,GREEN)
         n={r['id']:r['count'] for r in self.d['flow']}
         for i,row in enumerate(self.d['flow']):
             y=213+62*i
@@ -312,7 +300,7 @@ class Guide:
         self.cites('luad lusc',754)
 
     def structure(self):
-        self.start('What can a structure tell us?','Figure 03   /   EGFR kinase domain')
+        self.start('Evidence from an EGFR structure','Figure 03   /   EGFR kinase domain')
         self.text(157,'The same inhibitor appears in three experimental structures. Compare the nearest modeled heavy atoms at two positions in chain A.',size=12,leading=17)
         self.rect(X,200,L,268,DARK,10)
         coords=self.coords['2ITZ']
@@ -346,7 +334,7 @@ class Guide:
             for j,t in enumerate(row):
                 self.label(X+102*j,536+i*30,t,BODY,11)
         self.text(643,'Each distance is the minimum over modeled non-hydrogen atom pairs between the residue and gefitinib. Gaps mark missing coordinates. The crystal structures represent engineered kinase domains. Geometric proximity alone cannot establish binding strength or clinical benefit.',BODY,11.5,16)
-        self.text(727,'Coordinates from the worldwide Protein Data Bank, CC0 1.0. Original illustration.',BODY,10,14,GRAY)
+        self.text(727,'Coordinates from the worldwide Protein Data Bank, CC0 1.0.',BODY,10,14,GRAY)
         self.cites('tk 2ITY 2ITZ 2ITO cc',754)
 
     def post(self):
@@ -415,7 +403,7 @@ class Guide:
         self.jump('trials0',X,740,L,22)
 
     def trials(self, group):
-        self.start('Study reports','Clinical evidence   /   Read group A first   /   Select an NCT number for the registry')
+        self.start('Study reports','Clinical evidence')
         self.label(W-X,114,'Definitions',BOLD,10,GREEN,'right')
         self.jump('measures',W-X-70,98,70,24)
         for i,t in enumerate(group):
@@ -496,7 +484,7 @@ class Guide:
             self.label(X+12,y+22,r['id']+'   /   '+r['title'],BOLD,12,GREEN)
             self.label(X,y+55,r['input'],BOLD,10,RUST)
             y+=78
-            for label,key in [('Try','task'),('Check','answer'),('Limit','caveat')]:
+            for label,key in [('Example','task'),('Result','answer'),('Limit','caveat')]:
                 self.label(X,y,label,BOLD,10,GRAY)
                 y=self.text(y,r[key],BODY,11,15,INK,X+53,L-53)+8
             self.cites(r['sources'],y)
@@ -504,7 +492,7 @@ class Guide:
         self.label(X,759,'Extract the ZIP. See README.md for solve.py, solve.R, Rust and python_rust.py.',BODY,10,GRAY)
 
     def directory(self, group):
-        self.start('Evidence directory','References   /   Select a title to open the original')
+        self.start('Evidence directory','References')
         for i,s in enumerate(group):
             y=137+i*104
             n=self.sources[s['id']]

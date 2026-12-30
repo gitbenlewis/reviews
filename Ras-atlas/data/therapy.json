@@ -1498,9 +1498,8 @@
   "chapters": [
     {
       "number": 12,
-      "title": "Why RAS seemed undruggable",
-      "question": "If RAS already has a deep pocket for a small molecule, why did the first successful drugs bind beside it?",
-      "takeaway": "Two opportunities changed the problem. Ligands could reveal surface pockets missing from an unbound structure, and a mutant side chain could help retain them there.",
+      "title": "Binding pockets and mutant selectivity",
+      "takeaway": "Ligands revealed surface pockets that were hard to see in unbound RAS. A mutant side chain offered a way to retain a compound in a pocket selectively.",
       "sections": [
         {
           "title": "A deep site with a formidable occupant",
@@ -1537,7 +1536,7 @@
           ]
         },
         {
-          "title": "Separate recognition from reaction",
+          "title": "Molecular recognition and chemical reaction",
           "text": "An inhibitor must encounter the protein in a suitable conformation, bind and position its reactive group before it forms an irreversible adduct. In a fluorescent KRAS reporter at low temperature, ARS-853 produced a fast signal attributed to binding and a slower, pH-dependent change attributed to chemical attachment. Independent experiments estimated a Cys12 thiol pKa near 7.6. Reaction rate therefore depends on chemical context as well as the structure of the pocket. A static bond in 6OIM shows only the endpoint.",
           "refs": [
             "p35753348",
@@ -1551,44 +1550,15 @@
             "p26841430"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A ligand competes with millimolar guanine nucleotides in a purified assay. Which issue remains open?",
-          "choices": [
-            "Whether guanine nucleotides can bind RAS at all",
-            "Whether the compound can reach and engage RAS in a tumor at tolerable exposure",
-            "Whether direct competition occurred in the assay"
-          ],
-          "correct": 1,
-          "explanation": "The competition experiment addressed a biochemical constraint. It had no tissue distribution or tolerability endpoint.",
-          "refs": [
-            "p24889603"
-          ]
-        },
-        {
-          "question": "A second mutation speeds GDP release while leaving a GDP-selective inhibitor’s binding surface intact. What is the most direct prediction?",
-          "choices": [
-            "Capture will increase because activation is faster.",
-            "The inhibitor will switch to binding GTP-loaded RAS.",
-            "Shorter GDP visits can reduce capture by the inhibitor."
-          ],
-          "correct": 2,
-          "explanation": "The protein has less time to encounter the drug in the compatible state. Exchange-promoting perturbations reduced trapping experimentally.",
-          "refs": [
-            "p26841430"
-          ]
-        }
       ]
     },
     {
       "number": 13,
       "title": "KRAS G12C inhibition across the nucleotide cycle",
-      "question": "What distinguishes three inhibitors that all form a bond to the same cysteine?",
-      "takeaway": "Compare the nucleotide present during capture, the time course of modification and the signaling that survives. The same covalent bond can arise from different routes.",
+      "takeaway": "Different routes to the same covalent bond can leave different amounts of residual signaling. The nucleotide state at capture and the time course of modification distinguish these routes.",
       "sections": [
         {
-          "title": "Start with two GDP complexes",
+          "title": "Two GDP-bound complexes",
           "text": "Select 6OIM and 6UT0 in the structure viewer. Sotorasib and adagrasib each occupy the switch II pocket of GDP-loaded KRAS G12C. Trace the link to the sulfur of residue 12. The scaffolds follow different paths across the protein surface. In developing sotorasib, the chemists even had to address restricted rotation about a bond joining two aromatic rings. A common point of attachment leaves room for different pocket contacts and different drug properties.",
           "refs": [
             "pdb6OIM",
@@ -1598,7 +1568,7 @@
           ]
         },
         {
-          "title": "Compare like with like",
+          "title": "Kinetics of irreversible inhibition",
           "text": "For an irreversible inhibitor, kinact/KI combines the chemical inactivation rate with the concentration scale for binding. In one mass spectrometry study the inactivation efficiencies for GDP-loaded KRAS G12C were 11,000 M⁻¹s⁻¹ for sotorasib and 180,000 M⁻¹s⁻¹ for adagrasib. Neither showed detectable GTP-state activity in that assay. A value measured in a living cell also reflects access to the target and the fraction in each state. A patient outcome adds tumor biology, drug distribution and tolerability. The purified assay cannot rank treatments.",
           "refs": [
             "p39642212",
@@ -1616,7 +1586,7 @@
           ]
         },
         {
-          "title": "Read the escape route before choosing the assay",
+          "title": "New synthesis of KRAS G12C during treatment",
           "text": "In a single-cell analysis, some treated cells paused while others made new KRAS G12C that remained active under upstream input. In a separate study, isoform-specific measurements traced rebound to wild-type RAS. The same rise in phosphorylated ERK could therefore reflect fresh mutant protein or signaling through a different gene. A bulk ERK measurement cannot distinguish those explanations. Pair it with mutant occupancy and an isoform-resolved RAS-GTP measurement.",
           "refs": [
             "p31915379",
@@ -1636,7 +1606,7 @@
           ]
         },
         {
-          "title": "Keep the clinical comparisons intact",
+          "title": "Clinical comparisons across studies",
           "text": "The two randomized lung cancer trials each compared a G12C inhibitor with docetaxel. Neither randomized patients between sotorasib and adagrasib. Divarasib, olomorasib and sosimerasib each have distinct early clinical datasets. The December 2026 sosimerasib report concerned previously treated non-small cell lung cancer, with independent imaging review and an August data cutoff. A separate phase 3 registry tests an earlier-line combination. A report date, a cutoff and a registry update are three different dates.",
           "refs": [
             "p36764316",
@@ -1647,44 +1617,11 @@
             "nct07833202"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What additional evidence would distinguish wild-type RAS feedback from newly synthesized active KRAS G12C?",
-          "choices": [
-            "Isoform-resolved RAS-GTP plus a mutant-specific occupancy time course",
-            "A second bulk measurement of phosphorylated ERK at the same time",
-            "A single plasma concentration of inhibitor"
-          ],
-          "correct": 0,
-          "explanation": "Both routes can restore downstream signaling. Mutation- and isoform-resolved measurements distinguish the sources of input.",
-          "refs": [
-            "p31776128",
-            "p31915379"
-          ]
-        },
-        {
-          "question": "What can the pair 8V3A and 8V39 establish?",
-          "choices": [
-            "Equal inactivation rates in both states",
-            "Accommodation of the covalent inhibitor with GDP and with a GTP analogue",
-            "Absence of adaptive signaling in treated tumors"
-          ],
-          "correct": 1,
-          "explanation": "The structures show two compatible complexes. Matched biochemical assays found different efficiencies, and the later model study still detected MAPK feedback.",
-          "refs": [
-            "pdb8V3A",
-            "pdb8V39",
-            "p39642212",
-            "p43131093"
-          ]
-        }
       ]
     },
     {
       "number": 14,
       "title": "Different chemistry at G12D and G12V",
-      "question": "How can two substitutions at the same position demand different strategies for drug binding?",
       "takeaway": "Aspartate offers a charged contact and, in a suitably organized complex, a covalent attachment site. Valine changes the shape of the protein surface. Neither residue supplies the cysteine thiol.",
       "sections": [
         {
@@ -1697,7 +1634,7 @@
           ]
         },
         {
-          "title": "Read a close contact correctly",
+          "title": "The Asp12 contact in 7RPZ",
           "text": "In 7RPZ, an Asp12 oxygen lies about 2.7 Å from a nitrogen in MRTX1133. That geometry is compatible with a favorable polar interaction. The chemistry paper describes a noncovalent inhibitor. The crystal does not resolve protonation or establish the energetic contribution of that contact. Watch the numbering in this entry. The deposited chain labels the first threonine as residue 1, which corresponds to Thr2 in the reference protein. Use mapped positions to compare variants.",
           "refs": [
             "pdb7RPZ",
@@ -1705,7 +1642,7 @@
           ]
         },
         {
-          "title": "Ask which endpoint each number measures",
+          "title": "Differences between assay endpoints",
           "text": "MRTX1133 bound tightly to GDP-loaded G12D and could also inhibit activated protein in separate experiments. Median cellular inhibitory concentrations for ERK phosphorylation and viability were around 5 nM in the reported mutant panel. Tumor regression in immunocompetent pancreatic models came with changes in immune cells. The clinical registry later recorded termination because of formulation challenges. These results describe recognition, cell state, animal response and delivery, four independent questions.",
           "refs": [
             "p36216931",
@@ -1714,7 +1651,7 @@
           ]
         },
         {
-          "title": "Change the interface to change the reaction",
+          "title": "Interface geometry and reactivity",
           "text": "Zoldonrasib illustrates another solution to G12D. Cyclophilin A and active RAS assemble around the ligand. The geometry of the new interface accelerates a reaction with the relatively unreactive Asp12 side chain. In 9CTB a deposited covalent link joins Asp12 OD2 to ligand atom C58. The accompanying reaction studies are critical. A short contact in a structure alone could not show why that aspartate reacted preferentially amid many other protein carboxylates.",
           "refs": [
             "p40705880",
@@ -1743,49 +1680,15 @@
             "p40541192"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A basic ligand nitrogen lies 2.7 Å from a carboxylate oxygen in a crystal. What follows from this observation alone?",
-          "choices": [
-            "A polar contact is plausible.",
-            "A permanent covalent bond must have formed.",
-            "The drug must be more potent than another inhibitor with a longer contact."
-          ],
-          "correct": 0,
-          "explanation": "The distance is a geometric observation. The published chemistry of MRTX1133 supports reversible recognition, while a different structure and reaction studies document the zoldonrasib adduct.",
-          "refs": [
-            "pdb7RPZ",
-            "p34889605",
-            "pdb9CTB",
-            "p40705880"
-          ]
-        },
-        {
-          "question": "Which entry would directly establish the pose of RMC-5127 on KRAS G12V?",
-          "choices": [
-            "9BG6 because its RAS chain has G12V",
-            "9CTB because it contains cyclophilin",
-            "Neither entry. An experimental structure containing RMC-5127 would be needed."
-          ],
-          "correct": 2,
-          "explanation": "The ligands are daraxonrasib and zoldonrasib. Sharing a mutation or a recruited protein does not establish an identical binding pose.",
-          "refs": [
-            "pdb9BG6",
-            "pdb9CTB",
-            "t-5127"
-          ]
-        }
       ]
     },
     {
       "number": 15,
-      "title": "What does broad RAS inhibition cover?",
-      "question": "How can an inhibitor spare HRAS and NRAS while reaching many KRAS alleles, or bind all three genes while favoring one nucleotide state?",
-      "takeaway": "Describe coverage along three axes. Name the paralogues, the variants and the nucleotide states actually tested. Then ask how exposure and pathway dependence separate tumors from normal tissue.",
+      "title": "Coverage of broad RAS inhibitors",
+      "takeaway": "The breadth of inhibition depends on which RAS proteins, variants and nucleotide states a compound engages. Exposure and pathway dependence influence the effects on tumors and normal tissue.",
       "sections": [
         {
-          "title": "Keep the gene and the state separate",
+          "title": "Gene coverage and nucleotide state",
           "text": "A drug described as pan-KRAS might engage wild-type KRAS and several disease alleles while sparing related proteins. A multi-selective RAS(ON) inhibitor can reach KRAS, NRAS and HRAS, yet still prefer the active state. An allele-selective RAS(ON) inhibitor such as elironrasib adds a further requirement for G12C. These statements can coexist because each describes a different dimension of specificity.",
           "refs": [
             "p37258666",
@@ -1802,7 +1705,7 @@
           ]
         },
         {
-          "title": "Separate a research molecule from its successor",
+          "title": "BI-2865 and its analogue BI-2493",
           "text": "BI-2493 is a more rigid analogue of BI-2865. Its permeability and metabolic stability supported studies in tumors with KRAS mutations and in tumors with amplification of wild-type KRAS. Amplification creates a copy-number question distinct from an amino-acid substitution. A mutant-only lookup would miss that model. A positive xenograft result also leaves open which amplification threshold, if any, could select a clinical population.",
           "refs": [
             "p40709733"
@@ -1828,7 +1731,7 @@
           ]
         },
         {
-          "title": "Carry the right population into the clinic",
+          "title": "The population in RASolute 302",
           "text": "RASolute 302 randomized 500 previously treated patients with metastatic pancreatic adenocarcinoma to daraxonrasib or chemotherapy. The RAS G12 population supplied the dual primary endpoints, overall and progression-free survival. Analyses in all randomized patients were key secondary endpoints. Both populations showed longer survival with daraxonrasib. The US approval on 26 August 2026 covers adults after at least one systemic treatment or those ineligible for multiagent systemic treatment. It specifies no required RAS allele. The broader label cannot supply a subgroup effect estimate where the trial had little information.",
           "refs": [
             "p42223072",
@@ -1837,45 +1740,15 @@
             "c-fda-daraxonrasib-label"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "An inhibitor suppresses KRAS4A and KRAS4B at nanomolar concentrations but requires micromolar concentrations for HRAS and NRAS in the same activation assay. Which distinction matters?",
-          "choices": [
-            "It distinguishes only mutant from wild-type RAS.",
-            "It shows a preference for the KRAS paralogue in this assay.",
-            "It proves equally effective treatment of all KRAS tumors."
-          ],
-          "correct": 1,
-          "explanation": "Both KRAS forms responded at substantially lower concentrations. Patient selection would require separate evidence for allele, exposure and dependency.",
-          "refs": [
-            "p37258666"
-          ]
-        },
-        {
-          "question": "Which population supplied both primary survival endpoints of RASolute 302?",
-          "choices": [
-            "Patients in the RAS G12 subgroup",
-            "Only patients with KRAS G12V",
-            "All patients included by the later US label, including previously untreated people"
-          ],
-          "correct": 0,
-          "explanation": "The trial prespecified the RAS G12 population for the dual primary endpoints. The all-randomized analyses and the US indication answer separate questions.",
-          "refs": [
-            "p42223072",
-            "c-fda-daraxonrasib"
-          ]
-        }
       ]
     },
     {
       "number": 16,
       "title": "Indirect inhibition and synthetic lethality",
-      "question": "If a tumor depends on RAS, which neighboring activity can be interrupted, and what would make that dependency selective?",
-      "takeaway": "An indirect strategy needs evidence that its target controls a relevant signal. A synthetic lethal claim also needs evidence that losing two functions together is more harmful than losing either alone.",
+      "takeaway": "An indirect inhibitor acts through a regulator or partner of RAS. A claim of synthetic lethality requires evidence that losing two functions together causes more harm than losing either alone.",
       "sections": [
         {
-          "title": "Reduce entry into the active state",
+          "title": "Reduced entry into the active state",
           "text": "SOS1 promotes nucleotide exchange. BI-3406 interferes with its contact with KRAS. In cells expressing resistant SOS1 variants, the compound lost much of its effect on ERK phosphorylation and proliferation. This is a useful way to link drug action to the intended protein. An upstream perturbation still depends on the tumor’s access to other exchange routes. In early trials of the related clinical compound BI 1701963, tumor biomarker changes were modest and investigators reported serious toxicity, including fatal interstitial lung disease.",
           "refs": [
             "p32816843",
@@ -1884,7 +1757,7 @@
           ]
         },
         {
-          "title": "Test the source of rebound",
+          "title": "Sources of signaling rebound",
           "text": "After a G12C inhibitor lowers ERK activity, growth-factor receptors can restore signaling through wild-type RAS. SHP2 transmits several of these inputs. SHP099 stabilized an autoinhibited SHP2 conformation, while combination experiments with TNO155 limited the return of wild-type RAS activity. A useful test asks which RAS proteins regain GTP, whether the rebound requires receptor activity and whether inhibiting SHP2 changes it at tolerated exposures. A single early fall in ERK answers only the first part of a time course.",
           "refs": [
             "p31776128",
@@ -1893,7 +1766,7 @@
           ]
         },
         {
-          "title": "Follow the lipid instead of the nucleotide",
+          "title": "Lipid modification as a target",
           "text": "Farnesyltransferase attaches a lipid to the C-terminal motif of several proteins. In isolated enzyme experiments tipifarnib blocked farnesylation of a KRAS peptide, yet investigators could not detect inhibition of full-length KRAS4B processing in their cells. A second enzyme can add a geranylgeranyl group to KRAS and NRAS under FTase inhibition. HRAS dependence encouraged a separate head and neck cancer strategy. Another combination rationale involves the FTase substrate RHEB and persistent mTORC1 signaling during direct RAS inhibition.",
           "refs": [
             "p11196150",
@@ -1914,7 +1787,7 @@
           ]
         },
         {
-          "title": "Define the interaction before naming a vulnerability",
+          "title": "Genetic interactions and selective vulnerabilities",
           "text": "Imagine matched cells with or without a KRAS mutation, each tested with and without loss of a candidate gene. Compare the effect of candidate-gene loss within each background. If the mutant cells grow slowly before perturbation, a smaller final count alone proves little. One RNA-interference screen linked dependence on oncogenic KRAS to TBK1 and NF-κB survival signals. The next questions are whether an independent perturbation reproduces the interaction, whether restoring the target rescues it and whether normal tissues tolerate the same suppression.",
           "refs": [
             "p19847166",
@@ -1932,53 +1805,22 @@
             "p31182717"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A peptide-based FTase assay shows potent activity, while full-length KRAS keeps its membrane-associated processing in cells. Which test best addresses the discrepancy?",
-          "choices": [
-            "Compare peptide activity against a different batch of the same peptide only.",
-            "Measure the lipid attached to KRAS under FTase inhibition and test dependence on geranylgeranyltransferase.",
-            "Infer that intact KRAS must be less abundant."
-          ],
-          "correct": 1,
-          "explanation": "KRAS can receive a different prenyl group. The source of the attached lipid addresses this bypass directly.",
-          "refs": [
-            "p9162087",
-            "p11196150"
-          ]
-        },
-        {
-          "question": "A screen finds that SHOC2 loss impairs growth in the presence of a MEK inhibitor. What is needed to establish a drug-dependent interaction?",
-          "choices": [
-            "Only the growth of untreated SHOC2-deficient cells",
-            "The proportion of tumors with KRAS mutations",
-            "Matched growth with and without SHOC2 loss in both drug and control conditions"
-          ],
-          "correct": 2,
-          "explanation": "The comparison needs both individual effects and the combined effect. Orthogonal loss-of-function results and the RAF dimer mechanism strengthen the interpretation.",
-          "refs": [
-            "p31577942",
-            "p31182717"
-          ]
-        }
       ]
     },
     {
       "number": 17,
-      "title": "Removing RAS and recognizing mutant peptides",
-      "question": "How does the evidence change when a therapy removes RAS protein or directs an immune response toward its fragments?",
-      "takeaway": "Choose a readout appropriate to the intervention. Protein loss, transcript knockdown, vaccine-induced immunity and T-cell recognition each describe a different event.",
+      "title": "RAS degradation, RNA targeting and immunotherapy",
+      "takeaway": "Protein degradation reduces the pool of RAS, whereas transcript knockdown limits new production. Immune approaches depend on recognition of mutant peptides.",
       "sections": [
         {
-          "title": "Recruit a disposal system",
+          "title": "Recruitment of a ubiquitin ligase",
           "text": "Setidegrasib, also called ASP3082, links a KRAS G12D-binding group to a ligand for the von Hippel–Lindau (VHL) ubiquitin ligase complex. The discovery study resolved a ternary complex containing GDP-loaded KRAS and measured binding with both partners. The binary KRAS dissociation constant was 56 nM. In a separate assay configuration with the ligase complex present, the ternary value was 0.95 nM. A favorable complex makes degradation possible. Proteomic measurements of loss of the target provide the separate evidence that degradation occurred.",
           "refs": [
             "p40849515"
           ]
         },
         {
-          "title": "Read a phase 1 degrader study",
+          "title": "Setidegrasib in phase 1",
           "text": "The 2026 setidegrasib report included 203 participants. The investigators studied safety and dose selection first. The group treated at the selected level contained 76 people. Disease-specific efficacy analyses included 45 with non-small cell lung cancer and 21 with metastatic pancreatic ductal adenocarcinoma treated in the second or third line. A response percentage for one of these groups should retain that denominator. Intravenous delivery also makes systemic exposure, tumor entry, protein degradation and eventual replacement distinct events.",
           "refs": [
             "p41879829",
@@ -1986,7 +1828,7 @@
           ]
         },
         {
-          "title": "Reduce production at the RNA level",
+          "title": "Suppression at the RNA level",
           "text": "AZD4785 reduced KRAS messenger RNA and then protein in experimental systems. Broad reduction of KRAS expression can coexist with growth effects concentrated in KRAS-dependent cells. EFTX-G12V explored a different choice, using the altered sequence to distinguish a mutant transcript and directing delivery through EGFR. In a tumor with heterogeneous receptor expression, a surviving cell may have escaped delivery or tolerated the loss of KRAS. Measuring transcript and protein alongside growth distinguishes those alternatives.",
           "refs": [
             "p28615361",
@@ -2017,41 +1859,12 @@
             "p39846249"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which measurement most directly tests whether a degrader actually removes KRAS?",
-          "choices": [
-            "The amount of KRAS protein after treatment compared with matched controls",
-            "A low dissociation constant for the ternary complex alone",
-            "A decrease in phosphorylated ERK alone"
-          ],
-          "correct": 0,
-          "explanation": "Proteomic or target-specific protein measurements assess loss of the intended substrate. Binding and downstream effects can occur without degradation.",
-          "refs": [
-            "p40849515"
-          ]
-        },
-        {
-          "question": "Why can a G12D-positive tumor escape a receptor restricted to HLA-C*08:02?",
-          "choices": [
-            "G12D peptides must always be secreted.",
-            "A tumor clone may lose the allele needed to display the peptide.",
-            "An unchanged RAS sequence proves continued antigen display."
-          ],
-          "correct": 1,
-          "explanation": "The escaping colorectal metastasis had lost the haplotype encoding HLA-C*08:02. Mutation status alone cannot guarantee presentation.",
-          "refs": [
-            "p27959684"
-          ]
-        }
       ]
     },
     {
       "number": 19,
-      "title": "Which combination did the experiment test?",
-      "question": "When a two-drug regimen outperforms a comparator, what can we conclude about each component?",
-      "takeaway": "Write the exact contrast first. A randomized comparison against standard care can establish a regimen effect. A matched single-agent arm is needed to isolate the incremental contribution of a partner.",
+      "title": "Attributing benefit in combination studies",
+      "takeaway": "Randomization against standard care can establish a regimen effect. Randomizing patients to the same backbone with or without a partner can estimate the added effect of that partner.",
       "sections": [
         {
           "title": "A mechanistic starting point in colorectal cancer",
@@ -2083,7 +1896,7 @@
           ]
         },
         {
-          "title": "Which branch escapes?",
+          "title": "Escape through alternative branches",
           "text": "In G12C lung cancer models, BBO-8520 and sotorasib both permitted MAPK feedback. The more durable suppression of PI3K–AKT with BBO-8520 prompted a separate test of the RAS–PI3Kα interaction. Disrupting that interaction improved the activity of both compounds. A different program found persistent mTORC1 activity after RAS blockade and implicated RHEB in the response to a farnesyltransferase inhibitor. These experiments make different predictions about which downstream signal should change with the second drug.",
           "refs": [
             "p43131093",
@@ -2098,7 +1911,7 @@
           ]
         },
         {
-          "title": "Separate expansion from confirmation",
+          "title": "Expansion and confirmatory studies",
           "text": "RAMP 201 initially randomized patients with recurrent low-grade serous ovarian cancer to avutometinib alone or a modified avutometinib regimen with defactinib. The selected combination was expanded. The FDA efficacy analysis used 57 KRAS-mutated patients, of whom 25 had a centrally confirmed response. The later two-year analysis follows participants from the same program. Adding its patient count to the original report would double-count observations. Neither analysis establishes how the combination would perform in KRAS-mutant lung cancer.",
           "refs": [
             "p40644648",
@@ -2106,35 +1919,6 @@
             "c-fda-ramp-review",
             "c-fda-avutometinib",
             "p38822146"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which design most directly estimates the incremental effect of panitumumab on a fixed sotorasib regimen?",
-          "choices": [
-            "Compare two studies that used different eligibility criteria.",
-            "Randomize the same eligible population between that regimen alone and the same regimen plus panitumumab.",
-            "Compare two combination doses with an unrelated standard treatment."
-          ],
-          "correct": 1,
-          "explanation": "Keeping the sotorasib regimen and population fixed separates the contribution of the antibody. CodeBreaK 300 instead addressed the clinically relevant comparison with standard treatment.",
-          "refs": [
-            "p37870968",
-            "p40215429"
-          ]
-        },
-        {
-          "question": "Why can a larger objective response rate coexist with an inconclusive survival comparison?",
-          "choices": [
-            "Tumor shrinkage fixes the subsequent risk of progression.",
-            "A response rate counts all deaths as responses.",
-            "Response measures shrinkage, while survival endpoints depend on event timing, durability and later events."
-          ],
-          "correct": 2,
-          "explanation": "The KRYSTAL-10 report distinguishes a response difference from the failure to demonstrate superiority on its time-to-event endpoints.",
-          "refs": [
-            "c-krystal10"
           ]
         }
       ]
@@ -2838,7 +2622,7 @@
       "target": "SHP2 · PTPN11",
       "mechanism": "Oral allosteric SHP2 inhibitor intended to reduce growth-factor input into RAS signaling.",
       "state": "Upstream · receptor signaling",
-      "form": "Small molecule. The diagram shows the parent compound.",
+      "form": "Small molecule. Parent compound shown.",
       "structure": "rmc4630.png",
       "cid": "134182831",
       "formula": "C20H27ClN6O2S",

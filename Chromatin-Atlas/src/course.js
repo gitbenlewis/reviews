@@ -3,16 +3,16 @@ function lessonList(group) {
 }
 function lessonsPage(id) {
   const group=groupIndex[id];
-  const banner=heading('Six sections · 68 lessons','Lessons','Start with the foundations or go directly to an assay. Each lesson connects one decision to public evidence.');
+  const banner=heading('Reference','Chromatin biology and measurement','The same locus can be described in terms of DNA accessibility, chemical modifications, three-dimensional contacts and transcription.');
   const navigation=pick([['lessons','All sections'],...groups.map(g=>['lessons/'+g.id,g.name])],
-    group?'lessons/'+group.id:'lessons','Lesson groups');
+    group?'lessons/'+group.id:'lessons','Topics');
   if (!group) return banner+navigation+`<div class="grid3">${groups.map(g=>
-    `<a class="panel sectioncard g${g.id}" href="#lessons/${g.id}">${illustration(g.icon)}<span class="eyebrow">${g.id} · ${D.lessons.filter(x=>x.id[0]===g.id).length} lessons</span>
-      <h2>${q(g.title)}</h2><p>${q(g.description)}</p><b>Browse lessons ${arrow}</b></a>`).join('')}</div>`+cta('lesson/F01','Begin with the nucleosome');
+    `<a class="panel sectioncard g${g.id}" href="#lessons/${g.id}">${illustration(g.icon)}<span class="eyebrow">${D.lessons.filter(x=>x.id[0]===g.id).length} topics</span>
+      <h2>${q(g.title)}</h2><p>${q(g.description)}</p><b>Browse topics ${arrow}</b></a>`).join('')}</div>`;
   return banner+navigation+`<div class="layout"><section><h2>${q(group.title)}</h2>${lessonList(id)}</section>
-    <aside>${part('Other ways in',lineList([...(group.path.startsWith('lessons')?[]:[[group.path,group.title]]),
+    <aside>${part('Related resources',lineList([...(group.path.startsWith('lessons')?[]:[[group.path,group.title]]),
       ['choose','Compare measurements'],['files','Inspect a file format'],['glossary','Look up a term']]))}
-      ${part('Try a related case',lineList(D.cases.filter(c=>c.lessons.some(l=>l.startsWith(id))).map(caseLine)))}</aside></div>`;
+      ${part('Related cases',lineList(D.cases.filter(c=>c.lessons.some(l=>l.startsWith(id))).map(caseLine)))}</aside></div>`;
 }
 
 function lessonPage(id) {
@@ -22,68 +22,44 @@ function lessonPage(id) {
   const i=D.lessons.indexOf(item), ex=labIndex[item.lab];
   const related=D.cases.filter(c=>c.lessons.includes(id));
   const view=family.path.startsWith('lessons')?'locus':family.path;
-  return `<nav class="trail" aria-label="Breadcrumb">${link('lessons','Lessons')} / ${link('lessons/'+family.id,family.name)} / ${id}</nav>`+
-    heading('Lesson '+id,item.title,item.question)+
+  return `<nav class="trail" aria-label="Breadcrumb">${link('lessons','Topics')} / ${link('lessons/'+family.id,family.name)}</nav>`+
+    heading('Chromatin biology',item.title,item.lead)+
     `<div class="layout"><article class="reading">
-      <h2>What you observe</h2><p>${q(item.read)} ${refs(item.sources)}</p>
-      <h2>Analysis decision</h2><p>${q(item.decide)}</p>
-      ${callout('A possible misreading',q(item.risk))}
-      <section class="panel lesson-example"><span class="eyebrow">Related example · ${ex.id}</span><h3>${q(ex.question)}</h3>
+      <p>${q(item.read)} ${refs(item.sources)}</p>
+      <p>${q(item.decide)}</p>
+      ${callout('Interpretation',q(item.risk))}
+      <section class="panel lesson-example"><span class="eyebrow">Worked calculation</span><h3>${q(ex.title)}</h3>
         ${table(['Quantity','Result'],allResults(item.lab).map(r=>r.map(q)),ex.title)}
         <p class="caption">${q(ex.read)} ${refs(ex.sources)}</p>${link('lab/'+ex.id,'See the calculation →')}</section>
-      <h2>Check your reasoning</h2>
-      ${item.checks.map(([question,answer])=>details(question,`<p>${q(answer)}</p>`)).join('')}
       ${readings(item.sources)}
-    </article><aside>${part('Practice',lineList([...related.map(caseLine),[view,'Open the interactive view']]))}
-      ${details('Other lessons in '+family.name,lessonList(family.id))}
+    </article><aside>${part('Related evidence',lineList([...related.map(caseLine),[view,'Open the interactive view']]))}
+      ${details('More on '+family.name,lessonList(family.id))}
       ${lineList([['glossary','Glossary'],['downloads','Save the guide']])}</aside></div>`+
     nextPrev(i>0&&lessonLine(D.lessons[i-1].id),D.lessons[i+1]&&lessonLine(D.lessons[i+1].id));
 }
 
 function practicePage(tab) {
-  return heading('Practice','Work with the evidence','Make a decision in a case, then follow its data into a reproducible calculation.')+
-    pick([['practice','Guided cases · 12'],['labs','Calculations · 20'],['downloads','Offline materials']],tab,'Practice type')+
+  return heading('Public data',tab==='labs'?'Worked calculations':'Case studies','K562 tracks and published comparisons illustrate how measurement choices shape biological interpretation.')+
+    pick([['practice','Case studies'],['labs','Calculations'],['downloads','Offline materials']],tab,'Example type')+
     `<div class="grid2">${(tab==='labs'?D.exercises:D.cases).map(v=>{
       const isLab=tab==='labs';
-      return `<a class="panel practicecard" href="#${isLab?'lab/'+v.id:'cases/'+v.slug}"><span class="eyebrow">${v.id} · ${isLab?'Calculation':v.labs.join(' + ')}</span><h2>${q(v.title)} ${arrow}</h2>
-        <p>${q(isLab?v.question:v.opening)}</p></a>`;
+      return `<a class="panel practicecard" href="#${isLab?'lab/'+v.id:'cases/'+v.slug}"><span class="eyebrow">${isLab?'Calculation':'Case study'}</span><h2>${q(v.title)} ${arrow}</h2>
+        <p>${q(isLab?v.lead:v.opening)}</p></a>`;
     }).join('')}</div>`;
 }
 
 function casePage(slug, stage) {
   const c=D.cases.find(c=>c.slug===slug);
   if (!c || ![1,2,3].includes(stage)) return missing();
-  const step=c.steps[stage-1];
-  const base='cases/'+slug+'/';
-  return `<nav class="trail" aria-label="Breadcrumb">${link('practice','Guided cases')} / ${c.id}</nav>`+
-    heading('Case '+c.id,c.title,c.opening)+
-    pick([[base+'1','1 · Observation'],[base+'2','2 · Interpretation'],[base+'3','Review']],base+stage,'Case step')+
+  // Previous stage URLs all resolve to the complete case.
+  return `<nav class="trail" aria-label="Breadcrumb">${link('practice','Case studies')} / ${q(c.title)}</nav>`+
+    heading('Case study',c.title,c.opening)+
     `<div class="layout"><article class="reading">
-      ${step?`<fieldset class="question"><legend>${q(step.question)}</legend>
-        ${step.choices.map((v,i)=>`<button type="button" data-choice="${i}" aria-pressed="false"><b>${'ABC'[i]}</b>${q(v)}</button>`).join('')}</fieldset>
-        <div id="feedback" aria-live="polite"></div>
-        ${details('Show the reasoning',`<p><strong>${q(step.choices[step.correct])}.</strong> ${q(step.why)} ${refs(c.sources)}</p>`)}
-        <div class="actions">${cta(base+(stage+1),stage===1?'Next decision':'Review both decisions')}${link(base+'1','Start over','restart')}</div>`:
-      `<h2>What the evidence supports</h2>${c.steps.map(s=>`<h3>${q(s.question)}</h3><p><strong>${q(s.choices[s.correct])}.</strong> ${q(s.why)}</p>`).join('')}
-      ${cta('lab/'+c.labs[0],'Reproduce the calculation')} ${link(base+'1','Repeat case')}`}
+      ${c.observations.map(o=>`<h2>${q(o.heading)}</h2><p>${q(o.text)} ${refs(c.sources)}</p>`).join('')}
       ${readings(c.sources)}
-    </article><aside>${part('Try the numbers',lineList(c.labs.map(labLine)))}
-      ${details('Related lessons',lineList(c.lessons.map(lessonLine)))}
+    </article><aside>${part('Worked calculations',lineList(c.labs.map(labLine)))}
+      ${details('Related topics',lineList(c.lessons.map(lessonLine)))}
       ${lineList([['practice','All cases'],['labs','All calculations']])}</aside></div>`;
-}
-function bindCase(slug,stage) {
-  const c=D.cases.find(c=>c.slug===slug);
-  if (!c) return;
-  const step=c.steps[stage-1];
-  for (const b of $$('[data-choice]')) b.onclick=()=>{
-    const right=+b.dataset.choice===step.correct;
-    for (const el of $$('[data-choice]')) {
-      el.setAttribute('aria-pressed', String(el===b));
-      el.classList.toggle('right',el===b&&right);
-    }
-    $('#feedback').innerHTML=callout(right?'That fits the evidence':'Look again',
-      q(step.why)+' '+refs(c.sources)+(right?'':' You can try another answer.'));
-  };
 }
 
 function labPage(id) {
@@ -94,8 +70,8 @@ function labPage(id) {
   const i=D.exercises.indexOf(ex);
   const inputs=ex.sources.filter(k=>D.files.files[k]);
   const models=inputs.flatMap(k=>Object.entries(D.files.files[k].qc).map(([field,v])=>[q(k),q(field),q(v)]));
-  return `<nav class="trail" aria-label="Breadcrumb">${link('practice','Practice')} / ${link('labs','Calculations')} / ${id}</nav>`+
-    heading('Calculation '+id,ex.title,ex.question)+
+  return `<nav class="trail" aria-label="Breadcrumb">${link('practice','Cases')} / ${link('labs','Calculations')}</nav>`+
+    heading('Worked calculation',ex.title,ex.lead)+
     `<div class="layout"><article class="reading">
       <h2>Public inputs</h2>
       ${items.length?`<p>${q(items[0].locator)} ${cite(items[0].source)}</p>${table(['Published quantity','Value'],items.map(x=>[q(x.label),fmt(x.value)]),'Source values')}`:''}
@@ -109,33 +85,33 @@ function labPage(id) {
         <p>${q(ex.read)}</p>${cta(ex.view,'Explore this example','outline')}</section>
       <example-code exercise="${id}">${action('Save the examples ZIP ↓','download','examples')}</example-code>
       ${readings(ex.sources)}
-    </article><aside>${part('Guided case',lineList([caseLine(c)]))}
-    ${part('Related lessons',lineList(D.lessons.filter(l=>l.lab===id).map(l=>lessonLine(l.id))))}
+    </article><aside>${part('Case study',lineList([caseLine(c)]))}
+    ${part('Related topics',lineList(D.lessons.filter(l=>l.lab===id).map(l=>lessonLine(l.id))))}
     ${lineList([['downloads','All downloads'],['labs','All calculations']])}</aside></div>`+
     nextPrev(i>0&&labLine(D.exercises[i-1].id),D.exercises[i+1]&&labLine(D.exercises[i+1].id));
 }
 
 function accessibility() {
   const list=D.assays.filter(a=>a.lesson[0]==='A');
-  return heading('01 · Chromatin accessibility','ATAC-seq',
-    'Follow a pair of reads into an accessible interval. Then ask which biological claims survive a change in the denominator.',
+  return heading('Chromatin accessibility','ATAC-seq',
+    'Read pairs, fragments and covered bases describe different aspects of accessibility at the same locus.',
     cta('locus','Explore the peaks'))+
     `<div class="layout"><article class="reading">
-      <h2>Which library would you keep?</h2>
+      <h2>Library quality across K562 replicates</h2>
       <p>ENCODE profiled three K562 biological replicates. Compare the fraction of mitochondrial reads with enrichment around transcription start sites (TSS). ${cite('ENCSR868FGK','eAT')}</p>
       <div class="panel">
       <label class="stack">Display metric<select id="atac-metric"><option value="fraction">Mitochondrial read fraction</option><option value="tss_enrichment">TSS enrichment</option></select></label>
       <div id="atac-bars" aria-live="polite"></div>
       ${table(['Replicate','Mitochondrial','Non-mitochondrial','Mito %','TSS'],calc.bam.map(r=>[r.rep+' '+cite(r.id),fmt(r.mito_reads),fmt(r.non_mito_reads),fmt(r.fraction,2)+'%',fmt(r.tss_enrichment,2)]),'Alignment QC')}
       <p class="caption">Each fraction divides mitochondrial reads by the sum of both read categories in that alignment. TSS enrichment is the source’s score.</p></div>
-      ${callout('What changed?','Replicate 2 ranks highest on both measures. Mitochondrial reads reduce nuclear sampling, while a strong TSS signal can still be present. Review complexity, insert sizes and reproducibility together.')}
+      ${callout('Two measures of quality','Replicate 2 ranks highest on both measures. Mitochondrial reads reduce nuclear sampling, while a strong TSS signal can still be present. Review complexity, insert sizes and reproducibility together.')}
       <h2>One interval, three summits</h2><p>Two reads may delimit one recovered fragment. Its ends can estimate insertion positions. Clustering signal creates calls, and several calls can share the same boundaries. ${cite('ata','ENCFF333TAT')}</p>
       <div class="panel">${summitPlot()}<p>Three offsets describe different local maxima. For base coverage the interval contributes its length only once.</p>${link('lab/X02','See exact positions →')}</div>
-      <h2>Design a GATA1 comparison</h2>
+      <h2>GATA1 staining and accessibility</h2>
       <p>Researchers selected K562 cells from the top and bottom 15% of GATA1 staining. Both experiments list two biological replicate IDs. ${cite('ENCSR956DNB','ENCSR859USB')}</p>
-      ${details('Can we subtract the two peak lists?',`<p>Selection depends on depth and thresholds. First check pairing and batch, build a common feature set, and count fragments by biological sample. A replicate-aware test can assess association. Sorting alone cannot isolate a causal effect of GATA1. ${cite('atac','scda')}</p>`)}
+      ${details('A common set of peaks for comparison',`<p>Selection depends on depth and thresholds. First check pairing and batch, build a common feature set, and count fragments by biological sample. A replicate-aware test can assess association. Sorting alone cannot isolate a causal effect of GATA1. ${cite('atac','scda')}</p>`)}
       <h2>Other accessibility methods</h2>${methodLinks(list)}
-    </article><aside>${part('12 ATAC-seq lessons',lessonList('A'))}${lineList([caseLine(D.cases[1]),caseLine(D.cases[2]),labLine('X03')])}</aside></div>`;
+    </article><aside>${part('ATAC-seq topics',lessonList('A'))}${lineList([caseLine(D.cases[1]),caseLine(D.cases[2]),labLine('X03')])}</aside></div>`;
 }
 function bindAtac() {
   const sel=$('#atac-metric');

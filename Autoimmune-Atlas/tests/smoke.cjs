@@ -9,9 +9,8 @@ const root = path.resolve(__dirname, '..');
 async function smoke(page){
   const start = page.locator('main a[href="#case/antibody/thyroid"]');
   await start.press('Enter');
-  const answer = page.locator('.choices button').first();
-  await answer.press('Enter');
-  await page.getByText('Correct.', {exact:true}).waitFor();
+  await page.locator('.interpretation').filter({hasText:'thyroid receptor'}).waitFor();
+  await page.locator('main .note').filter({hasText:'hormone output'}).waitFor();
   const citation = page.locator('main .refs a').first();
   await citation.press('Enter');
   await page.locator('dialog[open] .reference').waitFor();
@@ -64,6 +63,12 @@ async function tour(page,base){
   await page.locator('#termFilter').fill('Goodpasture');
   await page.locator('#terms .term').filter({hasText:/Goodpasture/}).locator('a[href="#profile/8"]').waitFor();
   await navigate(page,base,'lesson/26','.process');
+  assert.equal(await page.locator('.process figcaption').count(),0);
+  const source=page.locator('.process .refs a').first();
+  await source.press('Enter');
+  await page.locator('dialog[open] .reference').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({state:'hidden'});
   await page.locator('.turn a.btn').click();
   await page.waitForURL(/#lesson\/27$/);
   await page.locator('a[href="#lesson/26"]').first().click();
@@ -166,8 +171,10 @@ function inspectRoutes(){
       if(link.offsetHeight<44||parseFloat(style.paddingLeft)<12||parseFloat(style.paddingRight)<12)
         throw Error('Download label has too little space at '+innerWidth);
     }
-    for(const group of main.querySelectorAll('.check')){
-      if(group.querySelectorAll('[data-answer=true]').length!==1)throw Error('Answer key '+hash);
+    if(main.querySelector('[data-answer], .choices'))throw Error('Question controls '+hash);
+    if(hash.startsWith('lesson/')){
+      const topic=D.lessons[Number(hash.split('/')[1])-1];
+      if(!main.textContent.includes(topic.limit)||!main.textContent.includes(topic.example))throw Error('Evidence missing '+hash);
     }
   }
   render();
@@ -192,7 +199,7 @@ async function run(){
     await smoke(page);
     await tour(page,base);
     await hostedDownload(browser);
-    console.log('PASS offline navigation, answers, citations, comparisons, evidence and downloads');
+    console.log('PASS offline navigation, interpretations, citations, comparisons, evidence and downloads');
     for(const width of [320,390,768,1280]){
       const mobile=width<960;
       const view=await browser.newPage({viewport:{width,height:844},offline:true,isMobile:mobile,hasTouch:mobile});

@@ -48,7 +48,7 @@ function timelineLab({visit,scan}){
     ${timeline(items,+scan,first)}
     ${table('P01 · days after surgery',['Day','Observation','Result'],trace.sort((a,b)=>a[0]-b[0]))}
     ${observation(summary,({failed:'A sample was collected on day 90 but could not be evaluated.',not_collected:'No sample was collected on day 90.',undetected:'Day 90 was evaluable and the signal was undetected.',detected:'The first observed molecular detection moves forward to day 90.'})[visit]+' The interval cannot establish when recurrence began or whether survival changed.')}
-    ${note('What changed?',+scan===210?'The original positive scan stays on day 210. Earlier visits without a positive scan are omitted.':'This alternative scan schedule replaces the original imaging history. We hold the draws fixed, even after an earlier scan, only to illustrate ordering. The landmark records in Lab 06 stay unchanged.')}`};
+    ${note('Scan timing',+scan===210?'The original positive scan stays on day 210. Earlier visits without a positive scan are omitted.':'This alternative scan schedule replaces the original imaging history. We hold the draws fixed, even after an earlier scan, only to illustrate ordering. The landmark analysis retains the original records.')}`};
 }
 function predictLab({risk}){
   const d=byID(D.teaching.populations,risk);
@@ -65,8 +65,8 @@ function predictLab({risk}){
     <div class="stats">${metric(ppv,`PPV · ${tp}/${fmt(pos)}`)}${metric(un?npv+'–'+pct((tn+un)/neg):npv,`NPV${un?' bounds':''} · ${ratio}`)}</div>
     ${observation('Among those who tested negative',desc)}
     <p>Positive predictive value (PPV) asks how often a positive test preceded recurrence. Negative predictive value (NPV) asks how often a negative test preceded a full year without recurrence.</p>
-    ${un?note('Why a range?','If all 25 unresolved people had an event, only 830 negatives remained event-free. If none did, 855 did. Dropping the 25 may select people with different risk. A single complete-case estimate requires assumptions about missingness.'):
-       note('What stays fixed?','In both complete populations, sensitivity is 80% among people with recurrence and specificity is 95% among people without it. Lower recurrence makes false positives a larger share of positive tests.')}
+    ${un?note('Bounds for unresolved outcomes','If all 25 unresolved people had an event, only 830 negatives remained event-free. If none did, 855 did. Dropping the 25 may select people with different risk. A single complete-case estimate requires assumptions about missingness.'):
+       note('Fixed sensitivity and specificity','In both complete populations, sensitivity is 80% among people with recurrence and specificity is 95% among people without it. Lower recurrence makes false positives a larger share of positive tests.')}
     <p class="caption">Separate teaching populations. These figures do not use the eight fictional timelines or any clinical trial.</p>`};
 }
 function landmarkRows(day){
@@ -129,7 +129,7 @@ function flowLab({study:id,group}){
     ${participantFlow(s,group)}
     <p class="caption">Each number counts people. The rows follow this study’s design. Some groups overlap or cover only one arm. Read each definition before subtracting.</p>
     ${group==='random'&&s.design!=='cohort'?dl([['Assigned strategy or treatment',s.arm],['Randomized control',s.comparator]]):''}
-    ${observation('What was compared?',s.limitation)}${refline(s.source_ids)}
+    ${observation('Limits of the comparison',s.limitation)}${refline(s.source_ids)}
     ${weakLink('lab/9?study='+id,'Check this study’s endpoints')}`};
 }
 function resultRows(r){

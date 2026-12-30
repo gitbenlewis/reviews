@@ -98,6 +98,6 @@ function probabilityFigures(r,short=false) {
     [`Posterior · Beta(${r.a}, ${r.b})`,`Prior · Beta(${r.h}, ${r.h})`]);
 }
 function batchPlot(r) {
-  return figure('How many successes in ten?',bars('Posterior predictive mass by count',[r.mass],{highlight:6,shade:i=>i>=6}),
+  return figure('Successes in the next ten trials',bars('Posterior predictive mass by count',[r.mass],{highlight:6,shade:i=>i>=6}),
     `Darker bars show six or more successes. Their probabilities add to ${pct(r.majority,2)}. Each bar is a probability for one count.`);
 }

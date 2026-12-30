@@ -84,7 +84,7 @@ def archives(d):
         practice[name] = (ROOT/"examples"/name).read_bytes()
     practice.update(atlas_examples.files(ROOT))
     practice["exercises.md"] = "\n\n".join(
-        f'## {r["id"]} · {r["title"]}\n\n{r["prompt"]}\n\n{r["answer"]}' for r in d["labs"])+"\n"
+        f'## {r["id"]} · {r["title"]}\n\n{r["context"]}\n\n{r["result"]}\n\n{r["interpretation"]}' for r in d["labs"])+"\n"
     tables_by_name["README.md"] = (ROOT/"data"/"README.md").read_bytes()
     tables_by_name["inputs.csv"] = (ROOT/"analysis"/"inputs.csv").read_bytes()
     tables_by_name["metadata.json"] = json.dumps({

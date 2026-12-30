@@ -106,11 +106,7 @@ async function checkSampling(page, mobile) {
   const measured = calls('Test results from selected cores');
   const expected = ['Assessed absent', 'Detected', 'Unknown, test failed'];
   assert.deepEqual(await measured.allTextContents(), expected);
-  await page.locator('#lr-guess-0').press('Enter');
-  assert.match(await page.locator('#lr-status').textContent(), /Consider the sampled area/);
-  await page.locator('#lr-guess-1').press('Enter');
-  assert.match(await page.locator('#lr-status').textContent(), /Yes\./);
-  await page.locator('#lr-reveal-1').press('Enter');
+  await page.locator('#lr-view-tree').press('Enter');
   await page.locator('.lr-tree svg').waitFor();
   assert.deepEqual(await calls('Simulated truth in all three regions').allTextContents(),
     ['Absent in simulation', 'Present in simulation', 'Present in simulation']);
@@ -121,17 +117,13 @@ async function checkSampling(page, mobile) {
 async function checkDiagnostics(page) {
   await page.locator('#lab-select').selectOption('diagnostics');
   await page.locator('#lr-file').selectOption('b-specimen-tfe3');
-  for (const clue of [/Morphology/i, /Clinical and family history/i, /Specimen and test findings/i]) {
-    assert.equal(await page.locator('#lr-answer-0').count(), 0);
-    await page.locator('#lr-next-1').press('Enter');
-    assert.match(await page.locator('#lr-new:focus').innerText(), clue);
-  }
-  await page.locator('#lr-answer-2').click();
-  const feedback = page.locator('.lr-observation');
-  assert.match(await feedback.innerText(), /Reconsider the findings/);
-  assert.match(await feedback.innerText(), /Failed RNA testing supplies no negative evidence/);
-  await page.locator('#lr-answer-1').click();
-  assert.match(await feedback.innerText(), /Supported by the findings/);
+  const interpretation = page.locator('.lr-observation');
+  assert.match(await interpretation.innerText(), /Failed RNA testing supplies no negative evidence/);
+  await page.locator('#lr-level-2').press('Enter');
+  assert.match(await page.locator('.lr-notes').innerText(), /Morphology/i);
+  assert.doesNotMatch(await page.locator('.lr-notes').innerText(), /family history/i);
+  await page.locator('#lr-level-4').press('Enter');
+  assert.match(await interpretation.innerText(), /unresolved rearrangement status/);
   await checkLayout(page);
 }
 
@@ -209,10 +201,9 @@ async function checkRiskAndCase(page) {
   for (const next of [/Month 18/, /Restaging/, /Compare protocols/]) {
     await stage.locator('[data-next]').press('Enter');
     assert.match(await stage.locator('h2').innerText(), next);
-    assert.ok(await stage.locator('.reveal p').first().isHidden());
+    assert.ok(await stage.locator('.interpretation p').first().isVisible());
   }
   await page.reload();
-  await stage.locator('summary').press('Enter');
   assert.match(await stage.innerText(), /one-year window in KEYNOTE-564.*two-year window in LITESPARK-022/);
   await checkLayout(page);
   await stage.locator('a[href="#trials/c-kn564"]').click();
@@ -227,13 +218,11 @@ async function checkTrials(page) {
   await comparison.selectOption('e-read-context');
   assert.equal(await page.locator('#lr-trial0').inputValue(), 'c-ls011-final');
   assert.equal(await page.locator('#lr-trial1').inputValue(), 'c-ls012');
-  await page.locator('#lr-why-1').click();
   const explanation = page.locator('.lr-comparison p');
   assert.match(await explanation.innerText(), /negative result can coexist with a later-line progression benefit/);
 
   await comparison.selectOption('e-read-base');
   await page.locator('#lr-swap-1').click();
-  await page.locator('#lr-why-1').click();
   await page.reload();
   assert.match(await explanation.innerText(), /82 of 373 for belzutifan and 13 of 364 for everolimus/);
   const results = page.locator('.lr-pair-row').filter({hasText: 'Result or protocol status'}).locator('p');
@@ -259,17 +248,14 @@ async function checkTrials(page) {
 async function checkReading(page) {
   await page.locator('#record a[href="#chapter/30"]').click();
   await page.locator('#chapter-select').selectOption('21');
-  await page.locator('a[href="#chapter/21/check"]').first().waitFor({state: 'attached'});
+  await page.locator('a[href="#chapter/21/1"]').first().waitFor({state: 'attached'});
   const outline = page.locator('.mobile-outline summary');
   if (await outline.isVisible()) await outline.click();
-  await page.locator('a[href="#chapter/21/check"]:visible').click();
-  await page.locator('[data-section="check"]:focus').waitFor();
-  const quiz = page.locator('.quiz').first();
-  await quiz.locator('[data-choice="0"]').press('Enter');
-  assert.match(await quiz.locator('.feedback').innerText(), /Review option B/);
-  await quiz.locator('[data-choice="1"]').press('Enter');
-  assert.match(await quiz.locator('.feedback').innerText(), /Correct\. The branch invasion changes T/);
-  await quiz.locator('.feedback [data-cite="c-eau-stage"]').waitFor();
+  await page.locator('a[href="#chapter/21/1"]:visible').click();
+  await page.locator('[data-section="1"]:focus').waitFor();
+  assert.match(await page.locator('article').innerText(), /Distant spread requires separate evidence/);
+  await page.locator('article [data-cite="c-eau-stage"]').first().waitFor();
+  assert.equal(await page.locator('article [data-choice]').count(), 0);
   await checkLayout(page);
 }
 

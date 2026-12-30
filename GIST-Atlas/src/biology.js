@@ -1,4 +1,4 @@
-window.GistBiology = function({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,questionMarkup,wireQuestions,replace,byId,positionLink}) {
+window.GistBiology = function({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,replace,byId,positionLink}) {
 const $=(key,el=view)=>el.querySelector(key);
 const $$=(key,el=view)=>Array.from(el.querySelectorAll(key));
 
@@ -131,20 +131,20 @@ function siteView(id,home=false){
       <div class="site-copy">
         ${home?`<div class="eyebrow">Sarcoma biology</div>
           <h1>Gastrointestinal<br><em>stromal tumors</em></h1>
-          <p class="intro">What can a tumor’s location tell us? Follow a gastrointestinal stromal tumor (GIST) from its site of origin to a molecular finding and a clinical study.</p>
+          <p class="intro">The site of a gastrointestinal stromal tumor (GIST) helps narrow the diagnosis. The tissue sample and molecular findings add evidence about its origin and behavior. </p>
           <div class="start-links">${go('chapter/1','Start reading','primary-button')}${arrow('chapters','All '+D.chapters.length+' chapters')}</div>
           <small>Evidence reviewed through 22 December 2026</small>
           ${go('downloads','Field guide and downloads','mobile-guide')}`:
-          heading('Anatomy','Where did the tumor arise?','Explore the pattern at each site and the limits of the comparison. The markers show anatomical locations. Their size does not represent frequency.')}
+          heading('Anatomy','Sites of origin','Explore the pattern at each site and the limits of the comparison. The markers show anatomical locations. Their size does not represent frequency.')}
       </div>
       ${anatomy()}
       <div id="site-result" aria-live="polite"></div>
     </section>
     ${home?`<nav class="study-routes" aria-label="Explore the atlas">
-      <div><h2>Explore by question</h2></div>
-      <div><b>01 / Pathology</b>${arrow('specimens','What does the sample show?')}<p>Interpret a fictional specimen and check the reasoning.</p></div>
-      <div><b>02 / Drivers</b>${arrow('variants','Where is the alteration?')}<p>Locate KIT and PDGFRA variants by exon.</p></div>
-      <div><b>03 / Clinical studies</b>${arrow('trials','What did the trial test?')}<p>Inspect the population, comparison and endpoint.</p></div>
+      <div><h2>Evidence by topic</h2></div>
+      <div><b>01 / Pathology</b>${arrow('specimens','Tumor morphology and stains')}<p>Fictional specimens illustrate how stains support a differential diagnosis.</p></div>
+      <div><b>02 / Drivers</b>${arrow('variants','Variants by exon')}<p>KIT and PDGFRA alterations across protein domains.</p></div>
+      <div><b>03 / Clinical studies</b>${arrow('trials','Trial designs and results')}<p>The population, comparison and endpoint in each study.</p></div>
     </nav>
     <div class="start-extras">${arrow('cases','Follow the six cases')+arrow('labs','Open the interactive labs')+arrow('downloads','Get the field guide')}</div>`:''}`;
   function select(id,save){
@@ -157,7 +157,7 @@ function siteView(id,home=false){
       <p>${esc(site.pattern)} ${cite(site.refs)}</p>
       ${home?arrow(target,'Examine this site'):''}
       </div>
-      ${home?'':`<div class="site-notes">${fields(site,{clue:'What to look for',comparison:'Compare sites'})}${limit(site)}
+      ${home?'':`<div class="site-notes">${fields(site,{clue:'Site features',comparison:'Compare sites'})}${limit(site)}
       ${links([['chapter/1','Read about the cell of origin'],['specimens','Inspect a specimen'],['labs/risk','Explore recurrence classifications']])}</div>`}`;
     if(save)replace((home?'home':'sites')+'/'+site.id);
     if(!home)document.title=site.name+' · GIST Atlas';
@@ -171,18 +171,18 @@ function siteView(id,home=false){
 
 const references=r=>`<div class="source-line">Sources ${cite(r.refs)}</div>`;
 function assays(id){
-  browse({route:'assays',id,title:'What can the test establish?',
+  browse({route:'assays',id,title:'Diagnostic tests and their limits',
     intro:'Look at the specimen and the observation before interpreting a stain or a molecular result.',
     hint:'Test or material',
     article:r=>`<div class="smallcap">Test and specimen</div><h2>${esc(r.name)}</h2>
       <p class="record-lead">${esc(r.material)}</p>
       ${fields(r,{observation:'Observation',interpretation:'Interpretation'})}
-      ${limit(r)}${references(r)}${links([['specimens','Try a specimen'],['subtypes','Compare molecular subtypes']])}`
+      ${limit(r)}${references(r)}${links([['specimens','Specimen examples'],['subtypes','Compare molecular subtypes']])}`
   });
 }
 function specimens(id){
   const row=byId(D.specimens,id)||D.specimens[0],n=D.specimens.indexOf(row);
-  view.innerHTML=sectionNav('specimens')+heading('Pathology exercise','Read a specimen','These are fictional reports. Consider which interpretation the findings support, then choose an answer.')+
+  view.innerHTML=sectionNav('specimens')+heading('Pathology','Specimen interpretation','These fictional reports pair the findings in each specimen with the evidence for an interpretation and its limits.')+
     `<div class="specimens">
       <div class="slides"><nav aria-label="Fictional specimens">${D.specimens.map((s,i)=>
         `<a href="#specimens/${esc(s.id)}" ${s===row?'aria-current="page"':''}><span>${i+1}</span>${esc(s.name)}</a>`).join('')}</nav>
@@ -190,11 +190,11 @@ function specimens(id){
           <p>${esc(row.presentation)}</p>${fields(row,{findings:'Reported findings'})}${references(row)}
         </div>
       </div>
-      <article id="specimen-question" data-record="${esc(row.id)}">${questionMarkup(row)}
+      <article data-record="${esc(row.id)}">
+        <h2>${esc(row.interpretation)}</h2><p>${esc(row.explanation)}</p>
         ${links([['assays','Review the tests'],D.specimens[n+1]&&['specimens/'+D.specimens[n+1].id,'Next specimen'],['chapter/2','Read the pathology chapter']])}
       </article>
     </div>`;
-  wireQuestions(row.id,[row]);
 }
 const molecular={
   'b-kit':['b-path-kit',4],'b-pdgfra':['b-path-pdgfra',5],
@@ -344,7 +344,7 @@ function pathways(id){
       <figure><ol class="path-strip">${r.steps.map((s,i)=>`<li>
         <span class="step-no">0${i+1}</span>${icons?.[i]?`<svg viewBox="0 0 134 86" aria-hidden="true">${icons[i]}</svg>`:''}
         <b>${esc(s)}</b></li>`).join('')}</ol>
-        <figcaption>Conceptual sequence. Arrows summarize the model and may span indirect or inferred steps. ${cite(r.refs)}</figcaption></figure>
+        <figcaption>Arrows may span indirect or inferred steps. ${cite(r.refs)}</figcaption></figure>
       <div class="path-evidence">${fields(r,{model:'System studied',evidence:'Observed evidence'})}${limit(r)}</div>
       ${links([['subtypes/b-'+subtype,'Related subtype'],['chapter/8','Explore experimental evidence']])}`;
     if(save)replace('pathways/'+r.id);

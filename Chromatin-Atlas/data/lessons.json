@@ -2,20 +2,9 @@
   {
     "id": "F01",
     "title": "From DNA to a chromosome",
-    "question": "What does an open stretch of DNA tell us about a cell?",
     "read": "The nucleosome core wraps DNA around two copies each of H2A, H2B, H3 and H4. Linker DNA connects adjacent particles. At a larger scale, contacts describe folding within and between chromosome territories.",
-    "decide": "For a local accessibility question, inspect fragment enrichment in the β-globin region. For a folding question, examine pairs of genomic positions. Distinguish the DNA sequence from the molecular state in this sample.",
+    "decide": "At the β-globin locus, enriched fragments describe local accessibility. Pairs of genomic positions reveal patterns of folding. Both measurements describe a molecular state of the sampled cells at a given DNA sequence.",
     "risk": "A single measurement cannot show that daughter cells inherit the observed state.",
-    "checks": [
-      [
-        "Where do histone tail measurements belong?",
-        "At the protein level. An additional localization measurement is needed to place a modified protein on the genome."
-      ],
-      [
-        "Can accessible DNA lack a detectable transcript?",
-        "Yes. Permissive chromatin can occur without productive transcription in this sample."
-      ]
-    ],
     "lab": "X01",
     "sources": [
       "map",
@@ -23,50 +12,30 @@
       "ncp",
       "pdb",
       "glob"
-    ]
+    ],
+    "lead": "Accessible DNA can occur without productive transcription. A chemical mark on a histone also needs a separate localization measurement before it can be placed on the genome."
   },
   {
     "id": "F02",
-    "title": "Find the independent samples",
-    "question": "How many independent observations support a contrast?",
+    "title": "Biological and technical replication",
     "read": "Follow a biological source through condition, collection, library, technical split, lane and barcode. ENCSR868FGK has three biological replicate IDs. Repeated sequencing of one library adds observations from that library.",
-    "decide": "Count independent biological units in each condition. Keep repeated samples from one donor linked. Check the sample-by-batch table before fitting a model or combining lanes.",
+    "decide": "The number of independent biological units in each condition determines replication. Repeated samples retain their donor identity. A sample-by-batch table can reveal a confounded design before lanes are combined or a model is fitted.",
     "risk": "If every control was processed in one batch and every case in another, no statistical adjustment separates the two effects without further information.",
-    "checks": [
-      [
-        "Does doubling the lanes double biological replication?",
-        "No. The same molecules or library still represent the same biological sample."
-      ],
-      [
-        "Why retain a donor label for paired measurements?",
-        "Blocking on donor can isolate a within-donor change and account for shared variation."
-      ]
-    ],
     "lab": "X03",
     "sources": [
       "std",
       "scda",
       "ENCSR868FGK",
       "ENCFF333TAT"
-    ]
+    ],
+    "lead": "Repeated sequencing of one library improves its coverage. Paired samples from the same donor allow a different comparison, in which blocking on donor accounts for shared variation."
   },
   {
     "id": "F03",
-    "title": "Make coordinates comparable",
-    "question": "Do two files refer to the same bases?",
+    "title": "Coordinate conventions and reference assemblies",
     "read": "BED uses zero-based, half-open spans. A browser may label the first covered base as one. For chr11, the interval [5230000, 5310000) contains 80,000 bases. Its inclusive label begins at 5,230,001.",
-    "decide": "Match species, assembly, reference sequence identifiers and annotation release. Record alternate loci, repeats, excluded regions and mappability. Keep the hg19 reduced representation bisulfite sequencing file out of this GRCh38 overlay.",
+    "decide": "Comparable tracks share a species, assembly, sequence identifiers and annotation release. Alternate loci, repeats, excluded regions and mappability affect which bases can be compared. The hg19 reduced representation bisulfite file therefore sits outside the GRCh38 overlay.",
     "risk": "Renaming a contig fixes a naming mismatch only. Remapping can split, reverse or lose intervals and can change cytosine context.",
-    "checks": [
-      [
-        "Do two adjacent BED intervals share their boundary base?",
-        "No. The end coordinate of the first span is excluded."
-      ],
-      [
-        "Which end changes on conversion to one-based inclusive labels?",
-        "Add one to the start and leave the numerical end unchanged. The length stays fixed."
-      ]
-    ],
     "lab": "X01",
     "sources": [
       "uc",
@@ -74,50 +43,30 @@
       "ENCFF001TOL",
       "ENCFF333TAT",
       "ens"
-    ]
+    ],
+    "lead": "Two adjacent half-open intervals share a boundary but no bases. For an inclusive one-based display, increasing the start by one preserves both the final base and the interval length."
   },
   {
     "id": "F04",
     "title": "Reads, fragments and duplicates",
-    "question": "What does a record in this file count?",
     "read": "A paired-end fragment can produce two FASTQ reads, two primary alignments and additional split alignments. A unique molecular identifier (UMI) can help distinguish starting molecules from repeated reads.",
-    "decide": "Trace identifiers before collapsing records. Inspect flags, mapping quality and rejected reads. ATAC ends represent insertions, Hi-C ends may map to different chromosomes, and overlapping bisulfite mates can report the same cytosine twice.",
+    "decide": "Identifiers, flags, mapping quality and rejected reads explain how the file relates to molecules. ATAC ends represent insertions, Hi-C ends can map to different chromosomes, and overlapping bisulfite mates can report the same cytosine twice.",
     "risk": "A universal duplicate rule can discard true insertions at a preferred cut site or retain repeated copies of a contact.",
-    "checks": [
-      [
-        "Why inspect read layout before trimming?",
-        "A barcode or UMI may occupy bases needed later for cell assignment or deduplication."
-      ],
-      [
-        "Can the number of BAM records stand in for fragments?",
-        "Only after grouping by template and resolving mates, secondary and supplementary alignments under a declared policy."
-      ]
-    ],
     "lab": "X15",
     "sources": [
       "ata",
       "pairs",
       "wg",
       "samtags"
-    ]
+    ],
+    "lead": "A read can carry a cell barcode or a molecular identifier. Counting original templates requires those identifiers where available, plus an explicit policy for mates and alternative alignments."
   },
   {
     "id": "F05",
-    "title": "Decide what to test",
-    "question": "How can we compare conditions without selecting winners first?",
+    "title": "Feature selection and statistical evidence",
     "read": "A count matrix has features in rows and independent libraries in columns. Features might be peaks, tested CpGs or pairs of bins. Each choice defines a different family of tests.",
-    "decide": "Define a common feature universe and contrast. Model counts with the appropriate library offsets and a design such as donor plus condition for paired samples. Report an effect, its uncertainty and an adjusted significance measure.",
+    "decide": "A common feature set and a prespecified contrast separate selection from testing. Paired count models can include donor and condition with library offsets. The effect estimate, uncertainty and adjusted significance measure describe different aspects of the result.",
     "risk": "Selecting regions because the same contrast looks large can bias later tests. Explore sensitivity to normalization, low counts and feature choice.",
-    "checks": [
-      [
-        "Does a small adjusted P value imply a large change?",
-        "No. Precision and sample size influence evidence against the null. Inspect the estimated difference."
-      ],
-      [
-        "Why keep sample labels after summing cells?",
-        "The variance across samples is needed to generalize to the population of interest."
-      ]
-    ],
     "lab": "X05",
     "sources": [
       "tf",
@@ -125,25 +74,15 @@
       "dif",
       "scda",
       "csaw"
-    ]
+    ],
+    "lead": "Precision and sample size affect the evidence against a null hypothesis. The estimated difference and variation across independent samples determine how far that result can generalize."
   },
   {
     "id": "F06",
-    "title": "Read the units on a track",
-    "question": "Which heights can be compared across a locus?",
+    "title": "Units on a genomic track",
     "read": "A bigWig stores numbers attached to positions. These files display fold change over control averaged within 100 bp bins. A narrowPeak row separately encodes a called interval, signal and transformed significance fields.",
-    "decide": "Check the file description, normalization, bin width and y-axis range. Treat negative sentinel values for unavailable statistics separately from measured zero. Inspect the numeric readout before comparing shapes.",
+    "decide": "Normalization, bin width and axis range can alter a track’s appearance. The file description distinguishes negative codes for missing statistics from measured zero. A numeric readout allows comparison even when the plots use different scales.",
     "risk": "Autoscaling lets a weak, broad profile appear as tall as a sharp high signal. Neither height alone provides absolute molecular occupancy.",
-    "checks": [
-      [
-        "Does a blank peak track guarantee zero signal?",
-        "No. Continuous measurements may fall outside a caller’s criteria or be missing entirely."
-      ],
-      [
-        "What does a larger −log10 P value mean?",
-        "A smaller P value under that test. It does not quantify fold change."
-      ]
-    ],
     "lab": "X10",
     "sources": [
       "frip",
@@ -152,25 +91,15 @@
       "ENCFF031FSF",
       "ENCFF928NWQ",
       "uc"
-    ]
+    ],
+    "lead": "A higher negative log P value indicates stronger evidence under the test. The size of the biological change requires a separate measure, and continuous signal can fall below a peak caller’s cutoff."
   },
   {
     "id": "A01",
-    "title": "What can reach the DNA?",
-    "question": "When does a signal support an accessibility claim?",
+    "title": "Access to DNA and protection from cleavage",
     "read": "An insertion, a cleavage and a methyl label each require access to a substrate. ATAC-seq records recoverable Tn5 integrations. DNase-seq reports cuts, FAIRE-seq recovers relatively protein-depleted DNA, and MNase fragments can reflect protection.",
-    "decide": "For a population map, compare enrichment over local background and replicate consistency. To connect two accessible sites on one molecule, select a readout that retains long fragments and their individual labels.",
+    "decide": "Enrichment above local background and consistency between replicates support a population map. Evidence connecting two accessible sites on the same molecule needs long fragments with individual labels.",
     "risk": "A protein can protect a few bases inside an otherwise open interval. The sequence preferences of an enzyme also shape the track.",
-    "checks": [
-      [
-        "Does a narrow trough identify a protein?",
-        "No. Evaluate sequence bias and confirm occupancy with independent factor-directed evidence."
-      ],
-      [
-        "Which signal could increase when DNA is protected?",
-        "Recovery of undigested nucleosome-sized DNA in a protection assay can rise as susceptibility to cleavage falls."
-      ]
-    ],
     "lab": "X03",
     "sources": [
       "ocr",
@@ -178,25 +107,15 @@
       "ata",
       "mnase",
       "fiber0"
-    ]
+    ],
+    "lead": "In a protection assay, more recovered DNA can mean less cleavage. At a candidate binding site, sequence bias can mimic protection, so occupancy needs independent evidence for the factor."
   },
   {
     "id": "A02",
-    "title": "Follow a transposed fragment",
-    "question": "How many molecules do two aligned read ends represent?",
+    "title": "Transposition and fragment identity",
     "read": "ATAC-seq means assay for transposase-accessible chromatin using sequencing. In paired-end data, the two reads delimit one recovered fragment. Each end can provide a local insertion estimate after coordinate handling.",
-    "decide": "Retain a fragment ID for interval counting and a separate end table for insertion profiles. Bulk and Omni-ATAC pool cells. Single-cell and single-nucleus designs retain a cell or nucleus label, sometimes assigned by combinations of barcodes.",
+    "decide": "A fragment identifier supports interval counts, while an end table supports insertion profiles. Bulk and Omni-ATAC pool cells. Single-cell and single-nucleus designs retain a cell or nucleus label, sometimes assigned by combinations of barcodes.",
     "risk": "Counting both mates independently as two fragments inflates depth. Protocol changes can alter background and fragment recovery without a biological change.",
-    "checks": [
-      [
-        "When are two ends useful?",
-        "For cut-site profiles that explicitly use insertion events as the unit."
-      ],
-      [
-        "Can a pooled peak list recover per-cell counts?",
-        "No. It omits molecule identifiers and barcode membership. Return to a fragment table with those fields."
-      ]
-    ],
     "lab": "X04",
     "sources": [
       "ata",
@@ -206,25 +125,15 @@
       "omniatac",
       "sciatac",
       "scatac"
-    ]
+    ],
+    "lead": "Two ends of one fragment can contribute two insertion events to a cut-site profile. A peak list loses the molecular identifiers and barcode assignments needed to reconstruct fragments."
   },
   {
     "id": "A03",
-    "title": "Audit the usable library",
-    "question": "Why might two equally deep libraries have different power?",
+    "title": "Usable fragments and library quality",
     "read": "For each alignment, divide mitochondrial reads by mitochondrial plus non-mitochondrial reads. The fraction in replicate 2 is about 14.79%. Those reads compete for sequencing capacity with usable nuclear molecules.",
-    "decide": "Compare unique nuclear fragments after alignment, quality and duplicate filters. Review insert lengths, excluded intervals, low mappability, complexity and subsampled saturation together. Inspect consistency across replicates before rejecting a library.",
+    "decide": "The number of unique nuclear fragments depends on alignment, quality and duplicate filters. Insert lengths, excluded intervals, mappability, library complexity, subsampled saturation and agreement among replicates together help explain a low yield.",
     "risk": "Duplicate fractions tend to rise when resequencing a finite library. Comparisons at unequal depth can confuse saturation with failed preparation.",
-    "checks": [
-      [
-        "Does a lower mitochondrial fraction guarantee stronger TSS enrichment?",
-        "No. Replicate 2 also has the largest reported TSS score in this experiment."
-      ],
-      [
-        "Can we calculate the insert-size distribution here?",
-        "The local peak extract lacks mate positions. Use the original alignments or a fragment-level report."
-      ]
-    ],
     "lab": "X03",
     "sources": [
       "eAT",
@@ -232,25 +141,15 @@
       "ENCFF534DCE",
       "ENCFF128WZG",
       "ENCFF077FBI"
-    ]
+    ],
+    "lead": "In the K562 example, replicate 2 combines a high mitochondrial fraction with the strongest reported promoter enrichment. Fragment lengths require mate information absent from the peak extract."
   },
   {
     "id": "A04",
-    "title": "Place the insertion once",
-    "question": "What coordinate should enter a footprint profile?",
+    "title": "Insertion coordinates and footprints",
     "read": "Raw aligned ends flank the transposase insertion. For commonly used zero-based conventions, pipelines shift the forward 5′ start by +4 and the reverse exclusive end by −5. A pre-adjusted fragment table may already encode those positions.",
-    "decide": "Read the producer’s coordinate definition before shifting. Compare short-fragment enrichment and periodic longer fragments consistent with protection by one or more nucleosomes. Retain original lengths for insert-size QC.",
+    "decide": "The producer’s coordinate definition determines whether a shift is necessary. Short-fragment enrichment and periodic longer fragments can reflect nucleosome protection. Original lengths remain useful for insert-size quality control.",
     "risk": "A second shift distorts strand spacing at motifs. A BED peak boundary has no raw read orientation and cannot be corrected this way.",
-    "checks": [
-      [
-        "Why document the exclusive end?",
-        "It is one base beyond the last aligned base. Applying a formula for another coordinate convention introduces an offset."
-      ],
-      [
-        "Does one long fragment prove a nucleosome sat at its center?",
-        "No. Fragment lengths are suggestive. Placement is inferred over many fragments under a model."
-      ]
-    ],
     "lab": "X02",
     "sources": [
       "atac",
@@ -258,148 +157,88 @@
       "uc",
       "atacc",
       "nucat"
-    ]
+    ],
+    "lead": "The right boundary of a half-open alignment lies one base beyond its last aligned base. Even a one-base error can shift a footprint profile assembled from many fragments."
   },
   {
     "id": "A05",
-    "title": "Two quality scores, two questions",
-    "question": "Can a sample be rich in both mitochondrial reads and promoter signal?",
+    "title": "Mitochondrial reads and promoter enrichment",
     "read": "Transcription start site (TSS) enrichment aligns insertion profiles to oriented TSSs and compares central signal with a flanking background. FRiP is the fraction of eligible reads or fragments that overlap the specified peaks.",
-    "decide": "Record the TSS annotation, flank windows, smoothing and denominator. Keep the three alignment-level TSS scores separate from the pooled peak file’s FRiP of 40.23%. Compare like definitions across samples.",
+    "decide": "The promoter score depends on the TSS annotation, flank windows, smoothing and denominator. The pooled file’s 40.23% fraction of reads in peaks uses eligible observations across the file. Local interval coverage instead counts bases within 80 kb.",
     "risk": "A broader peak set catches more reads even at the same library quality. The percentage of genome covered by peaks has bases in its denominator.",
-    "checks": [
-      [
-        "Which K562 replicate has the highest TSS score?",
-        "Replicate 2, about 14.14 under its reported scoring convention. It also has the largest mitochondrial fraction."
-      ],
-      [
-        "Why does the locus give 15.29% instead of 40.23%?",
-        "It measures covered bases in an 80 kb window. The other statistic uses eligible sequencing observations across the file."
-      ]
-    ],
     "lab": "X03",
     "sources": [
       "frip",
       "eAT",
       "ENCFF333TAT",
       "ENCFF128WZG"
-    ]
+    ],
+    "lead": "K562 replicate 2 has the largest mitochondrial fraction and the highest reported transcription start site enrichment score, about 14.14. These measures describe different properties of the library."
   },
   {
     "id": "A06",
-    "title": "Count peaks or count bases?",
-    "question": "Why can several rows share a boundary?",
+    "title": "Peak rows, summits and covered bases",
     "read": "narrowPeak stores a summit offset relative to the start. At 5,233,945 the K562 calls include offsets of 98, 320 and 700 bp. Identical spans can therefore retain different local maxima.",
-    "decide": "Keep every row for summit analysis. For covered bases, clip to the region, sort and merge spans. Fixed windows around summits answer a third question and can overlap. Record the selection rule for each file.",
+    "decide": "Summit analysis retains every peak row. Base coverage clips spans to the region, sorts them and merges overlaps. A fixed window around each summit defines another selection rule and can introduce overlaps of its own.",
     "risk": "Pseudoreplicates partition existing data. They cannot replace independent samples. IDR assesses rank consistency and differs from simple presence in two lists.",
-    "checks": [
-      [
-        "Which feature belongs in a motif-centered plot?",
-        "Use the selected summit or motif coordinate with a declared window, because merged boundaries can hide multiple sites."
-      ],
-      [
-        "How many distinct ATAC spans are in this extract?",
-        "There are 22 among 36 rows. The union can join partially overlapping spans as well."
-      ]
-    ],
     "lab": "X02",
     "sources": [
       "ENCFF333TAT",
       "eAT",
       "uc"
-    ]
+    ],
+    "lead": "The K562 window has 36 peak rows but only 22 distinct spans. A union of overlapping spans measures covered DNA, while summit positions preserve local detail for a footprint profile."
   },
   {
     "id": "A07",
-    "title": "Test differential accessibility",
-    "question": "Do GATA1-high and GATA1-low cells differ at a regulatory region?",
+    "title": "Differential accessibility across samples",
     "read": "Two K562 experiments selected the upper and lower 15% of GATA1 staining. Each lists two biological replicate numbers. Independently called peaks will also vary with sequencing depth and the caller.",
-    "decide": "Check whether samples are paired, define a common set of intervals, and count each fragment once per feature under a documented overlap rule. Use replicate-aware count models such as edgeR or DESeq2, inspect normalization and report log fold changes with false discovery rates.",
+    "decide": "A common interval set and a documented overlap rule allow each fragment to count once per feature. Replicate-aware models such as edgeR and DESeq2 can account for pairing. Normalization affects the estimated log fold changes and their false discovery rates.",
     "risk": "Sorting associates GATA1 with cell state. A contrast of sorted groups cannot by itself establish the effect of changing GATA1. A global shift may also invalidate library-size assumptions.",
-    "checks": [
-      [
-        "Is an absent peak in one group a test of change?",
-        "No. It gives a thresholded call. Compare fragment counts in the same interval across samples."
-      ],
-      [
-        "What if batch perfectly separates the groups?",
-        "Report descriptive associations and seek a design in which batch and group overlap."
-      ]
-    ],
     "lab": "X05",
     "sources": [
       "atac",
       "scda",
       "ENCSR956DNB",
       "ENCSR859USB"
-    ]
+    ],
+    "lead": "A peak call records a threshold crossing. Fragment counts over the same region across samples can reveal an association with GATA1 level, provided batch and group can be separated."
   },
   {
     "id": "A08",
     "title": "From sequence motifs to occupancy",
-    "question": "Does an accessible motif identify a bound transcription factor?",
     "read": "A motif scores sequence compatibility. A footprint asks if local insertions are depleted relative to nearby sites after accounting for sequence bias. Factor-directed ChIP measures enrichment of recovered fragments.",
-    "decide": "Match background regions by GC content, length, accessibility and mappability. Inspect bias-adjusted footprints with adequate cut density. Check factor-specific data, such as the CTCF calls here, before claiming occupancy.",
+    "decide": "Background regions matched for GC content, length, accessibility and mappability help interpret motif enrichment. Bias-adjusted footprints require adequate cut density. Factor-specific data, such as the CTCF calls here, provide independent evidence for occupancy.",
     "risk": "Related factors recognize similar motifs. Short residence times, sparse fragments or an enzyme’s preferences can hide or imitate a footprint.",
-    "checks": [
-      [
-        "Can a motif be present in every sample while binding changes?",
-        "Yes. Protein availability and local chromatin may change without altering the motif sequence."
-      ],
-      [
-        "Does a CTCF peak prove a particular loop?",
-        "No. Confirm both anchors and enrichment of the contact relative to an appropriate background."
-      ]
-    ],
     "lab": "X09",
     "sources": [
       "foot",
       "eTF",
       "ENCFF843VHC"
-    ]
+    ],
+    "lead": "Factor availability can change while the motif sequence stays fixed. Evidence for a chromatin contact involves another comparison, with both anchors localized and contact frequency evaluated against background."
   },
   {
     "id": "A09",
-    "title": "Interpret a cell barcode",
-    "question": "Which barcodes represent informative cells or nuclei?",
+    "title": "Barcodes, sparse coverage and doublets",
     "read": "A fragment record often includes chromosome, start, end, barcode and support count. Barcode strings can recur in independent libraries. A small background of fragments can also appear in droplets without intact nuclei.",
-    "decide": "Build library-plus-barcode keys. Inspect depth, TSS enrichment, fraction in peaks, ambient profiles and doublet evidence per sample. Revisit outliers within plausible rare populations before filtering.",
+    "decide": "A barcode and its library together identify a profile. Per-sample depth, promoter enrichment, peak fraction, ambient signal and doublet evidence help identify outliers. A rare population can have its own distribution of these measures.",
     "risk": "Summing the support column as if every supporting read were a distinct molecule can undo deduplication.",
-    "checks": [
-      [
-        "Can one low-depth barcode establish a closed promoter?",
-        "No. Sparse sampling often leaves accessible sites unobserved."
-      ],
-      [
-        "Why review a cluster with two lineage signatures?",
-        "A doublet can combine nuclear profiles. Check depth and neighbors before interpreting a new cell state."
-      ]
-    ],
     "lab": "X04",
     "sources": [
       "eSC",
       "scat",
       "arch",
       "archErr"
-    ]
+    ],
+    "lead": "Sparse sampling can leave open sites unobserved. Conversely, two nuclei sharing a barcode can create an apparent cell state that merits a closer look at depth and neighboring profiles."
   },
   {
     "id": "A10",
-    "title": "Build a cell-by-feature map",
-    "question": "What drives separation between cells on an embedding?",
+    "title": "Cell-by-feature matrices and embeddings",
     "read": "Peak matrices emphasize called regions. Fixed tiles also cover regions omitted by a peak caller. Term frequency–inverse document frequency (TF–IDF) downweights ubiquitous features before latent semantic indexing (LSI) summarizes variation.",
-    "decide": "Inspect correlations of components with library depth, batch and biological markers before clustering. Compare peak and tile solutions. Use chromVAR deviations with matched backgrounds to summarize motif-associated accessibility.",
+    "decide": "Associations of components with depth, batch and biological markers can differ between peak and tile representations. The chromVAR method uses matched backgrounds to summarize deviations in motif-associated accessibility.",
     "risk": "A gene activity score pools accessibility near a gene. Calling that score RNA expression would change the observable.",
-    "checks": [
-      [
-        "Should the first LSI component always be removed?",
-        "Inspect it first. A depth association and biological structure may coincide, and removal can erase useful signal."
-      ],
-      [
-        "Does a motif deviation uniquely identify one active protein?",
-        "No. Shared sequence specificity and correlated open regions can produce similar scores."
-      ]
-    ],
     "lab": "X04",
     "sources": [
       "atlass",
@@ -407,49 +246,29 @@
       "arch",
       "archErr",
       "chrome"
-    ]
+    ],
+    "lead": "A component correlated with sequencing depth can also carry biological structure. Similar motif scores can arise from shared sequence preferences or correlated accessible regions."
   },
   {
     "id": "A11",
-    "title": "Use samples as replicates",
-    "question": "Do more cells make a group difference reliable?",
+    "title": "Samples as replicates in single-cell assays",
     "read": "Cells from one biological sample share exposures and preparation. Pseudobulk sums raw feature counts within each sample and cell type, retaining one profile per sample for that cell type.",
-    "decide": "Check cell numbers and depth per group. Compare within-type changes separately from changes in cell composition. Model donor pairing when appropriate. For paired ATAC and RNA, preserve cell linkage and the sample hierarchy.",
+    "decide": "Depth and cell counts vary by group. Within-type changes and shifts in cell proportions represent different outcomes. Paired ATAC and RNA analyses depend on cell linkage and the hierarchy of cells within samples, including donor pairing where present.",
     "risk": "Treating every cell as independent can produce thousands of apparent discoveries even between arbitrary groups drawn from the same condition.",
-    "checks": [
-      [
-        "What can one donor per treatment establish?",
-        "Descriptive differences between those donors. Sampling more of their cells does not resolve donor confounding."
-      ],
-      [
-        "Can aligned ATAC and RNA clusters establish same-cell measurements?",
-        "Only a joint assay with linked identifiers supports that reading. Alignment between datasets estimates correspondence."
-      ]
-    ],
     "lab": "X05",
     "sources": [
       "scda",
       "scat",
       "share"
-    ]
+    ],
+    "lead": "More cells from the same donors improve within-donor estimates. A comparison confounded by donor remains descriptive, and matching two datasets estimates correspondence unless the assay links cell identities."
   },
   {
     "id": "A12",
-    "title": "Choose a different accessibility assay",
-    "question": "Can two distant sites be open on one DNA molecule?",
+    "title": "Accessibility along one DNA molecule",
     "read": "DNase hypersensitivity locates accessible cuts. FAIRE measures relative recovery after extraction. MNase-seq profiles protected fragments. NOMe-seq combines introduced GpC labeling with native CpG information where contexts can be separated.",
-    "decide": "For co-accessibility on individual long molecules, inspect spanning Fiber-seq or nanopore reads. Retain molecule IDs, callable sites and uncovered gaps. For population-scale placement, compare protection profiles and cleavage biases.",
+    "decide": "Spanning Fiber-seq or nanopore reads can retain molecule identity, callable sites and gaps. Population estimates of nucleosome placement instead depend on aggregate protection profiles and cleavage biases.",
     "risk": "Two peaks in bulk data can arise from disjoint cell populations. Short reads do not retain linkage over a gap longer than the observed fragment.",
-    "checks": [
-      [
-        "How can labeling fail to report access?",
-        "A molecule may lack an informative target base or a confident call in that interval."
-      ],
-      [
-        "Which measurement resolves absolute physical distance?",
-        "None of these measures spatial distance directly. A calibrated imaging experiment can address that question."
-      ]
-    ],
     "lab": "X20",
     "sources": [
       "ocr",
@@ -459,25 +278,15 @@
       "nano",
       "mnase",
       "trace"
-    ]
+    ],
+    "lead": "An uncalled interval can lack an informative base. Even when two accessible sites occur on one molecule, their distance in the nucleus requires a physical measurement such as calibrated imaging."
   },
   {
     "id": "H01",
-    "title": "Identify the protein first",
-    "question": "Does a different histone name mean a chemical change?",
+    "title": "Histone variants and modified proteins",
     "read": "The core contains H2A, H2B, H3 and H4. H1 associates with linker DNA. Flexible tails and folded domains offer different surfaces for interactions. H2A.Z, H2A.X, H3.3 and the centromeric CENP-A have distinct protein sequences.",
-    "decide": "Choose a family, accession and species in the residue browser. Check whether the reagent recognizes the intended variant or a shared epitope. Keep histone exchange and proteolytic clipping separate from covalent modification.",
+    "decide": "The family, accession and species identify the protein, while a reagent may recognize either that variant or a shared epitope. Histone exchange and proteolytic clipping are distinct from covalent modification.",
     "risk": "Substituting a variant can change a peptide’s sequence or numbering. A fall in a tail-directed signal can also follow loss of the epitope.",
-    "checks": [
-      [
-        "Is H3.3 an H3 methylation state?",
-        "No. It is a variant that can itself carry multiple chemical states."
-      ],
-      [
-        "What does γH2AX add to a variant name?",
-        "It identifies phosphorylated H2A.X, conventionally at Ser139 in the human damage-response marker."
-      ]
-    ],
     "lab": "X06",
     "sources": [
       "hdb",
@@ -486,124 +295,74 @@
       "clip",
       "clipErr",
       "h2ax"
-    ]
+    ],
+    "lead": "A histone variant can carry several chemical states. In the human damage response, γH2A.X conventionally denotes H2A.X phosphorylated at Ser139."
   },
   {
     "id": "H02",
-    "title": "Decode a histone mark",
-    "question": "Where exactly is H3K4me3 on a protein sequence?",
+    "title": "Histone residue numbering and mark identity",
     "read": "Read H3 as the family, K as lysine, 4 as the conventional site and me3 as trimethylation. In CHHM’s human H3.1 entry P68431, the amino acid row includes the initiator methionine. Site K4 therefore maps to sequence K5.",
-    "decide": "Inspect both source rows and verify the residue letter. Save the accession, isoform, site convention and chemical state with the workbook coordinate before joining another catalog.",
+    "decide": "The residue letter can be checked against both workbook rows. Linking this entry to another catalog depends on the accession, isoform, numbering convention, chemical state and original workbook coordinate.",
     "risk": "A global offset rule can silently move a mark to the wrong residue in another protein or reference. Site zero in this workbook requires special attention to the initiating residue.",
-    "checks": [
-      [
-        "Does a cell labeled meX resolve a methyl state?",
-        "No. Keep that observation ambiguous even when a neighboring row carries a specific state."
-      ],
-      [
-        "Can the same residue appear in several rows?",
-        "Yes. Different reported states and different levels of specificity can occupy separate cells."
-      ]
-    ],
     "lab": "X06",
     "sources": [
       "chwb",
       "manual",
       "chhm"
-    ]
+    ],
+    "lead": "A single residue can appear in several database entries. Evidence for a specific methylation state in one entry leaves the chemical state in a less specific record unresolved."
   },
   {
     "id": "H03",
-    "title": "Read methylation in context",
-    "question": "What changes when the number after “me” changes?",
+    "title": "Histone methylation states and RNA output",
     "read": "Lysine can carry one, two or three methyl groups. H3K4me3 often accumulates near active promoters, while H3K4me1 is frequent at candidate enhancers. H3K9me3 commonly marks constitutive heterochromatin and H3K27me3 can mark Polycomb-associated repression.",
-    "decide": "Check the particular state, distribution, tissue and additional signals. Combine H3K4me1 with H3K27ac, accessibility and transcriptional evidence before prioritizing an active enhancer. Review dimethyl states separately.",
+    "decide": "H3K4me1 together with H3K27ac, accessibility and transcriptional evidence can help prioritize an active enhancer. Tissue, genomic distribution and the exact chemical state matter, including the separate evidence for dimethylation.",
     "risk": "The number of methyl groups is a chemical identity. Treating it as a quantitative activity scale would rank unrelated processes.",
-    "checks": [
-      [
-        "Can promoter-associated H3K4me3 establish transcription rate?",
-        "No. Measure nascent or mature RNA with a specified time scale."
-      ],
-      [
-        "Does an H3K27ac peak exclude H3K27me3 throughout the region?",
-        "No. A single side chain cannot carry both states simultaneously, but different copies and cells can contribute either state."
-      ]
-    ],
     "lab": "X10",
     "sources": [
       "road",
       "hc",
       "hroles",
       "chwb"
-    ]
+    ],
+    "lead": "Different copies of a histone can carry different methylation states at the same residue. Measuring transcription on a defined time scale requires a corresponding RNA assay."
   },
   {
     "id": "H04",
-    "title": "Read the shape of a mark",
-    "question": "Why can a gene body appear as a broad signal?",
+    "title": "Genomic profiles of histone marks",
     "read": "H3K36me3 often extends through transcribed gene bodies. H3K79 methylation can also accompany transcription. H4K20 has distinct methyl states linked to different chromatin contexts. The human globin locus illustrates differences across coding and noncoding transcription.",
-    "decide": "Orient genes by strand and compare input-adjusted profiles across promoters and bodies. Match expression, gene length and mappability before interpreting a metagene average. Inspect individual loci for exceptions.",
+    "decide": "Comparing input-adjusted promoter and gene-body profiles depends on strand orientation. Expression, gene length and mappability affect metagene averages, which can obscure exceptions at individual loci.",
     "risk": "Collapsing an extended domain to its strongest base discards most of its extent. Restricting to short peaks may select a small atypical subset.",
-    "checks": [
-      [
-        "Why reverse a minus-strand gene in a metagene plot?",
-        "To align transcription start and end positions in the same biological direction as other genes."
-      ],
-      [
-        "Does a workbook entry imply a K562 signal here?",
-        "No. A protein-level record has no genomic coordinate. This viewer supplies only three histone-mark tracks."
-      ]
-    ],
     "lab": "X10",
     "sources": [
       "glob",
       "chhm",
       "hroles",
       "hc"
-    ]
+    ],
+    "lead": "A gene-body profile aligns genes in the direction of transcription. Only marks with genomic localization can enter that profile, and the example locus includes three such tracks."
   },
   {
     "id": "H05",
-    "title": "Resolve methyl-state ambiguity",
-    "question": "Can a mass shift alone identify an arginine isomer?",
+    "title": "Ambiguity in arginine methylation",
     "read": "A monomethylarginine can be distinguished from a dimethylarginine by mass. Symmetric and asymmetric dimethylarginine share a mass and differ in the placement of the two groups. CHHM also distinguishes lysine and glutamine labels.",
-    "decide": "Preserve the reported specificity. At H3R2, H3R8, H3R17, H3R26 or H4R3, inspect the actual variant and state. Use diagnostic fragments, validated binders or other orthogonal evidence to discriminate isomers.",
+    "decide": "At H3R2, H3R8, H3R17, H3R26 and H4R3, the reported variant and specificity constrain interpretation. Diagnostic fragments, validated binders or independent chemical evidence can distinguish the isomers.",
     "risk": "Adding an ambiguous row to each compatible state inflates the evidence. Database symbols within one cell may refer to overlapping reports.",
-    "checks": [
-      [
-        "What is the right label for “sym/asym me2”?",
-        "Dimethylated arginine with unresolved symmetry. Do not assign it to either resolved isomer."
-      ],
-      [
-        "Can a database count stand in for independent experiments?",
-        "No. Follow the underlying study links and experimental evidence levels before counting support."
-      ]
-    ],
     "lab": "X07",
     "sources": [
       "chwb",
       "hist",
       "manual",
       "newh"
-    ]
+    ],
+    "lead": "A dimethylated arginine with unresolved symmetry can represent either isomer. Assigning an isomer requires a closer look at the underlying experiments and the specificity of the reported measurement."
   },
   {
     "id": "H06",
     "title": "Acetylation and other acyl groups",
-    "question": "Does a signal identify the exact acyl group?",
     "read": "Lysine acetylation changes charge and interaction surfaces. Other acyl groups differ in size, charge or stereochemistry. The workbook records acetylation at many H3 and H4 sites and also indexes crotonylation, lactylation and additional acylations.",
-    "decide": "Match an antibody to a specific modified peptide and test related epitopes. Compare site-resolved mass spectrometry with a genomic assay. Keep the L- and D-lactyl observations in mouse testis separate from the human catalog.",
+    "decide": "An antibody’s response to related epitopes affects its specificity for a modified peptide. Site-resolved mass spectrometry complements genomic localization. The L- and D-lactyl observations in mouse testis lie outside the human catalog.",
     "risk": "An acylation label alone cannot establish its metabolic source. Sample processing and chemically similar epitopes can change the apparent result.",
-    "checks": [
-      [
-        "Is N-terminal acetylation interchangeable with H3K27ac?",
-        "No. The first refers to the protein terminus and the second to a lysine side chain."
-      ],
-      [
-        "Can a new chemical identification be added to the K562 tracks?",
-        "Only if a compatible genomic measurement exists. Chemical evidence alone belongs in the residue reference."
-      ]
-    ],
     "lab": "X07",
     "sources": [
       "acyl",
@@ -613,25 +372,15 @@
       "aceto",
       "ab",
       "chwb"
-    ]
+    ],
+    "lead": "Acetylation of the protein terminus and acetylation of a lysine side chain describe different chemical events. Either assignment needs compatible localization data to support a genomic claim."
   },
   {
     "id": "H07",
-    "title": "Look beyond acetyl and methyl",
-    "question": "Which unusual changes have evidence, and at what scale?",
+    "title": "Ubiquitination and other histone modifications",
     "read": "CHHM indexes phosphorylation, ubiquitination, SUMO and UFM attachment, ADP-ribose, sugars, citrullination and more. UV-induced DNA crosslinks have separate labels. Human H2AK119ub and H2BK120ub involve different substrates despite the common modifier.",
-    "decide": "Check site localization, chain evidence, organism and treatment. Compare the catalog with H3Q5 monoamine studies. Separate histaminylation, serotonylation and dopaminylation when interpreting measurements at that site.",
+    "decide": "Site localization, chain evidence, organism and treatment determine how an annotation relates to a study. At H3Q5, histaminylation, serotonylation and dopaminylation represent distinct monoamine modifications.",
     "risk": "Experimental induction, sequence similarity and direct observation carry different evidential weight. A modified peptide alone cannot identify a genomic region.",
-    "checks": [
-      [
-        "Does an anti-ubiquitin track specify H2BK120ub?",
-        "No. Many proteins carry ubiquitin. Histone, residue and state require specific evidence."
-      ],
-      [
-        "Why separate a UV crosslink from a regulatory mark?",
-        "The induced covalent adduct identifies a contact under those experimental conditions. Its formation has a different interpretation."
-      ]
-    ],
     "lab": "X07",
     "sources": [
       "chhm",
@@ -639,50 +388,30 @@
       "newh",
       "chwb",
       "ub"
-    ]
+    ],
+    "lead": "Many proteins carry ubiquitin. Assigning a histone modification requires evidence for the substrate, residue and state. An induced crosslink instead records a contact under the experimental conditions."
   },
   {
     "id": "H08",
     "title": "Writers, readers and erasers",
-    "question": "Which experiment supports a biochemical role?",
     "read": "A writer adds a chemical group, an eraser removes one and a reader recognizes a state. A single protein may have multiple roles. In the H3Q5 study, transglutaminase 2 could exchange monoamines, and histaminylation influenced WDR5 binding.",
-    "decide": "Pair a defined substrate and modification with an assay for catalysis or binding. Then ask whether the same variant, neighboring marks and cell-cycle stage were present in the genomic sample.",
+    "decide": "A catalytic or binding assay pairs a defined substrate with a modification. Its relevance to a genomic sample depends on the histone variant, neighboring marks and cell-cycle stage.",
     "risk": "Co-localization of an enzyme and a mark cannot distinguish deposition, recognition, recruitment by another factor or a common chromatin environment.",
-    "checks": [
-      [
-        "Does binding alone identify a writer?",
-        "No. Demonstrate transfer of a defined group to the substrate under controlled conditions."
-      ],
-      [
-        "Why test modified neighboring residues?",
-        "Adjacent chemistry can alter recognition by readers and by the antibody used to observe the site."
-      ]
-    ],
     "lab": "X06",
     "sources": [
       "hist",
       "hcross",
       "his",
       "ab"
-    ]
+    ],
+    "lead": "Transfer of a defined group to a substrate supports a writer function. Nearby modifications can alter recognition by both a reader protein and the antibody used to detect the site."
   },
   {
     "id": "H09",
-    "title": "Select an occupancy assay",
-    "question": "What did immunoprecipitation recover?",
+    "title": "Immunoprecipitation and occupancy",
     "read": "ChIP-seq enriches fragments associated with a target epitope. Native preparations retain stable associations. Crosslinking can preserve indirect associations. ChIP-exo and ChIP-nexus refine fragment boundaries, while ChIPmentation uses transposition for library generation.",
-    "decide": "Match the input DNA and document nonspecific background. Expect different shapes from a transcription factor, an elongating polymerase, a remodeler and a broad histone modification. Trace each file to the antibody and its controls.",
+    "decide": "The expected profile differs for a transcription factor, an elongating polymerase, a remodeler and a broad histone modification. Matched input DNA, nonspecific background and the identity of the antibody and its controls help explain those shapes.",
     "risk": "A crosslinked peak may arise from a complex. Peak width reflects fragmentation and recovery as well as biological location.",
-    "checks": [
-      [
-        "Can input DNA validate antibody specificity?",
-        "No. Input informs background and copy number. Reagent specificity requires separate validation."
-      ],
-      [
-        "Does a more precise boundary establish direct binding?",
-        "No. It localizes the recovered complex more tightly under that assay’s assumptions."
-      ]
-    ],
     "lab": "X09",
     "sources": [
       "eHI",
@@ -692,25 +421,15 @@
       "chipn",
       "chipt",
       "landt"
-    ]
+    ],
+    "lead": "Input DNA captures background and copy-number effects. Validating antibody specificity is a separate step, even when the assay localizes the recovered complex to a narrow interval."
   },
   {
     "id": "H10",
-    "title": "Compare targeted cleavage and insertion",
-    "question": "How does the enzyme alter the signal?",
+    "title": "Targeted cleavage and insertion",
     "read": "CUT&RUN releases DNA near antibody-bound targets by tethered nuclease cleavage. CUT&Tag integrates adapters near antibody-bound sites with a tethered transposase. The resulting fragment spectra and biases can differ.",
-    "decide": "Check target specificity, negative controls, background at open chromatin and fragment lengths. Inspect library complexity before deciding how identical endpoints should contribute, particularly with low input and constrained cleavage sites.",
+    "decide": "Target specificity, negative controls, open-chromatin background and fragment lengths inform interpretation. Library complexity helps assess repeated endpoints, especially at low input or under constrained cleavage.",
     "risk": "Applying ChIP filters unchanged can discard short informative fragments or misclassify accessible-background signal. Compare each assay against a suitable control.",
-    "checks": [
-      [
-        "Can identical endpoints arise without amplification?",
-        "Yes. Tethered cleavage may repeatedly recover preferred positions from independent molecules."
-      ],
-      [
-        "What would suggest accessible-background contamination?",
-        "Unexpected overlap with open sites in a negative control warrants inspection of enrichment, specificity and protocol details."
-      ]
-    ],
     "lab": "X08",
     "sources": [
       "cutrun",
@@ -718,25 +437,15 @@
       "nfcutandrun",
       "ab",
       "cutac"
-    ]
+    ],
+    "lead": "Independent molecules can yield the same preferred cleavage position. Enrichment at open sites in a negative control can expose background that warrants a closer look at specificity and protocol."
   },
   {
     "id": "H11",
-    "title": "Choose peaks, domains or tiles",
-    "question": "How should a diffuse signal enter a comparison?",
+    "title": "Peaks, broad domains and tiles",
     "read": "The selected H3K27me3 narrowPeak file has no calls in the 80 kb window. Its separate continuous profile is present. The storage format and calling parameters describe one analysis of a potentially extended signal.",
-    "decide": "Review the matched input, antibody lot, cross-reactivity and replicate concordance. Consider broad-region calls, tiled counts or continuous profiles for extended marks. Reserve summit analysis for well-localized enrichment.",
+    "decide": "Matched input, antibody lot, cross-reactivity and replicate agreement affect the comparison. Broad regions, tiled counts and continuous profiles can capture extended marks. A summit is most informative when enrichment is well localized.",
     "risk": "Absence of a call is conditional on depth, caller and thresholds. Treating all uncalled bases as biologically depleted overstates the evidence.",
-    "checks": [
-      [
-        "What can a table with no overlapping calls still tell us?",
-        "Its interval coverage in this window is zero under that specific call set."
-      ],
-      [
-        "Why keep the control and result together?",
-        "Mappability and copy-number effects can also elevate read depth. A compatible control helps identify them."
-      ]
-    ],
     "lab": "X10",
     "sources": [
       "ab",
@@ -745,97 +454,57 @@
       "ENCFF031FSF",
       "ENCFF928NWQ",
       "csaw"
-    ]
+    ],
+    "lead": "A call set with no intervals in a window has zero called coverage there. A continuous signal may still be present, with mappability and copy number contributing to its depth."
   },
   {
     "id": "H12",
-    "title": "Can we see a global shift?",
-    "question": "What disappears when every library is scaled to the same total?",
+    "title": "Global changes and library scaling",
     "read": "Sequencing samples relative abundances. A uniform reduction across the genome can leave the proportions among loci unchanged. FRiP can differ between targets even if their absolute abundance is unknown.",
-    "decide": "Specify the intended unit per cell, per genome or per nucleosome. External reference chromatin and calibrated internal standards address distinct recovery assumptions. Total histone signal can help ask about local nucleosome density.",
+    "decide": "Abundance per cell, per genome and per nucleosome can change independently. External reference chromatin and calibrated internal standards depend on different recovery assumptions. Total histone signal can help assess local nucleosome density.",
     "risk": "A reference is useful only if its amount and recovery are comparable for the contrast. A normalization constant cannot reconstruct an absent calibrator.",
-    "checks": [
-      [
-        "Why can equal total counts hide depletion?",
-        "Scaling divides away a common factor affecting all sites. The observed composition may be unchanged."
-      ],
-      [
-        "Can the H3K27ac and H3K4me3 FRiPs rank mark abundance?",
-        "No. Antibody recovery, peak sets, background and library characteristics differ."
-      ]
-    ],
     "lab": "X08",
     "sources": [
       "rx",
       "ic",
       "frip"
-    ]
+    ],
+    "lead": "Scaling every library to a common total can erase a proportional change across all sites. A difference in peak fractions can also reflect antibody recovery, peak definitions or background."
   },
   {
     "id": "H13",
-    "title": "Test apparent bivalency",
-    "question": "Can two overlapping marks occupy one nucleosome?",
+    "title": "Evidence for bivalent chromatin",
     "read": "An overlap of H3K4me3 and H3K27me3 in bulk maps may mix cells, alleles or adjacent nucleosomes. A sequential enrichment or a co-occurrence assay can preserve finer physical linkage.",
-    "decide": "Inspect fragment size and whether both antibodies interrogate the same retained complex. Require specificity controls and biological replication. Assess whether the evidence resolves a particle, a histone copy or a longer fragment.",
+    "decide": "Fragment size determines how much DNA may link the marks. Specificity controls and biological replication strengthen evidence that both antibodies interrogate the same retained complex and help define the resolution of the claim.",
     "risk": "Calling a promoter bivalent from two separate populations hides heterogeneity. Even a doubly recovered nucleosome contains two H3 copies.",
-    "checks": [
-      [
-        "Does a shared genomic coordinate establish co-occupancy?",
-        "No. It identifies a region worth testing with linked measurements."
-      ],
-      [
-        "Can mononucleosome evidence localize both marks to the same tail?",
-        "No. The marks could reside on the two H3 copies. Tail-resolved evidence is needed."
-      ]
-    ],
     "lab": "X20",
     "sources": [
       "co",
       "hcross",
       "ab"
-    ]
+    ],
+    "lead": "Overlapping tracks identify candidates for linked measurements. Even on one nucleosome, two modifications could occupy different H3 copies. Placing them on one tail requires finer evidence."
   },
   {
     "id": "H14",
-    "title": "Decode a chromatin state model",
-    "question": "What does a state color on a genome browser mean?",
+    "title": "Chromatin state models",
     "read": "ChromHMM learns recurring combinations of mark observations in genomic bins. Emission probabilities describe mark patterns conditional on a state. Transition probabilities describe relationships between successive bins.",
-    "decide": "Review the training tissues, binarization, input marks and emission matrix. Compare a proposed promoter label with independent transcription and genomic annotations. Mark imputed tracks and keep a missing input distinct from a measured negative.",
+    "decide": "Training tissues, binarization, input marks and the emission matrix describe the fitted model. Independent transcriptional evidence and annotations can support a promoter label. Imputed tracks, missing inputs and measured negatives carry different information.",
     "risk": "A model state is an inference at its design resolution. Three overlapping peak tracks cannot recover the trained state labels or show an enhancer’s target.",
-    "checks": [
-      [
-        "Are state numbers comparable between fits?",
-        "Only after matching their learned profiles and definitions. The numbers themselves are arbitrary."
-      ],
-      [
-        "What should accompany a state annotation?",
-        "Include the model version, input set, tissue, bin size and the evidence used for its functional label."
-      ]
-    ],
     "lab": "X10",
     "sources": [
       "state",
       "road",
       "ENCFF031FSF"
-    ]
+    ],
+    "lead": "State numbers are arbitrary across fits. Their interpretation follows the learned signal profiles, input tracks, tissue, model version and bin size, together with evidence for any functional label."
   },
   {
     "id": "M01",
-    "title": "Name the modified substrate",
-    "question": "Which molecule carries the methyl group?",
+    "title": "The substrate of a methylation signal",
     "read": "DNA 5-methylcytosine (5mC) can be oxidized to 5-hydroxymethylcytosine (5hmC), 5-formylcytosine (5fC) and 5-carboxylcytosine (5caC). DNA N6-methyladenine (6mA), RNA m⁶A and methylated histone side chains are separate analytes.",
-    "decide": "Record substrate, base or residue, strand, local sequence and species. In accessibility maps, distinguish an experimentally deposited methyl label from modifications already present in the sample.",
+    "decide": "The interpretation depends on the substrate, base or residue, strand, local sequence and species. An experimentally deposited label in an accessibility assay has a different origin from a modification present before labeling.",
     "risk": "A generic “methylated” flag obscures the base chemistry. An adenine mark introduced to label exposed DNA cannot establish native human 6mA.",
-    "checks": [
-      [
-        "What can a bisulfite-protected CpG represent?",
-        "Under standard conditions it can represent 5mC or 5hmC, with possible contributions from incomplete conversion."
-      ],
-      [
-        "Why is GpC context important in NOMe-seq?",
-        "Introduced GpC labeling reports access. Overlap with endogenous CpG context can make certain positions ambiguous."
-      ]
-    ],
     "lab": "X11",
     "sources": [
       "mchem",
@@ -843,75 +512,45 @@
       "nome",
       "rnachem",
       "fiber0"
-    ]
+    ],
+    "lead": "Conventional bisulfite protection can reflect 5mC, 5hmC or incomplete conversion. Introduced GpC labeling reports DNA access, with ambiguity at sites that also contain an endogenous CpG."
   },
   {
     "id": "M02",
-    "title": "Audit a bisulfite library",
-    "question": "Which parts of a WGBS read support a reliable call?",
+    "title": "Quality of bisulfite sequencing libraries",
     "read": "Whole-genome bisulfite sequencing (WGBS) usually reads converted unmodified cytosine as T on the cytosine-bearing strand. Reduced sequence complexity complicates unique alignment. A reverse-oriented read requires strand-aware decoding.",
-    "decide": "Inspect conversion controls, contamination, duplicate handling, alignment direction and methylation by read position. Avoid counting the same cytosine twice in overlapping mates. Keep methylated and total callable counts where available.",
+    "decide": "Conversion controls, contamination, duplicate handling, alignment direction and methylation by read position can reveal technical effects. Each callable cytosine contributes once per template even when mates overlap. Original methylated and total counts preserve coverage information.",
     "risk": "Incomplete conversion can inflate protection. End repair and biased read positions can also distort reported fractions. The processed K562 percentages lack individual read cycles.",
-    "checks": [
-      [
-        "What would unexpected protection of an unmethylated control suggest?",
-        "Check conversion efficiency, mapping and control identity before interpreting low biological signals."
-      ],
-      [
-        "Why check strand agreement before pooling?",
-        "Strand imbalance can reflect mapping or processing bias, allele variation or genuine strand-specific biology."
-      ]
-    ],
     "lab": "X11",
     "sources": [
       "eME",
       "wg",
       "nfmethylseq",
       "ENCFF750NZN"
-    ]
+    ],
+    "lead": "Poor conversion can obscure a weak signal. Strand imbalance may reflect processing, mapping, genetic variation or strand-specific biology, making control identity and mapping quality essential to interpretation."
   },
   {
     "id": "M03",
-    "title": "Define the observable CpGs",
-    "question": "Why do two valid methylomes cover different sites?",
+    "title": "CpG coverage and assay design",
     "read": "WGBS aims for broad coverage. Post-bisulfite adaptor tagging (PBAT) changes the relationship between conversion and library representation. Reduced representation bisulfite sequencing (RRBS) enriches selected restriction fragments. Capture and amplicon designs restrict the target further.",
-    "decide": "Write down the eligible set, observed set and shared callable set for each analysis. Match assemblies first. For the hg19 RRBS file, assess remapping and CpG conservation before any GRCh38 comparison.",
+    "decide": "Even on one assembly, the eligible sites, observed sites and sites callable in both files can differ. The hg19 RRBS file needs remapping and a check of CpG conservation before comparison with GRCh38 records.",
     "risk": "Comparing genome-wide means over different panels can reflect selection of CpG-rich regions. Unassayed positions have no methylation estimate.",
-    "checks": [
-      [
-        "Does whole-genome mean every CpG was measured?",
-        "No. Coverage, mapping and filters can remove individual sites."
-      ],
-      [
-        "Can raising depth restore CpGs absent from a targeted panel?",
-        "Extra sequencing improves sampling within the panel. The design still excludes other targets."
-      ]
-    ],
     "lab": "X12",
     "sources": [
       "meth",
       "ENCSR000DFK",
       "ENCFF001TOL",
       "wg"
-    ]
+    ],
+    "lead": "Coverage and mapping filters determine which sites survive analysis. Deeper sequencing can improve sampling inside a targeted panel while leaving other sites outside its design."
   },
   {
     "id": "M04",
-    "title": "Decode the direction of conversion",
-    "question": "Does a T mean a modified or an unmodified base?",
+    "title": "Direction of cytosine conversion",
     "read": "On the analytical C strand, standard bisulfite and enzymatic methyl sequencing (EM-seq) usually preserve 5mC and 5hmC as C. TET-assisted pyridine borane sequencing (TAPS) instead converts those bases into a T readout.",
-    "decide": "Identify the protocol and any protected or reducible intermediates before counting. Check known modified and unmodified controls. Compare the common callable CpGs while preserving platform-specific zeroes and gaps.",
+    "decide": "Protected or reducible intermediates and known modified and unmodified controls establish the direction of conversion. A comparison at shared callable CpGs retains the distinction between measured zero and a missing value in each platform.",
     "risk": "Reusing a bisulfite parser without verifying the chemistry can invert a comparison. Rare oxidized bases can contribute to some channels.",
-    "checks": [
-      [
-        "Can standard EM-seq separate 5mC from 5hmC?",
-        "Both normally contribute to the protected signal. Add selective measurements for a distinction."
-      ],
-      [
-        "Why inspect sequence context when platforms agree on average?",
-        "Opposite biases in GC-rich or poorly covered contexts can cancel in a global mean."
-      ]
-    ],
     "lab": "X14",
     "sources": [
       "methyl",
@@ -919,25 +558,15 @@
       "em",
       "err1",
       "emm"
-    ]
+    ],
+    "lead": "Two chemistries can agree on the global mean while differing in GC-rich or poorly covered regions. The meaning of a C or T depends on the reaction used to generate it."
   },
   {
     "id": "M05",
-    "title": "Separate 5mC and 5hmC",
-    "question": "How can two protected signals reveal hydroxymethylation?",
+    "title": "Resolving 5mC and 5hmC",
     "read": "Conventional bisulfite protection includes 5mC and 5hmC. Oxidative bisulfite (oxBS) removes the 5hmC contribution under ideal conversion. Their difference can estimate 5hmC on matched material. TAB-seq and ACE-seq instead target 5hmC.",
-    "decide": "Check shared sites, conversion controls and the covariance of paired estimates. For a difference, combine variances and subtract twice the covariance. Compare the direct channels of TAPSβ and CAPS with joint multi-base methods.",
+    "decide": "At shared sites, the variance of a difference equals the sum of the two variances minus twice their covariance. Conversion controls inform that comparison. TAPSβ and CAPS provide direct channels for comparison with joint multi-base methods.",
     "risk": "Noise or conversion mismatch can give a negative difference. Preserve the estimate and uncertainty, or explicitly fit a constrained model with stated assumptions.",
-    "checks": [
-      [
-        "Does a negative estimate prove negative abundance?",
-        "No. The underlying fraction cannot be negative. The unconstrained difference can be."
-      ],
-      [
-        "Why might a joint method help?",
-        "Linked chemistry can retain distinctions on the same original molecule, subject to its own recovery and calling errors."
-      ]
-    ],
     "lab": "X13",
     "sources": [
       "ox",
@@ -945,74 +574,44 @@
       "tab",
       "ace",
       "emm"
-    ]
+    ],
+    "lead": "Subtracting two noisy channels can produce a negative estimate even though the true fraction is bounded by zero. Linked measurements retain molecular context but introduce their own recovery and calling errors."
   },
   {
     "id": "M06",
-    "title": "Interpret a rare base",
-    "question": "How can a weak signal survive a detection-limit check?",
+    "title": "Rare cytosines and detection limits",
     "read": "5fC and 5caC are downstream oxidation products. Methylation-assisted bisulfite sequencing (MAB-seq) can report them together at eligible CpGs. Chemical reduction combined with another readout can help separate 5fC.",
-    "decide": "Use unmodified, positive and process controls to bound background. For claims of endogenous mammalian 6mA, audit microbial material, reagents, RNA carryover and model-specific errors. Seek confirmation by independent analytical chemistry.",
+    "decide": "Unmodified, positive and process controls help bound background. In reports of endogenous mammalian 6mA, microbial material, reagents, RNA carryover and model-specific errors are alternative explanations that independent analytical chemistry can help assess.",
     "risk": "A small fraction of false calls can dominate a rare signal. A positive read from one method may not identify the proposed base.",
-    "checks": [
-      [
-        "Can MAB-seq alone partition its combined channel?",
-        "No. A selective measurement with compatible coverage is needed to assign the two contributions."
-      ],
-      [
-        "What should accompany a low abundance claim?",
-        "Give detection and quantification limits, observed background, uncertainty and species-specific validation."
-      ]
-    ],
     "lab": "X14",
     "sources": [
       "mab",
       "mchem",
       "art",
       "redbs"
-    ]
+    ],
+    "lead": "A weak signal needs a species-specific measurement, a background estimate and separate limits for detection and quantification. Compatible coverage matters when separating contributions from different bases."
   },
   {
     "id": "M07",
-    "title": "Read enrichment as enrichment",
-    "question": "Can a methylated fragment yield a site percentage?",
+    "title": "Enrichment of methylated fragments",
     "read": "MeDIP-seq enriches fragments using an antibody and MBD-seq selects methylated DNA through a binding domain. Hydroxymethyl capture uses a selective binder or label. Restriction methods observe only susceptible sites.",
-    "decide": "Compare regional counts against compatible input or calibration. Account for CpG density, fragment length and eligible motifs. For cell-free DNA, consider tissue mixture and differences in DNA release and recovery.",
+    "decide": "Regional comparisons depend on compatible input or calibration, CpG density, fragment length and eligible motifs. With cell-free DNA, tissue mixtures and variation in DNA release and recovery can further alter enrichment.",
     "risk": "A captured fragment can span many CpGs. Its enrichment cannot specify which proportion of molecules was modified at one base.",
-    "checks": [
-      [
-        "Why might a CpG-rich region dominate?",
-        "Many candidate sites on one fragment can increase capture opportunity even at similar per-site fractions."
-      ],
-      [
-        "Which assay could directly address an individual CpG?",
-        "Choose a suitable base-resolution assay and report callable molecules at that position."
-      ]
-    ],
     "lab": "X13",
     "sources": [
       "meth",
       "cf",
       "mchem"
-    ]
+    ],
+    "lead": "Fragments with more candidate sites may be easier to capture at the same per-site fraction. Estimating that fraction requires a base-resolution measurement and a count of callable molecules."
   },
   {
     "id": "M08",
-    "title": "Decode long-read calls",
-    "question": "Which reads belong in a native methylation denominator?",
+    "title": "Native methylation calls on long reads",
     "read": "Nanopore signal and PacBio polymerase kinetics support model-dependent modification calls. In a tagged alignment, MM describes modification positions and codes and ML can carry probability information. Skipped bases have code-dependent semantics.",
-    "decide": "Record caller and model version, strand, context and probability rule. Separate low confidence, missing tags, other modifications and failed alignment. Link passing calls to phased variants before comparing haplotypes.",
+    "decide": "Caller version, model, strand, context and the probability rule define the comparison. Low confidence, missing tags, other modifications and failed alignment have different meanings. Only calls linked to phased variants inform the haplotype comparison.",
     "risk": "A missing tag cannot safely be read as an unmethylated molecule. An uncertain base and a confident unmodified call differ.",
-    "checks": [
-      [
-        "Why can two callers disagree on the same molecules?",
-        "Their training contexts, probability calibration, modification sets and thresholds can differ."
-      ],
-      [
-        "What does a long read add to an allele claim?",
-        "It can link a variant and several modifications on a molecule. Phase errors and allele-specific mapping remain possible."
-      ]
-    ],
     "lab": "X11",
     "sources": [
       "phase",
@@ -1020,50 +619,30 @@
       "joint",
       "pacbio",
       "samtags"
-    ]
+    ],
+    "lead": "Long reads can link several modifications to a variant. The caller’s training context and probability thresholds affect eligibility, while phase errors and mapping bias complicate comparisons between alleles."
   },
   {
     "id": "M09",
-    "title": "Compare arrays and sequencing",
-    "question": "Which measurements can share a scale?",
+    "title": "Arrays and sequencing platforms",
     "read": "A methylation array β value summarizes relative methylated and unmethylated probe intensities with a platform-specific offset. An M value uses a log intensity ratio. Pyrosequencing estimates targeted fractions, PCR tests selected patterns and mass spectrometry can quantify total base abundance.",
-    "decide": "Audit probe identity, variants, cross-hybridization, dye/background normalization and batch. Model appropriate transformed intensities and report interpretable β differences. Restrict cross-platform comparisons to well-supported common sites.",
+    "decide": "Probe identity, variants, cross-hybridization, dye and background normalization and batch can influence array values. Models can use transformed intensities and report interpretable β differences. Cross-platform comparisons depend on sites with adequate support in both datasets.",
     "risk": "The proportion of statistically different CpGs in one comparison is conditional on its filtering and power. It cannot estimate a universal error rate.",
-    "checks": [
-      [
-        "Which correction matters in the platform comparison?",
-        "The published correction revises EPIC turnaround information. Keep the correction linked to the comparison."
-      ],
-      [
-        "Can a bulk nucleoside measurement locate a changed enhancer?",
-        "No. Digestion for global abundance loses locus identity."
-      ]
-    ],
     "lab": "X14",
     "sources": [
       "epic",
       "methyl",
       "meth",
       "err1"
-    ]
+    ],
+    "lead": "A comparison between platforms depends on the sites they both measure. Digestion for a global abundance estimate loses that positional information. The linked correction revises turnaround information for EPIC."
   },
   {
     "id": "M10",
-    "title": "Choose a methylation denominator",
-    "question": "What is the average over a region?",
+    "title": "Site averages and read-weighted methylation",
     "read": "A site mean gives each retained key equal weight. A coverage-weighted mean gives deeper keys more influence. The K562 bigBed fields include coverage and an integer percentage. Their product yields only an approximate contribution.",
-    "decide": "Read the precise bedMethyl or cytosine-report schema. Match chromosome, coordinate and strand. Merge CpG dyads only after checking offset and symmetry. Keep CHG and CHH contexts separate, where H means A, C or T.",
+    "decide": "A bedMethyl or cytosine-report schema defines the chromosome, coordinate and strand fields. Combining CpG dyads requires a consistent offset and symmetry assumption. CHG and CHH have different contexts, where H denotes A, C or T.",
     "risk": "The reference CpG may be disrupted by a variant or have a different called context. A missing call, a recorded zero and an excluded key have different meanings.",
-    "checks": [
-      [
-        "Why can weighted and unweighted averages differ?",
-        "Coverage may be associated with methylation, sequence context or mapping. The two means target different distributions."
-      ],
-      [
-        "Can we reconstruct the original modified count here?",
-        "No. Integer percentages lose precision. Use original count fields for exact count-based inference."
-      ]
-    ],
     "lab": "X13",
     "sources": [
       "fmt",
@@ -1071,49 +650,29 @@
       "mod",
       "ENCFF750NZN",
       "ENCFF610YDF"
-    ]
+    ],
+    "lead": "The mean across sites can differ from a coverage-weighted estimate when depth varies with methylation, sequence or mapping. Original counts retain information lost in rounded percentages."
   },
   {
     "id": "M11",
-    "title": "From a position to a region",
-    "question": "How should a difference be tested?",
+    "title": "Methylation differences across regions",
     "read": "A differentially methylated position (DMP) is a site-level contrast. A differentially methylated region (DMR) combines local evidence under a stated region definition. Neighboring cytosines may be correlated.",
-    "decide": "Use original counts for binomial or beta-binomial models where appropriate. Model donor pairing, depth variation, overdispersion, batch and composition. For smoothed regions, specify gap rules, direction, effect size and how selection and multiplicity are handled.",
+    "decide": "Original counts support binomial or beta-binomial models where appropriate. Pairing, depth, overdispersion, batch and composition can affect inference. For smoothed regions, gap rules, direction, effect size, selection and multiplicity define the result.",
     "risk": "Pooling across individuals treats read depth as replication. Calling a region around the smallest P value and testing it on the same data can exaggerate significance.",
-    "checks": [
-      [
-        "When should a result stay descriptive?",
-        "When independent replication or suitable count information is missing for the intended model."
-      ],
-      [
-        "What changes if a coverage threshold increases?",
-        "The tested universe can shrink or shift in composition. Recompute support and re-evaluate multiple testing."
-      ]
-    ],
     "lab": "X12",
     "sources": [
       "dmr",
       "wg",
       "ewas"
-    ]
+    ],
+    "lead": "Changing coverage filters changes the set of sites under test and the multiple-testing burden. Without suitable replication or count data, a regional difference may support only a descriptive comparison."
   },
   {
     "id": "M12",
-    "title": "Unpack population averages",
-    "question": "Do intermediate fractions imply partially modified molecules?",
+    "title": "Cell mixtures, alleles and population means",
     "read": "A region can mix cell types, haplotypes or molecule-level patterns called epialleles. Imprinted loci can show parental differences. Broad partially methylated domains may span large genomic neighborhoods.",
-    "decide": "Use phased molecules to investigate allele-specific patterns and sparse single-cell methylomes to assess heterogeneity. For epigenome-wide associations and clocks, audit age, tissue, cell composition and batch. Split evaluation by donor or cohort and assess calibration.",
+    "decide": "Phased molecules can reveal allele-specific patterns, while single-cell methylomes expose heterogeneity despite sparse coverage. Age, tissue, composition and batch affect association studies and clocks. Evaluation by donor or cohort allows calibration to be assessed on independent observations.",
     "risk": "A bulk intermediate value cannot distinguish homogeneous partial methylation from a mixture of extremes. Allele specificity alone does not establish parent of origin.",
-    "checks": [
-      [
-        "What extra information supports imprinting?",
-        "Evidence for parental origin and consistent parent-specific regulation in the relevant tissue."
-      ],
-      [
-        "Why hold out entire donors when evaluating a predictor?",
-        "Shared donor features in training and validation can overstate performance on independent samples."
-      ]
-    ],
     "lab": "X13",
     "sources": [
       "phase",
@@ -1122,49 +681,29 @@
       "clockref",
       "pmd",
       "ewas"
-    ]
+    ],
+    "lead": "Intermediate methylation can reflect a mixture of molecules. An imprinting claim needs evidence for parent of origin in the relevant tissue. Prediction studies also need independent donors for validation."
   },
   {
     "id": "D01",
-    "title": "Choose the contact universe",
-    "question": "How many partners must the assay observe?",
+    "title": "Contact maps and eligible partners",
     "read": "Chromosome conformation capture (3C) tests a selected pair. Circular 3C (4C) surveys partners of a viewpoint. 5C uses a designed primer pool for many selected pairs. Hi-C samples genome-wide ligation products.",
-    "decide": "Choose a viewpoint assay for a defined promoter, a selected panel for a region, or genome-wide sampling to explore unexpected partners. Draw the eligible pairs before comparing methods.",
+    "decide": "A promoter viewpoint, a selected panel and genome-wide sampling expose progressively different sets of potential partners. The set of eligible pairs determines which comparisons the assay can support.",
     "risk": "A missing pair outside the bait or primer design says nothing about proximity. Genome-wide protocols also have incomplete coverage.",
-    "checks": [
-      [
-        "What is virtual 4C?",
-        "A row or sum of rows from a contact matrix. It inherits the matrix’s sampling and binning."
-      ],
-      [
-        "Which design allows discovery on two unselected chromosomes?",
-        "Genome-wide Hi-C can observe trans contacts if they survive the pipeline’s filters."
-      ]
-    ],
     "lab": "X15",
     "sources": [
       "tcc",
       "t3",
       "hic0"
-    ]
+    ],
+    "lead": "A virtual viewpoint inherits the coverage and bin size of its source matrix. A genome-wide map can also include contacts between chromosomes when those pairs survive filtering."
   },
   {
     "id": "D02",
-    "title": "Read the protocol behind the map",
-    "question": "Why can two maps of similar cells have different distance profiles?",
+    "title": "Fragmentation and contact recovery",
     "read": "Dilution and in situ Hi-C differ in where ligation takes place. Intact-nucleus approaches further constrain material handling. Enzymes, crosslinking and fragment lengths change recovery of short and long contacts.",
-    "decide": "Record the actual protocol, including Hi-C 2.0 or 3.0, and its fragment map. Compare valid contacts, genomic-distance distributions and replicate consistency at matched depth. Use the appropriate filters for sequence-independent fragmentation.",
+    "decide": "The protocol version, including Hi-C 2.0 or 3.0, and its fragment map determine suitable filtering. Sequence-independent fragmentation requires compatible filters. Matching depth allows a comparison of valid contacts, distance distributions and replicate consistency.",
     "risk": "More small bins on screen do not guarantee finer biological resolution. Protocol changes can shift distance distributions independently of folding.",
-    "checks": [
-      [
-        "Why avoid a restriction-site filter on a DNase-based map?",
-        "Recovered ends follow a different fragmentation process. Many legitimate observations would fail the wrong rule."
-      ],
-      [
-        "If two datasets have equal read depth, is their usable depth equal?",
-        "Only if retention, duplication and the composition of recovered contacts also agree."
-      ]
-    ],
     "lab": "X16",
     "sources": [
       "t2",
@@ -1173,197 +712,117 @@
       "dnasehic",
       "insitu",
       "intact"
-    ]
+    ],
+    "lead": "Fragmentation changes the ends available for recovery. Equal sequencing depths can yield different distance profiles if pair retention, duplication or the composition of recovered contacts differs."
   },
   {
     "id": "D03",
-    "title": "From read pairs to contacts",
-    "question": "Which sequenced pairs count toward a map?",
+    "title": "From sequenced pairs to valid contacts",
     "read": "Split alignments can identify a ligation junction. A pairs pipeline resolves the two genomic ends, records mapping class, removes duplicates and applies protocol-specific quality and fragment rules. A retained pair is cis on one chromosome and trans across chromosomes.",
-    "decide": "Keep a processing ledger. The ENCODE matrix reports 1,403,772,150 Hi-C contacts. Dividing by sequenced pairs answers a yield question. Dividing by unique pairs describes a later processing stage.",
+    "decide": "The ENCODE matrix reports 1,403,772,150 Hi-C contacts. A processing record with both sequenced and unique pair counts shows how much of the initial library survives and how many unique pairs contribute contacts.",
     "risk": "Metrics from different stages can have overlapping exclusions. Do not subtract them in a new order without knowing the classification hierarchy.",
-    "checks": [
-      [
-        "Is every same-fragment pair necessarily valid?",
-        "No. Some represent uninformative products, and the appropriate filter depends on fragmentation and the pipeline."
-      ],
-      [
-        "Why retain pair type and mapping status?",
-        "They allow the reader to separate failed assignment from a genuinely sparse genomic region."
-      ]
-    ],
     "lab": "X15",
     "sources": [
       "pairs",
       "hic",
       "nfhic",
       "ENCFF080DPJ"
-    ]
+    ],
+    "lead": "Some mapped pairs represent uninformative products. Counts of pairs lost during processing help separate failed assignment from a region with few measured contacts."
   },
   {
     "id": "D04",
-    "title": "Read a symmetric matrix",
-    "question": "How often should one contact be counted?",
+    "title": "Symmetry and contact counts",
     "read": "Each endpoint belongs to a genomic bin. A pair of bins defines one pixel. Symmetric storage keeps one triangle. The displayed mirror repeats off-diagonal values and the diagonal can include distinct endpoints inside one bin.",
-    "decide": "Sum one triangle including its diagonal. When coarsening from 5 to 10 kb, combine each pair exactly once, including fine-bin pairs that move onto the coarse diagonal. Check resolution and weights in .hic, .cool or .mcool and cell identity in .scool.",
+    "decide": "One triangle including its diagonal contains every pair once. At 10 kb resolution, pairs between adjacent 5 kb bins in the same larger bin move to its diagonal. File metadata specify resolution and weights in .hic, .cool or .mcool and cell identity in .scool.",
     "risk": "A zero count within valid coverage, an unobserved region outside the extract and an invalid normalization weight require different displays.",
-    "checks": [
-      [
-        "Can you sum the mirrored display for total contacts?",
-        "No. That counts off-diagonal pairs twice."
-      ],
-      [
-        "Why can a 10 kb diagonal exceed the two fine diagonals combined?",
-        "It also includes contacts between the two different 5 kb bins that joined the same larger bin."
-      ]
-    ],
     "lab": "X15",
     "sources": [
       "cool",
       "hic",
       "cooler",
       "ENCFF080DPJ"
-    ]
+    ],
+    "lead": "Mirroring a contact matrix displays each off-diagonal pair twice. On coarsening, a new diagonal bin can include contacts between two formerly separate 5 kb bins."
   },
   {
     "id": "D05",
-    "title": "Separate coverage and distance",
-    "question": "Why does the main diagonal dominate a contact map?",
+    "title": "Coverage and distance in a contact map",
     "read": "Nearby positions often yield more cis contacts. P(s) describes how contact frequency changes with genomic separation s. Bin visibility also depends on fragmentation, depth, mappability and copy number.",
-    "decide": "Start with counts. ICE, KR and SCALE use balancing approaches to reduce marginal biases. Here divide by the product of the supplied SCALE factors. Compare a balanced pixel with the mean at its separation inside this extract to obtain local observed/expected.",
+    "decide": "ICE, KR and SCALE reduce marginal biases. In this extract each raw count is divided by the product of the supplied SCALE factors. Its ratio to the mean balanced count at the same separation gives the local observed-to-expected value.",
     "risk": "A half-megabase estimate has few pairs at large separations. It is an unstable local reference. Invalid factors and nonpositive expectations must be masked.",
-    "checks": [
-      [
-        "Does balancing remove distance decay?",
-        "No. Balancing adjusts marginal visibility. Distance correction compares with an expected curve."
-      ],
-      [
-        "Why check K562 copy number separately?",
-        "Gains and rearrangements can change marginal depth and contact patterns, sometimes violating balancing assumptions."
-      ]
-    ],
     "lab": "X16",
     "sources": [
       "cool",
       "fold",
       "ENCFF080DPJ",
       "k562"
-    ]
+    ],
+    "lead": "Balancing adjusts marginal visibility. Distance correction compares the signal with an expected curve. Copy gains and rearrangements can alter both coverage and contact patterns."
   },
   {
     "id": "D06",
-    "title": "Orient a compartment axis",
-    "question": "What gives a compartment its A or B label?",
+    "title": "Compartment orientation and contact enrichment",
     "read": "Large maps often show a plaid pattern reflecting preferential association of regions in similar states. A decomposition of distance-adjusted chromosome-wide contact correlations can yield an axis of compartment structure.",
-    "decide": "Orient the eigenvector with independent measures such as gene density or an active mark. Inspect alternative components, masks and replicates. Rank bins along the axis and average contact enrichment between quantiles to build a saddle plot.",
+    "decide": "An independent feature such as gene density or an active mark can orient the eigenvector. Other components, masks and replicates help assess that assignment. A saddle plot orders bins along the axis and averages contact enrichment between quantiles.",
     "risk": "Eigenvector signs can flip without changing the solution. A small window near globin cannot establish chromosome-wide compartment identity or strength.",
-    "checks": [
-      [
-        "What does a strong saddle corner represent?",
-        "Enriched contact among bins near one end of the ordered axis relative to the chosen expectation."
-      ],
-      [
-        "Should every bin receive a confident binary label?",
-        "No. Weak or masked bins and disagreement between replicates should remain visible."
-      ]
-    ],
     "lab": "X16",
     "sources": [
       "cool",
       "nuc",
       "fold"
-    ]
+    ],
+    "lead": "The sign of a compartment axis needs an external reference. Enrichment between similar bins supports compartment structure, with masked regions and disagreement across replicates limiting local assignments."
   },
   {
     "id": "D07",
-    "title": "Find a boundary",
-    "question": "Do neighboring regions exchange fewer contacts than expected?",
+    "title": "Boundaries and local insulation",
     "read": "An insulation profile summarizes contacts bridging successive genomic cuts within a fixed window. A local minimum can mark a boundary. Domains can be nested. Stripes extend from an anchor across several partners.",
-    "decide": "Compare bin size and window width separately. Inspect crossing contacts near a minimum, caller definitions and replicate agreement. The three public domain intervals are annotations from the larger parent map.",
+    "decide": "Bin size and window width affect a boundary call separately. Crossing contacts near a minimum and agreement across replicates help interpret the caller’s definition. The three public domain intervals here are annotations from the larger parent map.",
     "risk": "Edges provide incomplete neighborhoods. A local crossing score in this viewer cannot reproduce a full topologically associating domain (TAD) caller.",
-    "checks": [
-      [
-        "Why could two domain lists disagree?",
-        "They may use different windows, resolutions, normalization, hierarchies or minimum strengths."
-      ],
-      [
-        "Does a boundary prohibit all contacts across it?",
-        "No. It marks reduced exchange under a particular statistic and scale."
-      ]
-    ],
     "lab": "X17",
     "sources": [
       "fold",
       "ENCFF173VDJ",
       "cool"
-    ]
+    ],
+    "lead": "A boundary marks reduced contact exchange at a particular scale. Window size, resolution, normalization and minimum strength can move a boundary or change whether it is called."
   },
   {
     "id": "D08",
-    "title": "From a bright pixel to a loop",
-    "question": "Is a candidate loop enriched above nearby contacts?",
+    "title": "Local enrichment and loop anchors",
     "read": "A pixel contains contacts for two bins. A loop caller evaluates enrichment against local or distance-matched background. A BEDPE record describes two anchor intervals, each potentially spanning several pixels.",
-    "decide": "Match anchors to the matrix version. Test each end independently. Inspect local enrichment and CTCF motif orientation where relevant. For aggregate peak analysis, align small windows around multiple loop centers and compare the center with background.",
+    "decide": "Each anchor must match the matrix version. Local enrichment and, where relevant, CTCF motif orientation provide complementary evidence. Aggregate peak analysis aligns windows at many loop centers and compares the central signal with its background.",
     "risk": "A count can be high simply because the bins are close. Three selected loops are illustrative and cannot estimate genome-wide enrichment.",
-    "checks": [
-      [
-        "Why do the three example loops disappear under the both-end rule?",
-        "Each has one anchor outside the 80 kb view. The larger matrix includes the partners."
-      ],
-      [
-        "Does a CTCF peak supply motif orientation?",
-        "No. Sequence and a motif match are needed to orient a candidate binding site."
-      ]
-    ],
     "lab": "X17",
     "sources": [
       "cool",
       "ENCFF134HIZ",
       "insitu",
       "ENCFF843VHC"
-    ]
+    ],
+    "lead": "Each of three loops in the example has a partner outside the 80 kb window. A larger matrix includes those partners, while orienting a candidate binding site also requires sequence evidence."
   },
   {
     "id": "D09",
-    "title": "Test a structural difference",
-    "question": "Does contact frequency change between conditions?",
+    "title": "Contact differences between conditions",
     "read": "A replicate-level count table fixes chromosome pair, bin width, genomic coordinates and mask. Both visibility and distance influence the mean counts. Copy-number changes and rearrangements can create striking apparent differences.",
-    "decide": "Inspect raw depth and distance curves by replicate. Fit appropriate count models with offsets, pairing and a predeclared contrast, then control multiplicity. Separate changes in local enrichment from changes in a domain summary.",
+    "decide": "Replicate depth and distance curves inform count models with appropriate offsets, pairing and a prespecified contrast. Multiplicity applies across tested pairs. Changes in local enrichment can differ from changes in a domain summary.",
     "risk": "Balanced pixels generally lack the count sampling properties expected by a raw-count model. One pooled matrix cannot supply between-sample variation.",
-    "checks": [
-      [
-        "Why test a common set of pairs?",
-        "Calling loops independently favors different depths and cutoffs. A common set separates the measurement from selection."
-      ],
-      [
-        "What can a new off-diagonal block indicate?",
-        "A rearrangement, coverage artifact or altered organization. Check independent genome and mapping evidence."
-      ]
-    ],
     "lab": "X15",
     "sources": [
       "dif",
       "bench",
       "k562"
-    ]
+    ],
+    "lead": "Using the same candidate pairs in each sample separates measurement from loop selection. A difference may reflect altered organization, a rearrangement or uneven mapping and coverage."
   },
   {
     "id": "D10",
-    "title": "How fine is Micro-C?",
-    "question": "Can a nucleosome-sized fragment resolve every local contact?",
+    "title": "Micro-C and effective resolution",
     "read": "Micro-C uses chromatin fragmentation around nucleosomes. Micro-C XL changes crosslinking. Region Capture Micro-C enriches a target interval. Single-cell Micro-C preserves cell identity at the cost of sparse coverage per cell.",
-    "decide": "Match the question to the footprint. Compare independent contacts per bin, local enrichment, fragment-size distributions and repeatability before interpreting fine structures. Inspect whole-genome context outside a capture panel separately.",
+    "decide": "Independent contacts per bin, local enrichment, fragment-size distributions and repeatability determine the effective resolution. A genome-wide comparison outside a targeted capture panel requires separate evidence.",
     "risk": "Fragment size sets one physical scale, while useful matrix resolution also depends on the number and distribution of retained observations.",
-    "checks": [
-      [
-        "What does deeper capture sacrifice?",
-        "It enriches specific targets. Coverage beyond the panel generally no longer supports an equivalent global comparison."
-      ],
-      [
-        "Can a single cell’s blank pixel exclude the contact?",
-        "No. Limited sampling leaves many possible pairs unobserved."
-      ]
-    ],
     "lab": "X15",
     "sources": [
       "rcmc",
@@ -1371,25 +830,15 @@
       "bench",
       "mcxl",
       "mcc"
-    ]
+    ],
+    "lead": "Nucleosome-sized fragments leave many possible pairs unobserved when sampling is sparse. Target enrichment improves coverage within a panel while narrowing the scope for genome-wide comparisons."
   },
   {
     "id": "D11",
-    "title": "Follow a capture bait",
-    "question": "Which contacts can a promoter-centered experiment test?",
+    "title": "Promoter capture and bait efficiency",
     "read": "Baits enrich selected ligation products. A bait–other-end pair and a bait–bait pair have different recovery opportunities. Tiled designs extend bait coverage across a region, while Capture-C can focus on viewpoints.",
-    "decide": "Check fragment maps, bait performance, reciprocal recovery, nearby artifacts and dropout. Choose a capture-aware background such as CHiCAGO for compatible capture Hi-C data. Use the corrected Capture-C protocol when checking design details.",
+    "decide": "Fragment maps, bait performance, reciprocal recovery, nearby artifacts and dropout affect capture results. CHiCAGO supplies a capture-aware background for compatible capture Hi-C data. The corrected Capture-C protocol documents the design details.",
     "risk": "Treating a capture matrix as untargeted inflates apparent hubs at baits. A virtual viewpoint from our Hi-C matrix has different sampling.",
-    "checks": [
-      [
-        "Should both directions be counted twice for two baited ends?",
-        "Keep one underlying pair and the capture-status flags unless a model explicitly defines separate directional observations."
-      ],
-      [
-        "Why can a promoter look isolated?",
-        "Low bait efficiency, filtering or missing targets can all reduce apparent partners."
-      ]
-    ],
     "lab": "X17",
     "sources": [
       "cap",
@@ -1397,50 +846,30 @@
       "pch",
       "chi",
       "tiled"
-    ]
+    ],
+    "lead": "A pair with two baited ends still represents one observation unless a model defines directional events. Inefficient baits, missing targets and filtering can all reduce the apparent number of partners."
   },
   {
     "id": "D12",
-    "title": "Identify the selection step",
-    "question": "Is a stronger contact actually stronger binding?",
+    "title": "Selection in protein-directed contact assays",
     "read": "ChIA-PET, HiChIP and PLAC-seq enrich contacts associated with a selected protein or histone mark. HiCAR selects accessible chromatin-associated contacts. The observed distribution reflects selection as well as proximity.",
-    "decide": "State whether one or both anchors must pass selection. Check target occupancy, input, local coverage and genomic distance before comparing contacts. Use a method such as FitHiChIP only for compatible target-directed data.",
+    "decide": "Requiring one or both anchors to pass selection changes which pairs enter the analysis. Target occupancy, input, local coverage and genomic distance affect the comparison. Methods such as FitHiChIP assume compatible target-directed data.",
     "risk": "An increase in accessibility or immunoprecipitation efficiency can increase the observed count without a corresponding change in spatial proximity.",
-    "checks": [
-      [
-        "Would an unselected Hi-C map help?",
-        "It can provide a complementary background when cell state, assembly, coverage and resolution are comparable."
-      ],
-      [
-        "Can an enriched pair establish enhancer function?",
-        "No. Test a specified regulatory outcome with independent functional evidence."
-      ]
-    ],
     "lab": "X17",
     "sources": [
       "fit",
       "hicar",
       "nuc",
       "plac"
-    ]
+    ],
+    "lead": "An enriched contact can reflect a change in binding. Matched genome-wide contact data help estimate background, while a regulatory claim requires independent evidence for the proposed response."
   },
   {
     "id": "D13",
-    "title": "Keep the molecule intact",
-    "question": "What is lost when a five-way event becomes ten pairs?",
+    "title": "Multiway contacts and pairwise projection",
     "read": "Tri-C and multi-contact 3C retain linked products. Pore-C can recover ordered fragments on long reads. SPRITE and ChIA-Drop group fragments by shared barcodes. These native units have different error modes.",
-    "decide": "Preserve event ID and, when measured, fragment order. Summarize event size before projecting k distinct loci to k(k−1)/2 possible unordered pairs. Compare adjacency-only counts or weight events equally.",
+    "decide": "An event with k distinct loci has k(k−1)/2 possible unordered pairs. An adjacency-only projection requires fragment order, where available. Weighting events equally limits the influence of large events while event identifiers retain dependence.",
     "risk": "All-pairs expansion gives disproportionate influence to large events. Projected pairs share an origin and are statistically dependent.",
-    "checks": [
-      [
-        "How many adjacent links does an ordered five-fragment walk contain?",
-        "Four. All-pairs expansion creates ten possible pairs, six of them nonadjacent."
-      ],
-      [
-        "Can a triangle of pairwise loops recover one three-way event?",
-        "No. The pairs could come from three different molecules or cells."
-      ]
-    ],
     "lab": "X18",
     "sources": [
       "multi",
@@ -1449,25 +878,15 @@
       "tric",
       "tm3",
       "t3"
-    ]
+    ],
+    "lead": "Five ordered fragments have four adjacent pairs. Expanding to every possible pair adds six nonadjacent links. Without event identifiers, even a triangle can combine contacts from separate molecules."
   },
   {
     "id": "D14",
-    "title": "Read a sparse single-cell map",
-    "question": "Which contacts belong to the same cell or allele?",
+    "title": "Sparse contacts in individual cells",
     "read": "Cell-indexed maps assign sparse contacts to nuclei. Joint designs can add methylation or RNA. Haplotype modeling uses informative variants, subject to unphased reads and the copy-number structure.",
-    "decide": "Compare valid pairs per cell, doublets, cell cycle and ploidy. Preserve observed pixels separately from imputation or reconstruction. Pool only comparable cells and keep their independent sample labels.",
+    "decide": "Valid pairs per cell, doublets, cell cycle and ploidy influence comparisons. Observed pixels carry different evidence from imputed or reconstructed values. Pooling comparable cells still requires identifiers for independent samples.",
     "risk": "Smoothing can create a visually continuous structure where few contacts were observed. A diploid reconstruction may be implausible for an aneuploid line.",
-    "checks": [
-      [
-        "Do linked cell labels prove a shared DNA molecule?",
-        "No. The molecular linkage depends on the library and event identifiers available."
-      ],
-      [
-        "Can pooled contacts describe the typical conformation of every cell?",
-        "No. They summarize a population and can combine mutually exclusive arrangements."
-      ]
-    ],
     "lab": "X18",
     "sources": [
       "snm",
@@ -1476,25 +895,15 @@
       "mtt",
       "hire",
       "k562"
-    ]
+    ],
+    "lead": "A cell barcode groups observations from one cell. Molecular linkage depends on the library and event identifiers, and a population map can pool mutually exclusive arrangements."
   },
   {
     "id": "D15",
-    "title": "Separate proximity from distance",
-    "question": "How close are two loci in physical space?",
+    "title": "Molecular proximity and physical distance",
     "read": "Ligation yields contacts, genome architecture mapping (GAM) estimates co-segregation in nuclear sections, and landmark assays report association or a calibrated proximity gradient. DNA imaging can measure spatial distances between resolved probes.",
-    "decide": "Specify the native unit, spatial calibration and sampling scheme. Compare distance distributions with population contact enrichments. Keep RNA–DNA associations in their own representation and identify any modeled 3D coordinates.",
+    "decide": "Native units, spatial calibration and the sampling scheme determine how distance distributions relate to population contact enrichment. RNA–DNA associations and modeled 3D coordinates each need a distinct representation.",
     "risk": "A reconstructed structure is one solution under assumptions. One ligation count cannot be converted directly to a physical distance in nanometers.",
-    "checks": [
-      [
-        "When is a nuclear landmark assay preferable?",
-        "When distance or association to a structure such as a lamina or speckle is the actual question."
-      ],
-      [
-        "Is an RNA–DNA association necessarily an RNA–DNA hybrid?",
-        "No. Proximity, crosslinking and nascent transcription can also contribute. Hybrid-specific evidence is needed."
-      ]
-    ],
     "lab": "X19",
     "sources": [
       "t4",
@@ -1505,97 +914,57 @@
       "trace",
       "lad",
       "rl"
-    ]
+    ],
+    "lead": "Distance to a lamina or speckle requires evidence about that landmark. RNA–DNA proximity can also arise from crosslinking or nascent transcription, so hybrids need a specific assay."
   },
   {
     "id": "D16",
-    "title": "Compare 4D Nucleome assays",
-    "question": "Why does combining methods reveal additional anchors?",
+    "title": "Anchor connectivity in 4D Nucleome maps",
     "read": "The 4D Nucleome study integrated H1 embryonic stem cell and HFFc6 fibroblast data. H1 had 141,365 union loops at 69,731 distinct anchors. HFFc6 had 146,140 loops at 75,305 anchors.",
-    "decide": "Count two endpoint incidences per loop and divide by distinct anchors within each union. Compare assay coverage, anchor-merging rules and chromatin selection before attributing differences to cell identity.",
+    "decide": "Each loop contributes two endpoint incidences. Dividing their sum by distinct anchors within a union gives the mean. Differences in assay coverage, anchor merging and chromatin selection can change that mean independently of cell identity.",
     "risk": "A union retains complementary detection opportunities. The resulting graph can include edges from different cells, resolutions and methods.",
-    "checks": [
-      [
-        "What do the resulting ratios describe?",
-        "About 4.05 and 3.88 loop ends per distinct anchor in the respective aggregated graphs."
-      ],
-      [
-        "Do higher ratios show more simultaneous contacts?",
-        "No. The numerator pools detected edges. Its definition carries no single-nucleus timing information."
-      ]
-    ],
     "lab": "X19",
     "sources": [
       "nuc",
       "t3"
-    ]
+    ],
+    "lead": "The two aggregated graphs have about 4.05 and 3.88 loop ends per distinct anchor. Those averages pool detected edges across measurements and carry no timing information for an individual nucleus."
   },
   {
     "id": "I01",
-    "title": "Put chromatin on a time axis",
-    "question": "Does local openness tell us when DNA replicates?",
+    "title": "Chromatin and replication timing",
     "read": "Early/late Repli-seq compares newly replicated DNA in cell-cycle fractions. Its windowed ratio asks about replication timing. ATAC, factor binding and histone profiles sample different aspects of chromatin across their own populations.",
-    "decide": "Align broad timing domains and local enrichment on the same build. Match cell state and cell-cycle composition. Compare changes in timing, accessibility and transcription across independent samples before ordering events.",
+    "decide": "Timing domains and local enrichment need a common assembly, matched cell state and comparable cell-cycle composition. Timing, accessibility and transcription across independent samples constrain possible sequences of events.",
     "risk": "A correlation between early replication and open chromatin cannot identify which process changed first. Local peak resolution can exceed the support of a timing window.",
-    "checks": [
-      [
-        "Why keep the size of a timing window visible?",
-        "It defines the spatial support of the ratio. An individual promoter cannot be assigned sub-window timing from that summary."
-      ],
-      [
-        "What extra evidence could establish temporal order?",
-        "Matched time-resolved measurements that separate remodeling, transcription and replication in comparable samples."
-      ]
-    ],
     "lab": "X10",
     "sources": [
       "rep",
       "ocr",
       "hcross"
-    ]
+    ],
+    "lead": "A timing ratio describes its measurement window. Resolving the order of promoter remodeling, transcription and replication needs matched observations over time at the relevant scale."
   },
   {
     "id": "I02",
-    "title": "Separate transcription and proximity",
-    "question": "Is an open promoter actively producing RNA?",
+    "title": "Transcription and genomic proximity",
     "read": "Nascent RNA assays capture ongoing transcription. Steady-state RNA reflects production and turnover. RNA–DNA proximity methods locate associations. R-loops involve an RNA–DNA hybrid and displaced DNA, while RNA modifications are chemical marks.",
-    "decide": "For a claim about active initiation or elongation, examine an appropriate nascent measurement on the correct strand. For a hybrid, require specific controls for other nucleic acid structures. Evaluate RNA modification evidence separately.",
+    "decide": "Strand-specific nascent measurements can resolve active initiation or elongation. An RNA–DNA hybrid requires controls for other nucleic acid structures. Evidence for a chemical modification of RNA addresses a separate property.",
     "risk": "An RNA-associated locus can be near a transcript produced elsewhere. An accessible promoter can be silent at the time of sampling.",
-    "checks": [
-      [
-        "Does absence of steady-state RNA rule out transcription?",
-        "No. Rapid turnover or low capture can hide transient products."
-      ],
-      [
-        "Can a DNA methylation track report RNA m⁶A?",
-        "No. Both the substrate and detection chemistry differ."
-      ]
-    ],
     "lab": "X20",
     "sources": [
       "nas",
       "rna",
       "rl",
       "rnachem"
-    ]
+    ],
+    "lead": "Rapid turnover or inefficient capture can obscure a transient RNA product. The evidence for transcription depends on the substrate and the detection chemistry of the RNA assay."
   },
   {
     "id": "I03",
-    "title": "Ask what the assays share",
-    "question": "Do two channels describe the same biological object?",
+    "title": "Linkage across molecular measurements",
     "read": "Joint ATAC–RNA and Paired-Tag can associate chromatin with transcription in a cell. scNMT-seq combines nucleosome accessibility, DNA methylation and transcription. Methylation–conformation methods add modification information to contact data.",
-    "decide": "Trace the shared identifier. A barcode may link measurements within a cell, a read may retain a molecular connection, and a computational neighbor links inferred populations. Record missingness in each channel.",
+    "decide": "A barcode can link measurements within a cell, a read can retain a molecular connection, and computational neighbors link inferred populations. Missing observations in each channel determine which links survive analysis.",
     "risk": "A method that aligns cell populations cannot reconstruct which individual molecules co-occurred. Shared labels also carry barcode and doublet errors.",
-    "checks": [
-      [
-        "Which observation would support same-molecule linkage?",
-        "A single identified molecule spanning the relevant events with both signals measured and callable."
-      ],
-      [
-        "Why inspect paired recovery before integration?",
-        "Low recovery in one modality can select a biased subset of the cells in the other."
-      ]
-    ],
     "lab": "X04",
     "sources": [
       "nmt",
@@ -1603,121 +972,71 @@
       "snm",
       "nmhi",
       "share"
-    ]
+    ],
+    "lead": "A molecular claim needs both events callable on the same identified molecule. Even at the cell level, poor recovery in one channel can select a biased subset of the other."
   },
   {
     "id": "I04",
-    "title": "Read a tissue map",
-    "question": "Is a spatial gradient biological or technical?",
+    "title": "Spatial gradients in tissue",
     "read": "Spatial accessibility and histone maps tie fragments to positions or capture regions. A spot can contain several cells. Adjacent spots can share tissue, technical effects and biological variation.",
-    "decide": "Check coordinate registration against morphology, tissue boundaries and coverage. Compare sections and biological specimens. Use a spatially appropriate model and block evaluation by specimen or region.",
+    "decide": "Morphology, tissue boundaries and coverage help assess registration. Comparisons across sections and biological specimens need a model that accounts for spatial dependence. Holding out specimens or regions reduces overlap between training and evaluation.",
     "risk": "Randomly splitting adjacent spots can leak local information into validation. A transition can reflect changing cell composition rather than a within-cell response.",
-    "checks": [
-      [
-        "What distinguishes a spot from a cell?",
-        "A spot is a capture area. Its physical size and tissue density determine which cells contribute."
-      ],
-      [
-        "What would support a reproducible spatial domain?",
-        "Concordant enrichment in independently sampled tissue with appropriate registration and quality controls."
-      ]
-    ],
     "lab": "X05",
     "sources": [
       "spat",
       "sp",
       "spcut"
-    ]
+    ],
+    "lead": "A capture spot can contain several cells, depending on its size and tissue density. Registration, quality controls and agreement across independently sampled tissue help distinguish a gradient from an artifact."
   },
   {
     "id": "I05",
-    "title": "Separate mixture from change",
-    "question": "Is bulk chromatin changing within cells?",
+    "title": "Cell composition and within-cell change",
     "read": "Bulk signal combines cell-type abundance, per-cell molecular state and assay recovery. A strong group difference can arise solely from a shift in cell composition. Deconvolution estimates components under reference and mixture assumptions.",
-    "decide": "Compare sample-level cell proportions with within-type pseudobulk estimates. For longitudinal measurements, retain donor pairing. Check whether the reference omits a population or whether processing and condition coincide.",
+    "decide": "Sample-level proportions capture composition, while within-type pseudobulk estimates summarize cells of one type per sample. Longitudinal comparisons preserve donor pairing. A missing reference population or processing confounded with condition can distort both estimates.",
     "risk": "A marker set chosen from the same contrast may absorb real changes or misassign a new state. Report uncertainty in mixture estimates.",
-    "checks": [
-      [
-        "Can a bulk association alone distinguish both mechanisms?",
-        "No. Sorted, single-cell or independently measured composition data can separate plausible explanations."
-      ],
-      [
-        "Why check sample coverage by cell type?",
-        "A rare population might be measured in only one condition or one donor, limiting the comparison."
-      ]
-    ],
     "lab": "X05",
     "sources": [
       "scda",
       "meth",
       "ewas"
-    ]
+    ],
+    "lead": "Sorted cells or independent composition estimates can separate competing explanations for a bulk change. A rare population may occur in only one donor or condition, restricting the available comparisons."
   },
   {
     "id": "I06",
-    "title": "Compare alleles carefully",
-    "question": "Does unequal coverage imply allele-specific regulation?",
+    "title": "Allele-specific chromatin signals",
     "read": "Variant-aware alignments can link binding, methylation or contacts to a haplotype. K562 has copy-number and structural changes. Alleles may differ in dosage and mappability before any regulatory effect.",
-    "decide": "Check the local genome, repeats, informative variants, X-inactivation context where relevant and phase quality. Compare observed proportions to a copy-aware expectation. Inspect reference-allele mapping bias and uncertainty.",
+    "decide": "Repeats, informative variants, phase quality and, where relevant, X inactivation affect the local comparison. A copy-aware expectation, along with uncertainty and reference-allele mapping bias, gives context to observed proportions.",
     "risk": "Assuming equal copies can misclassify dosage imbalance as preferential binding. A CpG-disrupting variant changes the measurement opportunity itself.",
-    "checks": [
-      [
-        "Why can a haplotype have fewer CpG calls?",
-        "A sequence variant, mapping bias or lower coverage can remove callable cytosines even with equal methylation."
-      ],
-      [
-        "What can support a cis effect?",
-        "Concordant phased evidence across comparable biological samples after accounting for dosage and technical biases."
-      ]
-    ],
     "lab": "X11",
     "sources": [
       "phase",
       "k562",
       "nuc"
-    ]
+    ],
+    "lead": "Sequence variants, mapping bias and low coverage can change which cytosines are callable. Consistent phased evidence across comparable samples helps distinguish regulation from dosage and technical effects."
   },
   {
     "id": "I07",
-    "title": "Link an enhancer to a gene",
-    "question": "Which gene should a candidate element regulate?",
+    "title": "Evidence linking enhancers to genes",
     "read": "Nearest-gene assignment is a distance rule. Co-accessibility measures covariation. SCREEN annotates candidate regulatory elements. Activity-by-Contact combines activity and contact features to prioritize enhancer–gene relationships.",
-    "decide": "Compare predictions on held-out perturbation outcomes. Match control regions for accessibility, GC content, length, mappability and distance where relevant. Check whether the validation set overlaps model training.",
+    "decide": "Held-out perturbation outcomes test predictions against functional evidence. Comparable controls can match accessibility, GC content, length, mappability and distance. Overlap with the training set weakens the independence of that test.",
     "risk": "An active-looking peak can be shared by several promoters, and a physical interaction alone does not show a transcriptional effect.",
-    "checks": [
-      [
-        "What is a discriminating observation?",
-        "A targeted change to the element followed by a reproducible, specific change in the proposed target transcript versus suitable controls."
-      ],
-      [
-        "Why compare with a distance-only baseline?",
-        "Nearby sites are more likely to contact. An added feature should improve prediction beyond proximity alone."
-      ]
-    ],
     "lab": "X20",
     "sources": [
       "screen",
       "abc",
       "nas"
-    ]
+    ],
+    "lead": "Nearby sites contact one another more often. A proposed predictor can be compared with distance alone, and a controlled perturbation can test whether the candidate element affects the proposed target RNA."
   },
   {
     "id": "I08",
-    "title": "Write the narrowest supported claim",
-    "question": "What do the public β-globin tracks establish together?",
+    "title": "Convergent evidence at the β-globin locus",
     "read": "Within the 80 kb window, 7,373 ATAC-covered bases overlap H3K27ac. Adding H3K4me3 leaves 5,931 bases. CpG calls and a larger contact matrix provide separate evidence at different resolutions.",
-    "decide": "Report the assembly, selected files, base units, comparison universe and separate samples. Label the overlap a candidate regulatory region. Name a competing explanation such as open promoters, copy number or population mixture and select a test that distinguishes it.",
+    "decide": "The shared bases identify a candidate regulatory region in these separate GRCh38 samples. Promoter activity, copy number and population mixture remain alternative explanations. Comparing target RNA responses after perturbation can help distinguish them.",
     "risk": "These K562 experiments need not share an aliquot, passage or cell. Their overlap cannot show inheritance, same-cell occupancy, a target gene or a causal effect.",
-    "checks": [
-      [
-        "What denominator gives 60.28%?",
-        "Divide 7,373 shared bases by 12,232 ATAC-covered bases. Using the whole window would answer another question."
-      ],
-      [
-        "Which check would move beyond a candidate?",
-        "Use independent perturbation evidence in the relevant context and assess the target RNA response, alternative targets and uncertainty."
-      ]
-    ],
     "lab": "X20",
     "sources": [
       "ENCSR868FGK",
@@ -1728,6 +1047,7 @@
       "ENCFF909PMV",
       "abc",
       "k562"
-    ]
+    ],
+    "lead": "At this locus, 7,373 of 12,232 ATAC-covered bases also meet the overlap criterion. Establishing a target requires independent perturbation evidence and a comparison of plausible RNA responses."
   }
 ]

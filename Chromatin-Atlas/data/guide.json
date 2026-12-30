@@ -4,7 +4,7 @@
       "id": "F",
       "name": "Foundations",
       "title": "From sample to claim",
-      "description": "Choose a unit of analysis, match reference assemblies and read the evidence behind a track.",
+      "description": "Choose a unit of analysis and match reference assemblies across tracks.",
       "path": "lessons/F",
       "icon": "genes"
     },
@@ -51,100 +51,100 @@
   ],
   "chooser": [
     {
-      "question": "Where is DNA accessible?",
       "first": "atac-seq",
       "second": "dnase-seq",
       "decision": "Use insertions for a fragment-based map. Cleavage provides an orthogonal view with its own sequence bias.",
       "control": "Require comparable library complexity and a matched feature universe.",
-      "lesson": "A01"
+      "lesson": "A01",
+      "topic": "DNA accessibility"
     },
     {
-      "question": "Can two sites be open on one molecule?",
       "first": "fiber-seq",
       "second": "nanonome",
       "decision": "Both retain long molecules. Native CpG context, deposited labels and calling models differ.",
       "control": "Count only molecules that span both sites and contain informative bases.",
-      "lesson": "A12"
+      "lesson": "A12",
+      "topic": "Co-accessibility on one molecule"
     },
     {
-      "question": "Where is a histone mark enriched?",
       "first": "chip-seq",
       "second": "cut-tag",
       "decision": "Broad profiles and matched input are useful in ChIP. Tethered transposition can work with limited material and adds accessibility bias.",
       "control": "Validate the antibody and its neighboring epitopes. Test any global-scale claim with calibration.",
-      "lesson": "H11"
+      "lesson": "H11",
+      "topic": "Enrichment of a histone mark"
     },
     {
-      "question": "Do two marks co-occur?",
       "first": "co-chip",
       "second": "re-chip",
       "decision": "Choose a design that links both measurements on a suitably short fragment.",
       "control": "Test specificity and recovery in both directions. Distinguish one particle from one tail.",
-      "lesson": "H13"
+      "lesson": "H13",
+      "topic": "Co-occurrence of histone marks"
     },
     {
-      "question": "Which CpGs retain a modified cytosine?",
       "first": "wgbs",
       "second": "rrbs",
       "decision": "A whole-genome survey samples broadly. Restriction selection spends more depth on a smaller universe.",
       "control": "Check conversion and matched coverage in both groups. Neither conventional signal isolates 5hmC.",
-      "lesson": "M03"
+      "lesson": "M03",
+      "topic": "Modified cytosines at CpGs"
     },
     {
-      "question": "Can I separate 5mC from 5hmC?",
       "first": "oxbs-seq",
       "second": "ace-seq",
       "decision": "Matched BS plus oxBS provides a difference. A 5hmC-directed channel can avoid that subtraction.",
       "control": "Use known states and propagate conversion uncertainty. Compare only shared sites.",
-      "lesson": "M05"
+      "lesson": "M05",
+      "topic": "Distinguishing 5mC from 5hmC"
     },
     {
-      "question": "What contacts a promoter?",
       "first": "promoter-capture-hi-c",
       "second": "virtual-4c",
       "decision": "Capture concentrates depth at baited fragments. A virtual viewpoint reuses a matrix with broader context.",
       "control": "Model bait efficiency, local visibility and distance. Confirm the promoter coordinates.",
-      "lesson": "D11"
+      "lesson": "D11",
+      "topic": "Promoter contacts"
     },
     {
-      "question": "How is a chromosome folded?",
       "first": "in-situ-hi-c",
       "second": "micro-c",
       "decision": "Genome-wide pairs support broad structures. Shorter fragments can reveal finer organization where depth permits.",
       "control": "Inspect sample-level concordance and contact decay before comparing scales.",
-      "lesson": "D05"
+      "lesson": "D05",
+      "topic": "Chromosome folding"
     },
     {
-      "question": "Are several loci together?",
       "first": "pore-c",
       "second": "sprite",
       "decision": "Long products retain order. Barcoded complexes preserve a different kind of shared membership.",
       "control": "Keep event identifiers and evaluate size-dependent bias. Pairwise maps lose linkage.",
-      "lesson": "D13"
+      "lesson": "D13",
+      "topic": "Multiway contacts"
     },
     {
-      "question": "How far is a locus from a landmark?",
       "first": "tsa-seq",
       "second": "fish",
       "decision": "Sequencing gives a calibrated population gradient. Imaging can retain cell-by-cell distances at selected probes.",
       "control": "Check calibration and imaging resolution. Distinguish absolute distance from enrichment.",
-      "lesson": "D15"
+      "lesson": "D15",
+      "topic": "Distance to a nuclear landmark"
     },
     {
-      "question": "Can I link accessible DNA to RNA?",
       "first": "atac-rna",
       "second": "scnmt-seq",
       "decision": "Paired cell measurements preserve identity. The second design adds methylation with distinct context requirements.",
       "control": "Use library and cell IDs together. Replicate the comparison across biological samples.",
-      "lesson": "I03"
+      "lesson": "I03",
+      "topic": "Linked DNA accessibility and RNA"
     },
     {
-      "question": "Does a candidate regulate a gene?",
       "first": "activity-by-contact",
       "second": "nascent-rna-sequencing",
       "decision": "A model prioritizes targets. Nascent transcription measures ongoing output and can supply a response in an independent test.",
       "control": "Combine suitable controls with a functional perturbation and examine alternative targets.",
-      "lesson": "I07"
+      "lesson": "I07",
+      "topic": "Enhancer–gene regulation"
     }
   ],
   "terms": [

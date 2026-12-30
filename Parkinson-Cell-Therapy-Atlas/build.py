@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent
 TABLES = ("sources", "programs", "studies", "outcomes", "decisions", "timeline", "lessons", "glossary", "exercises")
 SCRIPTS = ("views", "cases", "studies", "library", "app")
 DOWNLOADS = (
-    ("pdf/PD-cell-reference-guide.pdf", "Reference guide", "Illustrated lessons, both cases, study profiles, exercises and linked references."),
+    ("pdf/PD-cell-reference-guide.pdf", "Reference guide", "Illustrated review, both cases, study profiles, analyses and linked references."),
     ("data/PD-cell-evidence.zip", "Evidence tables", "CSV files, field definitions and a numbered source list. Includes study identifiers, populations, visit windows and decisions."),
-    ("data/PD-cell-examples.zip", "Worked exercises", "Python, R, Rust and Python + Rust with published inputs, source notes and expected results."),
+    ("data/PD-cell-examples.zip", "Worked analyses", "Python, R, Rust and Python + Rust with published inputs, source notes and expected results."),
 )
 
 
@@ -54,8 +54,8 @@ def validate(data: dict) -> None:
         if r["lab"] and r["lab"] not in keys["exercises"]:
             raise ValueError(f"Missing exercise for {r['id']}")
     for e in data["exercises"]:
-        if set(e["input"]) - keys["outcomes"] or not 0 <= e["correct"] < len(e["choices"]):
-            raise ValueError(f"Invalid source input or answer for {e['id']}")
+        if set(e["input"]) - keys["outcomes"] or not e["result"] or not e["reason"]:
+            raise ValueError(f"Missing source input or interpretation for {e['id']}")
     for m in data["outcomes"]:
         n = m["denominator"]
         if m["study"] not in keys["studies"] | {"quality"} or not m["unit"] or m["value"] is None:
@@ -72,7 +72,7 @@ def csv_bytes(rows: list) -> bytes:
     for row in rows:
         flat = {}
         for k, v in row.items():
-            if k in ("visual", "choices"):
+            if k == "visual":
                 v = json.dumps(v, ensure_ascii=False)
             elif isinstance(v, list):
                 v = " ".join(v)

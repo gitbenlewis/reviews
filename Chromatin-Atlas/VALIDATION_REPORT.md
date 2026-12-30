@@ -6,13 +6,13 @@ The evidence snapshot covers public material through 28 December 2026. This repo
 
 | Area | Result and interpretation |
 | --- | --- |
-| Scope | 68 lessons, 136 self-checks, 12 two-step cases, 20 worked calculations, 16 file guides and 161 method entries. Counts describe this edition. |
+| Scope | 68 topics, 12 case studies, 20 worked calculations, 16 file guides and 161 method entries. Counts describe this edition. |
 | Public records | 229 source records. The 166 literature and correction records have matched PubMed identifiers and DOIs. The source index pairs four corrections with their parent papers. Other entries include 10 ENCODE experiments, 23 released files, 22 documentation records, five workflow references and three public reference datasets. |
 | ENCODE intervals | Rechecked whole-file MD5, byte lengths and region membership in five narrowPeak files and the loop and domain BEDPE files. Paired intervals were selected by either overlapping end. Only the published interval coordinates and observed loop counts were retained from the paired records. |
 | Indexed data | Verified the selected bigBed records, five sets of 100 bp signal means, both raw Hi-C triangles and the matching SCALE vectors against the indexed extracts. The remote MD5 values identify whole files. Files accessed by range were not downloaded in full for a second whole-file digest. Compressed contact blocks have separate SHA-256 values. |
 | Source traceability | File IDs, experiments, assembly, biological and technical replicates, controls, parent IDs and available pipeline identifiers accompany the evidence. The chapter uses the [ENCODE public data policy](https://www.encodeproject.org/about/data-use-policy/). The [data dictionary](data/dictionary.md) describes conventions and attribution. |
 | Delivery | The standalone page contains the source data, figure and all three downloads. The two archives contain SHA-256 manifests and the same input tables where their contents overlap. Each CSV was parsed and checked for consistent fields. The examples ZIP contains 16 CSVs. The evidence ZIP contains 29. |
-| Guide | Checked 170 letter-size pages, the bounds and targets of 1,771 internal link annotations, and external destinations covering every source and the CC BY 4.0 license. Inspected representative rendered pages including the cover, plots, lessons, cases, calculation tables, method and mark entries and bibliography. |
+| Guide | Checked 170 letter-size pages, the bounds and targets of 1,771 internal link annotations, and external destinations covering every source and the CC BY 4.0 license. Inspected representative rendered pages including the cover, plots, topics, cases, calculation tables, method and mark entries and bibliography. |
 
 ## Scientific checks
 
@@ -30,7 +30,7 @@ The evidence snapshot covers public material through 28 December 2026. This repo
 | --- | --- |
 | `python3 -B build.py` and `python3 -B build.py --check` | Passed. A clean temporary directory containing only the named public inputs, build code, tests and cover reproduced all five generated artifacts byte for byte. |
 | `python3 -B -m unittest discover -s tests -v` | All 12 tests passed in the working directory and the isolated build. These include the JavaScript metric checks, Python and R comparisons, annotation and interval invariants, guide links and downloadable contents. |
-| `node tests/smoke.cjs` | Passed in Chrome using offline file URLs and a loopback-only HTTP server with outside requests blocked. Checked 1,115 linked views at 320 and 1280 CSS pixels, plus interactions at 390, 683 and 768 pixels. Tested the four entry points, search, keyboard focus, browser history, deep links, touch, empty and invalid filters, print, CSV export and byte comparisons of all three downloads. |
+| `node tests/smoke.cjs` | Passed in Chrome using offline file URLs and a loopback-only HTTP server with outside requests blocked. Checked 1,079 linked views at 320 and 1280 CSS pixels, plus interactions at 390, 683 and 768 pixels. Tested the four entry points, search, keyboard focus, browser history, deep links, touch, empty and invalid filters, print, CSV export and byte comparisons of all three downloads. |
 | `python3 -B scripts/build_catalog.py --check` and `python3 -B tests/catalog.py` from the repository root | Passed. The published chapter appears once in the homepage and once in the repository README. Unpublished chapters stay out of both listings. |
 | `node tests/site.cjs` from the repository root | Passed for all 17 published chapters, including Chromatin. Checked catalog navigation, keyboard operation, mobile layouts and offline readers. |
 
@@ -38,13 +38,13 @@ The check environment used Python 3.12.16, ReportLab 4.4.10, Pillow 13.0.0, pypd
 
 ## Standalone Rust and Python + Rust
 
-Compared all 20 calculations by exercise and field before display rounding. The check uses a relative tolerance of 10⁻¹² or an absolute tolerance of 10⁻¹³ near zero. X01 preserves the 80,000 base interval when changing the coordinate convention.
+Compared all 20 calculations by identifier and field before display rounding. The check uses a relative tolerance of 10⁻¹² or an absolute tolerance of 10⁻¹³ near zero. X01 preserves the 80,000 base interval when changing the coordinate convention.
 
 From the repository root, `python3 -B tests/example_coverage.py Chromatin-Atlas` checks the extracted [examples](output/data/Chromatin-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs Chromatin-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).
 
 ## Limits of the review
 
 1. Coverage is bounded by the named source inventories and the review date. A source record can represent a review, abstract, documentation or aggregate table. These records provide different levels of evidence. The chapter does not establish an assay for every chemical state or every variant. The [references](REFERENCES.md) identify the available sources.
-2. The reader uses public extracts and aggregate findings. Raw-sequencing pipelines, workflow benchmarks, differential models and whole-genome calls were not run. The exercises recompute summaries from the supplied inputs. The source scripts do not fetch the remote archives.
+2. The reader uses public extracts and aggregate findings. Raw-sequencing pipelines, workflow benchmarks, differential models and whole-genome calls were not run. The examples recompute summaries from the supplied inputs. The source scripts do not fetch the remote archives.
 3. The browser checks verify the offline content and destinations. Some documentation servers restricted automated requests or returned certificate errors. Public indexes and release pages supplied additional checks. Continuous availability of external URLs is unverified. Safari, Firefox and physical mobile devices were not tested.
 4. This report covers the packaged files and local browser checks. The hosted release and deployment status are verified separately.

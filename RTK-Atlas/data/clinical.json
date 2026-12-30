@@ -2,12 +2,11 @@
   "chapters": [
     {
       "number": 13,
-      "title": "How to read a clinical comparison",
-      "question": "Which patients, treatments and events does a trial estimate actually compare?",
-      "takeaway": "Write down who could enter, when observation began and which event counted before interpreting the number.",
+      "title": "Populations, time origins and clinical endpoints",
+      "takeaway": "Two studies of the same treatment can produce different estimates simply by changing eligibility, the start of observation or the definition of an event.",
       "sections": [
         {
-          "title": "Start with the assignment",
+          "title": "Treatment assignment",
           "text": "Draw a line at randomization. In HER2CLIMB-05, people with advanced HER2-positive breast cancer first received induction therapy. Only those without progression reached randomization to maintenance with tucatinib or placebo alongside two antibodies. Its progression estimate starts at that line. A calculation from the first induction dose would include a period the randomized comparison never tested. Early progressors have no representation in the two maintenance groups.",
           "refs": [
             "p41369677",
@@ -15,7 +14,7 @@
           ]
         },
         {
-          "title": "Keep the denominator beside the endpoint",
+          "title": "Denominators for each endpoint",
           "text": "In LITESPARK-011, 371 and 376 people with advanced renal cell carcinoma entered the two randomized groups. The treated safety populations contained 370 and 371. For an assignment-based progression comparison, keep everyone randomized. For the frequency of grade 3–4 anemia during exposure, use the treated groups. A third denominator appears when reporting duration of response, because only people with a response can contribute that duration.",
           "refs": [
             "c-fda-belzutifan",
@@ -23,14 +22,14 @@
           ]
         },
         {
-          "title": "Read the event and the time scale",
+          "title": "Events and time scales",
           "text": "A hazard ratio compares event rates over follow-up among people still at risk. In SAFFRON, the estimated hazard ratio for progression or death was 0.55 with the combination versus chemotherapy. At 12 months, the estimated fractions alive without progression were 36% and 10%. Their difference is 26 percentage points. The ratio and the one-year difference summarize different features of the same time-to-event data.",
           "refs": [
             "p42929693"
           ]
         },
         {
-          "title": "Find the decision rule before looking at P",
+          "title": "Prespecified decision rules",
           "text": "LEAP-002 had two chances to demonstrate superiority. Its final one-sided thresholds were 0.019 for overall survival and 0.002 for progression-free survival. The corresponding P values were 0.023 and 0.047. Applying a familiar 0.05 cutoff to both would reverse the trial’s interpretation. Both prespecified tests missed their boundaries. The study still estimates effects, with uncertainty, and leaves open a range of possible differences.",
           "refs": [
             "p38039993"
@@ -44,7 +43,7 @@
           ]
         },
         {
-          "title": "Link each report to a protocol",
+          "title": "Protocols and their reports",
           "text": "CROWN’s initial central review and later investigator review use the same participants. HERIZON-GEA-01 compares two experimental groups against a common control. An evidence table can show both analyses in either example. Before combining evidence, mark shared participants, who assessed the endpoint and the cutoff. Otherwise the same control group or follow-up observations can enter a calculation twice.",
           "refs": [
             "p33207094",
@@ -52,41 +51,12 @@
             "p42202319"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What conclusion follows from LEAP-002 P = 0.023 for overall survival at a final boundary of 0.019?",
-          "choices": [
-            "The combination met its primary survival test.",
-            "The test missed its planned threshold.",
-            "The regimens were proven equivalent."
-          ],
-          "correct": 1,
-          "explanation": "The final threshold was more stringent than 0.05. Failure to demonstrate superiority also leaves uncertainty about the magnitude and direction of the effect.",
-          "refs": [
-            "p38039993"
-          ]
-        },
-        {
-          "question": "Which group supplies the denominator for grade 3–4 anemia in the combination arm of LITESPARK-011?",
-          "choices": [
-            "370 who received combination treatment",
-            "371 assigned the combination",
-            "747 randomized across both arms"
-          ],
-          "correct": 0,
-          "explanation": "Table 8 of the lenvatinib label uses 370 exposed participants. Table 20 uses all 371 assigned the combination for efficacy.",
-          "refs": [
-            "c-fda-lenvatinib-label"
-          ]
-        }
       ]
     },
     {
       "number": 14,
       "title": "EGFR and MET in lung cancer",
-      "question": "How does the meaning of a MET result change with the preceding therapy and the assay?",
-      "takeaway": "Distinguish exon skipping, increased gene copies and protein abundance. Preserve the EGFR background and the treatment that preceded the test.",
+      "takeaway": "MET exon skipping, extra gene copies and high protein abundance describe distinct findings. Their interpretation also depends on the EGFR background and prior treatment.",
       "sections": [
         {
           "title": "A molecular test changes the comparison",
@@ -114,7 +84,7 @@
           ]
         },
         {
-          "title": "Reconstruct the sequence leading to resistance",
+          "title": "Sequence of changes during resistance",
           "text": "SACHI in China required EGFR-mutated disease with MET amplification after failure of an EGFR inhibitor. Investigators compared the combination of savolitinib and osimertinib with platinum and pemetrexed. The first test involved 137 people who had never received a third-generation EGFR inhibitor. The next included all 211 randomized patients. Both progression hazard ratios were 0.34. The first group is nested within the second, so the shared result supplies a single experiment.",
           "refs": [
             "p41544643"
@@ -137,44 +107,12 @@
             "c-fda-telisotuzumab"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A report shows MET staining of 3+ in 60% of tumor cells with no copy-number result. What follows from staining alone?",
-          "choices": [
-            "It satisfies the SAFFRON protein criterion.",
-            "It demonstrates MET exon 14 skipping.",
-            "It meets the LUMINOSITY high-expression staining cutoff."
-          ],
-          "correct": 2,
-          "explanation": "Sixty percent exceeds the 50% LUMINOSITY threshold but falls below 90% in SAFFRON. Clinical and genomic entry criteria still need separate assessment.",
-          "refs": [
-            "p42368479",
-            "p42929693",
-            "c-fda-telisotuzumab"
-          ]
-        },
-        {
-          "question": "Can the MARIPOSA progression hazard ratio quantify the effect of MET blockade alone?",
-          "choices": [
-            "Yes, because MET expression selected every patient.",
-            "No. The comparison changes the kinase inhibitor and adds a dual-target antibody.",
-            "Yes, because progression was centrally reviewed."
-          ],
-          "correct": 1,
-          "explanation": "Independent review addresses outcome assessment. The randomized contrast remains amivantamab with lazertinib versus osimertinib in an EGFR-selected population.",
-          "refs": [
-            "p38924756",
-            "c-fda-amivantamab-label"
-          ]
-        }
       ]
     },
     {
       "number": 15,
       "title": "HER2 outcomes across cancer types",
-      "question": "What must travel with a HER2 result when comparing treatment evidence?",
-      "takeaway": "Carry the tissue, assay category, disease stage, therapy history and regimen together. Then identify the patient group for the primary endpoint.",
+      "takeaway": "A HER2 result acquires clinical meaning within a tissue, assay category and disease stage. Prior therapy and regimen further define the population behind an outcome estimate.",
       "sections": [
         {
           "title": "Before and after an operation",
@@ -193,7 +131,7 @@
           ]
         },
         {
-          "title": "Look inside the expression category",
+          "title": "Variation within an expression category",
           "text": "In metastatic breast cancer, DESTINY-Breast04 studied HER2-low disease after chemotherapy. The primary analysis used 494 hormone receptor-positive participants among 557 randomized. DESTINY-Breast06 moved earlier, after endocrine therapy and before chemotherapy for advanced disease. It enrolled hormone receptor-positive patients with low or ultralow HER2. The primary low group contained 713 patients and had a progression hazard ratio of 0.62 for trastuzumab deruxtecan versus physician-selected chemotherapy.",
           "refs": [
             "p35665782",
@@ -218,8 +156,8 @@
           ]
         },
         {
-          "title": "Read each regimen on the same approval date",
-          "text": "HERIZON-GEA-01 used one trastuzumab and chemotherapy control for two first-line comparisons. Both zanidatamab regimens improved progression-free survival. At interim analysis only the regimen including tislelizumab met the survival test. On 25 August 2026 the US indication with tislelizumab included IHC 3+ or IHC 2+ with positive in situ hybridization. The separate zanidatamab and chemotherapy indication required IHC 3+.",
+          "title": "Regimens approved on the same date",
+          "text": "In HERIZON-GEA-01, two first-line groups of 302 and 304 participants shared the same 308-person control group on trastuzumab and chemotherapy. The trial enrolled 914 people in total. Both zanidatamab regimens improved progression-free survival. At interim analysis only the regimen including tislelizumab met the survival test. On 25 August 2026 the US indication with tislelizumab included IHC 3+ or IHC 2+ with positive in situ hybridization. The separate zanidatamab and chemotherapy indication required IHC 3+.",
           "refs": [
             "p42202319",
             "c-fda-zanidatamab"
@@ -233,45 +171,15 @@
             "c-fda-sevabertinib"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which endpoint describes the preoperative sequence comparison in DESTINY-Breast11?",
-          "choices": [
-            "Pathological complete response at surgery",
-            "Three-year freedom from invasive recurrence or death",
-            "Time to progression from maintenance randomization"
-          ],
-          "correct": 0,
-          "explanation": "Central examination at surgery supplied the primary response comparison. DESTINY-Breast05 evaluated invasive disease-free survival in people with residual disease.",
-          "refs": [
-            "p41130363",
-            "p41370739"
-          ]
-        },
-        {
-          "question": "In HERIZON-GEA-01, why should a summary avoid counting the two 308-person comparator groups separately?",
-          "choices": [
-            "The trial pooled comparators from different diseases.",
-            "The comparator was a historical series.",
-            "Both contrasts refer to the same randomized group."
-          ],
-          "correct": 2,
-          "explanation": "The three arms contained 302, 304 and 308 participants. Reusing a control can support two planned comparisons, but it does not generate additional independent patients.",
-          "refs": [
-            "p42202319"
-          ]
-        }
       ]
     },
     {
       "number": 16,
       "title": "ALK, ROS1, RET and NTRK in clinical studies",
-      "question": "Which evidence follows a fusion across tissues, and which remains tied to a particular variant or treatment history?",
-      "takeaway": "Identify the molecular event and prior inhibitor exposure before interpreting any pooled response. Check whether the evidence comes from one cohort or a randomized comparison.",
+      "takeaway": "The molecular event and prior inhibitor exposure determine which patients contribute to a pooled response rate. Randomized comparisons address the additional issue of relative benefit.",
       "sections": [
         {
-          "title": "Follow a single ALK cohort over time",
+          "title": "Follow-up of one ALK cohort",
           "text": "CROWN randomized 296 people with advanced ALK-positive non-small cell lung cancer to lorlatinib or crizotinib. Initial independent review estimated 12-month progression-free survival at 78% versus 39%. In the later investigator analysis, the corresponding five-year estimates were 60% versus 8%. The follow-up, reader and people remaining at risk changed. The later report extends observations on the same randomized groups.",
           "refs": [
             "p33207094",
@@ -293,7 +201,7 @@
           ]
         },
         {
-          "title": "Separate the two RET alterations",
+          "title": "Two types of RET alteration",
           "text": "LIBRETTO-431 selected lung cancers with a RET fusion. Among 212 of 261 randomized participants whose planned control included pembrolizumab, median progression-free survival was 24.8 months with selpercatinib versus 11.2 with the planned combination. LIBRETTO-531 enrolled 291 people with progressive RET-mutant medullary thyroid cancer. Its comparison against cabozantinib or vandetanib examined a different molecular event and a different control.",
           "refs": [
             "p37870973",
@@ -302,49 +210,18 @@
           ]
         },
         {
-          "title": "Which patients support the cross-tissue indication?",
+          "title": "Evidence for the tissue-agnostic indication",
           "text": "The July 2026 US traditional approval for RET fusion-positive solid tumors covers people aged two years and older under specified advanced disease and prior-treatment conditions. FDA described 75 patients with tumors other than non-small cell lung cancer and thyroid cancer in LIBRETTO-001. The response estimate was 47% (95% confidence interval 35–59%). A cross-tissue indication retains the fusion requirement. A RET mutation alone cannot supply it.",
           "refs": [
             "c-fda-selpercatinib-fusion"
           ]
         },
         {
-          "title": "Keep the pathology mix and reader visible",
+          "title": "Tumor types and response assessment in the larotrectinib analysis",
           "text": "The early larotrectinib report pooled the first 55 eligible patients from three protocols for TRK fusion-positive cancers. Independent review found a response rate of 75%, compared with 80% by investigators. Both percentages describe the same 55 people. Rare histologies contribute fewer observations to the pooled rate. A separate repotrectinib analysis of NTRK fusion-positive tumors split the cohort by previous TRK inhibition. Forty participants had never received a TRK inhibitor and 48 had.",
           "refs": [
             "p29466156",
             "c-fda-repotrectinib"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A molecular report identifies RET M918T in medullary thyroid cancer. Which comparison directly includes this alteration class?",
-          "choices": [
-            "LIBRETTO-431 in lung cancer",
-            "LIBRETTO-531 in medullary thyroid cancer",
-            "The fusion-only basket cohort"
-          ],
-          "correct": 1,
-          "explanation": "LIBRETTO-531 enrolled RET-mutant medullary thyroid cancer and stratified by M918T versus other mutations. The other two populations required fusions.",
-          "refs": [
-            "p37870969",
-            "p37870973",
-            "c-fda-selpercatinib-mtc",
-            "c-fda-selpercatinib-fusion"
-          ]
-        },
-        {
-          "question": "What does the difference between the 75% and 80% larotrectinib response rates represent?",
-          "choices": [
-            "A randomized comparison of two doses",
-            "Two cohorts split by prior treatment",
-            "Independent and investigator review of the same 55 patients"
-          ],
-          "correct": 2,
-          "explanation": "The original report gives both assessments. Adding the denominators would double the number of patients represented.",
-          "refs": [
-            "p29466156"
           ]
         }
       ]
@@ -352,8 +229,7 @@
     {
       "number": 17,
       "title": "FGFR evidence by receptor and disease",
-      "question": "How can one receptor family generate different rules for eligibility and response?",
-      "takeaway": "Follow the exact FGFR gene, alteration and disease. Separate eligibility in a study from the narrower question answered by an approved indication.",
+      "takeaway": "Eligibility depends on the FGFR gene, alteration and tumor type. The indication authorized for a drug can be narrower than the population enrolled in its trials.",
       "sections": [
         {
           "title": "Urothelial carcinoma after checkpoint treatment",
@@ -387,7 +263,7 @@
           ]
         },
         {
-          "title": "Keep historical decisions visible",
+          "title": "History of regulatory decisions",
           "text": "Infigratinib received US accelerated approval in May 2021 for a previously treated FGFR2-rearranged cholangiocarcinoma population. In May 2024 FDA announced the final withdrawal. The sponsor cited enrollment difficulties in the required first-line confirmatory study and commercial feasibility. The historical action records a regulatory change. Treating the withdrawal as a completed negative randomized comparison would invent an effect estimate.",
           "refs": [
             "c-fda-infigratinib"
@@ -400,44 +276,15 @@
             "p40856555"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why did the second THOR cohort 1 report include 278 participants?",
-          "choices": [
-            "It pooled both randomized cohorts.",
-            "It counted responders again at extended follow-up.",
-            "Twelve additional participants entered after the first cutoff."
-          ],
-          "correct": 2,
-          "explanation": "Seven entered the erdafitinib group and five entered the chemotherapy group. The updated estimate contains the original cohort.",
-          "refs": [
-            "p42815410"
-          ]
-        },
-        {
-          "question": "Which fraction represents centrally adjudicated complete clinical response in FIGHT-203?",
-          "choices": [
-            "31/42",
-            "33/45",
-            "31/47"
-          ],
-          "correct": 0,
-          "explanation": "The 42 patients had chronic or blast phase disease. Three additional patients with only a rearrangement entered the cytogenetic denominator. All 47 treated patients contributed safety information.",
-          "refs": [
-            "p40856555"
-          ]
-        }
       ]
     },
     {
       "number": 18,
       "title": "FLT3 in acute myeloid leukemia",
-      "question": "When does a randomized treatment sequence answer a different question from post-transplant maintenance?",
-      "takeaway": "Record the FLT3 alteration, disease phase and randomization date. Preserve how and when the investigators measured residual disease.",
+      "takeaway": "The FLT3 alteration, disease phase and timing of randomization define the treatment comparison. Analyses of residual disease further depend on specimen, assay and collection time.",
       "sections": [
         {
-          "title": "Read the mutation strata before combining them",
+          "title": "Mutation strata in RATIFY",
           "text": "RATIFY enrolled adults aged 18–59 with newly diagnosed acute myeloid leukemia. The 717 randomized participants included 214 with a high and 341 with a low allelic ratio for a FLT3 internal tandem duplication, plus 162 with a tyrosine kinase domain mutation. Adding midostaurin to standard therapy yielded a death hazard ratio of 0.78 (95% confidence interval 0.63–0.96). The overall result pools the mutation strata.",
           "refs": [
             "p28644114"
@@ -462,52 +309,22 @@
           ]
         },
         {
-          "title": "Start maintenance follow-up at its own randomization",
-          "text": "MORPHO registered 488 people before allogeneic transplantation for disease with FLT3 internal tandem duplication in first remission. After transplantation, 356 reached randomization between days 30 and 90. Gilteritinib versus placebo yielded a relapse or death hazard ratio of 0.679 (95% confidence interval 0.459–1.005, P = 0.0518). The primary test missed significance. Myelosuppression and infections occurred more often with gilteritinib.",
+          "title": "Maintenance randomization in MORPHO",
+          "text": "MORPHO registered 488 people before allogeneic transplantation for disease with FLT3 internal tandem duplication in first remission. Between days 30 and 90 after transplantation, 356 reached randomization, 178 per group. Gilteritinib versus placebo yielded a relapse or death hazard ratio of 0.679 (95% confidence interval 0.459–1.005, P = 0.0518). The primary test missed significance. Myelosuppression and infections occurred more often with gilteritinib.",
           "refs": [
             "p38471061"
           ]
         },
         {
-          "title": "Reconstruct who had measurable residual disease",
+          "title": "Measurable residual disease in MORPHO",
           "text": "MORPHO used a pre-transplant variant allele frequency of at least 0.01% for stratification. The broader analysis counted detectable signals above assay background before or after transplant. Both sampling windows preceded randomization. Of 164 people positive before transplant and 71 afterward, 16 were positive only afterward. The union was 164 + 16 = 180 of 356. That is 50.6% by arithmetic and in the Results. The abstract reports 50.5%.",
           "refs": [
             "p38471061"
           ]
         },
         {
-          "title": "Separate prognosis from treatment modification",
+          "title": "Prognosis and treatment effect modification",
           "text": "Detectable residual disease was associated with poorer outcomes across treatment groups. That describes prognosis. The randomized relapse-free survival hazard ratio was 0.515 (95% confidence interval 0.316–0.838) with detectable disease and 1.213 (0.616–2.387) without it. These prespecified subgroup tests lacked adjustment for multiple comparisons. A small P value in one group and a larger one in another cannot establish a difference between treatment effects by themselves.",
-          "refs": [
-            "p38471061"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which study randomized patients specifically after allogeneic transplantation in first remission?",
-          "choices": [
-            "RATIFY",
-            "MORPHO",
-            "ADMIRAL"
-          ],
-          "correct": 1,
-          "explanation": "MORPHO randomized 178 patients per arm after transplantation. The other studies began at initial treatment or in relapsed or refractory disease.",
-          "refs": [
-            "p38471061",
-            "p28644114",
-            "p31665578"
-          ]
-        },
-        {
-          "question": "Why does the MORPHO residual disease analysis count 180 people instead of 235?",
-          "choices": [
-            "The two sampling periods overlap, and 16 people were positive only after transplantation.",
-            "The 71 positive results after transplantation were all new.",
-            "The analysis excluded the placebo arm."
-          ],
-          "correct": 0,
-          "explanation": "The Results identify 164 pre-transplant positives and 16 additional positives afterward. Adding all 71 post-transplant positives would count 55 people twice.",
           "refs": [
             "p38471061"
           ]
@@ -516,9 +333,8 @@
     },
     {
       "number": 19,
-      "title": "KIT and PDGFRA in two diseases",
-      "question": "How can the same inhibitor have a radiographic endpoint in one disease and a symptom endpoint in another?",
-      "takeaway": "Match the variant and clinical question to a defined outcome. Keep genotype associations, randomized comparisons and patient-reported symptoms distinct.",
+      "title": "KIT and PDGFRA across diseases",
+      "takeaway": "Variant associations, randomized treatment effects and changes in patient-reported symptoms reflect distinct aspects of KIT and PDGFRA biology.",
       "sections": [
         {
           "title": "An observed genotype in a randomized study",
@@ -564,44 +380,15 @@
             "p38320129"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What did S0033 randomize?",
-          "choices": [
-            "Imatinib dose",
-            "Presence of a KIT exon 11 mutation",
-            "Imatinib versus supportive care alone"
-          ],
-          "correct": 0,
-          "explanation": "Genotype was measured in a subset of participants receiving one of two imatinib doses. Genotype differences on treatment cannot establish a comparison with untreated disease.",
-          "refs": [
-            "p18955451"
-          ]
-        },
-        {
-          "question": "What does 76/141 represent in PIONEER?",
-          "choices": [
-            "Radiographic complete response",
-            "A reduction of at least half in serum tryptase",
-            "Absence of symptoms by week 24"
-          ],
-          "correct": 1,
-          "explanation": "The serum marker was secondary. The primary analysis compared changes in the patient-reported total symptom score through week 24.",
-          "refs": [
-            "p38320129"
-          ]
-        }
       ]
     },
     {
       "number": 20,
       "title": "Vascular signaling and multikinase therapy",
-      "question": "What can a trial establish about receptor blockade when the entry criterion is a blood marker or a previous drug?",
-      "takeaway": "Map the drug targets, the eligibility biomarker and the comparator separately. The clinical estimate belongs to the full randomized contrast.",
+      "takeaway": "A drug may engage several targets even when one marker determines eligibility. The clinical effect applies to the complete treatment comparison.",
       "sections": [
         {
-          "title": "Begin with the target map",
+          "title": "Vascular endothelial growth factor receptors",
           "text": "Vascular endothelial growth factor receptors 1, 2 and 3 correspond to FLT1, KDR and FLT4. Ramucirumab binds receptor 2. Lenvatinib inhibits all three receptor kinases as well as several other kinases, including FGFR family members. Cabozantinib also inhibits vascular receptors, MET and AXL. These overlapping profiles predict several possible routes to a clinical effect. A target list alone cannot determine which route mattered in a particular tumor.",
           "refs": [
             "c-fda-ramucirumab-label",
@@ -610,7 +397,7 @@
           ]
         },
         {
-          "title": "Start with the broader liver cancer trial",
+          "title": "The broader REACH population",
           "text": "REACH compared ramucirumab with placebo after sorafenib in advanced hepatocellular carcinoma. Both groups received best supportive care. The trial enrolled 565 participants with Child-Pugh class A liver function and good performance status. Median survival was 9.2 versus 7.6 months. The death hazard ratio was 0.87 (95% confidence interval 0.72–1.05). The overall primary test failed to show superiority. The eligibility criteria also limit extrapolation to more impaired liver function.",
           "refs": [
             "p26095784"
@@ -632,7 +419,7 @@
           ]
         },
         {
-          "title": "Trace a drug through two kidney cancer trials",
+          "title": "Cabozantinib in two kidney cancer trials",
           "text": "METEOR compared cabozantinib with everolimus in advanced clear cell renal cell carcinoma after prior vascular receptor inhibition. Overall survival was a secondary endpoint in 658 randomized participants. The reported survival hazard ratio was 0.66 (95% confidence interval 0.53–0.83). The study used the first 375 randomized patients for its initial primary progression analysis. The full survival denominator belongs to the later analysis.",
           "refs": [
             "p27279544",
@@ -647,47 +434,15 @@
             "c-fda-lenvatinib-label"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which feature selected the REACH-2 population after sorafenib?",
-          "choices": [
-            "A KDR sequence variant",
-            "A VEGFR2 staining threshold",
-            "Serum alpha-fetoprotein of at least 400 ng/mL"
-          ],
-          "correct": 2,
-          "explanation": "The antibody targets VEGFR2, encoded by KDR. The blood marker defines the selected population in the trial and the US indication.",
-          "refs": [
-            "p30665869",
-            "c-fda-ramucirumab",
-            "c-fda-ramucirumab-label",
-            "c-fda-lenvatinib-label"
-          ]
-        },
-        {
-          "question": "Which component effect can LEAP-002 estimate directly?",
-          "choices": [
-            "Adding lenvatinib to pembrolizumab",
-            "Adding pembrolizumab to lenvatinib",
-            "Replacing lenvatinib with cabozantinib"
-          ],
-          "correct": 1,
-          "explanation": "The two arms shared lenvatinib. Random assignment varied pembrolizumab versus placebo. The planned superiority tests missed their boundaries.",
-          "refs": [
-            "p38039993"
-          ]
-        }
       ]
     },
     {
       "number": 36,
-      "title": "What did the trial establish?",
-      "question": "If four studies all involve an RTK, can a result in one answer the primary question of another?",
-      "takeaway": "Write the population, selection rule, assigned intervention, comparator, endpoint and time together. Keep a study’s registry, analysis report and regulatory label distinguishable.",
+      "title": "Trial design, reported results and indications",
+      "takeaway": "A registry describes the intended comparison. An analysis report identifies the people and events that contributed to an estimate, and the regulatory label defines its authorized use.",
       "sections": [
         {
-          "title": "Begin with who was compared",
+          "title": "Groups in the clinical comparison",
           "text": "S0033 randomized imatinib dose in advanced GIST. The report starts with 746 people, then 447 who provided tumor tissue, 428 successfully genotyped and 397 in the main genotype analysis. The registry lists 748. The reason for that difference is not resolved here. Use the report’s population for its estimates and keep the participants without usable specimens visible.",
           "refs": [
             "p18955451",
@@ -695,14 +450,14 @@
           ]
         },
         {
-          "title": "Identify the nonrandomized contrast",
+          "title": "Observed differences between KIT genotypes",
           "text": "For KIT exon 11, exon 9 and the study-defined wild-type group, median time to progression was 24.7, 16.7 and 12.8 months, respectively. The study counted death from any cause as an event. Genotype was observed among people receiving imatinib. This association could reflect prognosis or treatment sensitivity. An untreated comparison cannot be reconstructed from the three medians.",
           "refs": [
             "p18955451"
           ]
         },
         {
-          "title": "Change the assigned regimen",
+          "title": "The randomized comparison in PEAK",
           "text": "PEAK compared bezuclastinib plus sunitinib with sunitinib alone after imatinib in advanced GIST. In 413 randomized participants, median progression-free survival was 16.5 versus 9.2 months by blinded central review. The hazard ratio was 0.50 with a 95% confidence interval of 0.39–0.65. This compares event hazards over follow-up. It does not promise a particular extra duration for an individual.",
           "refs": [
             "c-fda-bezuclastinib",
@@ -711,7 +466,7 @@
           ]
         },
         {
-          "title": "Read beyond the first endpoint",
+          "title": "Outcomes beyond the first endpoint",
           "text": "Overall survival was immature at the PEAK progression analysis. After confirmed progression, 61% of the control group crossed over. Later treatment complicates interpretation of survival. The US prescribing information includes a boxed warning for hepatotoxicity. KIT exon 9 status helped balance the groups, whereas the US indication does not require that mutation.",
           "refs": [
             "c-fda-bezuclastinib",
@@ -719,7 +474,7 @@
           ]
         },
         {
-          "title": "Ask about the symptom the participant felt",
+          "title": "Symptoms reported in PIONEER",
           "text": "PIONEER Part 2 randomized 212 people with symptomatic indolent systemic mastocytosis to avapritinib or placebo, both with supportive care. At week 24 the publication reported mean symptom score changes of −15.6 and −9.2 points. Lower scores indicate less burden. Edema and increased alkaline phosphatase were more frequent with avapritinib. A tryptase reduction and relief of symptoms should be assessed separately.",
           "refs": [
             "p38320129",
@@ -728,7 +483,7 @@
           ]
         },
         {
-          "title": "Keep the analyses intact",
+          "title": "The US label analysis at week 24",
           "text": "The October 2026 US label gives week 24 mean changes of −15.33 and −9.64. Its difference from placebo is −5.69 points with a 95% confidence interval of −10.16 to −1.23. Table 12 describes imputation of missing values. The publication gives intervals for changes within each arm. Do not attach the label’s interval to a subtraction of the publication’s means or count these reports as independent trials.",
           "refs": [
             "p38320129",
@@ -736,43 +491,13 @@
           ]
         },
         {
-          "title": "Test a conclusion against a negative study",
+          "title": "A negative result in METLung",
           "text": "METLung enrolled people with previously treated lung cancer selected by MET staining. With erlotinib in both arms, onartuzumab versus placebo gave an overall survival hazard ratio of 1.27 with a 95% confidence interval of 0.98–1.65. The publication reports 499 randomized and the registry lists 494. Follow the publication for this estimate. No survival advantage was demonstrated. This result cannot settle a different question about a MET-directed conjugate or an exon-skipping genotype.",
           "refs": [
             "p27937096",
             "nct01456325",
             "c-fda-telisotuzumab",
             "p30639620"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which study assigned a second kinase inhibitor in addition to a common sunitinib backbone?",
-          "choices": [
-            "S0033 genotype comparison",
-            "PIONEER symptom comparison",
-            "PEAK progression comparison"
-          ],
-          "correct": 2,
-          "explanation": "PEAK changed the regimen after imatinib. S0033 assigned dose, and PIONEER used a supportive care background.",
-          "refs": [
-            "p18955451",
-            "c-fda-bezuclastinib",
-            "p38320129"
-          ]
-        },
-        {
-          "question": "Which claim fits the METLung survival result?",
-          "choices": [
-            "The study demonstrated benefit for every MET-positive tumor.",
-            "The study did not show improved survival with that regimen in that selected population.",
-            "The result excludes all MET-directed delivery strategies."
-          ],
-          "correct": 1,
-          "explanation": "The confidence interval crosses one. The regimen and staining rule limit how far the result can be generalized.",
-          "refs": [
-            "p27937096"
           ]
         }
       ]
@@ -2321,7 +2046,7 @@
         "p21670455"
       ],
       "name": "An average that hides opposite effects",
-      "question": "A reviewer proposes using the overall IPASS result for every participant who met the clinical entry criteria. What would a tissue result change?",
+      "question": "The overall IPASS result combines groups whose treatment effects differ by tumor EGFR status.",
       "trialIds": [
         "c-ipass",
         "c-ipass-os"
@@ -2345,7 +2070,7 @@
         "p42929693"
       ],
       "name": "Three meanings of elevated MET",
-      "question": "A report says high MET after progression. Can it be matched to a trial before identifying the previous drug, test and threshold?",
+      "question": "A report of high MET after progression needs a treatment history, an assay and a threshold to identify a comparable study population.",
       "trialIds": [
         "c-metlung",
         "c-luminosity",
@@ -2369,7 +2094,7 @@
         "c-fda-tdxd-low"
       ],
       "name": "A membrane stain at the boundary",
-      "question": "A hormone receptor-positive metastatic tumor scores IHC 0 with membrane staining. Which DESTINY-Breast06 estimate addresses that exact category?",
+      "question": "In a hormone receptor-positive metastatic tumor, IHC 0 with membrane staining corresponds to a distinct DESTINY-Breast analysis.",
       "trialIds": [
         "c-db04",
         "c-db06",
@@ -2391,7 +2116,7 @@
         "c-fda-zanidatamab"
       ],
       "name": "One comparator counted twice",
-      "question": "A summary adds 610 and 612 participants from two HERIZON-GEA-01 comparisons. How many unique people did the trial randomize?",
+      "question": "The two HERIZON-GEA-01 comparisons include 610 and 612 participants. A shared control group appears in both counts.",
       "trialIds": [
         "c-herizon-c",
         "c-herizon-b"
@@ -2412,7 +2137,7 @@
         "c-fda-zidesamtinib"
       ],
       "name": "Two previously treated groups",
-      "question": "Can 38% and 44% response rates rank repotrectinib and zidesamtinib for ROS1-positive disease after a kinase inhibitor?",
+      "question": "The repotrectinib and zidesamtinib response rates of 38% and 44% come from different groups with previously treated ROS1-positive disease.",
       "trialIds": [
         "c-trident-naive",
         "c-trident-prior",
@@ -2437,7 +2162,7 @@
         "c-fda-erdafitinib"
       ],
       "name": "A change in the control arm",
-      "question": "How can erdafitinib improve survival in one THOR cohort while a higher response rate fails to establish survival superiority in another?",
+      "question": "The THOR cohorts illustrate the difference between a response advantage and a survival advantage for erdafitinib.",
       "trialIds": [
         "c-thor1",
         "c-thor1-full",
@@ -2460,8 +2185,8 @@
         "p31665578",
         "p38471061"
       ],
-      "name": "When does maintenance begin?",
-      "question": "A group wants to use a survival estimate measured from diagnosis as the effect of maintenance after transplantation. Which comparison starts at the relevant decision?",
+      "name": "The start of maintenance therapy",
+      "question": "The maintenance comparison begins after transplantation. Survival measured from diagnosis includes an earlier period.",
       "trialIds": [
         "c-ratify",
         "c-quantum",
@@ -2487,7 +2212,7 @@
         "c-fda-bezuclastinib-label"
       ],
       "name": "A variant and a treatment history",
-      "question": "Two abstracts describe advanced gastrointestinal stromal tumor. One reports 91% response and the other a progression hazard ratio of 0.50. Can they form a single efficacy ranking?",
+      "question": "In advanced GIST, a 91% response rate and a progression hazard ratio of 0.50 describe different outcomes.",
       "trialIds": [
         "c-navigator",
         "c-peak",
@@ -2512,7 +2237,7 @@
         "c-fda-lenvatinib-label"
       ],
       "name": "A blood marker and a vascular target",
-      "question": "A chart calls alpha-fetoprotein the molecular target of ramucirumab. What does REACH-2 actually test?",
+      "question": "In REACH-2, alpha-fetoprotein defined eligibility. The molecular target of ramucirumab is a separate feature of the study.",
       "trialIds": [
         "c-reach",
         "c-reach2"
@@ -2539,7 +2264,7 @@
         "c-fda-lenvatinib-label"
       ],
       "name": "When an experimental drug becomes the control",
-      "question": "Can two trials that both include cabozantinib measure the effect of adding belzutifan to lenvatinib?",
+      "question": "A shared comparator, cabozantinib, does not isolate the effect of adding belzutifan to lenvatinib.",
       "trialIds": [
         "c-meteor",
         "c-litespark11"

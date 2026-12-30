@@ -4,12 +4,12 @@
 const items=[
   ['evolution','A branching history','Reconstruct a fictional lineage from six samples. Follow a shared marker, two separate branches and a later blood draw.'],
   ['structures','KRAS in three dimensions','Rotate nine experimental structures. Compare the same residue across variants and inspect how a nucleotide or a drug sits against the protein.'],
-  ['cohorts','Who was measured?','Choose a study before counting. Explore Memorial Sloan Kettering sequence calls or revisit the published populations in TCGA, PASS-01 and a spatial study.'],
-  ['purity','How much tumor DNA?','Mix cancer cells and background cells. Change local copy number and clonal composition to see why different biopsies can have the same variant fraction.'],
+  ['cohorts','Cohorts and assay coverage','Choose a study before counting. Explore Memorial Sloan Kettering sequence calls or revisit the published populations in TCGA, PASS-01 and a spatial study.'],
+  ['purity','Tumor content and variant fraction','Mix cancer cells and background cells. Change local copy number and clonal composition to see why different biopsies can have the same variant fraction.'],
   ['expression','Reading a mixed RNA signal','Vary the contribution of two tumor programs and surrounding cells. Compare a bulk expression profile with the malignant component alone.'],
   ['spatial','Neighbors in a tissue section','Explore three illustrated tissue neighborhoods. Select a cell class to see what regional measurements can and cannot resolve.'],
   ['liquid','Markers over time','Place CA19-9 and plasma DNA on three fictional clinical timelines. Explore obstruction, recurrence and disagreement between lesions.'],
-  ['trials','What did the trial compare?','Place two study records side by side. Reveal a worked comparison or choose different reports and check the populations, clocks and endpoints.']
+  ['trials','Trial designs and endpoints','Side-by-side study records show how the populations, time origins and endpoints differ.']
 ].map(([id,name,summary])=>{
   const keys={structures:['structures'],cohorts:['cohorts'],trials:['trialReads']}[id]||[id];
   const refs=[...new Set(keys.flatMap(k=>D[k].flatMap(r=>r.refs)))];
@@ -52,7 +52,7 @@ function cohorts(host,{esc,cite,replace}){
     </div><div id="l-description"></div>
     <div id="l-msk"><div class="l-controls">
       ${select('lab-group','Population',groups,first,esc)}
-      ${select('lab-measure','Question',measures,measure,esc)}
+      ${select('lab-measure','Measure',measures,measure,esc)}
       <label class="control"><span id="lab-feature-label"></span><select id="lab-feature"></select></label>
     </div></div>
     <div id="lab-counts" aria-live="polite"></div>
@@ -89,7 +89,7 @@ function cohorts(host,{esc,cite,replace}){
       const different=labelOnly+callOnly;
       left=panel('KRAS · '+k,'Two ways to count',ratio('Somatic calls',a.calls,a.tested)+ratio('Study label',a.labeled,a.withLabel)+
         note('Calls use all on-panel specimens. Labels use specimens with a nonblank KRAS_VARIANT value. Multiple calls can coexist in one sample.'));
-      right=panel('Record overlap','How often do they agree?',`<div class="l-trio">
+      right=panel('Record overlap','Agreement between calls and labels',`<div class="l-trio">
         ${stat('Call only',num(callOnly),'No matching label')}
         ${stat('Both',num(a.shared),'Same change')}
         ${stat('Label only',num(labelOnly),'No matching call')}</div>
@@ -100,7 +100,7 @@ function cohorts(host,{esc,cite,replace}){
     }else if(mode.value==='dosage'){
       const d=pick(D.dosage,sub.id+'-'+k);
       const total=d.eligible-d.unavailable;
-      left=panel('KRAS dosage · '+title,'Which copy states count?',ratio(d.baselineCopies+(d.baselineCopies==='1'?' mutant copy':' mutant copies'),d.baseline,total)+
+      left=panel('KRAS dosage · '+title,'Copy states in the analysis',ratio(d.baselineCopies+(d.baselineCopies==='1'?' mutant copy':' mutant copies'),d.baseline,total)+
         ratio(d.higherCopies+' mutant copies',d.higher,total)+note('Each bar uses only tumors with a reported category in the chosen genome group.'));
       right=panel(k==='wgd'?'Genome doubled':'No genome doubling','Follow the selections',
         `<ol class="l-steps"><li>Study KRAS group <b>${num(sub.krasGroup)}</b></li><li>Copy fit in selected group <b>${num(d.eligible)}</b></li><li>Missing dosage label <b>${num(d.unavailable)}</b></li><li>Usable for these bars <b>${num(total)}</b></li></ol>`);
@@ -118,7 +118,7 @@ function cohorts(host,{esc,cite,replace}){
         lesson='Co-occurrence can reflect background frequency, selection and measurement. This table alone does not establish a pathway interaction.';
       }else if(mode.value==='copy'){
         left=panel('Source matrix · '+k,'Extreme copy codes',ratio('Exact −2',r.deepLoss,r.copyTested)+ratio('Fractional −1.5',r.fractional,r.copyTested)+ratio('Exact +2',r.amplified,r.copyTested));
-        right=panel('Selection','Who contributed?',`<div class="l-big">${frac(r.copyTested,n)}</div>
+        right=panel('Selection','Specimens with copy-number results',`<div class="l-big">${frac(r.copyTested,n)}</div>
           <p>Specimens on the gene’s copy panel with a nonmissing call. The source uses discrete codes. These are not absolute counts of DNA copies.</p>`);
         lesson='The displayed source categories are distinct. A fractional negative code stays separate from a deep deletion call. The matrix cannot assign gains to the mutant or reference copy.';
       }else{
@@ -132,7 +132,7 @@ function cohorts(host,{esc,cite,replace}){
       }
     }
     context=`${num(n)} tumors from ${num(sub.people)} people. ${sub.axis==='Study'?'Specimen location and disease stage are two overlapping views.':sub.axis==='Specimen'?'Classified by where the sequenced tissue came from.':'Classified by stage at diagnosis, irrespective of which site supplied the sample.'}`;
-    result.innerHTML=`<p class="l-meta">${context} ${cite(sub.refs)}</p><div class="l-grid">${left}${right}</div>${insight('How to read this result',lesson)}
+    result.innerHTML=`<p class="l-meta">${context} ${cite(sub.refs)}</p><div class="l-grid">${left}${right}</div><aside class="l-insight"><p>${lesson}</p></aside>
       <details><summary>Data source and counting rules</summary><p>MSK-IMPACT panels 341, 410, 468 and 505. The 13 May 2026 Datahub snapshot is bundled here as aggregate counts. Sequence counts use on-panel somatic missense, nonsense, nonstop, splice-site, reading-frame, in-frame and translation-start calls. Eligibility does not guarantee sufficient depth at every base.</p>
       <p>Study labels use GENOMIC_GROUP and KRAS_VARIANT. The KRAS_MUTANT flag marks manual review below the usual calling threshold. A second protein change counts here only when it has a distinct nonblank protein annotation. For dosage, use KRAS_MUT_DOSAGE. For gains, remove records with ALLELE_SELECTION equal to “Selection for WT allele” and use nonblank KRAS_MUT_GAINED, including zero. Missing values in one field can have an observed value in another.</p>
       <p>${esc(study.limitation)} Adapted from cBioPortal Datahub under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database License 1.0 ↗</a>. ${cite(study.refs)}</p></details>`;
@@ -310,7 +310,7 @@ function spatial(host,{esc,cite,replace}){
       <figcaption class="l-help">Counts describe the icons in this drawing. No patient coordinates, microscopic field or measured cell densities are shown.</figcaption></figure>
     <div id="lab-community" aria-live="polite"></div></div>
     ${insight('Keep the unit of analysis visible','The spatial study examined 21 tumors, including 18 with matching single-nucleus data. It reports associations across regions. Many cells can contribute to one region. A nearby cell is not necessarily a signaling partner. '+cite(row.refs))}
-    <div class="more-links">${link('labs/cohorts/g-hwang','Who supplied each assay?')}${link('labs/expression','Mix RNA signals')}${link('chapter/12','Spatial evidence')}</div>`;
+    <div class="more-links">${link('labs/cohorts/g-hwang','Assay coverage by participant')}${link('labs/expression','Mix RNA signals')}${link('chapter/12','Spatial evidence')}</div>`;
   function draw(write){
     if(write)replace('labs/spatial/'+row.id+'/'+focus);
     const [types,layers]=host.querySelectorAll('.l-choices');
@@ -389,11 +389,11 @@ function liquid(host,{esc,cite,replace}){
       </div>
       <div id="lab-visit" aria-live="polite"></div>
     </div>
-    <details><summary>What can change the result?</summary>
+    <details><summary>Factors that affect CA19-9</summary>
       <p>CA19-9 is a carbohydrate antigen. Some people make very little. Obstruction of bile flow can raise both CA19-9 and bilirubin. Plasma DNA represents a mixture of sources, and some tumors release little DNA into the blood.</p>
       <p><b>Not detected</b> means the assay found no signal above its limit. <b>No result</b> means the test did not yield an interpretable measurement. <b>Not tested</b> means no assay was performed. None supplies a numeric zero. ${cite([...new Set(D.liquid.flatMap(r=>r.refs))])}</p>
     </details>
-    <div class="more-links">${link('cases/e-relapse','Follow a recurrence question')}${link('chapter/14','Specimens and biomarkers')}${link('labs/purity','Model DNA dilution')}</div>`;
+    <div class="more-links">${link('cases/e-relapse','Recurrence after surgery')}${link('chapter/14','Specimens and biomarkers')}${link('labs/purity','Model DNA dilution')}</div>`;
   function timeline(){
     const points=D.liquid.filter(r=>r.series===row.series).sort((a,b)=>a.order-b.order);
     $('#lab-series').textContent=row.series;
@@ -431,30 +431,30 @@ function trials(host,{esc,cite,replace}){
   const trialOptions=D.trials.map(r=>[r.id,r.study]);
   const $=s=>host.querySelector(s);
   host.innerHTML=`<div class="l-compare">
-    ${select('lab-worked','Worked question',[['','Choose your own pair'],...worked.map(r=>[r.id,r.question])],'',esc)}
+    ${select('lab-worked','Worked comparison',[['','Choose your own pair'],...worked.map(r=>[r.id,r.question])],'',esc)}
     <div class="l-grid">${select('lab-first','Report A',trialOptions,first,esc)}${select('lab-second','Report B',trialOptions,second,esc)}</div>
     <div id="lab-comparison"></div></div>
-    <div class="more-links">${link('chapter/28','Trial design and endpoints')}${link('trials','Explore the evidence records')}${link('actions','Read regulatory decisions')}</div>`;
+    <div class="more-links">${link('chapter/28','Trial design and endpoints')}${link('trials','Trial records')}${link('actions','Read regulatory decisions')}</div>`;
   const left=$('#lab-first'),right=$('#lab-second'),lesson=$('#lab-worked');
   function show(write){
     const rows=[pick(D.trials,left.value),pick(D.trials,right.value)];
     const card=worked.find(t=>t.first===left.value&&t.second===right.value);
     lesson.value=card?.id||'';
     if(write)replace('labs/trials/'+left.value+'/'+right.value);
-    const question=card?esc(card.question):left.value===right.value?'What does one report tell us?':'Could a person qualify for both studies at the same time?';
+    const question=card?esc(card.question):left.value===right.value?'Single study record':'Eligibility and overlap';
     const reading=card?esc(card.answer)+' '+cite(card.refs):left.value===right.value?
       'Both columns show the same record. Look at who was included, how the endpoint was measured and what remains uncertain. Select another report to compare.':
       'Start with stage, prior treatment and required markers. Then check when follow-up began, which analysis population was included and whether the comparator was randomized. The numbers alone cannot establish which therapy is better.';
     const line=(name,body)=>`<div class="l-pair"><h3>${name}</h3><div>${rows.map((r,i)=>`<div><b class="l-pair-key">${i?'B':'A'} · </b>${body(r)}</div>`).join('')}</div></div>`;
     const combine=(r,...keys)=>keys.map(k=>esc(r[k])).join('<br>');
-    $('#lab-comparison').innerHTML=`<details class="l-answer"><summary>${question} <span>See interpretation</span></summary><p>${reading}</p></details>
+    $('#lab-comparison').innerHTML=`<section class="l-answer"><h2>${question}</h2><p>${reading}</p></section>
       ${note(left.value===right.value?'The columns repeat the same record. Select a different study or population to compare.':
         rows[0].registry===rows[1].registry&&/^NCT\d{8}$/.test(rows[0].registry)?'Both records use the same trial registration. Check for repeated participants before interpreting any numerical difference.':
         'Check for overlapping participants, different eligibility rules and different starting points.')}
       ${line('Study and registration',r=>`<a href="#trials/${r.id}">${esc(r.study)}</a><br>${esc(r.registry)} ${cite(r.refs)}`)}
       ${line('Clinical setting and biomarker',r=>combine(r,'setting','biomarker'))}
       ${line('Phase and design',r=>(/^\d/.test(r.phase)?'Phase ':'')+combine(r,'phase','design'))}
-      ${line('Who enters this analysis?',r=>esc(r.population))}
+      ${line('Analysis population',r=>esc(r.population))}
       ${line('Intervention',r=>esc(r.regimen))}
       ${line('Comparator',r=>esc(r.comparator))}
       ${line('Endpoint and assessment',r=>combine(r,'endpoint','assessment'))}

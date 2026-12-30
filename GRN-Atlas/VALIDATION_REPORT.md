@@ -48,8 +48,8 @@ node tests/smoke.cjs
 | Check | Verified result |
 | --- | --- |
 | Build | All 17 products matched. In a separate scratch tree, missing files and a deliberately changed example caused check mode to fail without writing. A clean rebuild reproduced the reader, guide, archives and references. |
-| Automated tests | All 13 tests passed. Both Python and R matched all 12 exercise answers from the chapter and again after extracting the examples archive. Confirmed archive member names, CSV schemas and packaged file contents. |
-| Reader | Exercised 199 routes at each of 320, 390 and 1,360 CSS pixels offline and at 768 and 1,280 pixels over loopback. Checked quiz feedback, source links, history, keyboard focus, touch navigation, filters, empty results, table names, page width and download bytes. No unexpected network requests or page errors occurred. |
+| Automated tests | All 13 tests passed. Both Python and R matched all 12 worked results from the chapter and again after extracting the examples archive. Confirmed archive member names, CSV schemas and packaged file contents. |
+| Reader | Exercised 199 routes at each of 320, 390 and 1,360 CSS pixels offline and at 768 and 1,280 pixels over loopback. Checked the enhancer diagram, worked examples, source links, history, keyboard focus, touch navigation, filters, empty results, table names, page width and download bytes. No unexpected network requests or page errors occurred. |
 | CellOracle interaction | Tested all 120 combinations of group and factor at 320 and 1,360 pixels. Compared every displayed list to the matching table, including 29 empty selections. Checked the prior-only example, matched-position sensitivity controls and score masking. |
 | PDF | Rendered all 78 pages and visually inspected representative pages. Checked text extraction, internal page destinations and link bounds, plus URLs for all 93 source entries and 23 tool records. |
 | Catalog | From the repository root, `python3 -B scripts/build_catalog.py --check` and `python3 -B tests/catalog.py` passed. The published reader appears in both the homepage and the repository README. |
@@ -58,6 +58,6 @@ node tests/smoke.cjs
 
 ## Standalone Rust and Python + Rust
 
-The twelve exercises matched Python, R and the saved answers. The additional O1–O9 commands check exported CellOracle data, including the direction and masking of vectors. Fitting the original model still requires the separate Python workflow.
+The twelve examples matched Python, R and the saved results. The additional O1–O9 commands check exported CellOracle data, including the direction and masking of vectors. Fitting the original model still requires the separate Python workflow.
 
 From the repository root, `python3 -B tests/example_coverage.py GRN-Atlas` checks the extracted [examples](output/data/GRN-examples.zip), builds the standalone program and tests the installed extension in a fresh environment. `node tests/examples.cjs GRN-Atlas` checks the reader, source text and downloads. See [setup and commands](examples/README.md).

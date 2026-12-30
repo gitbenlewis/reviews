@@ -1,4 +1,4 @@
-"""Check the offline exercises, worked answers and human-study denominators."""
+"""Check the offline exercises, worked results and human-study denominators."""
 
 import csv
 import io
@@ -70,7 +70,7 @@ class ExerciseTests(unittest.TestCase):
     def test_simulation_inputs(self):
         self.assertEqual([e["id"] for e in EXERCISES], list(range(1, 7)))
         for exercise in EXERCISES:
-            self.assertTrue(all(exercise[key] for key in ("title", "question", "method", "answer", "limit")))
+            self.assertTrue(all(exercise[key] for key in ("title", "description", "method", "result", "limit")))
             self.assertEqual(exercise["origin"], "simulated")
             rows = read_input(exercise["input"])
             self.assertEqual({r["origin"] for r in rows}, {"simulated"})

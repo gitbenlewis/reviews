@@ -1,129 +1,120 @@
 [
   {
     "id": 1,
-    "title": "Count templates",
+    "title": "Independent template sampling",
     "kind": "Detection",
-    "prompt": "How often does an ideal draw contain no target?",
-    "task": "Change the template count and target probability. Compare having any target with having at least two.",
-    "question": "If the expected count is one, why is a miss still possible?",
-    "answer": "An expected count is an average across draws. The probability of a miss is (1 − p)ᴺ under independent sampling. No clinical assay performance follows from it.",
+    "prompt": "The probability of sampling a target depends on its frequency in the source pool and the number of independent templates drawn.",
     "lesson": 7,
     "refs": [
       "limits",
       "imvigor-fda"
-    ]
+    ],
+    "detail": "Expected counts and sampling variation",
+    "interpretation": "An expected count is an average across draws. The probability of a miss is (1 − p)ᴺ under independent sampling. No clinical assay performance follows from it."
   },
   {
     "id": 2,
-    "title": "Repeat a read",
+    "title": "Repeated reads per template",
     "kind": "Detection",
-    "prompt": "Will reading the same molecules again eliminate a sampling miss?",
-    "task": "Keep the original pool fixed. Select a different number of observations per template.",
-    "question": "What stays fixed as the read count rises?",
-    "answer": "The number of independent opportunities to draw a target stays fixed. Repeated observations can affect measurement error, which this model sets aside.",
+    "prompt": "A fixed pool of originals can yield different numbers of reads without changing the chance of a sampling miss.",
     "lesson": 7,
     "refs": [
       "limits"
-    ]
+    ],
+    "detail": "Independent sampling opportunities",
+    "interpretation": "The number of independent opportunities to draw a target stays fixed. Repeated observations can affect measurement error, which this model sets aside."
   },
   {
     "id": 3,
-    "title": "Change the source",
+    "title": "Potential sources of a plasma signal",
     "kind": "Detection",
-    "prompt": "Where could a plasma signal have come from?",
-    "task": "Select a comparison result. Follow the evidence from tumor and white blood cells back to the plasma observation.",
-    "question": "Can a plasma result alone establish a tumor origin?",
-    "answer": "A signal can be genuine while its origin remains unresolved. Comparison samples supply evidence, with imperfect coverage of each source.",
+    "prompt": "Tumor and white blood cell comparisons can narrow the possible origins of a plasma finding.",
     "lesson": 3,
     "refs": [
       "origin"
-    ]
+    ],
+    "detail": "Uncertainty about origin",
+    "interpretation": "A signal can be genuine while its origin remains unresolved. Comparison samples supply evidence, with imperfect coverage of each source."
   },
   {
     "id": 4,
-    "title": "Walk the timeline",
+    "title": "Detection and imaging timeline",
     "kind": "Timing",
-    "prompt": "What changes when a missed visit becomes a detection?",
-    "task": "Change the day 90 observation, then move the first positive scan. Other visits stay fixed.",
-    "question": "Did the extra 60 days of warning extend survival?",
-    "answer": "Only the time of observed detection changed. There is no comparison of survival under alternative actions. A scheduled but missed visit provides no negative result.",
+    "prompt": "A missed visit leaves the first documented detection later than it might otherwise have been. Scan timing also affects measured lead time.",
     "lesson": 15,
     "refs": [
       "lead-bias",
       "cosmos"
-    ]
+    ],
+    "detail": "Lead time and survival",
+    "interpretation": "Moving detection from day 150 to day 90 adds 60 days of warning in the original scenario. There is no comparison of survival under alternative actions. A missed visit provides no negative result."
   },
   {
     "id": 5,
-    "title": "Rebuild predictive values",
+    "title": "Predictive values at one year",
     "kind": "Prognosis",
-    "prompt": "What proportion of negative results precede an event?",
-    "task": "Compare two complete one-year populations, then hide the outcome for 25 people with negative results.",
-    "question": "Why is 20/875 different from the chance of sampling zero targets?",
-    "answer": "Twenty events among 875 negatives describe one-year outcomes in a defined group. A 36.77% sampling miss concerns independent templates under an assumed fraction. The denominators are different.",
+    "prompt": "The two populations differ in baseline recurrence risk. A third example leaves 25 outcomes unresolved.",
     "lesson": 11,
     "refs": [
       "censor",
       "competing"
-    ]
+    ],
+    "detail": "Sampling probability and recurrence risk",
+    "interpretation": "Twenty events among 875 negatives describe one-year outcomes in a defined group. A 36.77% sampling miss concerns independent templates under an assumed fraction. The denominators are different."
   },
   {
     "id": 6,
-    "title": "Choose the landmark",
+    "title": "Landmark populations",
     "kind": "Timing",
-    "prompt": "Who is eligible when the clock starts?",
-    "task": "Inspect the eight fictional records at day 30 and day 150. Try classifying everyone by any later positive result.",
-    "question": "Why is ever positive unsuitable for a baseline group?",
-    "answer": "It uses information after the start and can require staying in follow-up. A later landmark changes both the time origin and the people who can enter.",
+    "prompt": "The timeline identifies which of eight fictional people remain eligible and evaluable at each date.",
     "lesson": 13,
     "refs": [
       "guarantee",
       "competing"
-    ]
+    ],
+    "detail": "Bias from using future information",
+    "interpretation": "Classifying people by any later positive test uses information after the start and can require staying in follow-up. A later landmark changes both the time origin and the people who can enter."
   },
   {
     "id": 7,
-    "title": "Compare definitions",
+    "title": "Assay definitions across studies",
     "kind": "Disease context",
-    "prompt": "What does the word positive mean in this setting?",
-    "task": "Change the study. Read the specimen, window, measurement scale and analysis denominator together.",
-    "question": "Can the AML fractions establish which method is more sensitive?",
-    "answer": "The two historical analyses share AML17, but their assays, cohorts and eligibility differ. They do not provide a head-to-head comparison with common truth.",
+    "prompt": "The specimen, measurement scale and observation window define the meaning of a positive result.",
     "lesson": 20,
     "refs": [
       "eln",
       "npm1",
       "flow"
-    ]
+    ],
+    "detail": "Limits of cross-assay comparisons",
+    "interpretation": "The two historical analyses share AML17, but their assays, cohorts and eligibility differ. They do not provide a head-to-head comparison with common truth."
   },
   {
     "id": 8,
-    "title": "Who was randomized?",
+    "title": "Enrollment and treatment assignment",
     "kind": "Clinical utility",
-    "prompt": "What happened between enrollment and analysis?",
-    "task": "Select a study and focus on a population. Follow the study-specific order of testing and assignment.",
-    "question": "Who supplied the randomized control in IMvigor011?",
-    "answer": "The 83 assigned to placebo were drawn from the eligible positive group. The 357 persistently negative people were observed separately and never served as that arm.",
+    "prompt": "Testing can precede or follow randomization. The order changes the population represented in a treatment comparison.",
     "lesson": 22,
     "refs": [
       "dynamic2-2022",
       "imvigor011-2025",
       "tie-2016"
-    ]
+    ],
+    "detail": "The IMvigor011 control group",
+    "interpretation": "The 83 assigned to placebo were drawn from the eligible positive group. The 357 persistently negative people were observed separately and never served as that arm."
   },
   {
     "id": 9,
-    "title": "Read the endpoint",
+    "title": "Endpoint comparisons",
     "kind": "Clinical utility",
-    "prompt": "What claim does this comparison support?",
-    "task": "Choose a study, report and endpoint. Inspect the group definitions, interval, horizon, margin and data date together.",
-    "question": "What changes when a trial reports longer follow-up?",
-    "answer": "The observation window and sometimes the analysis set change. The later report remains linked to its parent study. Never add its participants as a second trial.",
+    "prompt": "Each estimate belongs to a specific report, analysis population, reference group and time horizon.",
     "lesson": 27,
     "refs": [
       "dynamic2-2022",
       "dynamic2-2025",
       "altair-2026"
-    ]
+    ],
+    "detail": "Reports with longer follow-up",
+    "interpretation": "The observation window and sometimes the analysis set change. The later report remains linked to its parent study. Never add its participants as a second trial."
   }
 ]

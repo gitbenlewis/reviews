@@ -82,32 +82,12 @@ async function layout(page,mode){
         if(!root.querySelector('example-code[exercise="'+id+'"]'))record('missing code viewer');
       }
       if(hash.startsWith('lesson/')) {
-        if(root.querySelectorAll('fieldset.quiz').length!==2)record('quiz missing');
+        if(!root.querySelector('.formula') || !root.querySelector('.notations details') || root.querySelector('[data-quiz]'))record('missing calculation or unexpected quiz');
       }
     }
     return issues;
   },allRoutes);
   assert.deepEqual(problems,[],mode+' visual structure: '+JSON.stringify(problems.slice(0,5)));
-}
-async function quizChecks(page){
-  const attempts=await page.evaluate(async data=>{
-    let n=0;
-    for(const l of data) {
-      await new Promise(resolve=>{
-        window.addEventListener('hashchange',resolve,{once:true});location.hash='lesson/'+l.id;
-      });
-      for(const [i,q] of l.quiz.entries()) for(let j=0;j<q.choices.length;j++) {
-        const selector='[data-quiz="'+l.id+'-'+i+'"][data-index="'+j+'"]';
-        document.querySelector(selector).click();
-        const button=document.querySelector(selector);
-        const why=button.closest('fieldset').querySelector('.feedback').textContent;
-        if(!why.includes(q.why[j])||button.classList.contains('right')!==(q.answer===j)||button!==document.activeElement)throw Error('quiz '+selector);
-        n++;
-      }
-    }
-    return n;
-  },lessons);
-  assert.equal(attempts,216);
 }
 async function checks(page){
   const $=s=>page.locator(s);
@@ -132,7 +112,7 @@ async function checks(page){
   assert.equal(await page.evaluate(()=>location.hash),'#lab/1');
   await go(page,hash);
   assert.equal(await $('.coin').first().getAttribute('aria-pressed'),'false');
-  await openDetails('Work through');
+  await openDetails('Model and calculation');
   const payload=JSON.parse(await file(page,action('numbers'),'Bayesian-lab-01.json'));
   assert.equal(payload.values.tail,163/256);
   await go(page,'lab/2');
@@ -195,7 +175,7 @@ async function checks(page){
   await set('run','independent');
   assert.equal(await $('summary').filter({hasText:'discarding warmup'}).count(),0);
   await go(page,'lab/10');
-  assert.equal(await $('.metrics').count(),0);
+  assert.match(await results(),/38\.48%/);
   await set('transfer','no');
   assert.match(await results(),/38\.48%/);
   await set('current',7);
@@ -203,16 +183,15 @@ async function checks(page){
   await go(page,'lab/11?locked=1&schedule=fixed&threshold=0.99&truth=0.05');
   assert.match(await results(),/e-16%/);
   await doIt('reset');
-  assert.equal(await $('.metrics').count(),0);
+  assert.match(await results(),/8\.889%/);
   await doIt('lock');
   assert.match(await results(),/8\.889%/);
   assert.ok(await $(key('threshold',.95)).isDisabled());
   await doIt('compare');
-  assert.equal(await $('[data-note="reason"]').count(),1);
-  await $('[data-note="reason"]').fill('Hold the false-alarm rate fixed.');
-  await doIt('compare');
   assert.match(await $('.experiment').innerText(),/0\.0576591/);
-  assert.doesNotMatch(page.url(),/Hold|reason|compare/);
+  assert.match(page.url(),/compare=1/);
+  await page.reload();
+  assert.match(await $('.experiment').innerText(),/0\.0576591/);
   await go(page,'lab/12?endpoint=CR&margin=5');
   assert.match(await results(),/49\.360%/);
   await set('endpoint','RESP');
@@ -220,12 +199,14 @@ async function checks(page){
   await set('prior',2);
   assert.match(await results(),/63\.751%/);
   await go(page,'case/aml');
+  assert.match(await $('main').innerText(),/Historical results/);
+  await openDetails('Personal notes');
   await $('[data-note="case-aml"]').fill('This note stays in the tab.');
   await go(page,'report');
-  for(const t of await $('#audit textarea').all()) await t.fill('Test the one-arm decision, then explain sensitivity.');
-  const report=(await file(page,'#audit [type=submit]','Bayesian-audit.md')).toString();
+  assert.match(await $('main').innerText(),/8\.8888%/);
+  const report=(await file(page,action('audit'),'Bayesian-audit.md')).toString();
   assert.match(report,/8\.8888%/);assert.match(report,/This note stays in the tab/);
-  assert.match(report,/Hold the false-alarm/);assert.match(report,/LUMEN-301/);
+  assert.match(report,/LUMEN-301/);
   assert.ok(!report.includes('/Users/'));
   await go(page,'glossary');
   await $('#filter').fill('posterior predictive');
@@ -254,7 +235,11 @@ async function checks(page){
     const blob=await file(page,'[data-key="'+kind+'"]',path.basename(filename));
     assert.ok(blob.equals(read(filename)),kind+' byte mismatch');
   }
-  await quizChecks(page);
+  await go(page,'report');
+  await page.reload();
+  const standalone=(await file(page,action('audit'),'Bayesian-audit.md')).toString();
+  assert.match(standalone,/5\.7659%/);
+  assert.doesNotMatch(standalone,/This note stays in the tab/);
 }
 async function run(){
   const {chromium}=require('playwright');

@@ -22,11 +22,10 @@ EXAMPLES = "GIST-examples.zip"
 EXAMPLE_TABLES = ("cohorts", "subsets", "counts", "sharedKeys", "plasma")
 TABLES = {
     "sources": ("Source index", "number id author year title kind url locator"),
-    "chapters": ("Reading sections", "number chapter question takeaway section title text refs"),
-    "quizzes": ("Knowledge checks", "number quiz question choices correct explanation refs"),
+    "chapters": ("Reading sections", "number chapter takeaway section title text refs"),
     "sites": ("Anatomical sites", "id name pattern clue comparison limitation refs"),
     "assays": ("Laboratory findings", "id name material observation interpretation limitation refs"),
-    "specimens": ("Fictional pathology exercises", "id name presentation findings question choices correct explanation refs"),
+    "specimens": ("Fictional pathology examples", "id name presentation findings interpretation explanation refs"),
     "subtypes": ("Molecular subtypes", "id name gene finding mechanism context assay limitation refs"),
     "variants": ("Protein alterations", "id gene exon region alteration role evidence limitation refs"),
     "pathways": ("Signaling pathways", "id name stimulus steps model evidence limitation refs"),
@@ -60,15 +59,11 @@ def rows(data, table):
     if table == "sources":
         for n, source in enumerate(data[table], 1):
             yield dict(number=n, **source)
-    elif table in ("chapters", "quizzes"):
+    elif table == "chapters":
         for c in data["chapters"]:
-            if table == "chapters":
-                for n, section in enumerate(c["sections"], 1):
-                    yield dict(number=c["number"], chapter=c["title"], question=c["question"],
-                               takeaway=c["takeaway"], section=n, **section)
-            else:
-                for n, check in enumerate(c["quizzes"], 1):
-                    yield dict(number=c["number"], quiz=n, **check)
+            for n, section in enumerate(c["sections"], 1):
+                yield dict(number=c["number"], chapter=c["title"], takeaway=c["takeaway"],
+                           section=n, **section)
     elif table == "cases":
         for case in data[table]:
             for n, stage in enumerate(case["stages"], 1):
@@ -106,10 +101,10 @@ def resolve_sources(data):
         row["refs"] = ids
 
     for chapter in data["chapters"]:
-        for item in chapter["sections"] + chapter["quizzes"]:
+        for item in chapter["sections"]:
             visit(item)
     for table in TABLES:
-        if table not in ("sources", "chapters", "quizzes"):
+        if table not in ("sources", "chapters"):
             for item in data[table]:
                 visit(item)
     if lookup.keys() - used:
@@ -158,8 +153,8 @@ def validate_tables(data):
     if [c["number"] for c in data["chapters"]] != list(range(1, 25)):
         raise ValueError("The reader needs chapters numbered 1 through 24")
     for c in data["chapters"]:
-        if not c["sections"] or len(c["quizzes"]) != 2:
-            raise ValueError(f"Check sections and exercises for chapter {c['number']}")
+        if not c["sections"] or not c["takeaway"].strip():
+            raise ValueError(f"Check sections and introduction for chapter {c['number']}")
     for case in data["cases"]:
         if not case["stages"]:
             raise ValueError(f"No observations for {case['id']}")
@@ -174,10 +169,8 @@ def validate_tables(data):
                 if key in ids or not re.fullmatch("[a-z0-9-]+", row["id"]):
                     raise ValueError(f"Duplicate or invalid {table} ID {key}")
                 ids.add(key)
-            if table in ("quizzes", "specimens"):
-                choices = row["choices"]
-                if len(choices) != len(set(choices)) or len(choices) < 2 or not 0 <= row["correct"] < len(choices):
-                    raise ValueError(f"Check answer key for {row['question']}")
+            if table == "specimens" and (not row["interpretation"].strip() or not row["explanation"].strip()):
+                raise ValueError(f"Incomplete interpretation for {row['id']}")
             if table == "trials" and (row["positive"] is not None or row["total"] is not None):
                 a, n = row["positive"], row["total"]
                 if not (isinstance(a, int) and isinstance(n, int) and 0 <= a <= n and n > 0):
@@ -238,7 +231,7 @@ def read_data(root=ROOT):
     for name in ("biology", "clinical", "models", "cohorts", "teaching"):
         content = json.loads(read_text(root, "data/" + name + ".json"))
         for key, items in content.items():
-            if key not in TABLES or key == "quizzes" or not isinstance(items, list):
+            if key not in TABLES or not isinstance(items, list):
                 raise ValueError(f"Unexpected table {key} in {name}")
             data.setdefault(key, []).extend(items)
     data["chapters"].sort(key=lambda c: c["number"])

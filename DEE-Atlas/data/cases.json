@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "spasms",
-      "title": "Two visits, two answers",
+      "title": "Early spasm control and later development",
       "origin": "ICISS",
       "chapter": "G23",
       "lab": "X07",
@@ -18,7 +18,7 @@
     },
     {
       "id": "sleep",
-      "title": "When sleep changes the picture",
+      "title": "Sleep activation and developmental history",
       "origin": "D/EE-SWAS core cohort",
       "chapter": "G12",
       "lab": "X01",
@@ -26,7 +26,7 @@
     },
     {
       "id": "cause",
-      "title": "What did the investigation find?",
+      "title": "Etiologic findings after an initial assessment",
       "origin": "National Infantile Spasms Consortium",
       "chapter": "G15",
       "lab": "X02",
@@ -34,7 +34,7 @@
     },
     {
       "id": "transition",
-      "title": "Whose goals travel into adult care?",
+      "title": "Development and family priorities in adult care",
       "origin": "Adult SYNGAP1-DEE cohort",
       "chapter": "G24",
       "lab": "X05",
@@ -58,7 +58,7 @@
     },
     {
       "id": "claim",
-      "title": "An audit of early treatment claims",
+      "title": "Early treatment reports and their limits",
       "origin": "Quinidine, ASO and KYRON reports",
       "chapter": "K12",
       "lab": "X12",
@@ -71,288 +71,216 @@
       "caseId": "spasms",
       "step": 1,
       "context": "ICISS randomized 377 infants. Caregivers recorded whether spasms occurred from day 14 through day 42.",
-      "question": "What was the unit of the primary analysis?",
-      "a": "Infants with no witnessed spasms across the interval",
-      "b": "The number of days without an EEG discharge",
-      "answer": "A",
-      "why": "The outcome required the full specified interval. No witnessed spasms is a clinical diary endpoint.",
-      "refs": "iciss"
+      "refs": "iciss",
+      "heading": "Primary outcome",
+      "interpretation": "The diary endpoint counts infants with no witnessed spasms throughout the specified interval."
     },
     {
       "id": "spasms-2",
       "caseId": "spasms",
       "step": 2,
       "context": "The proportions were 133/186 for combination treatment and 108/191 for hormonal treatment alone. Serious adverse reactions requiring hospitalization affected 17 and 16 infants, respectively.",
-      "question": "Which difference is supported by the counts?",
-      "a": "15 fewer hospitalizations per 100 infants",
-      "b": "About 15 percentage points more infants with early control",
-      "answer": "B",
-      "why": "Subtract the two fractions for spasm control. Safety is a separate outcome with different numerators.",
-      "refs": "iciss"
+      "refs": "iciss",
+      "heading": "Absolute difference",
+      "interpretation": "The difference in early spasm control was about 15 percentage points in favor of combination treatment. Safety outcomes have separate numerators."
     },
     {
       "id": "spasms-3",
       "caseId": "spasms",
       "step": 3,
       "context": "Mean adaptive scores at age 18 months were 73.9 and 72.7 by assignment. Regrouping by early control gave 79.1 and 63.2.",
-      "question": "Why do these comparisons differ?",
-      "a": "Regrouping by response changes the question",
-      "b": "All four means estimate the same contrast",
-      "answer": "A",
-      "why": "The second comparison conditions on what happened after assignment. It cannot establish that a treatment caused the later difference.",
-      "refs": "follow"
+      "refs": "follow",
+      "heading": "Assignment and response",
+      "interpretation": "The response groups depend on events after randomization. Their difference cannot establish a treatment effect on later development."
     },
     {
       "id": "newborn-1",
       "caseId": "newborn",
       "step": 1,
       "context": "The Neonatal Seizure Registry enrolled 611 newborns with seizures at seven US hospitals. Some newborn seizures have only electrographic signs.",
-      "question": "Does absence of visible movement exclude a seizure in a newborn?",
-      "a": "Yes, every neonatal seizure has a motor sign",
-      "b": "No, review the EEG evidence",
-      "answer": "B",
-      "why": "The neonatal framework recognizes electrographic-only events. The registry enrollment count is separate from that definition.",
-      "refs": "registry newborn"
+      "refs": "registry newborn",
+      "heading": "Electrographic events",
+      "interpretation": "An EEG may capture a neonatal seizure with no visible movement."
     },
     {
       "id": "newborn-2",
       "caseId": "newborn",
       "step": 2,
       "context": "Investigators classified 79 as having neonatal epilepsy, including 35 with epileptic encephalopathy under the study’s terminology.",
-      "question": "Can the remaining 532 be assigned a single cause by subtraction?",
-      "a": "No, subtraction supplies a count only",
-      "b": "Yes, all must have the same acute cause",
-      "answer": "A",
-      "why": "The remainder is outside that study category. Classifying a cause requires other observations.",
-      "refs": "registry"
+      "refs": "registry",
+      "heading": "Clinical classification",
+      "interpretation": "The remaining 532 fell outside that category. Subtraction cannot assign them a common cause."
     },
     {
       "id": "newborn-3",
       "caseId": "newborn",
       "step": 3,
       "context": "Within the historical encephalopathy group, 29 of 35 underwent genetic testing. A genetic etiology was found in 24.",
-      "question": "Which fraction measures yield among those tested?",
-      "a": "24/611",
-      "b": "24/29",
-      "answer": "B",
-      "why": "Changing to all newborns with seizures would change both the entry criterion and test status.",
-      "refs": "registry"
+      "refs": "registry",
+      "heading": "Diagnostic yield",
+      "interpretation": "The diagnostic yield among those tested in this group was 24/29. The registry’s broader enrollment includes infants who did not have this test."
     },
     {
       "id": "sleep-1",
       "caseId": "sleep",
       "step": 1,
       "context": "The ILAE description links developmental change to marked activation of spike-wave discharges in sleep.",
-      "question": "Which observation can establish that activation?",
-      "a": "A sleep EEG",
-      "b": "A long awake-only recording",
-      "answer": "A",
-      "why": "The target state must be observed and interpreted alongside clinical change.",
-      "refs": "swasCriteria"
+      "refs": "swasCriteria",
+      "heading": "Sleep EEG",
+      "interpretation": "A sleep EEG documents this activation. Its significance depends on the developmental history."
     },
     {
       "id": "sleep-2",
       "caseId": "sleep",
       "step": 2,
       "context": "The research cohort used the terms DEE-SWAS and EE-SWAS. Both groups experienced regression.",
-      "question": "Which historical feature distinguishes the terms?",
-      "a": "Side of the first discharge",
-      "b": "Pre-existing developmental impairment",
-      "answer": "B",
-      "why": "The developmental course before the new change distinguishes the groups. Similar regression can occur in both.",
-      "refs": "swas swasStudy"
+      "refs": "swas swasStudy",
+      "heading": "Developmental history",
+      "interpretation": "Pre-existing developmental impairment distinguishes DEE-SWAS from EE-SWAS in this comparison."
     },
     {
       "id": "sleep-3",
       "caseId": "sleep",
       "step": 3,
       "context": "The core sample contained 44 people with DEE-SWAS and 47 with EE-SWAS. The investigators added ten referred cases with known etiologies in an expanded sample.",
-      "question": "Which estimate describes the core group?",
-      "a": "42/91 had an identified cause",
-      "b": "52/101 is the original core yield",
-      "answer": "A",
-      "why": "The original groups had 29 and 13 identified causes. The additional referrals were selected for already having an answer.",
-      "refs": "swasStudy"
+      "refs": "swasStudy",
+      "heading": "Core and expanded groups",
+      "interpretation": "The core group had 42 identified causes among 91 people, with 29 and 13 in the two groups. Adding the referrals would select for people with known etiologies."
     },
     {
       "id": "cause-1",
       "caseId": "cause",
       "step": 1,
       "context": "Of 251 infants enrolled in the spasms consortium, the cause analysis included 250. In 138, the initial assessment or MRI identified the cause.",
-      "question": "Which group had no obvious cause after this first stage?",
-      "a": "113 from all enrollees",
-      "b": "112 from the analyzed group",
-      "answer": "B",
-      "why": "Subtract 138 from 250. The enrolled total is not the analysis denominator.",
-      "refs": "cause"
+      "refs": "cause",
+      "heading": "Initial assessment",
+      "interpretation": "The analysis left 112 of 250 infants without an identified cause at this stage."
     },
     {
       "id": "cause-2",
       "caseId": "cause",
       "step": 2,
       "context": "In that unresolved group, 81 had genetic testing.",
-      "question": "How should the remaining 31 be described?",
-      "a": "No genetic test reported at that stage",
-      "b": "Negative genetic test results",
-      "answer": "A",
-      "why": "Testing status and test interpretation are separate variables. A negative test also depends on the test’s scope.",
-      "refs": "cause testing"
+      "refs": "cause testing",
+      "heading": "Testing coverage",
+      "interpretation": "The remaining 31 had no reported genetic test at that stage. A missing test and a negative result have different implications."
     },
     {
       "id": "cause-3",
       "caseId": "cause",
       "step": 3,
       "context": "Among those tested, the study reported variants of unknown significance in 14.8%.",
-      "question": "Should those results be counted as molecular diagnoses?",
-      "a": "Yes, because a DNA difference was found",
-      "b": "No, retain the uncertain classification",
-      "answer": "B",
-      "why": "A VUS is an unresolved finding. Molecular attribution needs further evidence.",
-      "refs": "cause acmg"
+      "refs": "cause acmg",
+      "heading": "Uncertain results",
+      "interpretation": "These uncertain findings cannot by themselves establish a molecular diagnosis."
     },
     {
       "id": "transition-1",
       "caseId": "transition",
       "step": 1,
       "context": "A report on 14 adults with SYNGAP1-DEE found drug-resistant seizures in ten. Only half walked with little or no assistance.",
-      "question": "Which outcome can be inferred from the seizure count alone?",
-      "a": "The adults’ individual mobility levels",
-      "b": "Neither individual mobility nor the overlap of the groups",
-      "answer": "B",
-      "why": "Separate summary totals cannot show which people belonged to both groups.",
-      "refs": "syngap"
+      "refs": "syngap",
+      "heading": "Seizures and mobility",
+      "interpretation": "The two totals do not reveal which people belonged to both groups."
     },
     {
       "id": "transition-2",
       "caseId": "transition",
       "step": 2,
       "context": "The same study assessed sleep, pain responses, communication and caregiver burden. Recruitment included clinicians and patient groups.",
-      "question": "How should a care team use this account?",
-      "a": "Identify domains to ask about at transition",
-      "b": "Predict mobility for every adult with DEE",
-      "answer": "A",
-      "why": "The study identifies areas to discuss. Neither its small selected population nor its gene defines all adults with DEE.",
-      "refs": "syngap adult"
+      "refs": "syngap adult",
+      "heading": "Broader concerns",
+      "interpretation": "The findings highlight topics for transition planning. A small, selected group with one genetic condition cannot represent every adult with DEE."
     },
     {
       "id": "transition-3",
       "caseId": "transition",
       "step": 3,
       "context": "Another study, in people with SCN2A variants, found raw gains in some domains while age-standardized values fell.",
-      "question": "Can that pattern be applied directly to the 14 adults?",
-      "a": "Yes, it completes their missing trajectories",
-      "b": "No, it raises a measurement question",
-      "answer": "B",
-      "why": "Keep the cohorts separate. To assess change, review the instrument and repeated observations in the actual group.",
-      "refs": "scores syngap"
+      "refs": "scores syngap",
+      "heading": "Longitudinal measurement",
+      "interpretation": "This separate cohort illustrates the importance of the scale. Establishing a trend in the adult cohort would require repeated observations there."
     },
     {
       "id": "migration-1",
       "caseId": "migration",
       "step": 1,
       "context": "In the published EEG series, seven people contributed 115 seizures in the EIMFS group.",
-      "question": "What feature supports migration within a recorded seizure?",
-      "a": "Successive involvement of independent regions during one seizure",
-      "b": "A list of interictal abnormalities",
-      "answer": "A",
-      "why": "Between-seizure discharges cannot document a within-seizure sequence. The diagrams illustrate criteria and contain no patient traces.",
-      "refs": "eeg7 eimfsEEG"
+      "refs": "eeg7 eimfsEEG",
+      "heading": "Events and participants",
+      "interpretation": "Migration requires successive involvement of independent regions within one seizure. Discharges between seizures alone cannot establish this sequence."
     },
     {
       "id": "migration-2",
       "caseId": "migration",
       "step": 2,
       "context": "Burgess and colleagues enrolled 135 people with EIMFS. Of these, 93 had an identified genetic explanation and 36 had a KCNT1 cause.",
-      "question": "Which denominator answers the question among genetically explained cases?",
-      "a": "135",
-      "b": "93",
-      "answer": "B",
-      "why": "This question conditions on an identified cause. Using 135 answers a broader question.",
-      "refs": "burgess"
+      "refs": "burgess",
+      "heading": "Ascertainment by syndrome",
+      "interpretation": "Among participants with an identified genetic cause, the relevant fraction is 36/93. In the full syndrome cohort it is 36/135."
     },
     {
       "id": "migration-3",
       "caseId": "migration",
       "step": 3,
       "context": "Bonardi and colleagues described 152 cases with EIMFS among 248 with KCNT1-related disorders.",
-      "question": "Can we estimate the proportion of all KCNT1 variant carriers affected from 152/248?",
-      "a": "No, the series selected affected people",
-      "b": "Yes, it is a penetrance estimate",
-      "answer": "A",
-      "why": "An unselected group of carriers would be needed. Different entry rules also preclude pooling with the EIMFS cohort.",
-      "refs": "bonardi burgess"
+      "refs": "bonardi burgess",
+      "heading": "Ascertainment by gene",
+      "interpretation": "Selection of affected people prevents an estimate of penetrance among all carriers. The two series have different entry rules and may overlap."
     },
     {
       "id": "family-1",
       "caseId": "family",
       "step": 1,
       "context": "A family study recruited nine affected relatives with detailed clinical information available for five.",
-      "question": "How many can be assigned to the reported phenotype groups?",
-      "a": "All nine",
-      "b": "Five",
-      "answer": "B",
-      "why": "Keep incomplete phenotyping visible. The other relatives cannot be assigned by subtraction.",
-      "refs": "family"
+      "refs": "family",
+      "heading": "Available histories",
+      "interpretation": "Only five relatives had enough information for assignment to the reported phenotype groups."
     },
     {
       "id": "family-2",
       "caseId": "family",
       "step": 2,
       "context": "Among those five, two had DEE and three had focal epilepsy with typical development. The latter events were mainly nocturnal without characteristic hyperkinetic features.",
-      "question": "Is sleep timing sufficient to classify every nocturnal event as SHE?",
-      "a": "No, motor features and context also matter",
-      "b": "Yes, timing determines the syndrome",
-      "answer": "A",
-      "why": "The series describes a range of phenotypes. SHE criteria include a specific motor presentation.",
-      "refs": "family she"
+      "refs": "family she",
+      "heading": "Clinical features",
+      "interpretation": "Sleep timing alone does not establish sleep-related hypermotor epilepsy. Characteristic motor features and context matter."
     },
     {
       "id": "family-3",
       "caseId": "family",
       "step": 3,
       "context": "Other reports describe unaffected parents with mosaic KCNT1 findings and relatives who differ in clinical features.",
-      "question": "What is the defensible interpretation?",
-      "a": "The same variant fixes the same prognosis",
-      "b": "Carrier status and clinical expression are separate",
-      "answer": "B",
-      "why": "A sample may not capture every cell lineage. Relatives can differ substantially, and recurrence counseling is individual.",
-      "refs": "gene burgess family"
+      "refs": "gene burgess family",
+      "heading": "Penetrance",
+      "interpretation": "Carrier status and clinical expression can differ. A sample selected for affected relatives cannot supply a population penetrance estimate."
     },
     {
       "id": "claim-1",
       "caseId": "claim",
       "step": 1,
       "context": "Quinidine suppressed variant-associated currents in a laboratory study. In a crossover trial, two of six entrants had QT prolongation. None of four completers achieved a 50% reduction.",
-      "question": "Which claim fits these observations?",
-      "a": "A laboratory rationale existed, with clinical efficacy unproven in this trial",
-      "b": "Laboratory inhibition established seizure control",
-      "answer": "A",
-      "why": "The assay, the safety population and the clinical analysis each have different units.",
-      "refs": "milligan mullen"
+      "refs": "milligan mullen",
+      "heading": "Laboratory and trial findings",
+      "interpretation": "The laboratory finding supplied a rationale for the trial. The clinical results did not establish efficacy."
     },
     {
       "id": "claim-2",
       "caseId": "claim",
       "step": 2,
       "context": "Two children in an experimental ASO report had seizure improvement and both had ventricular enlargement or hydrocephalus. KANDLE has a planned enrollment of 20.",
-      "question": "What should a summary show?",
-      "a": "Pool the two reports into 22 treated children",
-      "b": "Pair clinical and safety observations and show the separate protocol",
-      "answer": "B",
-      "why": "The planned enrollment is not an observed series. Neither efficacy nor toxicity can be extrapolated to another program.",
-      "refs": "aso NCT07227857"
+      "refs": "aso NCT07227857",
+      "heading": "RNA intervention",
+      "interpretation": "The safety observation belongs alongside the seizure findings. The KANDLE target is planned enrollment in a separate study."
     },
     {
       "id": "claim-3",
       "caseId": "claim",
       "step": 3,
       "context": "A KYRON abstract described the first four participants. A sponsor update described the first 11, with 22 treatment-emergent events in nine participants.",
-      "question": "Does the update provide randomized efficacy?",
-      "a": "No, these are open-label observations",
-      "b": "Yes, the whole registry says randomized",
-      "answer": "A",
-      "why": "Part 1 is open-label. Part 2 carries the placebo comparison. Reports of the first participants may overlap.",
-      "refs": "aes jazz NCT07600736"
+      "refs": "aes jazz NCT07600736",
+      "heading": "Overlapping reports",
+      "interpretation": "These are overlapping reports from the same open-label trial. They provide neither independent cohorts nor a concurrent placebo comparison."
     }
   ]
 }

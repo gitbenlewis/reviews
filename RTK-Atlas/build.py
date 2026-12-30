@@ -31,8 +31,7 @@ DATASETS = {
 }
 TABLES = {
     "sources": ("Source index", "id author year title kind url locator"),
-    "chapters": ("Reading sections", "number chapter question takeaway section title text refs"),
-    "quizzes": ("Knowledge checks", "number quiz question choices correct explanation refs"),
+    "chapters": ("Reading sections", "number chapter takeaway section title text refs"),
     "families": ("Receptor families", "id family cue biology contrast refs"),
     "receptors": ("Human proteins", "id gene family name aliases accession entrez release entryVersion sequenceVersion "
                   "length sequence membrane kinaseStart kinaseEnd note refs"),
@@ -141,21 +140,14 @@ def validate(data):
             cited[ref] = sources[ref]
 
     for n, chapter in enumerate(data["chapters"], 1):
-        check_fields(chapter, "number title question takeaway sections quizzes", "chapter")
-        if chapter["number"] != n or not chapter["sections"] or not chapter["quizzes"]:
+        check_fields(chapter, "number title takeaway sections", "chapter")
+        if chapter["number"] != n or not chapter["sections"] or not chapter["takeaway"].strip():
             raise ValueError(f"Check chapter order and contents at {n}")
         for section in chapter["sections"]:
             check_fields(section, "title text refs", "section")
             if not section["text"].strip() or not section["title"].strip():
                 raise ValueError(f"Empty section in chapter {n}")
             cite(section)
-        for quiz in chapter["quizzes"]:
-            check_fields(quiz, "question choices correct explanation refs", "quiz")
-            choices, answer = quiz["choices"], quiz["correct"]
-            if (len(set(choices)) != len(choices) or len(choices) < 2 or type(answer) is not int
-                    or not 0 <= answer < len(choices) or not quiz["explanation"].strip()):
-                raise ValueError(f"Check quiz in chapter {n}")
-            cite(quiz)
 
     genes = {r["gene"]: r for r in data["receptors"]}
     for tables in DATASETS.values():
@@ -305,12 +297,9 @@ def standalone(root, data):
 
 def evidence_csv(table, data):
     if table == "chapters":
-        rows = (dict(number=ch["number"], chapter=ch["title"], question=ch["question"],
+        rows = (dict(number=ch["number"], chapter=ch["title"],
                      takeaway=ch["takeaway"], section=i, **section)
                 for ch in data["chapters"] for i, section in enumerate(ch["sections"], 1))
-    elif table == "quizzes":
-        rows = (dict(number=ch["number"], quiz=i, **quiz)
-                for ch in data["chapters"] for i, quiz in enumerate(ch["quizzes"], 1))
     else:
         rows = data[table]
     sources = {r["id"]: r for r in data["sources"]}

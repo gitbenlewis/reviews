@@ -4,20 +4,19 @@ const normalized=text=>String(text).normalize('NFKD').replace(/[\u0300-\u036f'�
 const matches=(text,q)=>normalized(q).split(/\s+/).every(word=>word.length===0|| (word.length<=2?normalized(text).split(/[^a-z0-9]+/).includes(word):normalized(text).includes(word)));
 const mechanismNames=[...new Set(D.profiles.map(p=>p.mechanism))].sort();
 function course(){
-  return `<div class="crumb">The guided course</div><h1>How autoimmunity works</h1><p class="deck">Follow the evidence from a single antibody to an entire clinical study. Choose a lesson, or start at the beginning.</p>
-    <div class="actions">${go('lesson/1','Start lesson 1 →','btn')}${go('glossary','Look up a term')}</div>
-    <div class="two">${parts.map((p,i)=>`<section class="unit"><div class="eyebrow">Part ${pad(i+1)}</div><h2>${p}</h2>${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="lesson-link" href="#lesson/${l.id}"><b>${pad(l.id)}</b>${l.title}</a>`).join('')}</section>`).join('')}</div>`;
+  return `<div class="crumb">Review topics</div><h1>Mechanisms and evidence</h1><p class="deck">Autoimmune diseases can share a mechanism and affect different tissues. The clinical evidence spans antibody function, organ injury and treatment outcomes.</p>
+    <div class="actions">${go('glossary','Look up a term')}</div>
+    <div class="two">${parts.map((p,i)=>`<section class="unit"><h2>${p}</h2>${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="lesson-link" href="#lesson/${l.id}">${l.title}</a>`).join('')}</section>`).join('')}</div>`;
 }
 function lesson(id){
   const l=D.lessons.find(v=>v.id===+id);
   if(!l)return missing();
-  return `<div class="crumb">${go('course','Lessons')} / ${parts[Math.floor((l.id-1)/5)]} / ${pad(l.id)} of ${D.lessons.length}</div>
+  return `<div class="crumb">${go('course','Topics')} / ${parts[Math.floor((l.id-1)/5)]}</div>
     <h1>${l.title}</h1><p class="deck">${l.body} ${cite(l.refs)}</p>
-    <div class="reading lesson"><aside><strong>Follow this question</strong>${profileLinks(l.profiles)}${go('case/'+l.lab,'Open investigation  →','btn')}${go('glossary','Glossary')}${go('course','Course contents')}</aside>
-    <section>${pathway(l)}<h2>Read the evidence</h2><p>${l.example} ${cite(l.refs)}</p>
-    <h3>What remains uncertain?</h3><p>${l.limit} ${cite(l.refs)}</p><h2>Check your reasoning</h2>
-    ${l.qs.map(q=>check(q.statement,['True','False'],q.answer?0:1,q.why)).join('')}</section></div>
-    <div class="turn">${l.id===1?go('course','← Lessons'):go('lesson/'+(l.id-1),'← Previous lesson')}${l.id===D.lessons.length?go('labs','Explore investigations →','btn'):go('lesson/'+(l.id+1),'Next lesson →','btn')}</div>`;
+    <div class="reading lesson"><aside>${profileLinks(l.profiles)}${go('case/'+l.lab,caseTitle(l.lab)+' →','btn')}${go('glossary','Glossary')}${go('course','All topics')}</aside>
+    <section>${pathway(l)}<p>${l.example} ${cite(l.refs)}</p>
+    <h3>Limits of interpretation</h3><p>${l.limit} ${cite(l.refs)}</p></section></div>
+    <div class="turn">${l.id===1?go('course','← Topics'):go('lesson/'+(l.id-1),'← '+D.lessons[l.id-2].title)}${l.id===D.lessons.length?go('labs','Explore investigations →','btn'):go('lesson/'+(l.id+1),D.lessons[l.id].title+' →','btn')}</div>`;
 }
 function organMap(selected){
   // Front view for navigation only. Every label has a matching select option.
@@ -57,8 +56,7 @@ function mapPage(key,m){
     <label class="finder">Find a profile<input id="diseaseFilter" type="search" placeholder="Try AQP4, Sjögren or platelets"></label>
     <div class="pair summary"><strong id="found" aria-live="polite"></strong>${go('diseases','Reset filters')}</div>
     <div id="profiles"></div></div></section>
-    <p class="note">A profile can have several sites. Each has one main mechanism here to help you browse. Other mechanisms may contribute. ${cite(['spectrum','path'])}</p>
-    ${check('Does one disease affecting skin and kidney count twice in a count of people?',['Yes','No'],1,'The sites describe different manifestations in the same person. Count people separately from organs.')}`;
+    <p class="note">One person may have several affected organs. The map identifies sites of disease and highlights one mechanism per profile. Other mechanisms may also contribute. ${cite(['spectrum','path'])}</p>`;
 }
 function updateCards(){
   const input=document.getElementById('diseaseFilter');

@@ -57,18 +57,14 @@ async function checkReading(page, mobile) {
 
   await page.locator('#site-result a[href="#chapter/1"]').click();
   await page.locator('#chapter-select').selectOption('13');
-  await page.locator('a[href="#chapter/13/check"]').first().waitFor({state: 'attached'});
+  await page.locator('a[href="#chapter/13/1"]').first().waitFor({state: 'attached'});
   const outline = page.locator('.mobile-outline summary');
   if (await outline.isVisible()) await outline.click();
-  await page.locator('a[href="#chapter/13/check"]:visible').click();
-  await page.locator('[data-section="check"]:focus').waitFor();
-  const quizzes = page.locator('.quiz');
-  await quizzes.first().locator('[data-choice="1"]').press('Enter');
-  assert.match(await quizzes.first().locator('.feedback').innerText(), /Review option A/);
-  await quizzes.first().locator('[data-choice="0"]').click();
-  await quizzes.last().locator('[data-choice="2"]').click();
-  await quizzes.first().locator('.feedback.correct [data-cite="b-cap-bmk"]').waitFor();
-  assert.match(await quizzes.last().locator('.feedback.correct').innerText(), /promoter methylation/);
+  await page.locator('a[href="#chapter/13/1"]:visible').click();
+  await page.locator('[data-section="1"]:focus').waitFor();
+  assert.match(await page.locator('article').innerText(), /treatment timing, internal controls/);
+  await page.locator('article [data-cite="b-cap-bmk"]').first().waitFor();
+  assert.equal(await page.locator('article [data-choice]').count(), 0);
   await checkLayout(page);
   await page.locator('.brand').click();
   await page.locator('.opening-stage').waitFor();
@@ -87,7 +83,6 @@ async function checkTrials(page) {
   const warning = page.locator('#lr-work .lr-observation h3');
   assert.match(await warning.innerText(), /Shared registration.*NCT05723562/);
   await page.locator('#lr-swap-1').click();
-  await page.locator('#lr-why-1').click();
   await page.reload();
   assert.equal(await page.locator('#lr-trial0').inputValue(), 'c-azur-inv');
   assert.match(await page.locator('.lr-comparison p').innerText(), /patient-level agreement/);
@@ -156,15 +151,14 @@ async function checkDiagnosis(page) {
   const lab = page.locator('#lab-select');
   await lab.selectOption('diagnostics');
   await page.locator('#lr-file').selectOption('b-specimen-controls');
-  assert.equal(await page.locator('#lr-answer-0').count(), 0);
-  await page.locator('#lr-next-1').press('Enter');
+  const interpretation = page.locator('#lr-work .lr-observation');
+  assert.match(await interpretation.innerText(), /MLH1 and PMS2 results are indeterminate/);
+  await page.locator('#lr-level-1').press('Enter');
+  assert.doesNotMatch(await page.locator('#lr-work .lr-facts').innerText(), /adjacent lymphocytes/);
+  await page.locator('#lr-level-2').press('Enter');
   assert.match(await page.locator('#lr-work .lr-facts').innerText(), /adjacent lymphocytes/);
-  await page.locator('#lr-next-2').press('Enter');
-  await page.locator('#lr-answer-0').click();
-  const verdict = page.locator('#lr-outcome:focus');
-  assert.match(await verdict.innerText(), /Reconsider the finding/);
-  await page.locator('#lr-answer-2').press('Enter');
-  assert.match(await verdict.innerText(), /fits the evidence[\s\S]*indeterminate/);
+  await page.locator('#lr-level-3').press('Enter');
+  assert.match(await interpretation.innerText(), /separate control/);
   await checkLayout(page);
 
   await lab.selectOption('screening');
@@ -229,10 +223,9 @@ async function checkCases(page) {
   for (const label of ['Week 12', 'Week 28']) {
     await stage.locator('[data-next]').press('Enter');
     assert.equal(await stage.locator('h2').innerText(), label);
-    assert.ok(await stage.locator('.reveal p').first().isHidden());
+    assert.ok(await stage.locator('.interpretation p').first().isVisible());
   }
   await page.reload();
-  await stage.locator('summary').press('Enter');
   assert.match(await stage.innerText(), /sixteen weeks/);
   await checkLayout(page);
   await stage.locator('a[href="#labs/blood"]').click();

@@ -150,19 +150,12 @@ textarea{resize:vertical;display:block;margin:10px 0 1rem;font-weight:400;line-h
 .item span{font:normal .83rem var(--sans);color:var(--muted);min-width:30px}
 .lesson-grid{grid-template-columns:minmax(0,1.68fr) minmax(0,1fr)}
 .sidenote{align-self:start}
-.checks{border-top:1px solid var(--line);margin-top:2rem}
-.quiz legend{font-size:1.12rem;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--ink)}
-.quiz .tag{margin-bottom:.6rem}
-.quiz button{display:flex;text-align:left;align-items:baseline;gap:.75rem;width:100%;margin:10px 0 0;font-weight:400;line-height:1.45;padding:.8rem;background:var(--paper)}
-.quiz button.right{background:var(--wash);border-color:var(--teal)}
-.quiz button.retry{background:#fbead6;border-color:#b46c4d}
-.feedback:not(:empty){padding:.8rem 0}
 .pager{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);align-items:flex-start}
 .pager a{max-width:46%;font-weight:600;min-height:44px}
 .pager a:last-child{text-align:right}
 .glossary>div:not([hidden]){display:grid;grid-template-columns:1fr 2fr;gap:1rem;border-bottom:1px solid var(--line);padding:14px 0}
 .glossary dt{font:1.25rem var(--serif)}
-.glossary a{white-space:nowrap;font-size:.85rem}
+.glossary a{display:inline-block;font-size:.85rem}
 .filter input{display:block;margin-top:8px;max-width:640px}
 .file-row{display:flex;flex-wrap:nowrap;gap:2rem}
 .file-row button{flex-shrink:0}
@@ -211,7 +204,6 @@ dialog button{font:500 .88rem var(--sans)}
   .metrics dd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .metrics dd span{max-width:55%;margin-top:0}
   .glossary>div:not([hidden]){grid-template-columns:1fr;gap:.5rem}
-  .quiz{margin-bottom:1.8rem}
   .file-row{align-items:flex-start;flex-direction:column;gap:.5rem}
   .tools{gap:4px;margin-bottom:1.25rem;padding:0 0 10px}
   .hero .row{gap:.6rem}
@@ -258,11 +250,11 @@ dialog button{font:500 .88rem var(--sans)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{
   :root{font-size:11pt;background:white;color:#111}
-  [data-overflow]::before,.mast #nav,#search,#notice,.tools,.pager,.skip,dialog,button,input,textarea,example-code,.quiz .feedback:empty,.back,.controls>label{display:none!important}
-  .observations button,.choice button[aria-pressed=true],.quiz button{display:inline-block!important}
+  [data-overflow]::before,.mast #nav,#search,#notice,.tools,.pager,.skip,dialog,button,input,textarea,example-code,.back,.controls>label{display:none!important}
+  .observations button,.choice button[aria-pressed=true]{display:inline-block!important}
   .hero,.columns{display:block}
   .plate{max-width:none;break-inside:auto}
-  figure,.note,.formula,.metrics,tr,.quiz{break-inside:avoid}
+  figure,.note,.formula,.metrics,tr{break-inside:avoid}
   h1,h2,h3,summary{break-after:avoid}
   .table,.formula,pre,.scrollrows{overflow:visible;max-height:none;white-space:normal}
   table{font-size:8pt;white-space:normal}

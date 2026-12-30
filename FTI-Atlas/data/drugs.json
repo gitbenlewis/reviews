@@ -481,9 +481,8 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Discovery and historical development",
-      "question": "Why did a strategy developed against RAS first win approval for a disorder of the nuclear envelope?",
-      "takeaway": "The useful question is which disease-driving protein depends on farnesylation and what happens when that particular protein loses its lipid.",
+      "title": "Discovery of protein farnesylation",
+      "takeaway": "Studies of a yeast mating signal helped establish how a lipid attached to a protein can change its function. The therapeutic consequences depend on which substrates need that modification.",
       "sections": [
         {
           "title": "An unexpected connection between yeast and cancer",
@@ -539,7 +538,7 @@
           ]
         },
         {
-          "title": "Which dependency should a modern study test?",
+          "title": "Substrate dependence in disease",
           "text": "One approach selects tumors by an HRAS mutation and examines the fraction of sequence reads at that site that carry the variant. A single-arm study changed eligibility after an early look at variant allele fractions, which limits how broadly its result applies. Another approach studies the farnesylated protein RHEB. Early rescue experiments linked RHEB to growth signaling. More recently, darlifarnib combinations have tested that pathway in experimental models of treatment resistance. Patient selection and preclinical rescue answer different parts of the causal question.",
           "refs": [
             "c-ho",
@@ -547,31 +546,16 @@
             "d41661652"
           ]
         }
-      ],
-      "quiz": {
-        "question": "A KRAS4B mutant that cannot accept either lipid loses transforming activity. What can the result establish?",
-        "choices": [
-          "A selective FTase inhibitor will necessarily reproduce the mutation.",
-          "The lipid anchor mattered in that model. A second transferase might still rescue the unmutated tail during treatment.",
-          "All RAS proteins must use the same backup enzyme."
-        ],
-        "correct": 1,
-        "explanation": "Disabling the attachment site removes both routes. A selective inhibitor leaves the tail available for an alternative modification, which was observed for KRAS in cell experiments.",
-        "refs": [
-          "d2183224",
-          "b-ras"
-        ]
-      }
+      ]
     },
     {
       "number": 13,
       "title": "Medicinal chemistry and compound profiles",
-      "question": "How can two inhibitors occupy the same enzyme yet produce different effects in a cell or a patient?",
-      "takeaway": "Keep the exact chemical form, assay substrate, tissue and sampling time attached to every potency or target-engagement claim.",
+      "takeaway": "The chemical form and assay substrate influence a potency estimate. Evidence of target engagement also depends on the tissue and sampling time.",
       "sections": [
         {
-          "title": "Read the substrate before the drug",
-          "text": "Start with structure 1TN8. Rat FTase binds a short HRAS-derived peptide and an analogue of farnesyl diphosphate (FPP). The cysteine sulfur lies about 2.38 Å from the catalytic zinc. In the human tipifarnib complex 1SA4, an imidazole nitrogen lies about 2.10 Å from zinc while FPP remains bound. Rat FTase with BMS-214662 in 1SA5 shows a similar metal contact. These are separate crystal structures. Their atomic distances describe the deposited geometry and do not rank affinity.",
+          "title": "Substrate dependence of inhibition",
+          "text": "In structure 1TN8, rat FTase binds a short HRAS-derived peptide and an analogue of farnesyl diphosphate (FPP). The cysteine sulfur lies about 2.38 Å from the catalytic zinc. In the human tipifarnib complex 1SA4, an imidazole nitrogen lies about 2.10 Å from zinc while FPP remains bound. Rat FTase with BMS-214662 in 1SA5 shows a similar metal contact. These are separate crystal structures. Their atomic distances describe the deposited geometry and do not rank affinity.",
           "refs": [
             "dpdb1tn8",
             "dpdb1sa4",
@@ -591,7 +575,7 @@
           ]
         },
         {
-          "title": "Ask which molecule entered the assay",
+          "title": "Compound identity and assay conditions",
           "text": "An IC₅₀ is the concentration that halves a specified readout under the assay conditions. Tipifarnib gave values of 0.86 and 7.9 nM against the same isolated human FTase when the test peptide changed from lamin B to KRAS4B. Chemical form matters too. FTI-276 and FTI-2148 are acids tested with enzymes. Their methyl esters FTI-277 and FTI-2153 were evaluated in cells. Uptake, ester conversion and the rate at which previously modified proteins turn over can separate cellular and biochemical responses.",
           "refs": [
             "d11196150",
@@ -601,7 +585,7 @@
           ]
         },
         {
-          "title": "Follow exposure across time and tissue",
+          "title": "Exposure by time and tissue",
           "text": "Pharmacokinetics (PK) describes drug exposure over time. Pharmacodynamics (PD) asks what biological change followed. An oral tipifarnib study found accumulation in bone marrow. In a different trial an intravenous BMS-214662 infusion reduced mean FTase activity in circulating mononuclear cells to about one tenth of baseline in a studied cohort. Within 24 hours activity recovered. The same patient could appear strongly inhibited or nearly unaffected depending on when blood was drawn. Neither measurement alone tells us the free concentration in a solid tumor.",
           "refs": [
             "d11369625",
@@ -619,7 +603,7 @@
           ]
         },
         {
-          "title": "Resolve names before comparing structures",
+          "title": "Compound names and structures",
           "text": "The structures here depict parent compounds or the indicated experimental ester. Counterions, formulations and metabolites can change what an assay contains. For tipifarnib the legacy name of PDB component JAN conflicts with its systematic stereochemical names. Its standard structure identifier agrees with PubChem 159324. For darlifarnib, two registry records actually encode different stereoisomers. The diagram follows the WHO name and the matching IUPHAR and ChEMBL structures. A name match alone cannot resolve either discrepancy.",
           "refs": [
             "djan",
@@ -630,20 +614,7 @@
             "disomers"
           ]
         }
-      ],
-      "quiz": {
-        "question": "An acid inhibits purified FTase at 1.4 nM. Its methyl ester halves HRAS processing in cells at 10 nM. What can be concluded?",
-        "choices": [
-          "The ester is exactly seven times weaker at binding FTase.",
-          "The ratio directly measures membrane permeability.",
-          "Both assays show activity. A direct binding comparison would require the same chemical form and a matched assay."
-        ],
-        "correct": 2,
-        "explanation": "The first result describes FTI-2148 in an enzyme assay. The second describes FTI-2153 in cells, where exposure, ester conversion and the processing readout all contribute.",
-        "refs": [
-          "d10519405"
-        ]
-      }
+      ]
     }
   ],
   "drugs": [

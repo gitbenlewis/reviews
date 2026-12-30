@@ -131,18 +131,6 @@ document.addEventListener('click',e=>{
  const data=ctl.dataset;
  if('key' in data){ change(ctl);return; }
  if('download' in data){download(Number(data.download));return;}
- if('choice' in data){
-   const box=ctl.closest('[data-quiz]'),chosen=Number(data.choice),correct=Number(box.dataset.correct);
-   answers.set(box.dataset.quiz,chosen);
-   box.querySelectorAll('[data-choice]').forEach(el=>{
-     el.setAttribute('aria-pressed',String(el===ctl));
-     el.toggleAttribute('data-incorrect',el===ctl&&chosen!==correct);
-   });
-   const output=box.querySelector('.answer');
-   output.classList.toggle('error',chosen!==correct);
-   output.textContent=(chosen===correct?'Correct. ':'Try again. ')+output.dataset.feedback;
-   return;
- }
  switch(data.action){
  case 'search': openSearch();break;
  case 'menu':

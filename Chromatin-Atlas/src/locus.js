@@ -57,11 +57,11 @@ function locusPage() {
       <div class="scroll landscape" role="region" aria-label="Aligned tracks, scroll horizontally for detail" tabindex="0" id="browser"></div>
       <div id="selection"></div>
       <p id="changed" class="caption" aria-live="polite"></p>
-      ${details('Why are some layers unavailable?',`<p>The RRBS file is on hg19. This window uses GRCh38. Realignment or checked remapping and sequence validation are required. The peak files do not contain the fragment pairs or raw insertion ends needed for cut-site or fragment-length displays. ${cite('ENCFF001TOL','uc','eAT')}</p>`)}
+      ${details('Unavailable layers',`<p>The RRBS file is on hg19. This window uses GRCh38. Realignment or checked remapping and sequence validation are required. The peak files do not contain the fragment pairs or raw insertion ends needed for cut-site or fragment-length displays. ${cite('ENCFF001TOL','uc','eAT')}</p>`)}
       </section>
       <section class="grid2">
-        ${part('What is shared?',`<p>ATAC and H3K27ac cover <strong>${fmt(calc.bp(calc.shared))} shared bases</strong> across the full 80 kb. Adding H3K4me3 leaves ${fmt(calc.bp(calc.triple))}. These are intersections of published call sets. ${cite('ENCFF333TAT','ENCFF038DDS','ENCFF909PMV')}</p>${cta('lab/X20','Reproduce the overlap','outline')}`)}
-        ${part('What would establish regulation?',`<p>These K562 experiments share a cell-line label and assembly. They can differ in passage, sample handling and cell composition. A controlled perturbation with a reproducible target RNA response would address the proposed link. ${cite('abc','k562')}</p>${cta('cases/regulation','Test your conclusion','outline')}`)}
+        ${part('Overlap among tracks',`<p>ATAC and H3K27ac cover <strong>${fmt(calc.bp(calc.shared))} shared bases</strong> across the full 80 kb. Adding H3K4me3 leaves ${fmt(calc.bp(calc.triple))}. These are intersections of published call sets. ${cite('ENCFF333TAT','ENCFF038DDS','ENCFF909PMV')}</p>${cta('lab/X20','Reproduce the overlap','outline')}`)}
+        ${part('Evidence for regulation',`<p>These K562 experiments share a cell-line label and assembly. They can differ in passage, sample handling and cell composition. A controlled perturbation with a reproducible target RNA response would address the proposed link. ${cite('abc','k562')}</p>${cta('cases/regulation','Regulatory evidence at the globin locus','outline')}`)}
       </section>
       <h2>Read the underlying records</h2>
       ${details('Transcripts and start sites',table(['Name','Canonical transcript','Strand','Span · BED','TSS · 1-based','Type'],

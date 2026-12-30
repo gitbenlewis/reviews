@@ -4,18 +4,18 @@
 
 **Interim systematic review · Evidence checked 29 December 2026 UTC**
 
-In the ELIANA trial, 61 young people achieved remission. Should you divide by the number who received an infusion, enrolled in the study or entered screening? The atlas starts with that question and follows it through the technology, access to treatment, clinical outcomes and longer follow-up.
+In ELIANA, 61 of 75 young people who received an infusion achieved remission within three months. The trial enrolled 92 participants. The review traces the difference between these populations through referral, treatment access, clinical outcomes and longer follow-up.
 
-## Choose a question
+## Review topics
 
-| Question | Where to start |
+| Topic | In the review |
 | --- | --- |
-| What happens between referral and follow-up? | [Follow a fictional patient](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#chapter/1) or [browse the course](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#course). |
-| What changes when a therapy has two targets? | [Compare two CD19 and CD22 approaches](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#compare?left=v-loop&right=v-auto3) and [count targets, receptors and infusions](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#lab/4). |
-| Which designs have actually been studied? | Browse the [technology profiles](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#technology), [evidence coverage](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#coverage) and [related versions](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#lineage). |
-| What do we know about benefits and harms? | Read the [findings](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#findings), [randomized comparisons](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#synthesis) and [individual studies](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#studies). |
-| How were the reports selected? | Inspect [methods](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#review), [title assessments](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#titles) and [screening decisions](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#audit). |
-| Can I repeat an analysis? | Try the [evidence labs](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#labs) and [six worked examples](examples/README.md) in Python, R, Rust and Python calling Rust. |
+| Referral and follow-up | [Follow a fictional patient](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#chapter/1) or [browse the chapters](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#course). |
+| Multiple targets and receptors | [Compare two CD19 and CD22 approaches](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#compare?left=v-loop&right=v-auto3) and [count targets, receptors and infusions](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#lab/4). |
+| Evidence by design feature | Browse the [technology profiles](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#technology), [evidence coverage](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#coverage) and [related versions](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#lineage). |
+| Benefits and harms | Read the [findings](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#findings), [randomized comparisons](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#synthesis) and [individual studies](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#studies). |
+| Study selection | Inspect [methods](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#review), [title assessments](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#titles) and [screening decisions](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#audit). |
+| Reproducible calculations | Explore the [evidence labs](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/#labs) and [six worked examples](examples/README.md) in Python, R, Rust and Python calling Rust. |
 
 Forty illustrated chapters, eight cases and twelve interactive labs connect clinical questions to receptor design, cell source, biological function and evidence. The sixteen technology dimensions cover both research and clinical settings. A profile may describe a product, a variation, a course of treatment or a related platform. Several reports can describe the same participants. A missing entry indicates a gap in what was extracted.
 
@@ -27,11 +27,11 @@ The [evidence tables](data/) connect each feature and observation to a source an
 
 ## Use offline
 
-Save [index.html](index.html) and open it in a browser with JavaScript enabled. The reader includes the illustrations, clinical summaries, data, exercises and both downloadable ZIPs. Opening publications or trial registries requires a connection. The separate PDF can be saved beside the reader at `output/pdf/CAR-T-reference-guide.pdf`. Each archive includes a SHA-256 manifest. The [evidence archive](output/data/CAR-T-evidence.zip) includes a standalone Python rebuild of the review tables and the [search replay instructions](methods/searches/README.md).
+Save [index.html](index.html) and open it in a browser with JavaScript enabled. The reader includes the illustrations, clinical summaries, data, exercises and both downloadable ZIPs. The separate PDF can be saved beside the reader at `output/pdf/CAR-T-reference-guide.pdf`. Each archive includes a SHA-256 manifest. The [evidence archive](output/data/CAR-T-evidence.zip) includes a standalone Python rebuild of the review tables and the [search replay instructions](methods/searches/README.md).
 
 ## Rebuild from this repository
 
-Run these commands in `CAR-T-Atlas/` using Python 3.10 or later, pypdf for PDF checks, Node.js, Playwright and Chrome. The build uses the repository’s [example generator](../scripts/atlas_examples.py) and [cover](../assets/covers/car-t-receptor.webp). The cover is a conceptual illustration. It does not depict a measured structure.
+Run these commands in `CAR-T-Atlas/` using Python 3.10 or later, pypdf for PDF checks, Node.js, Playwright and Chrome. The build uses the repository’s [example generator](../scripts/atlas_examples.py) and [cover](../assets/covers/car-t-receptor.webp). The cover does not depict a measured structure.
 
 ```sh
 python3 -B build.py

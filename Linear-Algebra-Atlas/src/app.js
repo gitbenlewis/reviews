@@ -1,14 +1,14 @@
 function unknown(){
-  return `${lead('Link unavailable','That page is outside this atlas','Check the lesson or lab number, or look for the topic in the atlas index.')}
-    <div class="row">${go('start','Opening puzzle','primary')}${go('search','Search the atlas')}</div>`;
+  return `${lead('Link unavailable','That page is outside this atlas','Search the atlas or return to the overview.')}
+    <div class="row">${go('start','Overview','primary')}${go('search','Search the atlas')}</div>`;
 }
 function pageFor(hash){
   const [type,id,track]=hash.split('/');
   const n=Number(id);
-  if(type==='lessons'&&(!id||Object.hasOwn(paths,id))&&!track){
+  if((type==='lessons'||type==='progress')&&(!id||Object.hasOwn(paths,id))&&!track){
     if(id)pathName=id;
-    return lead('Ten parts · two checks per lesson','Lessons','Select a route, then follow its order or jump into a topic. A correct answer counts toward your progress.')+
-      pathControls()+filterBox('lessons','Filter this route','Topic, question or lesson number');
+    return lead('Linear algebra','Topics','Foundations, machine learning and bioinformatics share the same notation and examples. Each topic links to a calculation and its implementation.')+
+      pathControls()+filterBox('lessons','Filter topics','Topic, matrix or technique');
   }
   if(type==='lesson'&&/^\d{1,2}$/.test(id)&&lessons[n-1]&&(!track||Object.hasOwn(paths,track))){
     pathName=track||'all';
@@ -21,16 +21,15 @@ function pageFor(hash){
   switch(hash){
     case 'start':return home();
     case 'replay':return replay();
-    case 'labs':return lead('20 investigations','Labs','Predict what will change, move a control and inspect the numbers. Each reset restores the original inputs.')+filterBox('labs','Find a lab','For example, rank or L05');
+    case 'labs':return lead('Interactive analyses','Matrices in practice','Each analysis connects a change in the inputs to its effect on a calculation. Reset restores the original values.')+filterBox('labs','Find an analysis','For example, rank or projection');
     case 'cases':return casesPage();
     case 'wine':return winePage();
     case 'airway':return airwayPage();
     case 'offline':return offlinePage();
-    case 'progress':return progressPage();
     case 'reference':return lead('Symbols, tasks and symptoms','Reference','A letter can play different roles. Check the object and its shape in the current problem.')+
       `<div class="row">${go('sources','Numbered references →')}${go('cases','Compare methods →')}</div>`+
       filterBox('reference','Find a symbol or problem','Try singular fit, PCA, memory or Xᵀ');
-    case 'search':return lead('Chapter search','Find a calculation','Search lessons, labs, exercises, cases and source records.')+
+    case 'search':return lead('Chapter search','Find a calculation','Search topics, calculations, code, cases and sources.')+
       filterBox('search','Search the entire atlas','Topic, operation or dataset');
     case 'sources':return sourcesPage();
     default:return unknown();
@@ -48,13 +47,12 @@ function route(){
   reader.innerHTML=pageFor(hash);
   if(activeLab)updateLab();
   const path=hash.split('/')[0];
-  const key=({lesson:'lessons',lab:'labs',wine:'cases',airway:'cases',exercise:'offline',sources:'reference'})[path]||
+  const key=({lesson:'lessons',progress:'lessons',lab:'labs',wine:'cases',airway:'cases',exercise:'offline',sources:'reference'})[path]||
     (path.startsWith('source-')?'reference':path);
   for(const a of $$('header a')) {
     if(a.hash==='#'+key&&!a.classList.contains('brand'))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  updateCount();
   document.title=(hash==='start'?D.title:$('h1').innerText+' · Linear Algebra');
   const target=hash==='search'?$('#query'):$('h1');
   target.tabIndex=hash==='search'?0:-1;
@@ -88,12 +86,7 @@ document.addEventListener('input',event=>{
 document.addEventListener('change',event=>{
   const t=event.target;
   if(t.hasAttribute('data-key')&&t.type!=='range')changeControl(t);
-  if(t.closest('[data-check]')&&t.type==='radio'){
-    const [id,i]=t.name.split('_').map(Number);
-    progress[t.name]=Number(t.value);
-    sync();
-    $('.feedback',t.closest('[data-check]')).innerHTML=feedback(lessons[id-1].checks[i],Number(t.value));
-  }
+  if(t.id==='wine-rank')$('#validation-result').innerHTML=validationSummary(Number(t.value));
   if(t.id==='gene')$('#pairs').innerHTML=pairView(Number(t.value));
   if(t.id==='fit-set')$('#map').innerHTML=airwayScores(t.value);
   if(t.id==='wine-id')$('#wine-row').innerHTML=wineRow(Number(t.value));
@@ -116,11 +109,6 @@ document.addEventListener('click',event=>{
     else{state.bx=-state.bx;state.by=-state.by;}
     updateLab();
   }
-  if('predict' in d){
-    for(const b of $$('[data-predict]'))b.setAttribute('aria-pressed',b===t);
-    $('#prediction').textContent=(d.predict==='1'?'Yes. ':'Try reflecting both factors. ')+
-      'Distances and fitted values stay fixed. The reflected scores and loadings reverse sign together.';
-  }
   if('mirror' in d){
     openingFlip=openingFlip==='pair'?'none':'pair';
     refreshOpening('[data-mirror]');
@@ -130,20 +118,7 @@ document.addEventListener('click',event=>{
     if(activeLab===10){state.sample=i;updateLab();}
     else{openingSample=i;refreshOpening(`[data-trace="${i}"]`);}
   }
-  if('resetCheck' in d){
-    const box=t.closest('fieldset');
-    delete progress[d.resetCheck];sync();
-    for(const el of $$('input',box))el.checked=false;
-    $('.feedback',box).textContent='Answer cleared.';
-    $('input',box).focus();
-  }
-  if('resetAll' in d){progress={};sync();route();}
   if('clear' in d||'keyword' in d){const el=$('#query');el.value=d.keyword||'';refilter(el);el.focus();}
-  if('validation' in d)showValidation();
-  if('test' in d){
-    t.disabled=true;$('#test-hint').textContent='One fixed evaluation, with no further tuning.';
-    $('#test-result').innerHTML=wineTest();$('#test-result').focus();
-  }
 });
 let dragging=null;
 document.addEventListener('pointerdown',event=>{

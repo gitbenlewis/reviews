@@ -17,9 +17,9 @@ TABLES = ("sources", "sections", "cases", "lessons", "methods", "exercises", "gl
           "nodes", "edges", "runs", "datasets", "p53", "decay", "binding", "sustained", "erythroid", "workflows", "walkthrough")
 DATA = ("oracle", "interferon", "bulk", "benchmark", "simulation")
 DOWNLOADS = (
-    ("pdf/GRN-reference-guide.pdf", "Illustrated guide", "CellOracle, seven learning paths, cases, the method selector, exercises with answers and a linked source register."),
+    ("pdf/GRN-reference-guide.pdf", "Illustrated guide", "CellOracle, network biology, case studies, methods, worked examples and a linked source register."),
     ("data/GRN-evidence.zip", "Evidence tables", "Original summaries, fitted coefficients, network tables, time courses, matched rankings, references and field definitions."),
-    ("data/GRN-examples.zip", "Analysis examples", "Python, R, Rust and Python + Rust for twelve exercises. A separate Python walkthrough fits CellOracle models. Rust checks the exported summaries."),
+    ("data/GRN-examples.zip", "Analysis examples", "Python, R, Rust and Python + Rust for twelve calculations. A separate Python walkthrough fits CellOracle models. Rust checks the exported summaries."),
 )
 EXAMPLES = ("README.md", "answers.py", "answers.R", "expected.txt", "celloracle_walkthrough.py",
             "celloracle-inputs.csv", "celloracle-versions.txt")
@@ -53,8 +53,6 @@ def check(d):
             for key, targets in (("lesson", "lessons"), ("lab", "exercises"), ("exercise", "exercises")):
                 if key in r and r[key] not in ids[targets]:
                     raise ValueError(f"Bad {key} in {name}")
-            if "options" in r and not 0 <= r["answer"] < len(r["options"]):
-                raise ValueError("Missing answer for "+r["id"])
     for r in d["edges"]:
         if {r["source"], r["target"]} - ids["nodes"]:
             raise ValueError("Unknown node for "+r["id"])

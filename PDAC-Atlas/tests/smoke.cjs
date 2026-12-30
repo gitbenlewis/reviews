@@ -212,22 +212,6 @@ async function checkNavigation(page, mobile) {
   await page.locator('.atlas-front.start').waitFor();
 }
 
-async function checkQuiz(box, quiz) {
-  await contains(box.locator('legend'), quiz.question);
-  const buttons = box.locator('[data-choice]');
-  const labels = await buttons.allTextContents();
-  assert.equal(labels.length, quiz.choices.length);
-  quiz.choices.forEach((text, n) => assert.ok(words(labels[n]).includes(words(text))));
-  const feedback = box.locator('.feedback');
-  const wrong = (quiz.correct + 1) % quiz.choices.length;
-  for (const index of [wrong, quiz.correct]) {
-    await buttons.nth(index).press('Enter');
-    assert.deepEqual(await attrList(box.locator('[aria-pressed=true]'), 'data-choice'), [String(index)]);
-    await contains(feedback, index === quiz.correct ? 'Correct.' : 'Review option ' + String.fromCharCode(65 + quiz.correct), quiz.explanation);
-    await checkRefs(feedback, quiz);
-  }
-}
-
 async function checkReading(page, include) {
   await route(page, 'chapters', '#reading-list');
   const search = page.locator('#chapters-q');
@@ -237,14 +221,15 @@ async function checkReading(page, include) {
   const outline = page.locator('.mobile-outline summary');
   await page.locator('#chapter-select').waitFor();
   if (await outline.isVisible()) await outline.click();
-  await page.locator('a[href="#chapter/1/check"]:visible').click();
-  await page.waitForFunction(() => document.activeElement.dataset.section === 'check');
+  await page.locator('a[href="#chapter/1/1"]:visible').click();
+  await page.waitForFunction(() => document.activeElement.dataset.section === '1');
+  await route(page, 'chapter/1/check', '[data-section="check"]:focus');
   for (const [i, c] of data.chapters.entries()) {
     if (!include(i)) continue;
     await route(page, 'chapter/' + c.number + '/1', '[data-section="1"]');
     assert.ok(await focused(page.locator('[data-section="1"]')));
     assert.equal(await page.locator('#chapter-select').inputValue(), String(c.number));
-    await contains(page.locator('article'), c.title, c.question, c.takeaway);
+    await contains(page.locator('article'), c.title, c.takeaway);
     const sections = await page.locator('[data-section]:not([data-section=check])').evaluateAll(els =>
       els.map(el => ({text: el.innerText, cites: [...el.querySelectorAll('[data-cite]')].map(b => b.dataset.cite)})));
     assert.equal(sections.length, c.sections.length);
@@ -252,14 +237,15 @@ async function checkReading(page, include) {
       assert.ok(words(sections[n].text).includes(words(section.text)), section.title);
       assert.deepEqual(sections[n].cites, [...new Set(section.refs.map(k => canonical.get(k)))], section.title);
     }
-    for (const [n, q] of c.quizzes.entries()) await checkQuiz(page.locator('.quiz').nth(n), q);
+    assert.equal(await page.locator('article [data-choice]').count(), 0);
     await checkPage(page);
   }
   for (const [i, row] of data.specimens.entries()) {
     if (!include(i)) continue;
-    await route(page, 'specimens/' + row.id, '#specimen-question[data-record="' + row.id + '"]');
+    await route(page, 'specimens/' + row.id, 'article[data-record="' + row.id + '"]');
     await contains(page.locator('.specimen-label'), row.presentation, row.findings);
-    await checkQuiz(page.locator('.quiz'), row);
+    await contains(page.locator('.specimens article'), row.interpretation, row.explanation);
+    await checkRefs(page.locator('.specimen-label'), row);
     await checkPage(page);
   }
 }
@@ -276,10 +262,8 @@ async function checkCases(page, include) {
     for (const [n, s] of row.stages.entries()) {
       if (n) await panel.locator('[data-next]').click();
       assert.equal(await page.locator('[aria-current=step]').getAttribute('data-stage'), String(n + 1));
-      assert.equal(await panel.locator('details[open]').count(), 0);
-      await contains(panel, s.time, s.observation);
-      await panel.locator('summary').press('Enter');
-      await contains(panel, s.interpretation);
+      await contains(panel, s.time, s.observation, s.interpretation);
+      assert.ok(await panel.locator('.interpretation').isVisible());
       await checkRefs(panel, row);
       await checkPage(page);
     }
@@ -398,7 +382,7 @@ async function checkDirectories(page, include) {
 async function checkDownloads(page, include) {
   await route(page, 'downloads', '.download-grid');
   await contains(page.locator('.download-grid aside'), 'fictional', 'Open Database License');
-  const csv = [...Object.keys(data), 'quizzes'].map(key => key + '.csv');
+  const csv = Object.keys(data).map(key => key + '.csv');
   const names = ['PDAC-reference-guide.pdf', 'PDAC-evidence.zip', 'PDAC-examples.zip', ...csv];
   assert.deepEqual((await attrList(page.locator('a[download]'), 'download')).sort(), [...names].sort());
   for (const [i, name] of names.entries()) {
@@ -745,10 +729,7 @@ async function checkComparisons(page, include) {
   for (const [i, row] of data.trialReads.entries()) {
     if (!include(i)) continue;
     await worked.selectOption(row.id);
-    assert.equal(await answer.getAttribute('open'), null);
-    await contains(answer.locator('summary'), row.question);
-    await answer.locator('summary').press('Enter');
-    await contains(answer, row.answer);
+    await contains(answer, row.question, row.answer);
     await checkRefs(answer, row);
     for (const [j, id] of [row.first, row.second].entries()) {
       assert.equal(await pair[j].inputValue(), id);

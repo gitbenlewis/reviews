@@ -1,7 +1,7 @@
 // Each state links the highlighted region to the evidence for that particular question.
 const kitRegions = {
   scf: {
-    label:'Stem cell factor', site:'Arg381', position:381, title:'How does the signal cross the membrane?',
+    label:'Stem cell factor', site:'Arg381', position:381, title:'Stem cell factor and receptor pairing',
     description:'Two copies of KIT bind a stem cell factor dimer. Domains 4 and 5 face the other receptor near the membrane.',
     text:'A stem cell factor (SCF) dimer brings two KIT molecules together. Their first three domains engage SCF. The next two domains, D4 and D5, contact the other receptor near the membrane. A later study of full-length KIT resolved an asymmetric D5 interface.',
     evidence:'In mouse fibroblasts, changing Arg381 in D4 and Phe506 in D5 together eliminated detectable SCF-induced phosphorylation at Tyr703. A separate study found that SCF supported survival and growth in cultured human intestinal mast cells.',
@@ -10,7 +10,7 @@ const kitRegions = {
     links:[['structures/2E9W','Inspect KIT bound to SCF'],['structures/2E9W/381','Find the D4 contact'],['pathways/b-path-kit-scf','Follow the signal'],['experiments/b-exp-kit-scf','Inspect the experiment']]
   },
   juxtamembrane: {
-    label:'Regulatory segment', site:'Trp557', position:557, title:'What keeps the kinase quiet?',
+    label:'Regulatory segment', site:'Trp557', position:557, title:'Autoinhibition by the regulatory segment',
     description:'The highlighted segment immediately below the membrane can restrain the kinase. Tryptophan 557 marks one position in this segment.',
     text:'The juxtamembrane segment lies just inside the cell. It can hold the kinase in an inactive arrangement. Compare the ordered segment in sunitinib-bound KIT with the shorter region resolved beside imatinib.',
     evidence:'Investigators studied KIT variants from five gastrointestinal stromal tumors. The altered proteins showed kinase activity without added stem cell factor in the experimental system.',
@@ -19,7 +19,7 @@ const kitRegions = {
     links:[['structures/3G0E/557','Locate Trp557 in 3G0E'],['alterations/b-alt-kit-jm','Read the tumor study'],['chapter/6/4','Compare regulatory mechanisms']]
   },
   pocket: {
-    label:'Drug pocket', site:'Thr670', position:670, title:'What can an inhibitor contact tell us?',
+    label:'Drug pocket', site:'Thr670', position:670, title:'Contacts in the inhibitor pocket',
     description:'The highlighted pocket in the intracellular kinase can bind an inhibitor. Threonine 670 lies at its edge.',
     text:'Thr670 lies at the entrance to a deeper part of the kinase pocket. In the imatinib complex, the distance from its side-chain oxygen to ligand nitrogen N13 is 2.95 Å. Switch to sunitinib and look for the same position.',
     evidence:'A surgical series found secondary KIT mutations in 7 of 15 people with acquired imatinib resistance. All seven had an initial KIT exon 11 mutation. Later models distinguished secondary changes in the ATP pocket from those in the activation loop.',
@@ -28,7 +28,7 @@ const kitRegions = {
     links:[['structures/1T46/670','Imatinib in 1T46'],['structures/3G0E/670','Sunitinib in 3G0E'],['resistance/t-res-kit','Explore acquired resistance']]
   },
   loop: {
-    label:'Activation loop', site:'Asp816', position:816, title:'What changes with D816V?',
+    label:'Activation loop', site:'Asp816', position:816, title:'D816V in the activation loop',
     description:'Aspartate 816 sits in the activation loop within the kinase. D816V replaces aspartate with valine at that position.',
     text:'D816V replaces aspartate with valine in the activation loop. A study of bone marrow mast cells found that the frequency of this variant differed across subtypes of systemic mastocytosis.',
     evidence:'In the ROSA human mast cell model, cells carrying D816V grew without stem cell factor. In a separate observation, patient mast cells with D816V showed no increase in histamine release after immunoglobulin E stimulation.',
@@ -48,14 +48,14 @@ function kitSources(mode) {
 function renderKIT(view,cite,state) {
   const link = (route,label) => '<a class="arrow" href="#'+route+'">'+label+'</a>';
   const examples = [
-    ['S0033','Which groups differed on imatinib?',
-      'Dose was randomized. The main analysis included 397 of the 428 genotyped participants. Compare time to progression by observed genotype.',
+    ['S0033','Time to progression by genotype',
+      'The trial randomized dose. The genotype comparison was observational and included 397 of the 428 genotyped participants in the main analysis.',
       'This comparison cannot isolate the benefit of imatinib over no treatment.'],
-    ['PEAK','What did the added drug change?',
+    ['PEAK','Adding bezuclastinib to sunitinib',
       'After imatinib, investigators compared progression-free survival on bezuclastinib plus sunitinib with sunitinib alone.',
       'KIT exon 9 status helped balance the groups. Overall survival was immature at this analysis.'],
-    ['PIONEER','Did patients report symptom relief?',
-      'At week 24, compare symptom scores on avapritinib and placebo, each with supportive care. Lower scores mean less severe symptoms.',
+    ['PIONEER','Patient-reported symptoms at week 24',
+      'Participants reported symptoms on avapritinib or placebo. Both groups received supportive care. Lower scores mean less severe symptoms.',
       'These are the published changes. The US label reports a separate analysis. Serum tryptase and symptom relief measure different outcomes.']
   ];
   view.innerHTML=`<div class="subnav"><nav aria-label="Starting points"><a href="#home">Home</a><a href="#chapters">Chapters</a><span aria-current="page">KIT example</span></nav>
@@ -69,7 +69,7 @@ function renderKIT(view,cite,state) {
         `<button type="button" data-kit-mode="${id}" aria-controls="kit-panel"><span>0${i+1}</span>${r.label}</button>`).join('')}</div>
       <div class="kit-focus">
         <figure><div id="kit-map" role="img"></div>
-          <figcaption>Human KIT · <a href="#receptors/KIT">P10721</a> · Schematic<br>The diagram shows the ligand-bound pair for orientation. Positions use the full precursor sequence. ${cite(['r-uni-P10721'])}</figcaption>
+          <figcaption>Human KIT · <a href="#receptors/KIT">P10721</a> · Ligand-bound pair<br> Positions use the full precursor sequence. ${cite(['r-uni-P10721'])}</figcaption>
         </figure>
         <article id="kit-panel" aria-live="polite" aria-atomic="true"></article>
       </div>
@@ -97,7 +97,7 @@ function renderKIT(view,cite,state) {
     map.innerHTML=kitMap(mode);
     view.querySelector('#kit-panel').innerHTML=`<div class="meta"><a href="#receptors/KIT/${item.position}">${item.site} · See sequence</a></div>
       <h2>${item.title}</h2><p>${item.text}</p><p>${item.evidence} ${cite(item.refs)}</p>
-      <aside class="limit"><strong>Interpret with care</strong><p>${item.caution}</p></aside>
+      <aside class="limit"><p>${item.caution}</p></aside>
       <nav aria-label="Evidence for ${item.label}">${item.links.map(([path,label])=>link(path,label)).join('')}</nav>`;
     document.title=item.label+' · KIT example · RTK Atlas';
   }

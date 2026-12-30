@@ -54,7 +54,7 @@ function nichePage() {
   }[mode];
   const sampleList=Object.fromEntries(list.map(r=>[r.ligand,`${r.rank} · ${r.ligand}`]));
   if(!row)sampleList[ligand]=ligand+" · ineligible";
-  return `<p class="lede">Can a ligand’s predicted targets recover a gene program in malignant cells? The program here is <b>partial epithelial–mesenchymal transition</b> (p-EMT), an invasive state that retains epithelial features. ${refs(["puram","nncase"])}</p>
+  return `<p class="lede">Predicted ligand targets and the malignant-cell gene program The program here is <b>partial epithelial–mesenchymal transition</b> (p-EMT), an invasive state that retains epithelial features. ${refs(["puram","nncase"])}</p>
   ${toggle("scope","NicheNet run",scoring,mode)}
   <p class="explain">${explanation}</p>
   ${controls(select("gene","Ranked ligands",sampleList,ligand),toggle("gene","Detailed profiles",studied,ligand))}
@@ -83,7 +83,7 @@ function nichePage() {
     ["Evaluation",fmt(universe-info.targetCount)+" negative and "+info.targetCount+" positive rows. Prevalence "+pct(info.targetCount,universe)+"."]])}
     <p>Two aliases repeat in the tutorial background. ANXA8L1 appears in the program, so the function removes its background rows and appends one positive. RPS17 stays twice among negatives. The exact replay scores 6,287 rows. The unique-symbol run scores 6,286. ${refs(["nnsets","nnscores","nncase"])}</p>
     ${code("mean_tpm <- colMeans(10 * (2^expression[CAF_ids, ] - 1))\nexpressed <- names(mean_tpm)[mean_tpm >= 15]\nactivity <- nichenetr::predict_ligand_activities(\n  geneset = G, background_expressed_genes = B,\n  ligand_target_matrix = lt, potential_ligands = candidates\n)") }`)}
-  <section>${blockTitle("Single-ligand evaluation","What drives the score?","A positive is a program gene. Precision tracks the fraction of selected genes in the program. Recall tracks the fraction of the program recovered.")}
+  <section>${blockTitle("Single-ligand evaluation","Precision, recall and target ranks","A positive is a program gene. Precision tracks the fraction of selected genes in the program. Recall tracks the fraction of the program recovered.")}
   ${studied.includes(ligand)?`<div class="two">
     ${panel(ligand+" · precision and recall",precisionFigure(traces[ligand].curve,base,hit))}
     ${panel("Change one assumption",table("Run sensitivity",["Run","Rank","Corrected AUPR"],Object.entries(scoring).map(([k,l])=>{const a=(k==="literal"?v.scores:d[k]).find(z=>z.ligand===ligand); return [l,a.rank,fmt(a.corrected,5)]}))+`<p>The program and its gene names stay fixed. Adding candidate ligands can change rank without changing the score of ${ligand}.</p>
@@ -95,6 +95,6 @@ function nichePage() {
       ${table("Prior-network route",["From","To","Prior weight","Layer"],D.context.path.map((e,i)=>[e.from,e.to,fmt(e.weight,4),i===2?"Gene regulation":"Ligand or signaling"]))}
       <p>These weights can exceed one. Do not multiply them to recover a probability or infer the direction of a transcriptional effect. ${refs(["nnv2","nnmethod"])}</p>`)}
     ${details("Published values and local replay",`<p>All ten printed ranks and their four metrics agree after rounding to the published precision. Compare corrected AUPR below. ${refs(["nncase","nnapp"])}</p>${table("Published and recomputed",["Rank","Ligand","Reported","Local replay"],v.reported.map(r=>[r.rank,r.ligand,r.metrics[2],fmt(v.scores.find(s=>s.ligand===r.ligand).corrected,7)]))}`)}
-    ${details("Try the arithmetic on a small example",`<p>For three response genes, nine background genes and two in common, the union contains ten. Prevalence is 3 ÷ 10. An illustrative area of 0.48 gives corrected AUPR 0.48 − 0.30 = 0.18. ${entry("exercise/E12","Check the denominator →")}</p>`)}
+    ${details("Prevalence and precision in a small example",`<p>For three response genes, nine background genes and two in common, the union contains ten. Prevalence is 3 ÷ 10. An illustrative area of 0.48 gives corrected AUPR 0.48 − 0.30 = 0.18. ${entry("exercise/E12","Check the denominator →")}</p>`)}
   </section>`;
 }

@@ -158,12 +158,11 @@ class Book:
         self.text(90, 56, "CELL THERAPY ATLAS     /     REFERENCE GUIDE", "Bold", 10, AQUA)
         self.text(X, 130, "Stem cell therapies", "Title", 49, PAPER)
         self.text(X, 190, "for Parkinson’s disease", "Italic", 45, AQUA)
-        self.para("Can replacing dopamine-producing cells improve daily life?", 233, width=505,
+        self.para("Dopamine cell grafts, movement and daily life", 233, width=505,
                   size=15, leading=21, color=PAPER)
         plate(self.c, 37, 262, 537)
         self.text(X, 639, "The dopamine pathway", "Title", 19, GOLD)
-        self.para("The two highlighted regions are the putamen (upper left) and substantia nigra (lower right). "
-                  "This simplified drawing shows where the cells normally send their signal.", 664,
+        self.para("The putamen is at upper left and the substantia nigra at lower right.", 664,
                   size=11.5, leading=16, color=AQUA)
         for key,x in [("ninds",X), ("kyoto",X+38)]:
             self.text(x, 706, f"[{self.refs[key]['number']}]", "Bold", 11, GOLD, dest="ref-"+key)
@@ -171,11 +170,11 @@ class Book:
         self.text(R, 751, "OPEN CONTENTS   >", "Bold", 10, GOLD, dest="contents", right=True)
 
     def contents(self):
-        y = self.heading("Reader’s map", "Find a question")
+        y = self.heading("Reference guide", "Contents")
         y = self.para("Use the links below. Every numbered citation opens a reference page. Select its title to visit the public source online. Return here from any page.", y, color=MUTED)
         rows = [("family", "One-page guide for families"), ("case1","The Kyoto case"), ("case2","The home diary"),
-                ("aspen","Four program profiles"), ("P01","The 28 lessons"), ("trials-0","Clinical study designs"),
-                ("numbers-0","Reported observations"), ("E01","Eight worked exercises"),
+                ("aspen","Four program profiles"), ("P01","Review topics"), ("trials-0","Clinical study designs"),
+                ("numbers-0","Reported observations"), ("E01","Worked analyses"),
                 ("gloss-0","Glossary"), ("sources-0","Source register")]
         for i, (dest,title) in enumerate(rows):
             x, top = X+(i%2)*270, y+23+28*(i//2)
@@ -183,7 +182,7 @@ class Book:
             self.text(x+28, top, title, "Body", 12, INK, dest=dest)
         y += 171
         self.line(X,y)
-        self.label("Lessons by question",y+24)
+        self.label("Topics",y+24)
         for i, lesson in enumerate(self.d["lessons"]):
             x = X + (i//14)*270
             top = y+47+(i%14)*22
@@ -193,13 +192,13 @@ class Book:
         return y+348
 
     def family(self):
-        y = self.heading("Take this page to a visit", "Questions for a study team")
+        y = self.heading("Take this page to a visit", "A visit with a study team")
         y = self.para("A cell graft aims to restore a source of dopamine. It is reasonable to ask what people could do more easily, what the treatment involved and what remains uncertain.",y,font="Title",size=17,leading=23)+15
         for title,body in [
-            ("What exactly is being offered?", "Ask for the cell source, donor relationship, exact product, study identifier and oversight body. Confirm the study site independently."),
-            ("What changed for participants?", "Ask how many received a graft, how many were measured and whether a comparison group existed. A scan, a clinic visit and a diary answer different questions."),
-            ("What risks and support should we plan for?", "Ask about surgery, infection, immune treatment, delayed effects, time away, caregiver needs, costs and who will provide follow-up care."),
-            ("What does approval mean here?", "Japan’s conditional authorization of AMCHEPRY applies to a specific indication. Check the current regulator in your country. Trial registration alone cannot show access or benefit.")]:
+            ("The product and its oversight", "Ask for the cell source, donor relationship, exact product, study identifier and oversight body. Confirm the study site independently."),
+            ("Results for participants", "Ask how many received a graft, how many were measured and whether a comparison group existed. A scan, a clinic visit and a diary answer different questions."),
+            ("Risks and practical support", "Ask about surgery, infection, immune treatment, delayed effects, time away, caregiver needs, costs and who will provide follow-up care."),
+            ("The scope of approval", "Japan’s conditional authorization of AMCHEPRY applies to a specific indication. Check the current regulator in your country. Trial registration alone cannot show access or benefit.")]:
             self.text(X,y,title,"Bold",13.5,GREEN)
             y = self.para(body,y+21)+17
         self.line(X,y)
@@ -208,7 +207,7 @@ class Book:
         return 715
 
     def kyoto(self):
-        y=self.heading("Case 01    /    Kyoto University","Four improved. Out of how many?")
+        y=self.heading("Kyoto University","Movement after grafting in Kyoto")
         y=self.para("The public account describes seven people who received grafts. A closer look at the primary study distinguishes who was treated from who contributed to the movement analysis.",y)+5
         self.cite(["apda","kyoto"],y)
         y += 35
@@ -229,7 +228,7 @@ class Book:
         return y+20
 
     def diary(self):
-        y=self.heading("Case 02    /    BlueRock, exPDite","What changed at home?")
+        y=self.heading("BlueRock, exPDite","Useful ON time at home")
         y=self.para("The adjusted diary adds ON time free of dyskinesia and ON time with non-troublesome movements. The chart shows reported averages in the higher-dose group, with seven diary contributors.",y)+17
         self.label("Mean hours per day with good ON time",y)
         y+=25
@@ -243,7 +242,7 @@ class Book:
         y=self.para("Bars start at zero and end on a scale of 16 hours. SD is the standard deviation. The month 18 mean minus the baseline mean gives +2.7 hours. The groups were small and knew they had received treatment.",y)+4
         self.cite(["tabar","diary"],y)
         y+=28
-        self.text(X,y,"Two trials ask separate questions","Title",21)
+        self.text(X,y,"Two trials with separate control groups","Title",21)
         for key in ["inspire","expdite2"]:
             s=self.studies[key]
             self.text(X,y+34,s["name"]+"   /   "+s["window"],"Bold",13,GREEN)
@@ -265,26 +264,24 @@ class Book:
             s=self.studies[k]
             self.text(X,y+23,s["name"]+"     /     "+s["registry"],"Bold",11,GREEN,dest="study-"+k)
             y+=23
-        y=self.para(p["question"],y+36,font="Italic",size=15,leading=20)+6
+        y=self.para(p["followup"],y+36,font="Italic",size=15,leading=20)+6
         self.cite(p["refs"],y)
         return y+12
 
     def lesson(self, l):
-        y=self.heading(l["id"]+"    /    "+l["section"],l["title"])
+        y=self.heading(l["section"],l["title"])
         y=self.para(l["lead"],y,font="Title",size=16.2,leading=21,color=GREEN)+13
         y=self.para(l["body"],y,size=12.2,leading=17.5)+8
         y=self.strip(l["visual"],y)
-        self.label("Read the evidence",y)
-        y=self.para(l["evidence"],y+20)+12
+        y=self.para(l["evidence"],y+6)+12
         self.label("Limit of the evidence",y)
         y=self.para(l["limit"],y+20)+16
-        y=self.para(l["ask"],y,font="Italic",size=14,leading=19,color=GREEN)
         if y>684:
             raise ValueError(f"Lesson {l['id']} reaches {y}")
         self.line(X,687)
         self.cite(l["refs"],710)
         if l["lab"]:
-            self.text(R,710,"Exercise "+l["lab"]+"  >","Bold",10.5,GREEN,dest=l["lab"],right=True)
+            self.text(R,710,"Analysis "+l["lab"]+"  >","Bold",10.5,GREEN,dest=l["lab"],right=True)
         return 720
 
     def trials(self, rows):
@@ -331,12 +328,12 @@ class Book:
         return t
 
     def lab(self, rows):
-        self.heading("Check the evidence    /    Guided practice","Worked exercises")
+        self.heading("Public data","Worked analyses")
         for i,l in enumerate(rows):
             y=146+i*287
             self.line(X,y)
-            self.text(X,y+26,l["id"]+"   "+l["title"],"Title",18.5)
-            self.text(R,y+26,"Lesson "+l["lesson"],"Bold",10,GREEN,dest=l["lesson"],right=True)
+            self.text(X,y+26,l["title"],"Title",18.5)
+            self.text(R,y+26,"Related topic","Bold",10,GREEN,dest=l["lesson"],right=True)
             top=self.para(l["prompt"],y+53,font="Bold",size=12,leading=16)+5
             top=self.para(l["result"],top,font="Title",size=14.3,leading=19,color=GREEN)+5
             top=self.para(l["reason"],top,size=11.5,leading=16)+4
@@ -347,12 +344,12 @@ class Book:
         return top+12
 
     def glossary(self, rows):
-        self.heading("Definitions    /    Follow a term to its lesson","Glossary")
+        self.heading("Definitions","Glossary")
         for i,g in enumerate(rows):
             y=146+i*82
             self.line(X,y)
             self.text(X,y+20,g["term"],"Bold",12.5,GREEN)
-            self.text(R,y+20,"Lesson "+g["lesson"],"Bold",10,GREEN,dest=g["lesson"],right=True)
+            self.text(R,y+20,"Related topic","Bold",10,GREEN,dest=g["lesson"],right=True)
             self.cite(g["refs"],y+19,380)
             t=self.para(g["definition"],y+39,size=11.2,leading=14)
             if t>y+83:
@@ -360,7 +357,7 @@ class Book:
         return t
 
     def sources(self,rows):
-        self.heading("Source register    /    Click a title to open the public record","References")
+        self.heading("Source register","References")
         for i,s in enumerate(rows):
             y=144+i*117
             self.line(X,y)
@@ -400,11 +397,11 @@ def guide(data: dict) -> bytes:
     for p in data["programs"]:
         book.register(p["id"],p["name"],book.program,p)
     for l in data["lessons"]:
-        book.register(l["id"],l["id"]+" · "+l["title"],book.lesson,l)
+        book.register(l["id"],l["title"],book.lesson,l)
     for table, slug, label, count, draw, prefix in (
         ("studies","trials","Study records",2,book.trials,"study-"),
         ("outcomes","numbers","Observations",6,book.outcomes,None),
-        ("exercises","labs","Exercises",2,book.lab,""),
+        ("exercises","labs","Analyses",2,book.lab,""),
         ("glossary","gloss","Glossary",7,book.glossary,None),
         ("sources","sources","References",5,book.sources,"ref-"),
     ):

@@ -1,19 +1,19 @@
-"""X07 · Who returned at 18 months?"""
+"""X07 · Follow-up at 18 months"""
 from common import check, values
 
 v = values()
 
-# How many infants were assessed at 18 months?
+# Infants assessed at 18 months
 check("M17", v["devA"] + v["devB"])
 
-# How many randomized infants were outside that total?
+# Randomized infants outside the assessment
 check("M18", v["icAll"] - v["devA"] - v["devB"])
 
-# What was the denominator for the epilepsy outcome?
+# Epilepsy outcome denominator
 check("M19", v["eA"] + v["eB"])
 
-# How much smaller was the epilepsy analysis than the assessment total?
+# Difference between assessment and epilepsy totals
 check("M20", v["devA"] + v["devB"] - v["eA"] - v["eB"])
 
-# What was the mean score contrast in the paper’s direction?
+# Mean score contrast as reported
 check("M21", v["scoreB"] - v["scoreA"])

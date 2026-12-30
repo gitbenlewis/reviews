@@ -1,6 +1,6 @@
 # When the denominator changes
 
-In the breast cancer study `r-tcga-brca`, how often does an ERBB2 sequence variant coincide with high-level amplification? The two rows for this gene use different, overlapping specimen definitions. Do not pool them. The [RTK Atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pairs) describes the study and shows both directions of the comparison.
+The breast cancer study `r-tcga-brca` records the overlap between ERBB2 sequence variants and high-level amplification. The two rows for this gene use different, overlapping specimen definitions. Do not pool them. The [RTK Atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/#pairs) describes the study and shows both directions of the comparison.
 
 Open a terminal in the extracted folder, alongside `pairs.csv`. Run `python3 -B compare.py` with Python 3.10 or later. The first two output fields identify the sample definition and the number of eligible specimens. Then read the two fractions from left to right.
 

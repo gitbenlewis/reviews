@@ -35,6 +35,7 @@ class AtlasTests(unittest.TestCase):
         d = self.d
         sources = self.index(d["sources"], "id")
         for ref in sources.values():
+            self.assertNotRegex(ref["venue"], r"\bnull\b")
             self.assertEqual(urlsplit(ref["url"]).scheme, "https")
             for field in ("title", "authors", "year", "venue", "locator", "access", "note"):
                 self.assertTrue(str(ref[field]).strip(), ref["id"])
@@ -50,7 +51,7 @@ class AtlasTests(unittest.TestCase):
             self.assertIn(u["lab"], labs)
         for l in lessons.values():
             self.assertIn(l["unit"], units)
-            self.assertTrue(l["method"] and l["why"])
+            self.assertTrue(l["method"] and l["lead"])
         for r in d["labs"] + d["glossary"]:
             self.assertIn(r["lesson"], lessons)
         questions = d["cases"]["cases"]
@@ -59,13 +60,11 @@ class AtlasTests(unittest.TestCase):
         for case in questions:
             for n, _ in case["steps"]:
                 self.assertIn(n, labs)
-            self.assertEqual(len(case["feedback"]), len(case["options"]))
+            self.assertTrue(case["finding"] and case["interpretation"])
         for part in cap["parts"]:
             self.assertIn(part["lab"], labs)
             self.assertTrue(part["explain"])
-        for q in d["lessons"] + questions + cap["parts"]:
-            self.assertIn(q["answer"], range(len(q["options"])))
-            self.assertEqual(len(set(q["options"])), len(q["options"]))
+            self.assertTrue(part["finding"])
         for item in d["lessons"] + d["labs"] + questions + [cap]:
             self.assertTrue(item["refs"])
             linked.update(item["refs"])
@@ -76,33 +75,14 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(set(d["teaching"]["exampleLabs"]), {int(x["id"]) for x in d["exercises"]})
         self.assertTrue(set(d["teaching"]["quick"]) <= labs.keys())
 
-    def test_marking_matches_the_reviewed_interpretation(self):
-        # An in-range key can still point to the distractor after options move.
-        lessons = self.index(self.d["lessons"], "id")
-        expected = {
-            1: "clinical setting and intended use", 2: "could have stayed constant",
-            3: "blood-cell source is plausible", 4: "actual collection date",
-            5: "separate requirements", 6: "Calibration against that outcome",
-            7: "more independent templates", 8: "evidence about quantity differ",
-            9: "P02’s valid day 30", 10: "100 people with the reference event",
-            11: "more people without an event", 12: "known one-year outcomes",
-            13: "free of the defining events", 14: "earliest observed detection",
-            15: "earlier scheduled visit", 16: "event on day 120",
-            17: "two reports under a single study", 18: "did not establish improved",
-            19: "differ from the randomized population", 20: "each study’s own eligible population",
-            21: "within an untreated population", 22: "met selection and entered randomization",
-            23: "−4.1 points is above", 24: "165 receiving atezolizumab",
-            25: "consecutive negative visits", 26: "explicit rule for people who die",
-            27: "Link the new report to its parent", 28: "tied to a specific indication",
-        }
-        for key, phrase in expected.items():
-            question = lessons[key]
-            self.assertIn(phrase, question["options"][question["answer"]], key)
-        for question, phrase in zip(self.d["cases"]["capstone"]["parts"], (
-            "Day 30 plasma was undetected", "36.77%", "20 of 875",
-            "no observed result", "60-day observation gap", "random assignment"
-        ), strict=True):
-            self.assertIn(phrase, question["options"][question["answer"]])
+    def test_worked_interpretations(self):
+        for section in self.d["lessons"]:
+            self.assertFalse({"check", "options", "answer"} & section.keys())
+            self.assertFalse(section["title"].endswith("?"))
+        audit = self.d["cases"]["capstone"]
+        findings = " ".join(p["finding"] for p in audit["parts"])
+        for phrase in ("36.77%", "20 of 875", "no observed result", "60-day observation gap", "random assignment"):
+            self.assertIn(phrase, findings)
 
     def test_timeline_and_evaluability(self):
         events = self.index(self.d["events"], "fictional_id")

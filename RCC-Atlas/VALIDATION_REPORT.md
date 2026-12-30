@@ -8,19 +8,19 @@
 
 | Material | Local result and scope |
 | --- | --- |
-| [Reader](https://gitbenlewis.github.io/reviews/RCC-Atlas/) | 30 chapters in six groups, 177 sections, 60 explained questions, nine labs, 11 diagnostic exercises and ten fictional cases with four stages each. |
+| [Reader](https://gitbenlewis.github.io/reviews/RCC-Atlas/) | 30 chapters in six groups, 177 sections, nine labs, 11 diagnostic examples and ten fictional cases with four stages each. |
 | [Biology](https://gitbenlewis.github.io/reviews/RCC-Atlas/#subtypes) | 11 anatomical sites, 26 assays, 28 tumor entities and comparisons, 13 variant examples, 13 pathways and two experimental structures. |
 | [Populations](https://gitbenlewis.github.io/reviews/RCC-Atlas/#labs/cohorts) | Eight study or project views. The three TCGA project views overlap the pathology-reviewed study, and the TRACERx analyses share participants. |
 | [Clinical evidence](https://gitbenlewis.github.io/reviews/RCC-Atlas/#trials) | 138 analysis records, 20 therapy profiles and 18 dated US decisions. Of the records, 133 cite 53 distinct ClinicalTrials.gov identifiers, one cites the Chinese Clinical Trial Registry and four list no registration number. |
-| [Evidence archive](output/data/RCC-evidence.zip) | 35 CSVs with 8,903 rows including sources. All keys, 76,381 cells, missing values, field names and citation joins checked against the reader. |
+| [Evidence archive](output/data/RCC-evidence.zip) | 34 CSVs with 8,843 rows including sources. All keys, 75,762 cells, missing values, field names and citation joins checked against the reader. |
 | [Exercise archive](output/data/RCC-examples.zip) | Four language options, instructions and seven tables. After extraction to a folder with spaces, Python and base R produced identical tab-separated output for five exercises, 56 rows plus a header. |
-| [Printable guide](output/pdf/RCC-reference-guide.pdf) | 67 US Letter pages, eight illustrated plates, all chapter sections, the ten cases, ten selected questions with explanations and all source locators. |
+| [Printable guide](output/pdf/RCC-reference-guide.pdf) | 67 US Letter pages, eight illustrated plates, all chapter sections, the ten cases and all source locators. |
 
 These counts describe this edition. The tests verify the relationships between records, the calculations and known examples.
 
 ## Source identity and access
 
-The build combined 334 citation records into [328 numbered sources](output/data/sources.csv) by exact URL, retained the distinct locations and assigned numbers in reading order. A separate check reconciled the CSVs, reference index, source dialogs, return links and printed destinations. Chapter and question citations opened the intended source in 586 checks.
+The build combined 334 citation records into [328 numbered sources](output/data/sources.csv) by exact URL, retained the distinct locations and assigned numbers in reading order. A separate check reconciled the CSVs, reference index, source dialogs, return links and printed destinations. Numbered chapter citations link to the source register.
 
 1. Retrieved the 217 distinct PubMed records through [Europe PMC](https://europepmc.org/). Compared normalized titles, author attribution and dates, including publication online before issue assignment. Checked the 53 NCT identifiers against [ClinicalTrials.gov](https://clinicaltrials.gov/) and ChiCTR2000032947 against the [radiotherapy publication](https://pubmed.ncbi.nlm.nih.gov/43098276/). Two rows share a [Mayo Clinic series](https://pubmed.ncbi.nlm.nih.gov/31060824/). Two others cite [surveillance](https://pubmed.ncbi.nlm.nih.gov/27498080/) and [collecting duct](https://pubmed.ncbi.nlm.nih.gov/17437788/) reports whose abstracts supply no registry number. A bibliographic match establishes identity only. The targeted numerical checks below use the reports and regulatory documents.
 2. Requested the other 111 source URLs. Of 107 HTTP 200 responses, 28 showed a browser verification page and two led to publisher redirect pages. Four requests returned HTTP 403. These included the ASCO follow-ups for LITESPARK-004, TiNivo-2 and CA209-9KU and the ESMO REPRINT report. A successful HTTP response alone does not establish access to the paper.
@@ -61,12 +61,12 @@ The build combined 334 citation records into [328 numbered sources](output/data/
 
 | Check | Observed result |
 | --- | --- |
-| Build and compare | Generated the reader, reference index, guide, archives and CSVs in a clean folder containing only inputs. All 40 files matched byte for byte with differing Python hash seeds. A missing guide and an altered trial table produced a nonzero check result identifying both paths. The check left the tree unchanged. A fresh build restored the original bytes. |
-| Offline reader | Loaded only `index.html` in an isolated folder. Chrome and macOS WebKit each passed at 320, 390, 768 and 1280 CSS pixels. At each width in each engine, checked 308 record and chapter visits, 72 navigation and case visits including every stage, all source pages, and each embedded download against the saved file. No horizontal page overflow, orphaned source or script errors were observed. |
-| Lab behavior | Each engine and width passed 59 control interactions and a separate sweep of 725 states. Covered sampling, all specimens and oxygen states, structures, study denominators, expression, 80 combinations of extent and context, both follow-up series, the full set of trial reports and all worked comparisons in either order. A separate review covered 192 sampling states and 1,136 structural views. |
-| Input and accessibility | Checked visible keyboard focus and return from dialogs, accessible control names, response feedback, keyboard rotation and emulated touch. Reopened a rotated structure with its position, angle and zoom intact. Gaps in the time series do not draw a measurement. |
-| Downloads | Compared all 38 actual Chrome downloads with disk and all embedded file hashes in both engines. Chrome throttled a rapid automated series after ten downloads. Spacing clicks allowed the entire set to complete. The two archives support single-file downloads of related material. |
-| Print | Rendered and visually reviewed every page. Checked text bounds, 67 bookmarks, 888 internal links, all 328 source URLs and the license link. The internal links include 600 numbered citations pointing to 243 distinct source entries. Matched all 177 sections including continuations, each case observation and interpretation, and source locators to the reader. |
+| Build and compare | Generated the reader, reference index, guide, archives and CSVs in a clean folder containing only inputs. All 39 files matched byte for byte with differing Python hash seeds. A missing guide and an altered trial table produced a nonzero check result identifying both paths. The check left the tree unchanged. A fresh build restored the original bytes. |
+| Earlier browser review | The previous edition was tested with only `index.html` in an isolated folder. Chrome and macOS WebKit each passed at 320, 390, 768 and 1280 CSS pixels. At each width in each engine, checked 308 record and chapter visits, 72 navigation and case visits including every stage, all source pages, and each embedded download against the saved file. No horizontal page overflow, orphaned source or script errors were observed. |
+| Earlier lab checks | Each engine and width passed 59 control interactions and a separate sweep of 725 states. Covered sampling, all specimens and oxygen states, structures, study denominators, expression, 80 combinations of extent and context, both follow-up series, the full set of trial reports and all worked comparisons in either order. A separate review covered 192 sampling states and 1,136 structural views. |
+| Input and accessibility | Checked visible keyboard focus and return from dialogs, accessible control names, specimen interpretations, keyboard rotation and emulated touch. Reopened a rotated structure with its position, angle and zoom intact. Gaps in the time series do not draw a measurement. |
+| Downloads | Compared all 37 embedded files with the files on disk. The browser test also saves three files per width and compares their bytes. |
+| Print | Checked text bounds and link destinations on all 67 pages. The guide has 872 internal links, 328 source URLs and a license link. It includes all 177 sections, case observations and interpretations, and source locators. |
 | Repository | Checked the catalog before and after adding the RCC entry. Local site tests covered all eleven reviews, existing offline cases, filtering and narrow-width interactions. |
 
 The authoring and review roles checked each other’s work. Corrections included separating assigned and treated populations, preserving a failed assay in the simulation, keeping arm labels with their counts when reversing a comparison, bounding an incomplete mixture URL, and moving keyboard focus to the selected visit. The revised versions passed the corresponding checks.
@@ -89,7 +89,7 @@ python3 -B tests/catalog.py
 node tests/site.cjs
 ```
 
-The Python suite passed all 14 tests with R available. The [reader test](tests/smoke.cjs) ran against a copy containing only the HTML file at 320 and 1280 pixels. It exercises all nine labs and verifies the downloads, including three actual saves per width. The four-width runs, all 25 documentation links into the reader, the full download series, independent source checks and page-by-page print review were additional review activities.
+The Python suite passed all 14 tests with R available. The [reader test](tests/smoke.cjs) ran against a copy containing only the HTML file at 320 and 1280 pixels. It exercises all nine labs and verifies the downloads, including three actual saves per width. The earlier edition also received four-width runs, a separate documentation link review, a full download series, independent source checks and a page-by-page print review.
 
 The reader, tables, extracted archives and PDF text, links and metadata were checked for local paths, private planning material and participant or specimen identifiers. The distribution includes aggregate results, gene summaries, experimental coordinates and explicitly fictional teaching records. Opening source articles still requires a network connection and may require publisher access.
 
@@ -105,9 +105,9 @@ From the repository root, `python3 -B tests/example_coverage.py RCC-Atlas` check
 
 | File | Digest |
 | --- | --- |
-| [index.html](index.html) | `2c2fbcee771fc545e13bfa78d651288436ad8d10a236c6938a2c01f54a1e2058` |
+| [index.html](index.html) | `db47323df4966d9ce0b8201f6f4656b2c802e5eeca6e34260ea0ce3107061f34` |
 | [REFERENCES.md](REFERENCES.md) | `9adc20dcf646f0883cc7d62827ac1835404595d7ddd002a7fad15b98606b0165` |
-| [RCC-reference-guide.pdf](output/pdf/RCC-reference-guide.pdf) | `277a51cd2d12da9f0daceef9149ae9e0a8dd4c3b818560897dce3814564da11f` |
-| [RCC-evidence.zip](output/data/RCC-evidence.zip) | `8993c56a9fef11ea4ba8609437cc0b20b5d6a0dfcb15e3a90b06f0b2fe8d7001` |
-| [RCC-examples.zip](output/data/RCC-examples.zip) | `7d5c3a991d7abf6ae1fbba63c3d1e410c677f518c12754c0861a8165263d5f63` |
+| [RCC-reference-guide.pdf](output/pdf/RCC-reference-guide.pdf) | `ddea3655a233590789dfd977ee5ca399bdb53f2ba81a79227dcfb5cf7522502d` |
+| [RCC-evidence.zip](output/data/RCC-evidence.zip) | `05ad297e746882660bc32eb0066cb53d088ea323acfcb266cfcced3ab1c887e6` |
+| [RCC-examples.zip](output/data/RCC-examples.zip) | `a09421a2be7eab0a1803ccc0cac5ae7afb362dcee23e97806a2f2e0ffcba7230` |
 | Tab-separated output from either script | `699799b30de21e6a29edb62e0027e99e79a7270fc735fcd236d1cf38bf9dc863` |

@@ -11,7 +11,7 @@ const byID = (rows,id) => rows.find(r=>String(r.id)===String(id));
 const source = id => byID(D.sources,id);
 const study = id => D.studies.find(r=>r.study_id===id);
 const design = {strategy:'Strategy trial',selected:'Biomarker-selected trial',cohort:'Observational cohort'};
-const routes = [['home','Overview'],['lessons','Lessons'],['labs','Labs'],['studies','Studies'],['cases','Cases'],['library','Library']];
+const routes = [['home','Overview'],['lessons','Topics'],['labs','Analyses'],['studies','Studies'],['cases','Cases'],['library','Library']];
 const arrow = '<span aria-hidden="true" class="arrow">→</span>';
 const back = '<span aria-hidden="true">←</span>';
 const refIDs = ids => Array.isArray(ids) ? ids : (ids || '').split('|').filter(Boolean);

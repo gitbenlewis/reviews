@@ -1,6 +1,6 @@
 # Renal cell carcinoma · five data exercises
 
-How can a percentage rise when the number of positive tumors falls? Start with the assay requirement, then change the unit of analysis, the handling of missing tests and the clinical endpoint. Each script runs all five exercises offline. The biopsy example is fictional. The study summaries describe groups and cannot guide individual care.
+The proportion of positive tumors can rise even when the number of positives falls if the denominator shrinks faster. The five offline examples cover assay requirements, units of analysis, missing tests and clinical endpoints. The biopsy example is fictional. The study summaries describe groups and cannot guide individual care.
 
 ## Run either script
 
@@ -17,7 +17,7 @@ The `exercise` column links to [exercises.csv](../output/data/exercises.csv). Re
 
 ## Change the assay requirement
 
-Filter [mutations.csv](../output/data/mutations.csv) to `groupId = g-hist-clear` and `gene = VHL`. Of 488 reviewed clear cell tumors in the TCGA study, which ones contribute to each fraction? The mutation annotation file (MAF) supplies the first selection. The joint selection also requires copy number and messenger RNA data.
+Filter [mutations.csv](../output/data/mutations.csv) to `groupId = g-hist-clear` and `gene = VHL`. Each denominator represents a subset of the 488 reviewed clear cell tumors in the TCGA study. The mutation annotation file (MAF) supplies the first selection. The joint selection also requires copy number and messenger RNA data.
 
 | Selection | Listed / included | Listed (%) | Included but unlisted | Excluded |
 | --- | ---: | ---: | ---: | ---: |

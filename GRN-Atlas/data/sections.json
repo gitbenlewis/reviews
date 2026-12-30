@@ -2,64 +2,64 @@
   {
     "id": "M",
     "title": "Molecular biology",
-    "question": "What connects a factor to its target?",
-    "detail": "Start with an enhancer, move to the promoter and ask what the measurements actually capture.",
+    "detail": "The globin circuit links protein occupancy to enhancer activity and transcription.",
     "example": "globin",
     "icon": "helix",
-    "color": "#925029"
+    "color": "#925029",
+    "heading": "Molecules and regulatory evidence"
   },
   {
     "id": "S",
     "title": "Systems biology",
-    "question": "How does a circuit behave?",
-    "detail": "Trace feedback, change a logic gate and follow the timing of a p53 response.",
+    "detail": "Feed-forward gates, negative feedback and RNA turnover shape the timing of a p53 response.",
     "example": "p53",
     "icon": "wave",
-    "color": "#29645c"
+    "color": "#29645c",
+    "heading": "Circuit structure and dynamics"
   },
   {
     "id": "B",
     "title": "Bulk RNA analysis",
-    "question": "Which genes move together?",
-    "detail": "Compare weighted connectivity with the predictive importance of a transcription factor.",
+    "detail": "Weighted connectivity and target prediction identify different properties of a bulk RNA network.",
     "example": "bulk",
     "icon": "matrix",
-    "color": "#625195"
+    "color": "#625195",
+    "heading": "Modules and predictive models"
   },
   {
     "id": "C",
     "title": "Single-cell RNA analysis",
-    "question": "What is the biological replicate?",
-    "detail": "Follow an interferon signal from individual cells to paired donor summaries.",
+    "detail": "Interferon responses vary across cells, cell types and individual donors.",
     "example": "paired",
     "icon": "cells",
-    "color": "#97502c"
+    "color": "#97502c",
+    "heading": "Replication and aggregation"
   },
   {
     "id": "O",
     "title": "CellOracle",
-    "question": "What does a virtual perturbation predict?",
-    "detail": "Map the mouse blood example from expression to a candidate network, a fitted link and a predicted shift.",
+    "detail": "A mouse blood dataset illustrates how a candidate network produces a fitted link and a predicted shift.",
     "example": "celloracle",
     "icon": "net",
-    "color": "#006b63"
+    "color": "#006b63",
+    "heading": "Simulation and projection"
   },
   {
     "id": "X",
     "title": "Chromatin and perturbations",
-    "question": "What can another assay resolve?",
-    "detail": "Connect factors, regulatory regions and genes. Decide which proposed links still need a functional test.",
+    "detail": "Chromatin assays and perturbation measurements constrain different parts of a proposed regulatory mechanism.",
     "example": "globin",
     "icon": "bridge",
-    "color": "#485b8a"
+    "color": "#485b8a",
+    "heading": "Evidence across assays"
   },
   {
     "id": "V",
     "title": "Network evaluation",
-    "question": "Would the same links survive a new test?",
-    "detail": "Compare two rankings with binding and perturbation evidence and examine how coverage changes the conclusion.",
+    "detail": "Binding and perturbation references label different sets of pairs, with consequences for ranking and validation.",
     "example": "benchmark",
     "icon": "rank",
-    "color": "#63528f"
+    "color": "#63528f",
+    "heading": "Reference coverage and replication"
   }
 ]

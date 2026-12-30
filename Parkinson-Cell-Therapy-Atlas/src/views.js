@@ -5,9 +5,9 @@ const lessons = indexById(D.lessons), programs = indexById(D.programs), studies 
 const sources = indexById(D.sources), measures = indexById(D.outcomes), labs = indexById(D.exercises);
 const sections = [...new Set(D.lessons.map(row => row.section))];
 const paths = {
-  family: {name: 'Everyday questions', desc: 'Follow the Kyoto evidence, learn what a graft can do and prepare questions for a study team.',
+  family: {name: 'Daily life and study participation', desc: 'Graft studies measure movement, time at home and risks from surgery and follow-up care.',
     ids: 'P01 P02 P03 P06 P16 P18 P22 P24 P25 P27'.split(' ')},
-  research: {name: 'Trace the evidence', desc: 'Follow cell identity, donor independence, trial design and clinical readouts back to the public reports.',
+  research: {name: 'Cell biology and clinical evidence', desc: 'Cell identity, donor relationships and trial design shape how researchers interpret a change in symptoms.',
     ids: 'P05 P06 P07 P08 P09 P10 P11 P12 P13 P14 P15 P16 P17 P18 P19 P20 P21 P22 P23 P26 P28'.split(' ')}
 };
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
@@ -25,10 +25,10 @@ const flow = (items, name='Key distinctions') => `<ol class="flow" aria-label="$
 const note = (title,copy) => `<aside class="note"><b>${title}</b><p>${copy}</p></aside>`;
 const tabs = (items, selected, label) => `<nav class="tabs" aria-label="${label}">${items.map(([url,name])=>`<a href="#${url}" ${url===selected?'aria-current="page"':''}>${name}</a>`).join('')}</nav>`;
 const eyebrow = text => `<div class="eyebrow">${text}</div>`;
-const lessonLink = (l,p='') => `<a href="#lesson/${l.id}${p?'/'+p:''}" class="lesson-link"><span>${l.id}</span> <b>${l.title}</b>${arrow}</a>`;
+const lessonLink = (l,p='') => `<a href="#lesson/${l.id}${p?'/'+p:''}" class="lesson-link"><b>${l.title}</b>${arrow}</a>`;
 
 function tracks() {
-  return Object.entries(paths).map(([id,p],i)=>`<a class="path" href="#lessons/${id}"><div class="eyebrow">${i?'For clinicians &amp; researchers':'For people with PD &amp; families'}</div><h3>${p.name}</h3><p>${p.desc}</p><span class="text-link">Browse ${p.ids.length} lessons ${arrow}</span></a>`).join('');
+  return Object.entries(paths).map(([id,p],i)=>`<a class="path" href="#lessons/${id}"><div class="eyebrow">${i?'For clinicians &amp; researchers':'For people with PD &amp; families'}</div><h3>${p.name}</h3><p>${p.desc}</p><span class="text-link">Browse ${p.ids.length} topics ${arrow}</span></a>`).join('');
 }
 
 function programRows() {
@@ -41,38 +41,38 @@ function home() {
   return `<section class="hero"><div class="wrap hero-inner">
     <div class="intro"><div class="eyebrow"><span class="dash"></span> Movement disorders <i></i> Review</div>
       <h1>Stem cell therapies <br>for <em>Parkinson’s</em> disease</h1>
-      <p>Can replacing dopamine-producing cells improve daily life? Follow the evidence from a brain scan to a movement exam and a day at home.</p>
+      <p>A graft can show signs of dopamine activity on a brain scan. Movement exams and home diaries help establish whether people feel a difference in daily life.</p>
       <div class="actions">${link('case/kyoto/group','Explore the Kyoto study','btn warm')}${link('programs','Compare programs','light-link')}</div>
     </div>
     <figure>${art('anatomy')}<figcaption>Fig. 01 <span>·</span> The dopamine pathway &nbsp; ${cite(['ninds','kyoto'])}</figcaption></figure>
   </div></section>
   <div class="wrap">
     <div class="data-strip"><span>Public evidence <span>·</span> 28 December 2026</span><div>
-    ${[['lessons',D.lessons,'lessons'],['programs',D.programs,'programs'],['labs',D.exercises,'exercises'],['sources',D.sources,'sources']].map(([url,group,name])=>`<a href="#${url}"><b>${group.length}</b> ${name}</a>`).join('')}</div></div>
-    <section class="block">${eyebrow('Two ways to read')}<h2>Choose a starting point</h2><div class="pair routes">${tracks()}</div></section>
+    ${[['lessons',D.lessons,'topics'],['programs',D.programs,'programs'],['labs',D.exercises,'analyses'],['sources',D.sources,'sources']].map(([url,group,name])=>`<a href="#${url}"><b>${group.length}</b> ${name}</a>`).join('')}</div></div>
+    <section class="block"><h2>Cell replacement in Parkinson’s disease</h2><div class="pair routes">${tracks()}</div></section>
     <section class="block top-rule"><div class="split-head"><div>${eyebrow('Cell sources and studies')}<h2>Four programs</h2></div>${link('programs','Compare side by side')}</div>
       <p>An iPSC is a reprogrammed cell. An hESC comes from an embryonic stem cell line. The donor relationship is a separate question. ${cite(['nih','review'])}</p>${programRows()}</section>
-    <section class="block top-rule">${eyebrow('Worked examples')}<h2>Read the evidence closely</h2>
-      <div class="pair"><a href="#case/kyoto/group" class="case-link">${dots(6,4)}<h3>Four improved. Out of how many?</h3><p>Follow the original Kyoto group and the conditions of Japan’s decision.</p><span class="text-link">Open the Kyoto case ${arrow}</span></a>
+    <section class="block top-rule"><h2>Worked examples</h2>
+      <div class="pair"><a href="#case/kyoto/group" class="case-link">${dots(6,4)}<h3>Movement after grafting in Kyoto</h3><p>Four of six participants improved on the OFF motor examination at 24 months.</p><span class="text-link">Open the Kyoto case ${arrow}</span></a>
       <a href="#case/diary/hi" class="case-link"><div class="case-icon" aria-hidden="true">${['br_thi0','br_thi6','br_thi12','br_thi'].map(k=>`<i style="height:${measures[k].value*3}px"></i>`).join('')}</div>
-      <h3>What changed at home?</h3><p>Read a published diary and examine the questions behind two randomized trials.</p><span class="text-link">Open the diary case ${arrow}</span></a></div></section>
+      <h3>Useful ON time at home</h3><p>Home diaries in exPDite record time without troublesome involuntary movements.</p><span class="text-link">Open the diary case ${arrow}</span></a></div></section>
     ${note('About this edition','This selected review uses public reports and registries. It does not recommend a treatment or determine eligibility. '+link('about','How the evidence was chosen'))}
   </div>`;
 }
 
 function contents(path) {
   const all = !Object.hasOwn(paths,path);
-  const p = all ? {name:'All lessons',desc:'Read in order or choose a question. Each lesson connects the explanation to the underlying sources.',ids:D.lessons.map(l=>l.id)} : paths[path];
+  const p = all ? {name:'All topics',desc:'The review covers dopamine pathways, graft development, clinical studies and access to treatment.',ids:D.lessons.map(l=>l.id)} : paths[path];
   const groups = all ? sections.map(s=>[s,D.lessons.filter(l=>l.section===s)]) : [[p.name,p.ids.map(k=>lessons[k])]];
-  return bar('Reading paths',p.name,p.desc)+`<div class="wrap">
-    ${tabs([['lessons','All lessons'],['lessons/family',paths.family.name],['lessons/research',paths.research.name]],all?'lessons':'lessons/'+path,'Reading path')}
+  return bar('Evidence review',p.name,p.desc)+`<div class="wrap">
+    ${tabs([['lessons','All topics'],['lessons/family',paths.family.name],['lessons/research',paths.research.name]],all?'lessons':'lessons/'+path,'Topics')}
     <div class="contents-grid">${groups.map(([s,list])=>`<section><h2>${s}</h2>${list.map(l=>lessonLink(l,all?'':path)).join('')}</section>`).join('')}</div>
     ${link('glossary','Browse plain-language definitions')}</div>`;
 }
 
 const circuit = {
   origin: ['Substantia nigra','Dopamine-producing neurons here are lost in Parkinson’s disease. Their cell bodies normally sit in the midbrain.'],
-  projection: ['Dopamine pathway','The highlighted fibers carry signals toward the striatum. The illustration shows the normal direction of input.'],
+  projection: ['Dopamine pathway','These fibers normally carry signals toward the striatum.'],
   target: ['Putamen','The studies discussed here place progenitors in this receiving region. The goal is a local supply of dopamine.']
 };
 
@@ -112,16 +112,14 @@ function lesson(l, path) {
   const topics = D.glossary.filter(g=>g.lesson===l.id);
   const fig = l.id==='P02' ? anatomyPanel() : l.id==='P05' ? art('progenitors') : '';
   const jump = {P01:['case/kyoto/group','Open the Kyoto case'],P06:['programs','Compare cell sources'],P17:['case/kyoto/measures','Inspect the measures'],P18:['case/diary/hi','Explore the diary'],P19:['case/kyoto/measures','Check the units'],P20:['case/diary/design','Read the trial designs'],P21:['case/diary/design','Compare trial designs'],P24:['case/kyoto/decision','Read the decision'],P28:['programs','Choose a program']}[l.id];
-  const links = [program && link('program/'+program.id,'Study profile'),jump && link(...jump),l.lab && link('lab/'+l.lab,'Try the exercise')].filter(Boolean);
-  return bar(l.id+' · '+l.section,l.title,l.lead,parent,p?p.name:'All lessons')+`<div class="wrap reader-grid">
+  const links = [program && link('program/'+program.id,'Study profile'),jump && link(...jump),l.lab && link('lab/'+l.lab,labs[l.lab].title)].filter(Boolean);
+  return bar(l.section,l.title,l.lead,parent,p?p.name:'All topics')+`<div class="wrap reader-grid">
   <article class="prose"><p>${l.body} ${cite(l.refs.slice(0,3))}</p>${fig}${flow(l.visual)}
-    <h2>Read the evidence</h2><p>${l.evidence} ${cite(l.refs)}</p>${lessonData(l,path==='research')}${note('Limit of the evidence',l.limit)}
-    <h3>Question to take away</h3><p>${l.ask}</p><div class="actions">${links.join('')}</div>
-    <div class="stepper">${index?back(url(ids[index-1]),'Previous lesson'):back(parent,'Contents')}${index+1<ids.length?link(url(ids[index+1]),'Next lesson','btn'):link(parent,'Finish path','btn')}</div>
-  </article><aside class="rail"><b>${p?p.name:'All lessons'} · ${index+1} of ${ids.length}</b>
-    <progress value="${index+1}" max="${ids.length}" aria-label="Reading position"></progress>
-    <label for="jump">Go to a lesson</label><select id="jump" data-route>${ids.map(id=>`<option value="${url(id)}" ${id===l.id?'selected':''}>${id} · ${lessons[id].title}</option>`).join('')}</select>
+    <p>${l.evidence} ${cite(l.refs)}</p>${lessonData(l,path==='research')}${note('Limit of the evidence',l.limit)}
+    <div class="actions">${links.join('')}</div>
+    <div class="stepper">${index?back(url(ids[index-1]),lessons[ids[index-1]].title):back(parent,'Contents')}${index+1<ids.length?link(url(ids[index+1]),lessons[ids[index+1]].title,'btn'):link(parent,'Contents','btn')}</div>
+  </article><aside class="rail"><label for="jump">${p?p.name:'All topics'}</label><select id="jump" data-route>${ids.map(id=>`<option value="${url(id)}" ${id===l.id?'selected':''}>${lessons[id].title}</option>`).join('')}</select>
     ${topics.map(g=>`<details><summary>${g.term}</summary><p>${g.definition} ${cite(g.refs)}</p></details>`).join('')}
-    ${link('glossary','Full glossary')}<h3>Sources for this lesson</h3>${l.refs.map(k=>`<p>${cite([k])} ${sources[k].title}</p>`).join('')}
+    ${link('glossary','Full glossary')}<h3>Sources</h3>${l.refs.map(k=>`<p>${cite([k])} ${sources[k].title}</p>`).join('')}
   </aside></div>`;
 }

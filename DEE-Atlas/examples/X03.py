@@ -1,13 +1,13 @@
-"""X03 · Audit a seizure diary comparison"""
+"""X03 · Seizure diaries and overnight recordings"""
 from common import check, values
 
 v = values()
 
-# How many patients were in the three diagnostic groups?
+# Patients across the diagnostic groups
 check("M06", v["lgsRep"] + v["drRep"] + v["elseRep"])
 
-# What share of these patients had LGS?
+# Proportion with LGS
 check("M07", 100 * v["lgsRep"] / (v["lgsRep"] + v["drRep"] + v["elseRep"]))
 
-# How much larger was the electronic diary group than the overnight group in the spasms study?
+# Excess enrollment in the electronic diary group relative to the overnight group
 check("M08", v["diary"] - v["overnight"])

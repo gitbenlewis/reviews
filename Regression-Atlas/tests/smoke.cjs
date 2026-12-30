@@ -69,13 +69,10 @@ async function checks(page) {
   await $('#search').waitFor({state:'hidden'});
   assert.ok(await $('#find').evaluate(el=>el===document.activeElement));
   await go(page, 'lesson/17');
-  const answer = await page.evaluate(() => JSON.parse(document.querySelector('#records').textContent).lessons[16].quiz[0].answer);
-  await click('q0', answer === 0 ? 1 : 0);
-  assert.match(await $('.quiz .note').innerText(), /Look again/);
-  await click('q0', answer);
-  assert.match(await $('.quiz .note').innerText(), /Correct/);
-  await $('[data-reset]').click();
-  assert.equal(await $('.quiz .note').count(), 0);
+  assert.equal(await $('[data-set^="q"],.quiz').count(),0);
+  assert.ok((await $('.callout').innerText()).includes('18.18%'));
+  await $('.prose details summary').click();
+  assert.ok(await $('.prose details p').isVisible());
   await $('.crosslink a').click();
   await $('#c-age').waitFor();
   await $('#c-age').press('Home');
@@ -179,18 +176,18 @@ async function checks(page) {
   await click('inner',3);
   assert.match(await results(), /Inner validation/i);
   await go(page, 'lab/20');
-  for (const id of ['today','shuffle','search','metric']) await $('#c-'+id).check();
-  await select('design','future');
-  await select('baseline','lag');
-  await click('audited',1);
-  assert.match(await results(), /8 \/ 8/);
-  await select('decision','study');
-  await select('reason','limits');
+  assert.match(await results(), /same-day counts/);
+  assert.match(await results(), /Final-period performance/);
   const report = (await download(page,'[data-report]','forecast-review.md')).toString();
-  for (const phrase of ['8 of 8 design checks','Study locally before transfer','Ridge MAE','CC BY 4.0']) assert.ok(report.includes(phrase), phrase);
+  for (const phrase of ['Model selection','staffing decision','Ridge MAE','CC BY 4.0']) assert.ok(report.includes(phrase), phrase);
+  assert.doesNotMatch(report,/design checks|Revisit|Correct/);
+  await select('group','holiday');
+  assert.match(await results(), /Other days/);
+  await $('#c-guess').press('ArrowRight');
   await page.reload();
+  assert.match(await results(), /Fresh assessment needed/);
   await $('[data-reset]').click();
-  assert.match(await $('.controls').innerText(), /already visible/);
+  assert.match(await results(), /The archived model choice/);
   await go(page, 'lab/2');
   await select('family','ols');
   assert.match(await results(), /Exploratory change/);
@@ -277,7 +274,7 @@ async function run() {
             range.selectNodeContents(cell);
             if(range.getClientRects().length>1) problems.push(name+' split heading '+cell.textContent);
           }
-          if(name.startsWith('lesson/') && main.querySelectorAll('fieldset.quiz').length!==2) problems.push(name+' quiz');
+          if(name.startsWith('lesson/') && (!main.querySelector('.callout') || !main.querySelector('.formula') || main.querySelector('.quiz'))) problems.push(name+' interpretation');
           if(name.startsWith('lab/') && !main.querySelector('.results')?.innerText.trim()) problems.push(name+' lab');
         }
         return problems;

@@ -276,11 +276,10 @@
   "lessons": [
     {
       "id": 1,
-      "title": "The perfect bike forecast",
-      "question": "A model gets every daily total right. Would you use it to schedule tomorrow’s staff?",
-      "lead": "Before trusting a score, ask what decision the model serves and when someone must make it.",
+      "title": "Leakage in a perfect bike forecast",
+      "lead": "A forecast can appear perfect when its predictors already contain the outcome. A useful comparison depends on when the decision is made.",
       "explain": [
-        "Imagine opening the Capital Bikeshare ledger on 1 January 2011. You need a number before the first ride. A colleague offers three fields for the model. Which would you accept now? The day of the week, the day’s casual rentals or the day’s registered rentals?",
+        "On 1 January 2011 the Capital Bikeshare dispatcher needed a forecast before the first ride. The weekday was known then. Casual and registered rental counts accumulated throughout the day.",
         "At closing time, you can describe the mix of rentals. At opening time, you can predict the coming total using earlier information. To ask how many extra rentals a discount would generate, you need a comparison between two possible fare policies."
       ],
       "formula": "Total rentals = casual rentals + registered rentals",
@@ -308,28 +307,6 @@
         "kind": "bar",
         "caption": "Observed on 1 January 2011. The first two bars add to the third. All three totals become available only after closing."
       },
-      "quiz": [
-        {
-          "q": "Which field can the dispatcher use at the start of this Saturday?",
-          "options": [
-            "Registered rentals that day",
-            "The weekday",
-            "That day’s final total"
-          ],
-          "answer": 1,
-          "why": "The calendar is available before the first rental. Both counts accumulate during the day."
-        },
-        {
-          "q": "Which question requires a causal comparison?",
-          "options": [
-            "How many rentals were casual?",
-            "How many rentals do we expect tomorrow?",
-            "How many additional rentals would a discount cause?"
-          ],
-          "answer": 2,
-          "why": "The discount question compares outcomes under two fare policies for the same target population."
-        }
-      ],
       "refs": [
         "A1",
         "A2",
@@ -339,9 +316,8 @@
     },
     {
       "id": 2,
-      "title": "What counts as one case?",
-      "question": "If the system records 985 rentals, how many examples of daily demand does that give you?",
-      "lead": "Write down the outcome, observation unit, target population and forecast horizon before building a table.",
+      "title": "The unit of prediction",
+      "lead": "Daily forecasts from a single bike system measure performance on dates. Transfer to another system requires observations from that setting.",
       "explain": [
         "One row in the daily file represents one date across a whole bike system. A person can rent several times. A busy station can run out of bikes even on a quiet day elsewhere. The system total alone cannot identify unique riders, station shortages or trips that customers abandoned.",
         "For this exercise, predict the day’s completed rentals at the start of each calendar day. The intended population is future operating days of the same system. Changing the question to next week’s total moves the deadline for every input and changes the outcome."
@@ -379,28 +355,6 @@
         "kind": "line",
         "caption": "Observed Capital Bikeshare rentals, 1–7 January 2011. Each point carries equal weight in the daily average."
       },
-      "quiz": [
-        {
-          "q": "How many daily outcomes enter the first week’s daily average?",
-          "options": [
-            "7",
-            "985",
-            "9,413"
-          ],
-          "answer": 0,
-          "why": "Each of the seven dates contributes one count. Rentals within a date belong to the same daily outcome."
-        },
-        {
-          "q": "Which additional evidence would directly test transfer to another city?",
-          "options": [
-            "More dates in the original system",
-            "A separate city held out from development",
-            "More riders on the first Saturday"
-          ],
-          "answer": 1,
-          "why": "A held-out system exposes differences between cities that observations from a single system cannot measure."
-        }
-      ],
       "refs": [
         "A1",
         "A4",
@@ -410,12 +364,12 @@
     },
     {
       "id": 3,
-      "title": "Put a clock on every input",
-      "question": "At the start of 8 January, which seven days can enter a rolling average?",
-      "lead": "Reconstruct each predictor as it would have appeared at the instant of prediction.",
+      "title": "Predictors available at forecast time",
+      "lead": "A forecast can use only the version of each predictor available when it was issued.",
       "explain": [
         "Assume the system finalizes yesterday’s total before today begins. At the start of Saturday 8 January 2011, the previous Saturday’s count and the totals for 1–7 January are available. A weather forecast issued before opening could qualify. The file contains the weather that actually occurred.",
-        "Target leakage can hide in a familiar calculation. A trailing average stored on the row for 8 January may include 8 January itself. Shift the series back one day before taking seven consecutive values. Check both the dates in the window and the reporting delay."
+        "Target leakage can hide in a familiar calculation. A trailing average stored on the row for 8 January may include 8 January itself. Shift the series back one day before taking seven consecutive values. Check both the dates in the window and the reporting delay.",
+        "For a forecast issued at the start of 8 January, the preceding seven days are 1–7 January. A weather forecast archived at issue time preserves both the available information and its errors."
       ],
       "formula": "Forecast on day t = Y(t − 7)",
       "math": "Y(t − k) is a lag of k days. The seasonal baseline copies the same weekday one week earlier. A different rule averages Y(t − 1) through Y(t − 7). Both are feasible here. The weekly lag needs a full week of history, so all methods start on the same eligible date.",
@@ -450,28 +404,6 @@
         "kind": "bar",
         "caption": "Derived from 1–10 January 2011. Each forecast uses a recorded total from seven days earlier. The absolute errors are 26, 21 and 28 rentals."
       },
-      "quiz": [
-        {
-          "q": "Which dates belong in the seven-day mean for the start of 8 January?",
-          "options": [
-            "2–8 January",
-            "1–8 January",
-            "1–7 January"
-          ],
-          "answer": 2,
-          "why": "The final day in the window is yesterday, 7 January. Counting back seven dates reaches 1 January."
-        },
-        {
-          "q": "Which weather input could support the stated forecast?",
-          "options": [
-            "A forecast archived before the day began",
-            "The final daily mean temperature",
-            "The day’s observed maximum wind speed"
-          ],
-          "answer": 0,
-          "why": "An archived forecast preserves the information available at the decision time, including its errors."
-        }
-      ],
       "refs": [
         "A1",
         "A4",
@@ -482,16 +414,15 @@
     },
     {
       "id": 4,
-      "title": "The cost of being short",
-      "question": "Would you plan for the same number of rentals if a shortage cost three times as much as spare capacity?",
-      "lead": "Choose the loss to reflect the decision. The best forecast can change when the cost changes.",
+      "title": "The cost of a shortage",
+      "lead": "The best forecast changes with the cost of a shortage relative to the cost of unused capacity.",
       "explain": [
         "A loss turns a miss into a number. Mean absolute error, or MAE, charges equally for being one rental high or low. The weekly baseline’s first three absolute errors are 26, 21 and 28. Their MAE is 25 rentals. This is a short arithmetic check, far too little evidence to choose a winner.",
         "Now consider an illustrative capacity decision. Demand is equally likely to be 80, 90 or 130. Each unused slot costs one unit. Each missing slot costs three. A slot that sits unused costs less than a customer turned away."
       ],
       "formula": "MAE = Σ |forecast − observed| ÷ n",
       "math": "Here n counts forecast dates. The conditional median minimizes expected absolute loss. Moving a forecast up helps cases above it and hurts those below. Squared error gives larger misses more weight and targets the conditional mean. With linear shortage and surplus costs of 3 and 1, the target quantile is 3 ÷ (3 + 1) = 0.75.",
-      "worked": "The three demands have median 90 and mean 100. Capacity 90 costs 10 + 0 + 120 = 130 across the scenarios. Capacity 130 costs 50 + 40 + 0 = 90. Dividing each sum by three gives expected costs of 43.33 and 30.",
+      "worked": "The three demands have median 90 and mean 100. Capacity 90 costs 10 + 0 + 120 = 130 across the scenarios. Capacity 130 costs 50 + 40 + 0 = 90. Dividing each sum by three gives expected costs of 43.33 and 30. With demand of 80, 90 or 130, each equally likely, squared loss favors 100. At that capacity the total cost across scenarios is 20 + 10 + 3 × 30 = 120 if shortages cost triple.",
       "caution": "The atlas chooses the bike model by MAE. A separate staffing rule needs real cost estimates. Check how much the decision changes across plausible prices.",
       "figure": {
         "title": "Three candidate capacities",
@@ -520,30 +451,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. Bars sum the cost over three equally likely scenarios. With equal costs 90 wins. Tripling the shortage cost favors 130."
+        "caption": "Bars sum the cost over three equally likely scenarios. With equal costs 90 wins. Tripling the shortage cost favors 130."
       },
-      "quiz": [
-        {
-          "q": "For these equally likely demands, what forecast minimizes expected squared error?",
-          "options": [
-            "90",
-            "100",
-            "130"
-          ],
-          "answer": 1,
-          "why": "The mean is (80 + 90 + 130) ÷ 3 = 100. Squared loss puts extra weight on the largest misses."
-        },
-        {
-          "q": "At capacity 100, what is the total cost across the three scenarios if a shortage costs triple?",
-          "options": [
-            "60",
-            "90",
-            "120"
-          ],
-          "answer": 2,
-          "why": "The unused capacity costs 20 and 10 in the first two scenarios. The shortage costs 3 × 30 in the third."
-        }
-      ],
       "refs": [
         "A1",
         "A4",
@@ -553,12 +462,12 @@
     },
     {
       "id": 5,
-      "title": "Reserve the last six months",
-      "question": "Which dates guide model choice, and which provide a fresh check?",
-      "lead": "Use earlier dates to fit and tune, lock the choice, then replay the final period in order.",
+      "title": "A reserved period for assessment",
+      "lead": "The final six months measure performance over time when model selection uses earlier dates and predictions follow the original reporting schedule.",
       "explain": [
         "After seven days of history, 540 eligible dates remain through 30 June 2012. Start with 270 days for training. Predict the next 90, expand the training set by those 90 and repeat until you have three validation windows. Each prediction faces a day later than the model’s training dates.",
-        "Compare the weekly baseline, ordinary least squares, ridge and gradient boosting on matching dates. Use validation to choose calendar and lag inputs, the ridge penalty or tree depth. Rank candidates by pooled MAE. Break ties with fewer predictors, then simpler models and stronger regularization."
+        "Compare the weekly baseline, ordinary least squares, ridge and gradient boosting on matching dates. Use validation to choose calendar and lag inputs, the ridge penalty or tree depth. Rank candidates by pooled MAE. Break ties with fewer predictors, then simpler models and stronger regularization.",
+        "The first validation window can enter a later fit once those observations are final. Adding a feature after inspecting August errors turns the revised July–December score into an exploratory result."
       ],
       "formula": "Validation MAE = (S₁ + S₂ + S₃) ÷ 270",
       "math": "Each S sums absolute errors in one 90-day window. Equal window lengths make the pooled result equal to the average of their three MAEs. Fit every learned transformation on that window’s training data, including the scale used for each predictor.",
@@ -596,28 +505,6 @@
         "kind": "bar",
         "caption": "Counts derived from the UCI dates and the atlas split rule. Labels mark the first scored day. The fourth block is the final assessment."
       },
-      "quiz": [
-        {
-          "q": "When does the first validation window become eligible for fitting?",
-          "options": [
-            "After scoring it, for the next window",
-            "Before its own forecasts",
-            "Only after the final assessment"
-          ],
-          "answer": 0,
-          "why": "Once those dates have passed, their finalized observations can inform a later training window."
-        },
-        {
-          "q": "A feature is added after seeing August errors. How should the revised July–December score be labeled?",
-          "options": [
-            "An untouched assessment",
-            "An exploratory result",
-            "An estimate from a new city"
-          ],
-          "answer": 1,
-          "why": "The August outcomes informed the new feature choice. Another untouched period is needed to assess that revision."
-        }
-      ],
       "refs": [
         "A1",
         "A4",
@@ -628,8 +515,7 @@
     },
     {
       "id": 6,
-      "title": "Which line earns its place?",
-      "question": "Three print jobs take 2, 2 and 5 minutes. How should a straight line share the mistakes?",
+      "title": "The least squares line",
       "lead": "Ordinary least squares chooses the intercept and slope that minimize the sum of squared vertical errors.",
       "explain": [
         "For an illustrative print shop, measure x in hundreds of pages and y in minutes. The three jobs give (1, 2), (2, 2) and (3, 5). Start with a constant prediction of 3 minutes, the mean. The errors are −1, −1 and 2, so their squared sum is 6.",
@@ -637,7 +523,7 @@
       ],
       "formula": "RSS = Σ (yᵢ − a − bxᵢ)²",
       "math": "RSS is the residual sum of squares. Set its derivative with respect to the intercept a to zero. The residuals sum to zero, giving a = ȳ − bx̄. Substituting into the slope equation gives b = Σ(xᵢ − x̄)(yᵢ − ȳ) ÷ Σ(xᵢ − x̄)². The denominator is positive when x varies.",
-      "worked": "Here x̄ = 2 and ȳ = 3. The numerator is 1 + 0 + 2 = 3 and the denominator is 2. Thus b = 1.5 and a = 0. Residuals 0.5, −1 and 0.5 give RSS = 1.5 minutes squared.",
+      "worked": "Here x̄ = 2 and ȳ = 3. The numerator is 1 + 0 + 2 = 3 and the denominator is 2. Thus b = 1.5 and a = 0. Residuals 0.5, −1 and 0.5 give RSS = 1.5 minutes squared. For the 300-page job the residual is 5 − 4.5 = 0.5 minute. If it takes one minute longer, the slope becomes (6 − 2)/2 = 2 minutes per hundred pages.",
       "caution": "We estimated the intercept and obtained zero. Forcing every future line through the origin would impose an extra constraint, even if the printer needs setup time.",
       "figure": {
         "title": "Minutes for three print jobs",
@@ -674,30 +560,8 @@
           }
         ],
         "kind": "line",
-        "caption": "Illustration. At 200 pages the observed time lies one minute below the line. That one job contributes 1 of the 1.5 squared minutes."
+        "caption": "At 200 pages the observed time lies one minute below the line. That one job contributes 1 of the 1.5 squared minutes."
       },
-      "quiz": [
-        {
-          "q": "What is the residual for the 300-page job?",
-          "options": [
-            "−0.5 minutes",
-            "4.5 minutes",
-            "+0.5 minutes"
-          ],
-          "answer": 2,
-          "why": "The observed time is 5 minutes and the line predicts 4.5. Subtract the fitted value from the observation."
-        },
-        {
-          "q": "If the 300-page job takes one extra minute and the others stay fixed, what slope results?",
-          "options": [
-            "2 minutes per hundred pages",
-            "1.5 minutes per hundred pages",
-            "1 minute per hundred pages"
-          ],
-          "answer": 0,
-          "why": "With equally spaced x values, the slope here is the difference between the endpoint times divided by 2. The new slope is (6 − 2) ÷ 2."
-        }
-      ],
       "refs": [
         "A7",
         "A8"
@@ -706,16 +570,15 @@
     },
     {
       "id": 7,
-      "title": "A clock in different units",
-      "question": "Can the print shop report slopes of both 1.5 and 0.9 for exactly the same line?",
-      "lead": "Carry the input and output units with a slope. Center the input so that zero represents a meaningful job size.",
+      "title": "Slope units and the intercept",
+      "lead": "A slope has units of response per unit of input. Centering the input moves the intercept to a meaningful job size.",
       "explain": [
         "The illustrated printer takes an estimated 1.5 extra minutes for each additional hundred pages. A colleague quotes 0.9 extra seconds per page. Convert the output from minutes to seconds and the input from hundreds to pages before deciding whether the two estimates disagree.",
         "The intercept is the fitted value at input zero. The shop observed jobs of 100–300 pages, so a zero-page job lies outside the data. Put zero at 200 pages instead. The new intercept answers a practical question about an ordinary job."
       ],
       "formula": "Fitted seconds = 180 + 0.9 × (pages − 200)",
       "math": "Let P denote pages. The original line in minutes is 1.5 × P ÷ 100. Multiplying by 60 gives 0.9P seconds. Write P as 200 + (P − 200) and expand. The constant becomes 180 seconds and the change per page stays 0.9 seconds.",
-      "worked": "At 250 pages, the original line gives 1.5 × 2.5 = 3.75 minutes. The centered line gives 180 + 0.9 × 50 = 225 seconds. Relative to a 200-page job that is an extra 45 seconds.",
+      "worked": "At 250 pages, the original line gives 1.5 × 2.5 = 3.75 minutes. The centered line gives 180 + 0.9 × 50 = 225 seconds. Relative to a 200-page job that is an extra 45 seconds. At a reference of 250 pages the intercept becomes 225 seconds. Forty extra pages still add 0.9 × 40 = 36 seconds.",
       "caution": "Centering moves the origin, while changing the unit rescales the coefficient. Neither operation adds evidence for 2,000-page jobs. Keep a record of the units and the observed range.",
       "figure": {
         "title": "Time relative to a 200-page job",
@@ -742,28 +605,6 @@
         "kind": "bar",
         "caption": "Illustrative fitted contrasts. A negative bar means less time than the 200-page reference. Every predicted duration is positive."
       },
-      "quiz": [
-        {
-          "q": "If the reference moves to 250 pages, what is the new intercept in seconds?",
-          "options": [
-            "0.9",
-            "225",
-            "180"
-          ],
-          "answer": 1,
-          "why": "The intercept is the fitted duration at the newly chosen reference. The 250-page job takes 225 fitted seconds."
-        },
-        {
-          "q": "What is the estimated change for 40 extra pages?",
-          "options": [
-            "36 seconds",
-            "60 seconds",
-            "90 seconds"
-          ],
-          "answer": 0,
-          "why": "Use the slope in seconds per page. Multiplying 0.9 by 40 gives 36 seconds regardless of the chosen reference."
-        }
-      ],
       "refs": [
         "A7",
         "A9"
@@ -772,12 +613,12 @@
     },
     {
       "id": 8,
-      "title": "Two counters, one signal",
-      "question": "Can two fitted models agree on every job while assigning opposite signs to one counter?",
+      "title": "Rank and redundant predictors",
       "lead": "Least squares can determine the fitted values uniquely even when individual coefficients have no unique solution.",
       "explain": [
         "Suppose two print counters record exactly the same page totals in hundreds. Put a column of ones, counter x and counter z into a design matrix X. Each row represents one job. The three columns span only two independent directions. This is rank deficiency.",
-        "Picture all possible fitted vectors as a plane in a space with one axis per job. Least squares projects the observed times onto that plane. Duplicating a column leaves the plane unchanged. Different combinations of coefficients can now reach the very same point."
+        "Picture all possible fitted vectors as a plane in a space with one axis per job. Least squares projects the observed times onto that plane. Duplicating a column leaves the plane unchanged. Different combinations of coefficients can now reach the very same point.",
+        "The design with columns 1, x and x has rank two when x varies. Transferring any amount between the two slopes leaves their sum unchanged."
       ],
       "formula": "Xᵀ(y − Xb) = 0",
       "math": "At the minimum, the residual vector is perpendicular to every column of X. Xᵀ means transpose. When z = x, the fitted slope uses only the sum of the two coefficients. Adding any amount to one and subtracting it from the other leaves Xb unchanged. With nearly equal counters, small data changes can move those coefficients sharply.",
@@ -812,28 +653,6 @@
         "kind": "line",
         "caption": "Illustration with x fixed at 2. Both lines agree at the observed pair of readings. Their divergence elsewhere exposes an unsupported contrast."
       },
-      "quiz": [
-        {
-          "q": "What is the rank of the three columns 1, x and x when x varies?",
-          "options": [
-            "1",
-            "3",
-            "2"
-          ],
-          "answer": 2,
-          "why": "A constant and a varying column supply two independent directions. The copied counter adds none."
-        },
-        {
-          "q": "For identical counters, which quantity is identified in this model?",
-          "options": [
-            "The first slope alone",
-            "The sum of both slopes",
-            "The difference of the slopes"
-          ],
-          "answer": 1,
-          "why": "Every prediction uses (b₁ + b₂)x. Moving an amount from one slope to the other changes the difference while preserving the sum."
-        }
-      ],
       "refs": [
         "A8",
         "A9",
@@ -843,8 +662,7 @@
     },
     {
       "id": 9,
-      "title": "Which printer is faster?",
-      "question": "Why can printer B look slower overall when it finishes each size of job a minute faster?",
+      "title": "Adjusted differences between printers",
       "lead": "Multiple regression compares fitted means at common covariate values. The raw averages also reflect the mix of jobs.",
       "explain": [
         "In an illustrative shop, A handles eight small and two large jobs. B handles two small and eight large jobs. The mean times on A are 4 and 10 minutes. On B they are 3 and 9 minutes. The large jobs weigh much more heavily in B’s overall average.",
@@ -852,7 +670,7 @@
       ],
       "formula": "Fitted minutes = 4 + 6L − B",
       "math": "L equals one for a large job and zero for a small one. B equals one on printer B. The four cell means satisfy this equation exactly. Subtract the prediction for A from the prediction for B at a fixed L. The size term cancels, leaving −1 minute at either size.",
-      "worked": "The raw means are (8 × 4 + 2 × 10) ÷ 10 = 5.2 for A and (2 × 3 + 8 × 9) ÷ 10 = 7.8 for B. Giving each size half the weight yields 7 and 6 minutes, reversing the comparison.",
+      "worked": "The raw means are (8 × 4 + 2 × 10) ÷ 10 = 5.2 for A and (2 × 3 + 8 × 9) ÷ 10 = 7.8 for B. Giving each size half the weight yields 7 and 6 minutes, reversing the comparison. For large jobs the adjusted difference B minus A is 9 − 10 = −1 minute. If only B handled large jobs, extrapolation from the small-job contrast would require a shared slope.",
       "caution": "A causal claim needs comparable assignments within size, both printers represented and well-defined alternatives. Check for other causes of assignment and duration. Exclude the invoice based on elapsed time from a pre-job prediction.",
       "figure": {
         "title": "Job mix reverses the comparison",
@@ -884,30 +702,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. Each machine handles ten jobs. Only the own-mix bars use different size weights for the two machines."
+        "caption": "Each machine handles ten jobs. Only the own-mix bars use different size weights for the two machines."
       },
-      "quiz": [
-        {
-          "q": "What is the adjusted contrast B minus A for a large job?",
-          "options": [
-            "−1 minute",
-            "+2.6 minutes",
-            "+6 minutes"
-          ],
-          "answer": 0,
-          "why": "Compare the two large-job means directly. The difference is 9 − 10 = −1 minute."
-        },
-        {
-          "q": "Suppose only B ever handled large jobs. What would be missing?",
-          "options": [
-            "A mean for B on large jobs",
-            "A raw average for B",
-            "A direct comparison of printers on large jobs"
-          ],
-          "answer": 2,
-          "why": "The large-job cell for A would be empty. A common-slope model could still predict it by borrowing the small-job contrast, an added assumption."
-        }
-      ],
       "refs": [
         "A2",
         "A3",
@@ -918,12 +714,12 @@
     },
     {
       "id": 10,
-      "title": "One job or a mean?",
-      "question": "How precisely can the shop estimate the average duration at 200 pages, and how long could the next job take?",
+      "title": "Mean and prediction intervals",
       "lead": "A prediction interval for one new job includes fresh variation around the mean as well as uncertainty in the fitted line.",
       "explain": [
         "Return to the three illustrated jobs. Their fitted line predicts 3 minutes at 200 pages. A confidence interval targets the unknown mean at this size. An individual prediction interval targets the duration of one independent future job at the same size.",
-        "For the usual exact 95% intervals, assume a correct linear mean with independent normal errors of equal variance. Under repeated sampling at this design, each interval procedure covers its own target 95% of the time. Three jobs leave just one residual degree of freedom."
+        "For the usual exact 95% intervals, assume a correct linear mean with independent normal errors of equal variance. Under repeated sampling at this design, each interval procedure covers its own target 95% of the time. Three jobs leave just one residual degree of freedom.",
+        "With only one residual degree of freedom, the two-sided 95% t multiplier is about 12.706. The large-sample value near 1.96 would give far narrower intervals."
       ],
       "formula": "Half-widths = t × s × √h  and  t × s × √(1 + h)",
       "math": "For input x, h = 1/n + (x − x̄)² ÷ Σ(xᵢ − x̄)². The estimated mean variance is s²h, with s² = RSS ÷ (n − 2). A fresh independent error adds s² to the estimated prediction variance. Use the 97.5th percentile t for n − 2 degrees of freedom.",
@@ -956,30 +752,8 @@
           }
         ],
         "kind": "line",
-        "caption": "Illustration. Each point gives the distance from the fitted line to one interval limit. Both intervals are narrowest at the mean job size."
+        "caption": "Each point gives the distance from the fitted line to one interval limit. Both intervals are narrowest at the mean job size."
       },
-      "quiz": [
-        {
-          "q": "Which interval addresses a customer waiting for one new job?",
-          "options": [
-            "Confidence interval for the slope",
-            "Prediction interval for one job",
-            "Confidence interval for the mean"
-          ],
-          "answer": 1,
-          "why": "One job has its own random variation, even if the average duration were known precisely."
-        },
-        {
-          "q": "Why are the intervals so wide for this tiny fit?",
-          "options": [
-            "Two estimated coefficients leave one residual degree of freedom",
-            "The fitted intercept happens to equal zero",
-            "The input is recorded in hundreds of pages"
-          ],
-          "answer": 0,
-          "why": "The error variance is estimated with just one degree of freedom. Its t multiplier is about 12.706 instead of the large-sample value near 1.96."
-        }
-      ],
       "refs": [
         "A7",
         "A9",
@@ -990,16 +764,15 @@
     },
     {
       "id": 11,
-      "title": "Read the shape of the errors",
-      "question": "Can a fitted line get every group average right and still understate uncertainty?",
-      "lead": "Look separately at where residuals center, how widely they spread and whether nearby observations move together.",
+      "title": "Patterns in residuals",
+      "lead": "The center, spread and dependence of residuals reveal different weaknesses in a fitted model.",
       "explain": [
         "In an illustrative timing test, two jobs at each size take 9 and 11, 18 and 22, then 26 and 34 minutes. The fitted times are 10, 20 and 30. Each pair straddles its mean. The widening fan suggests unequal conditional variance, also called heteroscedasticity.",
         "A bend in the center suggests missing curvature. A run of positive errors in time order suggests dependence or a shift. A normal quantile plot compares ordered residuals with expected normal quantiles. Inspect its tails for extremes, but use a time plot to assess dependence."
       ],
       "formula": "Weighted RSS = Σ wᵢ × residualᵢ²",
       "math": "For independent observations with a correct mean, use weights w proportional to inverse error variances if those variances are justified. Weighted least squares changes each observation’s contribution to the fit. An alternative keeps the ordinary fit and estimates its uncertainty with HC3, which uses squared residuals divided by (1 − leverage)².",
-      "worked": "Code the three sizes as 1, 2 and 3. The ordinary slope is 10 minutes per size step. Its conventional standard error is 1.62 minutes per step. HC3 gives 2.50. Both calculations describe the same fitted slope.",
+      "worked": "Code the three sizes as 1, 2 and 3. The ordinary slope is 10 minutes per size step. Its conventional standard error is 1.62 minutes per step. HC3 gives 2.50. Both calculations describe the same fitted slope. HC3 uses residuals and leverage to revise the covariance estimate for a fixed line. Inverse-variance weighting changes the fit itself. Doubling the error standard deviation reduces the relative weight to one quarter.",
       "caution": "Two repeats per size give weak evidence about variance. Show the sensitivity, collect more repeats and check the mean first. HC3 alone leaves serial correlation unaddressed.",
       "figure": {
         "title": "Two errors at each fitted time",
@@ -1028,30 +801,8 @@
           }
         ],
         "kind": "line",
-        "caption": "Illustration. Horizontal labels are fitted minutes. The center stays at zero while the distance between the two observations grows from 2 to 8 minutes."
+        "caption": "Horizontal labels are fitted minutes. The center stays at zero while the distance between the two observations grows from 2 to 8 minutes."
       },
-      "quiz": [
-        {
-          "q": "Which method revises standard errors without refitting the line?",
-          "options": [
-            "Use unequal weights in the fit",
-            "Replace the line with a curve",
-            "Compute HC3 for the ordinary fit"
-          ],
-          "answer": 2,
-          "why": "HC3 recalculates the coefficient covariance using the ordinary residuals and leverage values."
-        },
-        {
-          "q": "One group has twice another’s error standard deviation. What relative inverse-variance weight should it receive?",
-          "options": [
-            "One half",
-            "One quarter",
-            "Twice as much"
-          ],
-          "answer": 1,
-          "why": "Doubling the standard deviation multiplies variance by four. Inverse-variance weighting gives that group one fourth the weight."
-        }
-      ],
       "refs": [
         "A9",
         "A12",
@@ -1063,12 +814,12 @@
     },
     {
       "id": 12,
-      "title": "A small residual, a big pull",
-      "question": "Which job moves the line most when the job with the largest residual sits elsewhere?",
+      "title": "Leverage and influence",
       "lead": "Leverage describes an unusual input. Influence describes how much an observation changes the fitted model.",
       "explain": [
-        "Try five illustrative jobs. Their sizes are 1, 2, 3, 4 and 10 bundles. The times are 1, 2, 3, 4 and 15 minutes. The first four lie on a line with slope 1. Adding the last job tilts the fit to a slope of 1.6 and an intercept of −1.4.",
-        "The 10-bundle job sits far from the other inputs. It draws the line toward itself, leaving a small residual. Cook’s distance asks how far the fitted values across all five inputs move when you refit without one observation."
+        "Five illustrative jobs contain 1, 2, 3, 4 and 10 bundles. The times are 1, 2, 3, 4 and 15 minutes. The first four lie on a line with slope 1. Adding the last job tilts the fit to a slope of 1.6 and an intercept of −1.4.",
+        "The 10-bundle job sits far from the other inputs. It draws the line toward itself, leaving a small residual. Cook’s distance asks how far the fitted values across all five inputs move when you refit without one observation.",
+        "Changing only the recorded time leaves leverage unchanged. Removing a valid large job could erase the only evidence about that part of the range."
       ],
       "formula": "Dᵢ = eᵢ² × hᵢ ÷ [p × s² × (1 − hᵢ)²]",
       "math": "Here e is the residual, h is leverage, p counts fitted coefficients including the intercept and s² is the residual variance estimate. Leverage is the corresponding diagonal of the least-squares projection matrix. In a straight-line fit it grows with squared distance from the mean input.",
@@ -1098,30 +849,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. The isolated job has almost half the total leverage of 2. Leverage depends on the inputs alone."
+        "caption": "The isolated job has almost half the total leverage of 2. Leverage depends on the inputs alone."
       },
-      "quiz": [
-        {
-          "q": "What happens to leverage if only the last recorded time changes?",
-          "options": [
-            "It stays at 0.92",
-            "It becomes zero",
-            "It doubles"
-          ],
-          "answer": 0,
-          "why": "Leverage is computed from the input columns. The recorded time is the response."
-        },
-        {
-          "q": "The last job is unusual and its record is correct. What should you do first?",
-          "options": [
-            "Delete it because Cook’s distance exceeds one",
-            "Replace its time by the fitted value",
-            "Check whether that size belongs to the target population and report sensitivity"
-          ],
-          "answer": 2,
-          "why": "Influence calls for investigation. Removing a valid large job can erase the only evidence about a relevant part of the range."
-        }
-      ],
       "refs": [
         "A8",
         "A14",
@@ -1131,8 +860,7 @@
     },
     {
       "id": 13,
-      "title": "Switch the reference",
-      "question": "If the color coefficient changes sign after recoding, did the printer change speed?",
+      "title": "Reference levels and contrasts",
       "lead": "An indicator coefficient compares a category with a chosen reference. Reversing that comparison reverses its sign.",
       "explain": [
         "At a fixed job size, suppose three illustrative modes average 2 minutes for mono, 4 for color and 7 for photo. Use mono as the reference. A color indicator C equals 1 for color jobs and 0 otherwise. A photo indicator P works the same way. A mono job sets both to zero.",
@@ -1140,7 +868,7 @@
       ],
       "formula": "Fitted minutes = 2 + 2C + 5P = 4 − 2M + 3P",
       "math": "M denotes the mono indicator. Substitute C = 1 − M − P into the first expression. The intercept moves to 4, the mono coefficient becomes −2 and the photo coefficient becomes 3. The photo versus color contrast is 5 − 2 = 3 under either coding.",
-      "worked": "For a photo job, the first equation gives 2 + 5 = 7. The second gives 4 + 3 = 7. A fourth mode, foil, has no fitted mean here. Encoding it as all zeros would silently predict the reference time.",
+      "worked": "For a photo job, the first equation gives 2 + 5 = 7. The second gives 4 + 3 = 7. A fourth mode, foil, has no fitted mean here. Encoding it as all zeros would silently predict the reference time. With photo as reference, the color contrast becomes 4 − 7 = −3 minutes.",
       "caution": "Learn levels on training rows. Pool rare modes into a supported group when justified, or flag unseen modes for review. If encoding a level by its outcome average, exclude each training row’s own outcome through separate training folds.",
       "figure": {
         "title": "One fit, two references",
@@ -1169,30 +897,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. The paired bars match within each mode. The coefficient for photo changes because the comparison changes."
+        "caption": "The paired bars match within each mode. The coefficient for photo changes because the comparison changes."
       },
-      "quiz": [
-        {
-          "q": "With photo as the reference, what is the color coefficient?",
-          "options": [
-            "+3 minutes",
-            "−3 minutes",
-            "+4 minutes"
-          ],
-          "answer": 1,
-          "why": "Color averages 4 minutes and photo averages 7. The contrast is 4 − 7 = −3 minutes."
-        },
-        {
-          "q": "With mono as reference, what does the all-zero indicator pair predict for an unseen foil job?",
-          "options": [
-            "2 minutes",
-            "Zero minutes",
-            "The average of all three modes"
-          ],
-          "answer": 0,
-          "why": "The model interprets two zeros as mono. A deliberate fallback or review rule is needed to avoid that unintended assumption."
-        }
-      ],
       "refs": [
         "A5",
         "A8",
@@ -1203,16 +909,15 @@
     },
     {
       "id": 14,
-      "title": "The missing reading",
-      "question": "Why does adding one held-out value of 100 change a supposedly routine replacement for a blank?",
-      "lead": "Treat imputation and scaling as part of the fitted model. Learn their values again inside every training split.",
+      "title": "Imputation within training splits",
+      "lead": "Imputation and scaling depend on the observed data. Estimating them inside each training split protects the held-out comparison.",
       "explain": [
         "An illustrative sensor reports 10, 20, 30 and one missing reading during training. The observed median is 20. A technician proposes filling the blank with that median and adding a column that marks the replacement. The new column lets a model distinguish an imputed 20 from a recorded 20.",
         "Now imagine combining the training data with a held-out reading of 100 before finding the median. The two middle readings become 20 and 30, so the replacement rises to 25. The held-out input has changed a training row even though its outcome stayed hidden."
       ],
       "formula": "z = (x − training mean) ÷ training standard deviation",
       "math": "After valid imputation, the four training values are 10, 20, 30 and 20. Their mean is 20. Using divisor four for this scaling rule, the standard deviation is √[(100 + 0 + 100 + 0) ÷ 4] = √50. Save both numbers for later observations.",
-      "worked": "A fresh reading of 30 maps to (30 − 20) ÷ √50 ≈ 1.41. The held-out 100 maps to 11.31, a warning about extrapolation. A positive-only log transformation could compress a long tail, but any choice driven by data belongs inside development.",
+      "worked": "A fresh reading of 30 maps to (30 − 20) ÷ √50 ≈ 1.41. The held-out 100 maps to 11.31, a warning about extrapolation. A positive-only log transformation could compress a long tail, but any choice driven by data belongs inside development. A fitted median of 20 stays fixed for later missing values. A constant training column has zero standard deviation and needs an explicit policy, such as omission.",
       "caution": "A blank caused by sensor overload may signal an extreme value. A median and indicator cannot recover the lost measurement. Check missingness by device and time, and compare performance on rows with and without readings.",
       "figure": {
         "title": "A test value changes the fill",
@@ -1244,30 +949,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. Only the final training row is imputed. A test value of 100 changes the leaked replacement by five units."
+        "caption": "Only the final training row is imputed. A test value of 100 changes the leaked replacement by five units."
       },
-      "quiz": [
-        {
-          "q": "A new row is missing its reading. Which value should the trained pipeline insert?",
-          "options": [
-            "25",
-            "100",
-            "20"
-          ],
-          "answer": 2,
-          "why": "The training median is 20. Keep that value fixed when processing later rows."
-        },
-        {
-          "q": "What happens to a standard score if every training value is identical?",
-          "options": [
-            "It must equal one",
-            "The formula divides by zero",
-            "It becomes a probability"
-          ],
-          "answer": 1,
-          "why": "The standard deviation is zero. Use a defined constant-column policy, such as omitting the uninformative column during fitting."
-        }
-      ],
       "refs": [
         "A5",
         "A16",
@@ -1277,12 +960,12 @@
     },
     {
       "id": 15,
-      "title": "When the color premium grows",
-      "question": "Does switching to color add the same number of minutes to every print job?",
+      "title": "Interactions and changes in slope",
       "lead": "A product term lets a contrast change with another input. A bend in both groups calls for a separate shape term.",
       "explain": [
         "In an illustrative shop, x counts additional bundles beyond the minimum order. A mono job starts at 2 minutes and adds 3 per bundle. Color starts at 4 and adds 4 per bundle. A model with only a color indicator and bundle count would force parallel lines.",
-        "Multiply x by the color indicator C. This product is zero for mono and equals x for color. Retain both main terms so that the model can estimate separate starting times as well as separate slopes. The equation remains linear in its coefficients because the product involves only the inputs."
+        "Multiply x by the color indicator C. This product is zero for mono and equals x for color. Retain both main terms so that the model can estimate separate starting times as well as separate slopes. The equation remains linear in its coefficients because the product involves only the inputs.",
+        "A hinge at two bundles adds the same slope increment above two in both groups, with no jump at the join."
       ],
       "formula": "Fitted minutes = 2 + 3x + 2C + xC",
       "math": "Subtract the prediction at C = 0 from that at C = 1. The gap is 2 + x. A shared quadratic term x² would allow smooth curvature in both groups. A linear spline term max(0, x − 2) would allow the slope to change at a knot of two bundles while keeping the curve continuous.",
@@ -1318,30 +1001,8 @@
           }
         ],
         "kind": "line",
-        "caption": "Illustration. The gap grows from two to five minutes. The color coefficient of two applies at the minimum order."
+        "caption": "The gap grows from two to five minutes. The color coefficient of two applies at the minimum order."
       },
-      "quiz": [
-        {
-          "q": "In the displayed model, how much time does one extra bundle add in color mode?",
-          "options": [
-            "4 minutes",
-            "3 minutes",
-            "2 minutes"
-          ],
-          "answer": 0,
-          "why": "The slope is 3 + C. Set C to one for color."
-        },
-        {
-          "q": "Both modes slow abruptly after two bundles while remaining continuous. Which added term directly represents a shared change in slope there?",
-          "options": [
-            "A constant indicator for color",
-            "The original x term again",
-            "A multiple of max(0, x − 2)"
-          ],
-          "answer": 2,
-          "why": "The hinge is zero through two bundles. Above two, it adds the same slope increment to both lines without a jump."
-        }
-      ],
       "refs": [
         "A5",
         "A9",
@@ -1352,8 +1013,7 @@
     },
     {
       "id": 16,
-      "title": "Choose a family and a link",
-      "question": "How can a straight-line expression describe a probability or a count without predicting impossible means?",
+      "title": "Outcome families and link functions",
       "lead": "The family describes how outcomes vary around their mean. The link puts that mean on a scale for adding predictors.",
       "explain": [
         "At a repair shop, the recorded outcome might be a duration, a yes-or-no return visit or a count of calls. A generalized linear model, or GLM, starts with a distribution suited to the recording process. A Gaussian model allows real values, a Bernoulli model allows zero or one, and a Poisson model allows nonnegative integer counts.",
@@ -1364,7 +1024,7 @@
       "worked": "Suppose an illustrative mean starts at 2 calls. Adding one call per step yields 2, 3 and 4. A log link with intercept ln 2 and slope ln 2 gives 2, 4 and 8. Both rules can use a Poisson family over these inputs.",
       "caution": "A Poisson identity link can cross zero outside this range. Check the mean’s domain, then check dispersion and residuals. Changing a link alone cannot establish that the distribution fits.",
       "figure": {
-        "title": "Add one or double?",
+        "title": "Additive and multiplicative steps",
         "labels": [
           "Step 0",
           "Step 1",
@@ -1392,28 +1052,6 @@
         "kind": "line",
         "caption": "Illustrative Poisson means. Both rules begin at two calls. Their different slopes on the linked scales imply different changes in call counts."
       },
-      "quiz": [
-        {
-          "q": "Which choice determines the Poisson equality between conditional mean and variance?",
-          "options": [
-            "The predictor units",
-            "The distribution family",
-            "The log link"
-          ],
-          "answer": 1,
-          "why": "The Poisson family ties the variance to the mean. A log link maps the linear predictor to the mean through exponentiation."
-        },
-        {
-          "q": "With a log link, what mean corresponds to a linear predictor of zero?",
-          "options": [
-            "Zero",
-            "One half",
-            "One"
-          ],
-          "answer": 2,
-          "why": "The inverse of the natural logarithm is the exponential function. Its value at zero is one."
-        }
-      ],
       "refs": [
         "A18",
         "A19",
@@ -1423,8 +1061,7 @@
     },
     {
       "id": 17,
-      "title": "Double the odds",
-      "question": "When the odds of a return visit double, how much does its probability rise?",
+      "title": "An odds ratio on the probability scale",
       "lead": "The probability change for a fixed odds ratio depends on the starting probability.",
       "explain": [
         "Define the event as at least one return within seven days of a repair. A probability of 10% means one expected return case per ten comparable repairs. The odds compare returns with nonreturns, giving 1 to 9. Logistic regression fits a line to the natural logarithm of those odds.",
@@ -1432,7 +1069,7 @@
       ],
       "formula": "p₁ = 2p₀ ÷ (1 + p₀)",
       "math": "Start with baseline probability p₀. Multiply its odds p₀ ÷ (1 − p₀) by two, then divide the new odds by one plus those odds. Simplification gives the displayed probability p₁. For grouped binomial data, retain the event count and total number of trials. Equal percentages can have different precision.",
-      "worked": "At 10%, doubling odds gives 2 ÷ 11 ≈ 18.18%, an increase of 8.18 percentage points. At 50%, it gives 2 ÷ 3 ≈ 66.67%, an increase of 16.67 points. These are illustrative conditional comparisons.",
+      "worked": "At 10%, doubling odds gives 2 ÷ 11 ≈ 18.18%, an increase of 8.18 percentage points. At 50%, it gives 2 ÷ 3 ≈ 66.67%, an increase of 16.67 points. These are illustrative conditional comparisons. At 25% the odds are 1 to 3. Doubling them gives 2 to 3, a probability of 40%. The precision of that estimate still depends on the number of trials.",
       "caution": "With few events, one input may perfectly separate returns from nonreturns. The ordinary maximum likelihood slope can grow without bound. Check the data and event coding, then consider a justified penalized model and validate its probabilities.",
       "figure": {
         "title": "Five starting probabilities",
@@ -1467,30 +1104,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. Each pair uses an odds ratio of two. At 90% the increase is only 4.74 percentage points."
+        "caption": "Each pair uses an odds ratio of two. At 90% the increase is only 4.74 percentage points."
       },
-      "quiz": [
-        {
-          "q": "Starting at 25%, what probability follows a doubling of the odds?",
-          "options": [
-            "40%",
-            "50%",
-            "75%"
-          ],
-          "answer": 0,
-          "why": "Odds of 1 to 3 become 2 to 3. Two events per five total cases corresponds to 40%."
-        },
-        {
-          "q": "Why keep the denominator for an event rate of 10%?",
-          "options": [
-            "It determines the reference category",
-            "One event in ten supplies less information than 100 in 1,000 independent trials",
-            "It converts every odds ratio into a risk difference"
-          ],
-          "answer": 1,
-          "why": "Binomial variation depends on the number of trials. The percentages alone hide that information."
-        }
-      ],
       "refs": [
         "A18",
         "A19",
@@ -1501,9 +1116,8 @@
     },
     {
       "id": 18,
-      "title": "Three routes to a probability",
-      "question": "Why can a linear predictor of zero mean either a 50% chance or a 63% chance?",
-      "lead": "The inverse link sets the shape and location of a probability curve. Compare fitted probabilities at the same inputs.",
+      "title": "Logit, probit and complementary log-log",
+      "lead": "The inverse link determines the shape of a probability curve. Fitted probabilities at common inputs allow comparison across links.",
       "explain": [
         "A logit model converts a linear predictor η to a probability with a logistic curve. A probit model uses Φ, the cumulative distribution function of a standard normal variable. Both give 0.5 at zero and are symmetric around that point. Probit approaches the extremes faster at the same large absolute η.",
         "The complementary log-log link, often abbreviated cloglog, is asymmetric. One motivation is an event that occurs when at least one arrival is recorded during a fixed window. The binary outcome records whether any arrival occurred, even when the underlying process can produce several."
@@ -1557,28 +1171,6 @@
         "kind": "line",
         "caption": "Calculated probabilities for a common linear predictor η on the horizontal axis. The curves show mathematical shapes before any fit to data."
       },
-      "quiz": [
-        {
-          "q": "Which inverse link gives about 63.2% at η = 0?",
-          "options": [
-            "Logit",
-            "Probit",
-            "Complementary log-log"
-          ],
-          "answer": 2,
-          "why": "With exp(0) = 1, subtract the Poisson zero probability exp(−1) from one."
-        },
-        {
-          "q": "How should you compare logit and probit models for a rare event?",
-          "options": [
-            "Evaluate fitted probabilities on the same unseen cases",
-            "Choose the larger raw slope",
-            "Choose the steeper curve before fitting"
-          ],
-          "answer": 0,
-          "why": "The coefficients have different scales. A common set of cases lets you compare probability errors and agreement with observed frequencies."
-        }
-      ],
       "refs": [
         "A18",
         "A19",
@@ -1589,16 +1181,15 @@
     },
     {
       "id": 19,
-      "title": "More calls or more weeks?",
-      "question": "Two repair teams handle ten expected calls each. Do they have the same call rate?",
-      "lead": "Separate the number of opportunities from the event rate. An exposure offset makes that distinction explicit.",
+      "title": "Exposure offsets for event counts",
+      "lead": "An exposure offset separates the number of opportunities for an event from the event rate.",
       "explain": [
         "Count service calls during nonoverlapping observation windows. For a team with a constant rate, twice as many weeks should give twice the expected number of calls. A Poisson model represents a random count. Exposure records how much time that count had to accumulate.",
         "Use a log link and add the natural log of weeks as an offset. Its coefficient stays at one. The model estimates how team membership relates to calls per week. An ordinary fitted coefficient on log weeks would allow a different exposure relationship."
       ],
       "formula": "ln μ = ln T + β₀ + β₁x",
       "math": "Here T is positive exposure in weeks and x equals one for team B and zero for A. Exponentiating gives expected count μ = T × exp(β₀ + β₁x). Dividing by T gives the rate. Taking the B rate over the A rate cancels the intercept, leaving exp(β₁).",
-      "worked": "In the illustrated data, A records 4 and 11 calls over 10 and 20 weeks. B records 11 and 19 over the same durations. The fitted rates are 15 ÷ 30 = 0.5 and 30 ÷ 30 = 1 call per week. The rate ratio is 2. A in 20 weeks and B in 10 both expect 10 calls.",
+      "worked": "In the illustrated data, A records 4 and 11 calls over 10 and 20 weeks. B records 11 and 19 over the same durations. The fitted rates are 15 ÷ 30 = 0.5 and 30 ÷ 30 = 1 call per week. The rate ratio is 2. A in 20 weeks and B in 10 both expect 10 calls. A rate of 0.5 calls per week gives four expected calls in eight weeks. A positive exposure can yield zero observed events and still have a finite log offset.",
       "caution": "A zero count can occur during positive exposure. Zero weeks makes ln T undefined. Investigate the record and whether any event was possible. Check for changing rates, clustering and extra variation before trusting Poisson uncertainty.",
       "figure": {
         "title": "Calls by team and exposure",
@@ -1630,30 +1221,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. Each team contributes 30 weeks. Within either team, doubling exposure doubles the expected count and leaves its rate unchanged."
+        "caption": "Each team contributes 30 weeks. Within either team, doubling exposure doubles the expected count and leaves its rate unchanged."
       },
-      "quiz": [
-        {
-          "q": "How many calls does the fitted model expect for team A in eight weeks?",
-          "options": [
-            "8",
-            "4",
-            "16"
-          ],
-          "answer": 1,
-          "why": "Multiply the fitted rate of 0.5 calls per week by eight weeks."
-        },
-        {
-          "q": "Which row can enter this log-offset model without changing its exposure?",
-          "options": [
-            "Three calls in zero weeks",
-            "Zero calls in zero weeks",
-            "Zero calls in five weeks"
-          ],
-          "answer": 2,
-          "why": "Five weeks gives a finite log offset. A Poisson count can be zero even when the expected count is positive."
-        }
-      ],
       "refs": [
         "A18",
         "A19",
@@ -1665,12 +1234,12 @@
     },
     {
       "id": 20,
-      "title": "When counts scatter too widely",
-      "question": "If the variance is twice the mean, should you change the count model or switch to a model for positive durations?",
-      "lead": "Start with what was measured. Extra spread in integer counts and right-skewed continuous times call for different models.",
+      "title": "Overdispersion and positive durations",
+      "lead": "Extra variation in integer counts and right-skewed continuous durations call for different models.",
       "explain": [
         "For comparable count observations, Poisson variance equals the mean. Extra variation after accounting for predictors and exposure is overdispersion. First check missing predictors, repeated observations and periods when calls were impossible. An idle team can also record zero just by chance.",
-        "A quasi-Poisson model scales variance by a constant and can adjust standard errors without specifying a full probability law. Negative binomial regression supplies a count distribution whose variance can rise faster. For strictly positive repair times, a Gamma model with a log link can instead describe a skewed continuous outcome."
+        "A quasi-Poisson model scales variance by a constant and can adjust standard errors without specifying a full probability law. Negative binomial regression supplies a count distribution whose variance can rise faster. For strictly positive repair times, a Gamma model with a log link can instead describe a skewed continuous outcome.",
+        "With mean 12 and dispersion 0.25, the NB2 variance is 12 + 0.25 × 12² = 48. For a log-normal duration, exponentiating the fitted log mean instead estimates the original-scale median."
       ],
       "formula": "Poisson V = μ     Quasi V = φμ     NB2 V = μ + αμ²",
       "math": "Here V denotes the full conditional count variance, including dispersion. With φ = 2 and α = 0.25, the two alternatives agree at μ = 4. At μ = 8, quasi-Poisson gives 16 and the NB2 negative binomial model gives 24. Examine several mean levels. A single variance ratio cannot distinguish these patterns.",
@@ -1717,28 +1286,6 @@
         "kind": "bar",
         "caption": "Illustrative variance functions at φ = 2 and α = 0.25. The two overdispersed models coincide at four expected calls and diverge above it."
       },
-      "quiz": [
-        {
-          "q": "At a mean count of 12 and α = 0.25, what is the NB2 variance?",
-          "options": [
-            "48",
-            "24",
-            "12"
-          ],
-          "answer": 0,
-          "why": "Add the mean to one quarter of its square. The result is 12 + 36 = 48."
-        },
-        {
-          "q": "Under the stated normal model for log duration, what does exponentiating the fitted log mean give?",
-          "options": [
-            "The arithmetic mean duration",
-            "The median duration",
-            "The count variance"
-          ],
-          "answer": 1,
-          "why": "The normal distribution is symmetric on the log scale. Exponentiation preserves its median. The original-scale mean needs the variance correction."
-        }
-      ],
       "refs": [
         "A18",
         "A19",
@@ -1748,8 +1295,7 @@
     },
     {
       "id": 21,
-      "title": "The price of an unstable fit",
-      "question": "Would you prefer predictions that average exactly 10 or predictions that average 9 when the true mean is 10?",
+      "title": "Bias and variance across samples",
       "lead": "For squared error, a small systematic miss can be worth accepting if predictions vary much less across training samples.",
       "explain": [
         "Hold the input fixed. In this constructed example, a fresh outcome is equally likely to be 8 or 12. Its mean is 10 and its variance is 4. That variation remains even if you know the true mean. Each prediction rule faces four equally likely training outcomes, independent of the new response.",
@@ -1757,7 +1303,7 @@
       ],
       "formula": "Expected squared error = bias² + variance + noise",
       "math": "Subtract the true mean from both outcome and prediction. Split the prediction’s deviation into its average offset and a centered fluctuation. On squaring, the cross terms average to zero because the centered quantities have mean zero and new noise is independent of training. Variance here uses divisor four because all four possibilities are specified.",
-      "worked": "The second rule averages 9, has squared bias 1 and variance 1. Its expected squared error is 1 + 1 + 4 = 6. Across all eight training–response pairs the squared errors are 0, 16, 0, 16, 4, 4, 4 and 4. Their total is 48.",
+      "worked": "The second rule averages 9, has squared bias 1 and variance 1. Its expected squared error is 1 + 1 + 4 = 6. Across all eight training–response pairs the squared errors are 0, 16, 0, 16, 4, 4, 4 and 4. Their total is 48. For equally likely fitted values 6, 14, 6 and 14, the mean is 10 and the variance is 16. Predicting 10 exactly would still leave squared error four for a fresh outcome of 8 or 12.",
       "caution": "Prefer the second rule under this loss. Across-fold score variation alone cannot separate these components. In simulations, refit on new samples, hold the input grid fixed and compare against independent outcomes.",
       "figure": {
         "title": "Three rules at one input",
@@ -1796,28 +1342,6 @@
         "kind": "bar",
         "caption": "Exact constructed distribution. Each total includes four additional squared units of noise. The rule with zero bias has the largest total error."
       },
-      "quiz": [
-        {
-          "q": "What is the expected squared error if a rule always predicts the true mean of 10?",
-          "options": [
-            "0",
-            "4",
-            "10"
-          ],
-          "answer": 1,
-          "why": "Both possible fresh outcomes differ from 10 by two. Squaring gives four in either case."
-        },
-        {
-          "q": "What is the variance across the equally likely draws 6, 14, 6 and 14?",
-          "options": [
-            "16",
-            "4",
-            "0"
-          ],
-          "answer": 0,
-          "why": "Each differs from their mean of 10 by four. The average squared deviation is 16."
-        }
-      ],
       "refs": [
         "A26"
       ],
@@ -1825,8 +1349,7 @@
     },
     {
       "id": 22,
-      "title": "Why ridge shrinks a slope",
-      "question": "How much training fit would you trade for less sensitivity to correlated predictors?",
+      "title": "Ridge regression and shrinkage",
       "lead": "Ridge charges for squared coefficient size. It can stabilize poorly determined slopes while introducing bias.",
       "explain": [
         "Return to the two counters that report the same number. A total slope of 2 can be split as 2 and 0, or as 1 and 1. The predictions match. The squared coefficients sum to 4 in the first case and 2 in the second. Ridge prefers the even split for any fixed total.",
@@ -1834,7 +1357,7 @@
       ],
       "formula": "Minimize RSS/(2n) + λ Σ bⱼ²/2",
       "math": "The sum covers slopes. With one centered column x having mean square 1, let z = Σ xᵢyᵢ ÷ n. Differentiating gives b − z + λb = 0, so b = z ÷ (1 + λ). A positive λ shrinks the slope. In several dimensions the fit shrinks most along directions with little predictor variation, such as the difference of nearly identical counters.",
-      "worked": "Use illustrative inputs −1, −1, 1, 1 and outcomes 6, 8, 12, 14. The intercept is 10 and z = 3. At λ = 1 the slope falls to 1.5. For x = 1 the prediction moves from 13 to 11.5.",
+      "worked": "Use illustrative inputs −1, −1, 1, 1 and outcomes 6, 8, 12, 14. The intercept is 10 and z = 3. At λ = 1 the slope falls to 1.5. For x = 1 the prediction moves from 13 to 11.5. With z = 3 and λ = 2, the slope is 3/(1 + 2) = 1. In the unscaled residual-sum-of-squares convention, n = 80 and λ = 0.25 correspond to a ridge penalty of 20.",
       "caution": "Compare validation errors before adopting shrinkage. The scikit-learn Ridge objective uses RSS plus alpha times the squared slopes. Multiply our objective by 2n to get alpha = nλ, or 4 in this example.",
       "figure": {
         "title": "One standardized slope",
@@ -1861,30 +1384,8 @@
           }
         ],
         "kind": "bar",
-        "caption": "Illustration. The labels give λ. Increasing it from zero to one halves the slope while the intercept stays at ten."
+        "caption": "The labels give λ. Increasing it from zero to one halves the slope while the intercept stays at ten."
       },
-      "quiz": [
-        {
-          "q": "With z = 3, what is the ridge slope at λ = 2?",
-          "options": [
-            "3",
-            "1.5",
-            "1"
-          ],
-          "answer": 2,
-          "why": "The denominator is 1 + 2. Dividing three by three gives one."
-        },
-        {
-          "q": "For n = 80 and λ = 0.25, what scikit-learn Ridge alpha matches this loss?",
-          "options": [
-            "0.25",
-            "20",
-            "40"
-          ],
-          "answer": 1,
-          "why": "Multiplying the displayed objective by 2n leaves RSS + nλ times the sum of squared slopes. Here nλ = 20."
-        }
-      ],
       "refs": [
         "A15",
         "A16",
@@ -1895,8 +1396,7 @@
     },
     {
       "id": 23,
-      "title": "Why lasso can stop at zero",
-      "question": "If a fitted coefficient vanishes, can you conclude that the variable carries no information?",
+      "title": "Lasso and zero coefficients",
       "lead": "Lasso can produce a short predictor list. Correlated inputs can make the membership of that list unstable.",
       "explain": [
         "Keep the four observations from the ridge example. Replace the cost of a squared slope with a cost proportional to its absolute size. A small movement away from zero now incurs an immediate linear cost. A weak improvement in fit may never justify that first step.",
@@ -1904,7 +1404,7 @@
       ],
       "formula": "Minimize RSS/(2n) + λ Σ |bⱼ|",
       "math": "For one centered column with mean square 1, write z = Σ xᵢyᵢ ÷ n. Above zero the derivative is b − z + λ. Below zero it is b − z − λ. When |z| ≤ λ, the two sides meet at a minimum at zero. Otherwise move z toward zero by λ. This is soft thresholding.",
-      "worked": "With z = 3, λ = 1 leaves a slope of 2. At λ = 3 it disappears. In the atlas simulation with strongly correlated inputs and λ = 0.04, the first predictor enters all five training folds and the second enters four.",
+      "worked": "With z = 3, λ = 1 leaves a slope of 2. At λ = 3 it disappears. In the atlas simulation with strongly correlated inputs and λ = 0.04, the first predictor enters all five training folds and the second enters four. At z = −2 and λ = 0.5, soft thresholding gives −1.5. Similar predictions across folds can mask changes in which correlated predictor remains in the model.",
       "caution": "Track selection across refits and compare predictions. A retained feature need not cause the outcome. Screening on all outcomes before validation leaks information, and conventional p-values after selection can be misleading.",
       "figure": {
         "title": "The threshold at three",
@@ -1941,28 +1441,6 @@
         "kind": "line",
         "caption": "One-column illustration with z = 3. The horizontal axis gives λ in the atlas objective. Lasso reaches exactly zero while ridge remains positive."
       },
-      "quiz": [
-        {
-          "q": "What does soft thresholding return for z = −2 and λ = 0.5?",
-          "options": [
-            "−1.5",
-            "−2.5",
-            "0.5"
-          ],
-          "answer": 0,
-          "why": "The slope keeps its sign and moves 0.5 closer to zero."
-        },
-        {
-          "q": "Two nearly identical predictors alternate across folds. What is most informative?",
-          "options": [
-            "Declare the first selected predictor causal",
-            "Keep only the list from the best fold",
-            "Report selection frequencies and held-out errors together"
-          ],
-          "answer": 2,
-          "why": "Similar predictions can coexist with unstable lists. Both observations matter if individual predictors will guide future work."
-        }
-      ],
       "refs": [
         "A5",
         "A15",
@@ -1974,8 +1452,7 @@
     },
     {
       "id": 24,
-      "title": "Tune the elastic net",
-      "question": "Should the shop choose the penalty with the smallest validation error or a stronger penalty with nearly the same error?",
+      "title": "Elastic net and penalty selection",
       "lead": "Elastic net balances selection and shrinkage. A prespecified tuning rule turns a curve of validation errors into one choice.",
       "explain": [
         "Let α set the mixture and λ set the total strength. At α = 0 the penalty is ridge. At α = 1 it is lasso. Between them the squared term favors sharing weight between similar inputs while the absolute term can still set slopes to zero.",
@@ -1983,7 +1460,7 @@
       ],
       "formula": "RSS/(2n) + λ[(1 − α)Σbⱼ²/2 + αΣ|bⱼ|]",
       "math": "Minimize this objective over slopes and an unpenalized intercept. For one standardized input with z = 3, α = 0.5 and λ = 1, shrink 3 by 0.5, then divide by 1.5. The slope is 1.67. In scikit-learn ElasticNet, alpha is λ and l1_ratio is α.",
-      "worked": "In the six-predictor simulation with 100 rows, strongly correlated inputs and α = 0.5, mean validation squared error reaches 0.5944 at λ = 0.04. Adding its estimated standard error of 0.0947 gives 0.6891. The strongest candidate within that limit is 0.12, with error 0.6099.",
+      "worked": "In the six-predictor simulation with 100 rows, strongly correlated inputs and α = 0.5, mean validation squared error reaches 0.5944 at λ = 0.04. Adding its estimated standard error of 0.0947 gives 0.6891. The strongest candidate within that limit is 0.12, with error 0.6099. At λ = 0.3 the error is 0.7374, above the cutoff.",
       "caution": "The one-standard-error rule is a preference for stronger regularization. Overlapping training sets complicate uncertainty. Declare the rule before viewing a final test and use a separate outer assessment for the entire search.",
       "figure": {
         "title": "Five-fold error along the path",
@@ -2029,28 +1506,6 @@
         "kind": "bar",
         "caption": "Atlas simulation. Labels give λ at α = 0.5. The first two predictors have full-sample correlation 0.987. Each validation fold holds out 20 rows."
       },
-      "quiz": [
-        {
-          "q": "Which λ minimizes the displayed validation error?",
-          "options": [
-            "0.002",
-            "0.04",
-            "0.12"
-          ],
-          "answer": 1,
-          "why": "The smallest mean error, 0.5944, occurs at 0.04. A different selection rule can favor 0.12."
-        },
-        {
-          "q": "Why does the one-standard-error rule pass over λ = 0.3?",
-          "options": [
-            "Its mean error exceeds 0.6891",
-            "Its mixture equals one",
-            "It uses fewer validation rows"
-          ],
-          "answer": 0,
-          "why": "The mean error at 0.3 is 0.7374. The rule takes the largest tested λ that stays within the calculated limit."
-        }
-      ],
       "refs": [
         "A5",
         "A6",
@@ -2062,16 +1517,15 @@
     },
     {
       "id": 25,
-      "title": "Signal in a small component",
-      "question": "How can a component preserve more than 99% of predictor variation and still lose nearly all the predictive signal?",
-      "lead": "Choose the representation by the prediction task. High predictor variance alone says little about which changes matter for the outcome.",
+      "title": "Principal components and prediction",
+      "lead": "The predictor direction with the largest variance may carry little information about the outcome.",
       "explain": [
         "Principal component analysis, or PCA, finds perpendicular directions of decreasing variation in centered predictors. Principal component regression, or PCR, regresses the outcome on selected component scores. Partial least squares, or PLS, also uses the training outcomes to find directions that covary with the response.",
         "A feature screen keeps original columns, which can ease interpretation. Ridge shrinks each data-supported direction by an amount that depends on its variance. A supervised direction can help when the signal is subtle, yet noisy sample correlations and input scales can still steer it away from the signal."
       ],
       "formula": "Component score = (x − training mean)ᵀw",
       "math": "The loading vector w supplies one weight per predictor. For the first principal component, choose a unit vector maximizing training score variance. With two uncorrelated training columns of variances 25 and 0.16, the first captures 25 ÷ 25.16 = 99.36%. The second column alone drives the response in this simulation.",
-      "worked": "Fit on 80 simulated rows, centering without rescaling, and assess on 80 fresh rows. One-component PCR gives a root mean squared error of 2.019. One-component PLS gives 1.981. Keeping both components cuts PCR error to 0.252, matching ordinary least squares.",
+      "worked": "Fit on 80 simulated rows, centering without rescaling, and assess on 80 fresh rows. One-component PCR gives a root mean squared error of 2.019. One-component PLS gives 1.981. Keeping both components cuts PCR error to 0.252, matching ordinary least squares. Partial least squares uses the response to construct directions. Principal component analysis uses the predictors alone. Both require component selection within each outer training set.",
       "caution": "Prespecify candidates. Learn centering, scaling, screening and directions inside each training fold. Tune component count in inner validation and evaluate the chosen procedure on outer cases. A sign flip of a loading and its coefficient leaves predictions unchanged.",
       "figure": {
         "title": "Signal in the second direction",
@@ -2100,28 +1554,6 @@
         "kind": "bar",
         "caption": "Atlas simulation, 80 common test rows. Screen 1 keeps the single predictor most associated with the training outcome. This illustration cannot select a winner for future data."
       },
-      "quiz": [
-        {
-          "q": "Which method uses the training outcome to construct its first direction?",
-          "options": [
-            "PCA",
-            "PCR’s initial PCA step",
-            "PLS"
-          ],
-          "answer": 2,
-          "why": "PLS uses cross-covariation with the response. The PCA step can be computed entirely from training predictors."
-        },
-        {
-          "q": "Where should the number of components be chosen when assessing the complete search?",
-          "options": [
-            "On the final test labels",
-            "Inside each outer training set using inner validation",
-            "Once on all labels before splitting"
-          ],
-          "answer": 1,
-          "why": "Outer cases must stay outside every choice. Repeating the search inside outer training sets evaluates the selection procedure itself."
-        }
-      ],
       "refs": [
         "A5",
         "A6",

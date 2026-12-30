@@ -4,7 +4,6 @@ const root = document.querySelector("main");
 const searchbox = document.getElementById("searchbox");
 const casesByKey = Object.fromEntries(cases.map(c => [c.key, c]));
 const bySource = Object.fromEntries(D.sources.map(s => [s.key, s]));
-const activeAnswers = new Map();
 let route, param, view, part;
 const esc = a => String(a).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const fmt = (v, n=0) => v == null || !Number.isFinite(+v) ? "—" : Number(v).toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -13,7 +12,6 @@ const small = v => v == null ? "Unavailable" : v === 0 ? "0" : Math.abs(v)<.001 
 const sum = a => a.reduce((s,v) => s+v,0);
 const uniq = a => Array.from(new Set(a));
 const pad = n => String(n).padStart(2,"0");
-const letter = i => String.fromCharCode(65+i);
 const number = (key,lo,hi,initial) => {
   const raw = param.get(key);
   return raw && /^\d+$/.test(raw) && +raw>=lo && +raw<=hi ? +raw : initial;
@@ -29,7 +27,7 @@ const refs = keys => `<span class="refs">${uniq(keys).map(k=>{
 const eyebrow = s => `<div class="kicker">${s}</div>`;
 const intro = (k,h,d) => `<div class="intro">${eyebrow(k)}<h1>${h}</h1><p class="lead">${d}</p></div>`;
 const blockTitle = (n,h,d="") => `<div class="block-title">${eyebrow(n)}<h2>${h}</h2>${d?`<p>${d}</p>`:""}</div>`;
-const note = (title,body,cl="") => `<aside class="note ${cl}"><h3>${title}</h3><div>${body}</div></aside>`;
+const note = (title,body,cl="") => `<aside class="note ${cl}">${title?`<h3>${title}</h3>`:""}<div>${body}</div></aside>`;
 const metric = (label,value,detail="",cl="") => `<div class="metric ${cl}"><span>${label}</span><strong>${value}</strong>${detail?`<small>${detail}</small>`:""}</div>`;
 const metrics = (...items) => `<div class="metrics" style="--n:${items.length}">${items.join("")}</div>`;
 const flag = (s,cl="") => `<span class="flag ${cl}">${s}</span>`;
@@ -48,7 +46,6 @@ function toggle(key,label,items,value) {
 const controls = (...args)=>`<div class="controls">${args.join("")}</div>`;
 const action = (name,title,cl="outline")=>`<button type="button" class="${cl}" data-action="${name}">${title}</button>`;
 const setButton = (k,val,title,active=false,cl="text-link")=>`<button type="button" class="${cl}" data-set="${k}" data-value="${esc(val)}" aria-pressed="${active}">${title}</button>`;
-const checkpoint = (q,a) => details("Check your reasoning · "+q,`<p>${a}</p>`);
 const code = (s,language="R")=>`<div class="code"><div class="split"><small>${language}</small>${action("copy-code","Copy","text-link")}</div><pre tabindex="0"><code>${esc(s)}</code></pre></div>`;
 function bar(label,width,value,cl="") {
   return `<div class="bar ${cl}"><span>${label}</span><div aria-hidden="true"><i style="width:${Math.max(0, Math.min(width,100))}%"></i></div><b>${value}</b></div>`;
@@ -57,19 +54,18 @@ function sourceCard(s) {
   return `<article class="source" id="source-${s.id}"><span>[${s.id}]</span><div><small>${esc(s.kind)} · ${esc(s.author)}</small><h3>${link(s)}</h3><p>${esc(s.note)}</p></div></article>`;
 }
 function caseFrame(c, body) {
-  const i=cases.indexOf(c), next=cases[i+1];
   const lessons=D.lessons.filter(x=>x.case===c.key), tasks=D.exercises.filter(x=>x.case===c.key);
   const ex=D.exercises.find(x=>x.id===param.get("exercise"));
-  return `<div class="breadcrumbs">${ex?entry("exercise/"+ex.id,"← "+ex.id):entry("cases","Investigations")}<span>/</span>${pad(i+1)} of ${cases.length} ${action("share","Copy link","text-link push")}</div>
-    <nav class="trail" aria-label="Switch investigation">${cases.map((x,j)=>`<a href="#case/${x.slug}" ${c===x?'aria-current="page"':""}><span>${pad(j+1)}</span>${x.label}</a>`).join("")}</nav>
-    <select class="jump" aria-label="Switch investigation">${cases.map((x,j)=>`<option value="${x.slug}" ${c===x?"selected":""}>${pad(j+1)} · ${x.label}</option>`).join("")}</select>
+  return `<div class="breadcrumbs">${ex?entry("exercise/"+ex.id,"← "+ex.title):entry("cases","Investigations")} ${action("share","Copy link","text-link push")}</div>
+    <nav class="trail" aria-label="Switch investigation">${cases.map(x=>`<a href="#case/${x.slug}" ${c===x?'aria-current="page"':""}>${x.label}</a>`).join("")}</nav>
+    <select class="jump" aria-label="Switch investigation">${cases.map(x=>`<option value="${x.slug}" ${c===x?"selected":""}>${x.label}</option>`).join("")}</select>
     <div class="case-head">${eyebrow(c.label)}<h1>${c.title}</h1><p class="lead">${c.desc}</p></div>
     <div class="study">${[c.study,c.cohort,c.kind].map(t=>`<span>${t}</span>`).join("")}${refs(c.sources.slice(0,3))}</div>
     <div class="investigation">${body}</div>
     <section class="after">
-    ${details("Continue learning · "+lessons.length+" lessons",lessons.map(l=>entry("lesson/"+l.id,l.id+" · "+l.title,"row-link")).join(""))}
-    ${details("Practice · "+tasks.length+(tasks.length===1?" exercise":" exercises"),tasks.map(l=>entry("exercise/"+l.id,l.id+" · "+l.q,"row-link")).join(""))}
+    ${details("Related topics",lessons.map(l=>entry("lesson/"+l.id,l.title,"row-link")).join(""))}
+    ${tasks.length?details("Worked examples",tasks.map(l=>entry("exercise/"+l.id,l.title,"row-link")).join("")):""}
     ${sourceDetails(c.sources)}
     <div class="split end"><div>${entry("downloads","Download the evidence ↓")} · ${entry("glossary","Glossary")}</div>
-    ${next?entry("case/"+next.slug,"Next · "+next.label+" →","btn"):entry("exercises","Try the exercises →","btn")}</div></section>`;
+    ${entry("cases","All studies →","btn")}</div></section>`;
 }

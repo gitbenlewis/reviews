@@ -52,21 +52,12 @@ function spatialPage() {
       <p>No matched scale file was used. Distances stay in pitches. These summaries are independent of the CellChat spatial model and the separate SpatialCellChat package. No inference crosses tissue sections. ${refs(["brainfile","spaceranger","ccsp","spatialchat"])}</p>`)}`;
 }
 function validationPage() {
-  const r=pick("claim",["none","source","response","isoform"]);
-  const claims=[
-    ["source","Fibroblasts supplied the active TGF-β2 in these tumors.","The site and sender remain unresolved. Seek spatially resolved source evidence and source-specific dependence, while considering other cells and ligands."],
-    ["response","SCC9 cells showed a p-EMT response to TGF-β3 in the reported experiment.","This keeps the ligand, outcome and model aligned with Figure 4G–I. Tumor data and the ligand ranking motivate a separate hypothesis."],
-    ["isoform","The study independently validates TGFB2 as the specific driver.","The illustrated exposure used TGF-β3. A pathway inhibitor cannot distinguish the ligand isoforms, and a predictive rank cannot supply that missing comparison."]
-  ];
-  const chosen=claims.find(([k])=>k===r);
   return `<div class="two">
     ${panel("The tumor observation",`<p>The original study found p-EMT features near the invasive edge and described proximity to cancer-associated fibroblasts. Its malignant cells retained epithelial features. The atlas RNA example uses dissociated cells, so it cannot locate a particular pair.</p>${refs(["puram","hnfile"]) }`)}
     ${panel("The cell-line experiment",`<p>In SCC9, TGF-β3 exposure increased the p-EMT score and pathway inhibition reduced it relative to vehicle. The investigators also examined invasion. The ligand in the illustrated experiment was <b>TGF-β3</b>.</p>${link(bySource.puramfig,"Read Figure 4G–I")} ${refs(["puramfig"]) }`,"violet-card")}
   </div>
-  <section class="challenge">${blockTitle("Your interpretation","Which claim is justified?")}
-  ${claims.map(([k,value],i)=>setButton("claim",k,letter(i)+" · "+value,k===r,"choice")).join("")}
-  ${chosen?note(r==="response"?"Supported by the experiment":"This goes beyond the evidence",chosen[2],r==="response"?"":"warn"):""}</section>
-  <section>${blockTitle("Evidence review","Keep each claim with its measurement")}
+  <section>${blockTitle("Evidence review","SCC9 responsiveness and the source of a tumor signal")}
+    <p>The SCC9 response supports pathway activity under TGF-β3 exposure. A pathway inhibitor cannot distinguish the ligand isoforms. Establishing a fibroblast source of active TGF-β2 in human tumors would require independent localization and evidence of source-specific dependence. ${refs(["puramfig","puram"])}</p>
     ${table("Strength and limits of evidence",["Evidence","What it supports","What is missing"],[
       [gotoCase("A","RNA in primary tumors"),"218 of 1,112 fibroblasts have TGFB2 RNA. "+refs(["hnfile"]),"Active ligand, secretion and location"],
       [gotoCase("B","Curated interaction"),"TGFBR1 and TGFBR2 define a candidate assembly. "+refs(["ccdb"]),"Receptor assembly and engagement on a specific cell"],

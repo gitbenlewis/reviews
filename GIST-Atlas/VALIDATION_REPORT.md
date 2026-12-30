@@ -12,15 +12,15 @@ The review draws on primary studies, regulatory documents, clinical trial regist
 
 | Coverage | What was checked |
 | --- | --- |
-| 24 chapters, 137 sections, 48 knowledge checks | Continuous numbering, answer keys, cited explanations and chapter navigation |
-| 6 sites, 13 tests, 5 fictional pathology questions, 8 subtypes, 19 variant records and 8 pathways | Site selection, mutation labels, specimen context and evidence from distinct model systems |
+| 24 chapters, 137 sections | Chapter navigation, section text and linked sources |
+| 6 sites, 13 tests, 5 fictional pathology specimens, 8 subtypes, 19 variant records and 8 pathways | Site selection, mutation labels, specimen context and evidence from distinct model systems |
 | 6 fictional histories across 24 stages and 7 interactive labs | Staged information, changed interpretations, missing observations and links to the evidence |
 | 41 clinical analysis records, 24 distinct trial registration numbers, 8 drug profiles and 9 US actions | Cohort, comparator, assessment, endpoint, uncertainty, cutoff, safety context and regulatory language |
 | 215 distinct source URLs | Ordered citations, source IDs, locators, backlinks, guide destinations and table joins |
 
 The source number follows first citation in chapter order, then first use in the remaining tables. Entries with the same URL share an ID after the build. The consolidated locator preserves the relevant figures, tables and sections from the contributing entries. A database year can refer to the snapshot. A journal issue year can follow online publication. A published result can use a much earlier cutoff.
 
-## Which genomic cohorts are in the explorer?
+## Genomic cohorts in the explorer
 
 Both studies are from Memorial Sloan Kettering Cancer Center (MSK). The lists below describe the **cBioPortal collections**. Readers should use the associated publications to identify the analysis population for each research question.
 
@@ -84,8 +84,8 @@ The [drug profiles](output/data/drugs.csv) and [selected regulatory actions](out
 | Files | How to read them |
 | --- | --- |
 | [Source table](output/data/sources.csv) and [reference list](REFERENCES.md) | `number` is the one-based citation in this edition. Use `id` to join a citation to the records that use it. |
-| [Sections](output/data/chapters.csv), [quizzes](output/data/quizzes.csv) and [cases](output/data/cases.csv) | Chapter, section, quiz and case stage numbers start at one. The `correct` field is a zero-based index into the ordered choices, including in [specimens](output/data/specimens.csv). |
-| [Evidence archive](output/data/GIST-evidence.zip) | 24 UTF-8 CSV tables with a byte order mark and 748 data rows in this edition. Quoted cells can contain line breaks. Read with a CSV parser. List fields use one item per line. The order of `refs` matches `locators` and `urls` on each row. |
+| [Sections](output/data/chapters.csv) and [cases](output/data/cases.csv) | Chapter, section and case stage numbers start at one. Each [specimen](output/data/specimens.csv) pairs the findings with an interpretation and its limits. |
+| [Evidence archive](output/data/GIST-evidence.zip) | 23 UTF-8 CSV tables with a byte order mark and 700 data rows in this edition. Quoted cells can contain line breaks. Read with a CSV parser. List fields use one item per line. The order of `refs` matches `locators` and `urls` on each row. |
 | [Reader inputs](data/) and [source files](src/) | The builder reads the five named data collections and the referenced coordinates. It embeds the complete downloads, script and styles in one HTML file. No third-party scripts, patient-level downloads, analytics or remote fonts are required. |
 | [Guide generator](build_guide.py) | Uses the same citation order and evidence as the reader. It produces US Letter pages with embedded fonts, linked source entries, navigation and original vector illustrations. |
 
@@ -93,11 +93,11 @@ The [drug profiles](output/data/drugs.csv) and [selected regulatory actions](out
 
 1. **Source checks.** All 151 PubMed article identifiers matched indexed titles and journal years in Europe PMC. All 24 trial identifiers matched ClinicalTrials.gov records. The bibliographic check establishes identity. Selected claims were separately checked against primary figures, tables, abstracts, regulatory materials and registrations. Some publications provided only abstract-level detail. Numerical agreement with a source cannot remove study bias.
 2. **Availability.** The eight structure pages and deposit files were retrieved. Direct automated requests to three ASCO landing pages and the CTOS program returned HTTP 403. The ASCO checks used deposited DOI abstracts, including the supplied table for 11501. The CTOS schedule supports presentation identity only. The cBioPortal timeout is recorded above. Links to external services depend on their current access policies.
-3. **Offline reader.** [Browser tests](tests/smoke.cjs) on isolated HTML with network access disabled exercised both answer outcomes, staged cases, record links, search, keyboard focus, touch, the seven labs, variants, source locators and download bytes. Chrome tested widths of 320, 390, 768 and 1,280 CSS pixels. An additional 782 layout checks spanned 34 widths. All 27 Chrome downloads matched the generated bytes.
-4. **Second browser engine.** The isolated file also passed macOS WebKit checks at each of those four widths. Each run exercised the 24 chapters, 53 questions, 24 case stages, 112 subject records, 215 source records, 80 structure readings, 352 group/gene/measure combinations, 23 other lab choices and 27 embedded download addresses. No external resource was requested. The repeated-selection check kept the chart current across 130 rapid changes and restored the last address after WebKit throttled history updates.
+3. **Offline reader.** [Browser tests](tests/smoke.cjs) on isolated HTML with network access disabled exercised specimen interpretations, staged cases, record links, search, keyboard focus, touch, the seven labs, variants, source locators and download bytes. Chrome tested widths of 320, 390, 768 and 1,280 CSS pixels. An earlier set of 782 layout checks spanned 34 widths. All 26 Chrome downloads matched the generated bytes.
+4. **Earlier WebKit review.** The preceding edition passed macOS WebKit checks at each of those four widths. Each run exercised the 24 chapters, 24 case stages, 112 subject records, 215 source records, 80 structure readings, 352 group/gene/measure combinations, 23 other lab choices and 27 embedded download addresses. No external resource was requested. The repeated-selection check kept the chart current across 130 rapid changes and restored the last address after WebKit throttled history updates.
 5. **Quantitative checks.** The [cohort tests](tests/test_cohorts.py) and [build tests](tests/test_build.py) passed 19 tests. Python and R in both the repository and an extracted folder with spaces produced identical 360-row outputs. Both archives passed CRC and exact membership checks. A deliberately incorrect alternate distance and a simulated browser history limit were exercised as negative controls on temporary copies.
 6. **Print review.** All 50 pages were rendered to images and reviewed. A separate PDF check matched 50 outline destinations, 772 internal links, 215 source URLs and a license link. It mapped 340 citation labels to their precise index entries and checked 168 first-use links. The index also includes reader sources cited outside the print narrative. Mouse and keyboard checks do not establish screen-reader behavior. No physical iPhone, paper print or formal accessibility certification was tested.
-7. **Rebuild and isolation.** A clean source-only copy reproduced all 29 generated files byte for byte. Read-only checks detected missing outputs and a changed CSV. The catalog tests passed with all eight reviews, including opening the GIST Atlas under `/reviews/`. The checksums below identify the local release files.
+7. **Rebuild and isolation.** A clean source-only copy reproduced all 28 generated files byte for byte. Read-only checks detected missing outputs and a changed CSV. The catalog tests included opening the GIST Atlas under `/reviews/`. The checksums below identify the local release files.
 
 ### Reproduction environment
 
@@ -105,9 +105,9 @@ The recorded build used Python 3.12.16, ReportLab 4.4.10, Arial, Arial Bold and 
 
 | File | SHA-256 in the recorded environment |
 | --- | --- |
-| [Standalone reader](index.html) | `01cca35bee248d73d7cf07a8a495f19be2c06a0fd5c72e5dddb4b40db116f63e` |
-| [Guide](output/pdf/GIST-reference-guide.pdf) | `5fd977648b003da674eac623825149a857a021fd6916516ac5b34dcf31a8eb33` |
-| [Evidence](output/data/GIST-evidence.zip) | `eff86866a54f0ced7ca5de09863516b24654ad8fa3c1733716585db40f112a20` |
+| [Standalone reader](index.html) | `5e41d40a140f1344f9f212f0931e070c8ccadbee8b7044c18fba140a9a9e185e` |
+| [Guide](output/pdf/GIST-reference-guide.pdf) | `72e80290b3abce406b79d08c74b9c39976296e4689272af3fe8a75484eb2992a` |
+| [Evidence](output/data/GIST-evidence.zip) | `3a3d3464bf698dc3a8fe9814184cf2224c58b433e02565a321975b2887f12847` |
 | [Exercises](output/data/GIST-examples.zip) | `d0531abad315328869980d725bebbd97ce45a1d24eb67cf8ea83a3c4761e9a6e` |
 
 ## Standalone Rust and Python + Rust

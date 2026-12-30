@@ -27,7 +27,7 @@ small,.kicker{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.104em;
 #main{min-height:74vh;padding-bottom:80px}
 .skip{position:fixed;top:-200px;left:1em;z-index:10;padding:10px 20px;background:white}.skip:focus{top:10px}
 header{border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:2}
-.top,.brand,.top nav,.tools,.find,.foot,.foot nav,.strip,.actions,.sectionhead,.turnpage,.lessonmeta,.dialogbar,.groupmetric,.selector,.bar>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.top,.brand,.top nav,.tools,.find,.foot,.foot nav,.strip,.actions,.sectionhead,.turnpage,.dialogbar,.groupmetric,.selector,.bar>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .top{min-height:80px;gap:24px}
 .brand{flex-shrink:0;text-decoration:none;font:normal 29px/1 var(--serif);color:var(--ink);gap:9px;letter-spacing:-.05em}
 .brand svg,.brand i{color:var(--teal)}
@@ -93,11 +93,11 @@ figcaption{font-style:italic;text-align:center;font-family:var(--serif)}
 .sectionhead+.intro{margin-top:-8px;font-size:18px;max-width:880px}
 .strip{flex-wrap:wrap;margin-top:24px;border-top:1px solid var(--line);padding-top:19px}
 .strip+.strip{border-top:0;margin-top:30px}
-.switch,.progress{display:flex;gap:8px;flex-wrap:wrap;margin-block:24px}
-.switch a,.progress a{color:var(--body);font-size:15px;font-weight:540;line-height:1.4;text-decoration:none;border:1px solid #bfcec8;padding:10px 17px;border-radius:30px;background:var(--white);text-align:center}
-.switch a:hover,.progress a:hover{background:var(--pale);border-color:var(--teal)}
-.switch a[aria-current],.progress a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
-.switch a[aria-current]:hover,.progress a[aria-current]:hover{background:var(--teal)}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin-block:24px}
+.switch a{color:var(--body);font-size:15px;font-weight:540;line-height:1.4;text-decoration:none;border:1px solid #bfcec8;padding:10px 17px;border-radius:30px;background:var(--white);text-align:center}
+.switch a:hover{background:var(--pale);border-color:var(--teal)}
+.switch a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+.switch a[aria-current]:hover{background:var(--teal)}
 .two,.experimentbody,.cohorts,.coursegrid,.definitions,.refgrid,.grid,.sequence,.tables,.studyreading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 .two{gap:48px}
 .grid,.sequence,.tables{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -156,17 +156,13 @@ summary{cursor:pointer;color:var(--teal);font-weight:650;font-size:16px}
 .lessonindex summary{padding:16px}
 .lessonindex nav{max-height:min(53vh,510px);overflow:auto;padding:0 10px 12px;scrollbar-width:thin}
 .lessonindex a{display:flex;color:var(--body);padding:10px;gap:9px;text-decoration:none;font-size:14px;line-height:1.35;border-radius:6px}
-.lessonindex small{flex:0 0 31px;white-space:nowrap}
 .lessonindex a:hover,.lessonindex a[aria-current]{background:var(--pale);color:var(--teal)}
 .asidebox{margin-top:23px;padding:0 16px}.asidebox a{display:flex;margin:11px 0;justify-content:space-between}
-.check{padding:26px 0;border-top:1px solid var(--line)}
-.check h3{font-size:25px;margin:10px 0 20px}
-.choices{display:grid;gap:10px}
-.choices button{display:flex;align-items:center;gap:15px;background:var(--white);border:1px solid #b8cac3;border-radius:9px;padding:14px 18px;font-size:16px;line-height:1.4;text-align:left}
-.choices button span{font:600 13px var(--sans);display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;color:var(--teal);flex-shrink:0}
-.choices button:hover{border-color:var(--teal)}.choices .right{background:var(--pale);border-color:var(--teal)}.choices .wrong{background:var(--apricot);border-color:var(--rust)}
-.choices [aria-pressed=true] span{background:var(--ink);color:white}
-.feedback p{font-size:16px;margin-top:14px}
+.coursegrid .rowlink{grid-template-columns:minmax(0,1fr) auto}
+.ascertainment{margin-top:20px;table-layout:fixed}
+.ascertainment th,.ascertainment td{font-size:clamp(13px,2vw,16px);padding:10px 4px;overflow-wrap:anywhere}
+.ascertainment th:first-child{width:43%}
+.narrow [data-finding] p{margin-top:12px}
 .turnpage{margin-top:15px;padding-top:20px;border-top:1px solid var(--line)}
 .card{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:26px;gap:18px}
 a.card:hover{border-color:var(--teal);background:var(--pale)}
@@ -290,12 +286,11 @@ dialog .textbtn{margin-top:10px}
   .sectionhead .kicker{margin-bottom:10px}
   .strip{gap:14px;align-items:flex-start}
   .switch{margin:18px 0;gap:6px}
-  .switch a,.progress a{font-size:14px;min-height:41px;padding:10px 13px}
+  .switch a{font-size:14px;min-height:41px;padding:10px 13px}
   .switch a[aria-current]{background:var(--ink);color:white}
   .switch a[aria-current]:hover{background:var(--teal)}
   .switch a[aria-current]:focus-visible{outline-offset:1px}
   .switch a{overflow-wrap:anywhere}
-  .progress{gap:6px}
   .experimentbody>div,.group,.worked,.note,.safety,.answer>div{padding:21px 18px}
   .cohorts,.coursegrid,.grid,.sequence,.two,.definitions,.refgrid,.studyreading{grid-template-columns:1fr}
   .studyreading>div{border-radius:12px 12px 0 0}.studyreading>div+div{border-radius:0 0 12px 12px}
@@ -305,7 +300,6 @@ dialog .textbtn{margin-top:10px}
   .sequence{gap:8px}
   .crumb{padding-top:24px;margin-bottom:24px}
   .readerlayout article>p:not(.lead),.narrow>p:not(.lead,.kicker,.caption){font-size:17px}
-  .choices button{font-size:15px;gap:10px;padding:13px}
   .studylist a{grid-template-columns:1fr 18px;gap:3px}
   .studylist b{grid-column:2;grid-row:1}
   .studylist span{grid-column:1}.studylist em{display:inline}
@@ -341,7 +335,6 @@ dialog .textbtn{margin-top:10px}
   .actions .btn span{font-size:16px}
   .ribbon a{font-size:12px;gap:6px}
   .bar>div:first-child{font-size:14px}.bar strong{font-size:14px}
-  .check h3{font-size:22px}
   .dialogbar h2,.dialogbar label{font-size:23px}
   .groupmetric{display:block}.groupmetric strong{display:block}
   .selector label{display:grid;gap:8px}.selector select{margin-left:0}
@@ -349,13 +342,13 @@ dialog .textbtn{margin-top:10px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{
   body{font:11pt/1.42 Georgia,serif;background:white;color:black}
-  header,footer,.skip,.strip,.btn,.link,.actions,.choices,.feedback,.turnpage,.textbtn,.crumb,aside,dialog,.progress,.ribbon,button{display:none!important}
+  header,footer,.skip,.strip,.btn,.link,.actions,.turnpage,.textbtn,.crumb,aside,dialog,.ribbon,button{display:none!important}
   .wrap,.readerlayout{display:block;width:100%}
   h1,article h1,.narrow h1{font-size:28pt}h2,article h2,.narrow h2{font-size:19pt}.feature h1{font-size:26pt}
   .lead,.readerlayout article>p:not(.lead),.narrow>p:not(.lead,.kicker,.caption){font-size:12pt}
   .printonly{display:block}.printonly p{font-size:9pt}
-  .check,.worked,.note,.experimentbody,.card,tr{break-inside:avoid}
-  .worked,.check,.note{padding:13pt 0;margin:12pt 0;border-top:1px solid #777}
+  .worked,.note,.experimentbody,.card,tr{break-inside:avoid}
+  .worked,.note{padding:13pt 0;margin:12pt 0;border-top:1px solid #777}
   h1,h2,h3{break-after:avoid}
   .switch a:not([aria-current]){display:none}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}

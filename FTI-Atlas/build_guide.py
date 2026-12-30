@@ -31,7 +31,7 @@ DATE = "22 December 2026"
 PAGES = [
     ("Contents", "Farnesyltransferase inhibitors"),
     ("Chapters 1–4", "From mevalonate to a protein tail"),
-    ("Chapters 5–6", "Which lipid remains?"),
+    ("Chapters 5–6", "Lipid retention"),
     ("Chapters 7–8", "Signaling and the nuclear envelope"),
     ("Chapters 9–11", "Division, protein folding and death"),
     ("Chapters 12, 14, 17", "Where resistance begins"),
@@ -198,9 +198,9 @@ class Guide:
                        "behavior and shape a clinical experiment.", WIDTH - 12, 16, 21, GRAY, SERIF)
         self.box(LEFT, 296, WIDTH, 94, MINT)
         for i, (heading, question) in enumerate([
-            ("The substrate", "Which protein loses its lipid?"),
-            ("The response", "What changes in that cell?"),
-            ("The evidence", "What did the study measure?"),
+            ("The substrate", "Loss of protein lipidation"),
+            ("The response", "Cellular effects"),
+            ("The evidence", "Study endpoints"),
         ]):
             x = LEFT + 16 + 174 * i
             self.text(x, 322, f"0{i+1}   /   {heading.upper()}", 9.4, BOLD, TEAL)
@@ -208,7 +208,6 @@ class Guide:
             if i:
                 self.line(x - 16, 311, x - 16, 375)
         self.text(LEFT, 430, "Inside the guide", 19, SERIF, PINE)
-        self.text(RIGHT, 428, "SELECT A TITLE TO OPEN A PAGE", 8.2, BOLD, GRAY, "right")
         for i, (_, title) in enumerate(PAGES[1:]):
             col = i >= 6
             x = LEFT + (269 if col else 0)
@@ -220,7 +219,6 @@ class Guide:
         self.line(LEFT, 657, RIGHT, 657)
         self.text(LEFT, 680, "Scope and citations", 12, BOLD, PINE)
         y = self.paragraph(LEFT, 689, "Selected evidence reviewed on 22 December 2026. Study cutoffs vary. "
-                           "Numbers in brackets link to the reference index. External articles require a connection. "
                            "The companion atlas contains the full evidence tables and study limitations.",
                            WIDTH, 10.6, 14.3, GRAY)
         self.end(y)
@@ -288,7 +286,7 @@ class Guide:
              "The lipid switch can change where the protein acts and how receptors move through endosomes.",
              "b-rholipid b-trafficking"),
         ], [89, 225, 210])
-        y = self.section(y, "What did the proteomic study count?",
+        y = self.section(y, "Proteins and peptides in the proteomic study",
                          "In one human cell line, EA.hy926, dual probes identified 80 high-confidence "
                          "prenylated proteins across both lipid classes. Investigators mapped 26 distinct "
                          "modified peptides to 18 proteins. Different processing states of a single tail can "
@@ -356,7 +354,7 @@ class Guide:
                          "factor receptors returned to the surface. In transformed mouse fibroblasts lacking RhoB, "
                          "apoptosis fell despite sustained inhibition of HRAS processing.",
                          "b-trafficking b-rhonull")
-        y = self.table(y, ["Model", "What changed after tipifarnib?", "What remains uncertain?"], [
+        y = self.table(y, ["Model", "Changes after tipifarnib", "Remaining uncertainty"], [
             ("Lymphoid cells", "Reduced RAF, MEK and ERK signaling increased BIM, a protein that favors cell death.",
              "BCL2 overexpression protected cells. Patient selection by this pathway remains unproven.", "b-lymphoid"),
             ("Myeloid cells", "Impaired RHEB signaling accompanied stabilization of BAX and PUMA. Depleting "
@@ -393,7 +391,7 @@ class Guide:
              "but activation of caspases was weak.", "Check where the signal stops between altered processing "
              "and execution of cell death.", "c-escape"),
         ], [105, 221, 198])
-        y = self.section(y, "Why add a second drug?",
+        y = self.section(y, "Rationale for the combination",
                          "In selected head and neck tumor models, adding tipifarnib to the PI3Kα inhibitor "
                          "alpelisib suppressed the return of mTOR signaling. Depleting HRAS and RHEB reproduced "
                          "key changes. That supports a mechanism to test with a clinical comparator.", "c-pi3k")
@@ -481,7 +479,7 @@ class Guide:
     def leukemia(self):
         self.begin("Randomized comparison")
         trial = self.trials["ct-aml"]
-        y = self.section(133, "Can a remission signal predict longer survival?",
+        y = self.section(133, "Remission and survival",
                          f"{trial['study']}. {trial['design']} {trial['population']} {trial['denominator']} "
                          f"{trial['cutoff']}", trial["refs"])
         self.box(LEFT, y, WIDTH, 155, MINT)
@@ -502,7 +500,7 @@ class Guide:
                          "Complete responses occurred in 8% on tipifarnib. Grade 3–4 infections affected 39% "
                          "versus 33% and febrile neutropenia affected 16% versus 10%, respectively, on tipifarnib "
                          "and supportive care. The comparator reflects historical practice.", "c-aml")
-        y = self.section(y, "Could a marrow expression ratio enrich for responders?",
+        y = self.section(y, "Marrow expression ratio as a response marker",
                          "In 58 independent relapsed or refractory samples, the RASGRP1/APTX classifier had "
                          "92% negative and 28% positive predictive value. These values depend on response frequency "
                          "and can change in another population.", "c-ratio")
@@ -518,7 +516,7 @@ class Guide:
     def head_neck(self):
         self.begin("Selection and independent review")
         initial, later = self.trials["ct-ho"], self.trials["ct-aim"]
-        y = self.section(133, "How did the first cohort narrow?",
+        y = self.section(133, "Selection in the first cohort",
                          f"{initial['study']}. {initial['population']} Researchers introduced these criteria "
                          "after examining early results. The cutoff was 10 April 2020.", initial["refs"])
         self.box(LEFT, y, WIDTH, 137, MINT)
@@ -544,7 +542,7 @@ class Guide:
              "Investigators reported 15/50 (30%) in the same group. The independent review was primary.",
              later["refs"]),
         ], [105, 203, 216])
-        y = self.section(y + 5, "Who entered the later analysis?",
+        y = self.section(y + 5, "Eligibility for the later analysis",
                          "AIM-HN treated 59 patients after a platinum-containing regimen. The primary analysis "
                          "included all 50 who received at least one dose and had HRAS variant frequency of "
                          f"at least 20%. {later['cutoff']}",
@@ -557,12 +555,12 @@ class Guide:
     def progeria(self):
         self.begin("Regulatory evidence")
         trial = self.trials["ct-hgps"]
-        y = self.section(133, "What use does the US label support?",
+        y = self.section(133, "The US indication",
                          "Lonafarnib is indicated to reduce mortality risk in Hutchinson-Gilford progeria "
                          "syndrome from 12 months of age with body surface area at least 0.39 m². It inhibits "
                          "farnesylation of progerin and its accumulation at the inner nuclear membrane. Separate "
                          "criteria cover certain processing-deficient progeroid laminopathies.", trial["refs"])
-        y = self.section(y, "Who was compared?",
+        y = self.section(y, "Comparison groups",
                          f"{trial['denominator']} Follow-up for each pair began at the age when the treated "
                          "patient started lonafarnib. Matching accounted for mutation category, sex and "
                          "continent of residence.", trial["refs"])
@@ -622,7 +620,7 @@ class Guide:
             planned = ceil(remaining / 590)
             target = remaining / planned
             self.text(LEFT, 84, PAGES[-1][1], 23.5, SERIF, PINE)
-            self.text(LEFT, 106, "Select a study to open it online. Use the ID after the year to match the atlas and evidence tables.",
+            self.text(LEFT, 106, "IDs after the year match the evidence tables.",
                       10.5, BODY, GRAY)
             y = 124
             while rows:

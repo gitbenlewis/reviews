@@ -71,11 +71,6 @@
 .lab-body .pharm-arms b,.lab-body .pharm-facts dt {display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .lab-body .pharm-facts {margin:15px 0;gap:12px 24px}
 .lab-body .pharm-facts dd {font-size:15px}
-.lab-body .pharm-decide {padding:8px 0;margin-top:20px}
-.lab-body .pharm-decide legend {font:normal 23px var(--serif);padding:0}
-.lab-body .pharm-decide button {margin:6px 4px 6px 0;max-width:100%}
-.lab-body .pharm-decide p {margin-top:6px}
-.lab-body #pharm-grade[data-correct=false] .pharm-reading {background:#fff1e9;color:#713222;border-left-color:var(--rust)}
 @media(max-width:740px) {
   .lab-body .pharm-binding,.lab-body .pharm-selects,.lab-body .pharm-samples,
   .lab-body .pharm-measures,.lab-body .pharm-arms,.lab-body .pharm-tables,.lab-body .pharm-facts {grid-template-columns:minmax(0,1fr)}

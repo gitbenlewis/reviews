@@ -31,18 +31,13 @@ class Evidence(unittest.TestCase):
             self.assertEqual(sources[key]['update'], correction)
             self.assertNotEqual(sources[key]['pmid'], sources[correction]['pmid'])
 
-    def test_teaching_paths(self):
+    def test_chapter_and_case_evidence(self):
         chapters = self.tables['chapters']
-        for key, ch in chapters.items():
-            questions = [q for q in self.data['questions'] if q['chapter'] == key]
-            self.assertEqual(len(questions), 2, key)
-            self.assertNotEqual(questions[0]['ask'], questions[1]['ask'])
-            for q in questions:
-                self.assertTrue(set(q['sources'].split()) <= set(ch['sources'].split()), q['id'])
-            self.assertTrue(ch['example'] and ch['caution'])
+        for ch in chapters.values():
+            self.assertTrue(ch['lead'] and ch['example'] and ch['caution'] and ch['sources'])
         for case in self.data['cases']:
             steps = [s for s in self.data['steps'] if s['caseId'] == case['id']]
-            self.assertEqual([r['step'] for r in steps], [1, 2, 3])
+            self.assertTrue(steps and all(r['story'] and r['explain'] and r['sources'] for r in steps))
         for site in self.data['sites']:
             self.assertIn(site['related'], chapters)
         self.assertNotEqual(self.tables['histology']['acc']['name'], self.tables['histology']['accc']['name'])
@@ -115,7 +110,7 @@ class Evidence(unittest.TestCase):
             self.assertAlmostEqual(variant/depth, p/(p*sample['copies']+(1-p)*2))
 
     def test_invalid_relationships_rejected(self):
-        for name, field, value in [('steps','caseId','missing'), ('questions','answer','c'),
+        for name, field, value in [('steps','caseId','missing'), ('steps','explain',''),
                                    ('chapters','sources','missing'), ('cohorts','value',-1),
                                    ('exercises','inputs','private'), ('sources','url','')]:
             data = copy.deepcopy(self.data)

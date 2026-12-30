@@ -1,13 +1,13 @@
 function caseCards(){
   return `<div class="cards">
-    <a class="card case-card" href="#wine">${mark('Case 01 · Machine learning')}<h2>What does compression cost?</h2>
+    <a class="card case-card" href="#wine">${mark('Machine learning')}<h2>Wine classification after compression</h2>
     <p>Predict a cultivar from 13 chemical measurements. Hold out test wines and see whether compression costs accuracy.</p><strong>Explore UCI Wine →</strong></a>
-    <a class="card case-card" href="#airway">${mark('Case 02 · Bioinformatics')}<h2>What changes within a line?</h2>
+    <a class="card case-card" href="#airway">${mark('Bioinformatics')}<h2>Paired airway expression</h2>
     <p>Trace counts through a paired design. Project a complete cell line into a map fitted on three others.</p><strong>Explore airway →</strong></a></div>`;
 }
 function casesPage(){
-  return `${lead('Two capstones','What can the model support?','Each investigation starts from public measurements. Use the calculation to test a claim, then audit the limitations.')}${caseCards()}
-    ${block('Choose a tool for the question',table('What to calculate and what to check',['Objective','Method','Audit'],[
+  return `${lead('Case studies','Prediction and paired comparisons','Public measurements support different analyses depending on the split, the design and the quantity being estimated.')}${caseCards()}
+    ${block('Methods by objective',table('What to calculate and what to check',['Objective','Method','Audit'],[
       ['Recover a point','Direct solve','Shape, rank and residual'],
       ['Fit a response','QR or SVD','Aᵀe and stability of the fit'],
       ['Compress variation','Centered PCA','Discarded energy and tied directions'],
@@ -54,29 +54,23 @@ function wineRow(i) {
 }
 function winePage(){
   const w=wcase;
-  return `<div class="case">${crumb('Cases','cases')}${lead('Case 01 · UCI Wine','Choose the rank before testing','Predict one of three cultivars from 13 measurements. Compare a compressed classifier to a majority guess and a full-feature classifier.')}
+  return `<div class="case">${crumb('Cases','cases')}${lead('UCI Wine','Rank selection for wine classification','Predict one of three cultivars from 13 measurements. Compare a compressed classifier to a majority guess and a full-feature classifier.')}
     ${metrics([['Observations',w.train.length+w.test.length],['Training',w.train.length],['Held out',w.test.length]])}
     <p>Aeberhard and Forina’s Wine data supply observed chemical measurements from Italy. The exercises add row IDs and partitions. The ID, cultivar and fold are excluded from the feature matrix. ${cites([15])}</p>
-    ${block('1. Fix the comparison',`<p>Shuffle within each class with seed 1701. Reserve the nearest whole number to one fifth of each class. Deal the other IDs cyclically into five validation folds within class. The resulting IDs are saved in <code>wine.csv</code>.</p>
+    ${block('Training and held-out wines',`<p>Shuffle within each class with seed 1701. Reserve the nearest whole number to one fifth of each class. Deal the other IDs cyclically into five validation folds within class. The resulting IDs are saved in <code>wine.csv</code>.</p>
     <p>Within each fold, subtract the fit mean and divide by the fit sample SD. Learn PCA on these fit rows. Project class centroids and held-out rows with the same axes. Predict the nearest centroid in Euclidean distance, breaking exact ties by lower class number. ${cites([8,14,16])}</p>
     ${details('Check the fitting partitions',table('One example of fold-specific scaling',['Fold','Fit n','Held n','Alcohol μ','Alcohol SD'],w.validation.map(f=>[f.fold,f.fit,f.held,fmt(f.mean[0]),fmt(f.sd[0])])) )}`)}
-    ${block('2. Select by validation',`<p>Pool out-of-fold predictions. Score ranks 1–12 by mean class recall and choose the smallest tied maximum. Baselines are shown for context and excluded from rank selection. ${cites([17])}</p>
-      <label for="wine-guess">Your predicted rank</label><select id="wine-guess">${seq(12,i=>`<option>${i+1}</option>`).join('')}</select>
-      <button data-validation class="primary">Inspect validation</button><section id="validation-result" tabindex="-1"></section>`)}
-    ${block('3. Score the frozen comparison',`<p>After rank selection, refit the scaler, axes and centroids on all training rows. The test table is one saved evaluation. Revisiting it never changes the model or the split.</p>
-      <button class="primary" data-test disabled>Reveal test results</button><p id="test-hint">Inspect validation first.</p><div id="test-result" tabindex="-1"></div>`)}
-    ${note('Audit question','If two classifiers tie here, have we shown one generalizes better? Identify the split and the metric before answering.')}
-    <div class="row">${jump('lab',19,'Try a low-variance counterexample')}${jump('exercise',10,'Reproduce the audit')}${downloadLink('examples','Code and data')}</div></div>`;
+    ${block('Rank selection by validation',`<p>Pool out-of-fold predictions. Score ranks 1–12 by mean class recall and choose the smallest tied maximum. Baselines are shown for context and excluded from rank selection. ${cites([17])}</p>
+      <label for="wine-rank">Rank for the validation comparison</label><select id="wine-rank">${seq(12,i=>`<option ${i+1===w.chosen?'selected':''}>${i+1}</option>`).join('')}</select>
+      <div id="validation-result" role="status">${validationSummary(w.chosen)}</div>
+      ${wineValidation()}<p>The selected training subspace explains ${pct(sum(w.model.shares.slice(0,w.chosen)))} of the standardized training energy after refitting. This percentage was not used for selection.</p>`)}
+    ${block('Held-out performance',`<p>After rank selection, refit the scaler, axes and centroids on all training rows. The test table is one saved evaluation. Revisiting it never changes the model or the split.</p>
+      <div id="test-result">${wineTest()}</div>`)}
+    ${note('Scope of the comparison','The two classifiers tie on balanced accuracy for this fixed test split. That tie does not establish which would generalize better to other samples.')}
+    <div class="row">${jump('lab',19,'Low-variance predictive signal')}${jump('exercise',10,'Reproduce the audit')}${downloadLink('examples','Code and data')}</div></div>`;
 }
-function showValidation(){
-  const k=Number($('#wine-guess').value), w=wcase;
-  $('#validation-result').innerHTML=`<p>Your rank ${k} scores ${pct(w.scores[k])} in validation. The declared rule selects <strong>rank ${w.chosen}</strong>. Selection uses unrounded values.</p>
-    ${wineValidation()}<p>The selected training subspace explains ${pct(sum(w.model.shares.slice(0,w.chosen)))} of the standardized training energy after refitting. This percentage was not used for selection.</p>`;
-  $('#validation-result').focus();
-  $('#wine-guess').disabled=true;
-  $('[data-validation]').disabled=true;
-  $('[data-test]').disabled=false;
-  $('#test-hint').textContent='The rank is fixed. You can now compare test predictions.';
+function validationSummary(k){
+  return `<p>Rank ${k} has validation balanced accuracy ${pct(wcase.scores[k])}. The fixed rule selects <strong>rank ${wcase.chosen}</strong> using unrounded values.</p>`;
 }
 
 function airwayTable(){
@@ -129,15 +123,15 @@ function airwayScores(set){
     ${details('Inspect the learned directions',table('Panel order · no division by feature SD',['Gene','Mean','Loading 1','Loading 2'],bio.genes.map((name,i)=>[name,fmt(r.mean[i]),...r.axes[i].map(x=>fmt(x))])))}`;
 }
 function airwayPage(){
-  return `<div class="case">${crumb('Cases','cases')}${lead('Case 02 · GSE52778','A change within each line','Follow a gene from an assigned fragment count to a paired difference. Then keep an entire cell line outside the fitted map.')}
+  return `<div class="case">${crumb('Cases','cases')}${lead('GSE52778','A change within each line','Follow a gene from an assigned fragment count to a paired difference. Then keep an entire cell line outside the fitted map.')}
     ${metrics([['Cell lines',bio.lines.length],['Selected runs',bio.samples.length],['Displayed genes',bio.genes.length]])}
     <p>Himes and colleagues studied primary airway smooth muscle cell lines. The Bioconductor <code>airway</code> object pairs untreated runs with dexamethasone runs, excluding albuterol. We use its original counts from version 1.34.0. The separately quantified <code>gse</code> object and Salmon examples are excluded. ${cites([18,19,20,21])}</p>
-    ${block('1. Verify the join',`<p>Use the SRR run accession to align assay columns to the deliberately reversed metadata. Each GSM sample maps to one run here. Confirm one untreated and one treated value per line.</p>${airwayTable()}
+    ${block('Assay and metadata alignment',`<p>Use the SRR run accession to align assay columns to the deliberately reversed metadata. Each GSM sample maps to one run here. Confirm one untreated and one treated value per line.</p>${airwayTable()}
     ${details('See the paired design',matrix('~ cell + dex · N61311 and untrt as reference',bio.design,bio.samples.map(r=>r.run),['Intercept',...bio.lines.slice(1),'trt'],'Run'))}`)}
-    ${block('2. Compare the paired changes',`<p>Take the first 32 genes in package order, including recorded zeros. Divide each count by that run’s total across all 63,677 genes and multiply by one million to obtain CPM. Use log₂(1 + CPM) for this descriptive calculation. Fit one baseline per line plus a common shift for treatment on all pairs. ${cites([19,22])}</p>
+    ${block('Paired expression differences',`<p>Take the first 32 genes in package order, including recorded zeros. Divide each count by that run’s total across all 63,677 genes and multiply by one million to obtain CPM. Use log₂(1 + CPM) for this descriptive calculation. Fit one baseline per line plus a common shift for treatment on all pairs. ${cites([19,22])}</p>
       <label for="gene">Gene ID</label><select id="gene">${bio.genes.map((g,j)=>`<option value="${j}">${g}</option>`).join('')}</select><div id="pairs" aria-live="polite">${pairView(0)}</div>`)}
-    ${block('3. Change the fitting population',`<p>Transpose to samples × genes, subtract the fitted mean of each feature and use two leading right singular vectors. Keep constant features unscaled. The transfer fit holds out N061011 as a pair. ${cites([6,14])}</p>
-      <label for="fit-set">Which rows define the map?</label>
+    ${block('Projection of a held-out pair',`<p>Transpose to samples × genes, subtract the fitted mean of each feature and use two leading right singular vectors. Keep constant features unscaled. The transfer fit holds out N061011 as a pair. ${cites([6,14])}</p>
+      <label for="fit-set">Rows used to fit the map</label>
       <select id="fit-set"><option value="transfer">Three training lines</option><option value="exploratory">All lines for exploration</option></select>
       <div id="map" aria-live="polite">${airwayScores('transfer')}</div>`)}
     ${note('What this supports','The displayed differences describe this panel under this transformation. Four lines, library composition and the arbitrary panel limit generalization. This is neither a differential-expression test nor evidence about treatment response in people.','warning')}

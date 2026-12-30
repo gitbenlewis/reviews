@@ -75,15 +75,16 @@ async function searchAndPractice(page) {
   await page.locator('a[href="#assays/compare/micro-c"]').click();
   await page.selectOption('#right-method', 'hi-c');
   assert.deepEqual(await page.locator('#contrast h2').allTextContents(), ['Micro-C','Hi-C']);
-  await go(page, 'cases/coordinates');
-  await page.click('[data-choice="0"]');
-  assert.match(await page.innerText('#feedback'), /Look again/);
-  await page.locator('[data-choice="1"]').press('Enter');
-  assert.match(await page.innerText('#feedback'), /fits the evidence/);
-  await page.locator('.actions a[href="#cases/coordinates/2"]').click();
-  await ready(page, 'cases/coordinates/2');
-  await page.locator('.actions a[href="#cases/coordinates/3"]').click();
-  await ready(page, 'cases/coordinates/3');
+  for (const suffix of ['', '/1', '/2', '/3']) {
+    await go(page, 'cases/coordinates'+suffix);
+    const body = await page.innerText('article');
+    assert.match(body,/Coordinates within a reference/);
+    assert.match(body,/CpG identity after remapping/);
+    assert.equal(await page.locator('[data-choice],#feedback').count(),0);
+  }
+  await page.locator('aside a[href="#lab/X01"]').click();
+  await ready(page,'lab/X01');
+  assert.match(await page.innerText('.result'), /hg19 RRBS/);
 }
 
 async function download(page, selector) {
@@ -137,6 +138,8 @@ async function otherViews(page) {
   assert.equal(await page.inputValue('#chemical'),'me3');
   assert.equal(await page.inputValue('#family'),'H3');
   await go(page,'histones/counts');
+  assert.equal(await page.innerText('main h1'),'Variants, residues and chemical labels');
+  assert.match(await page.innerText('main'),/Agreement across histone families/);
   await page.locator('main details summary').first().click();
   const firstLink = page.locator('main details[open] a').first();
   const [protein,site] = (await firstLink.innerText()).split(' ');
@@ -214,15 +217,16 @@ async function checkReader(page) {
     assert.ok((await download(page,action('download',key))).equals(fs.readFileSync(path.join(root,'output',name))), name);
   }
   await go(page,'lesson/A06');
-  await page.locator('.reading summary').first().press('Enter');
-  assert.equal(await page.locator('.reading details[open]').count(),1);
+  assert.match(await page.innerText('main'),/36 peak rows but only 22 distinct spans/);
+  await page.locator('aside details summary').first().press('Enter');
+  assert.equal(await page.locator('aside details[open]').count(),1);
   await page.emulateMedia({media:'print'});
   assert.ok(await page.locator('header').isHidden());
   const pdf = await page.pdf({format:'Letter'});
   assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
   await page.emulateMedia({media:'screen'});
   await page.waitForFunction(() => !document.querySelector('[data-print-opened]'));
-  assert.equal(await page.locator('.reading details[open]').count(),1);
+  assert.equal(await page.locator('aside details[open]').count(),1);
 }
 
 // Follow every generated deep link, including the route alternatives in selectors.
@@ -242,6 +246,7 @@ async function crawl(page) {
       const ids = [...document.querySelectorAll('[id]')].map(x=>x.id);
       if (main.dataset.route !== location.hash.slice(1) || main.querySelectorAll('h1').length !== 1 ||
           /This view could not be found|\bundefined\b|\bNaN\b/.test(main.innerText) ||
+          main.querySelector('[data-choice]') || /Check your reasoning|Guided cases?|Practice decisions/.test(main.innerText) ||
           new Set(ids).size !== ids.length || document.documentElement.scrollWidth > innerWidth + 1) invalid.push(route);
       for (const a of document.querySelectorAll('a[href^="#"]')) {
         const target = a.hash.slice(1);
@@ -306,8 +311,8 @@ async function run() {
         await ready(page,'practice');
         assert.equal(await page.getAttribute(action('menu'),'aria-expanded'),'false');
         await page.locator('a[href="#cases/coordinates"]').tap();
-        await page.locator('[data-choice="1"]').tap();
-        assert.match(await page.innerText('#feedback'), /fits the evidence/);
+        await ready(page, 'cases/coordinates');
+        assert.match(await page.innerText('article'), /CpG identity after remapping/);
       }
       for (const route of ['home','locus','accessibility/atac','histones','methylation','methylation/compare','structure',
         'structure/matrix','lesson/A02','lab/X20','practice','downloads','assays/compare','sources']) {

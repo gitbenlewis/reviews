@@ -249,6 +249,8 @@ h3{font-size:19px;letter-spacing:-.35px;line-height:1.35}
 .note{border-top:1px solid var(--line);background:#fcfbfe;padding:16px 28px;font-size:14px;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .two .card{padding:24px 26px}
+#case-studies article{break-inside:avoid}
+#case-studies p+p{margin-top:12px}
 p+p,h3+p,.kicker+h3,.kicker+p{margin-top:8px}
 .cite{font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:3px}
 details{border-top:1px solid var(--line);padding:15px 0}
@@ -385,11 +387,6 @@ h1{line-height:1.15}
 .rTrack span+span{background:#27938c}
 .cohort{width:100%;display:grid;grid-template-columns:122px 1fr;gap:8px;padding:10px 8px;border-radius:7px;font-size:15px;text-align:left;align-items:center}
 .cohort[aria-pressed=true]{background:#efe9f7;box-shadow:inset 0 0 0 1px #c6b1dc}
-.answer{display:flex;align-items:flex-start;text-align:left;gap:12px;width:100%;border:1px solid var(--line);padding:14px 16px;margin:10px 0;border-radius:10px;font-size:16px;font-weight:400}
-.answer b{color:#62448c}
-.answer:disabled{opacity:1;color:var(--ink);cursor:default}
-.answer.good{background:#e2f7f0;border-color:#2f8c75}
-.answer.miss{background:#fff0ea;border-color:#bd6648}
 .reset{color:var(--muted);font-size:14px;margin-top:12px}
 .primary{background:var(--wine);color:white}
 .primary:hover{background:#542980;color:white}
@@ -398,7 +395,6 @@ h1{line-height:1.15}
 #bibli a{line-height:1.4}
 #bibli small{margin-top:6px}
 dialog{max-height:85vh;max-height:85dvh}
-#quizBody .side{scroll-margin:105px 0 20px}
 @media(max-width:1040px){
  nav button{font-size:14px;flex-direction:column;gap:4px;padding:10px 0 8px}
  .charttop{display:block}.charttop .seg{margin-top:14px;width:fit-content}
@@ -439,8 +435,6 @@ dialog{max-height:85vh;max-height:85dvh}
  .charttop .seg{margin:0}
  .charttop .seg button{white-space:nowrap;padding:6px 9px;font-size:14px}
  .cohort{grid-template-columns:113px 1fr;padding:8px 4px;gap:4px;font-size:14px}
- .quiznums{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
- .quiznums button{padding:0}
  .next{font-size:14px;gap:6px}
  .next .btn{font-size:14px;padding:7px 10px}
  .row>.tag{flex-shrink:0}
@@ -466,15 +460,14 @@ dialog{max-height:85vh;max-height:85dvh}
  #demo .comparison{grid-template-columns:1fr}
 }
 @media(max-height:500px){nav{position:relative}}
-@media print{nav,.next,.btn,.quiznums,.reset{display:none!important}}
+@media print{nav,.next,.btn,.reset{display:none!important}}
 
 @media(max-width:760px){
  #plate{height:clamp(118px,32vw,155px);top:0;right:-8%;width:46%;-webkit-mask-image:radial-gradient(ellipse at 56% 46%,#000 32%,transparent 70%);mask-image:radial-gradient(ellipse at 56% 46%,#000 32%,transparent 70%)}
  .hero .wrap{padding:16px 0}
  h1{margin:6px 0 12px}
  .hero p{line-height:1.4}
- #quizBody .side{scroll-margin-top:100px}
- .next button,nav button,.picks button,.btn,.answer{appearance:none;-webkit-appearance:none}
+ .next button,nav button,.picks button,.btn{appearance:none;-webkit-appearance:none}
  .range{height:40px}
  footer .row{display:flex;flex-wrap:wrap;gap:2px 15px}
  footer .row>div{width:100%}

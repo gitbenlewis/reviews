@@ -12,7 +12,7 @@ function amlLink(i){
 }
 function amlBanner(){
   return `<a class="case-banner" href="#aml"><div><p class="eyebrow">Clinical case · Fictional AML trial</p>
-  <h2>Which deaths count?</h2><p>Follow a participant from the clinical data course into a regression model. Find out why seven recorded deaths fall outside the analysis.</p></div>
+  <h2>Survival at the analysis cutoff</h2><p>Seven deaths in the complete trial record occurred after the analysis cutoff. The model uses follow-up available at that date.</p></div>
   <div class="case-count"><strong>61</strong><small>Recorded deaths</small></div>
   <div class="case-count"><strong>54</strong><small>At the cutoff</small></div>
   <span class="under">Explore LUMEN-301 →</span></a>`;
@@ -23,7 +23,7 @@ function amlRecords(c,r){
   const last=a.people.find(p=>p.afterCutoff);
   const mix=a.people.find(p=>p.SAFFL==='Y'&&p.TRT01A!==p.TRT01P);
   const no=a.people.find(p=>p.SAFFL==='N');
-  c.hint('Try three records where the denominator or timing matters.');
+  c.hint('These records illustrate treatment assignment, missing exposure and follow-up timing.');
   c.button('person',amlId(last),'Death after cutoff · '+amlId(last));
   c.button('person',amlId(mix),'Different kit · '+amlId(mix));
   c.button('person',amlId(no),'No dose · '+amlId(no));
@@ -38,9 +38,9 @@ function amlRecords(c,r){
       ['ADSL','Complete extract · DTHDT',r.DTHDT||'No recorded death']
     ],'Fictional participant trace')}
     ${r.afterCutoff?note('Why this death is censored','The last evidence of being alive is dated '+r.OSADT+'. The recorded death on '+r.DTHDT+' is later than the 30 June 2026 cutoff. The analysis uses '+r.OSAVAL+' days and CNSR = 1. The later death must stay out of that snapshot.','warn'):
-      r.TRT01P!==r.TRT01A?note('Which arm?','The participant stays in the '+r.TRT01P.toLowerCase()+' group for randomized endpoints. '+(r.SAFFL==='N'?'Without a dose, the participant is absent from the safety analysis.':'The received kit differs from the assigned arm. Use the first actual arm for the descriptive laboratory comparison.'),'warn'):
+      r.TRT01P!==r.TRT01A?note('Planned assignment','The participant stays in the '+r.TRT01P.toLowerCase()+' group for randomized endpoints. '+(r.SAFFL==='N'?'Without a dose, the participant is absent from the safety analysis.':'The received kit differs from the assigned arm. Use the first actual arm for the descriptive laboratory comparison.'),'warn'):
       note('Read the end of follow-up',r.OSEVNTDESC+' on '+r.OSADT+'. The analysis time includes the randomization day. An event has CNSR = 0 and a censored observation has CNSR = 1.')}
-    <h3>What changes at the cutoff?</h3>
+    <h3>Status at the cutoff</h3>
     ${metrics(['Complete death dates',a.completeDeaths],['After cutoff',a.afterCutoff],['OS events',a.OS.events],['Censored',a.n-a.OS.events])}
     <p>Never infer events from a nonempty death-date field alone. The study’s time-to-event table applies the cutoff first. No outcome, future treatment history or follow-up measurement enters the baseline models.</p>
     ${foldTable(['Participant','Last known alive','Later death','OS days'],a.people.filter(p=>p.afterCutoff).map(p=>[p.USUBJID,p.OSADT,p.DTHDT,p.OSAVAL]),'Trace all post-cutoff deaths')}
@@ -107,7 +107,7 @@ function amlSurvival(c,r){
     plot({title:os?'Overall survival':'Event-free survival',unit:'Kaplan–Meier estimate',axis:'Days from randomization',ylim:[0,1],xlim:[0,last],cursor:day,
       series:z.arms.map(({steps},i)=>series(a.arms[i],[1,...steps.map(v=>v.s)],{x:[0,...steps.map(v=>v.day)],step:true})),
       caption:'Unadjusted curves by assigned arm. The dashed vertical line marks the selected day. Few people remain late in follow-up.'})+
-    '<h3>Day '+day+' · who is at risk?</h3>'+grid(names,at,'Risk sets on day '+day)+
+    '<h3>Day '+day+' · risk sets</h3>'+grid(names,at,'Risk sets on day '+day)+
     (os?note('Why day 118 matters','In the control arm, 55 participants are at risk. One dies and one is censored. Both count in the denominator. Only the death reduces survival, so the multiplier is 54/55. The next risk set contains 53 people.'):
       note('Why the curve drops immediately','The course assigns 25 induction failures and 4 deaths before remission to day 1. It also censors 6 people without an evaluable induction response on day 1. These assignments reflect the endpoint definition. They do not date 29 physical events to the day of randomization.','warn'))+
     note(r.USUBJID+' · '+code,r[code+'EVNTDESC']+' on analysis day '+r[code+'AVAL']+' (CNSR = '+r[code+'CNSR']+'). '+(day<=r[code+'AVAL']?'This participant belongs to the '+r.TRT01P.toLowerCase()+' risk set just before day '+day+'.':'This participant has already left the risk set.'))+
@@ -133,13 +133,13 @@ function amlValidation(c,r){
     grid(['People','Control','Experimental','RESP yes','CR yes','With labs'],[['Training',train],['Held out',test]].map(([label,people])=>[label,...a.arms.map(a=>people.filter(p=>p.TRT01P===a).length),count(people,'RESP'),count(people,'CR'),people.filter(p=>p.visits.length).length]),'Assignments and outcomes by partition')+
     note('Keep one person together',r.USUBJID+' is in fold '+r.fold+'. '+(k===String(r.fold)?'Each fit used for this participant’s predictions excludes this entire fold.':'This participant belongs to the training partition for the selected fold.')+' The split balances planned arms. It uses no outcome information.')+
     foldTable(['Participant','Planned','RESP','Predicted','CR','Predicted','Visits'],test.map(p=>[p.USUBJID,p.TRT01P,p.RESP,pct(p.RESP_prob),p.CR,pct(p.CR_prob),p.visits.length]),'Inspect predictions for fold '+k)+
-    '<h3>Do age and assignment improve predictions?</h3>'+
+    '<h3>Prediction errors with age and assignment</h3>'+
     grid(['Endpoint','Predictor','Brier ↓','Log loss ↓','AUC ↑','Pairs'],['RESP','CR'].flatMap(code=>['model','reference'].map(m=>{
       const q=a[code][m];
       return [code,m==='model'?'Age + assignment':'Training fraction',num(q.brier,5),num(q.logLoss,5),num(q.auc,3),q.pairs];
     })),'Out-of-fold binary scores')+
     '<p>The Brier score averages squared probability errors. Log loss penalizes confident errors. Lower is better for each. For the area under the ROC curve (AUC), compare a responder and a nonresponder scored by the same fit. Weight each fold by its eligible pairs. The training fraction ties every pair within a fold and earns 0.5.</p>'+
-    '<h3>What about new participants’ lab values?</h3>'+
+    '<h3>Lab measurements in new participants</h3>'+
     grid(['Predictor','MAE by person','MAE by measurement'],[['Random intercept',v.error],['Training visit mean',v.reference]].map(([t,p])=>[t,num(p.person,5),num(p.row,5)]),'Held-out mean absolute error in 10⁹/L')+
     '<p>Refit on the other four folds. A new person has no estimated individual intercept, so predict with fixed effects only. Averaging absolute errors first within each person gives everyone equal weight. Averaging across measurements gives frequent visitors more influence. Units are 10⁹/L.</p>'+
     note('The simpler benchmarks hold up','The two logistic fits have higher Brier scores than the training fractions. The repeated-visit model also has slightly higher mean absolute error than visit means alone. These small differences describe one internal split of fictional data. The survival fits above estimate associations and have no held-out prediction scores.','warn');

@@ -1,4 +1,4 @@
-window.PdacBiology = function({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,questionMarkup,wireQuestions,replace,byId,positionLink}){
+window.PdacBiology = function({view,esc,cite,go,arrow,heading,sectionNav,picker,choose,browse,fields,limit,links,replace,byId,positionLink}){
 const $=(sel,el=view)=>el.querySelector(sel);
 const $$=(sel,el=view)=>Array.from(el.querySelectorAll(sel));
 const anatomyRefs=['b-anatomy','b-vascular'];
@@ -182,7 +182,7 @@ const landmarks=[
   {id:'duodenum',name:'Duodenum',pattern:'The first segment of the small intestine curves around the pancreatic head. Its inner border meets the ducts in this view.',site:'b-head'},
   {id:'spleen',name:'Spleen',pattern:'The tail of the pancreas narrows toward the spleen on the person’s left. Nearby vessels run between the two organs.',site:'b-tail'},
   {id:'portal',name:'Portal vein',pattern:'Behind the neck of the pancreas the superior mesenteric and splenic veins join to form the portal vein.',site:'b-neck'},
-  {id:'splenic-artery',name:'Splenic artery',pattern:'The winding artery runs along the upper border of the gland toward the spleen. The illustration shows selected branches.',site:'b-body'},
+  {id:'splenic-artery',name:'Splenic artery',pattern:'The winding artery runs along the upper border of the gland toward the spleen. Only selected branches are shown.',site:'b-body'},
   {id:'splenic-vein',name:'Splenic vein',pattern:'This vein runs behind the pancreatic body from the spleen toward its junction with the superior mesenteric vein.',site:'b-body'},
   {id:'smv',name:'Superior mesenteric vein',pattern:'The vein passes behind the pancreatic neck and in front of the uncinate process. Here it lies on the person’s right side of the accompanying artery.',site:'b-neck'},
   {id:'sma',name:'Superior mesenteric artery',pattern:'The artery passes behind the neck and in front of the uncinate process. This view makes the gland translucent to reveal that course.',site:'b-uncinate'}
@@ -253,7 +253,7 @@ function siteView(id,home=false,requestedLayer){
       <div class="cover-text">
         ${home?`<div class="eyebrow">An illustrated review</div>
           <h1>Pancreatic ductal <br><em>adenocarcinoma</em></h1>
-          <p class="intro">How does the mix of cells in a biopsy shape a DNA result? Follow the evidence from anatomy to a clinical trial.</p>
+          <p class="intro">The cells captured in a pancreatic biopsy influence which tumor variants a DNA test can detect. </p>
           <div class="start-links">${go('chapter/1','Start reading','primary-button')}${arrow('chapters','All '+D.chapters.length+' chapters')}</div>
           <div class="review-date">Evidence through 22 December 2026</div>
           ${go('downloads','Guide and downloads','mobile-guide')}`:
@@ -263,12 +263,12 @@ function siteView(id,home=false,requestedLayer){
       <div id="site-result" aria-live="polite"></div>
     </section>
     ${home?`<nav class="first-questions" aria-label="Explore the atlas">
-      <h2>Choose a starting point</h2>
+      <h2>Evidence by topic</h2>
       <div>
-        <a href="#specimens"><span>01 <i>·</i> Pathology</span>What did the biopsy capture?</a>
-        <a href="#variants/b-g12d"><span>02 <i>·</i> Variants</span>Which KRAS allele?</a>
-        <a href="#labs/spatial"><span>03 <i>·</i> Tissue</span>Which cells sit together?</a>
-        <a href="#trials"><span>04 <i>·</i> Studies</span>Who entered the trial?</a>
+        <a href="#specimens"><span>01 <i>·</i> Pathology</span>Biopsy findings</a>
+        <a href="#variants/b-g12d"><span>02 <i>·</i> Variants</span>KRAS alleles</a>
+        <a href="#labs/spatial"><span>03 <i>·</i> Tissue</span>Cellular neighborhoods</a>
+        <a href="#trials"><span>04 <i>·</i> Studies</span>Trial populations</a>
       </div>
     </nav>
     <div class="first-links">${arrow('cases','Follow the '+D.cases.length+' cases')+arrow('labs','Open the interactive labs')+arrow('downloads','Save a guide or dataset')}</div>`:''}`;
@@ -318,19 +318,19 @@ function siteView(id,home=false,requestedLayer){
 }
 
 function assays(id){
-  browse({route:'assays',id,title:'What can the test establish?',
+  browse({route:'assays',id,title:'Diagnostic tests and their limits',
     intro:'Look at the specimen and the observation before interpreting a stain or a molecular result.',
     hint:'Test or material',
     article:r=>`<div class="smallcap">Test and specimen</div><h2>${esc(r.name)}</h2>
       <p class="record-lead">${esc(r.material)}</p>
       ${fields(r,{observation:'Observation',interpretation:'Interpretation'})}
-      ${limit(r)}${references(r)}${links([['specimens','Try a specimen'],['subtypes','Compare molecular classes'],
+      ${limit(r)}${references(r)}${links([['specimens','Specimen examples'],['subtypes','Compare molecular classes'],
         r.id==='b-ctdna'?['labs/liquid','Read a plasma result']:['labs/purity','Explore sample purity'],['chapter/14','Read about testing']])}`
   });
 }
 function specimens(id){
   const row=byId(D.specimens,id)||D.specimens[0],n=D.specimens.indexOf(row);
-  view.innerHTML=sectionNav('specimens')+heading('Pathology exercise','Read a specimen','These are fictional reports. Consider which interpretation the findings support, then choose an answer.')+
+  view.innerHTML=sectionNav('specimens')+heading('Pathology','Specimen interpretation','These fictional reports pair the findings in each specimen with the evidence for an interpretation and its limits.')+
     `<div class="specimens">
       <div class="slides"><nav aria-label="Fictional specimens">${D.specimens.map((s,i)=>
         `<a href="#specimens/${esc(s.id)}" ${s===row?'aria-current="page"':''}><span>${i+1}</span>${esc(s.name)}</a>`).join('')}</nav>
@@ -338,11 +338,11 @@ function specimens(id){
           <p>${esc(row.presentation)}</p>${fields(row,{findings:'Reported findings'})}${references(row)}
         </div>
       </div>
-      <article id="specimen-question" data-record="${esc(row.id)}">${questionMarkup(row)}
+      <article data-record="${esc(row.id)}">
+        <h2>${esc(row.interpretation)}</h2><p>${esc(row.explanation)}</p>
         ${links([['assays','Review the tests'],D.specimens[n+1]&&['specimens/'+D.specimens[n+1].id,'Next specimen'],['chapter/4','Read the pathology chapter']])}
       </article>
     </div>`;
-  wireQuestions(row.id,[row]);
 }
 
 function subtypes(id){
@@ -353,7 +353,7 @@ function subtypes(id){
     'b-hrd':[['chapter/13','Hereditary risk and DNA repair'],['trials/c-polo','Maintenance study']],
     'b-msi':[['chapter/14','Read about testing'],['assays/b-mmr','Mismatch repair testing']]
   };
-  browse({route:'subtypes',id,title:'How is a group defined?',
+  browse({route:'subtypes',id,title:'DNA and expression subtypes',
     intro:'A DNA alteration and an expression pattern describe different dimensions of a tumor. These groups can overlap. Check which test supports each finding.',
     hint:'Gene or finding',
     article:r=>{
@@ -477,7 +477,7 @@ function pathways(id){
     stroma:['labs/spatial','Explore tissue neighborhoods'],immune:['labs/spatial','Explore tissue neighborhoods'],
     nrg1:['subtypes/b-nrg1','NRG1 fusions']
   };
-  view.innerHTML=sectionNav('pathways')+heading('Cell biology','Follow a pathway','Read each sequence with the model used in the study. Which links are direct observations and which are interpretations?')+
+  view.innerHTML=sectionNav('pathways')+heading('Cell biology','Follow a pathway','Each pathway links observations from a particular model to a proposed mechanism.')+
     `<div class="path-select">
       <div role="group" aria-label="Pathway models">${D.pathways.map(r=>`<button data-path="${esc(r.id)}" type="button" title="${esc(r.name)}">${esc(names[r.id.slice(7)])}</button>`).join('')}</div>
       ${picker('pathways-select','Pathway model',choose(D.pathways,r=>r.name,row.id))}

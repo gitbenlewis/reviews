@@ -1,14 +1,14 @@
 const parts=[
- ['Frame the question','Reject the perfect forecast and define a fair comparison.'],
- ['Ordinary least squares','Follow the path from a residual to an interval.'],
- ['Diagnostics and feature engineering','Find what the fitted line leaves behind.'],
- ['Generalized linear models','Match measurements, probabilities and rates to a link.'],
- ['Regularization and high dimensions','Trade flexibility for stability and compress many predictors.'],
- ['Flexible regression','Find the cost of fitting a bend, a tail or an interaction.'],
- ['Mixed effects and repeated observations','Decide what can be learned from other members of a group.'],
- ['Survival and hazard ratios','Rebuild the risk set and distinguish a rate from a probability.'],
- ['Cross-validation and selection','Keep every learned step on the right side of a split.'],
- ['Evaluate and communicate','Choose a loss, assess transfer and defend a conclusion.']
+ ['Prediction targets and timing', 'A daily rental count becomes known after the staffing decision.'],
+ ['Ordinary least squares', 'A fitted line summarizes average duration and uncertainty for a single job.'],
+ ['Diagnostics and feature engineering', 'Residuals and influential observations reveal how feature choices shape a fit.'],
+ ['Generalized linear models', 'Families describe variation. Links connect means, probabilities and rates to predictors.'],
+ ['Regularization and high dimensions', 'Shrinkage and dimension reduction can stabilize predictions from many inputs.'],
+ ['Flexible regression', 'Curves, trees and quantiles capture different features of the outcome distribution.'],
+ ['Mixed effects and repeated observations', 'Related visits share information and uncertainty.'],
+ ['Survival and hazard ratios', 'Changing risk sets connect event rates to survival probabilities.'],
+ ['Cross-validation and selection', 'The split controls what is known during model selection and fitting.'],
+ ['Model evaluation and transfer', 'Losses, calibration and uncertainty determine which claims the comparison supports.']
 ];
 const exercises=['Forecast errors','Line and influence','Categories and interactions','Odds and exposure',
  'Bias and shrinkage','Components and screening','Repeated observations','Event times and Cox regression',
@@ -32,11 +32,11 @@ function markAssessment(){
 }
 const main=$('#main');
 const link=(path,text,cls='')=>`<a class="${cls}" href="#${e(path)}">${e(text)}</a>`;
-const lessonLink=k=>link('lesson/'+k,digits(k)+' · '+D.lessons[k-1].title);
-const labLink=k=>link('lab/'+k,digits(k)+' · '+D.labs[k-1].title);
+const lessonLink=k=>link('lesson/'+k,D.lessons[k-1].title);
+const labLink=k=>link('lab/'+k,D.labs[k-1].title);
 const pathWithState=()=>route+(item?'/'+item:'')+(state.size?'?'+state:'');
 const section=(label,title,lead='')=>`<div class="section-intro"><p class="eyebrow">${e(label)}</p><h1>${e(title)}</h1>${lead?`<p class="lead">${e(lead)}</p>`:''}</div>`;
-const chapterNav=(kind,k,list)=>`<nav class="pager" aria-label="Adjacent ${kind}s">${k>1?link(kind+'/'+(k-1),'← '+list[k-2].title):link(kind+'s','← All '+kind+'s')}${k<list.length?link(kind+'/'+(k+1),list[k].title+' →'):link('library/data','Data and exercises →')}</nav>`;
+const chapterNav=(kind,k,list)=>`<nav class="pager" aria-label="Related topics">${k>1?link(kind+'/'+(k-1),'← '+list[k-2].title):link(kind+'s',kind==='lesson'?'← All methods':'← All analyses')}${k<list.length?link(kind+'/'+(k+1),list[k].title+' →'):link('library/data','Data and code →')}</nav>`;
 const download=(part,caption)=>`<button class="download" data-zip="Regression-${part}.zip">${e(caption)} ↓</button>`;
 function citations(ids,title='Sources and locations'){
   const groups=[...new Set(ids.map(k=>sourceById[k]))];
@@ -82,59 +82,51 @@ function home(){
   return `<section class="hero">
   <div class="hero-text"><p class="eyebrow"><span class="ruler"></span>An interactive field guide</p>
   <h1>Regression and <em>statistical learning</em></h1>
-  <p class="lead">A model predicts daily bike rentals perfectly. Would you use it to plan tomorrow’s staffing?</p>
-  <div class="actions">${link('lab/1','Investigate the forecast →','primary')}${link('lessons','Browse 50 lessons','under')}</div>
+  <p class="lead">A flexible curve can fit noise along with the signal. Across repeated samples, training error and prediction error can move in opposite directions.</p>
+  <div class="actions">${link('lab/1','Investigate the forecast →','primary')}${link('lessons','Browse methods','under')}</div>
   </div><div class="hero-demo">${heroChart()}</div></section>
-  <section class="route-map"><div class="strip-heading"><h2>The 15-minute route</h2><span>Three experiments · No code required</span></div>
-  <div class="route-links">${[[1,'Spot the leak','Choose what you know before the first rental.'],[9,'Fit the noise','Watch training error fall as new data get harder to predict.'],[20,'Defend a decision','Audit a claim and take your model report with you.']].map(([id,title,text],i)=>
-    `<a class="route-step" href="#lab/${id}"><span class="step-no">${digits(i+1)}</span><span><strong>${e(title)} <i>↗</i></strong><small>${e(text)}</small></span></a>`).join('')}</div></section>
+  <section class="route-map"><div class="strip-heading"><h2>Prediction in practice</h2></div>
+  <div class="route-links">${[[1,'Information leakage','Same-day counts reconstruct a total after closing.'],[9,'Overfitting','Repeated fits separate bias, variance and noise.'],[20,'Forecast evaluation','A comparison on future dates tests a staffing forecast.']].map(([id,title,text])=>
+    `<a class="route-step" href="#lab/${id}"><span><strong>${e(title)} <i>↗</i></strong><small>${e(text)}</small></span></a>`).join('')}</div></section>
   ${amlBanner()}
-  <section class="browse"><div class="strip-heading"><h2>Inside the atlas</h2>${link('lessons','View all 50 lessons →')}</div>
-  <div class="parts">${parts.map(([title,desc],i)=>`<a href="#lessons/${i+1}"><span>${digits(i+1)}</span><div><strong>${e(title)}</strong><small>${e(desc)}</small></div><i>→</i></a>`).join('')}</div></section>`;
+  <section class="browse"><div class="strip-heading"><h2>Inside the atlas</h2>${link('lessons','All methods →')}</div>
+  <div class="parts">${parts.map(([title,desc],i)=>`<a href="#lessons/${i+1}"><div><strong>${e(title)}</strong><small>${e(desc)}</small></div><i>→</i></a>`).join('')}</div></section>`;
 }
 function lessonIndex(k) {
-  return section('Study guide · 10 parts','Lessons','Follow a problem from the first observation to the final evaluation. Each lesson includes a worked example and two questions.')+
-    `<div class="index-layout"><nav class="toc" aria-label="Lesson parts">${link('lessons','All lessons',k?'':'active')}${parts.map(([t],i)=>link('lessons/'+(i+1),digits(i+1)+'  '+t,k===i+1?'active':'')).join('')}</nav>
+  return section('Regression and statistical learning','Statistical methods','Worked examples connect the choice of outcome, assumptions about the data and evidence for predictions on new observations.')+
+    `<div class="index-layout"><nav class="toc" aria-label="Method groups">${link('lessons','All methods',k?'':'active')}${parts.map(([t],i)=>link('lessons/'+(i+1),t,k===i+1?'active':'')).join('')}</nav>
     <div>${parts.map(([title,desc],i)=>!k||i===k-1?
-    `<section class="part"><p class="eyebrow">Part ${digits(i+1)}</p><h2>${e(title)}</h2><p>${e(desc)}</p>
-    ${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="index-entry" href="#lesson/${l.id}"><span>${digits(l.id)}</span><div><strong>${e(l.title)}</strong><small>${e(l.question)}</small></div><i>↗</i></a>`).join('')}</section>`:'').join('')}
-    ${k?link(k<10?'lessons/'+(k+1):'labs',k<10?'Next part →':'All labs →','primary'):''}</div></div>`;
-}
-function quizCard(q,i){
-  const selected=state.get('q'+i), answered=selected!==null&&q.options[+selected]!==undefined;
-  const correct=answered&&+selected===q.answer;
-  return `<fieldset class="quiz"><legend>${i+1}. ${e(q.q)}</legend>${q.options.map((option,j)=>
-    `<button data-set="q${i}" data-to="${j}" aria-pressed="${selected===String(j)}" class="${selected===String(j)?correct?'good':'bad':''}"><span>${'ABCDEF'[j]}</span>${e(option)}</button>`).join('')}
-    ${answered?note(correct?'Correct':'Look again · '+q.options[q.answer],q.why,correct?'':'warn'):''}</fieldset>`;
+    `<section class="part"><h2>${e(title)}</h2><p>${e(desc)}</p>
+    ${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="index-entry" href="#lesson/${l.id}"><div><strong>${e(l.title)}</strong><small>${e(l.lead)}</small></div><i>↗</i></a>`).join('')}</section>`:'').join('')}
+    ${k?link(k<10?'lessons/'+(k+1):'labs',k<10?parts[k][0]+' →':'All analyses →','primary'):''}</div></div>`;
 }
 function lesson(l){
   const p=Math.floor((l.id-1)/5);
-  return `<nav class="crumb">${link('lessons','Lessons')} <span>/</span> ${link('lessons/'+(p+1),parts[p][0])}</nav>
-    <article><div class="lesson-heading">${section('Lesson '+digits(l.id)+' of 50',l.title,l.question)}</div>
-    <div class="lesson-spread"><div class="prose"><h2>${e(l.lead)}</h2>${l.explain.map(v=>'<p>'+e(v)+'</p>').join('')}
+  return `<nav class="crumb">${link('lessons','Methods')} <span>/</span> ${link('lessons/'+(p+1),parts[p][0])}</nav>
+    <article><div class="lesson-heading">${section('Regression and statistical learning',l.title,l.lead)}</div>
+    <div class="lesson-spread"><div class="prose">${l.explain.map(v=>'<p>'+e(v)+'</p>').join('')}
     <div class="formula">${formulaMarkup(l.formula)}</div>
     <details><summary>How the equation works</summary><p>${e(l.math)}</p></details></div>
     <aside>${plot(l.figure)}<div class="callout"><span class="eyebrow">Worked example</span><p>${e(l.worked)}</p></div></aside></div>
-    <div class="reading-end">${note('What can go wrong',l.caution,'warn')}
-    <div class="lab-jump"><div><span class="eyebrow">Try lab ${digits(l.lab)}</span><h3>${e(D.labs[l.lab-1].title)}</h3></div>
-    ${link('lab/'+l.lab,'Open lab →','primary')}</div>
+    <div class="reading-end">${note('Interpretation and limits',l.caution,'warn')}
+    <div class="lab-jump"><div><span class="eyebrow">Interactive analysis</span><h3>${e(D.labs[l.lab-1].title)}</h3></div>
+    ${link('lab/'+l.lab,'View analysis →','primary')}</div>
     ${amlLink(l.id)}${citations(l.refs)}</div>
-    <section class="checks"><div class="strip-heading"><h2>Check your reasoning</h2><button data-reset>Reset answers</button></div><div class="two">${l.quiz.map(quizCard).join('')}</div></section>
     ${chapterNav('lesson',l.id,D.lessons)}</article>`;
 }
 function labIndex(){
-  return section('Practice · 20 interactive labs','Labs','Change an assumption, inspect the result and compare it with the same calculation in Python, R, Rust and Python + Rust.')+
-  `<div class="lab-directory">${exercises.map((name,i)=>`<section><p class="eyebrow">Exercise ${digits(i+1)}</p><h2>${e(name)}</h2>
-  ${D.labs.slice(i*2,i*2+2).map(l=>`<a class="index-entry" href="#lab/${l.id}"><span>${digits(l.id)}</span><div><strong>${e(l.title)}</strong><small>${e(l.question)}</small></div><i>↗</i></a>`).join('')}</section>`).join('')}</div>`;
+  return section('Models and data','Interactive analyses','Each analysis pairs a figure or table with reproducible calculations in Python, R, Rust and Python + Rust.')+
+  `<div class="lab-directory">${exercises.map((name,i)=>`<section><h2>${e(name)}</h2>
+  ${D.labs.slice(i*2,i*2+2).map(l=>`<a class="index-entry" href="#lab/${l.id}"><div><strong>${e(l.title)}</strong><small>${e(l.intro)}</small></div><i>↗</i></a>`).join('')}</section>`).join('')}</div>`;
 }
 
 const modelRows=[['target','Quantity estimated'],['formula','Equation or criterion'],['loss','How it fits'],['scale','How to read a coefficient'],['assume','Assumptions'],['tune','Training choices'],['check','Diagnostic'],['validate','Fair evaluation'],['trade','When it helps and when it fails']];
 function compare(){
   const c=new Controls();
-  const outcome=c.choose('outcome','What is measured?',[['continuous','Continuous'],['binary','Binary event'],['count','Count or rate'],['positive','Strictly positive, skewed'],['time','Censored time to event'],['unknown','Outcome not yet defined'],['any','All outcome types']],'continuous');
+  const outcome=c.choose('outcome','Outcome type',[['continuous','Continuous'],['binary','Binary event'],['count','Count or rate'],['positive','Strictly positive, skewed'],['time','Censored time to event'],['unknown','Outcome not yet defined'],['any','All outcome types']],'continuous');
   const unit=c.choose('unit','Independent unit',[['row','Independent observation'],['person','Person, donor or site'],['day','Ordered day'],['unknown','Unknown']],'row');
   const rep=c.choose('repeat','Repeated observations',[['no','One per unit'],['yes','Repeated within unit']],'no');
-  const horizon=c.choose('horizon','Where will it be used?',[['same','New rows, same setting'],['future','Future dates'],['new','New group or site'],['known','Later visit, known group'],['unknown','Undecided']],'same');
+  const horizon=c.choose('horizon','Prediction setting',[['same','New rows, same setting'],['future','Future dates'],['new','New group or site'],['known','Later visit, known group'],['unknown','Undecided']],'same');
   const size=c.choose('size','Effective sample size',[['any','No size constraint'],['small','Few independent observations'],['wide','More predictors than units'],['large','Many independent units']],'any');
   const missing=c.choose('missing','Missing values',[['none','Complete inputs'],['some','Some predictors missing'],['event','Outcome or follow-up missing'],['absent','Feature unavailable at prediction']],'none');
   const need=c.choose('need','Main aim',[['either','Compare methods'],['explain','Read an adjusted coefficient'],['predict','Predict new outcomes'],['causal','Estimate an intervention effect']],'either');
@@ -176,12 +168,12 @@ function compare(){
     const picks=[a,b].filter(Boolean).map(k=>list.find(m=>m.key===k));
     body=note(manual?'Manual comparison · all outcomes':list.length+' eligible '+(list.length===1?'method':'methods'),
       (manual?'This view ignores outcome and grouping filters. Check applicability before comparing. ':'')+strategy)+
-      '<div class="method-pair">'+picks.map(m=>`<article><p class="eyebrow">Lesson ${digits(m.lesson)}</p><h2>${e(m.name)}</h2>
+      '<div class="method-pair">'+picks.map(m=>`<article><p class="eyebrow">${e(parts[Math.floor((m.lesson-1)/5)][0])}</p><h2>${e(m.name)}</h2>
       <dl>${modelRows.map(([key,label])=>`<div><dt>${e(label)}</dt><dd class="${key==='formula'?'equation':''}">${key==='formula'?formulaMarkup(m[key]):e(m[key])}</dd></div>`).join('')}</dl>
       ${lessonLink(m.lesson)}<p>${referenceRow(D.lessons[m.lesson-1].refs)}</p></article>`).join('')+'</div>';
   }else body=note('Insufficient information for a recommendation',q.join(' '),'warn')+link('lesson/2','Define the unit and horizon →','under');
   return section('Model finder · '+D.methods.length+' methods','Compare models','Start with the decision. These filters narrow the methods covered here. They cannot certify a model or determine the sample size you need.')+
-    `<div class="workbench"><aside class="controls"><div class="control-head"><h2>Your task</h2><button data-reset>Reset</button></div>${c.html}</aside><div class="results">
+    `<div class="workbench"><aside class="controls"><div class="control-head"><h2>Analysis settings</h2><button data-reset>Reset</button></div>${c.html}</aside><div class="results">
     ${body}<div class="shortcuts"><h3>Useful comparisons</h3>
     ${link('compare?left=lasso&right=elastic','Lasso and elastic net')}
     ${link('compare?left=pcr&right=pls','PCR and PLS')}
@@ -203,29 +195,29 @@ function library(tab){
     const ref=Number(state.get('ref'));
     const chosen=[...sources.values()].find(z=>z.number===ref);
     body=`<div class="source-list">${chosen?sourceItem(chosen)+link('library/sources','All sources →','under'):
-      `<p>Methods review · 29 December 2026. These ${sources.size} linked resources are selected for teaching. Lesson and lab notes identify the relevant sections. External pages need internet access. Software version labels describe the analyses or linked edition. Online manuals can change.</p>
+      `<p>Methods review · 29 December 2026. These ${sources.size} linked resources are selected for teaching. Method and analysis notes identify the relevant sections. Software version labels describe the analyses or linked edition. Online manuals can change.</p>
       <label class="filter">Find a source<input type="search" id="filter" placeholder="Author, title or section" autocomplete="off"></label>
       ${[...sources.values()].map(r=>'<div data-filter>'+sourceItem(r)+'</div>').join('')}<p id="empty" hidden>No sources match.</p>`}</div>`;
   }else{
     body=`<div class="resources">
-    <article><p class="eyebrow">01 · Print</p><h2>Reference guide</h2><p>Follow the decision tree, work through the illustrated lessons and check the answer key. The PDF is a separate companion to this reader.</p><a class="download" href="output/pdf/Regression-reference-guide.pdf" download>Get the guide · PDF ↓</a></article>
-    <article><p class="eyebrow">02 · Reproduce</p><h2>Worked examples</h2><p>Ten exercises in Python, R, Rust and Python + Rust with fixed inputs, a worked guide, scripts and expected results. Extract the ZIP before opening its README.</p>${download('examples','Exercises · ZIP')}</article>
-    <article><p class="eyebrow">03 · Inspect</p><h2>Evidence and code</h2><p>Get the data dictionary, evaluation plan, model scripts, split assignments, saved predictions and lesson records. Start with methods/reproduce.md.</p>${download('evidence','Evidence · ZIP')}</article>
+    <article><p class="eyebrow">Print</p><h2>Reference guide</h2><p>The illustrated guide pairs model comparisons and equations with worked case studies. The PDF is a separate companion to this reader.</p><a class="download" href="output/pdf/Regression-reference-guide.pdf" download>Get the guide · PDF ↓</a></article>
+    <article><p class="eyebrow">Reproduce</p><h2>Worked examples</h2><p>Ten exercises in Python, R, Rust and Python + Rust with fixed inputs, a worked guide, scripts and expected results. Extract the ZIP before opening its README.</p>${download('examples','Exercises · ZIP')}</article>
+    <article><p class="eyebrow">Inspect</p><h2>Evidence and code</h2><p>Get the data dictionary, evaluation plan, model scripts, split assignments, saved predictions and method notes. Start with methods/reproduce.md.</p>${download('evidence','Evidence · ZIP')}</article>
     </div>
-    <div class="reading-end"><h2>What’s in the data?</h2>
-    ${grid(['Study','Independent units','Learning question'],[['Bikes','731 dates · one system','Tomorrow’s demand'],['Voice','42 people · 5,875 recordings','Transfer to a new person'],['Growth','50 chicks · 578 weights','Population vs group trajectories'],['Lung','228 people · 165 deaths','Association and survival prediction']],'Studies and units')}
+    <div class="reading-end"><h2>Studies and prediction targets</h2>
+    ${grid(['Study','Independent units','Target'],[['Bikes','731 dates · one system','Tomorrow’s demand'],['Voice','42 people · 5,875 recordings','Transfer to a new person'],['Growth','50 chicks · 578 weights','Population vs group trajectories'],['Lung','228 people · 165 deaths','Association and survival prediction']],'Studies and units')}
     <p>${link('aml','The LUMEN-301 case')} uses the fictional trial from Clinical Trial Data Fundamentals. The downloads include extracts of four analysis tables and ${link('aml/code','worked models in Rust, Python + Rust, Python and R')}. The trial is separate from the four observed studies.</p>
     <p>The daily rental table and derived support summaries use the UCI Bike Sharing and Parkinsons Telemonitoring datasets under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes include standardized line endings for day.csv, partitions, features, fits, derived summaries and figures. The evidence bundle documents these changes and omits raw participant and R dataset tables.</p>
     <p>The remaining experiments use constructed examples or simulations. Historical health data illustrate methods. They cannot support personal care decisions.</p>
     ${citations(['D1','D2','D3','D4'],'Study sources')}
-    <h2>Run an exercise</h2><p>Extract the examples ZIP. Python uses NumPy. R uses survival for exercise 8. The README explains how to build the two Rust paths. Add --details for intermediate values.</p>
+    <h2>Reproduce a calculation</h2><p>Extract the examples ZIP. Python uses NumPy. The Cox example uses the R package survival. The README explains how to build the two Rust paths. Add --details for intermediate values.</p>
     <pre>python3 -B exercises.py 1 --details
 Rscript --vanilla exercises.R 1 --details
 cargo run --locked --manifest-path rust/Cargo.toml -- 1 --details
 python3 -B python_rust.py 1 --details</pre>
-    ${exercises.map((name,i)=>`<details><summary>${digits(i+1)} · ${e(name)}</summary><p>${e(exerciseNotes[i])}</p>
+    ${exercises.map((name,i)=>`<details><summary>${e(name)}</summary><p>${e(exerciseNotes[i])}</p>
       <div class="further">${labLink(2*i+1)}${labLink(2*i+2)}</div><example-code exercise="${i+1}"></example-code></details>`).join('')}
-    <h2>Use the atlas offline</h2><p>Save the HTML file and keep the PDF separately. All lesson text, charts, questions, labs and both ZIPs work from the HTML alone. Lab settings live in the address fragment. Reset removes your local choices from that view. Treat any revealed assessment data as seen.</p>
+    <h2>Use the atlas offline</h2><p>Save the HTML file and keep the PDF separately. All text, charts, interactive analyses and both ZIPs work from the HTML alone. Analysis settings live in the address fragment. Reset removes your local choices from that view. Treat any revealed assessment data as seen.</p>
     <h3>Related applications</h3><p>Online readers can continue with the <a href="https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html">clinical trial data course</a> or the <a href="https://gitbenlewis.github.io/reviews/GRN-Atlas/">gene regulatory networks atlas</a>.</p></div>`;
   }
   return section('Reference and reproduction','Library')+nav+body;
@@ -268,7 +260,7 @@ function refresh(key,value,node){
   const selected=node?.dataset.set, to=node?.dataset.to;
   if(route==='lab'&&assessmentSeen&&
     ((item==='2'&&state.get('held')!=='1'&&['family','lags','param','depth'].includes(key))||
-     (item==='20'&&['design','baseline','guess'].includes(key)))){
+     (item==='20'&&key==='guess'))){
     state.set('revised','1');
   }
   const id=node?.id;
@@ -307,7 +299,6 @@ function refresh(key,value,node){
   if(focus&&document.activeElement!==focus)focus.focus({preventScroll:true});
   window.scrollTo(0,top);
   let msg=key===null?'Controls reset.':(main.querySelector('.metrics,.readout')?.innerText||'View updated.');
-  if(route==='lesson'&&selected)msg=focus?.closest('.quiz')?.querySelector('.note')?.innerText||msg;
   $('#announce').textContent=msg;
 }
 function saveFile(name,blob){
@@ -370,9 +361,9 @@ main.addEventListener('pointermove',dragPoint);
 for(const key of ['pointerup','pointercancel','lostpointercapture'])main.addEventListener(key,()=>{dragging=null;});
 
 const directory=[
-  ...D.lessons.map(l=>['Lesson '+digits(l.id),l.title,'lesson/'+l.id,[l.question,l.lead,...l.explain,l.math,l.worked].join(' ')]),
+  ...D.lessons.map(l=>['Method',l.title,'lesson/'+l.id,[l.lead,...l.explain,l.math,l.worked].join(' ')]),
   ...Object.entries(amlPanels).map(([key,title])=>['AML case',title,'aml/'+key,'LUMEN-301 ADaM AML acute myeloid leukemia CDISC '+amlKeywords[key]]),
-  ...D.labs.map(l=>['Lab '+digits(l.id),l.title,'lab/'+l.id,l.question+' '+l.action+' Python R Rust PyO3 Cargo Python + Rust']),
+  ...D.labs.map(l=>['Analysis',l.title,'lab/'+l.id,l.intro+' '+l.action+' Python R Rust PyO3 Cargo Python + Rust']),
   ...D.methods.map(m=>['Model',m.name,'compare?outcome=any&left='+m.key,m.target+' '+m.scale]),
   ...D.terms.map(q=>['Term',q.term,'lesson/'+q.lesson,q.definition]),
   ...[...sources.values()].map(s=>['Source',s.title,'library/sources?ref='+s.number,s.author+' '+[...s.locators].join(' ')])

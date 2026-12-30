@@ -85,7 +85,7 @@ async function checkCitation(page) {
 }
 
 async function checkDownloads(page, part) {
-  const tables = ('sources chapters quizzes timeline isoforms variants assays pathways drugs complexes combinations ' +
+  const tables = ('sources chapters timeline isoforms variants assays pathways drugs complexes combinations ' +
     'trials cases biomarkers resistance authorizations cohorts frequencies comutations exercises').split(' ');
   const names = [...tables.map(name => name + '.csv'), 'RAS-evidence.zip', 'RAS-examples.zip',
     'RAS-reference-guide.pdf'].sort();
@@ -110,11 +110,9 @@ async function checkReading(page) {
   await route(page, 'chapters', '#chapter-search');
   await page.locator('#chapter-search').fill(chapters[0].title);
   await page.locator('#view a[href="#chapter/1"]').first().press('Enter');
-  await page.locator('[data-quiz="0"]').waitFor();
+  await page.locator('#section-1').waitFor();
   await checkCitation(page);
-  const quiz = chapters[0].quizzes[0];
-  await page.locator('[data-quiz="0"] button[data-choice="' + quiz.correct + '"]').press('Enter');
-  await contains(page, quiz.explanation);
+  await contains(page, chapters[0].takeaway);
   await fits(page);
 
   const entry = biology.timeline.find(r => r.year === '1982');
@@ -124,22 +122,13 @@ async function checkReading(page) {
 
 async function verifyChapters(page) {
   for (const chapter of chapters) {
-    await route(page, 'chapter/' + chapter.number, '[data-quiz="0"]');
-    await contains(page, ...chapter.sections.map(s => s.text));
-    for (const [number, q] of chapter.quizzes.entries()) {
-      const card = page.locator('[data-quiz="' + number + '"]');
-      const answer = i => card.locator('button[data-choice="' + i + '"]').press('Enter');
-      await answer((q.correct + 1) % q.choices.length);
-      const feedback = card.locator('.feedback strong');
-      assert.equal((await feedback.textContent()).trim(), 'Answer ' + String.fromCharCode(65 + q.correct) + '.', q.question);
-      await answer(q.correct);
-      assert.equal(await feedback.textContent(), 'Correct.', q.question);
-      await contains(page, q.explanation);
-    }
+    await route(page, 'chapter/' + chapter.number, '#section-1');
+    await contains(page, chapter.title, chapter.takeaway, ...chapter.sections.map(s => s.text));
+    assert.equal(await page.locator('article [data-quiz]').count(), 0);
     await fits(page);
   }
   await page.reload();
-  await page.locator('[data-quiz="1"]').waitFor();
+  await page.locator('#section-1').waitFor();
   await contains(page, chapters.at(-1).title);
 }
 
@@ -383,7 +372,6 @@ async function checkLandscape(page) {
   await fits(page);
   for (const lab of research.exercises) {
     await route(page, 'exercises/' + lab.id, '#view table');
-    await page.getByText('Reveal the worked answer',{exact:true}).press('Enter');
     await contains(page, lab.question, lab.answer, lab.limitation);
     const csv = fs.readFileSync(path.join(root, lab.file), 'utf8').trimEnd().split(/\r?\n/);
     const rows = await page.locator('#view table tr').evaluateAll(trs =>

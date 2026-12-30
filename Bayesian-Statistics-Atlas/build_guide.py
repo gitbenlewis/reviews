@@ -85,7 +85,7 @@ class Guide:
         self.c = Canvas(stream, pagesize=A4, invariant=1, pageCompression=1)
         self.c.setTitle("Bayesian statistics • A field guide to updating, prediction and decisions")
         self.c.setAuthor("Benjamin Lewis")
-        self.c.setSubject("A self-contained teaching companion with fictional examples")
+        self.c.setSubject("A methods review with worked examples and fictional data")
         self.data, self.results = content(), models()
         self.figures = load("data/figures.json")
         self.pages, self.targets = [], {}
@@ -211,10 +211,10 @@ class Guide:
         self.y=291
         self.draw_plot(1,245)
         self.y=590
-        self.para("Three passes in five inspections. What comes next?",18,24,f="Title",color=INK)
-        self.para("Follow the same observation from a first belief to a prediction. Then change the assumptions and audit the decision.",12.3,18,w=450)
+        self.para("Three passes, two failures and a forecast",18,24,f="Title",color=INK)
+        self.para("The same observations can support different predictions when the prior changes. The choice of a decision rule introduces another source of variation.",12.3,18,w=450)
         self.y=709
-        self.links([("36 lessons","lesson1"),("12 labs","lab1"),("Four cases","case1"),("One audit","audit")])
+        self.links([("Methods","lesson1"),("Figures","lab1"),("Case studies","case1"),("Decision rule","audit")])
         self.line(LEFT,748,RIGHT,748,TEAL)
         self.text(LEFT,772,"Benjamin Lewis",11,"Bold",INK)
         self.text(RIGHT,772,"Methods review · 29 December 2026",9,"Text",MUTED,"right")
@@ -339,15 +339,14 @@ class Guide:
     def toc(self):
         self.title("In this guide",29)
         self.para("Choose a row to jump to a chapter. Every page links back to this index.",11.3,gap=14)
-        entries=[("intro","Before you begin","How to follow a result through the atlas")]
+        entries=[("intro","Three predictions from five observations","The next item, the underlying rate and a future batch")]
         for u in self.data["units"]:
             i=u["id"]-1
-            entries.append((f"lesson{6*i+1}",f"{i+1:02}    {u['title']}",f"Lessons {i*6+1:02}–{i*6+6:02}    /    Labs {2*i+1:02}–{2*i+2:02}"))
+            entries.append((f"lesson{6*i+1}",u["title"],self.data["labs"][2*i]["title"]+"    /    "+self.data["labs"][2*i+1]["title"]))
         entries += [("case1","Four investigations","Inspection, transfer, computation and trial decisions"),
                     ("audit","The 95% claim","A worked and annotated audit"),
-                    ("answers1","Answer key","Feedback for every option"),
-                    ("eq1","Equation index","Return from each expression to its lesson"),
-                    ("terms1","Glossary",f"{len(self.data['terms'])} definitions with lesson links"),
+                    ("eq1","Equation index","Each expression links to a worked example"),
+                    ("terms1","Glossary",f"{len(self.data['terms'])} definitions linked to examples"),
                     ("refs1","Sources","Claims, locators, access and limitations")]
         for key,title,sub in entries:
             self.line(LEFT,self.y-12,RIGHT,self.y-12)
@@ -357,14 +356,14 @@ class Guide:
             self.y+=47
 
     def intro(self):
-        self.title("What are you trying to predict?",24)
-        self.para("Start with five inspections. A check means the item passed. Decide what you would expect from the sixth before examining the calculations.",12)
+        self.title("Three predictions from five observations",24)
+        self.para("Five inspections produced three passes and two failures. A check marks a pass. The forecast depends on the quantity of interest.",12)
         for j,passed in enumerate([1,0,1,1,0]):
             x=LEFT+26+55*j
             self.dot(x,self.y+15,20,TEAL if passed else CREAM)
             self.text(x,self.y+21,"✓" if passed else "×",18,"Text",PAPER if passed else RUST,"center")
         self.y+=65
-        self.label("Three questions, three denominators")
+        self.label("Three quantities of interest")
         for sub,text in [
                 ("One more item","Three successes in five trials make a fraction of 3/5. Combining this sample with a Beta(2, 2) starting belief gives a probability of 5/9 for the next item."),
                 ("An underlying rate","The posterior chance that the unknown probability exceeds one half is 163/256. This compares plausible rates for the same process."),
@@ -372,44 +371,34 @@ class Guide:
             self.text(LEFT,self.y,sub,13,"Title",INK)
             self.y+=18
             self.para(text,gap=13)
-        self.label("First 15 minutes")
-        self.para("Use labs 1, 4 and 8. Then work through the six units in order or start with an investigation. Write down your prediction before reading a figure. Each question has a separate explanation for all three choices.")
-        self.links([("Lab 1 · Update","lab1"),("Lab 4 · Predict","lab4"),("Lab 8 · Challenge","lab8")])
+        self.label("Variation between items")
+        self.para("The rate determines the expected share of passes. A batch can still contain many more or fewer passes. The same total can even conceal a run of failures that challenges the assumption of independence.")
+        self.links([("Posterior update","lab1"),("Batch forecast","lab4"),("Clusters in a sequence","lab8")])
         self.y+=9
-        self.label("What counts as evidence?")
-        self.para("This is a selected methods review. All data are invented for teaching. The only participant projection uses the fictional LUMEN-301 study. No clinical evidence cutoff applies. The US guidance cited in the final unit was a draft at the review date.")
+        self.label("Evidence and scope")
+        self.para("This is a selected methods review. All data are invented for teaching. The only participant projection uses the fictional LUMEN-301 study. No clinical evidence cutoff applies. The US guidance cited in the trial analysis was a draft at the review date.")
         self.para("The reader includes calculation files and code. Use the evidence archive to inspect data definitions, reference computations and search limits. The 12 examples run in Python, R, Rust and Python calling Rust. Seeds and generators are recorded separately for the examples and reader.")
         self.links([("Definitions","terms1"),("References","refs1"),("Worked audit","audit")])
 
     def lesson(self,l):
         i=l["id"]
-        self.label(f"Lesson {i:02}     /     Lab {(i+2)//3:02}")
-        self.y+=6
-        self.title(l["title"],20)
-        self.para(l["intro"])
+        self.title(l["title"],24)
+        self.para(l["intro"],11.6,17.3,gap=17)
         self.label("Worked example")
-        self.para(l["worked"])
+        self.para(l["worked"],11,16.5,gap=19)
         self.band(l["formula"])
         for symbol,detail in l["terms"]:
-            self.para(symbol+"   ·   "+detail,9.6,13.4,gap=4)
+            self.para(symbol+"   ·   "+detail,10.2,14.2,gap=6)
         self.y+=8
-        self.label("What could go wrong?",RUST)
-        self.para(l["pitfall"],9.6,13.4)
-        self.line(LEFT,self.y-3,RIGHT,self.y-3)
-        self.y+=14
-        self.label("Check your understanding")
-        for j,q in enumerate(l["quiz"]):
-            self.para(str(j+1)+". "+q["q"],9.6,12.7,f="Bold",color=INK,gap=3)
-            for pos,choice in enumerate(q["choices"]):
-                self.para("ABC"[pos]+"   "+choice,9.7,12.9,x=LEFT+11,w=BODY-11,gap=1)
-            self.y+=8
-        self.links([("Answers",f"answers{(i+1)//2}"),("Open lab",f"lab{(i+2)//3}")]+[(s,s) for s in l["refs"]])
+        self.label("Limits and interpretation",RUST)
+        self.para(l["pitfall"],10.4,14.7,gap=16)
+        self.links([(self.data["labs"][(i-1)//3]["title"],f"lab{(i+2)//3}")]+[(s,s) for s in l["refs"]])
 
     def lab(self,l):
         n=l["id"]
-        self.label(f"Lab {n:02}    /    {l['title']}")
+        self.label("Figure    /    "+l["title"])
         self.y+=7
-        self.title(l["question"],21)
+        self.title(l["heading"],21)
         self.para(l["intro"],10.4)
         self.draw_plot(n,222)
         self.para(self.figures[n-1]["reading"],10.4)
@@ -417,25 +406,17 @@ class Guide:
         self.para(l["derive"],9.9)
         self.label("Assumption to check",RUST)
         self.para(l["limit"],10.2)
-        self.label("Try it")
-        self.para(l["reflect"],10)
-        self.links([("Lesson "+str(j),f"lesson{j}") for j in range(3*n-2,3*n+1)]+[(s,s) for s in l["refs"]])
+        self.links([(self.data["lessons"][j-1]["title"],f"lesson{j}") for j in range(3*n-2,3*n+1)]+[(s,s) for s in l["refs"]])
 
-    def investigation(self,n,c):
-        self.label("Investigation "+'ABCD'[n]+"    /    "+c["title"])
+    def investigation(self,c):
+        self.label("Case study    /    "+c["title"])
         self.y+=8
-        self.title(c["question"])
+        self.title(c["heading"])
         self.para(c["story"],11.2,gap=19)
         for lab,task in c["steps"]:
-            self.links([(f"LAB {lab:02}  /  "+self.data["labs"][lab-1]["title"],f"lab{lab}")])
+            self.links([(self.data["labs"][lab-1]["title"],f"lab{lab}")])
             self.para(task,10.3,gap=17)
-        self.label("Take your own position")
-        self.para(c["prompt"])
-        for _ in range(5):
-            self.line(LEFT,self.y+4,RIGHT,self.y+4)
-            self.y+=22
-        self.y+=9
-        self.label("Compare your answer",RUST)
+        self.label("Interpretation",RUST)
         self.para(c["reading"])
         self.links([("Audit a claim","audit")])
 
@@ -447,49 +428,31 @@ class Guide:
             self.para(body,10.5,14.9,gap=17)
         self.links([("Derive the rule","lesson31"),("Test the design","lab11"),("Reporting","lesson36"),("S12","S12")])
 
-    def answers(self,lessons):
-        self.title(f"Answers   /   {lessons[0]['id']:02} and {lessons[1]['id']:02}")
-        for l in lessons:
-            self.y+=6
-            self.links([(f"Lesson {l['id']:02}    ·    "+l["title"],f"lesson{l['id']}")])
-            for i,q in enumerate(l["quiz"]):
-                self.para(str(i+1)+". "+q["q"],10.1,13.7,f="Bold",color=INK,gap=6)
-                for j,why in enumerate(q["why"]):
-                    correct=j==q["answer"]
-                    self.text(LEFT+3,self.y,"ABC"[j]+("   ✓" if correct else ""),9.6,"Text",TEAL if correct else MUTED)
-                    self.para(("Correct. " if correct else "")+why,10.25,14.4,x=LEFT+34,w=BODY-34,
-                              color=TEAL if correct else TEXT,gap=6)
-                self.y+=9
-            self.line(LEFT,self.y,RIGHT,self.y)
-            self.y+=22
-
     def equations(self,records):
         self.title("Equation index")
-        self.para("Follow a lesson number for the assumptions and definitions of its symbols.",9.8)
         self.y+=5
         for l in records:
-            self.links([(f"{l['id']:02}    ·    "+l["title"],f"lesson{l['id']}")])
+            self.links([(l["title"],f"lesson{l['id']}")])
             self.band(l["formula"])
             self.y+=12
 
     def terms(self,records):
         self.title("Glossary")
-        self.para("The number beside each definition links to a lesson using the term.",9.8)
         for row in records:
             self.line(LEFT,self.y-6,RIGHT,self.y-6)
             self.y+=10
             self.text(LEFT,self.y,row["term"],10.5,"Bold",TEAL)
-            self.text(RIGHT,self.y,f"Lesson {row['lesson']:02}",8.6,"Bold",TEAL,"right",f"lesson{row['lesson']}")
+            self.text(RIGHT,self.y,f"p. {self.targets['lesson'+str(row['lesson'])]}",8.6,"Bold",TEAL,"right",f"lesson{row['lesson']}")
             self.y+=15
             self.para(row["definition"],9.4,12.5,gap=11)
 
     def refs(self,groups):
         self.title("Sources and limits")
-        self.para("Follow a linked citation for the source. Online resources checked 29 December 2026.",9.6)
+        self.para("Online resources checked 29 December 2026.",9.6)
         for source in groups:
             self.c.bookmarkPage(source["id"])
             self.para(source["id"]+"    /    "+source["title"],13,17,f="Title",color=TEAL,gap=2)
-            self.para("Lessons "+source["lessons"]+". "+source["limit"],9.3,12.6,color=MUTED,gap=10)
+            self.para(source["limit"],9.3,12.6,color=MUTED,gap=10)
             for rec in source["claims"]:
                 self.para(rec["id"]+"    "+rec["claim"],9.7,12.6,f="Bold",color=INK,gap=2)
                 self.para(rec["ref"]+" ("+rec["year"]+"). "+rec["locator"]+". "+rec["kind"]+".",
@@ -504,20 +467,19 @@ class Guide:
     def build(self):
         self.put("cover","Bayesian statistics","",self.cover,mark=True)
         self.put("toc","Contents","Navigation",self.toc,mark=True)
-        self.put("intro","Before you begin","How to use this guide",self.intro,mark=True)
+        self.put("intro","Three predictions from five observations","Estimation and prediction",self.intro,mark=True)
         for l in self.data["lessons"]:
             i=l["id"]
             u=self.data["units"][(i-1)//6]
-            name=f"Unit {u['id']:02}   /   {u['title']}"
+            name=u["title"]
             self.put(f"lesson{i}",name,name,self.lesson,l,mark=(i-1)%6==0)
             if i%3==0:
                 lab=self.data["labs"][i//3-1]
                 self.put(f"lab{i//3}",lab["title"],name,self.lab,lab)
         for i,case in enumerate(self.data["cases"]):
-            self.put(f"case{i+1}","Investigations","Apply the methods",self.investigation,i,case,mark=i==0)
-        self.put("audit","A worked audit","Capstone",self.audit,mark=True)
+            self.put(f"case{i+1}","Case studies","Case studies",self.investigation,case,mark=i==0)
+        self.put("audit","A worked audit","Trial design",self.audit,mark=True)
         for name,kind,func,groups in (
-                ("answers","Answer key",self.answers,group(self.data["lessons"],2)),
                 ("eq","Equation index",self.equations,group(self.data["lessons"],9)),
                 ("terms","Glossary",self.terms,group(sorted(self.data["terms"], key=lambda x:x["term"].casefold()),10)),
                 ("refs","Sources",self.refs,[[self.data["sources"][j-1] for j in ids]

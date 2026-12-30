@@ -3,8 +3,7 @@
     {
       "id": 1,
       "title": "Three encounters in the airway",
-      "question": "What can act before the next breath?",
-      "lead": "Imagine three fictional visits to the same stretch of airway. First a respiratory virus arrives. Months later the same virus returns. Then pollen lands in the mucus. Before each visit, predict which defenses are already there and which still have to develop.",
+      "lead": "In three fictional encounters, a respiratory virus reaches the airway, returns months later, and is followed by an exposure to pollen. Different defenses are already present at the start of each encounter.",
       "sections": [
         {
           "title": "A virus enters a lining cell",
@@ -15,7 +14,7 @@
           ]
         },
         {
-          "title": "Rewind to just before the second visit",
+          "title": "The airway before re-exposure",
           "text": "An antibody is a protein that binds a particular target. Matching antibodies in airway secretions may already block the virus from entering cells. If infection takes hold, innate defenses still respond. Memory T cells that stayed in the tissue can act nearby, while other memory cells multiply and send reinforcements. Faster clearance can shorten the time that cells are infected. Preventing infection, clearing it quickly and sparing tissue from injury are three different outcomes. Any one of them needs its own evidence.",
           "refs": [
             "i-resp",
@@ -23,7 +22,7 @@
           ]
         },
         {
-          "title": "Pollen takes a different path",
+          "title": "A different response to pollen",
           "text": "Someone can breathe in pollen and notice nothing. Even a positive test for pollen-specific IgE, a class of antibody, may simply show sensitization. To connect sensitization with allergy, ask whether symptoms follow relevant exposures. In one possible sequence, pollen proteins bring together IgE molecules already attached to a tissue cell called a mast cell. It releases chemicals including histamine, which can contribute to sneezing and itching. A quiet day tells us little about which process kept symptoms away.",
           "refs": [
             "i-allergy"
@@ -31,7 +30,7 @@
         }
       ],
       "figure": {
-        "title": "What was waiting at the surface?",
+        "title": "Defenses at the airway surface",
         "steps": [
           {
             "icon": "airway",
@@ -52,7 +51,7 @@
         "caption": "These are three visits to one fictional airway. During either viral visit, local sensing and the work of selected immune cells can overlap."
       },
       "zoom": {
-        "title": "How can a binding event trigger a sneeze?",
+        "title": "IgE binding and mast cell activation",
         "text": "A target recognized by an antibody is called an antigen. One end of IgE recognizes an antigen such as a pollen protein. The other end fits a high-affinity receptor called FcεRI on a mast cell. A suitable allergen can cluster several occupied receptors, triggering release of stored histamine. Simply occupying the receptor with IgE leaves this clustering step unresolved. A blood test also misses how much allergen actually reached that tissue.",
         "refs": [
           "i-allergy",
@@ -60,35 +59,12 @@
           "i-mast"
         ]
       },
-      "takeaway": "Start with what is already in the tissue, then ask what exposure changes and which outcome you observed.",
       "lab": 2,
-      "quiz": [
-        {
-          "prompt": "Which observation best supports prevention of infection on the second visit?",
-          "choices": [
-            "Memory cells multiplied after symptoms began.",
-            "Virus never established infection despite documented exposure.",
-            "Infected cells disappeared sooner than before."
-          ],
-          "answer": 1,
-          "explain": "Faster disappearance implies infection occurred. Evidence of prevention requires checking whether infection took hold at all, with enough observation to detect it."
-        },
-        {
-          "prompt": "A fictional reader has pollen-specific IgE and reports no symptoms. What does this establish?",
-          "choices": [
-            "Sensitization to that pollen",
-            "A diagnosis of symptomatic pollen allergy",
-            "Proof that regulatory cells prevented symptoms"
-          ],
-          "answer": 0,
-          "explain": "The test detects recognition. Neither symptoms during exposure nor the reason for their absence follows from the test alone."
-        }
-      ]
+      "summary": "Barriers act at every exposure. Antibodies and resident cells from earlier encounters can change the response before new lymphocytes multiply."
     },
     {
       "id": 2,
-      "title": "Skin holds water in, airways move mucus out",
-      "question": "Why would a thick layer of mucus sometimes make clearance harder?",
+      "title": "Skin and airway barriers",
       "lead": "A speck of dust settles on a forearm. Another lands inside a bronchus, one of the tubes carrying air through the lungs. Trace what happens to each speck before a white blood cell needs to touch it.",
       "sections": [
         {
@@ -139,53 +115,30 @@
         "caption": "The sequence represents a ciliated conducting airway. The skin and the delicate gas-exchange surfaces of the lung use different arrangements."
       },
       "zoom": {
-        "title": "Why does hydration matter to a cilium?",
+        "title": "Hydration and ciliary movement",
         "text": "Water helps keep the mobile mucus layer separate from a brush of molecules tethered to the epithelial surface. Cilia work in the space around that brush. When mucus becomes highly concentrated, it can draw water out of this space and press the brush down. Cilia then have less room to beat. A gel that catches particles very efficiently may still be difficult to transport, so trapping alone is an incomplete measure of defense.",
         "refs": [
           "i-cilia",
           "i-brush"
         ]
       },
-      "takeaway": "A barrier can limit entry, control microbial growth and remove trapped material. Each function can change independently.",
       "lab": 1,
-      "quiz": [
-        {
-          "prompt": "Dust sticks to mucus and stays in place. Which process should you examine first?",
-          "choices": [
-            "Whether the lining can detect microbial patterns",
-            "Whether the mucus initially captured the dust",
-            "Whether coordinated cilia can move the gel"
-          ],
-          "answer": 2,
-          "explain": "The mucus has already captured the dust. Motion now depends on the cilia and the physical properties of the layers around them."
-        },
-        {
-          "prompt": "What would loss of lipids between outer skin cells most directly change?",
-          "choices": [
-            "The barrier to water loss and entry of material",
-            "The number of macrophages present below the skin",
-            "The ability of a mast cell to recognize bound IgE"
-          ],
-          "answer": 0,
-          "explain": "Lipids help seal the spaces in the stratum corneum. This physical seal can change without any immediate change in the number of macrophages or in mast cell recognition."
-        }
-      ]
+      "summary": "A barrier can limit entry, control microbial growth and remove trapped material. Each function can change independently."
     },
     {
       "id": 3,
-      "title": "A meal among microbes",
-      "question": "How does the gut absorb food without admitting everything in it?",
+      "title": "Food, microbes and the intestinal lining",
       "lead": "Imagine eating a piece of bread. Nutrients have to cross the intestinal lining. Most of the microbes already living on the far side of that lining should stay there. A small amount of food protein may still reach immune cells.",
       "sections": [
         {
-          "title": "One layer does several jobs",
+          "title": "The intestinal epithelium",
           "text": "In the small intestine, absorptive cells take up nutrients while junctions between neighboring cells restrict passage through the gaps. Scattered goblet cells release mucus. Paneth cells near the bases of small pits called crypts release antimicrobial molecules. Farther along, the colon contains a dense community of microbes, the microbiota. Its inner mucus layer helps keep most bacteria away from the surface. These regional differences matter when interpreting a picture labeled simply ‘gut’.",
           "refs": [
             "i-gut"
           ]
         },
         {
-          "title": "Allow a sample through",
+          "title": "Antigen sampling",
           "text": "Small groups of lymphoid tissue called Peyer’s patches sit beneath specialized areas of the small intestinal lining. Here microfold cells, or M cells, carry samples from the gut cavity to immune cells below. Elsewhere, dendritic cells that acquire food material can take it to a lymph node draining the intestine. Material can reach the immune system even when the barrier is working. A sample crossing at a specialized site means something different from widespread leakage through an injured lining.",
           "refs": [
             "i-patch",
@@ -194,7 +147,7 @@
           ]
         },
         {
-          "title": "Recognize food without inflaming the gut",
+          "title": "Tolerance to food proteins",
           "text": "Oral tolerance describes reduced immune reactivity to material encountered by mouth. In mouse studies, specialized cells that present antigens in gut-draining nodes help some T cells become regulatory cells, which restrain responses to food proteins. Human gut tissue also contains regulatory T cells, but a comfortable meal cannot tell us which mechanism operated. Meanwhile, antibody in mucus can limit close contact with microbes, and goblet cells replenish the mucus. Coexistence takes several forms at once.",
           "refs": [
             "i-food",
@@ -226,41 +179,18 @@
         "caption": "These are parallel processes. A nutrient, a sample of food protein and a mucus-bound bacterium can have different destinations."
       },
       "zoom": {
-        "title": "How does an antibody get into mucus?",
+        "title": "IgA transport across the epithelium",
         "text": "Plasma cells beneath the epithelium secrete a paired form of immunoglobulin A, or IgA. A joining chain helps hold the pair together. The polymeric immunoglobulin receptor binds this cargo on the tissue side, carries it through the cell and releases it on the gut side. Part of the receptor stays attached and helps protect IgA from digestion. This selective transport favors joined antibodies and leaves most circulating single IgA molecules outside that route.",
         "refs": [
           "i-iga"
         ]
       },
-      "takeaway": "The gut can admit nutrients, sample antigens and keep most resident microbes at a distance at the same time.",
       "lab": 9,
-      "quiz": [
-        {
-          "prompt": "Which observation fits an intact intestinal barrier?",
-          "choices": [
-            "Bacteria spread widely through gaps in the lining.",
-            "An M cell delivers material to cells under the lining.",
-            "Nutrients can cross only after the lining breaks."
-          ],
-          "answer": 1,
-          "explain": "M cells provide a selective route for sampling. An intact barrier can support that route and still restrict widespread passage."
-        },
-        {
-          "prompt": "Why would IgA made below the lining fail to accumulate in mucus despite normal production?",
-          "choices": [
-            "M cells still deliver samples to Peyer’s patches.",
-            "Regulatory cells restrain responses to food.",
-            "Transport through epithelial cells is impaired."
-          ],
-          "answer": 2,
-          "explain": "Production and transport are separate. The polymeric immunoglobulin receptor normally carries joined IgA across the lining."
-        }
-      ]
+      "summary": "The gut can admit nutrients, sample antigens and keep most resident microbes at a distance at the same time."
     },
     {
       "id": 4,
-      "title": "Which cells come from bone marrow?",
-      "question": "Can a blood count tell us how many defenders are in a lung?",
+      "title": "Bone marrow, blood and tissue-resident cells",
       "lead": "A tube of blood contains white cells of several shapes. A sample from an air sac contains large cells that have been clearing particles there. Both samples tell us about immunity, but they capture different populations.",
       "sections": [
         {
@@ -272,7 +202,7 @@
           ]
         },
         {
-          "title": "Read the traffic in a blood sample",
+          "title": "Circulating cells in a blood sample",
           "text": "A neutrophil can mature in the marrow, enter blood and then leave a small vessel near an injury. A monocyte can arrive from the blood and develop into a macrophage, a cell that engulfs material in tissue. Blood counts reflect the balance among production, release, movement and loss. Even if production stays constant, a change in how quickly cells leave the marrow or move into tissue can change the number counted in blood.",
           "refs": [
             "i-mobilize",
@@ -281,7 +211,7 @@
           ]
         },
         {
-          "title": "Some residents stay for years",
+          "title": "Long-lived tissue residents",
           "text": "Many tissues also contain macrophages established early in life. Some populations renew locally, while others receive substantial input from circulating monocytes. In a study of human lung transplants, researchers used differences between donors and recipients to trace macrophages recovered from air spaces. Donor-derived cells remained detectable years after transplantation. The transplant setting changes the tissue, so the finding supports persistence of a donor population without specifying the usual lifespan of any one macrophage in a healthy lung.",
           "refs": [
             "i-tissues",
@@ -311,45 +241,22 @@
         "caption": "The compartments exchange cells. The diagram does not imply that every lung macrophage recently passed through blood as a monocyte."
       },
       "zoom": {
-        "title": "What keeps a neutrophil in marrow?",
+        "title": "Retention signals in bone marrow",
         "text": "Marrow support cells make CXCL12, a chemical signal that engages a receptor called CXCR4 on neutrophils and favors retention. Signals through another receptor, CXCR2, can favor release. Much of this balance has been dissected in mice. In people with certain inherited variants, CXCR4 signaling lasts unusually long and mature neutrophils accumulate in marrow. This explains how relatively few neutrophils can appear in blood even when the marrow contains many.",
         "refs": [
           "i-mobilize"
         ]
       },
-      "takeaway": "A count is a snapshot of one compartment. Cell origin, residence and movement each need separate evidence.",
       "lab": 10,
-      "quiz": [
-        {
-          "prompt": "Production is unchanged but more mature neutrophils are temporarily retained in marrow. What follows directly?",
-          "choices": [
-            "Fewer enter blood over the same interval.",
-            "Marrow has stopped making neutrophils.",
-            "The total supply of tissue macrophages falls."
-          ],
-          "answer": 0,
-          "explain": "Longer retention reduces the immediate supply to blood. The change in transit gives no direct information about macrophage supply in tissues."
-        },
-        {
-          "prompt": "What did donor markers on macrophages years after a transplant establish?",
-          "choices": [
-            "The lifespan of each recovered macrophage was measured.",
-            "Circulating monocytes never contributed new cells.",
-            "A donor-derived population persisted in that lung."
-          ],
-          "answer": 2,
-          "explain": "Donor markers identify origin. Local division can preserve the donor population even as individual cells turn over."
-        }
-      ]
+      "summary": "A count is a snapshot of one compartment. Cell origin, residence and movement each need separate evidence."
     },
     {
       "id": 5,
-      "title": "Where do rare cells meet?",
-      "question": "Why would material from a scraped knee and material in blood take different routes?",
+      "title": "Lymphoid organs and antigen encounters",
       "lead": "Imagine a T cell able to recognize one particular fragment of protein. Searching every square millimeter of skin would be inefficient. Specialized organs bring many potential partners and material from the surrounding body into a much smaller space.",
       "sections": [
         {
-          "title": "First make a usable repertoire",
+          "title": "Lymphocyte development",
           "text": "Bone marrow and thymus are primary lymphoid organs, places where lymphocytes develop. Early B cells assemble their antigen receptors in marrow. T cell precursors travel to the thymus, where developing cells undergo selection. For example, a conventional T cell needs some ability to recognize the body’s own display molecules carrying protein fragments. Strong recognition of certain self targets can eliminate the developing cell. Those that mature leave with distinct receptors, ready to sample the body through other organs.",
           "refs": [
             "i-overview",
@@ -357,7 +264,7 @@
           ]
         },
         {
-          "title": "Sort the incoming material",
+          "title": "Antigen delivery to lymphoid organs",
           "text": "Fluid draining a scrape can carry proteins into a nearby lymph node. The node also receives cells that sampled the injured tissue. Material circulating in blood has a different route through the spleen. Here immune cells in regions called white pulp can respond to blood-borne antigens. The spleen also contains red pulp that helps remove aging red blood cells. A swollen node near a wound and an immune response in the spleen therefore tell us about different routes of access.",
           "refs": [
             "i-organs",
@@ -367,7 +274,7 @@
           ]
         },
         {
-          "title": "Build a meeting place near a surface",
+          "title": "Immune tissue at mucosal surfaces",
           "text": "Tonsils near the throat and Peyer’s patches in the intestine are examples of mucosa-associated lymphoid tissue. Their position lets immune cells sample material crossing specialized surfaces nearby. In these tissues, as in nodes, B cells gather in rounded regions called follicles, while many T cells occupy neighboring zones. When the right cells activate, they can meet at a shared border. Lymph nodes, spleen and mucosal sites are secondary lymphoid organs, where mature cells encounter antigen and begin coordinated responses.",
           "refs": [
             "i-structure",
@@ -399,46 +306,23 @@
         "caption": "Compare three destinations for antigen. The organs work in parallel, and material can reach more than one site."
       },
       "zoom": {
-        "title": "How does a cell find its zone?",
+        "title": "Chemokines and cell positioning",
         "text": "Support cells make chemical guidance signals called chemokines. T cells bearing the receptor CCR7 follow signals including CCL19 and CCL21 toward T cell areas. B cells respond through CXCR5 to CXCL13 concentrated in follicles. After a B cell recognizes antigen, greater responsiveness to CCR7 signals helps it approach the border with the T cell area. The balance between signals changes its location. Arriving at that border still leaves the need for a suitable T cell partner.",
         "refs": [
           "i-guide",
           "i-organs"
         ]
       },
-      "takeaway": "Distinguish the place a lymphocyte develops from the place it meets antigen. Then trace how the antigen arrived.",
       "lab": 1,
-      "quiz": [
-        {
-          "prompt": "Which site directly surveys a protein carried in blood?",
-          "choices": [
-            "Thymic cortex",
-            "A Peyer’s patch reached by an M cell",
-            "Splenic white pulp"
-          ],
-          "answer": 2,
-          "explain": "The spleen samples circulating material. Peyer’s patches receive local intestinal samples, and the thymus specializes in T cell development."
-        },
-        {
-          "prompt": "A B cell moves from a follicle toward the T cell border. What has this movement achieved?",
-          "choices": [
-            "It has established that a matching T cell is present.",
-            "It has increased the opportunity for contact with T cells.",
-            "It has already received enough help to secrete antibody."
-          ],
-          "answer": 1,
-          "explain": "Movement brings possible partners together. Their receptors and signals still determine whether effective help follows."
-        }
-      ]
+      "summary": "The site of lymphocyte development can differ from the site of antigen recognition. The route of antigen delivery helps determine where that encounter occurs."
     },
     {
       "id": 6,
       "title": "The route from tissue to blood and back",
-      "question": "How do a skin protein and a T cell reach the same node from opposite directions?",
       "lead": "Picture a small cut on a finger. Trace a protein in the surrounding fluid, a dendritic cell carrying some of that protein and a T cell passing in blood. Each traveler has a different way in.",
       "sections": [
         {
-          "title": "Enter a lymphatic vessel",
+          "title": "Entry into lymphatic vessels",
           "text": "Some of the fluid between cells enters thin-walled lymphatic vessels. Once inside, the fluid is called lymph. Small soluble antigens can travel with the flow into a draining node, where waiting cells may capture them. A dendritic cell moving through skin can also enter a lymphatic vessel and carry material it collected earlier. Afferent means arriving at the node. Both routes use afferent lymphatics, but free protein can arrive before the cell that sampled it.",
           "refs": [
             "i-drain",
@@ -447,7 +331,7 @@
           ]
         },
         {
-          "title": "Step out of blood",
+          "title": "Lymphocyte migration from blood",
           "text": "A mature T cell that has yet to respond to its particular antigen is called naive. Many naive cells enter lymph nodes directly from blood through specialized small vessels called high endothelial venules. Weak, repeated contacts let the cell roll along the vessel wall. Chemokines there change the grip of adhesion proteins called integrins, allowing a firm stop. The cell crosses the vessel lining and can now visit dendritic cells displaying what they have collected.",
           "refs": [
             "i-entry",
@@ -455,7 +339,7 @@
           ]
         },
         {
-          "title": "Leave by another exit",
+          "title": "Exit from the lymph node",
           "text": "A T cell that finds no match can leave the node in outgoing, or efferent, lymph. Larger lymphatic vessels return lymph to the bloodstream. Activation can delay departure while selected cells multiply. Some descendants then return to blood with different adhesion proteins and chemokine receptors. These effector cells, equipped to carry out a response, can stop at inflamed vessels near the injury and enter tissue. Other descendants visit different destinations or remain in lymphoid organs.",
           "refs": [
             "i-traffic",
@@ -486,46 +370,23 @@
         "caption": "Trace a cell that finds no matching display. Incoming material from skin takes a separate route through afferent lymphatic vessels."
       },
       "zoom": {
-        "title": "How does activation delay departure?",
+        "title": "Activation and lymphocyte retention",
         "text": "A lipid called sphingosine 1-phosphate, or S1P, is relatively abundant in lymph compared with the interior of a node. A receptor called S1PR1 helps lymphocytes respond to that difference and exit. During inflammation, cells can make CD69, a surface protein that reduces available S1PR1. Experiments in mice helped establish how this temporarily favors retention. As responsiveness to S1P returns, more cells can leave. A single observation of CD69 does not establish permanent residence.",
         "refs": [
           "i-egress",
           "i-tissues"
         ]
       },
-      "takeaway": "Trace free antigen, antigen-carrying cells and responding lymphocytes separately. Sharing a destination does not imply sharing a route.",
       "lab": 1,
-      "quiz": [
-        {
-          "prompt": "A skin protein appears in the draining node before any labeled skin dendritic cell arrives. Which route fits?",
-          "choices": [
-            "The protein traveled attached to the labeled cells.",
-            "Soluble protein drained in lymph and was captured locally.",
-            "The protein entered the node in outgoing lymph."
-          ],
-          "answer": 1,
-          "explain": "Fluid can transport soluble material directly. The continuing journey of a skin dendritic cell is a second route to the same node."
-        },
-        {
-          "prompt": "A recently activated T cell temporarily loses surface S1PR1. What is the likely immediate effect?",
-          "choices": [
-            "It becomes less responsive to a signal for leaving the node.",
-            "It loses the ability to recognize its peptide.",
-            "It becomes more responsive to the signal for leaving."
-          ],
-          "answer": 0,
-          "explain": "S1PR1 helps direct exit toward lymph. Changing that receptor affects traffic and need not alter the T cell’s antigen receptor."
-        }
-      ]
+      "summary": "Free antigen, antigen-carrying cells and responding lymphocytes can reach the same lymph node by different routes."
     },
     {
       "id": 7,
-      "title": "Reading signs of microbes and damage",
-      "question": "Why can a clean cut become inflamed?",
+      "title": "Sensing microbes and tissue damage",
       "lead": "A scrape begins to redden before anyone knows whether microbes reached the tissue. Nearby cells can detect both foreign material and familiar molecules that have escaped their usual compartments. The location of a signal is part of its meaning.",
       "sections": [
         {
-          "title": "Read a recurring feature",
+          "title": "Recurring molecular patterns",
           "text": "An innate pattern-recognition receptor detects a feature shared by many possible sources. For example, the receptor TLR4 works with partner proteins to detect lipopolysaccharide from the outer membrane of many bacteria. The term pathogen-associated molecular pattern, or PAMP, describes such a microbial feature. Harmless residents can carry it too. Recognition can tell a cell about material in its surroundings without identifying the exact species or proving that the microbe is causing disease.",
           "refs": [
             "i-innate",
@@ -533,7 +394,7 @@
           ]
         },
         {
-          "title": "Ask which compartment received it",
+          "title": "Recognition in different compartments",
           "text": "In the airway, a cell can take material into a membrane-bound compartment called an endosome. A sensor there, TLR3, recognizes double-stranded RNA. A different group of sensors, including RIG-I, examines RNA features in the cell fluid outside such compartments. These routes can both induce interferons, proteins that help neighboring cells resist viral replication. The response depends on which sensors a cell expresses and where RNA arrives. This arrangement reduces encounters between some sensors and ordinary cellular material.",
           "refs": [
             "i-innate",
@@ -542,7 +403,7 @@
           ]
         },
         {
-          "title": "Notice material out of place",
+          "title": "Signals of misplaced material",
           "text": "Adenosine triphosphate, or ATP, normally transfers energy inside cells. When stressed or ruptured cells release it, a high local concentration outside can alert nearby cells. Molecules like this are called damage-associated molecular patterns, or DAMPs. In a clean wound, damage signals can start inflammation and bring in cells that remove debris. If bacteria also enter, microbial and damage signals may reinforce each other. Redness and swelling alone leave both possibilities open because the pathways share many downstream effects.",
           "refs": [
             "i-innate",
@@ -574,45 +435,22 @@
         "caption": "The first two inputs can occur separately or together. Different receptors connect them to overlapping responses, with the result depending on the cell."
       },
       "zoom": {
-        "title": "Why is making a messenger sometimes only half the job?",
+        "title": "Priming and activation of the inflammasome",
         "text": "In a common model, a first signal prepares a macrophage by increasing the protein NLRP3 and an inactive precursor of interleukin-1β. A later disturbance, such as loss of cellular potassium, can promote assembly of an inflammasome, a protein complex. It activates the enzyme caspase-1, which cuts the precursor to form active IL-1β, which the cell can then release. Requiring both preparation and assembly limits accidental release. Some human monocytes can combine these stages after a single stimulus, an important exception.",
         "refs": [
           "i-inflam"
         ]
       },
-      "takeaway": "Identify the molecule, its location and the responding cell before inferring the cause of inflammation.",
       "lab": 8,
-      "quiz": [
-        {
-          "prompt": "A healthy gut resident carries a molecule recognized by TLR4. What follows?",
-          "choices": [
-            "It can supply a recognizable microbial pattern.",
-            "Its presence establishes that the lining is damaged.",
-            "Its TLR4 signal identifies the exact species."
-          ],
-          "answer": 0,
-          "explain": "Shared patterns occur on harmless residents too. Access to a receptor and local control help determine the response."
-        },
-        {
-          "prompt": "A macrophage contains abundant inactive interleukin-1β. Which finding would strengthen the case for active signaling?",
-          "choices": [
-            "More inactive precursor appears.",
-            "The cell contains normal intracellular ATP.",
-            "Processed interleukin-1β appears outside the cell."
-          ],
-          "answer": 2,
-          "explain": "Processing and release bring the active signal to other cells. A pool of precursor alone only shows preparation."
-        }
-      ]
+      "summary": "A signal’s meaning depends on the molecule, where it appears and which cell detects it."
     },
     {
       "id": 8,
-      "title": "Messages to neighbors and distant organs",
-      "question": "How can one infected patch of airway change cells that never meet the virus?",
+      "title": "Local and systemic immune signals",
       "lead": "A neighboring lining cell switches on antiviral genes. A neutrophil stops at a nearby blood vessel. Farther away, the liver changes the proteins it releases. These responses can begin with messages from a small region of inflamed tissue.",
       "sections": [
         {
-          "title": "Find the sender and the receiver",
+          "title": "Sources and recipients of cytokines",
           "text": "Cytokines are proteins that change how other cells, or sometimes the sending cell itself, behave. A cell must carry the appropriate receptor to hear a particular message. Local immune cells can release interleukin-6, often shortened to IL-6. When enough reaches the liver through blood, liver cells increase production of several proteins involved in the acute response to inflammation. The same cytokine can have other effects on immune cells because different receivers use different internal machinery.",
           "refs": [
             "i-il6",
@@ -620,7 +458,7 @@
           ]
         },
         {
-          "title": "Put direction into the message",
+          "title": "Directional signals",
           "text": "Chemokines are a group of cytokines that help guide movement. Human airway cells and macrophages can release CXCL8, also called IL-8. Molecules on vessel walls and in the material between cells can hold it in place. Responding neutrophils use receptors including CXCR1 and CXCR2 to detect these signals, strengthen their grip on the vessel and move toward the affected area. A blood measurement averages away much of the local information that guides the cell.",
           "refs": [
             "i-chemokine",
@@ -628,7 +466,7 @@
           ]
         },
         {
-          "title": "Warn the next cell",
+          "title": "Antiviral protection in neighboring cells",
           "text": "During a viral infection, epithelial cells can release type I and type III interferons. Both induce genes that make viral replication more difficult. Many cells respond to type I interferons, while type III responses are especially prominent at epithelial barriers. A neighboring cell can therefore prepare before it becomes infected. Timing matters. In mice recovering from influenza, prolonged interferon signaling could also slow repair of the lung lining. The presence of an antiviral response does not show that every exposed cell escaped infection.",
           "refs": [
             "i-ifn",
@@ -659,45 +497,22 @@
         "caption": "Each example pairs a messenger with a receiver. The distances are schematic and the responses can overlap in time."
       },
       "zoom": {
-        "title": "How does an interferon reach the genes?",
+        "title": "Interferon receptor signaling",
         "text": "The interferon itself binds outside the cell. Receptor-associated enzymes in the JAK family then add phosphate groups to signaling proteins called STATs. Activated STAT1 and STAT2 join a partner called IRF9 to form a complex that changes gene expression in the nucleus. Some induced proteins, including members of the SOCS family, dampen further signaling. This negative feedback lets a cell reduce its response even while some interferon remains nearby.",
         "refs": [
           "i-ifn"
         ]
       },
-      "takeaway": "To interpret a cytokine, identify its source, the receptor-bearing cell, the distance between them and the timing.",
       "lab": 2,
-      "quiz": [
-        {
-          "prompt": "An uninfected lining cell expresses interferon-responsive genes. What most directly explains this?",
-          "choices": [
-            "A neighboring cell retained all the interferon it made.",
-            "The lining cell recognized an antigen through a B cell receptor.",
-            "Interferon released nearby reached a receptor on the neighbor."
-          ],
-          "answer": 2,
-          "explain": "A secreted signal can act across cells. A response to interferon alone cannot distinguish an infected cell from a warned neighbor."
-        },
-        {
-          "prompt": "Two tissues release the same total CXCL8. Why might neutrophils move differently in them?",
-          "choices": [
-            "The total amount specifies one shared direction.",
-            "Different local distributions give different directional information.",
-            "Binding to a vessel wall erases all local guidance."
-          ],
-          "answer": 1,
-          "explain": "Binding to nearby surfaces and local concentration differences influence migration. The total amount misses that spatial information."
-        }
-      ]
+      "summary": "To interpret a cytokine, identify its source, the receptor-bearing cell, the distance between them and the timing."
     },
     {
       "id": 9,
       "title": "Three ways to start complement",
-      "question": "How can an antibody help a cell engulf a bacterium without touching that cell?",
       "lead": "Picture a bacterium in tissue fluid. An antibody binds its surface. Nearby, a series of soluble proteins can assemble on the bacterium and leave additional tags. Together these proteins form part of a defense system called complement.",
       "sections": [
         {
-          "title": "Start from different clues",
+          "title": "Three initiating pathways",
           "text": "The classical pathway can start when C1 recognizes clustered IgG antibodies or bound IgM on a target. The lectin pathway uses proteins that bind particular patterns of sugars. The alternative pathway can start from spontaneous changes in the protein C3 and amplify activation on surfaces where regulation is weak. All three pathways can assemble enzymes called C3 convertases, which split more C3. Once a pathway has deposited the fragment C3b, the alternative pathway can amplify that deposit regardless of how it began.",
           "refs": [
             "i-paths",
@@ -705,7 +520,7 @@
           ]
         },
         {
-          "title": "Follow the fragments",
+          "title": "Complement fragments and their targets",
           "text": "C3b and its processed relatives can mark a surface for uptake by cells bearing complement receptors. This kind of tagging is called opsonization. A smaller fragment, C3a, helps signal inflammation. With enough activation, enzymes that split C5 produce C5a, which can recruit neutrophils, and C5b, which initiates assembly of a membrane attack complex. This pore can damage susceptible targets, including some bacteria. A cell can still benefit from tagging even when pores cannot kill the target.",
           "refs": [
             "i-paths",
@@ -714,7 +529,7 @@
           ]
         },
         {
-          "title": "Bring the liver into the response",
+          "title": "The liver’s contribution",
           "text": "During inflammation, IL-6 can stimulate liver cells to release more C-reactive protein, or CRP. It belongs to a group called acute-phase proteins, whose blood concentrations change during inflammation. CRP can bind certain exposed chemical groups on microbes and damaged material. Bound CRP can engage C1q, part of the classical pathway, giving it another way to start. Tissue injury as well as infection can raise CRP. A raised value alone cannot identify a cause or tell us where complement acted.",
           "refs": [
             "i-il6",
@@ -745,7 +560,7 @@
         "caption": "This route emphasizes uptake. In parallel, later complement components can assemble a pore on a susceptible membrane."
       },
       "zoom": {
-        "title": "Why does activation slow on a healthy cell?",
+        "title": "Regulation of complement on healthy cells",
         "text": "Surface-bound C3b recruits factor B. Factor D cleaves the bound factor B, producing a complex that can make even more C3b. This is positive feedback. On many host surfaces, factor H helps dismantle that enzyme and assists factor I in cutting C3b into an inactive form for amplification. The processed tag can still aid uptake. A separate membrane protein, CD59, limits completion of the terminal pore. Blocking one stage leaves other complement functions available.",
         "refs": [
           "i-paths",
@@ -753,39 +568,16 @@
           "i-phagosome"
         ]
       },
-      "takeaway": "Separate the trigger, the shared amplification step and the outcome. Complement can tag, recruit and damage membranes.",
       "lab": 4,
-      "quiz": [
-        {
-          "prompt": "Which pathway can use deposited C3b to form more C3 convertase, regardless of which pathway started the response?",
-          "choices": [
-            "The classical pathway alone",
-            "The alternative pathway",
-            "The lectin pathway alone"
-          ],
-          "answer": 1,
-          "explain": "Surface C3b can support an alternative-pathway convertase even when antibodies started activation through the classical route."
-        },
-        {
-          "prompt": "A target resists the terminal pore. Which upstream effect could still help clear it?",
-          "choices": [
-            "A neutrophil engulfs the target using complement tags.",
-            "C5b replaces surface C3b as the main uptake tag.",
-            "Pore resistance switches off C3 cleavage."
-          ],
-          "answer": 0,
-          "explain": "Tagging occurs upstream of the pore. Resistance to that final effect leaves receptor-mediated uptake possible."
-        }
-      ]
+      "summary": "Several triggers converge on complement activation, with distinct effects on tagging, recruitment and membrane injury."
     },
     {
       "id": 10,
-      "title": "What happens after a neutrophil arrives?",
-      "question": "Does a swallowed bacterium count as a killed bacterium?",
+      "title": "Neutrophils at a site of injury",
       "lead": "In a fictional cut, some bacteria lie outside cells and others sit inside white cells. Over time, macrophages begin to contain the remains of neutrophils. These snapshots suggest a sequence, but each one leaves something important unresolved.",
       "sections": [
         {
-          "title": "Reach the right side of a vessel",
+          "title": "Recruitment from blood",
           "text": "Neutrophils are white cells stocked with packets of enzymes called granules. During inflammation, the vessel lining can display adhesion molecules that slow passing neutrophils. Chemokine signals help them stop, cross the wall and move toward the wound. Monocytes also enter from blood and can develop into macrophages. Other macrophages were already present when the cut happened. Both groups can help recruit additional cells, so the response can grow even before many newcomers arrive.",
           "refs": [
             "i-phago",
@@ -795,7 +587,7 @@
           ]
         },
         {
-          "title": "Wrap, enclose and act",
+          "title": "Engulfment and killing",
           "text": "Neutrophils and macrophages can perform phagocytosis, the engulfment of a particle into an internal compartment. Receptors that recognize antibody or complement tags can improve the grip. The cell membrane wraps the particle and closes around it, forming a phagosome. In a neutrophil, granules deliver antimicrobial proteins into this compartment and enzymes generate reactive oxygen compounds. Engulfment brings the target close to these defenses. Seeing the target inside a cell leaves open whether it remains alive.",
           "refs": [
             "i-phagosome",
@@ -803,7 +595,7 @@
           ]
         },
         {
-          "title": "Change what the macrophage eats",
+          "title": "Clearance of dying cells",
           "text": "As the wound settles, many neutrophils undergo apoptosis, an orderly form of cell death. A membrane lipid normally kept on the inner face becomes exposed, helping macrophages recognize and remove the dying cells. This clearance, called efferocytosis, can reduce leakage of damaging contents. It also changes what the macrophage releases, often increasing signals that restrain inflammation and support repair. Persistent injury or an excess of dying cells can make clearance incomplete and prolong tissue damage.",
           "refs": [
             "i-phago",
@@ -834,42 +626,19 @@
         "caption": "The two targets differ. A microbe can require killing, while an apoptotic neighbor calls for orderly disposal. The events often overlap."
       },
       "zoom": {
-        "title": "Where does the burst of oxygen use go?",
+        "title": "The neutrophil oxidative burst",
         "text": "During engulfment, components of an enzyme called NADPH oxidase assemble on the phagosome membrane. It transfers electrons to oxygen inside the compartment, generating reactive products. Granule proteins contribute additional antimicrobial activity. Enclosing this chemistry near the target helps limit injury to neighboring cells. If oxidants and enzymes reach the tissue outside, they can also damage the host. The net effect depends on where the products appear as well as how much is made.",
         "refs": [
           "i-phagosome",
           "i-phago"
         ]
       },
-      "takeaway": "Recruitment, engulfment, killing and removal of dying cells are separate processes. Evidence for one leaves the others open.",
       "lab": 8,
-      "quiz": [
-        {
-          "prompt": "An image shows a bacterium enclosed in a neutrophil. What does the image establish?",
-          "choices": [
-            "The bacterium has died.",
-            "The bacterium entered through an antibody-dependent route.",
-            "The neutrophil has engulfed the bacterium."
-          ],
-          "answer": 2,
-          "explain": "An enclosing membrane shows uptake. Viability and clearance from the entire wound require additional evidence."
-        },
-        {
-          "prompt": "What change would best explain a shift toward resolution?",
-          "choices": [
-            "Continued leakage of granule contents into tissue",
-            "Macrophage uptake of apoptotic neutrophils followed by less inflammatory signaling",
-            "Continued recruitment without disposal of dying cells"
-          ],
-          "answer": 1,
-          "explain": "Efferocytosis removes a source of debris and can change macrophage signals. Continued recruitment alone can leave injury unresolved."
-        }
-      ]
+      "summary": "Recruitment, engulfment, killing and removal of dying cells are separate processes. Evidence for one leaves the others open."
     },
     {
       "id": 11,
-      "title": "Three cells that carry granules",
-      "question": "Why can sneezing begin before more white cells arrive from blood?",
+      "title": "Mast cells, basophils and eosinophils",
       "lead": "Return to the fictional pollen exposure. A person starts sneezing within minutes. Later, more immune cells appear in the nasal lining. Three kinds of cells carry packets of active molecules, but their usual locations and contents differ.",
       "sections": [
         {
@@ -919,46 +688,23 @@
         "caption": "These are distinct cell populations. Their activities overlap, and the earliest symptoms can precede recruitment from blood."
       },
       "zoom": {
-        "title": "What connects IgE to a stored granule?",
+        "title": "IgE receptor signaling and granule release",
         "text": "The high-affinity receptor FcεRI has a part that binds IgE and other parts that transmit signals. Clustering receptors lets enzymes add phosphate groups to their internal chains. This creates docking sites for a signaling enzyme called Syk, which helps start events that raise calcium inside the cell. Calcium contributes to fusion of granules with the cell membrane. IgE attached to isolated receptors supplies recognition potential, while the arrangement of nearby receptors helps govern release.",
         "refs": [
           "i-mast",
           "i-allergy"
         ]
       },
-      "takeaway": "Use tissue location, timing and granule contents to distinguish mast cells, basophils and eosinophils.",
       "lab": 9,
-      "quiz": [
-        {
-          "prompt": "Which cell can most directly explain rapid local histamine release before new cells enter the nose?",
-          "choices": [
-            "A newly recruited eosinophil",
-            "A mast cell already in the nasal tissue",
-            "A naive T cell still in a node"
-          ],
-          "answer": 1,
-          "explain": "Resident mast cells can store histamine before exposure. Recruitment and new T cell activation take additional steps."
-        },
-        {
-          "prompt": "A blood sample contains more eosinophils than before. Which interpretation is justified?",
-          "choices": [
-            "The increase has more than one possible cause.",
-            "The change establishes that pollen caused symptoms.",
-            "The count measures how much histamine mast cells released."
-          ],
-          "answer": 0,
-          "explain": "Several settings can increase eosinophils. The count alone neither identifies a trigger nor establishes what happened in the nose."
-        }
-      ]
+      "summary": "Tissue location, timing and granule contents distinguish mast cells, basophils and eosinophils."
     },
     {
       "id": 12,
       "title": "How a natural killer cell weighs its signals",
-      "question": "Is the loss of a normal surface marker enough to mark a cell for death?",
       "lead": "Imagine two neighboring airway cells. Both are stressed. One displays less of a familiar surface molecule, and the other displays more of a stress signal. A passing natural killer cell receives several messages from each encounter.",
       "sections": [
         {
-          "title": "Check what is present and what is missing",
+          "title": "Activating and inhibitory signals",
           "text": "Natural killer cells, or NK cells, are lymphocytes that can kill altered cells. Some inhibitory receptors on human NK cells recognize particular forms of HLA class I, molecules normally displayed by most cells with a nucleus. Other receptors detect signs of stress and promote activation. Reduced display of a familiar HLA molecule can remove an inhibitory signal, a situation called missing self. Whether the NK cell acts also depends on activating signals and its own history of interactions with healthy cells.",
           "refs": [
             "i-signalnk",
@@ -966,7 +712,7 @@
           ]
         },
         {
-          "title": "Act on a target or alert a neighbor",
+          "title": "Target cell killing and communication",
           "text": "A responding NK cell can direct granules containing perforin and granzymes toward a target. Together these proteins can trigger death of the target cell. NK cells can also release interferon-γ, which increases some antimicrobial functions of macrophages. Unlike type I and III interferons prominent in the airway warning response, interferon-γ belongs to type II. A third possibility links NK cells to antibodies. A receptor called CD16 can recognize IgG, a common antibody class, coating a target and promote killing.",
           "refs": [
             "i-signalnk",
@@ -977,7 +723,7 @@
           ]
         },
         {
-          "title": "Meet the other innate lymphoid cells",
+          "title": "Other innate lymphoid cells",
           "text": "Many innate lymphoid cells, or ILCs, stay in tissues and respond quickly to local cytokines. ILC1s can produce interferon-γ. ILC2s can respond to an epithelial signal called IL-33 by releasing IL-5 and IL-13, which support eosinophils and mucus production. In the intestine, ILC3s can release IL-22 to support the lining. Much of this functional detail comes from mouse studies alongside human tissue work. Local conditions can change these programs, so the group names describe tendencies.",
           "refs": [
             "i-ilc",
@@ -1007,46 +753,23 @@
         "caption": "The first two inputs can arrive together. NK cells vary in their receptors and prior experience, so this diagram cannot predict an individual target’s fate."
       },
       "zoom": {
-        "title": "How can an inhibitory receptor change the result?",
+        "title": "Inhibitory signals from killer cell receptors",
         "text": "In humans, some killer cell immunoglobulin-like receptors, called KIRs, carry inhibitory sequences inside the NK cell. Binding a suitable HLA class I molecule can lead to phosphorylation of those sequences. They then recruit enzymes that remove phosphate groups from signaling proteins, weakening parts of the activation response. Other KIRs have activating functions. Even two NK cells facing the same target can therefore receive different combinations of input, depending on which receptors they express.",
         "refs": [
           "i-signalnk",
           "i-nk"
         ]
       },
-      "takeaway": "A missing inhibitory signal opens a possibility. Activating inputs and the responding cell’s history help determine what happens.",
       "lab": 3,
-      "quiz": [
-        {
-          "prompt": "A target displays less HLA class I but offers weak activating signals. What can you conclude?",
-          "choices": [
-            "Inhibition may be reduced, while the outcome remains uncertain.",
-            "The missing signal supplies enough activation by itself.",
-            "Weak activation proves that inhibition has increased."
-          ],
-          "answer": 0,
-          "explain": "Missing self describes reduced inhibition for cells with a matching receptor. It cannot specify the full set of activating inputs."
-        },
-        {
-          "prompt": "Which response best fits a local ILC2 program?",
-          "choices": [
-            "Release of interferon-γ that supports macrophages",
-            "Release of IL-22 that supports intestinal lining cells",
-            "Release of IL-5 that supports eosinophils"
-          ],
-          "answer": 2,
-          "explain": "ILC2s can translate signals from a stressed lining into cytokines that support eosinophils. Interferon-γ and IL-22 fit type 1 and type 3 programs, respectively."
-        }
-      ]
+      "summary": "A missing inhibitory signal opens a possibility. Activating inputs and the responding cell’s history help determine what happens."
     },
     {
       "id": 13,
       "title": "A dendritic cell leaves the airway",
-      "question": "What can arrive in a lymph node without traveling inside a dendritic cell?",
       "lead": "Follow one viral protein from the airway. Some copies enter a dendritic cell, some remain in fluid and some are still inside infected lining cells. The copies reach different audiences, even within a single draining node.",
       "sections": [
         {
-          "title": "Collect a sample and its context",
+          "title": "Antigen uptake and local signals",
           "text": "Dendritic cells take up material from their surroundings and can display fragments to T cells. A cell that samples an infected patch can also detect microbial patterns or receive cytokines from its neighbors. These signals can increase its ability to stimulate T cells and change how it moves. Other dendritic cells carry samples during ordinary tissue maintenance. A journey to the node can therefore contribute to restraint of responses to harmless material as well as activation during infection.",
           "refs": [
             "i-resp",
@@ -1055,7 +778,7 @@
           ]
         },
         {
-          "title": "Follow two travelers",
+          "title": "Separate routes to a lymph node",
           "text": "Some copies of the protein drift into lymph and arrive in the node early. A B cell may encounter intact antigen there, and a dendritic cell already in the node may take up a copy. A migrating airway dendritic cell arrives by a slower route, bringing material from the tissue. It can display selected fragments to T cells in the node. Observing a fragment on a cell inside the node leaves several possible histories for that fragment.",
           "refs": [
             "i-drain",
@@ -1064,7 +787,7 @@
           ]
         },
         {
-          "title": "Compare specialists without drawing hard boundaries",
+          "title": "Specialization among dendritic cells",
           "text": "Among human conventional dendritic cells, the group called cDC1 is particularly good at showing material from dead cells to CD8 T cells, which can become killers. Another group, cDC2, can activate several kinds of CD4 T cells, which guide other cells. In a study using cells isolated from human tonsils, several dendritic cell populations could show CD8 T cells material from a soluble protein. The form of the sample mattered. A further group, plasmacytoid dendritic cells, is especially well known for releasing type I interferons.",
           "refs": [
             "i-dc",
@@ -1094,46 +817,23 @@
         "caption": "This is the route of a migrating cell. Soluble protein can arrive independently and reach cells already in the node."
       },
       "zoom": {
-        "title": "What steers the cell to a lymphatic vessel?",
+        "title": "Guidance signals for migrating dendritic cells",
         "text": "Many migrating dendritic cells increase expression of CCR7, a receptor for guidance signals. Cells lining lymphatic vessels produce CCL21, which can attach to molecules between tissue cells and form a local trail. CCR7 helps dendritic cells orient and approach a vessel. Inside a node, related cues help position them near T cells. Much of this movement has been tracked in mice. Detecting CCR7 alone cannot show that a cell completed the trip or activated a partner.",
         "refs": [
           "i-traffic",
           "i-guide"
         ]
       },
-      "takeaway": "Track the antigen and the cell independently. A cell’s location, the form of its cargo and its earlier signals all matter.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "A protein has drained from the airway into a node. Which cell could already show its peptides to naive T cells before airway dendritic cells arrive?",
-          "choices": [
-            "A migrating dendritic cell still in the airway",
-            "A plasma cell secreting antibody in bone marrow",
-            "A dendritic cell resident in the node"
-          ],
-          "answer": 2,
-          "explain": "Soluble protein can drain directly into a node. A resident cell can capture it without first visiting the airway."
-        },
-        {
-          "prompt": "Why did the human tonsil comparison matter?",
-          "choices": [
-            "Several dendritic cell groups could present soluble material to CD8 T cells.",
-            "The form of antigen had no bearing on presentation.",
-            "Human CD8 T cells can recognize soluble protein directly."
-          ],
-          "answer": 0,
-          "explain": "A shared capacity for soluble material limits a strict division of labor. Results with other forms of antigen or other tissues can differ."
-        }
-      ]
+      "summary": "Track the antigen and the cell independently. A cell’s location, the form of its cargo and its earlier signals all matter."
     },
     {
       "id": 14,
-      "title": "How can a match exist before exposure?",
-      "question": "Where did the first T cell that recognized a new viral fragment get its receptor?",
+      "title": "Receptor diversity before exposure",
       "lead": "Return to the first fictional visit to the airway. Long before the virus arrived, developing lymphocytes had already assembled many different receptors. Now the question is which of those cells can find a match and receive enough help to divide.",
       "sections": [
         {
-          "title": "Build many possibilities",
+          "title": "Receptor assembly",
           "text": "During development, a B or T cell joins selected pieces of DNA to build part of an antigen receptor gene. This process is called V(D)J recombination, after variable, diversity and joining gene segments. Some receptor chains use all three kinds. Others use only V and J. Additional variation arises where pieces join and when two chains pair. The resulting collection of receptors spans many possible targets, although it cannot guarantee a useful response to every exposure.",
           "refs": [
             "i-rag",
@@ -1142,7 +842,7 @@
           ]
         },
         {
-          "title": "Keep a working set",
+          "title": "Selection during development",
           "text": "Many attempted joins fail to produce a working receptor. Developing cells that pass this hurdle still face tests that reduce the risk of harmful self-recognition. In the thymus, for example, conventional T cells must interact appropriately with the body’s own display molecules. The selection process leaves some self-reactive cells in circulation, so additional controls matter later. A single receptor can also recognize more than one related molecular arrangement, a property called cross-reactivity.",
           "refs": [
             "i-adaptive",
@@ -1151,7 +851,7 @@
           ]
         },
         {
-          "title": "Expand the cells that fit",
+          "title": "Clonal expansion",
           "text": "When a matching lymphocyte receives the right combination of signals, it can divide and produce a family of descendants called a clone. Some perform immediate tasks and others persist as memory. This selective increase in particular families is clonal expansion. Activated B cell families can later accumulate further changes in their antibody genes through somatic hypermutation. Conventional T cells generally keep the receptor sequence that selected them, even as their functions change.",
           "refs": [
             "i-adaptive",
@@ -1182,46 +882,23 @@
         "caption": "The example follows a conventional T cell. B cell descendants can later diversify their binding sites further during a response."
       },
       "zoom": {
-        "title": "Where do the extra differences come from?",
+        "title": "RAG proteins and receptor diversity",
         "text": "Two proteins, RAG1 and RAG2, form an enzyme complex that recognizes DNA signals beside receptor segments and initiates rearrangement. As the ends are joined, some bases can be lost. Another enzyme, TdT, can add bases without copying a template. These changes concentrate variation at a part of the receptor that often contacts antigen. There is a cost to this diversity. Some joins disrupt the reading frame and cannot produce a functional chain.",
         "refs": [
           "i-rearrange",
           "i-rag"
         ]
       },
-      "takeaway": "Development generates varied receptors. Exposure favors some existing cells, and their descendants can take on different functions.",
       "lab": 5,
-      "quiz": [
-        {
-          "prompt": "An antigen-specific T cell family becomes more common after exposure. What is the simplest explanation?",
-          "choices": [
-            "Somatic hypermutation created new T cell receptors.",
-            "An existing family expanded after activation.",
-            "The viral protein specified the initial DNA joins."
-          ],
-          "answer": 1,
-          "explain": "Clonal expansion changes how many matching cells are present. Receptor assembly usually happened earlier during development."
-        },
-        {
-          "prompt": "Two developing cells choose the same V and J segments. Must their receptors match?",
-          "choices": [
-            "Yes, because only V and J determine the binding site.",
-            "Yes, if both cells mature in the same organ.",
-            "No, their joining sequences and partner chains may differ."
-          ],
-          "answer": 2,
-          "explain": "Bases can be added or removed at a join. Pairing with another chain adds a further source of diversity."
-        }
-      ]
+      "summary": "Development generates varied receptors. Exposure favors some existing cells, and their descendants can take on different functions."
     },
     {
       "id": 15,
-      "title": "What does a T cell actually see?",
-      "question": "Can a dendritic cell show a CD8 T cell a virus it never hosted?",
+      "title": "Peptide presentation to T cells",
       "lead": "A B cell can bind a patch on the outside of an intact protein. Most conventional T cells inspect a different object. They recognize a short protein fragment, called a peptide, held in a groove on another cell’s surface.",
       "sections": [
         {
-          "title": "Display a sample from inside",
+          "title": "Peptides from within a cell",
           "text": "The major histocompatibility complex, or MHC, includes genes for molecules that hold peptides for inspection. In humans these molecules are called human leukocyte antigens, or HLA. Most cells with a nucleus display MHC class I. An infected airway cell can break down proteins made inside it and display some of the resulting peptides on class I. A conventional CD8 T cell recognizes features of both the peptide and the particular class I molecule carrying it.",
           "refs": [
             "i-mhc",
@@ -1229,7 +906,7 @@
           ]
         },
         {
-          "title": "Display material taken up from outside",
+          "title": "Presentation of external material",
           "text": "Dendritic cells, macrophages and B cells commonly express MHC class II. A B cell can capture an intact protein with its surface receptor, take it inside and break it into peptides in internal compartments. A peptide loaded onto class II can then reach the surface for inspection by a CD4 T cell. The part bound by the B cell and the part recognized by the helper T cell can come from different regions of that same protein.",
           "refs": [
             "i-mhc",
@@ -1237,7 +914,7 @@
           ]
         },
         {
-          "title": "Cross the usual boundary",
+          "title": "Cross-presentation",
           "text": "A dendritic cell can take up fragments of an infected neighbor and display peptides from them on its own MHC class I. This process, cross-presentation, lets CD8 T cells encounter antigen even when the presenting cell was never infected. Several routes through the cell can support it. If the display and additional signals activate a naive CD8 T cell, the outcome is called cross-priming. Display alone does not establish that activation took place.",
           "refs": [
             "i-crossing",
@@ -1268,45 +945,22 @@
         "caption": "The three examples compare common routes. Neither the source of a protein nor its display alone determines the eventual immune response."
       },
       "zoom": {
-        "title": "How does a groove acquire its cargo?",
+        "title": "Peptide loading onto MHC molecules",
         "text": "For usual class I loading, a protein-cutting complex called the proteasome generates fragments. A transporter called TAP moves many peptides into the endoplasmic reticulum, where new class I molecules assemble. Class II takes another route. An invariant chain initially occupies its groove and guides it toward internal compartments. A small remnant remains until a partner called HLA-DM helps exchange it for a suitable peptide. Binding stability limits which fragments reach the surface in either pathway.",
         "refs": [
           "i-mhc"
         ]
       },
-      "takeaway": "For a conventional T cell, name both the peptide and its display molecule. Then ask what else the cell needs to respond.",
       "lab": 5,
-      "quiz": [
-        {
-          "prompt": "A dendritic cell takes up debris and displays a peptide from it on class I. What has been observed?",
-          "choices": [
-            "Cross-presentation",
-            "Successful cross-priming of a naive CD8 T cell",
-            "Class II presentation to a helper T cell"
-          ],
-          "answer": 0,
-          "explain": "The external origin of the protein together with class I display defines cross-presentation. Priming requires separate evidence."
-        },
-        {
-          "prompt": "An antibody binds a folded protein. Why might a helper T cell still fail to recognize that material?",
-          "choices": [
-            "Antibody binding proves the protein stayed outside the cell.",
-            "The presenting cell may lack a suitable peptide–class II combination.",
-            "The helper T cell needs to bind that same folded patch."
-          ],
-          "answer": 1,
-          "explain": "The T cell examines a peptide together with its display molecule. Antibody binding to the original protein cannot establish that this display exists."
-        }
-      ]
+      "summary": "Recognition of peptide together with its display molecule is one step in the activation of a conventional T cell."
     },
     {
       "id": 16,
-      "title": "When does a T cell commit to a response?",
-      "question": "What else must happen after a T cell recognizes a peptide?",
-      "lead": "Two naive T cells encounter the same peptide on the same kind of display molecule. One meeting takes place during airway inflammation. The other follows routine collection of material from healthy tissue. Predict where their responses could diverge.",
+      "title": "Signals for T-cell activation",
+      "lead": "Two naive T cells encounter the same peptide on the same kind of display molecule. One encounter occurs during airway inflammation. The other follows routine sampling of healthy tissue.",
       "sections": [
         {
-          "title": "Read the displayed fragment",
+          "title": "Recognition of peptide and MHC",
           "text": "A naive T cell moves among dendritic cells inside a lymph node. Its T cell receptor samples peptide–MHC combinations. A suitable match can stabilize contact and begin signaling. A second surface molecule called a co-receptor helps connect recognition to the machinery inside the T cell. CD4 usually works with class II and CD8 with class I. Priming means the initial activation of a naive T cell that can launch a new response. Recognition is one part of that process.",
           "refs": [
             "i-guide",
@@ -1315,7 +969,7 @@
           ]
         },
         {
-          "title": "Ask what the partner supplies",
+          "title": "Signals from the presenting cell",
           "text": "A dendritic cell responding to infection often increases surface proteins called CD80 and CD86. Either can engage CD28 on a naive T cell, supplying co-stimulation that helps the cell survive and divide. Recognition with little co-stimulation can leave some cells less responsive to later encounters. In other settings, additional signals support development of regulatory cells. The outcome depends on the state of both cells and on how long and how strongly their receptors engage.",
           "refs": [
             "i-cd28",
@@ -1324,7 +978,7 @@
           ]
         },
         {
-          "title": "Follow the daughters",
+          "title": "Expansion and differentiation",
           "text": "Activated T cells can make IL-2 and increase their ability to respond to it. IL-2 supports expansion of selected cells and also helps sustain regulatory T cells. Other local signals influence which tasks the descendants perform. For example, IL-12 from an activated dendritic cell can favor helper cells that produce interferon-γ. Some descendants leave for inflamed tissue and activate macrophages there. The same peptide can thus participate in different responses depending on who else was present at the meeting.",
           "refs": [
             "i-adaptive",
@@ -1340,58 +994,35 @@
           {
             "icon": "mhc",
             "label": "Recognition",
-            "detail": "Does the receptor fit this peptide and display molecule?"
+            "detail": "Recognition of a peptide bound to its display molecule."
           },
           {
             "icon": "receptor",
             "label": "Co-stimulation",
-            "detail": "Does the presenting cell supply supporting contact signals?"
+            "detail": "Supporting contact signals from the presenting cell."
           },
           {
             "icon": "cytokine",
             "label": "Direction",
-            "detail": "Which local cytokines shape the descendants?"
+            "detail": "Local cytokines influence how the daughter cells develop."
           }
         ],
         "caption": "These inputs overlap and change over time. Even a strong match leaves open what the presenting cell and the surroundings will contribute."
       },
       "zoom": {
-        "title": "How does a receptor pass its message inward?",
+        "title": "Signaling through the T-cell receptor complex",
         "text": "The T cell receptor sits beside CD3 proteins that carry signaling sequences inside the cell. An enzyme called Lck, often associated with CD4 or CD8, adds phosphate groups to these sequences. The modified sites recruit ZAP-70, another enzyme that helps relay the signal. Regulatory enzymes can remove phosphate groups or restrain Lck activity. A fleeting receptor contact may therefore leave little lasting signal, while sustained contacts and co-stimulation can support a larger response.",
         "refs": [
           "i-signal",
           "i-cd28"
         ]
       },
-      "takeaway": "Read recognition, co-stimulation and local cytokines together when predicting the outcome of a naive T cell encounter.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "Two dendritic cells show the same peptide on the same MHC. One supplies more CD80 and CD86. Which process would that difference most directly affect?",
-          "choices": [
-            "The amino acid sequence of the displayed peptide",
-            "CD28 signaling and the extent of naive T cell expansion",
-            "The receptor gene segments joined earlier in the thymus"
-          ],
-          "answer": 1,
-          "explain": "CD80 and CD86 can engage CD28 and support expansion. Equal peptide display leaves this part of the interaction unspecified."
-        },
-        {
-          "prompt": "A clone expands but its descendants produce different cytokines in two settings. Which additional information would help most?",
-          "choices": [
-            "Which V segment the cells in this clone already share",
-            "How many copies of the shared receptor sequence were counted",
-            "The cytokines present when each group was primed"
-          ],
-          "answer": 2,
-          "explain": "Cytokines help shape the work descendants perform. An increase in cell number alone cannot distinguish those functions."
-        }
-      ]
+      "summary": "Read recognition, co-stimulation and local cytokines together when predicting the outcome of a naive T cell encounter."
     },
     {
       "id": 17,
-      "title": "How helper T cells change the work of other cells",
-      "question": "Which partner needs help when a microbe is inside a macrophage?",
+      "title": "Helper T cells and their partners",
       "lead": "A helper T cell leaving a node can influence a macrophage, a B cell or a patch of epithelium. Immunologists group many of these responses into three patterns. To tell them apart, follow the signal to its receiver.",
       "sections": [
         {
@@ -1446,42 +1077,19 @@
         "caption": "Each example selects one route through a larger network. Innate cells and T cells can contribute overlapping signals to the same response."
       },
       "zoom": {
-        "title": "What keeps a type 1 response from escalating?",
+        "title": "Regulation of the type 1 response",
         "text": "A dendritic cell or macrophage can release IL-12, which favors interferon-γ production by NK cells and Th1 cells. In turn, interferon-γ can increase the antigen-presenting cell’s capacity to make IL-12. This positive feedback can sustain a local response. Another cytokine, IL-10, can suppress IL-12 production by these cells and weaken the loop. The balance depends on the tissue and the signals that first activated the presenting cell.",
         "refs": [
           "i-loop",
           "i-instruction"
         ]
       },
-      "takeaway": "Name the source, the signal and the responding partner. Type 1, 2 and 3 programs can work side by side.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "Which route most directly links a Th17 cell to neutrophil recruitment?",
-          "choices": [
-            "IL-17 prompts local cells to release recruiting signals.",
-            "IL-17 binds IgE on mast cells to release histamine.",
-            "IL-17 deposits C3b on a bacterium to direct migration."
-          ],
-          "answer": 0,
-          "explain": "The message often passes through epithelial or support cells. Neutrophils still need to follow local cues and cross a vessel wall."
-        },
-        {
-          "prompt": "An airway sample contains IL-5. What further evidence would distinguish a Th2 source from an ILC2 source?",
-          "choices": [
-            "Total mucus volume alone",
-            "The presence of eosinophils alone",
-            "Identification of the cells producing IL-5"
-          ],
-          "answer": 2,
-          "explain": "Both groups can produce IL-5 and support eosinophils. A common downstream effect cannot identify which group supplied it."
-        }
-      ]
+      "summary": "The same signal can affect different partners. Type 1, 2 and 3 responses can occur together."
     },
     {
       "id": 18,
       "title": "Different ways to recognize a target cell",
-      "question": "How can two cells use similar killing machinery after recognizing different things?",
       "lead": "An airway cell making viral proteins may display unfamiliar peptides, change the amount of HLA on its surface and acquire a coating of antibody. A cytotoxic T cell and a natural killer cell can respond to different parts of that picture.",
       "sections": [
         {
@@ -1512,7 +1120,7 @@
         }
       ],
       "figure": {
-        "title": "What provides the recognition?",
+        "title": "Routes to target recognition",
         "steps": [
           {
             "icon": "tcell",
@@ -1533,7 +1141,7 @@
         "caption": "The examples compare recognition, leaving activation and outcome open. A MAIT cell can also respond to cytokines without engaging its antigen receptor."
       },
       "zoom": {
-        "title": "How is a lethal signal confined?",
+        "title": "The immune synapse and directed killing",
         "text": "A cytotoxic lymphocyte can organize a close contact called an immune synapse with a recognized target. Granules move toward that contact and release perforin and granzymes. Perforin helps granzymes enter the target’s interior. Granzyme B can activate enzymes called caspases that help dismantle the cell during apoptosis. Directional release focuses the effect on a nearby target, although loss of infected cells can still disrupt a fragile lining. NK cells and cytotoxic T cells share this machinery.",
         "refs": [
           "i-granules",
@@ -1541,39 +1149,16 @@
           "i-resp"
         ]
       },
-      "takeaway": "Separate how a lymphocyte identifies its target from how it acts. Different recognition systems can lead to similar outcomes.",
       "lab": 3,
-      "quiz": [
-        {
-          "prompt": "A target displays less of a class I molecule that carries a CD8 T cell’s target peptide and engages an inhibitory NK receptor. What might follow?",
-          "choices": [
-            "Stronger peptide recognition and less NK cell inhibition",
-            "Less recognition by a matching CD8 T cell and less inhibition of some NK cells",
-            "Less peptide recognition and more inhibition through that NK receptor"
-          ],
-          "answer": 1,
-          "explain": "CD8 T cells inspect particular peptide–class I complexes. Some NK receptors instead receive inhibitory input from class I, and other inputs still matter."
-        },
-        {
-          "prompt": "Which observation distinguishes a MAIT cell from a conventional NK cell?",
-          "choices": [
-            "Release of a cytotoxic granule",
-            "Rapid production of cytokines",
-            "A rearranged receptor recognizing a metabolite displayed by MR1"
-          ],
-          "answer": 2,
-          "explain": "Rapid responses and granule release can occur in several cells. Recognition through an MR1-reactive T cell receptor is characteristic of MAIT cells."
-        }
-      ]
+      "summary": "Different routes to recognition can lead to similar effects on a target cell."
     },
     {
       "id": 19,
-      "title": "When does a B cell need a helper?",
-      "question": "Can a T cell help a B cell if they recognize different parts of the same object?",
+      "title": "B-cell activation and T-cell help",
       "lead": "In a lymph node, a B cell catches a surface protein from the airway virus. A nearby helper T cell recognizes a short peptide that was buried inside that protein. These two cells can still cooperate.",
       "sections": [
         {
-          "title": "Hold the original shape",
+          "title": "Recognition of a native antigen",
           "text": "A B cell receptor includes an antibody molecule anchored in the membrane. Its binding site can recognize a surface feature called an epitope, which may depend on the way a protein folds. The B cell captures the object, takes it inside and displays peptides from it on MHC class II. Some activated B cells move toward the edge of the follicle, where they can meet helper T cells that have already received signals from dendritic cells.",
           "refs": [
             "i-bcell",
@@ -1582,7 +1167,7 @@
           ]
         },
         {
-          "title": "Link the two encounters",
+          "title": "Linked recognition",
           "text": "A matching helper T cell recognizes a peptide displayed by the B cell. The helper supplies a contact signal called CD40 ligand and cytokines that support B cell division and specialization. This is linked recognition. The two cells can recognize different parts as long as the material captured by the B cell supplies the relevant T cell target. One example is a bacterial sugar attached to a carrier protein. A sugar-binding B cell can present a peptide from the carrier.",
           "refs": [
             "i-bcell",
@@ -1591,7 +1176,7 @@
           ]
         },
         {
-          "title": "Find another route into the response",
+          "title": "Responses without T-cell help",
           "text": "Some surfaces display a repeating pattern of sugars that can engage many B cell receptors at once. Together with innate signals, this can support an antibody response without conventional helper T cell contact. Such T-independent responses often produce early IgM and may show less improvement in binding over time than classic helper-supported responses. There are exceptions. In mice, researchers have traced memory B cells after a response to a repetitive antigen without conventional T cell help.",
           "refs": [
             "i-bcell",
@@ -1621,42 +1206,19 @@
         "caption": "The binding patch and the displayed peptide need not overlap. A separate route can activate some B cells without this helper interaction."
       },
       "zoom": {
-        "title": "How does a membrane antibody send a signal?",
+        "title": "Signaling through the B-cell receptor",
         "text": "The short internal tails of membrane IgM and IgD have little room for signaling machinery. A pair of associated proteins called CD79a and CD79b provides that machinery. When antigen engages the receptor, enzymes can add phosphates to signaling sites on the pair. The enzyme Syk docks there and helps relay the message. Other proteins remove phosphates and reduce signaling. Receptor engagement therefore starts a regulated process whose outcome can change with additional inputs.",
         "refs": [
           "i-bcrsignal",
           "i-bcell"
         ]
       },
-      "takeaway": "For linked recognition, follow what the B cell captured and which peptide it can show a helper.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "A B cell binds a sugar attached to protein. Which partner can provide conventional linked help?",
-          "choices": [
-            "A CD4 T cell recognizing a carrier peptide displayed by that B cell",
-            "A CD4 T cell recognizing a peptide absent from the captured material",
-            "A CD8 T cell recognizing a peptide on an adjacent infected cell"
-          ],
-          "answer": 0,
-          "explain": "The linked protein enters with the sugar. Its peptide can recruit a specific helper even when that helper cannot bind the original sugar."
-        },
-        {
-          "prompt": "Which conclusion goes beyond what a T-independent response establishes?",
-          "choices": [
-            "Some repetitive antigens can engage multiple B cell receptors.",
-            "No memory B cell can ever form by that route.",
-            "An early antibody response can occur without conventional helper contact."
-          ],
-          "answer": 1,
-          "explain": "Mouse studies show exceptions to a strict no-memory rule. The extent and quality of memory depend on antigen and context."
-        }
-      ]
+      "summary": "Linked recognition connects the antigen captured by a B cell to the peptide it presents to a helper T cell."
     },
     {
       "id": 20,
-      "title": "How binding improves over time",
-      "question": "How can a B cell family improve its grip on a protein without knowing which change will help?",
+      "title": "Affinity maturation in the germinal center",
       "lead": "In a lymph node, descendants of one B cell now carry slightly different binding sites. Some grip a viral protein more firmly. Some have lost the ability to bind it at all. Follow what happens when antigen and help are limited.",
       "sections": [
         {
@@ -1669,7 +1231,7 @@
           ]
         },
         {
-          "title": "Compete for a helper’s attention",
+          "title": "Competition for T-cell help",
           "text": "A B cell with a better grip on available antigen can often collect more of it. That can allow the cell to display more relevant peptides to follicular helper T cells, called Tfh cells. Help can promote survival and another round of division. Many competing cells die. Others eventually become plasma cells or memory B cells. Repeated cycles can increase the average affinity, or strength of a single binding interaction. Access to particular epitopes also influences which families succeed.",
           "refs": [
             "i-bcell",
@@ -1678,7 +1240,7 @@
           ]
         },
         {
-          "title": "Look for evidence in people",
+          "title": "Evidence from human studies",
           "text": "A study of people who received an mRNA vaccine against SARS-CoV-2 followed related B cells in blood and draining lymph nodes and examined plasma cells from bone marrow. Later members of some families carried more mutations. Researchers also assessed how antibodies bound their target. These are complementary observations. Counting mutations alone cannot tell us whether binding improved, and measuring stronger binding alone cannot tell us whether a person avoided infection.",
           "refs": [
             "i-gchuman"
@@ -1707,46 +1269,23 @@
         "caption": "The circuit can repeat. Some B cells leave as memory or antibody-secreting cells, while many others die. Each mutation can help, hinder or leave binding unchanged."
       },
       "zoom": {
-        "title": "Why does copying sometimes introduce a useful change?",
+        "title": "Mutation in antibody genes",
         "text": "An enzyme called activation-induced cytidine deaminase, or AID, changes cytosine to uracil in exposed strands of antibody gene DNA. When a B cell copies or repairs those sites, it can introduce new sequence variants. During somatic hypermutation many changes affect regions that encode antigen binding. AID does not sense which change would improve the fit. Selection acts afterward, and restrictions on when and where AID acts help limit damage elsewhere in the genome.",
         "refs": [
           "i-rag",
           "i-switching"
         ]
       },
-      "takeaway": "Variation creates possibilities. Selection changes which variants survive. Stronger binding needs a binding measurement.",
       "lab": 7,
-      "quiz": [
-        {
-          "prompt": "A B cell family has accumulated many mutations. What observation would support improved affinity?",
-          "choices": [
-            "The family contains more cells after each encounter.",
-            "Its members carry more DNA changes than another family.",
-            "A later binding site binds the same target more tightly under comparable conditions."
-          ],
-          "answer": 2,
-          "explain": "Mutations can weaken or improve binding. A comparable measurement of one binding site and the same target addresses affinity directly."
-        },
-        {
-          "prompt": "Which cell holds intact antigen for B cells in a germinal center light zone?",
-          "choices": [
-            "A follicular dendritic cell",
-            "A conventional dendritic cell priming T cells in the T cell zone",
-            "A follicular helper T cell selecting B cells"
-          ],
-          "answer": 0,
-          "explain": "Follicular dendritic cells retain intact antigen. Conventional dendritic cells have a separate role in displaying peptides to naive T cells."
-        }
-      ]
+      "summary": "Variation creates possibilities. Selection changes which variants survive. Stronger binding needs a binding measurement."
     },
     {
       "id": 21,
       "title": "One binding site, different antibody classes",
-      "question": "If an antibody keeps the same binding site, what can changing its class accomplish?",
       "lead": "Imagine two closely related antibodies that both recognize the same patch of a viral protein. One can efficiently recruit a cell bearing a receptor for IgG. The other can travel as a joined pair into mucus.",
       "sections": [
         {
-          "title": "Read the arms and the stem",
+          "title": "Antigen binding and the Fc region",
           "text": "A typical IgG molecule has two identical heavy chains and two identical light chains. Each arm contains a variable region from a heavy chain paired with one from a light chain. Together they form an antigen-binding site. An arm fragment is called Fab. The stem, called Fc, includes constant portions of the heavy chains and can interact with receptors on other cells. The type of heavy-chain constant region defines the antibody class, also called its isotype.",
           "refs": [
             "i-structureab",
@@ -1754,7 +1293,7 @@
           ]
         },
         {
-          "title": "Follow the same family through a switch",
+          "title": "Class switching within a clone",
           "text": "Many naive B cells display IgM and IgD. After activation, class switch recombination can join the existing variable region gene to a different heavy-chain constant region gene. Descendants can then make IgG, IgA or IgE while keeping the original variable sequence at that step. Other mutations can separately alter binding. Switching can begin early. In a mouse study, much of it occurred before mature germinal centers formed, so a switched antibody alone does not prove extensive affinity maturation.",
           "refs": [
             "i-bcell",
@@ -1763,7 +1302,7 @@
           ]
         },
         {
-          "title": "Count the points of contact",
+          "title": "Multiple points of contact",
           "text": "An individual binding site has an affinity for its target. Avidity describes the combined stability of several contacts. Secreted IgM often forms a five-unit assembly, and mucosal IgA often travels as two units joined together. Either arrangement can help maintain contact with a surface that has repeated targets at suitable distances. Even when one site releases, another may remain attached. Changing how many contacts are possible can alter overall binding without changing the affinity of an individual site.",
           "refs": [
             "i-fx",
@@ -1794,46 +1333,23 @@
         "caption": "The illustration isolates a class change. Real B cell families may also accumulate mutations, and the resulting antibody molecules can differ in overall shape and avidity."
       },
       "zoom": {
-        "title": "How can one enzyme support two different outcomes?",
+        "title": "The role of AID in class switching",
         "text": "During switching, AID initiates changes in stretches of DNA called switch regions near heavy-chain constant genes. Processing these changes can create breaks. Repair joins two switch regions and usually removes the intervening DNA from that chromosome. The original variable gene can now be expressed with a different constant region. Because DNA is lost, a cell cannot simply switch back to a deleted region. During somatic hypermutation, the same initiating enzyme instead promotes smaller changes in variable genes.",
         "refs": [
           "i-rag",
           "i-switching"
         ]
       },
-      "takeaway": "Class identifies the heavy-chain constant region. Affinity describes one contact, while avidity reflects several contacts together.",
       "lab": 7,
-      "quiz": [
-        {
-          "prompt": "Two related antibodies have identical variable sequences and different heavy-chain constant regions. Which change is directly supported?",
-          "choices": [
-            "Somatic hypermutation has increased affinity.",
-            "Class switching could explain the difference.",
-            "Additional V(D)J rearrangement changed the binding site."
-          ],
-          "answer": 1,
-          "explain": "Class switching can retain the variable sequence while changing the constant region. It does not by itself select tighter binding."
-        },
-        {
-          "prompt": "An IgM assembly stays attached to repeated targets despite modest single-site affinity. What best explains this?",
-          "choices": [
-            "Simultaneous contacts produce high avidity.",
-            "Each site has increased its own affinity through class switching.",
-            "C1q binding is required to connect each antibody site to antigen."
-          ],
-          "answer": 0,
-          "explain": "When several sites engage, one contact can release while others retain the molecule. This combined stability is avidity."
-        }
-      ]
+      "summary": "Class identifies the heavy-chain constant region. Affinity describes one contact, while avidity reflects several contacts together."
     },
     {
       "id": 22,
-      "title": "What changes when an antibody binds?",
-      "question": "Why can two antibodies bind the same virus but differ in what they accomplish?",
+      "title": "Antibody binding and effector functions",
       "lead": "One antibody sits over a part of the viral surface needed for entry. Another binds well at a distant site. Both would register in a binding measurement. Now follow the consequences in mucus, in tissue and next to an immune cell.",
       "sections": [
         {
-          "title": "Interrupt a necessary step",
+          "title": "Neutralization",
           "text": "Neutralization means that antibody binding reduces a target’s biological activity. For a virus, the antibody might block attachment to a cell or interfere with a shape change needed for entry. Another antibody could bind an exposed region without disrupting either step. In that case a binding measurement might look impressive while a test of entry shows little change. Even a clear effect on entry in a laboratory system leaves the concentration and location of antibody in a person unresolved.",
           "refs": [
             "i-neutral",
@@ -1841,7 +1357,7 @@
           ]
         },
         {
-          "title": "Recruit a partner through Fc",
+          "title": "Recruitment through Fc receptors",
           "text": "When several IgG antibodies coat a bacterium, their exposed Fc regions can cluster receptors on a macrophage and promote engulfment. Antibodies coating an infected human cell can engage CD16 on an NK cell and promote killing. Appropriate arrangements of IgG or bound IgM can also recruit C1q and start classical complement activation. In each case the antibody supplies target recognition. The surrounding cells and soluble proteins determine which additional actions are available.",
           "refs": [
             "i-fx",
@@ -1850,7 +1366,7 @@
           ]
         },
         {
-          "title": "Act on the far side of the lining",
+          "title": "Antibody activity across a barrier",
           "text": "In the airway and intestine, secretory IgA can bind several particles, group them together and reduce their contact with epithelial cells. In a conducting airway, moving mucus can then help remove those particles. Some IgA also neutralizes viruses directly. These functions depend on antibody reaching the surface where exposure happens. A blood sample rich in virus-binding IgG leaves open how much secretory IgA was present in nasal mucus before the next breath.",
           "refs": [
             "i-iga",
@@ -1881,46 +1397,23 @@
         "caption": "The routes can overlap. Binding may also occur without any of these effects if the site, arrangement or local partners are unsuitable."
       },
       "zoom": {
-        "title": "Why does the arrangement of Fc regions matter?",
+        "title": "Fc receptor clustering",
         "text": "Some receptors for IgG bind individual antibody molecules relatively weakly. Many nearby Fc regions on a coated target can engage several receptors at once. Clustering helps activating receptors trigger internal signaling, while an inhibitory receptor called FcγRIIB can reduce activation when engaged alongside them. Different human cells express different combinations of receptors. Two cells presented with similar antibody-coated material can therefore respond differently, even when the antibodies recognize exactly the same epitope.",
         "refs": [
           "i-fx",
           "i-phagosome"
         ]
       },
-      "takeaway": "Match the claim to the measurement. Binding, neutralization, cellular uptake and protection in people are distinct outcomes.",
       "lab": 7,
-      "quiz": [
-        {
-          "prompt": "Which observation most directly supports neutralization of a virus?",
-          "choices": [
-            "A blood sample binds a viral protein.",
-            "A macrophage expresses IgG receptors.",
-            "Antibody reduces viral entry in a functional comparison."
-          ],
-          "answer": 2,
-          "explain": "A functional comparison tests interference with entry. A binding signal alone does not identify the consequence or establish clinical protection."
-        },
-        {
-          "prompt": "An IgG-coated bacterium is taken up more readily by a macrophage. What interaction could explain this?",
-          "choices": [
-            "Exposed IgG Fc regions cluster receptors on the macrophage.",
-            "The antigen-binding arms attach to Fc receptors.",
-            "The IgG Fc region must enter the macrophage before recognition."
-          ],
-          "answer": 0,
-          "explain": "Fc receptors let a macrophage use the specificity of secreted antibody. It can engulf the target without making the antibody itself."
-        }
-      ]
+      "summary": "Match the claim to the measurement. Binding, neutralization, cellular uptake and protection in people are distinct outcomes."
     },
     {
       "id": 23,
-      "title": "What stays when the infection ends?",
-      "question": "If antibody is still present months later, which cells are doing the work?",
+      "title": "Plasma cells and immune memory",
       "lead": "The fictional airway looks quiet again. A blood sample contains antibodies to the virus. A resting B cell in a node recognizes the same virus but secretes little or no antibody. Both observations can be true at once.",
       "sections": [
         {
-          "title": "Keep a supply on hand",
+          "title": "Persistent antibody production",
           "text": "A plasma cell is a B cell descendant specialized for secretion. Some antibody-producing cells live briefly and contribute to an early peak. Other plasma cells take up residence in supportive sites, including bone marrow, and can keep secreting after the infection has resolved. Individual antibody molecules are gradually removed. A lasting concentration in blood can reflect continued production balancing that loss. Antibodies already in a relevant location may act as soon as another exposure occurs.",
           "refs": [
             "i-bcell",
@@ -1929,7 +1422,7 @@
           ]
         },
         {
-          "title": "Keep the capacity to make more",
+          "title": "Memory B cells",
           "text": "A resting memory B cell carries a receptor for antigen. After renewed exposure and appropriate supporting signals, it can multiply and give rise to new antibody-secreting cells. Some memory descendants can enter another germinal center response. These steps take time. Circulating antibody may decline while responsive memory B cells persist. Conversely, transferred antibody can supply temporary protection without creating an antigen-specific memory B cell population in the recipient through the transfer alone.",
           "refs": [
             "i-memory",
@@ -1938,7 +1431,7 @@
           ]
         },
         {
-          "title": "Keep selected T cells too",
+          "title": "Memory T cells",
           "text": "Many expanded T cells die as antigen and growth signals decline, a phase called contraction. Some descendants persist as memory T cells. Certain populations circulate through blood and lymphoid organs, while others remain in tissues such as the lung. On a later encounter they can help B cells, release cytokines or kill infected targets, depending on their type. These responses may shorten an infection that has already begun. Blocking initial entry would require a different opportunity to act.",
           "refs": [
             "i-adaptive",
@@ -1969,46 +1462,23 @@
         "caption": "The three populations have different roles and can coexist. A single blood antibody value cannot count them or predict how quickly they will respond."
       },
       "zoom": {
-        "title": "Does a plasma cell depend on one survival signal?",
+        "title": "Plasma cell survival niches",
         "text": "A survival niche is a local combination of cell contacts and soluble factors. One proposed route involves a signal called APRIL binding the receptor BCMA on plasma cells. Earlier work gave this receptor a central role. In 2025, two mouse models lacking BCMA still maintained long-lived plasma cells and sustained antibody responses. This challenges a universal requirement for BCMA. It leaves open how different signals support particular human plasma cell populations.",
         "refs": [
           "i-niche",
           "i-bcma"
         ]
       },
-      "takeaway": "Antibody already present can act immediately. Resting memory cells preserve the ability to respond again, and recall takes time.",
       "lab": 2,
-      "quiz": [
-        {
-          "prompt": "Antibody levels have fallen since an early peak. Which explanation remains possible?",
-          "choices": [
-            "A fall in antibody guarantees loss of antigen-specific memory.",
-            "A responsive memory B cell population may still be present.",
-            "Every plasma cell must have stopped secreting."
-          ],
-          "answer": 1,
-          "explain": "The result describes antibody abundance. Memory B cells can persist during a decline and need a separate assessment."
-        },
-        {
-          "prompt": "Which observation would most directly indicate B cell recall after another encounter?",
-          "choices": [
-            "Transferred antibody is detectable immediately.",
-            "A pre-existing plasma cell continues secreting at its previous rate.",
-            "An existing memory B cell family expands and produces new antibody-secreting cells."
-          ],
-          "answer": 2,
-          "explain": "Recall involves renewed activity of memory cells. Antibody present beforehand and continued baseline secretion can both occur without recall."
-        }
-      ]
+      "summary": "Antibody already present can act immediately. Resting memory cells preserve the ability to respond again, and recall takes time."
     },
     {
       "id": 24,
-      "title": "Memory in a tissue and changes in innate responses",
-      "question": "Does every faster second response mean that a lymphocyte remembered the same antigen?",
+      "title": "Tissue memory and trained immunity",
       "lead": "Revisit the airway once more. Some T cell families stayed in the lung. Other cells may respond differently because an earlier encounter changed the way they use their genes. Similar timing can hide very different forms of persistence.",
       "sections": [
         {
-          "title": "Look for a local family",
+          "title": "Tissue-resident cells",
           "text": "Tissue-resident memory T cells can respond near a previous exposure without first returning from blood. In a 2026 human study, researchers compared T cell receptor sequences in lung samples collected from the same people during separate surgeries. They found families represented at both times, supporting persistence of local populations. A shared sequence tracks a family, so it cannot establish that one individual cell survived throughout. The surgery setting also limits what the samples tell us about every healthy airway.",
           "refs": [
             "i-lung",
@@ -2016,14 +1486,14 @@
           ]
         },
         {
-          "title": "Recognize another kind of history",
+          "title": "Changes in innate responses",
           "text": "An earlier stimulus can leave innate cells or their precursors with changed responses to a later, sometimes unrelated, challenge. A lasting increase in responsiveness after the initial response subsides is often called trained immunity. Other exposures can dampen later responses, a form of innate tolerance. Either direction can help or harm depending on the setting. These changes can involve metabolism and gene regulation without requiring selection of B or T cells with a particular rearranged receptor.",
           "refs": [
             "i-trained"
           ]
         },
         {
-          "title": "Ask what the evidence measures",
+          "title": "Evidence for persistence",
           "text": "A study of healthy volunteers who received the tuberculosis vaccine BCG found changes in gene activity in bone marrow progenitors and in the accessibility of DNA in circulating monocytes. Compared with their earlier samples, blood immune cells collected after vaccination also released more interleukin-1β in response to an unrelated fungal stimulus outside the body. These findings leave open whether participants avoided an unrelated infection or whether stronger inflammation would have protected lung tissue.",
           "refs": [
             "i-trainedhuman",
@@ -2053,37 +1523,15 @@
         "caption": "These mechanisms can coexist. A shorter illness alone cannot determine which operated, and continued activation can resemble memory in a single sample."
       },
       "zoom": {
-        "title": "How could a change outlast a circulating cell?",
+        "title": "Chromatin changes and lasting responses",
         "text": "DNA wraps around proteins to form chromatin. Changes in how accessible a region is can alter how readily a cell turns nearby genes on during a later encounter. If changes affect marrow progenitors, their descendants may inherit a different starting state even as individual blood cells turn over. Human data support changes in progenitors and mature cells. Showing that one particular change caused a later response requires more evidence than observing them together.",
         "refs": [
           "i-trained",
           "i-trainedhuman"
         ]
       },
-      "takeaway": "Ask what persisted, where it stayed and whether the later response required the same antigen. Timing alone cannot distinguish these mechanisms.",
       "lab": 2,
-      "quiz": [
-        {
-          "prompt": "The same paired T cell receptor sequences appear in samples from one person’s lung months apart. What can that show?",
-          "choices": [
-            "The same T cell family was represented at both times.",
-            "The lifespan of an individual cell was measured directly.",
-            "The cells were proven to prevent later infection."
-          ],
-          "answer": 0,
-          "explain": "A sequence identifies a lineage more readily than an individual cell. Members may divide or be replaced, and protection is a separate outcome."
-        },
-        {
-          "prompt": "After a prior exposure, blood cells release more cytokine to an unrelated stimulus outside the body. What is the most defensible conclusion?",
-          "choices": [
-            "The person has clinical protection against that stimulus.",
-            "The measured cellular response changed, consistent with innate training.",
-            "The comparison identifies a single responsible cell type."
-          ],
-          "answer": 1,
-          "explain": "A changed response can support training when timing and controls fit. A laboratory readout alone cannot establish the mechanism or clinical benefit."
-        }
-      ]
+      "summary": "The location and antigen specificity of a persistent change help distinguish different forms of memory. Timing alone cannot establish the mechanism."
     }
   ],
   "sources": [

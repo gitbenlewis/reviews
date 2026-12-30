@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 import build
 
 
-TABLES = ("sources chapters quizzes timeline isoforms variants assays pathways drugs complexes combinations "
+TABLES = ("sources chapters timeline isoforms variants assays pathways drugs complexes combinations "
           "trials cases biomarkers resistance authorizations cohorts frequencies comutations exercises").split()
 EXAMPLES = ["examples/README.md", "examples/ras_lab.py", "examples/ras_lab.R"] + [
     f"data/examples/{name}.csv"
@@ -59,8 +59,8 @@ class Review(unittest.TestCase):
             (("sources", 0, "locator"), "", "locator"),
             (("chapters", 0, "number"), 2, "numbering"),
             (("chapters", 0, "sections", 0, "refs"), ["p9999999999"], "Unknown source"),
-            (("chapters", 0, "quizzes", 0, "correct"), False, "quiz answer"),
-            (("chapters", 0, "quizzes", 0, "correct"), 100, "quiz answer"),
+            (("chapters", 0, "takeaway"), " ", "takeaway"),
+            (("chapters", 0, "sections", 0, "text"), "", "text"),
             (("variants", 0, "isoforms"), ["b-hras"], "isoform"),
             (("assays", 0, "upper"), 1, "interval"),
             (("assays", 0, "uncertainty"), "95% CI", "68%"),
@@ -184,18 +184,13 @@ class Review(unittest.TestCase):
                         refs = row["refs"].splitlines()
                         for field in ("locator", "url"):
                             self.assertEqual(row.pop(field + "s").splitlines(), [sources[key][field] for key in refs])
-                if name in ("chapters", "quizzes"):
-                    field = "sections" if name == "chapters" else "quizzes"
-                    self.assertEqual(len(rows), sum(len(c[field]) for c in data["chapters"]))
+                if name == "chapters":
+                    self.assertEqual(len(rows), sum(len(c["sections"]) for c in data["chapters"]))
                     for row in rows:
                         ch = data["chapters"][int(row["number"]) - 1]
-                        if name == "chapters":
-                            section = ch["sections"][int(row["section"]) - 1]
-                            self.assertEqual((row["chapter"], row["text"]), (ch["title"], section["text"]))
-                        else:
-                            quiz = ch["quizzes"][int(row["quiz"]) - 1]
-                            self.assertEqual(row["choices"].splitlines(), quiz["choices"])
-                            self.assertEqual(int(row["correct"]), quiz["correct"])
+                        section = ch["sections"][int(row["section"]) - 1]
+                        self.assertEqual((row["chapter"], row["takeaway"], row["text"]),
+                                         (ch["title"], ch["takeaway"], section["text"]))
                 else:
                     self.assertEqual(len(rows), len(data[name]))
                     for row, original in zip(rows, data[name]):

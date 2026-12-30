@@ -103,7 +103,7 @@ class Products(unittest.TestCase):
             self.assertIn(rec["url"],links)
         printed = "\n".join(contents)
         for row in self.data["lessons"]+self.data["exercises"]:
-            self.assertIn(row["id"], printed)
+            self.assertIn(row["title"].lower(), " ".join(printed.split()).lower())
         for s in ("Gata1", "Ube2c", "0.18903", "Undefined", "STAT1", "CDKN1A", "DDB2", "0.938 (prediction)"):
             self.assertIn(s, printed)
 

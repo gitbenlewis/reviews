@@ -54,9 +54,6 @@ section+section{margin-top:2.5rem}
 .barline.selected{color:var(--rust);font-weight:600}
 .barline small{grid-column:1/-1}
 .metric{font:normal clamp(3rem,6vw,5.5rem)/1.2 var(--serif);letter-spacing:-.06em;display:block;color:var(--sea);margin-top:1rem}
-.quiz button{font-size:.98rem;text-align:left}
-.quiz .feedback{margin:1rem 0 0}
-.quiz .feedback:empty{display:none}
 @media(max-width:930px){.down span,kbd{display:none}}
 @media(max-width:760px){
 header{height:auto;padding:14px 0 11px;flex-wrap:wrap;gap:12px;font-size:.88rem}

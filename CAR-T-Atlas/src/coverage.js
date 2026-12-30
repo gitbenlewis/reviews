@@ -8,7 +8,7 @@ function coverageIndex(){return A.variants.flatMap(v=>unique(v.features.map(f=>`
   return {axis:Number(id),profile:v.id,report:s.report,ref,year:s.year,setting:c.setting,stage:v.stage};
 }));}
 function coverage(q){
-  return head('Technology map','Where is the evidence?','Each row is a question about a design. Choose a counting unit, then open a number to see exactly what it counts.')+techTabs('coverage')+
+  return head('Technology map','Evidence by design feature','Each row describes one feature of a design. Choose a counting unit, then open a number to see exactly what it counts.')+techTabs('coverage')+
     `<p class="small long">Count profiles to explore design variation. Switch to reports to count distinct documents for those features, or to trial IDs for linked ClinicalTrials.gov registrations. Study profiles include published cohorts and case series. One profile may have several sources and several trials may share one product.</p>`+
     filters(field('unit','Count',Object.entries(coverageUnits),q.unit||'profiles')+
       field('by','Columns',Object.entries(coverageLabels),q.by||'setting')+

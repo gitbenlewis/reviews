@@ -3,52 +3,53 @@
     {
       "part": 1,
       "title": "From referral to follow-up",
-      "description": "Follow Mina through the wait, then use a leukemia trial to see who appears in each result."
+      "description": "Delays and changes in eligibility affect the number of people who receive an infusion and appear in outcome analyses."
     },
     {
       "part": 2,
-      "title": "What the T cell sees",
-      "description": "Read a receptor from the outside in, then ask which healthy and diseased cells share the target."
+      "title": "Recognition and target expression",
+      "description": "The receptor recognizes a molecular feature that healthy and diseased cells may share."
     },
     {
       "part": 3,
-      "title": "Many designs, similar names",
-      "description": "Separate the intended function from what investigators measured, and count what actually changed."
+      "title": "Receptor design and function",
+      "description": "Similar names can refer to different receptors, signaling domains or strategies for recognizing more than one target."
     },
     {
       "part": 4,
-      "title": "Where the cells come from",
-      "description": "Follow the donor, the final cell and the administered product as three separate identities."
+      "title": "Cell sources and delivery",
+      "description": "The donor, the final cell population and the product administered to the patient describe different aspects of a therapy."
     },
     {
       "part": 5,
       "title": "Leukemia and lymphoma",
-      "description": "Learn which people and events a response rate, a randomized trial and a regulatory decision describe."
+      "description": "Trial populations, remission definitions and event windows shape the results reported for blood cancers."
     },
     {
       "part": 6,
       "title": "Myeloma and durability",
-      "description": "Read a response, a residual disease test and a survival curve as three distinct forms of evidence."
+      "description": "A response assessment, a residual disease test and a survival curve each describe a different aspect of follow-up."
     },
     {
       "part": 7,
       "title": "Safety and life after treatment",
-      "description": "Read frequency, severity, timing and attribution separately. Each can change how a safety finding is understood."
+      "description": "Frequency, severity, timing and attribution can each change the interpretation of a safety finding."
     },
     {
       "part": 8,
       "title": "Beyond common indications",
-      "description": "Change the definition of success when the goal shifts from shrinking a tumor to controlling autoimmunity or protecting a transplant."
+      "description": "The goals of treatment differ across solid tumors, autoimmune diseases and transplantation."
     }
   ],
   "chapters": [
     {
       "id": 1,
       "part": 1,
-      "title": "A medicine that can multiply",
+      "title": "CAR T cells as a living therapy",
       "lead": "A CAR is a chimeric antigen receptor. It gives a T cell a new way to recognize a target. The cell can respond, divide and sometimes persist for years.",
       "text": "Mina is a fictional young adult with B-cell leukemia that has returned. At a specialist visit she hears two different descriptions of the treatment. One describes a bag of cells. The other describes what those cells might do after infusion. Both matter.",
       "more": "A conventional CAR has a recognition region outside the cell and a signaling region inside. When a suitable target is present, the cell may become active. The infused population can grow and later shrink. A count on infusion day cannot tell Mina how many cells will be active a month later.",
+      "detailTitle": "The biological origins of a chimeric receptor",
       "detail": "“Chimeric” refers to parts with different biological origins serving in one receptor. Receptor design, the condition of the cells and the tissues they encounter all shape activity. The same named product can yield different exposures in different recipients.",
       "limit": "Detecting cells later establishes their presence in a particular sample. It does not establish continued disease control.",
       "refs": [
@@ -59,42 +60,21 @@
         "C1"
       ],
       "route": "case/1",
-      "caption": "The initial population can expand, contract and leave a smaller persistent population. This sketch illustrates a possibility, without measured counts.",
+      "caption": "The initial population can expand, contract and leave a smaller persistent population. The curve is hypothetical.",
       "labels": [
         "Infusion",
         "Expansion",
         "Persistence"
-      ],
-      "quiz": [
-        {
-          "question": "What can change after the bag is given?",
-          "options": [
-            "The trial’s original allocation",
-            "The recorded date of collection",
-            "The number of living CAR T cells"
-          ],
-          "correct": 2,
-          "why": "Cells can divide or disappear. The starting product count is only the first measurement."
-        },
-        {
-          "question": "What does finding cells in blood a year later establish?",
-          "options": [
-            "All tissues contain active cells",
-            "Cells were detectable in that sample",
-            "The leukemia is gone"
-          ],
-          "correct": 1,
-          "why": "Presence, location and disease response are separate measurements."
-        }
       ]
     },
     {
       "id": 2,
       "part": 1,
-      "title": "Who reaches a specialist center?",
+      "title": "Referral and access to specialist care",
       "lead": "A result for people who received cells leaves out people who could not reach treatment. Start by identifying where the counting began.",
       "text": "Mina’s local team refers her for assessment. Referral, a specialist decision, collection and infusion occur at different times. Travel, care responsibilities and a change in health can affect the path between them.",
       "more": "A UK lymphoma service recorded 432 submissions, 404 approvals and 300 infusions. That gives an infusion fraction of 300 in 404 after approval. The service cannot count people who would have qualified but were never submitted. The figures come from lymphoma care and do not predict Mina’s leukemia outcome.",
+      "detailTitle": "Survival from approval or infusion",
       "detail": "The UK study reports survival from both approval and infusion. Classifying a person as an eventual recipient already tells you that they survived the wait. Comparing recipients with those who never reached treatment can therefore exaggerate the effect of treatment. This is one form of immortal time bias.",
       "limit": "Access can vary within a health system. Associations with area deprivation do not measure each person’s resources or explain the entire gap.",
       "refs": [
@@ -110,37 +90,16 @@
         "432 submitted",
         "404 approved",
         "300 infused"
-      ],
-      "quiz": [
-        {
-          "question": "Which fraction describes infusion after panel approval?",
-          "options": [
-            "300 of 404",
-            "300 of 432",
-            "404 of 432"
-          ],
-          "correct": 0,
-          "why": "The 404 approvals define the starting group for this question."
-        },
-        {
-          "question": "Who is missing from this pathway register?",
-          "options": [
-            "A person who never reached submission",
-            "Every approved person who deteriorated",
-            "Everyone who received cells"
-          ],
-          "correct": 0,
-          "why": "The first recorded event is submission. The other two groups can appear later in the register."
-        }
       ]
     },
     {
       "id": 3,
       "part": 1,
-      "title": "Waiting for a product",
+      "title": "The wait for a cell product",
       "lead": "Collection starts one clock. Producing cells, checking the product and reaching infusion each take time. A shorter interval may reflect a different clock.",
       "text": "For some patient-derived products, a collection procedure called leukapheresis separates white blood cells from the blood. While Mina waits, her disease can change. A temporary treatment intended to hold disease in check is called bridging therapy.",
       "more": "In the first ELIANA report, 17 of 92 enrolled people never received cells. Seven had a product-related problem, seven died and three had an adverse event that prevented infusion. A count of manufacturing problems alone misses ten of the 17.",
+      "detailTitle": "Waiting time before enrollment",
       "detail": "A trial may enroll only after collected material has been accepted. Time from referral to that point then disappears from an enrollment-based summary. A median measured among recipients also omits people whose treatment was never delivered.",
       "limit": "Published medians cannot locate a delay unless their starting event, end event, group and handling of incomplete waits agree.",
       "refs": [
@@ -157,37 +116,16 @@
         "7 product issues",
         "7 deaths",
         "3 adverse events"
-      ],
-      "quiz": [
-        {
-          "question": "What is bridging therapy intended to do?",
-          "options": [
-            "Certify that a cell product passed review",
-            "Measure recovery after infusion",
-            "Control disease during the wait"
-          ],
-          "correct": 2,
-          "why": "Bridging describes the purpose and timing of treatment before the planned cellular therapy."
-        },
-        {
-          "question": "How many of the 17 missed infusion for a reason other than the product?",
-          "options": [
-            "3",
-            "10",
-            "7"
-          ],
-          "correct": 1,
-          "why": "Seven deaths and three adverse events accounted for ten. These are reported reasons in this study."
-        }
       ]
     },
     {
       "id": 4,
       "part": 1,
-      "title": "What counts as receiving therapy?",
+      "title": "Treatment assignment, preparation and infusion",
       "lead": "Assignment, preparative therapy, product release and infusion are different milestones. Read the study’s definition before choosing a denominator.",
       "text": "Before the planned infusion, Mina’s team explains lymphodepletion. This preparative treatment reduces existing lymphocytes and changes the environment in which transferred cells arrive. It has its own risks. Someone can start preparation and still never receive the cell product.",
       "more": "In ZUMA-7, 180 people were assigned to the cellular strategy. Of those, 178 underwent collection, 172 received conditioning and 170 received cells. The FDA described 168 recipients of a product that met all specified criteria. Two further people received a nonconforming product.",
+      "detailTitle": "The randomized population",
       "detail": "Intention-to-treat analysis asks about the strategy offered at randomization. An analysis restricted to those who reached infusion asks about a group selected by later events. Safety tables can use a different exposed group again.",
       "limit": "A product that falls outside a release criterion has a different regulatory classification. That classification alone cannot tell us a particular recipient’s outcome.",
       "refs": [
@@ -205,28 +143,6 @@
         "172 prepared",
         "170 infused",
         "168 conforming"
-      ],
-      "quiz": [
-        {
-          "question": "How many belong in an analysis by original CAR-T assignment?",
-          "options": [
-            "180",
-            "170",
-            "168"
-          ],
-          "correct": 0,
-          "why": "All originally assigned people remain in the comparison, even if treatment never begins."
-        },
-        {
-          "question": "Why might two reports say 170 and 168?",
-          "options": [
-            "Two recipients had nonconforming product",
-            "Two participants had two cancers",
-            "Two records were duplicate publications"
-          ],
-          "correct": 0,
-          "why": "The authorities distinguish all infusions from infusions meeting the specified product criteria."
-        }
       ]
     },
     {
@@ -236,6 +152,7 @@
       "lead": "Daily activities, school, work and caregiver time capture effects that a marrow test cannot measure. The people who can answer a survey may be the people recovering fastest.",
       "text": "Mina thinks about returning to class. Her sibling has missed work for appointments and transport. A symptom scale for Mina and a caregiver interview address different parts of that experience.",
       "more": "In ELIANA, 50 people returned the baseline Pediatric Quality of Life Inventory. At month three, 30 of 37 with usable scores met the study’s improvement threshold. Under the paper’s conservative assumption for the 13 missing changes, the result was 30 of 50. The observed improvements did not change.",
+      "detailTitle": "Meaningful changes in daily life",
       "detail": "A minimal clinically important difference is a threshold chosen to represent a meaningful change on a scale. Here the threshold analysis was post hoc. Even a prespecified questionnaire can have later exploratory analyses.",
       "limit": "People with worse illness or no response returned fewer forms. Neither analysis tells us what the missing respondents would actually have said.",
       "refs": [
@@ -251,37 +168,16 @@
         "30 reached it",
         "7 below it",
         "13 missing"
-      ],
-      "quiz": [
-        {
-          "question": "Why did 81% become 60%?",
-          "options": [
-            "Thirteen people lost remission",
-            "The scale changed units",
-            "The sensitivity analysis counted missing changes as below threshold"
-          ],
-          "correct": 2,
-          "why": "The calculation changed from 30/37 to 30/50 under an explicit assumption."
-        },
-        {
-          "question": "Whose burden would a patient symptom score easily miss?",
-          "options": [
-            "The date of that response",
-            "A caregiver’s lost work hours",
-            "The respondent’s own fatigue"
-          ],
-          "correct": 1,
-          "why": "The patient questionnaire has a different respondent and purpose from a caregiver interview."
-        }
       ]
     },
     {
       "id": 6,
       "part": 2,
-      "title": "Two ways to recognize a cell",
+      "title": "Receptor recognition and HLA",
       "lead": "A conventional T-cell receptor usually recognizes a short protein fragment displayed by another molecule. Many CARs recognize an exposed feature directly. Some CARs deliberately recognize the displayed pair.",
       "text": "A cell displays protein fragments called peptides in molecules known as human leukocyte antigens, or HLA. A natural T-cell receptor can distinguish a particular peptide and its HLA partner. A CD19 CAR can instead bind an accessible part of the CD19 protein on the surface of a B cell.",
       "more": "The distinction matters for a protein inside a target cell. An ordinary surface-directed CAR cannot simply reach through the membrane. Experimental receptors directed at WT1-derived peptides illustrate how an internal source can still give rise to a visible surface signal.",
+      "detailTitle": "HLA types represented in the study",
       "detail": "A receptor can use an antibody-like recognition element and still depend on peptide presentation. Check which HLA forms were actually studied, which cells were tested and whether evidence comes from a model or from people.",
       "limit": "The WT1 examples in the map provide preclinical observations. They do not establish safe treatment across HLA types.",
       "refs": [
@@ -296,37 +192,16 @@
       "labels": [
         "Exposed protein",
         "Peptide + HLA"
-      ],
-      "quiz": [
-        {
-          "question": "Which pair does a conventional T-cell receptor usually recognize?",
-          "options": [
-            "A peptide and its presenting molecule",
-            "Two copies of CD19",
-            "Two infused cell products"
-          ],
-          "correct": 0,
-          "why": "The peptide and its presenting molecule form a combined recognition surface."
-        },
-        {
-          "question": "Does calling a receptor a CAR guarantee HLA independence?",
-          "options": [
-            "No, some recognize peptide–HLA",
-            "Yes, in every case",
-            "Only if the cell is donor-derived"
-          ],
-          "correct": 0,
-          "why": "WT1-directed models illustrate HLA-dependent recognition by CARs."
-        }
       ]
     },
     {
       "id": 7,
       "part": 2,
-      "title": "Reading across the membrane",
+      "title": "Signaling across the membrane",
       "lead": "A CAR connects a recognition event outside the T cell to an activation signal inside. Each region has a different job. The same region name can cover many molecular designs.",
       "text": "Start on the target side. A binding region recognizes an exposed feature, or epitope. A spacer or hinge connects it to the membrane-spanning region. The membrane anchor keeps the receptor associated with the cell.",
       "more": "On the inner side, signaling regions influence activation. The US Kymriah description identifies CD3 zeta and a costimulatory region from 4-1BB. Those labels describe a particular product and do not specify how a given person will respond.",
+      "detailTitle": "Limits of a receptor diagram",
       "detail": "A domain diagram records functional organization. It leaves out molecular motion, distance from the target membrane, changes in receptor abundance and the condition of the cell. A diagram of two components touching is a simplified recognition model.",
       "limit": "This plate is an illustration. It does not report an experimentally measured distance, binding strength or three-dimensional structure.",
       "refs": [
@@ -341,28 +216,6 @@
         "Hinge",
         "Anchor",
         "Signals"
-      ],
-      "quiz": [
-        {
-          "question": "Which region directly encounters the target?",
-          "options": [
-            "The intracellular activation region",
-            "The cell nucleus",
-            "The external binding region"
-          ],
-          "correct": 2,
-          "why": "A surface feature must be accessible to the recognition region."
-        },
-        {
-          "question": "Can two products be ranked from a domain diagram?",
-          "options": [
-            "Yes, a longer hinge proves longer persistence",
-            "No, clinical comparisons require evidence",
-            "Yes, more blocks mean more benefit"
-          ],
-          "correct": 1,
-          "why": "A diagram omits many product properties and every patient outcome."
-        }
       ]
     },
     {
@@ -372,6 +225,7 @@
       "lead": "A CD19-directed receptor can recognize malignant and healthy B cells. Losing healthy B cells can be an expected consequence of successful recognition.",
       "text": "Imagine two cells with CD19 on their surfaces. One is a leukemia cell and one is a healthy B cell. The recognition molecule encounters the same feature on both. This is called on-target, off-tumor activity when the effect occurs in healthy tissue.",
       "more": "A period with few or no detectable B cells is called B-cell aplasia. It can accompany continuing activity of CD19-directed cells. Antibodies and infection risk depend on other parts of immune recovery too.",
+      "detailTitle": "Four measures of persistence and response",
       "detail": "A B-cell count, an antibody level, detection of a CAR sequence and a marrow test for leukemia each answer a different question. The sample, measurement method and time since treatment affect their interpretation.",
       "limit": "B-cell recovery can prompt study of persistence. A returning normal B cell alone does not establish relapse, and ongoing aplasia does not exclude CD19-negative relapse.",
       "refs": [
@@ -386,28 +240,6 @@
       "labels": [
         "Healthy B cell",
         "Leukemia cell"
-      ],
-      "quiz": [
-        {
-          "question": "Why can healthy B cells be affected?",
-          "options": [
-            "They can also carry CD19",
-            "They must all be malignant",
-            "CD19 is only inside a nucleus"
-          ],
-          "correct": 0,
-          "why": "The same accessible antigen can occur on normal and malignant cells."
-        },
-        {
-          "question": "What does a low B-cell count establish on its own?",
-          "options": [
-            "Few B cells were measured",
-            "Leukemia is permanently absent",
-            "The product reached every tissue"
-          ],
-          "correct": 0,
-          "why": "The count is one marker of immune status. Other compartments and antigen-negative disease need separate evidence."
-        }
       ]
     },
     {
@@ -417,6 +249,7 @@
       "lead": "B-cell maturation antigen, or BCMA, is a surface protein associated with plasma cells. Myeloma is a cancer of plasma cells. Normal antibody production can also be affected.",
       "text": "A B cell can mature into a plasma cell that makes antibodies. The markers on the cell change as it matures. CD19 and BCMA are useful at different points on this path, although real cells do not obey a simple switch.",
       "more": "One BCMA-directed product can recognize its target with a binding fragment. Another can use two binding domains directed at BCMA. The number of distinct proteins targeted in both cases is one.",
+      "detailTitle": "Two binding domains for BCMA",
       "detail": "The CARVYKTI label describes two BCMA-targeting single-domain antibodies. This is different from recognizing a BCMA molecule and a CD19 molecule. The comparison concerns the target repertoire, independent of how the cells were produced.",
       "limit": "Expression varies across patients, cell states and time. A disease name alone cannot establish target abundance in the sample under study.",
       "refs": [
@@ -433,28 +266,6 @@
         "B cell",
         "Plasma cell",
         "Myeloma cell"
-      ],
-      "quiz": [
-        {
-          "question": "How many target proteins does cilta-cel recognize through its two BCMA-binding domains?",
-          "options": [
-            "Two",
-            "One per infused cell",
-            "One"
-          ],
-          "correct": 2,
-          "why": "Two binding domains can recognize different aspects of the same target."
-        },
-        {
-          "question": "Why examine antibody levels after treatment?",
-          "options": [
-            "Antibody levels are identical to a tumor count",
-            "Normal antibody-producing cells can also be affected",
-            "All antibodies recognize BCMA"
-          ],
-          "correct": 1,
-          "why": "Targeting a lineage can affect normal immune functions as well as tumor cells."
-        }
       ]
     },
     {
@@ -464,6 +275,7 @@
       "lead": "A recurrence can retain the original target, lose it or show a mixture of cells. Those patterns narrow the possible explanations for relapse.",
       "text": "Suppose one sample contains many CD19-positive cells and a small population with little detectable CD19. After treatment, the composition may be very different. A single later sample cannot distinguish selection of a pre-existing population from a newly acquired change.",
       "more": "With CD19 still detectable, consider duration of cell activity, the amount and accessibility of antigen, and the environment in the sampled tissue. With a negative test, consider loss, altered presentation, a change of lineage and the limits of the assay.",
+      "detailTitle": "Relapse with or without CD19",
       "detail": "FELIX reported relapses both with and without detectable CD19. A separate two-target trial found unequal activity toward its two targets. The presence of two recognition regions cannot guarantee that both function equally in a patient.",
       "limit": "A biopsy reflects a site and time. Evidence about a mechanism needs serial measurements and an appropriate comparison, not a single positive or negative stain.",
       "refs": [
@@ -479,37 +291,16 @@
         "Initial response",
         "Marker retained",
         "Marker lost"
-      ],
-      "quiz": [
-        {
-          "question": "Does retained CD19 at relapse prove that the cells lost persistence?",
-          "options": [
-            "No, several mechanisms remain possible",
-            "Yes, persistence is the only explanation",
-            "Yes, a positive stain measures CAR activity"
-          ],
-          "correct": 0,
-          "why": "A stain for a tumor antigen is not a measurement of the number or function of CAR T cells."
-        },
-        {
-          "question": "What can distinguish selection from newly acquired loss?",
-          "options": [
-            "Comparable samples from more than one time point",
-            "The product brand alone",
-            "One negative result after relapse"
-          ],
-          "correct": 0,
-          "why": "Earlier samples can show whether a population was already detectable. Assay sensitivity still matters."
-        }
       ]
     },
     {
       "id": 11,
       "part": 3,
-      "title": "What does the binding?",
+      "title": "Antigen-binding domains",
       "lead": "Recognition can come from an antibody fragment, a natural binding partner or even an autoantigen. Read both sides of the interaction.",
       "text": "In a familiar antibody-derived CAR, the cell displays a recognition element that binds an antigen on another cell. A single-chain variable fragment is often abbreviated scFv. Other products use compact single-domain binders. These names describe protein formats.",
       "more": "A chimeric autoantibody receptor, or CAAR, reverses the usual description. The displayed molecule resembles an autoantigen. A B cell carrying the corresponding surface antibody can recognize it. A desmoglein 3 example comes from experimental work on pemphigus, an autoimmune blistering disease.",
+      "detailTitle": "Ligand and antibody recognition",
       "detail": "In another approach, an IL-13-derived recognition element can engage a receptor on a tumor cell. A ligand-based format and an antibody-derived format can each be called a CAR. The molecular partners differ.",
       "limit": "Specific recognition in a model cannot establish that all disease-causing cells will be recognized in a person, or that healthy cells will be spared.",
       "refs": [
@@ -524,37 +315,16 @@
       "labels": [
         "CAR binds antigen",
         "CAAR displays antigen"
-      ],
-      "quiz": [
-        {
-          "question": "What does scFv describe?",
-          "options": [
-            "A type of donor",
-            "A trial design",
-            "An antibody-derived binding format"
-          ],
-          "correct": 2,
-          "why": "A binding format tells you how a target is recognized. It does not specify cell origin or clinical evidence."
-        },
-        {
-          "question": "What makes a CAAR distinctive?",
-          "options": [
-            "It must treat leukemia",
-            "It displays an autoantigen",
-            "It must contain two antigens"
-          ],
-          "correct": 1,
-          "why": "The autoantigen can engage a B cell whose surface antibody recognizes it."
-        }
       ]
     },
     {
       "id": 12,
       "part": 3,
-      "title": "Why generation numbers mislead",
+      "title": "The limits of receptor generation labels",
       "lead": "Generation labels describe conventions for grouping signaling designs. A larger number does not measure benefit.",
       "text": "A common convention calls a receptor with an activation signal alone first generation. A second-generation design adds one costimulatory region, and a third adds two. CD28 and 4-1BB are familiar examples of costimulatory regions. Later generation labels vary across authors.",
       "more": "A paired study gave two cell populations to the same people. Investigators could compare how much each population expanded and how long it remained detectable. A person who entered remission had received both, so the clinical response belonged to the combination.",
+      "detailTitle": "Comparing two cell populations in one person",
       "detail": "Paired exposure reduces differences between recipients when comparing cell measurements. It also allows the two populations to interact. A parallel comparison can separate treatment groups but remains vulnerable to allocation differences, small samples and other product differences.",
       "limit": "A measured difference in expansion cannot tell us how long someone would have survived with either product alone.",
       "refs": [
@@ -572,37 +342,16 @@
         "Activation",
         "One additional signal",
         "Two additional signals"
-      ],
-      "quiz": [
-        {
-          "question": "Which result can be attributed to a distinguishable population in a paired study?",
-          "options": [
-            "Its measured abundance in blood",
-            "The whole patient’s survival benefit",
-            "A hypothetical remission on one product alone"
-          ],
-          "correct": 0,
-          "why": "Separate measurements identify each cell population. The person experienced a joint exposure."
-        },
-        {
-          "question": "What does a third-generation label usually indicate?",
-          "options": [
-            "Two costimulatory regions",
-            "A third clinical approval",
-            "Three target proteins"
-          ],
-          "correct": 0,
-          "why": "The convention concerns intracellular signals. Terminology becomes less consistent beyond these categories."
-        }
       ]
     },
     {
       "id": 13,
       "part": 3,
-      "title": "Five meanings of “more than one”",
+      "title": "Multiple binding sites, targets and products",
       "lead": "Count the target proteins, binding regions, receptor types, cell populations and treatment occasions separately. None can reliably stand in for the rest.",
       "text": "Cilta-cel has two binding domains for one target, BCMA. The CD19-22.BB.z study examined one receptor recognizing two proteins. AUTO3 studied two distinct receptors within a cell product. These designs differ even before the route of administration enters the picture.",
       "more": "Another study pooled two separately prepared cell populations. A sequential study instead planned an initial CD19 treatment and a later CD22 treatment. Of 81 participants in the latter report, 79 received both. The activity analysis used a separate rule. Its 62 participants included both children who received only the first infusion.",
+      "detailTitle": "Epitopes and target proteins",
       "detail": "An epitope is a particular feature a binding region recognizes. Two binding domains for one target protein differ from two targets. A report may describe a target pair without mapping the precise epitopes or measuring the proportion of cells that display both receptors.",
       "limit": "A planned second infusion may depend on earlier response or recovery. The people who receive it are already a selected group.",
       "refs": [
@@ -623,28 +372,6 @@
         "Two receptors",
         "Two groups",
         "Two infusions"
-      ],
-      "quiz": [
-        {
-          "question": "Which example targets one antigen with two binding domains?",
-          "options": [
-            "Sequential CD19 and CD22 treatment",
-            "Pooled CD19 and CD22 cells",
-            "Cilta-cel"
-          ],
-          "correct": 2,
-          "why": "Both domains in cilta-cel recognize BCMA."
-        },
-        {
-          "question": "Why keep a separate count for the second infusion?",
-          "options": [
-            "Each target automatically requires a visit",
-            "Some starters never receive it",
-            "Every product requires two visits"
-          ],
-          "correct": 1,
-          "why": "A planned sequence and an observed treatment history differ when later treatment depends on earlier events."
-        }
       ]
     },
     {
@@ -654,6 +381,7 @@
       "lead": "Conditional recognition asks when a cell should respond. A safety switch asks how activity might be limited once cells are present. The evidence for each has to match its purpose.",
       "text": "Researchers sometimes borrow terms from logic. OR means either cue might suffice. AND requires a combination. NOT describes an inhibitory cue intended to protect certain cells. Sequential recognition can involve a first encounter that changes how a later encounter is interpreted.",
       "more": "An experimental inhibitory receptor reduced some measured responses while immediate target-cell killing persisted. A separate clinical report described a fall in circulating cells after activation of a cell-deletion switch. These observations concern different outcomes, time scales and levels of evidence.",
+      "detailTitle": "How an adapter connects the receptor to its target",
       "detail": "An adapter system uses a separate targeting molecule between the engineered receptor and its target. Removal of an adapter, interruption of signaling and loss of the engineered cells are biologically different. Reversibility and time to effect need direct evidence.",
       "limit": "The intended logic is a shorthand. Real responses vary with the cells, tissue and outcome measured. Even a response in one person cannot establish reliable protection across a population.",
       "refs": [
@@ -665,42 +393,21 @@
         "T57"
       ],
       "route": "technology?axis=8",
-      "caption": "Three intended rules give different responses to two cues. This is a conceptual key. It makes no prediction about clinical safety.",
+      "caption": "Three intended rules give different responses to two cues. It makes no prediction about clinical safety.",
       "labels": [
         "Either cue",
         "Both cues",
         "Inhibitory cue"
-      ],
-      "quiz": [
-        {
-          "question": "Which finding challenges an assumed protective effect?",
-          "options": [
-            "Killing continued despite a lower signaling readout",
-            "The study named a target",
-            "The cells were measured twice"
-          ],
-          "correct": 0,
-          "why": "The outcome that matters for protection may differ from the laboratory readout."
-        },
-        {
-          "question": "Is an adapter the same as a deletion switch?",
-          "options": [
-            "No, an adapter mediates recognition",
-            "Yes, both always remove cells",
-            "Yes, both count epitopes"
-          ],
-          "correct": 0,
-          "why": "Changing the link to a target and removing the cells have different consequences."
-        }
       ]
     },
     {
       "id": 15,
       "part": 3,
-      "title": "When a cell has an extra function",
+      "title": "Added functions in CAR T cells",
       "lead": "“Armored” covers products with added biological functions. The word alone does not tell us what a cell releases, where the effect occurs or who benefits.",
       "text": "Some reported cell products release a cytokine, a message exchanged among cells. Others release a molecule that can engage nearby T cells. A different family changes signaling inside the engineered cell. Each design calls for a different measurement.",
       "more": "A GPC3-directed program compared observations in successive cohorts. The later product had additional properties. Investigators observed greater expansion, responses in some participants and more cytokine release syndrome. The cohorts differed in more than one respect.",
+      "detailTitle": "Early scans in three people",
       "detail": "In a small brain tumor report, an additional secreted molecule expanded the intended scope of recognition. Early scan changes in three people were striking, yet two were temporary. Depth of the first change and its durability answer separate questions.",
       "limit": "Repeated observations across successive cohorts can motivate a comparison. They cannot isolate the effect of one added function without accounting for other changes.",
       "refs": [
@@ -716,37 +423,16 @@
         "Internal signal",
         "Released message",
         "Neighboring cell"
-      ],
-      "quiz": [
-        {
-          "question": "What should a report on an armored product specify first?",
-          "options": [
-            "Its position in a numerical ranking",
-            "The number of paragraphs in the abstract",
-            "The additional function and measured outcome"
-          ],
-          "correct": 2,
-          "why": "The term covers several distinct functions and kinds of evidence."
-        },
-        {
-          "question": "What weakens a claim about a single added feature?",
-          "options": [
-            "The trial described the target",
-            "Other features and populations changed too",
-            "Both studies reported dates"
-          ],
-          "correct": 1,
-          "why": "Changes in several factors can produce the observed difference."
-        }
       ]
     },
     {
       "id": 16,
       "part": 4,
-      "title": "Whose cells are they?",
+      "title": "Recipient and donor cell sources",
       "lead": "Autologous cells come from the person who receives them. Allogeneic cells come from someone else. That difference affects access and immune interactions.",
       "text": "A patient-derived product needs a usable collection from that person. An available donor bank can change the wait for a collection. A donor-derived product may also be made from someone who previously donated a stem-cell transplant to the recipient. These are different kinds of access.",
       "more": "The immune relationship runs in both directions. Donor cells can attack the recipient’s tissues, causing graft-versus-host disease. The recipient’s immune system may also reject donor cells. A small study can miss an uncommon event in either direction.",
+      "detailTitle": "Two distinct products in ALPHA",
       "detail": "The ALPHA reports contain two related CD19 products. Their histories overlap, but one product lacks a feature present in the other. Keep the product identifiers separate even where investigators present results together.",
       "limit": "The phrase “off the shelf” describes intended availability. A trial still has screening, preparation and delivery milestones. It takes observed times to show how long a person waited.",
       "refs": [
@@ -762,37 +448,16 @@
         "Patient collection",
         "Donor collection",
         "Recipient"
-      ],
-      "quiz": [
-        {
-          "question": "Can a previous transplant donor also supply CAR T cells?",
-          "options": [
-            "Yes, this is a donor-derived approach",
-            "No, all donor cells come from banks",
-            "Yes, and that makes them autologous"
-          ],
-          "correct": 0,
-          "why": "The cells originate from a person other than the recipient, even when they share a transplant history."
-        },
-        {
-          "question": "What establishes faster access most directly?",
-          "options": [
-            "Comparable waiting times from the same starting point",
-            "The term universal",
-            "A donor bank in a different country"
-          ],
-          "correct": 0,
-          "why": "Both groups must be reachable at the chosen start and have comparable ends."
-        }
       ]
     },
     {
       "id": 17,
       "part": 4,
-      "title": "Which cells carry the receptor?",
+      "title": "Cell types that carry the receptor",
       "lead": "A CAR can appear on different kinds of immune cells. Identify the carrier before interpreting a result as CAR-T evidence.",
       "text": "Most familiar products contain T cells. Some describe a mixture of CD4 and CD8 cells, while others specify separately prepared components. A stated composition at delivery does not specify the proportions that will be detectable later.",
       "more": "Gamma-delta T cells, invariant natural killer T cells and mucosal-associated invariant T cells are distinct T-cell groups. An invariant natural killer T cell belongs to the T-cell lineage. An ordinary natural killer cell, despite its similar name, does not.",
+      "detailTitle": "Starting material and final cell type",
       "detail": "A starting material can be a reprogrammed stem cell. The identity of the final cell and the source of the material belong in different fields. In the illustrated study, the investigators tested these cells in mice. That places the work in the animal evidence category.",
       "limit": "A report on CAR natural killer cells or macrophages can clarify a comparison but cannot supply a clinical event rate for CAR T cells.",
       "refs": [
@@ -811,28 +476,6 @@
         "Invariant NKT",
         "Gamma-delta T",
         "NK comparison"
-      ],
-      "quiz": [
-        {
-          "question": "Which carrier remains a T cell despite its name?",
-          "options": [
-            "Natural killer cell",
-            "Macrophage",
-            "Invariant natural killer T cell"
-          ],
-          "correct": 2,
-          "why": "Invariant NKT cells have a T-cell receptor. Conventional NK cells belong to a different lineage."
-        },
-        {
-          "question": "What should be recorded separately for a stem cell-derived product?",
-          "options": [
-            "Only the color used in a figure",
-            "Starting material and final cell identity",
-            "Only the manufacturing country"
-          ],
-          "correct": 1,
-          "why": "Origin and identity are different properties. Neither establishes the evidence stage."
-        }
       ]
     },
     {
@@ -842,6 +485,7 @@
       "lead": "How information reaches a cell, how long a receptor is expressed and whether another gene is changed are three different questions.",
       "text": "A delivery method may use a viral carrier or a nonviral approach. Some methods leave a durable genetic record in the cell. A transient messenger RNA approach provides instructions that can fade with time. The label “nonviral” does not tell you how long expression lasts.",
       "more": "Descartes-08 illustrates a temporary expression strategy tested in myasthenia gravis. BE-CAR7 illustrates additional changes in donor T cells studied in leukemia. Calling both “genetically modified” misses the differences between their evidence, patients and treatment courses.",
+      "detailTitle": "Nonviral delivery and genomic integration",
       "detail": "A transposon-based study is an example of nonviral delivery with genomic integration. The presence of an additional edit and the origin of the receptor are separate attributes. Even durable expression in a cell cannot guarantee that the cell itself will survive long term.",
       "limit": "A serious event reported for one product warrants product-specific investigation. Do not transfer a rate to an entire delivery category without suitable denominators and follow-up.",
       "refs": [
@@ -854,42 +498,21 @@
         "C46"
       ],
       "route": "technology?axis=11",
-      "caption": "Three questions belong on separate lines. What carried the information, how long was it expressed, and were other changes reported?",
+      "caption": "Delivery method, duration of expression and additional cell modifications describe distinct properties of a therapy.",
       "labels": [
         "Delivery",
         "Expression",
         "Other changes"
-      ],
-      "quiz": [
-        {
-          "question": "Can a nonviral method lead to integration?",
-          "options": [
-            "Yes",
-            "No, it always means transient RNA",
-            "Only when the cells come from a donor"
-          ],
-          "correct": 0,
-          "why": "Nonviral describes the carrier category. Some nonviral approaches have integrated genetic material in studied cells."
-        },
-        {
-          "question": "What does transient expression tell you by itself?",
-          "options": [
-            "The receptor signal can fade",
-            "The clinical benefit ends the same day",
-            "The patient cannot have a delayed effect"
-          ],
-          "correct": 0,
-          "why": "Biological effects can outlast expression, and repeated treatment changes exposure."
-        }
       ]
     },
     {
       "id": 19,
       "part": 4,
-      "title": "A product can be ready without reaching a patient",
+      "title": "Product availability and patient access",
       "lead": "Production, release, transport and infusion are separate checkpoints. A successful lot and a treated person are different units.",
       "text": "A central facility can supply several centers. A local or point-of-care program can prepare cells near the clinical site. Each model still needs a decision about whether a product is suitable for use. A fresh or frozen formulation changes the logistics described by that program.",
       "more": "One report evaluated local production using volunteer collections. Its finding about the resulting products cannot establish benefit in patients. In the FELIX trial, more products were released than people were infused. The difference matters even when the product itself is ready.",
+      "detailTitle": "Counting attempts and patients",
       "detail": "A person may contribute more than one collection or production attempt. A count of successful lots divided by attempts is a process measure. The fraction of people ultimately infused after referral is a patient measure.",
       "limit": "A comparison of geography or speed needs matched time origins. Costs may move between a center, a payer, a patient and a caregiver without disappearing.",
       "refs": [
@@ -907,37 +530,16 @@
         "Release",
         "Delivery",
         "Infusion"
-      ],
-      "quiz": [
-        {
-          "question": "What does a high fraction of released lots establish?",
-          "options": [
-            "All referred people received cells",
-            "The treatment improved survival",
-            "A process outcome among the attempts counted"
-          ],
-          "correct": 2,
-          "why": "Lot-level success and patient-level receipt can differ."
-        },
-        {
-          "question": "Why might the number of lots exceed the number of people?",
-          "options": [
-            "Each target counts as a lot",
-            "Some people have more than one attempt",
-            "A lot is a type of disease"
-          ],
-          "correct": 1,
-          "why": "A product attempt and a unique recipient need different identifiers."
-        }
       ]
     },
     {
       "id": 20,
       "part": 4,
-      "title": "When the cells arise inside the body",
+      "title": "CAR T cells generated in the body",
       "lead": "In an in vivo approach, a person receives a delivery product intended to generate CAR T cells inside the body. The starting exposure differs from infusion of a prepared cell population.",
       "text": "In an ex vivo study, cells have been modified outside the body before they enter the recipient. Researchers can describe the released cell product. In an in vivo study, researchers instead look for evidence of modified cells after the delivery product is given.",
       "more": "Two reports describe the same four people in an early BCMA program. Responses were reported, but three later had progression or relapse within five months. Another study with the same program name followed a different group of five and stopped early. These are two cohorts across three papers.",
+      "detailTitle": "Choosing comparable time points",
       "detail": "Comparable milestones include enrollment, exposure, detection, clinical response and subsequent events. A patient-specific manufacturing interval can be inapplicable to an in vivo approach. Writing zero days would imply that the same interval had been measured.",
       "limit": "Generating cells in a person changes how exposure is defined. It does not remove the need to study unwanted effects, duration, treatment access or variability between people.",
       "refs": [
@@ -955,37 +557,16 @@
         "Prepared cells",
         "Delivery product",
         "Cells detected"
-      ],
-      "quiz": [
-        {
-          "question": "How many cohorts do these three ESO-T01 papers represent?",
-          "options": [
-            "Two",
-            "Three",
-            "One"
-          ],
-          "correct": 0,
-          "why": "The original four participants appear again in an update. The five-person study is separate."
-        },
-        {
-          "question": "How should a non-applicable cell release interval be recorded?",
-          "options": [
-            "As inapplicable",
-            "As zero days",
-            "As the time to first response"
-          ],
-          "correct": 0,
-          "why": "Zero is a measured duration. A different type of administered product can make the milestone irrelevant."
-        }
       ]
     },
     {
       "id": 21,
       "part": 5,
-      "title": "Leukemia and the return of blood counts",
+      "title": "Leukemia remission and blood count recovery",
       "lead": "A marrow examination can find no morphologically evident leukemia before blood counts recover. Trials can report these outcomes together or separately.",
       "text": "In B-cell acute lymphoblastic leukemia, or B-ALL, immature cells crowd the marrow. A complete remission, or CR, requires a set of disease and recovery criteria. CRi describes complete remission with incomplete blood count recovery. Read the study’s exact criteria and deadline.",
       "more": "In ELIANA, 45 of 75 infused children and young adults had CR and another 16 had CRi within three months. In adults, ZUMA-3 reported a combined remission in 39 of 55 phase 2 recipients. FELIX had its own analysis groups, including a specified marrow burden cohort.",
+      "detailTitle": "The ELIANA label denominator",
       "detail": "The US Kymriah insert reports 52 of 63 evaluable people in its own analysis of ELIANA. Trial identifier, date, eligibility for the endpoint and data source must travel with the result. A regulatory table can legitimately use a different set from a paper.",
       "limit": "Combining age groups or comparing these percentages as if the products had been randomly assigned would ignore selection and assessment differences.",
       "refs": [
@@ -1003,37 +584,16 @@
         "45 CR",
         "16 CRi",
         "14 others"
-      ],
-      "quiz": [
-        {
-          "question": "How many met the combined definition among 75 infused?",
-          "options": [
-            "45",
-            "52",
-            "61"
-          ],
-          "correct": 2,
-          "why": "Add the two disjoint categories reported for the same window, 45 plus 16."
-        },
-        {
-          "question": "What is needed before comparing an adult and a pediatric result?",
-          "options": [
-            "Two high percentages",
-            "Matching definitions, settings and populations",
-            "Identical acronyms alone"
-          ],
-          "correct": 1,
-          "why": "Age, prior treatments, baseline disease and analysis rules can all differ."
-        }
       ]
     },
     {
       "id": 22,
       "part": 5,
-      "title": "Three trials, three event clocks",
+      "title": "Event definitions in three lymphoma trials",
       "lead": "A randomized study of a treatment pathway includes events while people wait. Even the phrase event-free survival can conceal different deadlines.",
       "text": "In early relapsed or refractory large B-cell lymphoma, ZUMA-7, TRANSFORM and BELINDA each compared a CAR-T strategy with a salvage strategy. ZUMA-7 counted a best response of stable disease through day 150. TRANSFORM used a week-nine response deadline. BELINDA counted stable or progressive disease on scans from day 71, the opening of its week-12 window. Other events could occur earlier.",
       "more": "The primary event-free survival hazard ratios were 0.40 in ZUMA-7, 0.356 in TRANSFORM and 1.07 in BELINDA. The first two favored the cellular strategies. BELINDA did not show superior event-free survival. Each estimate belongs to its own randomized comparison.",
+      "detailTitle": "What a hazard ratio compares",
       "detail": "A hazard ratio compares event rates among people still under observation and at risk over time. It is not a ratio of medians or the fraction of patients cured. Delays, bridging, eligibility, crossover and event definitions all matter. DALY 2-EU studied people ineligible for transplantation against a different control.",
       "limit": "Different results across trials cannot identify the preferable signaling domain, waiting interval or product. No one was randomly assigned between all three products here.",
       "refs": [
@@ -1052,28 +612,6 @@
         "Week 9",
         "Week 12",
         "Day 150"
-      ],
-      "quiz": [
-        {
-          "question": "Which trial used week nine as a response deadline?",
-          "options": [
-            "TRANSFORM",
-            "ZUMA-7",
-            "BELINDA"
-          ],
-          "correct": 0,
-          "why": "Lack of a complete or partial response by week nine could count in TRANSFORM."
-        },
-        {
-          "question": "Did a hazard ratio of 1.07 prove equal outcomes?",
-          "options": [
-            "No, the interval allows effects in both directions",
-            "Yes, all medians were identical across trials",
-            "Yes, a ratio above one proves equality"
-          ],
-          "correct": 0,
-          "why": "BELINDA’s 95% interval ran from 0.82 to 1.40. A test of superiority cannot establish equivalence."
-        }
       ]
     },
     {
@@ -1083,6 +621,7 @@
       "lead": "An early response can be common in a slower-growing lymphoma while later recurrences still matter. Follow people beyond the first scan and keep lymphoma subtypes separate.",
       "text": "Follicular lymphoma and marginal zone lymphoma are distinct diseases. Both were represented in ZUMA-5. The initial efficacy analysis found 96 responses among 104 eligible recipients. Some enrolled people had not yet reached the follow-up needed for that analysis.",
       "more": "A later analysis estimated progression-free survival of 50.4% at five years in a broader group. That is a time-to-event estimate. The 104 people in the initial response calculation are not the denominator for a reconstructed five-year count.",
+      "detailTitle": "From collection to evaluation in TRANSCEND",
       "detail": "TRANSCEND’s marginal zone cohort illustrates another set of distinctions. There were 77 collections, 67 recipients and 66 evaluable people. Independent review recorded 63 responses. This result belongs to people meeting that trial’s prior therapy and assessment criteria.",
       "limit": "A regulatory change can apply to one lymphoma subtype. For example, follow the US follicular lymphoma history separately from the marginal zone indication.",
       "refs": [
@@ -1103,37 +642,16 @@
         "67 recipients",
         "66 evaluable",
         "63 responses"
-      ],
-      "quiz": [
-        {
-          "question": "Which denominator accompanies 63 responses?",
-          "options": [
-            "77 collections",
-            "104 people in ZUMA-5",
-            "66 evaluable participants"
-          ],
-          "correct": 2,
-          "why": "The figure comes from the marginal zone cohort of a different program."
-        },
-        {
-          "question": "Can 50.4% be multiplied by 104 to recover five-year survivors?",
-          "options": [
-            "Only after rounding to 50%",
-            "No, the analysis set and method differ",
-            "Yes, all percentages are counts"
-          ],
-          "correct": 1,
-          "why": "A time-to-event estimate uses changing risk sets. The later study also had a different analysis population."
-        }
       ]
     },
     {
       "id": 24,
       "part": 5,
-      "title": "Prior therapy defines the question",
+      "title": "Prior therapy and eligibility",
       "lead": "Mantle cell lymphoma, chronic lymphocytic leukemia and small lymphocytic lymphoma can all involve CD19-positive cells. Their treatment histories and response rules differ.",
       "text": "In mantle cell lymphoma, ZUMA-2 followed a pivotal group of 68 treated people. Median overall survival was 46.5 months. Median duration of response was 36.5 months in the 60 responders. The two medians begin at different events and describe different groups.",
       "more": "Chronic lymphocytic leukemia and small lymphocytic lymphoma are related presentations often abbreviated CLL and SLL. In TRANSCEND CLL 004, the primary group was defined partly by outcomes after earlier targeted drugs. Nine of 49 achieved complete remission with or without full marrow recovery. Safety was assessed in 117 treated participants.",
+      "detailTitle": "Prior treatment and intolerance",
       "detail": "BTK and BCL-2 inhibitors act on different pathways that support malignant cells. Prior use, progression during treatment and intolerance are different entry criteria. Check the wording in the report and in the dated regulatory decision.",
       "limit": "Subtracting a median duration of response from median survival does not estimate an average wait to relapse or survival after relapse.",
       "refs": [
@@ -1149,37 +667,16 @@
         "68 treated",
         "60 responders",
         "Two time origins"
-      ],
-      "quiz": [
-        {
-          "question": "Which people enter duration of response?",
-          "options": [
-            "Those with a qualifying response",
-            "Everyone considered for referral",
-            "Only those who later relapse"
-          ],
-          "correct": 0,
-          "why": "Responders who remain well still contribute observation time."
-        },
-        {
-          "question": "Why can the CLL safety table be larger than the primary efficacy set?",
-          "options": [
-            "More people were exposed than met the efficacy criteria",
-            "Adverse events always outnumber patients",
-            "Safety required an early response"
-          ],
-          "correct": 0,
-          "why": "The exposure definition included 117 people while the primary comparison used 49."
-        }
       ]
     },
     {
       "id": 25,
       "part": 5,
-      "title": "When the target is shared with healthy blood cells",
+      "title": "Shared targets on healthy blood cells",
       "lead": "Beyond B-cell disease, target choice can involve healthy myeloid cells or the same T-cell lineage carrying the receptor. Responses, infections and later transplantation need to be read together.",
       "text": "In acute myeloid leukemia, KITE-222 studied a target called CLL-1. Of 15 people enrolled, 12 received cells. One person had no visible marrow leukemia through day 44 despite low blood counts. That participant died with sepsis before transplant. Planned expansion did not proceed because activity was insufficient.",
       "more": "In T-cell acute lymphoblastic leukemia, donor CD7 studies reported early remissions alongside infections, recurrent disease and subsequent transplantation. In one report 17 people had complete remission at day 30. One more reached it later, bringing the best total to 18 of 20.",
+      "detailTitle": "Day 28 marrow response in BE-CAR7",
       "detail": "The BE-CAR7 program reported 11 day-28 marrow remissions with incomplete count recovery in an expanded group. Nine had sufficiently deep responses to move toward transplantation. Outcomes after transplantation reflect a sequence of therapies.",
       "limit": "Small cohorts and early stopping limit inference. A high early remission fraction can coexist with serious late outcomes. A discontinued program is part of the evidence.",
       "refs": [
@@ -1198,28 +695,6 @@
         "Early response",
         "Transplant",
         "Later outcomes"
-      ],
-      "quiz": [
-        {
-          "question": "Why retain KITE-222 in the review?",
-          "options": [
-            "It established a new indication",
-            "Stopping confirms a durable cure",
-            "A stopped study informs the limits of activity"
-          ],
-          "correct": 2,
-          "why": "Omitting unsuccessful programs can bias a technology review."
-        },
-        {
-          "question": "What explains 17 and 18 in the donor CD7 report?",
-          "options": [
-            "A new trial began at day 30",
-            "One additional remission occurred after day 30",
-            "One participant was counted twice"
-          ],
-          "correct": 1,
-          "why": "The day-30 landmark differs from the best observed response."
-        }
       ]
     },
     {
@@ -1229,6 +704,7 @@
       "lead": "Ide-cel, cilta-cel and anito-cel each recognize BCMA. They differ in recognition format and clinical history. Start with the exact product and study population.",
       "text": "In myeloma the amount of abnormal protein, marrow findings and imaging can each contribute to the response assessment. A partial response or better includes several nested categories. Complete and stringent complete responses require more evidence of disease reduction.",
       "more": "For anito-cel, the iMMagine-1 report describes 117 efficacy-evaluable recipients and a 96% overall response. The FDA efficacy analysis of 113 reported 95%. The difference in deeper response categories was larger, 76% versus 61.0%. The reports represent overlapping analyses.",
+      "detailTitle": "Eligibility and data cutoffs",
       "detail": "Track the data cutoff, required prior treatment, adjudication and the definition of an evaluable recipient. The US accelerated approval in December 2026 applies to a specified setting. A response estimate alone cannot establish a survival benefit.",
       "limit": "An unreported numerator should stay unreported. Multiplying a rounded rate by the study size can produce an invented patient count.",
       "refs": [
@@ -1247,37 +723,16 @@
         "117 in report",
         "113 in FDA review",
         "One trial"
-      ],
-      "quiz": [
-        {
-          "question": "How many independent trials do the two iMMagine-1 summaries represent?",
-          "options": [
-            "One",
-            "Two",
-            "Three"
-          ],
-          "correct": 0,
-          "why": "They analyze participants from the same study using different rules."
-        },
-        {
-          "question": "Why leave the exact responder count blank when only a rounded percentage is available?",
-          "options": [
-            "The count was not directly reported",
-            "A rounded number must be wrong",
-            "A blank count means nobody responded"
-          ],
-          "correct": 0,
-          "why": "The fraction may be consistent with multiple counts. Record what the source supplies."
-        }
       ]
     },
     {
       "id": 27,
       "part": 6,
-      "title": "Treatment line changes the population",
+      "title": "Treatment line and study population",
       "lead": "A line is a planned course of treatment. Earlier and later use of CAR-T can involve different disease histories, available alternatives and risks before infusion.",
       "text": "KarMMa-3 compared ide-cel with standard regimens after two to four earlier regimens. At final progression analysis, median progression-free survival was 13.8 versus 4.4 months. The hazard ratio was 0.49 with a 95% confidence interval of 0.38 to 0.63.",
       "more": "An FDA analysis also found more early deaths by original assignment in the first nine months, 18% versus 11%. Twenty people assigned to ide-cel died before receiving it. The interim overall survival hazard ratio was 1.01 with an interval from 0.73 to 1.40. Both early harm and later disease control belong in the account.",
+      "detailTitle": "Prior therapy in CARTITUDE-4",
       "detail": "CARTITUDE-4 studied lenalidomide-refractory disease after one to three prior lines. Its later overall survival analysis favored the cilta-cel strategy, with a hazard ratio of 0.55 and a 95% interval of 0.39 to 0.79. Its progression analysis gave the first eight weeks zero weight in the primary test. The initial progression hazard ratios were 0.26 weighted and 0.40 unweighted. The survival curves still began at randomization.",
       "limit": "The two trials do not randomize ide-cel against cilta-cel. The early risk pattern also cautions against treating one average hazard ratio as constant over time.",
       "refs": [
@@ -1293,37 +748,16 @@
       "labels": [
         "1 to 3 prior lines",
         "2 to 4 prior lines"
-      ],
-      "quiz": [
-        {
-          "question": "Which analysis retains a death during the wait?",
-          "options": [
-            "An analysis restricted to recipients",
-            "An analysis beginning at response",
-            "Analysis by original assignment"
-          ],
-          "correct": 2,
-          "why": "The strategy includes the period before infusion."
-        },
-        {
-          "question": "What does the KarMMa-3 progression result establish about overall survival?",
-          "options": [
-            "It proves that waiting was harmless",
-            "It cannot substitute for a survival analysis",
-            "It proves that deaths fell by 51%"
-          ],
-          "correct": 1,
-          "why": "Progression-free survival has a different event definition. Overall survival needs its own estimate and interval."
-        }
       ]
     },
     {
       "id": 28,
       "part": 6,
-      "title": "Below the detection limit",
+      "title": "Residual disease and detection limits",
       "lead": "Measurable residual disease, or MRD, refers to disease that a sensitive method can still detect after treatment. A negative test is tied to its sample and its limit of detection.",
       "text": "In KarMMa, 33 people had a qualifying negative residual disease result. They represented 26% of 128 treated participants and 79% of 42 with a complete response or better. The numerator stayed the same.",
       "more": "A reported sensitivity of ten to the minus five refers to roughly one abnormal cell in one hundred thousand cells under stated test conditions. A sample may miss disease in another part of the marrow or outside it. Imaging can bring a different compartment into view.",
+      "detailTitle": "Selection of long-term responders",
       "detail": "A selected group of 12 long-term CARTITUDE-1 responders at one center had both negative marrow findings and negative imaging. The selection criteria determine whom this observation can describe. A negative test at one visit also differs from sustained negativity over repeated assessments.",
       "limit": "Do not convert an untested or inadequate sample to a negative result. Distinguish a missing test from an analysis rule that counts it as failure to demonstrate negativity.",
       "refs": [
@@ -1337,37 +771,16 @@
         "33 negative",
         "42 deep responses",
         "128 treated"
-      ],
-      "quiz": [
-        {
-          "question": "What is 33 divided by 42 describing?",
-          "options": [
-            "MRD negativity among deep responders",
-            "MRD negativity among everyone treated",
-            "The test sensitivity"
-          ],
-          "correct": 0,
-          "why": "The denominator conditions on complete response or better. Among all treated, the denominator is 128."
-        },
-        {
-          "question": "Does a negative marrow result rule out disease in every site?",
-          "options": [
-            "No, it describes the sampled material",
-            "Yes, provided one cell was tested",
-            "Yes, whenever a complete response occurred"
-          ],
-          "correct": 0,
-          "why": "The tissue examined, amount sampled and assay sensitivity limit detection."
-        }
       ]
     },
     {
       "id": 29,
       "part": 6,
-      "title": "When a response lasts",
+      "title": "Duration of response",
       "lead": "Clinical remission, detectable engineered cells and absence of measurable disease can follow different paths. Ask which of these a durability claim describes.",
       "text": "In CARTITUDE-1, 113 people enrolled and 97 received cilta-cel. At long follow-up, 32 of those 97 were observed alive without progression or additional myeloma therapy for at least five years. That directly observed subgroup is worth describing.",
       "more": "A survival curve can use partial follow-up from other participants. Its estimate need not equal the fraction who personally completed a specified period under every criterion. Some people may stop being observed before five years.",
+      "detailTitle": "Who contributed persistence samples",
       "detail": "Persistence is also measured in different ways. A long-term lymphoma report and its cell-persistence substudy share a trial identifier. Samples from selected survivors can reveal biological features of persistence but do not supply a new population estimate.",
       "limit": "The features of people who stay well are measured after selection by future success. A difference between these people and others may be a clue without being a validated predictor.",
       "refs": [
@@ -1385,37 +798,16 @@
         "113 enrolled",
         "97 infused",
         "32 long remissions"
-      ],
-      "quiz": [
-        {
-          "question": "Which statement matches the reported 32 people?",
-          "options": [
-            "They made up the entire enrollment group",
-            "They define a universal five-year cure rate",
-            "They were observed alive without progression or further myeloma therapy for at least five years"
-          ],
-          "correct": 2,
-          "why": "This is a descriptive count in a selected study population."
-        },
-        {
-          "question": "Why avoid adding a persistence substudy to the parent trial?",
-          "options": [
-            "Cell measurements are always missing",
-            "The same participants may appear in both",
-            "Substudies never contain useful results"
-          ],
-          "correct": 1,
-          "why": "One report can add biology without adding independent people."
-        }
       ]
     },
     {
       "id": 30,
       "part": 6,
-      "title": "What happens after another therapy?",
+      "title": "Follow-up after subsequent therapy",
       "lead": "A survival curve depends on its starting point and on what ends observation. A later transplant can change the answer even when the underlying people stay the same.",
       "text": "Return to ELIANA. Among 65 people who responded within three months in the expanded cohort, estimated five-year relapse-free survival was 49.3% when follow-up stopped at subsequent anticancer treatment including transplant. It was 53.2% when follow-up continued through transplant but stopped at other new anticancer therapy.",
       "more": "Censoring means that the calculation uses a person’s observed time until a specified point. Later events no longer contribute under that rule. People who leave observation may have a different outlook from those still observed.",
+      "detailTitle": "When survival follow-up starts",
       "detail": "Relapse-free survival here starts at response. Overall survival in the same follow-up starts at infusion in 79 recipients. The estimated five-year overall survival values under the two approaches were 55.0% and 62.4%. Look at how few people remain at risk late in the curve.",
       "limit": "The difference between these estimates cannot be attributed to a transplant benefit. The study did not randomly assign transplantation.",
       "refs": [
@@ -1431,37 +823,16 @@
         "Response",
         "Transplant",
         "Later event"
-      ],
-      "quiz": [
-        {
-          "question": "Who enters the stated relapse-free survival calculation?",
-          "options": [
-            "65 early responders",
-            "Every person screened",
-            "All 79 infused people"
-          ],
-          "correct": 0,
-          "why": "A response must occur before a relapse-free interval can begin in this analysis."
-        },
-        {
-          "question": "Does 53.2% minus 49.3% estimate the effect of transplant?",
-          "options": [
-            "No, it reflects different censoring rules",
-            "Yes, transplant was randomized",
-            "Yes, it is a hazard ratio"
-          ],
-          "correct": 0,
-          "why": "The two estimates handle later follow-up differently. They do not compare randomly assigned transplant strategies."
-        }
       ]
     },
     {
       "id": 31,
       "part": 7,
-      "title": "When inflammation becomes systemic",
+      "title": "Systemic inflammation",
       "lead": "Cytokine release syndrome, or CRS, is a systemic inflammatory reaction associated with immune cell activation. A grade describes severity under a specified definition.",
       "text": "Activated cells release signaling proteins called cytokines. Other immune cells and tissues can participate in the reaction. The original ASTCT consensus considered fever at onset and used low blood pressure and low oxygen to distinguish severity, with attention to alternative causes.",
       "more": "In a comparison of grading systems, reviewers found 85 cases under at least one definition. Only 21 received the same grade under all systems. A near agreement about who had the syndrome can coexist with poor agreement about severity.",
+      "detailTitle": "Changes in grading over time",
       "detail": "Timing, other illnesses and treatments can change the recorded features of an event. The 2019 consensus and the 2026 revision belong to different moments. Keep each report’s original grading system when the underlying observations are unavailable.",
       "limit": "This guide explains how to read a study. It cannot determine the cause or urgency of an individual symptom. People receiving treatment should follow the emergency instructions from their own clinical team.",
       "refs": [
@@ -1478,28 +849,6 @@
         "102 charts",
         "85 with CRS",
         "21 same grade"
-      ],
-      "quiz": [
-        {
-          "question": "What did 21 of 85 measure?",
-          "options": [
-            "The incidence of fatal illness",
-            "The share of all infused people with fever",
-            "Agreement on severity across scales"
-          ],
-          "correct": 2,
-          "why": "The denominator contains people with CRS according to at least one definition."
-        },
-        {
-          "question": "Can an earlier percentage be converted to a newer grade system from the percentage alone?",
-          "options": [
-            "Yes, by rescaling every percentage equally",
-            "No",
-            "Yes, by changing the name"
-          ],
-          "correct": 1,
-          "why": "Regrading requires clinical details that an aggregate rate often omits."
-        }
       ]
     },
     {
@@ -1509,6 +858,7 @@
       "lead": "Immune effector cell-associated neurotoxicity syndrome, or ICANS, is a defined neurologic syndrome. A general neurologic adverse-event category can include more diagnoses.",
       "text": "Changes in language, attention and alertness are among the findings relevant to ICANS. An assessment also considers other neurologic features and alternative explanations. A simple total score from a questionnaire does not capture the full syndrome.",
       "more": "In ZUMA-7, the trial report described grade three or worse neurologic events in 21% of recipients. The FDA used a broader definition and reported 25% in its 168-person conforming product safety set. Neither number should be relabeled as an ICANS rate without checking the definition.",
+      "detailTitle": "Neurologic events beyond ICANS",
       "detail": "The 2026 consensus also addresses neurologic problems outside ICANS, such as movement disorders and cranial nerve palsies. In the brain, inflammation around a tumor can itself affect function. The August 2026 Yescarta label adds specific information on cerebral edema in primary mediastinal large B-cell lymphoma.",
       "limit": "Event categories can overlap. Adding rates for symptoms, syndromes and diagnoses can count a person several times.",
       "refs": [
@@ -1527,28 +877,6 @@
         "Broad category",
         "Defined syndrome",
         "Other causes"
-      ],
-      "quiz": [
-        {
-          "question": "Why did the ZUMA-7 paper and FDA summary give different severe neurologic rates?",
-          "options": [
-            "Their event definitions and analysis details differ",
-            "The FDA ran a second ZUMA-7 trial",
-            "Each neurologic diagnosis represents a different person"
-          ],
-          "correct": 0,
-          "why": "The regulator included additional diagnoses. The two sources describe overlapping participants."
-        },
-        {
-          "question": "Which term requires its own diagnostic definition?",
-          "options": [
-            "ICANS",
-            "Every event occurring after a visit",
-            "A returned assessment form"
-          ],
-          "correct": 0,
-          "why": "ICANS is one defined syndrome. A broad adverse-event table can cover other conditions."
-        }
       ]
     },
     {
@@ -1558,6 +886,7 @@
       "lead": "A severe inflammatory syndrome and prolonged low blood counts can overlap. Researchers distinguish them by the pattern, timing and other possible causes.",
       "text": "Immune effector cell-associated hemophagocytic lymphohistiocytosis-like syndrome is usually shortened to IEC-HS. It describes a pattern of excessive inflammation that can become apparent as earlier CRS improves. Blood counts, ferritin, coagulation findings and organ function help characterize the pattern in reports.",
       "more": "Hematotoxicity means injury affecting blood cell production or counts. Low neutrophils can raise infection risk, low platelets can raise bleeding risk and anemia can limit daily activity. Several mechanisms may contribute, including earlier treatment and marrow disease.",
+      "detailTitle": "Early and late blood count changes",
       "detail": "The EHA and EBMT framework distinguishes early and late immune effector cell-associated hematotoxicity, often called ICAHT. The depth and duration of neutropenia help characterize early burden. A severe low point and a prolonged deficit can give different pictures.",
       "limit": "A single high ferritin value or low count is insufficient to identify the cause. Attribution depends on time course, additional findings and competing explanations.",
       "refs": [
@@ -1573,37 +902,16 @@
       "labels": [
         "Brief decline",
         "Prolonged decline"
-      ],
-      "quiz": [
-        {
-          "question": "Which information is lost if a paper reports only the lowest blood count?",
-          "options": [
-            "The name of the lowest result",
-            "Whether a count was measured at all",
-            "How long the count stayed low"
-          ],
-          "correct": 2,
-          "why": "Duration can change the burden even when the lowest measurement is identical."
-        },
-        {
-          "question": "Does low neutrophil count alone establish IEC-HS?",
-          "options": [
-            "Only in a randomized trial",
-            "No, the syndrome requires a broader pattern",
-            "Yes, it defines the entire syndrome"
-          ],
-          "correct": 1,
-          "why": "Several processes can lower counts. A specific inflammatory diagnosis needs more evidence."
-        }
       ]
     },
     {
       "id": 34,
       "part": 7,
-      "title": "Immune recovery has several clocks",
+      "title": "Timing of immune recovery",
       "lead": "Normal B cells, T cells, antibody levels and blood counts can recover at different rates. Infection risk can change as these measurements and treatment exposures change.",
       "text": "A normal result for one cell type does not establish that every arm of immune defense has recovered. Prior treatments, underlying disease, prolonged low counts, loss of antibody-producing cells and treatment of inflammatory complications can all contribute to infection risk.",
       "more": "A report can count the first infection in each person, all episodes, or infections per unit of follow-up. One person can contribute multiple episodes. A longer observation period gives more opportunity to detect them.",
+      "detailTitle": "Overlapping safety and response groups",
       "detail": "In the marginal zone lymphoma cohort of TRANSCEND, severe infections occurred in 11 treated people. Those people can also appear in a response analysis. An efficacy table and a harm table are not disjoint sets of patients.",
       "limit": "The protective value of a measured antibody level depends on its context. Aggregate evidence cannot set an individual prevention or vaccination schedule.",
       "refs": [
@@ -1620,37 +928,16 @@
         "Blood counts",
         "B cells",
         "Antibodies"
-      ],
-      "quiz": [
-        {
-          "question": "Can four infections occur in two people?",
-          "options": [
-            "Yes, episodes can recur",
-            "No, an event count is always a person count",
-            "Only if one person was assigned twice"
-          ],
-          "correct": 0,
-          "why": "People and episodes require distinct numerators and units."
-        },
-        {
-          "question": "Can a responder also contribute to the safety table?",
-          "options": [
-            "Yes",
-            "No, the groups are mutually exclusive",
-            "Only if the response later disappears"
-          ],
-          "correct": 0,
-          "why": "The same person can experience benefit and harm within one course."
-        }
       ]
     },
     {
       "id": 35,
       "part": 7,
-      "title": "Looking for late effects",
+      "title": "Long-term safety surveillance",
       "lead": "A safety warning draws attention to a risk. A cohort with a known denominator helps estimate frequency. Both require follow-up that extends beyond the first response.",
       "text": "The FDA added a T-cell malignancy warning for a group of products in 2024. A later change to the US risk-management program for six products did not remove the need to study late events. In a Stanford series, 724 people received 791 infusions of several types. The 25 second tumors in that mixed series cannot be converted into a pure CAR-T risk.",
       "more": "A product-specific warning concerns enterocolitis, or inflammation of the intestine, after cilta-cel. In a later multicenter series, 41 of 54 suspected cases met study criteria. For its incidence window the study counted 39 among 1,308 cilta-cel recipients, or 3.0% with a 95% interval of 2.1% to 4.1%.",
+      "detailTitle": "Illness at death and cause of death",
       "detail": "Seventeen of the 41 people died with active illness. That wording does not assign every death to enterocolitis. Some suspected cases were described in earlier papers. Patient and caregiver studies add other dimensions, including the practical burden of prolonged follow-up.",
       "limit": "A rare event can be clinically important even when the mechanism is uncertain. A warning, a case report and a population incidence estimate answer different questions.",
       "refs": [
@@ -1670,28 +957,6 @@
         "41 adjudicated",
         "39 in window",
         "1,308 exposed"
-      ],
-      "quiz": [
-        {
-          "question": "Which ratio estimates occurrence among recipients in the defined window?",
-          "options": [
-            "41 of 54",
-            "17 of 41",
-            "39 of 1,308"
-          ],
-          "correct": 2,
-          "why": "The exposed group supplies the denominator. The other fractions describe selected cases."
-        },
-        {
-          "question": "Why avoid counting all 25 Stanford tumors as CAR-T-caused events?",
-          "options": [
-            "All 791 infusions were different people",
-            "The series includes other therapies and causation requires investigation",
-            "Every tumor had the same cause"
-          ],
-          "correct": 1,
-          "why": "Exposure composition, repeated infusions and case-level attribution are distinct issues."
-        }
       ]
     },
     {
@@ -1701,6 +966,7 @@
       "lead": "A surface marker in a solid tumor can be patchy across sites and can appear on healthy tissues. Where it is expressed matters as much as the name.",
       "text": "An early kidney cancer study illustrates the risk. Investigators targeted carbonic anhydrase IX. They reported liver toxicity and found the target on normal bile duct lining. A target associated with tumor cells can still support recognition in healthy tissue.",
       "more": "CT041-ST-01 studied satri-cel in gastric or gastroesophageal junction cancer after at least two lines of therapy. The trial required claudin 18.2 staining of at least 2+ intensity in at least 40% of tumor cells. Of 266 people screened, 156 were randomized.",
+      "detailTitle": "Progression and survival with satri-cel",
       "detail": "Median progression-free survival was 3.25 months with satri-cel and 1.77 with physician’s choice, with a hazard ratio of 0.37 and 95% interval of 0.24 to 0.56. For overall survival, the final hazard ratio was 0.69 with a 95% interval of 0.46 to 1.05. Later treatment switches complicate interpretation of survival under either strategy.",
       "limit": "This result describes a biomarker-selected population with prior treatment. It cannot establish benefit across all gastric cancers, sites of disease or target-expression levels.",
       "refs": [
@@ -1716,28 +982,6 @@
         "Mixed staining",
         "Study criteria",
         "Randomization"
-      ],
-      "quiz": [
-        {
-          "question": "Which person is represented by this randomized comparison?",
-          "options": [
-            "Someone meeting its biomarker and treatment criteria",
-            "Every person with a gastric tumor",
-            "Anyone with any amount of surface staining"
-          ],
-          "correct": 0,
-          "why": "The treatment effect is estimated within the trial’s selected setting."
-        },
-        {
-          "question": "What made the kidney study informative despite no clinical responses?",
-          "options": [
-            "Recognition in healthy tissue helped explain toxicity",
-            "Toxicity proves tumor control",
-            "A negative trial provides no information"
-          ],
-          "correct": 0,
-          "why": "Tissue findings can identify important safety limitations independently of response."
-        }
       ]
     },
     {
@@ -1747,6 +991,7 @@
       "lead": "A receptor may recognize its target in a laboratory sample without reaching it in the body. The route of administration changes the exposure being studied.",
       "text": "An intravenous treatment enters the circulation. A local treatment can place cells in or near the affected compartment. Neither route guarantees uniform exposure across a tumor. Tissue barriers, inflammation and antigen variation can influence the findings.",
       "more": "In a GD2-directed study of diffuse midline glioma, participants first received intravenous cells. Selected participants later received intracranial treatment. Imaging and neurologic changes were reported, along with risks from inflammation near vulnerable structures.",
+      "detailTitle": "Comparing delivery routes for IL13Rα2",
       "detail": "A separate intravenous IL13Rα2 trial and a local program share a target name. They differ in people, cell product, route and treatment history. Even within a sequential study, someone must remain eligible long enough to receive a later treatment.",
       "limit": "Early scans can change because of treatment, inflammatory effects, prior radiation or disease. Compare standardized assessments, function and duration before calling a change a durable response.",
       "refs": [
@@ -1764,28 +1009,6 @@
         "Circulation",
         "Local compartment",
         "Selected follow-up"
-      ],
-      "quiz": [
-        {
-          "question": "Does a later intracranial group supply a randomized comparison of routes?",
-          "options": [
-            "Yes, if it follows the same people",
-            "Yes, whenever the target is GD2",
-            "No"
-          ],
-          "correct": 2,
-          "why": "Entry into the later group depends on events after the initial therapy."
-        },
-        {
-          "question": "Which outcome adds information beyond a change in scan size?",
-          "options": [
-            "The number of trial acronyms",
-            "Neurologic function over time",
-            "The color assigned to a scan"
-          ],
-          "correct": 1,
-          "why": "Function and imaging can move differently. Follow-up helps establish durability."
-        }
       ]
     },
     {
@@ -1795,6 +1018,7 @@
       "lead": "In an autoimmune disease the immune system attacks the body’s own tissues. Researchers may seek symptom relief, protection of an organ or a period without continuing disease treatment.",
       "text": "CASTLE enrolled 24 people with severe autoimmune disease. At six months, nine of ten with lupus met a remission definition. All nine with systemic sclerosis avoided worsening of interstitial lung disease. Four of five with inflammatory muscle disease met the response threshold.",
       "more": "Together 22 of 24 met their own disease endpoint. Calling all 22 remissions would change the meaning. The report distinguishes withdrawal of routine disease-suppressing medication from brief steroids used for inflammatory adverse events. The study had no concurrent control.",
+      "detailTitle": "Participants in the analysis",
       "detail": "In myasthenia gravis a separate placebo-controlled trial used a composite of symptoms and examination findings. Of 36 randomized people, 26 from academic sites with follow-up entered the main modified analysis. At three months, 10 of 15 assigned Descartes-08 and 3 of 11 assigned placebo improved by at least five points. The difference was 39 percentage points with a wide 95% interval of 1 to 77. The investigators changed the primary endpoint before unblinding.",
       "limit": "Different definitions of benefit and different rules for background treatment prevent a pooled “immune reset” rate. The effect of treatment on long-term organ damage needs separate follow-up.",
       "refs": [
@@ -1812,37 +1036,16 @@
         "Lupus 9/10",
         "Lung stability 9/9",
         "Muscle response 4/5"
-      ],
-      "quiz": [
-        {
-          "question": "Why avoid saying that 22 achieved remission?",
-          "options": [
-            "The study used three different disease endpoints",
-            "The study included only lupus",
-            "Every assessment was a survival curve"
-          ],
-          "correct": 0,
-          "why": "Stability, improvement and remission convey distinct clinical outcomes."
-        },
-        {
-          "question": "How many people were randomized in the myasthenia trial?",
-          "options": [
-            "36",
-            "26",
-            "15"
-          ],
-          "correct": 0,
-          "why": "The primary modified analysis used a smaller subset. The flow diagram explains the difference."
-        }
       ]
     },
     {
       "id": 39,
       "part": 8,
-      "title": "Can a receptor help restrain immunity?",
+      "title": "Regulatory T cells and immune tolerance",
       "lead": "A regulatory T cell can help restrain immune responses. A receptor directing it toward a transplant raises a different question from a receptor directing a cell toward a cancer.",
       "text": "In the kidney transplant study STEADFAST, investigators studied regulatory T cells directed toward a donor HLA marker. The registry lists 26 participants, but 13 were kidney donors. Twelve weeks after transplantation, eight recipients received TX200 and three controls without TX200 remained in follow-up.",
       "more": "The primary safety analysis examined adverse events in the 28 days after infusion. They cannot establish durable tolerance of a transplanted organ, preservation of kidney function or the ability to stop immunosuppression. These need specified follow-up and their own results.",
+      "detailTitle": "Viral reservoirs and long-term follow-up",
       "detail": "A different non-cancer program tested modified cells in HIV infection. An early randomized comparison did not establish a difference between groups in viral reservoirs. Long-term detection of cells in samples from several trials illustrates persistence without establishing viral clearance.",
       "limit": "Treatment purpose, cell lineage, clinical endpoint and evidence stage are independent dimensions. A result that is desirable in one setting could be uninformative in another.",
       "refs": [
@@ -1861,37 +1064,16 @@
         "13 recipients",
         "8 treated",
         "3 controls"
-      ],
-      "quiz": [
-        {
-          "question": "Should the 13 donors be included in a rate of toxicity after cell infusion?",
-          "options": [
-            "Yes, because they are registered",
-            "Yes, because they donated a kidney",
-            "No"
-          ],
-          "correct": 2,
-          "why": "Exposure is the relevant denominator. Kidney donors did not receive the cellular treatment."
-        },
-        {
-          "question": "What question remains open after an early safety assessment?",
-          "options": [
-            "Whether the study has a name",
-            "Whether lasting transplant tolerance develops",
-            "Whether donors and recipients have different roles"
-          ],
-          "correct": 1,
-          "why": "Tolerance is a longer-term clinical outcome with distinct criteria."
-        }
       ]
     },
     {
       "id": 40,
       "part": 8,
-      "title": "Audit a claim before repeating it",
-      "lead": "Start with a sentence someone might repeat. Identify the product, patient group, comparator, outcome, time and place. Then follow the source back to the exact passage.",
+      "title": "Evidence coverage and bias",
+      "lead": "The interpretation of a result depends on the study population, the comparison, the outcome and the period of observation.",
       "text": "Consider the claim that Breyanzi is approved for lymphoma. For a US follicular lymphoma question, find the May 2024 accelerated approval, then the February 2026 conversion to traditional approval. The December 2025 marginal zone decision concerns a different indication. The EU record is a separate regulatory history.",
       "more": "Do the same for benefit and harm. Follow an outcome to the study population, check whether the report updates another analysis, and compare the numerator, time origin and assessment method. A product label, a randomized trial and a late safety series can all be appropriate for different claims.",
+      "detailTitle": "Coverage and bias in a review",
       "detail": "For a review claim, ask which databases were searched, which reports were assessed independently, which are missing and how bias was judged. This atlas exposes those decisions. The search is broader than the evidence synthesized so far.",
       "limit": "No coverage map can guarantee every technology has been found. Use the recorded dates and unresolved queue to judge how much confidence to place in a conclusion.",
       "refs": [
@@ -1913,28 +1095,6 @@
         "Dated source",
         "Population",
         "Limits"
-      ],
-      "quiz": [
-        {
-          "question": "Which source best supports a US regulatory status on a particular date?",
-          "options": [
-            "The dated FDA decision and applicable labeling",
-            "The earliest trial abstract anywhere",
-            "An undated company illustration"
-          ],
-          "correct": 0,
-          "why": "The exact jurisdiction, product, indication and date determine the relevant record."
-        },
-        {
-          "question": "What does a search hit count establish?",
-          "options": [
-            "How much material was retrieved under that strategy",
-            "How many therapies work",
-            "How many independent participants were studied"
-          ],
-          "correct": 0,
-          "why": "Records may be duplicates, reviews, registrations or false matches. Selection and study linkage come later."
-        }
       ]
     }
   ]

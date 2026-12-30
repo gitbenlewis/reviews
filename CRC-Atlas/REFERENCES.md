@@ -46,11 +46,11 @@ Evidence through 28 December 2026. The [reader](https://gitbenlewis.github.io/re
 
 22. US Food and Drug Administration (2024). [Shield, summary of safety and effectiveness data](<https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230009B.pdf>). US device review · `b-shield`. P230009, section XI, pp. 26–27. Screening denominators, outcome categories and colonoscopy reference.
 
-23. Corley et al. (2017). [Association Between Time to Colonoscopy After a Positive Fecal Test Result and Risk of Colorectal Cancer and Cancer Stage at Diagnosis](<https://pubmed.ncbi.nlm.nih.gov/28444278/>). Observational cohort · `b-p28444278`. JAMA. Results by interval from positive FIT to colonoscopy. Adjusted associations and limitations.
+23. Imperiale et al. (2024). [Next-Generation Multitarget Stool DNA Test for Colorectal Cancer Screening](<https://pubmed.ncbi.nlm.nih.gov/38477986/>). Diagnostic study · `b-p38477986`. N Engl J Med. BLUE-C. Abstract and Results, screening colonoscopy reference and comparison with FIT. BLUE-C, colonoscopy comparison and definitions of advanced neoplasia. The screening lab uses invented rates.
 
-24. Kaminski et al. (2026). [Long-term effects of colonoscopy screening on colorectal cancer incidence and mortality: a multicountry, population-based randomised controlled trial](<https://pubmed.ncbi.nlm.nih.gov/42102826/>). Randomized screening trial · `b-p42102826`. Lancet. NordICC. Abstract, Methods and Findings. Thirteen-year intention-to-screen estimates.
+24. Corley et al. (2017). [Association Between Time to Colonoscopy After a Positive Fecal Test Result and Risk of Colorectal Cancer and Cancer Stage at Diagnosis](<https://pubmed.ncbi.nlm.nih.gov/28444278/>). Observational cohort · `b-p28444278`. JAMA. Results by interval from positive FIT to colonoscopy. Adjusted associations and limitations.
 
-25. Imperiale et al. (2024). [Next-Generation Multitarget Stool DNA Test for Colorectal Cancer Screening](<https://pubmed.ncbi.nlm.nih.gov/38477986/>). Diagnostic study · `b-p38477986`. N Engl J Med. BLUE-C. Abstract and Results, screening colonoscopy reference and comparison with FIT. BLUE-C, colonoscopy comparison and definitions of advanced neoplasia. The screening lab uses invented rates.
+25. Kaminski et al. (2026). [Long-term effects of colonoscopy screening on colorectal cancer incidence and mortality: a multicountry, population-based randomised controlled trial](<https://pubmed.ncbi.nlm.nih.gov/42102826/>). Randomized screening trial · `b-p42102826`. Lancet. NordICC. Abstract, Methods and Findings. Thirteen-year intention-to-screen estimates.
 
 26. Siegel et al. (2026). [Colorectal cancer statistics, 2026](<https://pubmed.ncbi.nlm.nih.gov/41769777/>). Population surveillance · `b-p41769777`. CA Cancer J Clin. Abstract and age-specific US incidence trends during 2013–2022.
 

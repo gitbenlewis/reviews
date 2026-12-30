@@ -13,7 +13,7 @@ const options={
   12:{endpoint:['RESP','CR'],prior:[1,2],margin:range(21)}
 };
 const blank=()=>Object.create(null);
-const notes=blank(), snapshots=blank(), answers=blank();
+const notes=blank(), snapshots=blank();
 let activeLab=0, state={}, problem='', survey=null;
 function decode(id,query) {
   const s={...labs[id-1].defaults}, controls=options[id];
@@ -25,12 +25,11 @@ function decode(id,query) {
     else problem='Some settings were outside this lab’s choices. The original defaults apply to those fields.';
   }
   if(id===7 && s.count>B.sites[s.hold][1]) { s.count=null; problem='That count exceeds the site size. Using the original held-out count.'; }
-  if(id===11 && (!s.locked || notes.justified!==designKey(s))) s.compare=0;
   return s;
 }
 function settings(id,s) {
   const q=new URLSearchParams(), defaults=labs[id-1].defaults;
-  Object.entries(s).forEach(([k,v])=>{if(v!==defaults[k] && !(id===11&&k==='compare')) q.set(k,String(v));});
+  Object.entries(s).forEach(([k,v])=>{if(v!==defaults[k]) q.set(k,String(v));});
   return `lab/${id}${q.size?'?'+q:''}`;
 }
 function choice(key,label,labels=null,disabled=false){
@@ -83,13 +82,13 @@ function conflictView(r,s) {
   let html=controls(choice('prior','Prior distribution',['Beta(2, 8)','Beta(1, 1)','Beta(8, 2)']))
     +columns(figure('Before the observation',bars('Prior predictive successes in ten',[r.mass],{highlight:8,shade:i=>i>=8}),'Bars from eight to ten form the prespecified upper tail.'),
       table('Chance of at least eight in ten',['Prior','Probability','Percent'],r.options.map(o=>[`Beta(${o.a}, ${o.b})`,fmt(o.priorTail,8),pct(o.priorTail,3)]))
-       +paragraph('Which prior would lead you to recheck the measurement if you observed eight?'));
+       +paragraph('Of these priors, Beta(2, 8) assigns the smallest probability to eight or more successes.'));
   if(!s.reveal) return html+action('reveal','Reveal the count →');
   return html+controls(slider('y','Successes in ten'),choice('level','Equal-tail interval',['50%','80%','90%','95%']),action('reveal','Hide count','outline'))
     +metrics(['Posterior',`Beta(${r.post.join(', ')})`,'After '+s.y+' successes'],['Mean',pct(r.m,2),'Updated success rate'],[s.level+'% interval',span(r.band,v=>pct(v,1)),'Equal probability outside each end'])
     +figure('Updated rate',graph('Prior and posterior density',[curve(B.pdf(...r.post),r.band),curve(B.pdf(r.a,r.b))],{fill:[0,...r.band]}),
       `Shaded area = ${s.level}%. The original check remains at eight even when you change the observed count.`,['Posterior','Prior'])
-    +details('How often does a 90% interval cover a fixed truth?',paragraph('For a different question, fix p = 0.5 and repeat ten independent trials using a uniform prior. At 90%, the central posterior interval contains this truth for counts 3 through 7. Their binomial masses sum to 912/1024, or 89.06%. Coverage changes with the true rate and the prior.'))
+    +details('Repeated-sample coverage of a 90% interval',paragraph('For a different question, fix p = 0.5 and repeat ten independent trials using a uniform prior. At 90%, the central posterior interval contains this truth for counts 3 through 7. Their binomial masses sum to 912/1024, or 89.06%. Coverage changes with the true rate and the prior.'))
     +details('Table · sensitivity to the prior',table('Same data, three priors',['a, b','Shapes after data','Mean','Interval','Prior P(Y ≥ observed)'],r.options.map(o=>[[o.a,o.b].join(', '),o.post.join(', '),fmt(o.m,6),span(o.band,v=>fmt(v)),fmt(o.observedTail,7)])));
 }
 function capacityView(r) {
@@ -102,7 +101,7 @@ function capacityView(r) {
         `Reserve ${r.optimal}. This is the first capacity to cover at least ${pct(r.fractile,0)} of predicted counts. Compare before rounding.`))
     +paragraph(`The probability that the rate exceeds half is 63.67%. For the next ${r.size}, the plug-in majority probability is ${pct(r.majPlug,2)} and the predictive probability is ${pct(r.maj,2)}.`)
     +details('Table · predictive mass, cumulative probability and loss',table('k is a count or capacity',['k','Predictive','Plug-in','Cumulative','Cost'],rows))
-    +note('A different question · which model predicted the original count?',`Start with equal prior model odds, 1 to 1. The probability of 3 of 5 is 5/16 under p = 0.5 and 3/14 under Beta(2, 2). The Bayes factor for the fixed model is 35/24. Its posterior probability among these two models is ${pct(r.model,2)}. That is a comparison of specified models, separate from the forecast above.`);
+    +note('Model probabilities for the original count',`Start with equal prior model odds, 1 to 1. The probability of 3 of 5 is 5/16 under p = 0.5 and 3/14 under Beta(2, 2). The Bayes factor for the fixed model is 35/24. Its posterior probability among these two models is ${pct(r.model,2)}. That is a comparison of specified models, separate from the forecast above.`);
 }
 const prob=v=>v>0&&v<.000001?v.toExponential(4):fmt(v,7);
 const deltaText=(mc,exact,se)=>`Simulation ${pct(mc,3)} · exact ${pct(exact,3)} · Monte Carlo standard error ${pct(se,3)} on the probability scale.`;
@@ -157,7 +156,7 @@ function switchView(r,s) {
   return controls(choice('order','Sequence',['Two blocks','Alternating']),choice('conditional','Replications',['All totals','Exactly six successes']))
     +`<div class="sequence" aria-label="Outcomes ${r.bits}">${r.bits.split('').map(x=>`<b class="v${x}">${x}</b>`).join('')}</div>`
     +metrics(['Adjacent switches',r.observed,'Across 11 pairs'],['Rate posterior','Beta(8, 8)','Six of twelve in either order'],[`Chance of ${event}`,pct(r.tail,4),s.conditional?'Given six successes':'All replicated sequences'])
-    +columns(figure('How often do outcomes switch?',bars('Replicated switch count probabilities',[r.mass],{highlight:r.observed,shade:i=>r.observed===1&&i===0}),`The highlighted tail is ${event}. ${s.conditional?'Only arrangements with six successes remain.':'Both the pattern and total may change.'}`),
+    +columns(figure('Switch counts in replicated sequences',bars('Replicated switch count probabilities',[r.mass],{highlight:r.observed,shade:i=>r.observed===1&&i===0}),`The highlighted tail is ${event}. ${s.conditional?'Only arrangements with six successes remain.':'Both the pattern and total may change.'}`),
       heading('One rate per sequence')+paragraph(`${s.conditional?'The retained arrangements have equal weight. The exact tail is '+(r.observed===1?r.exact[0]+r.exact[1]:r.exact[11])+' / 924.':'The exact calculation adds the probabilities of all qualifying strings, weighted by their totals.'}`)
       +paragraph(`A second check generated 16,384 sequences and retained ${r.retained.toLocaleString('en-US')} under this condition. Seed 48108. ${deltaText(r.mc,r.tail,se)}`))
     +details('Table · compare both conditioning rules',table('Count of switches',['T','All totals','Strings with six','Given six','Simulated hits'],r.mass.map((p,i)=>[i,prob(r.total[i]),r.exact[i],prob(r.exact[i]/924),r.sample[i]])));
@@ -194,17 +193,18 @@ function diagnosticsView(d,s) {
       +table('Lag autocorrelations',['Lag',...keys],d.lags.map(i=>grid(i,'acf')))
       +`<div class="scrollrows">${table('Retained probabilities',['Iteration',...keys],r.index.map((iter,i)=>[iter,...r.chains.map(o=>fmt(o.draws[i],6))]))}</div>`)
     +details('A different warning · Hamiltonian divergences',paragraph(`In the cited Eight Schools model, a centered formulation can leave a narrow region of the posterior difficult to explore. A non-centered form starts with standardized effects, then shifts and scales them. Inspect geometry, information and fit when choosing between them. Only a Hamiltonian sampler can report its own divergent trajectories. These random walks have no Hamiltonian diagnostic. ${citation(['S09'])}`))
-    +heading('Can the algorithm recover the truth?','Each of 2,000 studies draws p from Beta(2, 2), generates five outcomes at that p and counts how many of 99 independent fitted draws fall below the generating value.')
+    +heading('Calibration across simulated datasets','Each of 2,000 studies draws p from Beta(2, 2), generates five outcomes at that p and counts how many of 99 independent fitted draws fall below the generating value.')
     +controls(choice('calibration','Algorithm',['Correct update','Omit failures']))
     +columns(figure('Studies by rank group',bars('Simulation-based calibration ranks',[q.counts],{scale:x=>Math.round(x),ref:c.expected,axis:x=>10*x}),'Each tick starts a bin of ten integer ranks. The dashed line marks 200 studies per bin under uniform ranks. Seed 9401.'),
       paragraph(`Mean rank <b>${fmt(q.meanRank,3)}</b>, compared with 49.5 under the reference. ${s.calibration==='correct'?'Matching the data generator and using independent exact draws should give approximately uniform ranks.':'Dropping failures leaves the second shape at 2. The resulting estimates run high, so the generating value often ranks near the bottom.'}`)+paragraph('Dependent posterior draws can distort these ranks. This checks a computational procedure over simulated data, separate from fit to one dataset.'))
     +details('Table · calibration by rank',table('Rank counts',['Ranks','Correct','Failures omitted','Uniform expectation'],range(10).map(i=>[i*10+'–'+(i*10+9),c.correct.counts[i],c.omitted.counts[i],c.expected])));
 }
 function borrowView(r,s){
-  const question=controls(choice('transfer','Are the populations and outcomes comparable enough?',['Decide first','Plausibly','No or unclear']));
-  if(s.transfer==='unset') return question+note('Check relevance before calculation','Do the participants meet the same eligibility rules? Does follow-up start at the same event? Does success mean the same thing? Choose a position above to open the sensitivity comparison.');
+  const transfer=controls(choice('transfer','Comparability of populations and outcomes',['Unassessed','Plausible','No or unclear']));
+  const relevance=s.transfer==='unset'?note('Historical comparability','Eligibility rules, the start of follow-up and the outcome definition all affect the relevance of past data.'):
+    note(s.transfer==='yes'?'Comparable outcomes':'Current data as the primary analysis',s.transfer==='yes'?'Comparability is a modeling judgment. A difference in rates can still make the historical component less influential.':'Historical scenarios here are sensitivity analyses. A discounted model cannot repair a different outcome definition.',s.transfer==='no');
   const mix=x=>r.w[0]*B.pdf(...r.informed)(x)+r.w[1]*B.pdf(...r.weak)(x);
-  return question+note(s.transfer==='yes'?'Carry the assumption forward':'Lead with no borrowing',s.transfer==='yes'?'Comparability is a modeling judgment. Check both alignment and conflict before choosing a weight.':'Use the historical scenarios below only as a sensitivity exercise. A discounted model cannot repair a different outcome definition.',s.transfer==='no')
+  return transfer+relevance
     +controls(choice('current','Current successes',['3 of 10','7 of 10']),choice('delta','Fixed historical power δ'))
     +metrics(['No borrowing',pct(r.rates[1],2),'Current n = 10'],['Fixed power',pct(r.m,2),`Beta(${r.a}, ${r.b})`],['Mixture',pct(r.mixture,2),'Updated weights'])
     +columns(figure('Rate under three analyses',graph('Posterior density versus success rate',[curve(B.pdf(r.a,r.b)),curve(mix),curve(B.pdf(...r.weak))]),`A fixed power of ${s.delta} adds ${20*s.delta} shape units to the prior. The actual current sample stays at ten.`,['Fixed power','Mixture','No borrowing']),
@@ -213,19 +213,17 @@ function borrowView(r,s){
       +paragraph(`The historical component now has ${pct(r.w[0],2)} of the weight. The mixture mean averages the two updated rates. This is a separate model from the fixed power prior.`))
     +details('Table · all fixed powers',table('Discount sensitivity',['δ','Added shape units','Total shape','Mean rate'],r.path.map((v,i)=>[i/4,5*i,12+5*i,fmt(v,7)])));
 }
-const designKey=s=>[s.threshold,s.truth,s.schedule].join('/');
-const noteBox=(key,label,lines=3,required=false)=>`<label class="notes">${label}<textarea rows="${lines}" maxlength="2400" data-note="${key}" ${required?'required':''}>${esc(notes[key]||'')}</textarea></label>`;
+const noteBox=(key,label,lines=3)=>`<label class="notes">${label}<textarea rows="${lines}" maxlength="2400" data-note="${key}">${esc(notes[key]||'')}</textarea></label>`;
 function trialView(r,s) {
   const two=s.schedule==='both';
   const pre=controls(choice('schedule','Scheduled looks',['20 only','10 and 20'],s.locked),choice('threshold','Posterior threshold',['90%','95%','97.5%','99%'],s.locked))
     +controls(slider('truth','True success rate for simulation',undefined,s.truth,'%'))
     +paragraph(`Under Beta(1, 1), declare success if Pr(p > 0.5 | data) ≥ ${s.threshold} ${two?'at 10 or, if needed, at 20':'at 20'}. Assume independent binary outcomes. The fixed null boundary is p = 0.5. ${s.truth>.5?'The selected alternative is p = '+s.truth+'.':'Choose a rate above 50% to examine power.'}`);
-  if(!s.locked) return pre+action('lock','Save rule and reveal results →')+paragraph('The saved rule stays in this tab. Edit it to try a different schedule. Your notes stay out of copied links.');
-  const compare=s.compare===1 && notes.justified===designKey(s);
+  const compare=s.compare===1;
   const schedules=compare?['fixed','both']:[s.schedule];
   const names={fixed:'Only 20',both:'10 and 20'};
   const key=two?'Early and final':'Final only';
-  return pre+action('unlock','Edit rule','outline')
+  return pre+(s.locked?action('unlock','Edit rule','outline'):action('lock','Save rule for comparison','outline'))
     +metrics([key,two?`${r.early}/10 or ${r.final}/20`:`${r.final}/20`,'Smallest success counts'],['False alarm',pct(r.nullCase[s.schedule],3),'At true p = 0.5'],[s.truth>.5?'Power':'Success probability',pct(r.pr,3),'At true p = '+s.truth],['Expected sample',fmt(r.expected,3),'At selected rate'])
     +columns(figure('Probability of declaring success',graph('Decision probability versus true rate',schedules.map(k=>r.curve.map(o=>[o.p,o[k]])),{ymax:1,mark:s.truth,points:[[s.truth,r.pr]],xlabel:v=>pct(v,0),ylabel:v=>pct(v,0)}),
         'Horizontal axis is the true success rate. The dot marks the selected design and rate. The vertical axis counts studies crossing the boundary.',schedules.map(k=>names[k])),
@@ -233,9 +231,9 @@ function trialView(r,s) {
       +paragraph(two?`At p = ${s.truth}, ${pct(r.chosen.first,3)} stop early and another ${pct(r.chosen.later,3)} first succeed at the final look. Expected sample size is 20 minus ten times the early probability.`:'Every trial reaches 20 observations. Sum the binomial probabilities from the final boundary through 20.')
       +paragraph(`20,000 trials · seed 48111. ${deltaText(r.mc,r.pr,r.se)} Simulated mean sample size ${fmt(r.meanN,3)}.`))
     +heading('Compare the two schedules')
-    +(compare?paragraph('The two schedules can have different false-alarm rates. A fair power comparison may require calibrating thresholds to a common false-alarm target.')+paragraph(`Your reason · ${esc(notes.reason)}`)
+    +(compare?paragraph('The two schedules can have different false-alarm rates. A fair power comparison may require calibrating thresholds to a common false-alarm target.')
       +table('Exact comparison',['Schedule','False alarm at 0.5','Declare at '+s.truth,'Mean n at '+s.truth],schedules.map(k=>[names[k],prob(r.nullCase[k]),prob(r.chosen[k]),fmt(k==='fixed'?20:r.chosen.expected,5)])):
-      noteBox('reason','Before comparing, explain why a higher success probability alone could mislead.',2)+action('compare','Show both schedules','outline'))
+      action('compare','Show both schedules','outline'))
     +details('Table · repeated-study probabilities',table('Evaluation grid, step 0.01',['True p',...schedules.map(k=>names[k]),'Expected n, selected'],r.curve.map(o=>[fmt(o.p,2),...schedules.map(k=>prob(o[k])),fmt(two?o.expected:20,4)])));
 }
 function contrastView(r,s) {
@@ -259,8 +257,7 @@ function contrastView(r,s) {
 const renderers=[updateView,flagView,conflictView,capacityView,exposureView,slopeView,poolView,switchView,diagnosticsView,borrowView,trialView,contrastView];
 const labData=(lab,s)=>lab.id===9?diagnostics:B[lab.method](s,aml.arms);
 const related=id=>cases.filter(c=>c.steps.some(([n])=>n===id)).map(c=>link('case/'+c.id,c.title+' →')).join(' ');
-const quickRoute=id=>({1:link('lab/4','Next in 15 minutes · Predict a batch →'),4:link('lab/8','Next in 15 minutes · Check the order →'),8:link('report','Finish the short route · Audit a claim →')})[id]||'';
-const labAside=id=>`<div class="readmore">${quickRoute(id)}${tag('Related lessons')}${lessons.slice(id*3-3,id*3).map(l=>link('lesson/'+l.id,pad(l.id)+' · '+esc(l.title))).join('')}${tag('Investigations')}${related(id)}</div>`;
+const labAside=id=>`<div class="readmore">${tag('Related methods')}${lessons.slice(id*3-3,id*3).map(l=>link('lesson/'+l.id,esc(l.title))).join('')}${tag('Case studies')}${related(id)}</div>`;
 function summary(id,r,s) {
   switch(id) {
     case 1:return `Posterior Beta(${r.a}, ${r.b}), mean ${fmt(r.m,6)}, middle 90% ${span(r.band,x=>fmt(x,6))}. P(p > 0.5) ${fmt(r.tail,6)}, P(K ≥ 6) ${fmt(r.majority,6)}.`;
@@ -283,24 +280,24 @@ function summary(id,r,s) {
 function recordLab(id,s,r){
   const item={id,settings:{...s},summary:summary(id,r,s)};
   snapshots[id]=item;
-  if(id===11) survey=item;
+  if(id===11) survey=s.locked?item:null;
 }
 function labView(lab) {
   const id=lab.id, s=state;
-  const r=labData(lab,s), ready=!r.invalid && !(id===10 && s.transfer==='unset') && !(id===11 && !s.locked);
+  const r=labData(lab,s), ready=!r.invalid;
   if(ready) recordLab(id,s,r);
-  else if(id!==11 || !survey) delete snapshots[id];
-  const first=`<div class="row tools">${link('labs','← All labs')}<div>${action('copy','Copy settings link','subtle')}${action('reset','Reset','subtle')}</div></div>`
-    +tag(`Lab ${pad(id)} of 12 · ${lab.title}`)
-    +`<h1>${esc(lab.question)}</h1><p class="lead">${esc(lab.intro)} ${citation(lab.refs)}</p>`;
-  const backstage=details('Work through the calculation',formula(lab.equation)+paragraph(esc(lab.derive))+
+  else delete snapshots[id];
+  const first=`<div class="row tools">${link('labs','← Interactive analyses')}<div>${action('copy','Copy settings link','subtle')}${action('reset','Reset','subtle')}</div></div>`
+    +tag(units[Math.floor((id-1)/2)].title)
+    +`<h1>${esc(lab.heading)}</h1><p class="lead">${esc(lab.intro)} ${citation(lab.refs)}</p>`;
+  const backstage=details('Model and calculation',formula(lab.equation)+paragraph(esc(lab.derive))+
     paragraph('Values on screen are rounded to the digits shown. Boundaries use unrounded values. The JSON file retains full calculator precision.')+
     (ready && !(id===3&&!s.reveal)?action('numbers','Save values as JSON','outline'):''))
     +details('Reproduce the example in Python, R, Rust or Python + Rust',paragraph('The source below reproduces the documented exercise inputs. Editing a control here leaves the example files unchanged. '+link('downloads','Get the complete project →'))
       +`<example-code exercise="${id}"></example-code>`);
   return first+(problem?note('Check settings',problem,true):'')
     +`<section aria-label="Interactive calculation" class="experiment">${renderers[id-1](r,s)}</section>`
-    +note('Check the assumption',esc(lab.limit))
-    +columns(noteBox('lab'+id,esc(lab.reflect))+paragraph('This note stays in the tab for your '+link('report','audit report')+'.'),labAside(id),'reflect')
-    +backstage+pager('lab',id,12,labs);
+    +note('Assumptions and limits',esc(lab.limit))
+    +columns(details('Personal notes',noteBox('lab'+id,'Notes for this analysis')+paragraph('Notes stay in this tab until reloaded. '+link('report','Export as Markdown →'))),labAside(id),'reflect')
+    +backstage+pager('lab',id,labs.length,labs);
 }

@@ -38,7 +38,7 @@ class Book:
         self.c = Canvas(self.out, pagesize=(W, H), invariant=1, pageCompression=1)
         self.c.setTitle("Developmental and epileptic encephalopathies | DEE Atlas")
         self.c.setAuthor("DEE Atlas")
-        self.c.setSubject("Clinical course, KCNT1, public studies and worked calculations")
+        self.c.setSubject("Clinical evidence, KCNT1, public studies and worked calculations")
         self.ref = {s["id"]: i for i, s in enumerate(data["sources"], 1)}
         self.n = 0
         self.y = 0
@@ -84,7 +84,7 @@ class Book:
         self.box(X, 47, WIDTH, 1, RULE)
         self.box(X, 745, WIDTH, 1, RULE)
         self.put("Contents", X, 757, 9, BOLD, TEAL, "contents")
-        self.put("Cases & labs", X+80, 757, 9, BOLD, TEAL, "practice")
+        self.put("Analyses", X+80, 757, 9, BOLD, TEAL, "practice")
         self.put("References", X+178, 757, 9, BOLD, TEAL, "sources")
         self.put("28 DEC 2026", W-X-119, 757, 8.5, BOLD, MUTED)
         self.put(str(self.n).zfill(2), W-X-20, 753, 12, SERIF, TEAL)
@@ -129,7 +129,7 @@ class Book:
         for line, color in [("Developmental and", INK), ("epileptic", TEAL), ("encephalopathies", INK)]:
             self.flow(line, 44, SERIF, color, gap=0, leading=1.07)
         self.y += 18
-        self.flow("With a dedicated course on KCNT1-related epilepsy", 18, SERIF, TEAL)
+        self.flow("Including KCNT1-related epilepsy", 18, SERIF, TEAL)
         # Conceptual arbor. The geometry represents no EEG trace or measured cell.
         self.box(X, 318, WIDTH, 239, MINT, 12)
         self.c.setLineCap(1)
@@ -160,13 +160,13 @@ class Book:
         self.flow("Neuron schematic. Branching dendrites receive signals and the axon carries signals away.",
                   10, SANS, MUTED, 5)
         self.cite("neuron")
-        self.flow("36 lessons   /   8 public evidence cases   /   12 calculation labs", 14, BOLD, INK, 9)
+        self.flow("Clinical review   /   8 evidence cases   /   12 worked analyses", 14, BOLD, INK, 9)
         self.flow("For education. Use a clinician for individual advice. This guide contains no personal assessments. The numbered links lead to public sources.", 11.5)
         self.next_link("Start with the contents", "contents")
 
-        self.page("contents", "Reader map", "The DEE course", True)
-        self.flow("Choose a title to open it. Use the footer to return. The final section links to the original public sources. For a gene-first route, open the KCNT1 course.", 11, gap=7)
-        self.next_link("KCNT1 course, comparisons and studies", "kcIndex")
+        self.page("contents", "Reader map", "Clinical features and development", True)
+        self.flow("For a gene-first route, start with KCNT1.", 11, gap=7)
+        self.next_link("KCNT1, comparisons and studies", "kcIndex")
         self.next_link("Methods and clinical boundaries", "methods")
         self.y += 3
         for row in self.data["lessons"]:
@@ -180,7 +180,7 @@ class Book:
         entries = [("Syndromes and EEG comparisons", "patterns"), ("Migration in one seizure", "events"),
                    ("ICISS observation timeline", "tracks"), ("KCNT1 channel and cell models", "channel"),
                    ("KYRON study reports", "kyronGuide"), ("Clinical study records", "studies"),
-                   ("Study cases and calculation labs", "practice"), ("Glossary", "glossary"),
+                   ("Cases and calculations", "practice"), ("Glossary", "glossary"),
                    ("Numbered sources", "sources")]
         self.y += 10
         self.mark("Look up a topic", AMBER)
@@ -191,40 +191,51 @@ class Book:
         for i, row in enumerate(self.data["cases"], 1):
             self.index_item(row["title"], "case-"+row["id"], f"C{i:02}")
         self.y += 28
-        self.mark("Twelve calculation labs")
+        self.mark("Twelve analyses")
         for row in self.data["labs"]:
             self.index_item(row["title"], row["id"], row["id"])
         self.y += 18
         self.flow("In the interactive edition, open Library for the data dictionary, CSV tables and examples in Python, R, Rust and Python + Rust. No entry of patient information is required.", 11)
-        self.page("methods", "About the evidence", "Reading the evidence", True)
+        self.page("methods", "Methods", "Scope and limitations", True)
         self.panel("Scope and date", "Selected public evidence reviewed through 28 December 2026. This educational review is not a clinical assessment, a systematic review or a treatment recommendation. It contains no patient-level records or simulated observations.")
-        self.flow("The general course considers causes and development as well as the seizures. The separate KCNT1 section includes epilepsy presentations outside DEE. Current syndrome classifications and older study names are preserved side by side.")
+        self.flow("The clinical review considers causes and development as well as the seizures. The separate KCNT1 section includes epilepsy presentations outside DEE. Current syndrome classifications and older study names are preserved side by side.")
         self.cite("ilae types infant child gene")
         self.mark("From a report to a claim")
         self.flow("Each observation belongs to a defined group, unit, time window and method. Read a table by asking who entered, who contributed and what was counted. Several reports can concern the same people. A missing observation remains unknown.")
         self.flow("Peer-reviewed reports, open abstracts, guidelines, variant records, meeting abstracts and sponsor statements serve different purposes. This guide uses reported estimates and simple arithmetic. It does not reconstruct participant histories or estimate unreported uncertainty.")
         self.panel("Emergency resources", "For immediate danger, contact local emergency services. The US CDC provides first-aid guidance. UK NICE guidance calls for specialist advice and urgent referral within 24 hours for suspected infantile spasms in children under two.", True)
         self.cite("cdc niceUrgent")
-        self.mark("How to use each section")
-        self.flow("Read the question before the answer. A bracketed number opens the matching bibliography entry. Select a source title there to visit its public record. Links to external websites require an internet connection. Registry status and labeling can change.")
-        self.next_link("Begin with the meaning of DEE", "G01")
+        self.flow("Registry status and labeling can change.")
+        self.next_link("Definition of DEE", "G01")
 
     def lessons(self):
+        names = {l["id"]: l["title"] for l in self.data["lessons"]}
         for l in self.data["lessons"]:
             key = l["id"]
-            self.page(key, ("General DEE" if key[0] == "G" else "KCNT1") + "  /  "+key, l["title"], key in ("G01","K01"))
-            self.flow(l["lead"], 15, SERIF, TEAL, 15)
+            self.page(key, "Clinical features" if key[0] == "G" else "KCNT1", l["title"], key in ("G01","K01"))
+            self.flow(l["lead"], 16, SERIF, TEAL, 22)
             self.mark(l["head"])
-            self.flow(l["body"], 11.3, gap=8)
-            self.cite(l["refs"])
-            self.panel(l["example"], l["interpretation"])
-            self.cite(l["exampleRefs"])
-            self.mark("Check your understanding", AMBER)
-            for i, q in enumerate([v for v in self.data["questions"] if v["lesson"] == key], 1):
-                self.flow(f"{i}. {q['question']}", 11, BOLD, INK, 3)
-                self.flow(f"A. {q['a']}     B. {q['b']}", 10.5, SANS, MUTED, 4, 10)
-                self.flow(f"Answer {q['answer']}. {q['why']}", 10.5, SANS, TEAL, 13, 10)
-            self.next_link("Related lesson   /   "+l["next"], l["next"])
+            self.flow(l["body"], 13, gap=12)
+            self.cite(l["refs"], 15)
+            self.panel(l["example"], l["interpretation"], size=12.5)
+            self.cite(l["exampleRefs"], 15)
+            if key == "K01":
+                values = {item["id"]: item["value"] for item in self.data["facts"]}
+                self.mark("Study populations")
+                for label, case, population in [
+                        ("KCNT1 among all EIMFS cases", "ek", "eim"),
+                        ("KCNT1 among genetically explained EIMFS", "ek", "solved"),
+                        ("EIMFS among KCNT1-related disorders", "ke", "kAll")]:
+                    n, total = values[case], values[population]
+                    self.put(label, X, self.y, 11)
+                    self.put(f"{n}/{total}    {100*n/total:.1f}%", X+WIDTH-112, self.y, 11, BOLD, TEAL)
+                    self.y += 21
+                self.next_link("Full results and calculations", "X08")
+            self.mark("Related evidence", AMBER)
+            self.next_link(names[l["next"]], l["next"])
+            for case in self.data["cases"]:
+                if case["chapter"] == key:
+                    self.next_link(case["title"], "case-"+case["id"])
 
     def patterns(self):
         for i, row in enumerate(self.data["patterns"]):
@@ -238,10 +249,10 @@ class Book:
                                  ("Context", "caution")):
                 self.flow(label+". "+row[field], 11, gap=4)
             self.cite(row["refs"])
-            self.next_link("See lesson "+row["lesson"], row["lesson"])
+            self.next_link("Related topic   /   "+row["lesson"], row["lesson"])
             self.y += 21
 
-        self.page("events", "EEG concepts", "What changed within one seizure?", True)
+        self.page("events", "EEG concepts", "Migration within a seizure", True)
         self.flow("Compare the event boundary with the spatial pattern. These relationships describe concepts, without reconstructing an EEG or assigning times to a patient.", 12)
         for i, t in enumerate(self.data["events"], 1):
             self.y += 12
@@ -324,12 +335,12 @@ class Book:
             self.page("study-"+row["id"], f"Evidence   /   S{i:02}   /   {row['group']}", row["title"])
             self.mark(row["design"], AMBER)
             self.flow(row["code"]+"   /   "+row["date"], 12, BOLD, TEAL, 22)
-            for key, label in [("population", "Study population"), ("endpoint", "Question and window")]:
+            for key, label in [("population", "Study population"), ("endpoint", "Endpoint and time window")]:
                 self.flow(label, 18, SERIF, INK)
                 self.flow(row[key], 12, gap=18)
             self.panel("Findings", row["result"], size=11.5)
             self.panel("Safety", row["safety"], True, size=11.5)
-            self.mark("What limits the interpretation?")
+            self.mark("Limitations")
             self.flow(row["caution"], 11.5)
             self.cite(row["refs"])
             self.next_link("Back to the study index", "studies")
@@ -342,13 +353,12 @@ class Book:
             for s in self.data["steps"]:
                 if s["caseId"] != case["id"]:
                     continue
-                self.flow(str(s["step"])+".  "+s["context"], 11.3, gap=6)
-                self.flow(s["question"], 11, BOLD, INK, 4)
-                self.flow("A. "+s["a"]+"     B. "+s["b"], 10.5, SANS, MUTED, 4)
-                self.flow("Answer "+s["answer"]+". "+s["why"], 10.5, SANS, TEAL, 5)
+                self.flow(s["heading"], 13, BOLD, INK, 4)
+                self.flow(s["context"], 12, gap=6)
+                self.flow(s["interpretation"], 11.5, SANS, TEAL, 5)
                 self.cite(s["refs"], 14)
             self.next_link("Related chapter   /   "+case["chapter"], case["chapter"])
-            self.next_link("Practice lab   /   "+case["lab"], case["lab"])
+            self.next_link("Calculation   /   "+case["lab"], case["lab"])
 
     def labs(self):
         by_id = {f["id"]: f["value"] for f in self.data["facts"]}
@@ -367,8 +377,8 @@ class Book:
                     display = f"{value:.1f} {unit}"
                 self.flow(f"{formula(m['op'], keys)}   =   {display}", 12, BOLD, TEAL, 3, 12)
                 self.flow(m["explanation"], 10.6, SANS, BODY, 12, 12)
-            self.panel("What this calculation can tell us", row["caution"], size=10.8)
-            self.next_link("Return to lesson "+row["lesson"], row["lesson"])
+            self.panel("Interpretation", row["caution"], size=10.8)
+            self.next_link("Related topic   /   "+row["lesson"], row["lesson"])
 
     def glossary(self):
         self.page("glossary", "Reader reference", "Glossary", True)
@@ -382,7 +392,7 @@ class Book:
 
     def references(self):
         self.page("sources", "Public records", "References", True)
-        self.flow("Select a title to open the public record. Numbers match the interactive atlas. Article years follow the indexed citation. Site and registry dates are recorded at review.", 11, gap=15)
+        self.flow("Article years follow the indexed citation. Site and registry dates are recorded at review.", 11, gap=15)
         for i, r in enumerate(self.data["sources"], 1):
             title = lines(r["title"], BOLD, 10.7, WIDTH-36)
             info = f"{r['author']} ({r['year']}). {r['venue']}. {r['locator']}."

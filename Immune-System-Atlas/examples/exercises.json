@@ -3,66 +3,66 @@
     "id": 1,
     "lab": 11,
     "input": "counts.csv",
-    "title": "Same count, different percentage",
-    "question": "If the B cell percentage halves, must the B cell count fall?",
+    "title": "B-cell percentages and counts",
     "method": "Multiply blood lymphocytes per microliter by the B cell percentage of those lymphocytes, divided by 100. Use the same specimen for both values.",
-    "answer": "20% of 1,200 and 10% of 2,400 both give 240 B cells per microliter. The third sample has 20% of 1,600, or 320 per microliter.",
     "limit": "A fraction can change when other cell counts change. Each sample is fictional.",
-    "origin": "simulated"
+    "origin": "simulated",
+    "description": "A change in the total number of cells can alter the B-cell percentage even when the B-cell count stays constant.",
+    "result": "20% of 1,200 and 10% of 2,400 both give 240 B cells per microliter. The third sample has 20% of 1,600, or 320 per microliter."
   },
   {
     "id": 2,
     "lab": 10,
     "input": "tissue.csv",
-    "title": "A typical cell or a typical donor?",
-    "question": "Which donor has more influence when you pool cells?",
+    "title": "Pooled cells and donor averages",
     "method": "Keep measured samples. Within each tissue, add counts for each donor first. Compare the pooled fraction with the mean of the individual donor fractions.",
-    "answer": "For blood B cells, A contributes 90 of 100 and B contributes 1 of 10. Pooling gives 91/110, or 82.73%. Giving each donor equal weight gives (90% + 10%)/2, or 50%.",
     "limit": "A measured zero contributes. An excluded sample or an unsampled site supplies no fraction. Neither estimate gives the prevalence in intact tissue.",
-    "origin": "simulated"
+    "origin": "simulated",
+    "description": "Pooling weights donors by the number of recovered cells. Averaging donor proportions gives each donor equal weight.",
+    "result": "For blood B cells, A contributes 90 of 100 and B contributes 1 of 10. Pooling gives 91/110, or 82.73%. Giving each donor equal weight gives (90% + 10%)/2, or 50%."
   },
   {
     "id": 3,
     "lab": 11,
     "input": "age.csv",
-    "title": "Who contributed to each assay?",
-    "question": "Can two age groups have the same B cell fraction and different blood counts?",
+    "title": "Age groups and assay coverage",
     "method": "First compare people measured with people eligible. Then divide B cells by recovered peripheral blood mononuclear cells (PBMCs) for RNA profiles. Read the separate whole-blood mean in cells per microliter.",
-    "answer": "Children and younger adults each show 10% B cells among recovered PBMCs. Their separate blood counts average 380 and 180 B cells per microliter. Neither of two eligible older adults has a usable whole-blood count.",
     "limit": "Different people can contribute to each assay. These fictional groups show a cross-sectional comparison. No person was followed through aging.",
-    "origin": "simulated"
+    "origin": "simulated",
+    "description": "Blood counts and fractions of recovered cells need separate sample definitions.",
+    "result": "Children and younger adults each show 10% B cells among recovered PBMCs. Their separate blood counts average 380 and 180 B cells per microliter. Neither of two eligible older adults has a usable whole-blood count."
   },
   {
     "id": 4,
     "lab": 12,
     "input": "vaccine.csv",
-    "title": "Which visits can you pair?",
-    "question": "Who has a measured antibody change and who also has an early RNA result?",
+    "title": "Paired visits and missing measurements",
     "method": "Subtract baseline serum binding antibody from day 28 for each person with both measurements. Count how many of these pairs also have a day 1 blood RNA change relative to day 0.",
-    "answer": "A, B, C and F change by +30, +20, +15 and −10 arbitrary units. Their mean change is +13.75. Only A, B and F also have RNA results. B’s measured log₂ change of zero means no change.",
     "limit": "Missing visits can select who enters the analysis. The fictional study measures immune responses. It contains no infection outcomes.",
-    "origin": "simulated"
+    "origin": "simulated",
+    "description": "Adding an early RNA result to the comparison narrows the group with usable paired measurements.",
+    "result": "A, B, C and F change by +30, +20, +15 and −10 arbitrary units. Their mean change is +13.75. Only A, B and F also have RNA results. B’s measured log₂ change of zero means no change."
   },
   {
     "id": 5,
     "lab": 2,
     "input": "decay.csv",
-    "title": "What remains before recall?",
-    "question": "Which part of the antibody signal came from the initial amount?",
+    "title": "Original and newly produced antibody",
     "method": "Halve the initial 80 arbitrary units every 20 days. Add a separate 60-unit recall contribution on day 40 and halve that contribution every 20 days from then on.",
-    "answer": "On day 40, 20 original units remain. The new contribution raises the signal to 80. On day 60, 10 original and 30 new units give 40 in total.",
     "limit": "An instantaneous addition and the shared half-life are invented. This model cannot infer memory cell numbers, a protection threshold or when a real person needs a booster.",
-    "origin": "simulated"
+    "origin": "simulated",
+    "description": "The simulated antibody signal combines a declining starting amount and a new contribution.",
+    "result": "On day 40, 20 original units remain. The new contribution raises the signal to 80. On day 60, 10 original and 30 new units give 40 in total."
   },
   {
     "id": 6,
     "lab": 12,
     "input": "risk.csv",
-    "title": "Two ways to describe a risk difference",
-    "question": "How can a 75% relative reduction also be a three-point absolute reduction?",
+    "title": "Absolute and relative risk reduction",
     "method": "For each arm of a separate fictional trial, count people with at least one symptomatic infection over six months. Divide by everyone followed in that arm. Subtract vaccine risk from control risk, then divide the difference by control risk.",
-    "answer": "Control risk is 40/1,000, or 4%. Vaccine risk is 10/1,000, or 1%. The absolute reduction is 3 percentage points and the relative reduction is 3/4, or 75%.",
-    "limit": "Everyone completes follow-up in this example. These figures describe a fictional clinical endpoint. They have no link to the antibody measurements in exercise 4.",
-    "origin": "simulated"
+    "limit": "Everyone completes follow-up in this example. These figures describe a fictional clinical endpoint. They have no link to the antibody measurements in “Paired visits and missing measurements.”",
+    "origin": "simulated",
+    "description": "The same risk difference can be expressed in percentage points or relative to the control risk.",
+    "result": "Control risk is 40/1,000, or 4%. Vaccine risk is 10/1,000, or 1%. The absolute reduction is 3 percentage points and the relative reduction is 3/4, or 75%."
   }
 ]

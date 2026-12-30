@@ -15,7 +15,7 @@ const items = [
   ['cohorts','Tumors and people','Explore two Memorial Sloan Kettering (MSK) cohorts in cBioPortal. Compare gene findings by tumor specimen and by person. Some tissue records appear in both studies, so keep the groups separate.'],
   ['risk','Risk after surgery','Compare six fictional resections. Follow the same size and mitotic count across different sites, then read the operative note.'],
   ['evolution','One tumor, several branches','Follow two lesions over time in a fictional case. Compare what individual biopsies and a blood draw can reveal about KIT.'],
-  ['imaging','Reading a CT scan','Try six fictional examples. Compare the change in diameter with the change in attenuation at the first follow-up.'],
+  ['imaging','Reading a CT scan','Six fictional examples compare the change in diameter with the change in attenuation at the first follow-up.'],
   ['plasma','A plasma result in context','Reconstruct the INTRIGUE biomarker population and see how the same 213 participants yield three different percentages.'],
   ['exercises','Compare code and results','Use the offline scripts to reproduce counts, resolve duplicate events and check a published denominator.']
 ].map(([id,name,summary])=>({id,name,summary,refs:[...new Set(records[id].flatMap(r=>r.refs))]}));
@@ -58,7 +58,7 @@ function risk(host,api){
       ${panel('Modified NIH',esc(r.modifiedNih),'<p>Size, mitotic count, site and tumor rupture inform this risk category.</p>')}
       ${panel('Genomic research model',esc(r.genomic),`<p>${esc(r.marker)}</p>`)}
       </div>
-      <div class="lab-answer"><h3>What changes the reading?</h3><p>${esc(r.explanation)} ${cite(r.refs)}</p></div>
+      <div class="lab-answer"><h3>Basis for each risk estimate</h3><p>${esc(r.explanation)} ${cite(r.refs)}</p></div>
       ${note('Limits of comparison','AFIP refers to the Armed Forces Institute of Pathology, and NIH to the National Institutes of Health. The genomic study developed separate models for localized gastric and small bowel disease. Its tiers require further validation. These examples cannot provide personal recurrence probabilities.')}
       ${nav('cases/e-operative','Read the operative case')}`;
   });
@@ -115,7 +115,7 @@ function cohorts(host,{cite,esc,replace}){
         <p><strong>Selected subset</strong> · ${group.tumors} tumors from ${group.people} people. The gene must be on the specimen’s panel. A person can contribute several specimens.</p>
         <p class="lab-fine">Panel versions · ${co.panels.map(esc).join(', ')}. Source import ${co.imported}. ${cite(co.refs)}</p>
       </section></div>
-      <div class="lab-answer"><h3>What does a copy call add?</h3>
+      <div class="lab-answer"><h3>Sequence and copy-number findings</h3>
         <p>${r.pairedDetected} of ${r.paired} paired tumors had a qualifying sequence call and ${r.deepLoss+r.amplification} had an exact source code of −2 or +2. With ${r.overlap} in both groups, ${called} had either event in ${r.gene}.</p>
         <p>The source matrix contains ${r.fractional} values of −1.5 here. The portal includes these with −2, a putative deep loss. The strict calculation above keeps them separate. A +2 code denotes putative high-level amplification.</p>
       </div>`;
@@ -129,13 +129,13 @@ function cohorts(host,{cite,esc,replace}){
       </section>
       <div>
         <section class="lab-panel"><span class="smallcap">Two genes · all eligible tumors</span>
-          <h2>How many have either call?</h2>
+          <h2>Specimens with a call in either gene</h2>
           <p>Both genes were on panel for ${group.jointlyTested} specimens in this subset.</p>
           <div class="lab-partition">${[[group.kitOnly,'KIT only'],[group.pdgfraOnly,'PDGFRA only'],[group.both,'Both'],[group.neither,'Neither']].map(([n,k])=>`<div><b>${n}</b>${k}</div>`).join('')}</div>
           <p><b>${joint} of ${group.jointlyTested}</b> have at least one qualifying KIT or PDGFRA sequence call. A finding in both genes leaves their functional roles open. Other mechanisms remain possible in the group with neither call.</p>
         </section>
         ${note('Overlapping collections',`There are ${overlap.specimenKeys} shared tissue specimen keys and ${overlap.patientKeys} shared patient keys between the two tissue collections. Keep their totals separate. ${cite(overlap.refs)}`)}
-        <details><summary>Which records count?</summary><p>Each gene counts once per eligible specimen. Include missense, nonsense, nonstop, splice-site, frameshift, in-frame and translation start site calls. Exclude records marked germline. Unspecified origin remains unresolved. An alteration may be a passenger.</p>
+        <details><summary>Eligibility and counting rules</summary><p>Each gene counts once per eligible specimen. Include missense, nonsense, nonstop, splice-site, frameshift, in-frame and translation start site calls. Exclude records marked germline. Unspecified origin remains unresolved. An alteration may be a passenger.</p>
         <p>Copy measures require both sequencing panel membership and a copy result. These selected studies have different sampling frames, and their percentages need not represent all people with GIST.</p></details>
         ${nav('labs/exercises','Reproduce the summaries')}
       </div></div>`;
@@ -168,11 +168,11 @@ function evolution(host,api){
       </svg><figcaption>Illustrative lineage. Filled green and blue circles mark additional findings. Open circles and dashed lines show unresolved branches. Branch length has no time scale.</figcaption></figure>`;
     out.innerHTML=`<div class="lab-columns">
       <section class="lab-panel"><span class="smallcap">Fictional case · ${esc(r.time)}</span><h2>${esc(r.name)}</h2><p>${esc(r.context)}</p>${plate}</section>
-      <section class="lab-panel"><span class="smallcap">Samples at this time</span><h2>What was observed?</h2>
+      <section class="lab-panel"><span class="smallcap">Samples at this time</span><h2>Findings by sample</h2>
       <dl class="lab-results">${[['Liver tissue',r.liver],['Peritoneal tissue',r.peritoneum],['Plasma',r.plasma]].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
       <p>V654A is a change in the KIT ATP-binding pocket. N822K lies in the activation loop. The order of detection in this case is illustrative.</p></section></div>
-      <div class="lab-answer"><h3>Read the evidence</h3><p>${esc(r.explanation)} ${cite(r.refs)}</p></div>
-      ${nav('labs/plasma','Who had an analyzed plasma sample?')}`;
+      <div class="lab-answer"><p>${esc(r.explanation)} ${cite(r.refs)}</p></div>
+      ${nav('labs/plasma','Participants with plasma results')}`;
   });
 }
 
@@ -208,7 +208,7 @@ function imaging(host,api){
         <p class="lab-fine">${r.newLesion?'A separate new metastasis is present.':r.nodule?'There is a new enhancing nodule inside the target.':'No new lesions or nodules in this example.'}</p>
       </section></div>
       <div class="lab-answer"><h3>Why the readings differ or agree</h3><p>${esc(r.explanation)} ${cite(r.refs)}</p></div>
-      <details><summary>What assumptions were used?</summary>
+      <details><summary>Imaging assumptions</summary>
         <p>This first follow-up has one measurable non-nodal target and no other non-target progression. Baseline is also the smallest prior sum. Changes use 100 × (follow-up − baseline) / baseline.</p>
         <p>RECIST 1.1 uses a 30% decrease in the sum of target diameters for partial response. Target progression needs at least 20% growth from the smallest sum and an absolute increase of at least 5 mm. A new, unequivocal metastasis indicates progression.</p>
         <p>The Choi criteria in Table 1 of the European Society of Radiology recommendations use at least a 10% drop in size or a 15% drop in attenuation with no progression feature for partial response. At least 10% growth without a density response, new lesions and new or enlarging internal nodules are progression features. Each trial defines its own endpoint.</p>
@@ -264,7 +264,7 @@ function exercises(host,api){
     out.innerHTML=`<div class="lab-columns">
       <section class="lab-panel"><span class="smallcap">Reproduce a result</span><h2>${esc(r.question)}</h2>
         <p>${esc(r.method)}</p><p class="lab-fine">Find the output rows for <b>${esc(row)}</b>. ${cite(r.refs)}</p>
-        <details><summary>Check your interpretation</summary><h3>${esc(result)}</h3><p>${esc(r.interpretation)}</p></details>
+        <h3>${esc(result)}</h3><p>${esc(r.interpretation)}</p>
       </section>
       <section class="lab-panel"><span class="smallcap">Offline · four ways to run</span><h2>Explore the code</h2>
       <p>Extract the full archive. Run the reference scripts below or choose Rust or Python + Rust for the selected exercise.</p>
@@ -420,7 +420,7 @@ function structures(host,{cite,esc,replace}){
     </div>
     <div class="lab-answer" id="lab-measurements"></div>
     ${note('Reading the model','These are selected chain A coordinates. The trace omits tags and artificial linkers. Selected heavy atoms are drawn in front of the backbone for visibility. The colors identify the modeled regions schematically. White rings mark the nearest modeled atom pair in the site and inhibitor. The inhibitor has a gold framework and the selected residue an orange one. A distance describes this structure and cannot predict sensitivity.')}
-    ${nav('chapter/9','Return to the structure lesson')}`;
+    ${nav('chapter/9','Protein structures')}`;
   const $=s=>host.querySelector(s);
   const id=$('#lab-pdb'),site=$('#lab-site'),canvas=$('#lab-3d'),zoom=$('#lab-zoom'),focus=$('#lab-focus');
   let state,record,model,reading;

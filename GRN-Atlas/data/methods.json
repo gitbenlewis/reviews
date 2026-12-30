@@ -25,7 +25,7 @@
     "choices": "Declare the prior, neighborhood, regularization, link filter, propagation length and reference ordering. Fit separately within groups.",
     "output": "Links lists source, target and signed coefficient. The second fit yields expression changes, projected vectors and alignment with pseudotime.",
     "risk": "The prior can exclude a real regulator. Smoothing and the existing manifold can make an unsupported fate look plausible.",
-    "example": "Compare Gata1 in erythroid and progenitor neighborhoods. Contrast the shift with a randomized control.",
+    "example": "In mouse marrow, the projected effect of a Gata1 change can be compared across erythroid and progenitor neighborhoods and against the randomized control.",
     "license": "Morris lab terms for noncommercial academic use. Other uses require contacting the lab.",
     "status": "0.20.0 · independent Python fit and projection",
     "url": "https://morris-lab.github.io/CellOracle.documentation/notebooks/04_Network_analysis/Network_analysis_with_Paul_etal_2015_data.html"
@@ -52,7 +52,7 @@
     "choices": "Check sample outliers and variance. Choose a signed or unsigned adjacency and power. Review overlap, module boundaries and preservation. Dense gene pairs may require blocks.",
     "output": "Module label, eigengene, gene membership and intramodular connectivity.",
     "risk": "A hub can reflect cell composition. Relabel modules by overlap and orient eigengenes before comparing cohorts.",
-    "example": "Compare the leading connected gene with the candidate TF list in GEUVADIS. The atlas uses a small fixed cut.",
+    "example": "In the GEUVADIS example, a small fixed cut defines modules. The most connected gene can fall outside the candidate transcription factor list.",
     "license": "GPL 2 or later.",
     "status": "Package not run. Adjacency and overlap calculated independently.",
     "url": "https://cran.r-project.org/package=WGCNA"
@@ -79,7 +79,7 @@
     "choices": "Match preprocessing, correlation, network type, power and gene universe before inspecting overlap. Dense matrices can dominate memory.",
     "output": "Module assignments, eigengenes and module–trait associations.",
     "risk": "Color names do not establish matching modules. A shared method family does not ensure identical assignments.",
-    "example": "Compare the genes that stay together across bootstrap resamples of the panel.",
+    "example": "Bootstrap resamples of the expression panel show how often the same genes remain together in a module.",
     "license": "MIT.",
     "status": "Not run here",
     "url": "https://github.com/mortazavilab/PyWGCNA"
@@ -106,7 +106,7 @@
     "choices": "Set the tree method, number of trees, candidate subset, seed and threads. Separate evaluation samples before selecting features.",
     "output": "A regulator-by-target weight matrix and a ranked regulator, target, weight table.",
     "risk": "Importance lacks a biochemical sign. Related predictors can substitute for each other.",
-    "example": "Transpose the GEUVADIS matrix and check that ISG15 still refers to the same vector. Compare the separate Extra Trees illustration.",
+    "example": "Transposing the GEUVADIS matrix changes the orientation of the ISG15 vector. Its measurements are unchanged. The Extra Trees illustration uses a separate model.",
     "license": "GPL 2 or later.",
     "status": "Not run here",
     "url": "https://bioconductor.org/packages/release/bioc/html/GENIE3.html"
@@ -135,7 +135,7 @@
     "choices": "The illustrated fits use 256 trees, square-root candidate sampling, minimum leaf size 3, seed 91 and one worker.",
     "output": "One nonnegative feature importance per eligible predictor. Contributions are normalized for each response.",
     "risk": "An in-sample ranking measures the fitted model. Evaluation on unseen donors is a separate task.",
-    "example": "Inspect the first-ranked TF for ISG15, then compare it with the network hub.",
+    "example": "The leading predictor of ISG15 and the gene with the highest connectivity summarize different relationships within the panel.",
     "license": "BSD 3-Clause.",
     "status": "scikit-learn 1.7.2 · fitted on the GD462 panel",
     "url": "https://github.com/scikit-learn/scikit-learn"
@@ -163,7 +163,7 @@
     "choices": "Align identifiers, bound worker memory and record seeds. Check rank stability across donor subsets.",
     "output": "A table of TF, target and importance. Motif pruning is a separate operation.",
     "risk": "Sparse counts, depth and repeated cells from the same person can dominate importance.",
-    "example": "Fix a regulator universe before comparing an Arboreto ranking with GENIE3.",
+    "example": "A fixed set of candidate regulators makes the Arboreto and GENIE3 rankings more directly comparable.",
     "license": "Arboreto uses BSD 3-Clause.",
     "status": "Not run here",
     "url": "https://github.com/aertslab/arboreto"
@@ -189,7 +189,7 @@
     "choices": "Use the same preprocessing for threshold estimation and bootstrap networks. Review assumptions behind data processing inequality pruning.",
     "output": "TF, target, mutual information and evidence from network consolidation.",
     "risk": "Dependence does not identify a causal direction. Latent common causes and feed-forward paths can defeat pruning.",
-    "example": "Ask whether an interferon-associated TF and gene depend on the same unobserved state.",
+    "example": "An unobserved interferon response state could account for dependence between a transcription factor and a gene.",
     "license": "Columbia evaluation terms restrict use. Check LICENSE.md before use.",
     "status": "Not run here",
     "url": "https://github.com/califano-lab/ARACNe-AP"
@@ -217,7 +217,7 @@
     "choices": "Choose the regression and activity strategy. Separate gold-standard edges from priors and keep related cell states together.",
     "output": "Ranked network with regulator, target, confidence and coefficient information that depends on the workflow.",
     "risk": "A test set overlapping the prior creates circular evaluation. Signed coefficients are conditional on the model.",
-    "example": "Remove a set of prior edges before evaluating recovery and compare to a data-only baseline.",
+    "example": "Withholding prior edges from fitting allows their recovery to be compared with a baseline that uses expression data alone.",
     "license": "BSD 2-Clause.",
     "status": "Not run here",
     "url": "https://github.com/flatironinstitute/inferelator"
@@ -243,7 +243,7 @@
     "choices": "Reconcile feature sets and scaling. Compare the integrated network to its input prior. Account for dense matrices.",
     "output": "A TF-by-gene network of integrated edge scores.",
     "risk": "A large score reflects agreement between inputs. It does not establish activation, repression or binding in this sample.",
-    "example": "Ask whether evidence for an erythroid target was already present in the motif prior.",
+    "example": "Support for an erythroid target can partly reflect its presence in the original motif prior.",
     "license": "netZooPy uses GPL 3.",
     "status": "Not run here",
     "url": "https://github.com/netZoo/netZooPy"
@@ -272,7 +272,7 @@
     "choices": "Choose a scoring statistic and minimum coverage. Check the matrix layer, sign conventions, duplicate links and resource terms.",
     "output": "Regulator scores per observation. Statistics and significance outputs vary by method.",
     "risk": "A shift may reflect overlapping targets or another regulator. Coverage can vary sharply between panels.",
-    "example": "Compare STAT1 RNA with the target-set illustration, which uses a simple signed mean.",
+    "example": "STAT1 RNA and the simple signed mean of its target genes describe different aspects of the interferon response.",
     "license": "BSD 3-Clause. Resource licenses are separate.",
     "status": "Not run here",
     "url": "https://github.com/scverse/decoupler"
@@ -301,7 +301,7 @@
     "choices": "State the method and minimum overlap. Keep the feature universe and sign coding fixed between conditions.",
     "output": "Long-format regulator, condition and score columns with method-specific statistics.",
     "risk": "A score for a single contrast cannot be treated as a set of independent donor measurements.",
-    "example": "Inspect how losing target coverage on a small panel changes the information supporting STAT1.",
+    "example": "A small panel can omit STAT1 targets and leave less evidence behind a target-based estimate.",
     "license": "GPL 3 with a license file. Check each knowledge resource separately.",
     "status": "Not run here",
     "url": "https://bioconductor.org/packages/release/bioc/html/decoupleR.html"
@@ -329,7 +329,7 @@
     "choices": "Specify the background, overlap correction, target coverage and how signatures were made.",
     "output": "Enrichment-based activity for each regulator in each signature.",
     "risk": "Scores depend on prior quality and tissue relevance. They are indirect measures of protein function.",
-    "example": "Ask why TF abundance can be stable when its target-based estimate changes.",
+    "example": "A factor’s abundance can remain stable while its targets change, shifting the inferred activity.",
     "license": "Consult the Columbia VIPER license linked from Bioconductor.",
     "status": "Not run here",
     "url": "https://bioconductor.org/packages/release/bioc/html/viper.html"
@@ -356,7 +356,7 @@
     "choices": "Choose sum and name the count layer explicitly. Check missing groups, retained-cell totals and the output layer before normalization.",
     "output": "An aggregate matrix with group keys and a sum layer. Each row represents one observed combination.",
     "risk": "Normalized values, integrated features and a raw count matrix answer different questions. Empty groups are missing.",
-    "example": "Reconcile the paired donor totals for one cell type before interpreting the change.",
+    "example": "Paired donor totals within one cell type identify the samples contributing to the expression contrast.",
     "license": "BSD 3-Clause.",
     "status": "1.9.8 read the tutorial H5AD. The separate aggregate API was not run.",
     "url": "https://github.com/scverse/scanpy"
@@ -383,7 +383,7 @@
     "choices": "Specify grouping keys and the RNA assay. Check summed counts before using any normalized layer from a returned object.",
     "output": "A gene-by-group count matrix for each requested assay or an object with the aggregated assays.",
     "risk": "The number of pseudo-samples may exceed the number of independent donors. Retain the pairing.",
-    "example": "Compare summed ISG15 counts with the totals from the independently calculated Kang example.",
+    "example": "The independent Kang calculation supplies a reference for summed ISG15 counts within each group.",
     "license": "MIT.",
     "status": "Not run here",
     "url": "https://github.com/satijalab/seurat"
@@ -410,7 +410,7 @@
     "choices": "For a paired design, check the rank of the donor plus condition design and choose the reference level explicitly. Inspect size factors and dispersion.",
     "output": "Log₂ fold change, standard error and adjusted significance by gene.",
     "risk": "A gene-level difference cannot establish a change in a regulatory edge. A donor block cannot separate condition from a perfectly confounded batch.",
-    "example": "Contrast control with stimulation within one annotated population after summing counts.",
+    "example": "Summed counts for one population retain the donor pairing in a comparison between control and stimulation.",
     "license": "LGPL 3 or later.",
     "status": "Not run here",
     "url": "https://bioconductor.org/packages/release/bioc/html/DESeq2.html"
@@ -436,7 +436,7 @@
     "choices": "Build metacells within sample and population. Document overlap, network power and which profiles enter scoring.",
     "output": "Modules, eigengenes, membership and hub rankings.",
     "risk": "Overlapping metacells share observations. Confirm biological comparisons using independent donors.",
-    "example": "Compare network stability within one cell type to a network learned from the pooled mixture.",
+    "example": "Resampling can reveal whether a network within one cell type is as stable as a network fitted to the pooled mixture.",
     "license": "GPL 3. Review the repository license files.",
     "status": "Not run here",
     "url": "https://github.com/smorabit/hdWGCNA"
@@ -461,7 +461,7 @@
     "choices": "Separate candidate construction, pruning and AUCell scoring. Match ID space, genome build, database release and cell quality.",
     "output": "Candidate weights, retained target sets and a regulon-by-cell enrichment matrix.",
     "risk": "Motif similarity blurs TF identity. Enrichment alone cannot identify direct targets or the sign of an edge.",
-    "example": "Inspect the published mouse-brain denominator. Keep the melanoma results separate.",
+    "example": "The published mouse-brain analysis provides the denominator for regulon retention. The melanoma study concerns a separate population.",
     "license": "GPL 3. Check database terms separately.",
     "status": "Published figures interpreted. Package not run.",
     "url": "https://github.com/aertslab/SCENIC"
@@ -487,7 +487,7 @@
     "choices": "Record versions and database checksums for grn, ctx and aucell. Plan disk and worker memory around the rankings.",
     "output": "Candidate adjacency table, motif-supported regulons and cell-by-regulon activity scores.",
     "risk": "Integrated coordinates are unsuitable as gene features. A low score can result from shallow capture.",
-    "example": "Freeze target sets before scoring cells from new donors and compare coverage across groups.",
+    "example": "With target sets fixed before scoring new donors, differences in target coverage between groups become visible.",
     "license": "GPL 3. Database terms vary.",
     "status": "Not run here",
     "url": "https://github.com/aertslab/pySCENIC"
@@ -513,7 +513,7 @@
     "choices": "Match the genome assembly. Control GC content and mean accessibility with background regions.",
     "output": "Motif deviations and standardized deviations for each observation.",
     "risk": "Related TFs can recognize similar motifs. Accessibility is one piece of evidence for occupancy.",
-    "example": "Inspect the GATA motif family before naming a specific bound TF.",
+    "example": "Members of the GATA family share motif preferences. A motif-level deviation leaves the identity of the bound factor unresolved.",
     "license": "MIT with a license file. Verify genome and motif resource terms.",
     "status": "Not run here",
     "url": "https://bioconductor.org/packages/release/bioc/html/chromVAR.html"
@@ -539,7 +539,7 @@
     "choices": "Specify alignment, search space and motif enrichment. Track each TF–region and region–gene score separately. Budget memory and storage for ranking resources.",
     "output": "Enhancer regulons with TF, region, gene, association and importance fields.",
     "risk": "Assignment of a region to multiple genes remains possible. Reusing motif information to validate a triplet inflates confidence.",
-    "example": "Inspect the HepG2 SPP1 example, then remove each evidence layer.",
+    "example": "In the HepG2 example, support for SPP1 regulation depends on evidence linking the factor to a region and that region to SPP1.",
     "license": "VIB academic noncommercial terms. Consult the agreement before use.",
     "status": "Published example and archived predictions interpreted. Package not run.",
     "url": "https://github.com/aertslab/scenicplus"
@@ -564,7 +564,7 @@
     "choices": "Define candidate regions, peak-to-gene scope, feature aggregation and regression model. Track regularization and covariates.",
     "output": "Candidate TF–region–gene links and model-specific coefficients.",
     "risk": "A conditional coefficient can change sign with a correlated predictor. A motif does not assign a unique TF.",
-    "example": "Check which term disappears if the predicted region loses motif support.",
+    "example": "Loss of motif support removes the proposed factor–region term from the candidate model.",
     "license": "MIT.",
     "status": "Not run here",
     "url": "https://github.com/quadbio/Pando"
@@ -589,7 +589,7 @@
     "choices": "Check sample overlap, motif annotations, distance windows and correlation background. Use an independent evaluation resource.",
     "output": "TF–enhancer and enhancer–gene associations, with statistics for each layer.",
     "risk": "Matched sample correlation can reflect composition. The nearest promoter need not be the regulated gene.",
-    "example": "Contrast a putative region assignment with orthogonal evidence in the same cell type.",
+    "example": "An independent measurement in the same cell type can support or challenge the proposed region assignment.",
     "license": "Artistic 2.0.",
     "status": "Not run here",
     "url": "https://bioconductor.org/packages/release/bioc/html/GRaNIE.html"
@@ -615,7 +615,7 @@
     "choices": "Keep replicate series separate. Specify degradation assumptions and how rates of change are approximated. Compare sensitivity to irregular sampling.",
     "output": "Directed predictive weights for candidate TF–gene relationships across a time series.",
     "risk": "A sparse set of snapshots can miss pulses. Pseudotime cannot supply physical time intervals.",
-    "example": "Use measured hours in the p53 example and ask which protein measurements remain missing.",
+    "example": "The p53 profiles share a measured time axis. Missing protein measurements limit interpretation of the feedback response.",
     "license": "Check the selected implementation with the authors before reuse.",
     "status": "Not run here",
     "url": "https://github.com/vahuynh/dynGENIE3"

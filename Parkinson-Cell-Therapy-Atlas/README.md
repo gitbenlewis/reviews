@@ -2,25 +2,25 @@
 
 **[Open the interactive atlas](https://gitbenlewis.github.io/reviews/Parkinson-Cell-Therapy-Atlas/) · Educational review · 28 December 2026**
 
-Four people improved on a movement exam. Out of how many? The [American Parkinson Disease Association article](https://www.apdaparkinson.org/article/japan-approves-first-stem-cell-therapy-for-parkinsons-disease/) and the [Kyoto study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095070/) describe the same participants from different perspectives. [Try the two denominators](index.html#case/kyoto/group), [compare the exam with daily life](index.html#case/kyoto/measures) and then [read the Japanese decision](index.html#case/kyoto/decision).
+Seven people received grafts in Kyoto. Four of the six assessed for benefit improved on a movement exam in the OFF state. The [American Parkinson Disease Association article](https://www.apdaparkinson.org/article/japan-approves-first-stem-cell-therapy-for-parkinsons-disease/) and the [Kyoto study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095070/) describe the same participants from different perspectives. [Compare the two populations](index.html#case/kyoto/group), [compare the exam with daily life](index.html#case/kyoto/measures) and then [read the Japanese decision](index.html#case/kyoto/decision).
 
-Open [the offline atlas](index.html) directly in a modern browser with JavaScript enabled. The file contains the illustrations, public data, exercises and downloads. It needs no installation, server, account or internet connection. Opening an original source takes you online.
+Open [the offline atlas](index.html) directly in a modern browser with JavaScript enabled. The file contains the illustrations, public data, analyses and downloads.
 
-## Choose a question
+## Review topics
 
-1. **What might a graft change?** Follow [Everyday questions](index.html#lessons/family), explore the [dopamine pathway](index.html#lesson/P02) and prepare [questions for a study team](index.html#lesson/P25). Page 3 of the [reference guide](output/pdf/PD-cell-reference-guide.pdf) is a one-page handout.
-2. **Where do the cells come from?** [Compare programs](index.html#programs/aspen/kyoto). Select a study to check its design and assessment window. Each program has a separate profile and timeline. Explore [Aspen Neuroscience](index.html#program/aspen), [BlueRock Therapeutics](index.html#program/blue), [STEM-PD](index.html#program/stem) or [Kyoto University and Sumitomo Pharma](index.html#program/kyoto).
-3. **What changed at home?** Select a visit in the [exPDite diary](index.html#case/diary/hi). Switch cohorts to see why rounded visit means can give a different answer from the reported change. Follow the [study record](index.html#trials/expdite) to the [original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095069/) and compare the [two randomized designs](index.html#case/diary/design).
-4. **How can I check a result?** [Trace the evidence](index.html#lessons/research) opens the available observation tables within lessons. Try [the PET calculation](index.html#lab/E06) or another [exercise](index.html#labs). Use a numbered citation to check a source and its figure or section. Press Escape or select **Return to reading** to resume.
-5. **Where is a particular term or study?** Press `/` or use Search to find a product name, registry identifier, author or term. Explore the [glossary](index.html#glossary) or [filter the sources](index.html#sources). A link such as [source 2](index.html#source-2) also opens directly. Search text and quiz answers are temporary.
+1. **Daily life and study participation.** Read about [movement and symptoms](index.html#lessons/family), explore the [dopamine pathway](index.html#lesson/P02) and consider [participation and support](index.html#lesson/P25). Page 3 of the [reference guide](output/pdf/PD-cell-reference-guide.pdf) is a one-page handout.
+2. **Cell sources and studies.** [Compare programs](index.html#programs/aspen/kyoto). Select a study to check its design and assessment window. Each program has a separate profile and timeline. Explore [Aspen Neuroscience](index.html#program/aspen), [BlueRock Therapeutics](index.html#program/blue), [STEM-PD](index.html#program/stem) or [Kyoto University and Sumitomo Pharma](index.html#program/kyoto).
+3. **Daily function.** Select a visit in the [exPDite diary](index.html#case/diary/hi). Switch cohorts to see why rounded visit means can give a different answer from the reported change. Follow the [study record](index.html#trials/expdite) to the [original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095069/) and compare the [two randomized designs](index.html#case/diary/design).
+4. **Published data.** [Cell biology and clinical evidence](index.html#lessons/research) opens the available observation tables within the review. See [the PET calculation](index.html#lab/E06) or another [analysis](index.html#labs). Use a numbered citation to check a source and its figure or section. Press Escape or select **Return to reading** to resume.
+5. **Terms and studies.** Press `/` or use Search to find a product name, registry identifier, author or term. Explore the [glossary](index.html#glossary) or [filter the sources](index.html#sources). A link such as [source 2](index.html#source-2) also opens directly. Searches stay in the browser.
 
-## Files to take away
+## Downloads
 
 | File | Contents |
 | --- | --- |
-| [Reference guide](output/pdf/PD-cell-reference-guide.pdf) | Illustrated PDF with a visit handout, two cases, four profiles, 28 lessons, study records, observations, exercises, glossary and linked references. |
+| [Reference guide](output/pdf/PD-cell-reference-guide.pdf) | Illustrated PDF with a visit handout, two cases, four profiles, 28 topics, study records, observations, analyses, glossary and linked references. |
 | [Evidence archive](output/data/PD-cell-evidence.zip) | Nine UTF-8 CSV tables, [field definitions](data/dictionary.md) and a [numbered source register](REFERENCES.md). Match the source keys before using an observation. |
-| [Exercise archive](output/data/PD-cell-examples.zip) | Eight examples in Python, R, Rust and Python + Rust with public inputs, explanations and expected output. Extract the entire archive first. See [instructions](examples/README.md). |
+| [Example archive](output/data/PD-cell-examples.zip) | Eight examples in Python, R, Rust and Python + Rust with public inputs, explanations and expected output. Extract the entire archive first. See [instructions](examples/README.md). |
 | [Validation report](VALIDATION_REPORT.md) | Evidence selection, known gaps, checks and build environment for this edition. |
 
 ## Scope and limitations

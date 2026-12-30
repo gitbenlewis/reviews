@@ -2,67 +2,61 @@
   {
     "scope": "Fictional teaching exercise",
     "id": "1",
-    "title": "Count templates",
+    "title": "Independent template sampling",
     "function": "count_templates",
-    "question": "Can the sample contain no targets even when the target fraction is above zero?",
     "method": "Use a binomial model for N independent templates. Subtract the probabilities of zero and one target from one to obtain the probability of at least two.",
     "expected": "At 1,000 independent templates and a fictional fraction of 0.001, the chance of no targets is 36.77%. The chance of at least one is 63.23% and of at least two is 26.42%.",
     "limit": "This is ideal sampling alone. It cannot measure test sensitivity. With no templates, zero targets are certain and a specimen interpretation is unavailable.",
-    "try": "Set templates to 100. Compare the probability of zero with the 1,000-template result."
+    "try": "At 100 templates the probability of a miss rises to about 90.5%."
   },
   {
     "scope": "Fictional teaching exercise",
     "id": "2",
-    "title": "Repeat a read",
+    "title": "Repeated reads per template",
     "function": "repeated_reads",
-    "question": "What changes if the same molecules each contribute twenty reads?",
     "method": "Multiply templates by reads per template. Keep the number of independent trials fixed when calculating the absence probability.",
     "expected": "In the fictional model, 1,000, 5,000 and 20,000 reads from the same 1,000 templates each give a 36.77% chance of sampling no target.",
     "limit": "Measurement errors and recovery are outside this model. Repeated reads cannot add a new independent template.",
-    "try": "Compare 100 templates read twenty times with 2,000 templates read once. Both produce 2,000 reads."
+    "try": "A hundred templates read twenty times and 2,000 templates read once both give 2,000 reads."
   },
   {
     "scope": "Fictional teaching exercise",
     "id": "4",
-    "title": "Walk the timeline",
+    "title": "Detection and imaging timeline",
     "function": "first_signal",
-    "question": "Which dates set the observed lead time?",
     "method": "In the fictional P01 record, take the earliest evaluable detected result by actual day. Subtract that day from the first scan showing recurrence.",
     "expected": "The fictional P01 record has no day 90 collection. Detection on day 150 precedes imaging on day 210 by 60 days. Moving detection to day 90 increases the interval to 120 days.",
     "limit": "This interval measures the order of observations. It cannot date biological recurrence or prove a survival benefit.",
-    "try": "In a copy, replace P01’s day 90 missing visit with an evaluable detection. Leave all scan dates fixed."
+    "try": "Detection on day 90 would increase the observed interval to 120 days for P01."
   },
   {
     "scope": "Fictional teaching exercise",
     "id": "5",
-    "title": "Rebuild predictive values",
+    "title": "Predictive values at one year",
     "function": "predictive_table",
-    "question": "Why can the same conditional test properties give different predictive values?",
     "method": "Build one-year tables with 80% sensitivity and 95% specificity. Divide true positives by all positives and true negatives by all negatives. Vary unresolved negative outcomes over both extremes.",
     "expected": "The fictional positive predictive value is 64% at 10% recurrence and 13.91% at 1%. With 25 outcomes unknown among 875 negatives, negative predictive value lies between 94.86% and 97.71%.",
     "limit": "The bounds show uncertainty about missing outcomes. Sampling confidence intervals and personal risk estimates answer different questions.",
-    "try": "Set unresolved_negatives to zero. The lower and upper limits agree, and a point estimate becomes available."
+    "try": "With no unresolved outcomes the lower and upper bounds coincide."
   },
   {
     "scope": "Fictional teaching exercise",
     "id": "6",
-    "title": "Choose the landmark",
+    "title": "Landmark populations",
     "function": "landmark_counts",
-    "question": "Who is still observed, event-free and measured at the chosen day?",
     "method": "Start with people. Exclude recurrence or death by the landmark and loss of observation before it. Among those eligible, count interpretable draws at that scheduled visit available by that day.",
     "expected": "Among eight fictional people, day 30 has eight eligible and seven evaluable. At day 150 five are eligible and four are evaluable. Two and one, respectively, have detected signals.",
     "limit": "A missing result is distinct from an undetected one. A future result cannot classify someone at an earlier landmark.",
-    "try": "Change P04’s failed day 30 result to an evaluable undetected one. Only the number evaluable at day 30 should change."
+    "try": "Counting P04 as undetected on day 30 would raise only the evaluable count for that day."
   },
   {
     "scope": "Fictional teaching exercise",
     "id": "8",
-    "title": "Who was randomized?",
+    "title": "Enrollment and treatment assignment",
     "function": "participant_flow",
-    "question": "Does assignment precede testing or follow a detected result?",
     "method": "Add the randomized arms and compare that sum with the eligible pool. In separate fictional designs, the pool contains all entrants or only those with detected signals.",
     "expected": "Both fictional designs start with 100 people. The strategy assigns all 100. The selected design assigns 20 of 24 detected participants, leaving 80 of the original 100 outside randomization.",
     "limit": "Do not compare the nonrandomized group with randomized arms as if assigned. These numbers do not represent a published study.",
-    "try": "Increase selected_b to 14. All 24 with detected signals are now randomized. A value of 15 exceeds that pool."
+    "try": "Setting selected_b to 14 assigns all 24 with detected signals. A value of 15 exceeds that pool."
   }
 ]

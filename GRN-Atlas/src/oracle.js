@@ -20,8 +20,8 @@ function coMap(g){
    <div class="legend">${ui.metric==='lineage'?lineages.map(l=>dot(l[2],l[0])).join(''):'<span>Lower</span><span style="display:inline-block;width:145px;height:9px;border-radius:5px;background:linear-gradient(to right,hsl(171,35%,80%),hsl(86,55%,56%),hsl(10,79%,34%))"></span><span>Higher</span>'}</div>
    <figcaption>${desc[ui.metric]} Select a group on the map or use the menu. Nearby coordinates are binned, with larger dots for more cells. The branches show expression similarity. ${cites([19,21,23])}</figcaption>
   </figure>
-  <div class="stack">${panel(ui.factor+' in '+g.cluster,coSummary(g)+`<div class="tools">${link('case/celloracle/network','Inspect fitted links','button')}${link('lesson/O01','Start lesson O01')}</div>`)}
-   ${info('Which cells are these?',`Paul and colleagues profiled mouse bone marrow. Kamimoto and colleagues report ${fmt(2730)} cells in Extended Data Fig. 1a. This tutorial object contains ${fmt(D.oracle.n)} cells, ${fmt(D.oracle.genes)} features and ${gr.length} groups. The two totals alone cannot explain which cells differ. ${cites([18,19,21,23])}`)}
+  <div class="stack">${panel(ui.factor+' in '+g.cluster,coSummary(g)+`<div class="tools">${link('case/celloracle/network','Inspect fitted links','button')}${link('lesson/O01','CellOracle inputs')}</div>`)}
+   ${info('Mouse bone marrow samples',`Paul and colleagues profiled mouse bone marrow. Kamimoto and colleagues report ${fmt(2730)} cells in Extended Data Fig. 1a. This tutorial object contains ${fmt(D.oracle.n)} cells, ${fmt(D.oracle.genes)} features and ${gr.length} groups. The two totals alone cannot explain which cells differ. ${cites([18,19,21,23])}`)}
    ${info('Follow the modeling steps','The annotated expression matrix supplies RNA. A separate mouse accessibility atlas and a target dictionary restrict which edges can enter the regression. Projected shifts require a further model. '+cites([20,21,22,83]),true)}
   </div></div>
   ${details('Browse all groups as a table',table(['Group','Cells','RNA detected','Median pseudotime','Outgoing','Incoming'],gr.map(o=>{
@@ -92,7 +92,7 @@ function coSimulation(){
  <li><b>Propagate a modeled change.</b> The tutorial sets the modeled Gata1 input to zero and propagates expression changes for three iterations. These steps have no duration in hours.</li>
  <li><b>Find comparable neighbors.</b> Compare the predicted expression change with observed differences between nearby cells. Weight those neighbors and project the displacement into the existing layout.</li>
  <li><b>Check the reference direction.</b> Compare the projected shift with a pseudotime gradient in sufficiently populated regions. A missing state cannot be recovered by moving toward its nearest observed neighbor.</li></ol>
- ${refs([18,21,22,81])}${details('Would more rounds always help?','<p>The paper reports that the total magnitude of simulated changes often approached a plateau after a few iterations. Cebpa in one mouse dataset was an exception. Inspect convergence and the projected direction separately. See Supplementary Figs. 4–6.</p>')}`)}</div>
+ ${refs([18,21,22,81])}${details('Number of propagation rounds','<p>The paper reports that the total magnitude of simulated changes often approached a plateau after a few iterations. Cebpa in one mouse dataset was an exception. Inspect convergence and the projected direction separately. See Supplementary Figs. 4–6.</p>')}`)}</div>
  <div class="tools">${link('case/celloracle/projection','Next · Explore the local fit','button')}${link('lesson/O04','Learn about virtual changes')}</div>`;
 }
 function scoreView(){
@@ -106,23 +106,23 @@ function scoreView(){
  const diagram=SVG(360,238,meaning,`<circle cx="180" cy="148" r="49" stroke="#bfd3c8" stroke-dasharray="4 4" fill="none"/>
  <path d="M25 148H335M180 12V211" stroke="#c3d6cc" stroke-width="1.1"/>${arrowLine(180,167,298,167,inks[0])}${k==='empty'?labelSVG(180,116,'Masked',inks[1],16):arrowLine(180,148,x,y,inks[1])}
  ${labelSVG(240,199,'Increasing pseudotime',inks[0],14)}${labelSVG(k==='against'?99:244,k==='across'?60:126,k==='empty'?'':'Predicted shift',inks[1],15)}`);
- return `<div class="pair">${panel('Which way does the arrow point?',`<p>Change the relation between two unit vectors. This is a geometry exercise using exact directions.</p>
+ return `<div class="pair">${panel('Direction of the projected change',`<p>Change the relation between two unit vectors. This geometric example uses exact directions.</p>
  ${tabs('score',[['against','Opposite'],['along','Aligned'],['across','Perpendicular'],['empty','Masked']],'Choose vector orientation')}
  ${diagram}${info('Unit-vector dot product  ·  '+score,meaning)}
- <p class="small mt">Mathematical illustration only. The numbers are not observed scores from any cell.</p>`)}
+ <p class="small mt">These scores are hypothetical.</p>`)}
  <div class="stack">${panel('What CellOracle compares',`<p>The perturbation score is an inner product. Multiply each component of the projected shift by the corresponding component of the developmental direction, then add.</p>
  <pre>score = Δx × gx + Δy × gy
       = ‖Δ‖ × ‖g‖ × cos(θ)</pre>
  <p>Positive and negative scores describe alignment or opposition to the chosen direction. Magnitudes also matter unless both vectors are normalized. A score of zero can mean orthogonality or a zero vector. It does not rule out a biological effect.</p>
  ${refs([18,22,81])}`)}
  ${info('Check the map before the score','Vary the root, branch, smoothing, embedding and density mask. A reversed root can reverse the reference direction. The local fit derives the gradient from the diffusion ordering in the count file. The lab’s simulation notebook uses a different input object.',true)}
- ${quiz('score','Would a negative score prove that the TF represses its target?',['Yes, both quantities have a sign.','No, this sign compares two directions.'],1,'A fitted link and a two-dimensional alignment measure different things.',[18,22])}</div></div>
+ <p>The direction of a projected displacement relative to a gradient and the sign of a fitted coefficient measure different quantities. ${cites([18,22])}</p></div></div>
  <div class="tools">${link('case/celloracle/python','Next · Python walkthrough','button')}${link('case/benchmark','Check K562 link recovery')}</div>`;
 }
 function pythonView(){
  return `<div class="pair"><div class="stack">${panel('Two ways to follow the analysis',`<p><b>Replay the results.</b> The example archive includes summaries of fitted links from the lab. Run E11 in Python, R, Rust or Python + Rust to check the numbers without installing CellOracle.</p><p><b>Study the package.</b> The Python walkthrough fits networks from the expression and prior files in a separate environment. The Local fit tab shows the resulting projection. The code and public inputs are linked below. The reader never executes Python.</p>${refs([18,21,22,23])}<div class="tools">${link('downloads','Get the examples','button')}${link('lesson/O01','Six lessons')}</div>`)}
  ${info('Version and use conditions',`The online documentation labels itself 0.18.0. The linked Python distribution is 0.20.0. The archived data come from revision 7948870. Check versions before loading saved objects. The repository specifies noncommercial academic use and directs other users to the lab. ${cites([23,27,28,82])}`,true)}</div>
- ${panel('Choose the right output',table(['Question','Method','Readout'],[['Are these targets jointly enriched?','SCENIC','AUCell enrichment'],['Which region could connect TF and gene?','SCENIC+ or Pando','Candidate regulatory triplet'],['What cell-state shift does the model predict?','CellOracle','Projected change and alignment'],['Did a response follow a measured intervention?','Perturb-seq','Observed expression contrast']],'Comparison of approaches')+refs([18,29,30,31,57])+`<div class="tools">${link('tools','Compare all methods')}</div>`)}
+ ${panel('Model outputs and measurements',table(['Analysis goal','Method','Readout'],[['Target set enrichment','SCENIC','AUCell enrichment'],['A regulatory region linking factor and gene','SCENIC+ or Pando','Candidate regulatory triplet'],['Predicted cell-state displacement','CellOracle','Projected change and alignment'],['Response after a measured intervention','Perturb-seq','Observed expression contrast']],'Comparison of approaches')+refs([18,29,30,31,57])+`<div class="tools">${link('tools','Compare all methods')}</div>`)}
  </div>
  <div class="homeblock"><h2>Walk through the Python objects</h2>
  <p class="lead mt">Read these API excerpts in order. The complete example includes assumptions, version notes and input checks. The original paper and the packaged tutorial describe different processing snapshots.</p>
@@ -132,8 +132,8 @@ function pythonView(){
 function oraclePage(part){
  const mode=findKey(coSteps,part,'map'),g=coGroup(ui.cluster);
  return crumb(['cases','Cases'],['','CellOracle'])+`<div class="head"><div class="eyebrow">Featured chapter · Case F</div><h1>CellOracle</h1>
- <p class="lead">How could losing one regulator shift a developing blood cell? Follow the Python package from Kenji Kamimoto, Samantha Morris and colleagues through a mouse example. ${cites([18,19,21,22])}</p>
- <div class="row">${link('case/celloracle/projection','See the fitted projection')}${link('lessons/O','Read the six lessons')}${link('case/benchmark','Compare K562 predictions')}</div></div>`+
+ <p class="lead">CellOracle models how loss of a regulator might shift the state of a developing blood cell. The mouse example uses the Python package from Kenji Kamimoto, Samantha Morris and colleagues. ${cites([18,19,21,22])}</p>
+ <div class="row">${link('case/celloracle/projection','See the fitted projection')}${link('lessons/O','CellOracle methods')}${link('case/benchmark','Compare K562 predictions')}</div></div>`+
  steps('case/celloracle',coSteps,mode)+({map:coMap,network:coNetwork,shift:coSimulation,projection:projectionView,score:scoreView,python:pythonView}[mode])(g)+
  `<div class="homeblock"><h2>Inside CellOracle</h2><div class="pair mt">${lessonLinks('O')}</div></div>`;
 }
@@ -169,7 +169,7 @@ function refitComparison(){
    const g=sim.networks[cap].find(x=>x.cluster===group), shared=g.targets.filter(t=>base.has(t.gene));
    return [fmt(+cap),fmt(g.retained),g.targets.length,shared.length,g.targets.length||base.size?pct(shared.length,base.size+g.targets.length-shared.length):'Undefined'];
  });
- return panel('How closely does the refit agree?',`<div class="controls">${field('fitCluster','Group for Gata1 comparison',D.oracle.groups.map(g=>g.cluster))}</div>
+ return panel('Agreement with the independent refit',`<div class="controls">${field('fitCluster','Group for Gata1 comparison',D.oracle.groups.map(g=>g.cluster))}</div>
  <p>The lab’s released list contains ${published.length} outgoing Gata1 targets in ${group}. Compare target membership after fitting again with the two different caps. Only the 2,000-link setting uses the same nominal cap as the release.</p>
  ${table(['Cap','All links','Gata1','Shared','Jaccard'],results,'Released versus locally fitted Gata1 sets')}
  <p class="small">Jaccard is the intersection divided by the union. A difference may arise from software versions, numerical choices, candidate ordering or filtering. This comparison reuses the same underlying cells. ${cites([21,23,28,83])}</p>`);
@@ -200,7 +200,7 @@ function projectionView(){
  <div class="pair mt"><div class="stack">${panel('Grid '+g[0]+' · inspect the vectors',directionDetail(g,v)+`<p class="small">Arrow lengths in this detail separate the directions. The calculation below uses the original components.</p>
  ${table(['Vector','x','y','Inner product'],[['Gradient',sign(g[4],6),sign(g[5],6),'Reference'],['Model',sign(v[0],6),sign(v[1],6),sign(v[4],6)],['Control',sign(v[2],6),sign(v[3],6),sign(v[5],6)]],'Components for grid point '+g[0])}
  <pre>Δx × gx + Δy × gy = ${sign(v[4],6)}</pre><p>${scoreNote} A local sign cannot establish movement, repression or a particular future fate. ${cites([18,22,81])}</p>`)}
- ${info('Which control?','CellOracle 0.20.0 shuffles entries of the predicted change matrix within rows and flips signs. This comparison differs from the paper’s randomized-network and no-propagation experiments. '+cites([18,22,28]),true)}</div>
+ ${info('Randomized control','CellOracle 0.20.0 shuffles entries of the predicted change matrix within rows and flips signs. This comparison differs from the paper’s randomized-network and no-propagation experiments. '+cites([18,22,28]),true)}</div>
  <div class="stack">
  ${panel('Hold the position fixed',`<p>Change only the propagation count or the link cap. The same grid location is highlighted across runs.</p>
  ${table(['Run','Model','Randomized'],sim.runs.map(r=>[parameter(r),sign(r.vectors[index][4],6),sign(r.vectors[index][5],6)]),'Sensitivity at selected position',+ui.projection)}
@@ -208,5 +208,5 @@ function projectionView(){
  <p class="small">A common mask permits spatial comparison. Grid points share cells and do not provide independent replication. Reversing a root could reverse a sign.</p>`)}
  ${refitComparison()}</div></div>
  ${details('All retained grid positions · '+parameter(run),table(['Grid','Projected x','Projected y','Gradient x','Gradient y','Model','Randomized'],sim.grid.map(([idx,x,y,t,gx,gy],i)=>[`<button data-key="gridPoint" data-val="${idx}" class="link">${idx}</button>`,sign(run.vectors[i][0],6),sign(run.vectors[i][1],6),sign(gx,6),sign(gy,6),sign(run.vectors[i][4],6),sign(run.vectors[i][5],6)]),'Grid values',index))}
- <div class="tools">${link('case/celloracle/score','Next · Interpret a score','button')+link('case/celloracle/python','Python walkthrough')+link('lab/E12','Check a calculation')}</div>`;
+ <div class="tools">${link('case/celloracle/score','Next · Interpret a score','button')+link('case/celloracle/python','Python walkthrough')+link('lab/E12','Projected vectors')}</div>`;
 }

@@ -6,13 +6,13 @@
 
 | Area | Result |
 | --- | --- |
-| Curriculum | 24 general lessons and 12 KCNT1 lessons, each with two explained questions. Eight cases trace 24 decisions to named public sources. |
+| Review | 24 general topics and 12 KCNT1 topics. Eight cases trace 24 interpretations to named public sources. |
 | Evidence | 84 references, 82 reported measurements, eight syndrome summaries, four EEG concepts, three ICISS intervals, 12 study records and 33 glossary terms. |
 | Arithmetic | All 38 calculations agreed at the displayed precision across the reader and all 12 Python and R pairs. Each pair ran from the extracted ZIP in a separate temporary directory. |
 | Build | Repeated builds produced the same files in the reference environment. A fresh copy with unrelated inputs produced identical output. The read-only check detected a deliberately stale copy and left it unchanged. |
-| Browser | 349 views rendered at each of five CSS widths. Both answer choices and feedback were checked for every lesson question and case step. The sweep checked link resolution, unique element IDs, layout width, lab inputs and answers. |
-| Downloads | The offline page supplied 13 CSVs, the reference PDF and two ZIPs. Saved files matched their embedded bytes. Archive membership, CSV round trips, bibliography, dictionary and packaged programs were checked. |
-| Guide | 96 pages. All 894 internal links point to pages in the document. The 130 external link regions cover all 84 source URLs. Multiple lines of a title can link to the same source. |
+| Browser | 333 views rendered at each of five CSS widths. The sweep checked the KCNT1 cohort comparison, case interpretations, worked calculations, link resolution, unique element IDs and layout width. |
+| Downloads | The offline page supplied 12 CSVs, the reference PDF and two ZIPs. Saved files matched their embedded bytes. Archive membership, CSV round trips, bibliography, dictionary and packaged programs were checked. |
+| Guide | 96 pages. All 903 internal links point to pages in the document. The 130 external link regions cover all 84 source URLs. Multiple lines of a title can link to the same source. |
 | Layout | All pages rendered to PNG previews. Reviewed the opening, contents, study comparisons, diagrams, examples and references at larger scale. Character bounds and header and footer clearance passed. |
 
 ## Evidence review and limits

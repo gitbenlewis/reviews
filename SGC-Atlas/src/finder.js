@@ -1,8 +1,8 @@
 const sections=[
   ['home','Overview'],['glands','Explore the glands'],['chapters','All chapters'],
   ['types','Compare tumor types'],['assays','Biomarkers and testing'],['hras','HRAS-mutant SGC'],
-  ['studies','Compare clinical reports'],['actions','Dated US decisions'],['cases','Case walkthroughs'],
-  ['labs','Reproducible labs'],['glossary','Glossary'],['sources','Sources and scope'],['downloads','Offline files']
+  ['studies','Compare clinical reports'],['actions','Dated US decisions'],['cases','Case studies'],
+  ['labs','Reproducible examples'],['glossary','Glossary'],['sources','Sources and scope'],['downloads','Offline files']
 ];
 function sectionMenu(){
   openDrawer(`<div class="jump">${sections.map(([route,name])=>anchor(route,name)).join('')}</div>`,'All sections');
@@ -59,7 +59,7 @@ function search(){
 function assays(id){
   const a=get('assays',id||'protein');
   if(!a)return missing();
-  return intro('Molecular pathology','What does the test measure?','Choose a method to see the observation it supports. Then match the biological question to a report.')+
+  return intro('Molecular pathology','Assay readouts and limits','Choose a method to see the observation it supports. Then match the biological question to a report.')+
     `<div class="tabs">${D.assays.map(r=>chip('assays/'+r.id,r.name,r===a)).join('')}</div>
     <section class="panel"><div class="tag">Test interpretation</div><h2>${fmt(a.name)}</h2><p class="lead">${fmt(a.observation)}. ${cite(a.sources)}</p>
     ${note('Limit',a.limit)}${anchor('labs/X03','Change the RNA result')}</section>
@@ -69,7 +69,7 @@ function assays(id){
       ['studies/her2/adc','HER2 and ERBB2','Expression, amplification and study definitions','her2 adc'],
       ['cases/fusion','ETV6 and NTRK','A rearrangement, its partner and a fusion report','trktest'],
       ['hras','HRAS','Exact allele, tissue pattern and clinical evidence','emc sdc hanna'],
-      ['labs/X07','PIK3CA','Reverse a co-alteration question','sdc'],
+      ['labs/X07','PIK3CA','Conditional co-alteration frequency','sdc'],
       ['chapter/G08','MAML2','Fusion evidence in mucoepidermoid carcinoma','who anc'],
       ['chapter/G09','MYB and MYBL1','Molecular context in adenoid cystic carcinoma','who anc'],
       ['chapter/G10','NR4A3','Acinar differentiation and a mimic','who anc'],
@@ -79,7 +79,7 @@ function assays(id){
 function downloads(){
   return intro('Offline library','Keep a local copy','These files are included in the reader. No connection is needed to use them. External articles and registries open online.')+
     `<div class="cards bundles">${[
-      ['SGC-reference-guide.pdf','Reference guide','Chapters, case conclusions, worked exercises and linked references.'],
+      ['SGC-reference-guide.pdf','Reference guide','Chapters, case conclusions, worked examples and linked references.'],
       ['SGC-evidence.zip','Evidence tables','CSV exports, field definitions and sources. Published aggregates and simulations are labeled separately.'],
       ['SGC-examples.zip','Reproducible exercises','Python, R, Rust and Python + Rust. Extract the archive for inputs, expected results and setup.']
     ].map(([name,title,desc])=>`<article class="card"><div class="tag">${name.split('.').at(-1)} · ${num(Math.ceil(atob(D.files[name]).length/1024))} KiB</div>

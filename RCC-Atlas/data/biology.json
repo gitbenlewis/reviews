@@ -1336,12 +1336,11 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Two routes through one kidney",
-      "question": "A mass touches the vein and the renal pelvis. Which route carries blood, which carries urine, and which cells made the mass?",
-      "takeaway": "Trace blood and filtrate separately. A tumor’s location, its microscopic appearance and its closest normal cell match provide different clues.",
+      "title": "Renal anatomy and tumor origin",
+      "takeaway": "Blood and filtrate follow different routes through the kidney. Tumor location, microscopic appearance and the closest normal cell match provide complementary evidence of origin.",
       "sections": [
         {
-          "title": "Start at the hilum",
+          "title": "The renal hilum",
           "text": "Imagine slicing the kidney from its outer curve toward the notch on its inner edge. Beneath a fibrous capsule lies the cortex. The deeper medulla is organized into pyramids whose tips point inward. The notch, or hilum, admits the renal artery and gives passage to the renal vein and the urinary outlet. At this scale, describe where a mass sits and what it touches. A mass that reaches the center can occupy more than one compartment even if it began in just one.",
           "refs": [
             "b-anatomy",
@@ -1349,7 +1348,7 @@
           ]
         },
         {
-          "title": "Follow a red blood cell",
+          "title": "Blood flow through the kidney",
           "text": "Blood reaches the kidney from the aorta through the renal artery. Smaller branches lead to an afferent arteriole and then to a glomerulus, a tuft of capillaries in the cortex. A red blood cell normally stays inside those vessels. It exits through an efferent arteriole, passes through another capillary network beside the tubules and returns through veins to the renal vein and inferior vena cava. This explains why a mass extending up a vein follows a different path from a filling defect in the urine outlet.",
           "refs": [
             "b-anatomy",
@@ -1358,7 +1357,7 @@
           ]
         },
         {
-          "title": "Follow a filtered water molecule",
+          "title": "Path of the filtrate",
           "text": "Some plasma water crosses the glomerular filter into Bowman’s capsule. Fluid entering the proximal tubule encounters a brush border, a carpet of tiny projections that increases surface area for exchange. Much of the filtered water and many useful solutes return to blood here. The remaining fluid crosses a loop of Henle. Its descending limb permits water movement, while the thick ascending limb recovers salt with little water. Long loops reach deep into the medulla and help maintain the gradient that allows urine to concentrate.",
           "refs": [
             "b-nephron",
@@ -1378,7 +1377,7 @@
           ]
         },
         {
-          "title": "Ask what the malignant cells resemble",
+          "title": "Resemblance to cells of the nephron",
           "text": "Renal cell carcinoma (RCC) arises in renal epithelium, the cells that line tubular structures. Urothelial carcinoma can arise in the lining of the pelvis or ureter. In a human single-cell study, an adult RCC expression pattern closely resembled a subset of proximal tubular cells. Separately, microscopic and protein studies linked chromophobe RCC to intercalated cells of collecting ducts. These are clues to differentiation. A match between two RNA profiles cannot reconstruct the ancestry of a particular cancer cell.",
           "refs": [
             "b-pdq",
@@ -1387,42 +1386,12 @@
             "b-p24071011"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A mass projects into the renal vein. Which structure lies downstream along that route?",
-          "choices": [
-            "Renal pelvis",
-            "Inferior vena cava",
-            "Collecting duct"
-          ],
-          "correct": 1,
-          "explanation": "The renal vein returns blood to the inferior vena cava. Urine reaches the pelvis through calyces after leaving collecting ducts.",
-          "refs": [
-            "b-anatomy"
-          ]
-        },
-        {
-          "question": "A tumor’s RNA profile most closely matches proximal tubule cells. What has the comparison established?",
-          "choices": [
-            "A resemblance in cell state",
-            "A direct lineage from the reference population",
-            "A distinction between inherited and sporadic disease"
-          ],
-          "correct": 0,
-          "explanation": "Expression describes the sampled cells. The lineage of an individual tumor would require evidence beyond resemblance to a normal reference.",
-          "refs": [
-            "b-p30093597",
-            "b-p2565618"
-          ]
-        }
       ]
     },
     {
       "number": 2,
-      "title": "What brought the mass to attention?",
-      "question": "When a scan for another condition reveals a mass, what does the word incidental tell us?",
-      "takeaway": "Incidental describes the route to discovery. The chance of finding a mass, confirming cancer and improving an outcome each requires its own study population.",
+      "title": "Incidental and symptomatic detection",
+      "takeaway": "An incidental finding describes the route to discovery. Estimating the probability of detection, confirmation of cancer and subsequent benefit requires different study populations.",
       "sections": [
         {
           "title": "An unexpected finding can still be substantial",
@@ -1449,7 +1418,7 @@
           ]
         },
         {
-          "title": "Read the site label on a national estimate",
+          "title": "Anatomical scope of national estimates",
           "text": "The US National Cancer Institute estimates 80,450 new cancers and 15,160 deaths in 2026 for kidney and renal pelvis combined. That site includes tumors with different origins, including urothelial cancers of the pelvis. An analysis restricted to histologically confirmed clear cell RCC has a narrower definition. The two annual estimates also refer to different groups of people. Some deaths follow diagnoses in earlier years, so their ratio cannot give the probability of dying after a new diagnosis.",
           "refs": [
             "b-seer",
@@ -1464,44 +1433,15 @@
             "b-eau-path"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which denominator reproduces the UK cohort’s reported 60% incidental diagnosis rate?",
-          "choices": [
-            "All 706 people with a suspected malignancy",
-            "All 608 people with confirmed RCC",
-            "The 582 confirmed cases with a classifiable route to diagnosis"
-          ],
-          "correct": 2,
-          "explanation": "The numerator was 351. Counting unknown routes as symptomatic would change the denominator and introduce an unsupported assumption.",
-          "refs": [
-            "b-p32398335"
-          ]
-        },
-        {
-          "question": "What does ten divided by 4,019 estimate in Yorkshire?",
-          "choices": [
-            "The fraction of screen-detected masses that were cancers",
-            "The reported yield of histologically confirmed kidney cancer in participating attendees",
-            "The reduction in kidney cancer mortality among people offered screening"
-          ],
-          "correct": 1,
-          "explanation": "The denominator includes participants who had no renal mass. A mortality effect would require a suitable comparison and follow-up for deaths.",
-          "refs": [
-            "b-p39271419"
-          ]
-        }
       ]
     },
     {
       "number": 3,
-      "title": "What actually enhances on a scan?",
-      "question": "Two masses contain dark central spaces. How can one be cystic while the other is a solid tumor with necrosis?",
-      "takeaway": "Locate the enhancing tissue, describe its shape and state the imaging method. Apply Bosniak version 2019 only to an appropriate cystic mass.",
+      "title": "Enhancement in renal mass imaging",
+      "takeaway": "The shape and location of enhancing tissue depend on the imaging method. Bosniak version 2019 applies to a defined group of cystic masses.",
       "sections": [
         {
-          "title": "Compare the same tissue across phases",
+          "title": "Enhancement across imaging phases",
           "text": "Computed tomography (CT) records attenuation in Hounsfield units (HU). A dense spot on one image may already have been dense before contrast, for example because of blood products. In a fictional solid region, 35 HU before contrast and 80 HU after it give a rise of 45 HU. That is clear enhancement. The 2026 EAU diagnostic chapter uses a rise of at least 15 HU for solid parts. Small changes merit particular care because partial volume and apparent enhancement near bright kidney tissue can distort the measurement.",
           "refs": [
             "b-eau-dx",
@@ -1517,7 +1457,7 @@
           ]
         },
         {
-          "title": "Look for fat and for mimics",
+          "title": "Fat and its mimics",
           "text": "Macroscopic fat within a noncalcified renal mass strongly favors a classic angiomyolipoma, a tumor that can contain fat, smooth muscle and abnormal vessels. Some angiomyolipomas contain too little visible fat to settle the question. A slowly enhancing papillary carcinoma can also resemble a complex cyst. Magnetic resonance imaging (MRI) may clarify equivocal CT findings. Subtraction of matched precontrast images from postcontrast images can expose enhancement hidden by intrinsically bright material, but motion between acquisitions can imitate a positive result.",
           "refs": [
             "b-p29668296",
@@ -1527,14 +1467,14 @@
           ]
         },
         {
-          "title": "Decide whether the cystic classification fits",
+          "title": "Scope of the Bosniak classification",
           "text": "Bosniak version 2019 covers cystic renal masses assessed on CT or MRI. In the proposal, enhancing tissue makes up less than approximately one quarter of such a mass. A thick, irregular solid rim around central breakdown can represent a necrotic solid tumor. That distinction comes before counting partitions inside the cavity. The scheme also presumes that infectious, inflammatory and vascular mimics have been excluded. Its usual risk assumptions should not be transferred to people with a hereditary kidney cancer syndrome.",
           "refs": [
             "b-p31210616"
           ]
         },
         {
-          "title": "Read the wall before assigning the class",
+          "title": "Cyst wall features",
           "text": "A simple fluid cyst with a smooth thin wall and no partitions fits class I. A qualifying class II cyst can have one to three thin enhancing partitions, called septa. Thin means 2 mm or less. Four or more such smooth septa, or a smooth enhancing wall or septum 3 mm thick, can place a mass in IIF, where F indicates follow-up. An enhancing wall or septum at least 4 mm thick, or an irregular enhancing wall or septum without a nodule, raises the class to III.",
           "refs": [
             "b-p31210616",
@@ -1548,44 +1488,15 @@
             "b-p31210616"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A qualifying cystic mass has five smooth, thin enhancing septa. No thickening, irregularity or nodule is present. Which Bosniak 2019 class fits?",
-          "choices": [
-            "IIF",
-            "III",
-            "IV"
-          ],
-          "correct": 0,
-          "explanation": "Four or more thin enhancing septa meet an IIF criterion. Thickening, irregularity and nodularity have separate definitions.",
-          "refs": [
-            "b-p31210616"
-          ]
-        },
-        {
-          "question": "The center of an enhancing mass looks like fluid. More than half of the mass is viable enhancing tissue. Which description best respects the scope of Bosniak 2019?",
-          "choices": [
-            "Class II because a fluid space is present",
-            "Class IV solely because the rim enhances",
-            "Assess a solid mass with possible central breakdown"
-          ],
-          "correct": 2,
-          "explanation": "The enhancing fraction exceeds the proposed cystic-mass range. Central necrosis can leave a large fluid-like space inside a solid cancer.",
-          "refs": [
-            "b-p31210616"
-          ]
-        }
       ]
     },
     {
       "number": 4,
-      "title": "What can a core represent?",
-      "question": "A core shows clear cell carcinoma with bland nuclei. Which parts of that conclusion might change after resection?",
-      "takeaway": "Distinguish diagnostic yield, agreement on subtype and agreement on grade. Preserve the sampling site and the limits of each result.",
+      "title": "Sampling and diagnostic yield of core biopsy",
+      "takeaway": "A core may establish a diagnosis while leaving uncertainty about subtype or grade. The sampling site affects how well the result represents the tumor.",
       "sections": [
         {
-          "title": "What was actually sampled?",
+          "title": "Biopsy material and sampling error",
           "text": "A core preserves a narrow cylinder of tissue. It can show how tumor cells form nests or tubules, the vessels between them and the relationship to nearby tissue. A sample of necrosis, scar or normal cortex may leave an imaged mass unexplained. Cystic masses with little solid tissue are particularly challenging. A resection lets the pathologist examine additional regions, the tumor boundary, veins and adjacent fat. Even then, the microscopic slides represent selected parts of a much larger specimen.",
           "refs": [
             "b-eau-dx",
@@ -1600,7 +1511,7 @@
           ]
         },
         {
-          "title": "Who reached the reference test?",
+          "title": "Verification against the reference test",
           "text": "Surgical pathology often serves as the reference diagnosis in biopsy studies. In the same review, most people with a benign biopsy did not have surgery. A mass that keeps looking suspicious despite a benign core may be more likely to be removed than a reassuring one. This creates verification bias. A malignancy fraction among the selected negative biopsies that reached surgery can differ from the fraction among all negative biopsies. A specific benign diagnosis and a scant nondiagnostic sample also need separate categories.",
           "refs": [
             "b-p26901507"
@@ -1628,44 +1539,15 @@
             "b-p25124064"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which statement explains why the 97.5% sensitivity estimate in the Patel review cannot settle a nondiagnostic core?",
-          "choices": [
-            "Sensitivity was calculated only for resected benign masses",
-            "The review pooled grade agreement and sensitivity into one endpoint",
-            "Nondiagnostic samples were excluded from the accuracy calculation"
-          ],
-          "correct": 2,
-          "explanation": "The estimate concerns diagnostic cores with a reference result. An uninterpretable sample has its own outcome category.",
-          "refs": [
-            "b-p26901507"
-          ]
-        },
-        {
-          "question": "A variant appears in one region, is absent with adequate assessment in another and fails testing in a third. How should the observations be recorded?",
-          "choices": [
-            "Detected, assessed and absent, unknown",
-            "One positive and two negative results",
-            "Three independent tumor diagnoses"
-          ],
-          "correct": 0,
-          "explanation": "Only two regions have interpretable calls at the site. All three region labels must remain connected to the same tumor.",
-          "refs": [
-            "b-p25124064"
-          ]
-        }
       ]
     },
     {
       "number": 5,
-      "title": "Histology, stains and the highest grade",
-      "question": "When does a small patch of unusual cells change the grade while the tumor keeps its original name?",
-      "takeaway": "Use architecture and stains to identify the tumor. In clear cell and papillary RCC, sarcomatoid or rhabdoid differentiation qualifies for WHO/ISUP grade 4.",
+      "title": "Histology, immunostains and grade",
+      "takeaway": "Architecture and staining patterns help identify the tumor. In clear cell and papillary RCC, sarcomatoid or rhabdoid differentiation qualifies for WHO/ISUP grade 4.",
       "sections": [
         {
-          "title": "Build the differential at low magnification",
+          "title": "The differential diagnosis at low magnification",
           "text": "Histology describes how cells and tissue are arranged. A clear cell carcinoma often forms nests surrounded by fine vessels. A papilla in a tumor has a core of connective tissue and vessels covered by epithelial cells. Either pattern can appear in more than one entity. A rounded group of cells that looks pale on a routine slide could belong to clear cell RCC or one of its mimics. Starting with a short list of plausible diagnoses gives each subsequent stain a specific question to answer.",
           "refs": [
             "b-p36645398",
@@ -1684,7 +1566,7 @@
           ]
         },
         {
-          "title": "Use controls and the competing diagnosis",
+          "title": "Staining controls and alternative diagnoses",
           "text": "A central carcinoma raises the possibility of upper tract urothelial carcinoma. In one series, the nuclear marker PAX8 stained all 18 collecting duct carcinomas and three of 25 upper tract urothelial carcinomas. GATA3 stained one and 22, respectively. The overlap matters when a single result seems decisive. Look for supporting epithelial patterns and other markers such as p63. If expected positive cells on a slide fail to stain, apparent loss in the tumor may simply be uninterpretable.",
           "refs": [
             "b-p24071011",
@@ -1703,7 +1585,7 @@
           ]
         },
         {
-          "title": "Recognize a change in differentiation",
+          "title": "Changes in differentiation",
           "text": "Sarcomatoid areas contain malignant spindle cells resembling a sarcoma. Rhabdoid cells often have an eccentric nucleus beside a dense pink cytoplasmic inclusion. In clear cell or papillary carcinoma, either feature warrants grade 4 even if the rest looks low grade. Extreme nuclear pleomorphism, meaning striking variation in nuclear shape and size, or bizarre tumor giant cells also qualify. Several bland nuclei in one cell do not suffice. Describe the high-grade component and identify the underlying carcinoma when possible. Sarcomatoid change alone does not establish a separate kidney sarcoma.",
           "refs": [
             "b-p24025520",
@@ -1713,40 +1595,10 @@
           ]
         },
         {
-          "title": "Keep grade and stage on separate lines",
+          "title": "Histologic grade and anatomical stage",
           "text": "A pathology report can describe clear cell RCC, grade 4, with sarcomatoid change and tumor necrosis. It still needs a separate account of which anatomic boundaries the tumor has crossed. The reverse also holds. A mass extending into a vein can retain a recognizable lower-grade pattern under the microscope. A core may establish one component while leaving the tumor boundary unexamined. Comparing biopsy and resection reports is easier when histologic type, grade, necrosis and evidence of spread occupy separate fields.",
           "refs": [
             "b-p28326247",
-            "b-eau-path",
-            "b-p24025520"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which finding changes an otherwise grade 2 clear cell RCC to WHO/ISUP grade 4?",
-          "choices": [
-            "Diffuse CAIX staining",
-            "A small unequivocal rhabdoid component",
-            "Extension into a renal vein by itself"
-          ],
-          "correct": 1,
-          "explanation": "Rhabdoid differentiation is a grade 4 criterion. CAIX informs classification and venous extension informs anatomic stage.",
-          "refs": [
-            "b-p24025520",
-            "b-p28326247"
-          ]
-        },
-        {
-          "question": "A chromophobe carcinoma has strikingly irregular nuclei. Which report is appropriate?",
-          "choices": [
-            "Describe the features and omit a WHO/ISUP number",
-            "Assign grade 3 from nuclear contour alone",
-            "Use the grade of a neighboring papillary tumor"
-          ],
-          "correct": 0,
-          "explanation": "Chromophobe tumors can show marked baseline nuclear irregularity. The validated clear cell and papillary grading rules do not apply.",
-          "refs": [
             "b-eau-path",
             "b-p24025520"
           ]
@@ -1755,9 +1607,8 @@
     },
     {
       "number": 6,
-      "title": "How chromosome 3p loss changes the odds",
-      "question": "When a tumor loses part of chromosome 3, which additional observations support loss of VHL function?",
-      "takeaway": "An arm-level deletion can affect several genes at once. Examine the remaining copies, the region sampled and the assay’s blind spots before calling a gene inactive.",
+      "title": "Chromosome 3p loss and gene inactivation",
+      "takeaway": "An arm-level deletion can affect several genes at once. Establishing inactivation requires evidence about the remaining copies in the region sampled.",
       "sections": [
         {
           "title": "Four genes share a chromosome arm",
@@ -1793,40 +1644,11 @@
         },
         {
           "title": "A variant fraction is a mixture",
-          "text": "Imagine that 60 of 100 cells in a fictional sample are tumor cells. Each carries just one VHL copy, and that copy has the variant. The other 40 cells carry two reference copies each. With equal DNA recovery and no read bias, there are 60 variant copies among 140 total copies, about 43%. Every tumor cell carries the change even though fewer than half the copies do. A tumor-only fraction cannot establish inheritance, clonality or loss of both copies without further information.",
+          "text": "Imagine that 60 of 100 cells in a fictional sample are tumor cells. Each carries just one VHL copy, and that copy has the variant. The 40 normal cells carry two reference copies each, contributing 80 copies. With equal DNA recovery and no read bias, there are 60 variant copies among 140 total copies, about 43%. Every tumor cell carries the change even though fewer than half the copies do. A tumor-only fraction cannot establish inheritance, clonality or loss of both copies without further information.",
           "refs": [
             "b-p31050713",
             "b-p39112111",
             "b-p23792563"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A tumor has 3p loss but no coding VHL variant on a targeted panel. What remains possible?",
-          "choices": [
-            "The panel has excluded loss of VHL expression",
-            "Methylation could silence the remaining copy",
-            "Every 3p gene must now lack a working copy"
-          ],
-          "correct": 1,
-          "explanation": "Coding sequence and methylation are different measurements. Silence of an intact coding sequence is one possibility, and preserved function is another.",
-          "refs": [
-            "b-p7937876",
-            "b-p23792563"
-          ]
-        },
-        {
-          "question": "In the 60-tumor-cell example, which quantity equals 140?",
-          "choices": [
-            "Cells represented across all components of the sample",
-            "Reference copies in normal cells",
-            "All VHL copies represented in the mixture"
-          ],
-          "correct": 2,
-          "explanation": "Sixty one-copy tumor cells contribute 60 copies. Forty two-copy normal cells contribute 80. The variant fraction uses the sum as its denominator.",
-          "refs": [
-            "b-p31050713"
           ]
         }
       ]
@@ -1834,7 +1656,6 @@
     {
       "number": 7,
       "title": "Oxygen sensing and the two HIF proteins",
-      "question": "Why can an oxygenated cell behave as if oxygen is scarce, and how can HIF-2 output fall while the protein persists?",
       "takeaway": "Oxygen helps mark HIF-α for destruction. Functional pVHL recognizes that mark. Belzutifan acts later, impairing formation of the HIF-2 transcription complex.",
       "sections": [
         {
@@ -1875,7 +1696,7 @@
           ]
         },
         {
-          "title": "Separate abundance from transcription",
+          "title": "HIF abundance and transcription",
           "text": "The US prescribing information describes belzutifan blocking HIF-2α interaction with HIF-1β and reducing transcription of target genes. It does not replace a lost VHL allele. Imagine a tumor with persistent HIF-2α protein and lower expression of a HIF-2 target after exposure. Those observations can fit the mechanism. Plasma erythropoietin can fall as an effect of the drug elsewhere in the body. Neither that blood measurement nor the abundance of one tumor protein measures an individual survival benefit.",
           "refs": [
             "b-bel-label",
@@ -1890,46 +1711,15 @@
             "b-seq-epas1"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Oxygen is abundant but pVHL is absent. Which step is most directly impaired?",
-          "choices": [
-            "Recognition of hydroxylated HIF-α by the ubiquitin ligase",
-            "Oxygen use by the prolyl hydroxylases",
-            "Formation of the HIF-2α and ARNT transcription complex"
-          ],
-          "correct": 0,
-          "explanation": "The enzymes can still mark HIF-α. The missing substrate-recognition component impairs its subsequent destruction.",
-          "refs": [
-            "b-p16686427",
-            "b-p11292862"
-          ]
-        },
-        {
-          "question": "Which result can fit direct HIF-2 inhibition in a VHL-deficient cell?",
-          "choices": [
-            "Recovery of pVHL-dependent turnover as the direct drug action",
-            "Less HIF-2 target transcription despite persistent HIF-2α",
-            "Selective blockade of HIF-1α hydroxylation"
-          ],
-          "correct": 1,
-          "explanation": "Belzutifan impairs interaction with ARNT. It can reduce transcription without restoring oxygen-dependent protein turnover.",
-          "refs": [
-            "b-bel-label",
-            "b-p36167425"
-          ]
-        }
       ]
     },
     {
       "number": 8,
-      "title": "From an oxygen signal to a blood vessel",
-      "question": "Why might a tumor with abundant vascular growth factor and a neighboring blood vessel respond to different parts of the same signal?",
-      "takeaway": "Identify the cell sending a ligand and the cell receiving it. A kinase inhibitor that acts on several receptors cannot isolate one cause of a clinical response.",
+      "title": "Vascular responses to oxygen sensing",
+      "takeaway": "A ligand can carry a signal from a tumor cell to a vessel. A drug that inhibits several receptors can reveal a treatment effect without isolating the contribution of one receptor.",
       "sections": [
         {
-          "title": "Start with the source of VEGF",
+          "title": "Sources of VEGF",
           "text": "Angiogenesis is the formation of vessels from existing vessels. Clear cell carcinomas often contain a dense network of fine capillaries. One link to its genetics is vascular endothelial growth factor A (VEGF-A), a secreted signal regulated by the hypoxia response. In renal cancer cell models, restoring functional VHL reduced deregulated VEGF expression. Blocking VEGF greatly reduced the ability of material released by VHL-mutant cells to stimulate endothelial cells, which line blood vessels. This connects a tumor-cell alteration to a response in another cell type.",
           "refs": [
             "b-p8625303",
@@ -1963,50 +1753,19 @@
           ]
         },
         {
-          "title": "Read a drug’s target list in context",
+          "title": "Drug targets in context",
           "text": "The US label describes cabozantinib inhibiting MET, VEGFR1–3, AXL and other kinases in biochemical or cellular assays. A clinical comparison involving this drug tests the net effect of treatment. Even a large difference between study groups would not establish which target mattered in a particular tumor. An angiogenesis score also needs context. IMmotion150, a randomized phase 2 study in untreated metastatic RCC, found exploratory associations between gene-expression signatures and progression-free survival that varied by therapy.",
           "refs": [
             "b-cabo-label",
             "b-p29867230"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "KDR RNA increases in a core rich in capillaries. Which explanation can account for the result without a change in expression per endothelial cell?",
-          "choices": [
-            "A larger fraction of endothelial cells in the sample",
-            "Proof of an activating MET sequence change",
-            "Direct evidence of VEGF-A binding to VEGFR2"
-          ],
-          "correct": 0,
-          "explanation": "A bulk RNA measurement mixes the abundance of each population with expression within that population.",
-          "refs": [
-            "b-p30093597",
-            "b-p31675502"
-          ]
-        },
-        {
-          "question": "A patient’s tumor shrinks on a drug that inhibits MET, VEGFRs and AXL. What can that observation establish about MET?",
-          "choices": [
-            "MET was the sole driver",
-            "A germline MET variant was present",
-            "The contribution of MET remains unresolved"
-          ],
-          "correct": 2,
-          "explanation": "The drug acts on more than one receptor and more than one cell compartment. Clinical activity alone cannot assign it to a specific kinase.",
-          "refs": [
-            "b-cabo-label",
-            "b-p11114738"
-          ]
-        }
       ]
     },
     {
       "number": 9,
-      "title": "Three different jobs for genes on 3p",
-      "question": "If PBRM1, BAP1 and SETD2 all affect chromatin, why keep the genes separate in a tumor report?",
-      "takeaway": "Chromatin remodeling, removal of ubiquitin and histone methylation are distinct operations. A regional DNA alteration, loss of a protein and treatment response each need independent evidence.",
+      "title": "Chromatin and protein regulation on 3p",
+      "takeaway": "Chromatin remodeling, removal of ubiquitin and histone methylation are distinct operations. Evidence of a regional DNA alteration alone cannot establish protein loss or treatment response.",
       "sections": [
         {
           "title": "Chromatin controls access to DNA",
@@ -2055,44 +1814,12 @@
             "b-p29867230"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Both sampled regions have different inactivating SETD2 variants. What would a region-by-gene matrix of presence or absence conceal?",
-          "choices": [
-            "The identity of the altered gene",
-            "The proportion of sampled regions positive for a SETD2 change",
-            "Evidence of distinct routes to the same functional loss"
-          ],
-          "correct": 2,
-          "explanation": "Collapsing allele identity erases evidence for independent events on different branches. A shared loss of a histone mark need not reflect one shared mutation.",
-          "refs": [
-            "b-p22397650",
-            "b-p20501857"
-          ]
-        },
-        {
-          "question": "A marker correlates with longer survival in one treatment arm. What additional result would support its use to choose between therapies?",
-          "choices": [
-            "A higher prevalence of the marker in larger tumors",
-            "Evidence that the treatment effect differs according to marker status",
-            "Confirmation that the gene lies on 3p"
-          ],
-          "correct": 1,
-          "explanation": "A prognostic association may appear under several therapies. Treatment prediction concerns the contrast between therapies in defined marker groups.",
-          "refs": [
-            "b-p31486842",
-            "b-p32358509",
-            "b-p29867230"
-          ]
-        }
       ]
     },
     {
       "number": 10,
-      "title": "Metabolism, mTOR and the condition of the sample",
-      "question": "A clear cell tumor stores fat and has abundant glycolytic RNA. What evidence would show where its glucose actually goes?",
-      "takeaway": "Separate stored material, pathway activity and metabolic flux. Cell composition and loss of blood supply during sampling can change the readout.",
+      "title": "Metabolism, mTOR and specimen handling",
+      "takeaway": "Stored material, pathway activity and metabolic flux capture different aspects of metabolism. Cell composition and loss of blood supply during sampling can change the readout.",
       "sections": [
         {
           "title": "Why a clear cell can contain so much",
@@ -2118,7 +1845,7 @@
           ]
         },
         {
-          "title": "Test the proposed consequence in the same region",
+          "title": "Regional effects of an MTOR alteration",
           "text": "In a multiregion kidney cancer study, an MTOR mutation appeared in only part of one tumor. The distribution correlated with phosphorylation of S6 and 4EBP, readouts related to growth signaling. The investigators also tested activity of the altered kinase in a model. If DNA came from the positive region but the protein assay came from a negative one, the results could appear contradictory. Even matched phosphorylation supports pathway activity without identifying every upstream cause or proving drug sensitivity.",
           "refs": [
             "b-p22397650",
@@ -2140,42 +1867,12 @@
             "b-p30093597"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which measurement most directly addresses whether glucose carbon reaches the tricarboxylic acid cycle?",
-          "choices": [
-            "The size of a lipid droplet",
-            "Label from glucose measured in downstream metabolites",
-            "The RNA level of one mitochondrial enzyme"
-          ],
-          "correct": 1,
-          "explanation": "Tracking labeled carbon addresses use of a substrate. Droplet size describes storage and RNA abundance describes expression.",
-          "refs": [
-            "b-p30146487",
-            "b-p25829424"
-          ]
-        },
-        {
-          "question": "Why might ischemia bias a tumor-to-kidney comparison even with paired samples?",
-          "choices": [
-            "Tumor and nonmalignant tissue can change at different rates",
-            "Pairing necessarily removes all handling effects",
-            "Metabolic differences between the tissues require unequal collection times"
-          ],
-          "correct": 0,
-          "explanation": "In the sampling study, nonmalignant kidney was more susceptible to metabolic disruption. A shared interval can therefore change the two samples unequally.",
-          "refs": [
-            "b-p41213938"
-          ]
-        }
       ]
     },
     {
       "number": 11,
-      "title": "Papillary architecture and the many meanings of MET",
-      "question": "An old report says type 2 papillary RCC. A new report says MET gain. Do either of these labels identify a single mechanism?",
-      "takeaway": "Preserve historical labels when reading older studies. Distinguish chromosome gain, focal amplification, an activating MET variant and hereditary papillary RCC.",
+      "title": "Papillary architecture and MET alterations",
+      "takeaway": "Studies of papillary RCC have used different classifications over time. Chromosome gain, focal amplification, an activating MET variant and inherited susceptibility define different groups.",
       "sections": [
         {
           "title": "A papilla describes a structure",
@@ -2187,7 +1884,7 @@
           ]
         },
         {
-          "title": "Translate the historical terms carefully",
+          "title": "Historical papillary categories",
           "text": "The 2016 TCGA publication characterized 161 primary papillary carcinomas under the classification used at the time. The older type 1 group was enriched for MET alterations. Type 2 included several molecular groups, among them tumors with a TFE3 fusion and a highly methylated group associated with FH alterations. The 2022 WHO classification discontinued the routine type 1 and type 2 split. An archival type 2 label supplies context for a study. Assigning a current entity to a particular archived tumor requires its own pathology and molecular evidence.",
           "refs": [
             "b-p26536169",
@@ -2213,7 +1910,7 @@
           ]
         },
         {
-          "title": "Which copy did the tumor gain?",
+          "title": "Allele-specific gains",
           "text": "Investigators studied 16 tumors from just two people with hereditary papillary renal carcinoma. Every tumor carried an extra chromosome 7. Markers linked to the chromosome bearing the mutant MET allele had about twice the signal of markers linked to the other copy. This supports preferential duplication of the altered chromosome. A total copy count alone would have missed the imbalance. Sixteen tumors provide repeated examples in two inherited backgrounds, which limits how broadly their pattern can be generalized.",
           "refs": [
             "b-p9731534"
@@ -2228,45 +1925,15 @@
             "b-cabo-label"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A 2016 report describes type 2 papillary RCC. Which action preserves what is known?",
-          "choices": [
-            "Relabel it FH-deficient in every dataset",
-            "Keep the study label and look for tumor-specific evidence before reclassification",
-            "Infer an inherited MET mutation"
-          ],
-          "correct": 1,
-          "explanation": "Historical type 2 grouped biologically different tumors. A current molecular diagnosis requires more than that historical label.",
-          "refs": [
-            "b-p26536169",
-            "b-p36645398"
-          ]
-        },
-        {
-          "question": "Which counting unit best describes the chromosome 7 duplication study?",
-          "choices": [
-            "Sixteen independent families with the same MET variant",
-            "Sixteen people who each supplied two tumors",
-            "Two individuals who supplied 16 tumors"
-          ],
-          "correct": 2,
-          "explanation": "The investigators could examine a recurring event across tumors. The people, tumors and chromosome copies are different counting units.",
-          "refs": [
-            "b-p9731534"
-          ]
-        }
       ]
     },
     {
       "number": 12,
-      "title": "Chromophobe RCC and other pink tumors",
-      "question": "If a core contains cells packed with mitochondria, how much confidence should an oncocytic diagnosis carry?",
-      "takeaway": "Oncocytic describes an appearance shared by benign and malignant lesions. Interpret the nuclei, the distribution of staining, the sampled area and the family pattern together.",
+      "title": "Chromophobe RCC and oncocytic lesions",
+      "takeaway": "Benign and malignant lesions can share an oncocytic appearance. Nuclear features, staining distribution, sampling and family history help distinguish them.",
       "sections": [
         {
-          "title": "Look beyond the pink cytoplasm",
+          "title": "Features beyond eosinophilic cytoplasm",
           "text": "Eosinophilic means that material takes up the pink dye in a routine tissue stain. Oncocytic cells have abundant granular cytoplasm rich in mitochondria. A typical oncocytoma is a benign renal tumor with relatively uniform round nuclei and nested or tubular growth. In chromophobe RCC, sharply outlined cell borders, irregular wrinkled nuclei and pale halos around nuclei can be informative. The eosinophilic form can closely resemble oncocytoma, particularly when the biopsy shows only one small uniform area.",
           "refs": [
             "b-p29090117",
@@ -2317,41 +1984,12 @@
             "b-p15852235"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which finding most favors oncocytoma over chromophobe RCC in an otherwise typical nested tumor?",
-          "choices": [
-            "KIT positivity alone",
-            "Sparse isolated CK7-positive cells with uniform round nuclei",
-            "Diffuse CK7 staining with widespread wrinkled nuclei"
-          ],
-          "correct": 1,
-          "explanation": "The distribution of CK7 and nuclear morphology add information. KIT can label both, and a limited core can still be ambiguous.",
-          "refs": [
-            "b-p29090117"
-          ]
-        },
-        {
-          "question": "What does 65 of 130 describe in the Birt-Hogg-Dubé series?",
-          "choices": [
-            "The fraction of resected tumors classified as hybrid oncocytic lesions",
-            "The chance that a carrier will develop kidney cancer",
-            "The proportion of families with a pathogenic variant"
-          ],
-          "correct": 0,
-          "explanation": "Thirty people supplied 130 tumors. The series cannot turn a tumor-level fraction into a lifetime probability for a carrier.",
-          "refs": [
-            "b-p12459621"
-          ]
-        }
       ]
     },
     {
       "number": 13,
-      "title": "When a missing enzyme changes the diagnosis",
-      "question": "What does loss of FH staining or SDHB staining tell us about the enzyme, the gene and the family?",
-      "takeaway": "Tumor morphology and protein tests can identify enzyme deficiency. The DNA changes causing that deficiency and their presence outside the tumor are separate questions.",
+      "title": "Enzyme-deficient renal tumors",
+      "takeaway": "Morphology and protein tests can identify enzyme deficiency. Separate genetic evidence establishes the underlying alteration and whether it is present outside the tumor.",
       "sections": [
         {
           "title": "Neighboring reactions in mitochondrial metabolism",
@@ -2403,46 +2041,15 @@
             "b-p34949766"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Tumor cells retain FH protein but have a convincing abnormal 2SC signal. Which explanation is biologically plausible?",
-          "choices": [
-            "Any detectable FH protein guarantees normal catalysis",
-            "The finding proves the variant was inherited",
-            "A defective enzyme still carries the antibody’s recognition site"
-          ],
-          "correct": 2,
-          "explanation": "Immunoreactivity and enzymatic function can separate. 2SC reflects a downstream chemical change, and discordance merits molecular correlation.",
-          "refs": [
-            "b-p38145398",
-            "b-p36581128"
-          ]
-        },
-        {
-          "question": "What does tumor-specific loss of SDHB staining with intact controls support?",
-          "choices": [
-            "A constitutional SDHB mutation in every case",
-            "A defect in the SDH complex, which can involve another subunit",
-            "Loss of fumarate hydratase by definition"
-          ],
-          "correct": 1,
-          "explanation": "The complex can lose SDHB immunoreactivity when another subunit is affected. The series included a person with a germline SDHC alteration.",
-          "refs": [
-            "b-p25025441",
-            "b-p31299266"
-          ]
-        }
       ]
     },
     {
       "number": 14,
-      "title": "Rearrangements, amplification and other defining events",
-      "question": "A tumor stains for a transcription factor, yet the DNA probe result is negative. What could each test have seen?",
-      "takeaway": "Name the altered gene, the type of alteration and the assay. Protein expression, DNA rearrangement, copy gain and an expressed fusion are different observations.",
+      "title": "Rearrangements, amplification and expressed fusions",
+      "takeaway": "Protein expression, DNA rearrangement, copy gain and expression of a fusion are distinct observations. The assay determines which of them a reported finding supports.",
       "sections": [
         {
-          "title": "Separate TFE3 from TFEB",
+          "title": "TFE3 and TFEB alterations",
           "text": "Older publications often grouped these cancers as MiT family translocation RCC. In the 2022 WHO framework, TFE3-rearranged RCC and TFEB-altered RCC are distinct entities. TFE3-rearranged tumors can have papillary or nested architecture, clear or pink cytoplasm and rounded calcifications. They occur in adults as well as younger patients. Nuclear TFE3 staining can raise suspicion, but expression can vary with technical factors. Neither age nor a single strongly positive area establishes a rearrangement.",
           "refs": [
             "b-p36645398",
@@ -2497,47 +2104,15 @@
             "b-p42641476"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A tumor has strong nuclear TFE3 staining and closely paired break-apart probes. Which observation would most directly support a cryptic rearrangement?",
-          "choices": [
-            "A well-supported RNA junction between RBM10 and TFE3",
-            "More cytoplasm on a second section",
-            "A higher total number of cells staining for TFE3"
-          ],
-          "correct": 0,
-          "explanation": "A fusion junction provides sequence evidence for a rearrangement that may move the probes too little to resolve.",
-          "refs": [
-            "b-p28296677",
-            "b-p34148064"
-          ]
-        },
-        {
-          "question": "A TFEB assay reports abundant messenger RNA. What would help distinguish amplification from rearrangement?",
-          "choices": [
-            "Nuclear TFEB staining intensity alone",
-            "A second measurement of total TFEB messenger RNA",
-            "Copy-number and fusion evidence from assays able to detect each event"
-          ],
-          "correct": 2,
-          "explanation": "A high transcript level can occur through either mechanism. A copy-number test and a rearrangement test interrogate distinct possibilities.",
-          "refs": [
-            "b-p34148064",
-            "b-p30706129",
-            "b-p35048631"
-          ]
-        }
       ]
     },
     {
       "number": 15,
-      "title": "A high-grade tumor in the renal medulla",
-      "question": "What separates collecting duct carcinoma, renal medullary carcinoma and a carcinoma entering from the renal pelvis?",
-      "takeaway": "Use the center of growth, the architecture, the stain controls, hemoglobin context and molecular evidence. Collecting duct carcinoma is a diagnosis of exclusion.",
+      "title": "High-grade tumors of the renal medulla",
+      "takeaway": "The center of growth, architecture, staining controls, hemoglobin status and molecular findings narrow the differential diagnosis. Collecting duct carcinoma is a diagnosis of exclusion.",
       "sections": [
         {
-          "title": "Find the center of growth",
+          "title": "Location of the tumor center",
           "text": "A mass in the renal sinus may occupy medulla, pelvis and vessels at the time it is sampled. Infiltrating glands in a dense fibrous response, called desmoplasia, can suggest collecting duct carcinoma. A urothelial carcinoma extending from the pelvis can look similar. Look for a connection to abnormal urothelium, including carcinoma confined to its surface lining, and for a dominant tubular or glandular pattern in the medulla. A small core can miss the interface needed to settle the origin.",
           "refs": [
             "b-p33406251",
@@ -2546,7 +2121,7 @@
           ]
         },
         {
-          "title": "Read the panel as a comparison",
+          "title": "Comparative staining patterns",
           "text": "PAX8 can support renal tubular differentiation. GATA3 and p63 often support urothelial differentiation. Their overlap makes the full pattern important. A 2026 series examined another protein, merlin, encoded by NF2. Ten of 16 collecting duct carcinomas showed loss of merlin staining compared with none of 35 upper tract urothelial carcinomas. Only 13 collecting duct tumors had sequencing data, and protein loss did not always match an identifiable NF2 mutation. Preserved merlin therefore leaves collecting duct carcinoma in the differential.",
           "refs": [
             "b-p24071011",
@@ -2579,7 +2154,7 @@
           ]
         },
         {
-          "title": "State what is still unresolved",
+          "title": "Medullary features without a confirmed sickling disorder",
           "text": "A medullary-like carcinoma in a person without a demonstrated sickling disorder requires careful qualification. Older reports may use renal cell carcinoma unclassified with medullary phenotype. Review the actual hemoglobin evaluation and exclude other tumors with secondary SMARCB1 loss. FH-deficient RCC, ALK-rearranged RCC and invasive urothelial carcinoma are also important alternatives before accepting collecting duct carcinoma. If controls fail or only a tiny high-grade focus is present, a description of the unresolved differential can be more accurate than a definitive rare subtype.",
           "refs": [
             "b-p38145398",
@@ -2588,42 +2163,12 @@
             "b-p34116936"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A tumor lacks INI1 staining, but so do all neighboring stromal and inflammatory nuclei. What has the stain established?",
-          "choices": [
-            "A deletion of both SMARCB1 copies",
-            "A specific tumor subtype based on the absent signal",
-            "No interpretable tumor-specific loss because the control failed"
-          ],
-          "correct": 2,
-          "explanation": "Internal positive nuclei are needed to distinguish selective protein loss from failure of the stain across the specimen.",
-          "refs": [
-            "b-p38145398",
-            "b-p30980040"
-          ]
-        },
-        {
-          "question": "Why did the 20-case medullary series include protein-negative tumors without a FISH abnormality?",
-          "choices": [
-            "The probe assay cannot detect every inactivating sequence change",
-            "Normal copy number proves protein production",
-            "Sickle cell trait causes all control nuclei to lose INI1"
-          ],
-          "correct": 0,
-          "explanation": "Three tumors had no structural or copy change detected by FISH. Sequencing identified a pathogenic somatic SMARCB1 alteration in one of them.",
-          "refs": [
-            "b-p30980040"
-          ]
-        }
       ]
     },
     {
       "number": 16,
-      "title": "When a renal tumor raises a family question",
-      "question": "A tumor carries a pathogenic variant. What evidence establishes a hereditary predisposition, and what would it mean for relatives?",
-      "takeaway": "A tumor result can prompt a genetics assessment. Germline testing, the specific condition linked to the variant and the family history determine what can be inferred about inheritance.",
+      "title": "Hereditary renal cancer syndromes",
+      "takeaway": "A tumor result may suggest inherited susceptibility. Germline testing, the condition linked to the variant and family history determine what can be inferred about inheritance.",
       "sections": [
         {
           "title": "Clinical clues change the question",
@@ -2678,37 +2223,6 @@
           "refs": [
             "b-pdq",
             "b-p36905328"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A pathogenic VHL variant appears in about half the reads from a renal tumor. What best addresses whether it is constitutional?",
-          "choices": [
-            "A higher-depth repeat measurement of the same tumor",
-            "Appropriate clinical germline testing of non-tumor material",
-            "The presence of CAIX staining in the same tumor"
-          ],
-          "correct": 1,
-          "explanation": "Tumor purity and local copy number affect the observed fraction. Neither a protein stain nor a read fraction identifies the tissues in which the variant occurs.",
-          "refs": [
-            "b-p31050713",
-            "b-p36529447",
-            "b-p34343338"
-          ]
-        },
-        {
-          "question": "A parent has a confirmed constitutional heterozygous pathogenic FLCN variant. What does the usual one-in-two figure describe?",
-          "choices": [
-            "The chance of kidney cancer by age 46",
-            "The chance of an oncocytoma in each kidney",
-            "The probability of transmitting the variant in each pregnancy"
-          ],
-          "correct": 2,
-          "explanation": "Transmission concerns the allele. Disease penetrance and the types of tumors that develop among carriers are separate observations.",
-          "refs": [
-            "b-pdq",
-            "b-p12459621"
           ]
         }
       ]
@@ -4091,13 +3605,7 @@
       "name": "The core beside the mass",
       "presentation": "Fictional core from an enhancing outer renal mass discovered during a scan for an unrelated complaint.",
       "findings": "The specimen contains normal glomeruli, tubules and a small strip of scar. There is no specific benign lesion and no tissue explaining the solid imaging target.",
-      "question": "What conclusion fits this core?",
-      "choices": [
-        "The mass is an oncocytoma",
-        "The tissue is nondiagnostic for the mass",
-        "The sample establishes a benign cortical scar explaining the mass"
-      ],
-      "correct": 1,
+      "interpretation": "The tissue is nondiagnostic for the mass",
       "explanation": "The specimen confirms sampling of kidney tissue. It leaves the imaged target unexplained. Accuracy estimates restricted to diagnostic cores cannot turn this result into a benign classification.",
       "refs": [
         "b-p26901507",
@@ -4110,13 +3618,7 @@
       "name": "Two patterns in one clear cell tumor",
       "presentation": "Fictional resection of a well-defined cortical mass after a lower-grade core.",
       "findings": "Most areas show clear nests and branching vessels with complete CAIX membrane staining. A small region contains unequivocal rhabdoid cells with eccentric nuclei and dense pink inclusions.",
-      "question": "How does the new region affect the report?",
-      "choices": [
-        "It makes the underlying clear cell RCC WHO/ISUP grade 4",
-        "It requires a separate primary diagnosis unrelated to the carcinoma",
-        "It changes the anatomic stage by itself"
-      ],
-      "correct": 0,
+      "interpretation": "Rhabdoid differentiation establishes WHO/ISUP grade 4 in this clear cell RCC.",
       "explanation": "Rhabdoid differentiation warrants grade 4 in clear cell RCC regardless of its small extent. The underlying type remains relevant. Anatomic stage requires separate evidence of size and spread.",
       "refs": [
         "b-p24025520",
@@ -4130,13 +3632,7 @@
       "name": "The missing edge",
       "presentation": "Fictional resection of a small clear cell tumor with tubular and papillary growth.",
       "findings": "Bland nuclei line up away from the basement membrane. CK7 is strongly diffuse. CAIX outlines the basal and lateral membranes but spares the surface facing the lumen.",
-      "question": "Which entity best fits the combination?",
-      "choices": [
-        "Conventional clear cell RCC solely because CAIX is present",
-        "Papillary RCC solely because some papillae are present",
-        "Clear cell papillary renal cell tumor"
-      ],
-      "correct": 2,
+      "interpretation": "Clear cell papillary renal cell tumor",
       "explanation": "The orderly nuclear alignment, diffuse CK7 and cup-like CAIX pattern support clear cell papillary renal cell tumor. A single open outline in a conventional clear cell tumor would carry less weight.",
       "refs": [
         "b-p32150988",
@@ -4149,13 +3645,7 @@
       "name": "A third chromosome 7",
       "presentation": "Fictional papillary carcinoma in one of several bilateral renal masses.",
       "findings": "The morphology is classic papillary. A copy-number assay shows three chromosome 7 copies across most of the tumor. No MET sequence or constitutional test has been performed.",
-      "question": "What can the current molecular result establish?",
-      "choices": [
-        "The extra chromosome increases MET dosage without identifying a sequence change",
-        "The extra chromosome carries a specific activating MET mutation",
-        "The person has hereditary papillary renal carcinoma"
-      ],
-      "correct": 0,
+      "interpretation": "The extra chromosome increases MET dosage without identifying a sequence change",
       "explanation": "Chromosome counting shows dosage. In hereditary tumors, investigators needed additional allele-specific information to identify which chromosome was duplicated. The bilateral presentation can motivate a separate genetics assessment.",
       "refs": [
         "b-p26536169",
@@ -4168,13 +3658,7 @@
       "name": "An incomplete oncocytic pattern",
       "presentation": "Fictional small core from one of two renal masses.",
       "findings": "The cells have granular pink cytoplasm. KIT is positive. CK7 stains scattered cells and one broader patch. An occasional nucleus is wrinkled, and only one small area is represented.",
-      "question": "Which interpretation best reflects the available evidence?",
-      "choices": [
-        "Definite oncocytoma because KIT is present",
-        "An oncocytic neoplasm with an unresolved differential",
-        "Definite chromophobe RCC, WHO/ISUP grade 3"
-      ],
-      "correct": 1,
+      "interpretation": "An oncocytic neoplasm with an unresolved differential",
       "explanation": "Oncocytoma and chromophobe RCC share KIT expression. The limited mixed CK7 pattern and nuclear variation leave overlap. WHO/ISUP nuclear grading does not apply to chromophobe RCC.",
       "refs": [
         "b-p29090117",
@@ -4187,13 +3671,7 @@
       "name": "Retained protein, abnormal product",
       "presentation": "Fictional papillary and tubulocystic carcinoma with unusually prominent nucleoli.",
       "findings": "FH protein remains detectable. A validated 2SC assay shows striking abnormal staining in tumor cells. There are no germline results.",
-      "question": "Which explanation keeps the evidence aligned?",
-      "choices": [
-        "Retained FH staining excludes an enzyme defect",
-        "Positive 2SC establishes an inherited condition",
-        "An inactive but detectable FH protein remains possible"
-      ],
-      "correct": 2,
+      "interpretation": "An inactive but detectable FH protein remains possible",
       "explanation": "The protein stain measures an antigen and 2SC measures a biochemical consequence. Molecular assessment can clarify the discrepancy. Inheritance requires evidence beyond either tumor stain.",
       "refs": [
         "b-p38145398",
@@ -4206,13 +3684,7 @@
       "name": "A missing granular signal",
       "presentation": "Fictional resection first described as an oncocytic tumor.",
       "findings": "Fluffy pink cytoplasm contains vacuoles and inclusions. Tumor cells lack granular SDHB staining, adjacent tubules retain it and SDHA is retained.",
-      "question": "Which inference is best supported?",
-      "choices": [
-        "An SDH complex defect is supported, with the causal gene unresolved",
-        "The exact SDHB variant is known",
-        "The tumor must be a benign oncocytoma"
-      ],
-      "correct": 0,
+      "interpretation": "An SDH complex defect is supported, with the causal gene unresolved",
       "explanation": "The SDHB stain can disappear with defects in different SDH subunits. Intact adjacent tubules support interpretation of selective loss, while DNA and constitutional status remain separate questions.",
       "refs": [
         "b-p25025441",
@@ -4225,13 +3697,7 @@
       "name": "When the probes remain close",
       "presentation": "Fictional papillary and nested tumor with strong nuclear TFE3 staining.",
       "findings": "Break-apart FISH shows no convincing split. RNA from the small initial specimen fails its quality assessment. No expressed junction can be evaluated.",
-      "question": "What should the report preserve?",
-      "choices": [
-        "A confirmed fusion based on staining alone",
-        "Discordant evidence and an unresolved rearrangement status",
-        "Exclusion of rearrangement by two independent negative tests"
-      ],
-      "correct": 1,
+      "interpretation": "Discordant evidence and an unresolved rearrangement status",
       "explanation": "A short inversion can escape the DNA probe assay. Failed RNA testing supplies no negative evidence, and TFE3 staining can vary across laboratories. A later informative RNA result could resolve this question.",
       "refs": [
         "b-p28296677",
@@ -4244,13 +3710,7 @@
       "name": "A medullary network",
       "presentation": "Fictional infiltrative medullary tumor in a young adult with documented sickle cell trait.",
       "findings": "The tumor forms a net-like pattern with inflammation and necrosis. INI1 is absent in tumor nuclei but retained in inflammatory cells. FH is retained and there is no abnormal 2SC signal.",
-      "question": "Which diagnosis deserves priority?",
-      "choices": [
-        "Collecting duct carcinoma based on location alone",
-        "Upper tract urothelial carcinoma based on the central mass",
-        "SMARCB1-deficient renal medullary carcinoma"
-      ],
-      "correct": 2,
+      "interpretation": "SMARCB1-deficient renal medullary carcinoma",
       "explanation": "The combination of hemoglobin status, medullary growth and controlled loss of INI1 strongly supports renal medullary carcinoma. The same location by itself would leave several alternatives.",
       "refs": [
         "b-p38145398",
@@ -4263,13 +3723,7 @@
       "name": "Follow the abnormal lining",
       "presentation": "Fictional central tumor involving the edge of the renal pelvis.",
       "findings": "A surface component of high-grade urothelial carcinoma in situ is continuous with infiltrating carcinoma. Tumor nuclei are strongly positive for GATA3 and p63 and negative for PAX8.",
-      "question": "Which origin best accounts for the combined findings?",
-      "choices": [
-        "Urothelium of the upper urinary tract",
-        "Collecting ducts of the medulla",
-        "Cortical cells of a conventional clear cell carcinoma"
-      ],
-      "correct": 0,
+      "interpretation": "The findings favor an upper urinary tract urothelial origin.",
       "explanation": "The direct connection to abnormal urothelium gives anatomic evidence of origin. The marker combination adds support. None of the individual stains can establish the same inference alone.",
       "refs": [
         "b-p24071011",
@@ -4281,13 +3735,7 @@
       "name": "A variant found in the tumor",
       "presentation": "Fictional bilateral renal presentation with hybrid oncocytic features and a history of lung cysts.",
       "findings": "One tumor carries FLCN c.1285dup on transcript NM_144997.7. The fraction of variant reads is near one half. No non-tumor DNA was examined.",
-      "question": "What would directly address constitutional status?",
-      "choices": [
-        "The number of additional kidney lesions",
-        "Appropriate clinical germline testing with counseling",
-        "Repeating the tumor assay to confirm the same read fraction"
-      ],
-      "correct": 1,
+      "interpretation": "Clinical germline testing with counseling can clarify constitutional status.",
       "explanation": "This constellation is compatible with Birt-Hogg-Dubé syndrome. A tumor-only read fraction cannot prove transmission risk. Germline testing asks whether the alteration is present outside the tumor.",
       "refs": [
         "b-pdq",

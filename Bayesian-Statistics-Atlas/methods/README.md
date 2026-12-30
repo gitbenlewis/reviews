@@ -16,16 +16,16 @@ From the extracted archive root or chapter directory, use Python 3.10+ with NumP
 | Location | Meaning |
 | --- | --- |
 | `data/labs.json` and `data/figures.json` | Default settings, assumptions, derivations, labels and printed interpretations for each numbered lab. |
-| `data/lessons.json`, `data/units.json`, `data/terms.json` | Each unit spans six lessons. Each lab spans three. Quiz answers are zero-based indexes. |
-| `data/cases.json`, `data/audit.json` | Investigation prompts, worked readings and one annotated counterexample. |
+| `data/lessons.json`, `data/units.json`, `data/terms.json` | Each theme groups six methods. Three methods share an interactive analysis. Numeric identifiers preserve source mappings and reader links. |
+| `data/cases.json`, `data/audit.json` | Linked case analyses, worked interpretations and an annotated counterexample. |
 | `data/exercises.json` | Matched exercise IDs and results. Program sources are supplied in the examples ZIP. |
-| `data/sources.json`, `tables/claims.csv` | Numbered claim links, access type, locator, year, lesson range, review date and scope limits. |
+| `data/sources.json`, `tables/claims.csv` | Numbered claim links, access type, locator, year, topic range, review date and scope limits. |
 | `data/inputs/aml.json` and `tables/arms.csv` | Synthetic input revision, hashes, selected count per endpoint, arm denominators and nested numerators. |
 | `data/diagnostics.json` | Exact target, retained and warmup states by seed and chain, draws, rank bins, autocorrelations and calibration ranks. |
 | `data/results/checkpoints.json`, `tables/checkpoints.csv` | Unrounded reference values, units, inputs and independent method for each result. |
 | `src/math.js`, `analysis/` and `tests/` | No-network reader calculations, independent computations and numerical tests. |
 
-The ZIP includes UTF-8 CSV tables and source JSON. In a CSV, fields containing multiple values use JSON notation. The answer table labels options A through C and marks each with a Boolean. Table values are probability fractions unless the unit states otherwise. A percentage point equals 0.01 in a rate difference. Screen labels round only at the end. Use the lab's calculation panel for a JSON export of an individual setting.
+The ZIP includes UTF-8 CSV tables and source JSON. In a CSV, fields containing multiple values use JSON notation. Table values are probability fractions unless the unit states otherwise. A percentage point equals 0.01 in a rate difference. Screen labels round only at the end. Use the analysis panel for a JSON export of an individual setting.
 
 ## Conventions fixed for the exercises
 

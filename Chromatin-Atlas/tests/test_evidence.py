@@ -50,14 +50,16 @@ class EvidenceTests(unittest.TestCase):
             self.assertTrue({v["first"], v["second"]} <= assays)
         for lesson in DATA["lessons"]:
             self.assertIn(lesson["id"][0], groups)
-            self.assertTrue(all(q and a for q, a in lesson["checks"]))
+            self.assertTrue(lesson["lead"] and lesson["risk"])
+            self.assertNotIn("checks", lesson)
         self.assertEqual({v["lab"] for v in DATA["lessons"]}, labs)
         self.assertEqual({k for case in DATA["cases"] for k in case["labs"]}, labs)
         for case in DATA["cases"]:
             self.assertTrue(set(case["lessons"]) <= lessons)
-            for step in case["steps"]:
-                self.assertIn(step["correct"], range(len(step["choices"])))
-                self.assertTrue(step["why"])
+            self.assertTrue(case["observations"])
+            for note in case["observations"]:
+                self.assertTrue(note["heading"] and note["text"])
+                self.assertNotIn("choices", note)
         for v in DATA["reported"]:
             exercise = next(lab for lab in DATA["exercises"] if lab["id"] == v["lab"])
             self.assertIn(v["source"], exercise["sources"])

@@ -28,9 +28,8 @@ async function fits(page) {
 }
 
 async function smoke(page) {
-  await page.locator('button[data-opening="0"]').press('Enter');
   assert.match(await page.locator('.visit-track').innerText(),/150[\s\S]+210/);
-  await page.locator('#opening-answer a').press('Enter');
+  await page.locator('a[href="#lab/1"]').first().press('Enter');
   await page.locator('[data-key="n"]').first().waitFor();
   assert.match(await result(page),/36\.77%/);
   await choose(page,'n',0);
@@ -38,7 +37,7 @@ async function smoke(page) {
   assert.ok(await page.locator('[data-key="n"][data-value="0"]').evaluate(el=>el===document.activeElement&&getComputedStyle(el).outlineStyle!=='none'));
   await page.locator('[data-reset]').press('Enter');
   assert.match(await result(page),/26\.42%/);
-  await page.locator('.after-lab a[href="#lab/4"]').press('Enter');
+  await go(page,'lab/4');
   await page.locator('[data-key="visit"]').first().waitFor();
   await choose(page,'visit','failed');
   assert.match(await result(page),/60 days/);
@@ -166,36 +165,22 @@ async function checks(page,d){
   for(const l of d.lessons){
     await go(page,'lesson/'+l.id);
     assert.equal(await page.locator('h1').textContent(),l.title);
-    await page.locator('summary').first().press('Enter');
-    await page.locator('[data-answer="'+(1-l.answer)+'"]').press('Enter');
-    assert.equal(await page.locator('.wrong').count(),1);
-    await page.locator('[data-answer="'+l.answer+'"]').press('Enter');
-    assert.equal(await page.locator('.right').count(),1);
+    assert.ok((await page.locator('.prose').innerText()).includes(l.method));
+    assert.equal(await page.locator('[data-quiz], [data-answer]').count(),0);
     await fits(page);
   }
   for(const c of d.cases.cases){
     await go(page,'case/'+c.id);
-    for(const [i,answer] of c.feedback.entries()){
-      await page.locator('[data-answer="'+i+'"]').press('Enter');
-      assert.ok((await page.locator('.feedback').innerText()).includes(answer));
-    }
+    assert.ok((await page.locator('.prose').innerText()).includes(c.finding));
     await fits(page);
   }
   await go(page,'capstone');
-  for(const [i,p] of d.cases.capstone.parts.entries()){
-    const q=page.locator('[data-quiz="audit-'+i+'"]');
-    await q.locator('[data-answer="'+(1-p.answer)+'"]').press('Enter');
-    assert.equal(await q.locator('.wrong').count(),1);
-    await q.locator('[data-answer="'+p.answer+'"]').press('Enter');
-    assert.equal(await q.locator('.right').count(),1);
+  const text=await page.locator('main').innerText();
+  const audit=(await save(page,'[data-audit-save]')).toString();
+  for(const item of [d.cases.capstone.conclusion,...d.cases.capstone.parts.map(p=>p.finding)]){
+    assert.ok(text.includes(item));
+    assert.ok(audit.includes(item));
   }
-  assert.ok((await page.locator('#audit-summary').innerText()).includes(d.cases.capstone.conclusion));
-  const audit=await save(page,'[data-audit-save]');
-  assert.ok(audit.toString().includes(d.cases.capstone.conclusion));
-  await page.locator('[data-audit-reset]').press('Enter');
-  assert.equal(await page.locator('.right').count(),0);
-  await go(page,'lesson/1');
-  assert.equal(await page.locator('.right').count(),1);
 }
 async function visitAll(page,d){
   const pages=['home','lessons','labs','cases','library','method','glossary','sources','studies','downloads','capstone',
@@ -248,7 +233,7 @@ async function downloads(page,dir){
   await page.goto(pathToFileURL(file).href+'#lab/4?visit=detected&scan=210');
   assert.match(await result(page),/120 days/);
   await go(page,'lesson/1');
-  assert.equal(await page.locator('.right,.wrong').count(),0);
+  assert.ok((await page.locator('.prose').innerText()).includes('specimen'));
   await go(page,'downloads');
   assert.ok((await save(page,'[download$="-evidence.zip"]')).equals(get('evidence')));
 }
@@ -288,7 +273,7 @@ async function run(){
       await downloads(page,tmp);
       await page.close();
       assert.deepEqual(errors,[]);
-      console.log('PASS',disk?'offline file':'local HTTP',width+'px',d.lessons.length,'lessons,',d.labs.length,'labs,',d.results.length,'results,',d.sources.length,'sources, cases, keyboard, reset and downloads');
+      console.log('PASS',disk?'offline file':'local HTTP',width+'px',d.lessons.length,'topics,',d.labs.length,'analyses,',d.results.length,'results,',d.sources.length,'sources, cases, keyboard, reset and downloads');
     }
   }finally{
     server.close();

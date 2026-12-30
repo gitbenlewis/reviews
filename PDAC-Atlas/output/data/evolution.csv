@@ -1,6 +1,6 @@
 ﻿id,time,name,site,parent,events,uncertain,question,interpretation,refs,locators,urls
 e-duct,Earlier tissue,A duct lesion,Pancreas,,"KRAS G12D
-Shared marker A",No direct lineage test,Did this exact focus seed the cancer?,The shared driver and a fictional lineage marker are compatible with common ancestry. An unsampled sister clone could also have given rise to the invasive tumor.,"e-yach
+Shared marker A",No direct lineage test,Origin of the cancer,The shared driver and a fictional lineage marker are compatible with common ancestry. An unsampled sister clone could also have given rise to the invasive tumor.,"e-yach
 e-notta
 e-mak
 e-forest
@@ -19,7 +19,7 @@ https://pubmed.ncbi.nlm.nih.gov/40511613/"
 e-core,Diagnosis,An invasive core,Pancreas,e-duct,"KRAS G12D
 Shared marker A
 TP53 alteration
-CDKN2A loss",Order of suppressor events,Which changes can be ordered?,The sample carries two new tumor suppressor findings. Their order within this branch is unresolved. Complex genomic events can affect multiple loci at once.,"e-yach
+CDKN2A loss",Order of suppressor events,Order of molecular changes,The sample carries two new tumor suppressor findings. Their order within this branch is unresolved. Complex genomic events can affect multiple loci at once.,"e-yach
 e-notta
 e-mak
 e-forest
@@ -39,7 +39,7 @@ e-liver,Month 9,A liver lesion,Liver,e-core,"KRAS G12D
 Shared marker A
 TP53 alteration
 CDKN2A loss
-Branch marker B",Other distant deposits,Which observations support a shared lineage?,The sampled primary and this metastasis share several findings. Marker B distinguishes this biopsy in the current set. Sampling cannot date the first cell that reached the liver.,"e-yach
+Branch marker B",Other distant deposits,Evidence for shared lineage,The sampled primary and this metastasis share several findings. Marker B distinguishes this biopsy in the current set. Sampling cannot date the first cell that reached the liver.,"e-yach
 e-notta
 e-mak
 e-forest
@@ -59,7 +59,7 @@ e-lung,Month 11,A lung lesion,Lung,e-core,"KRAS G12D
 Shared marker A
 TP53 alteration
 CDKN2A loss
-Branch marker C",Presence in unexamined sites,Must the lung lesion descend from the sampled liver lesion?,Marker C and the absence of a B call support a sister branch in this fictional tree. The later scan date does not prove later seeding. Other histories can fit limited samples.,"e-yach
+Branch marker C",Presence in unexamined sites,Ancestry of the lung lesion,Marker C and the absence of a B call support a sister branch in this fictional tree. The later scan date does not prove later seeding. Other histories can fit limited samples.,"e-yach
 e-notta
 e-mak
 e-forest
@@ -80,7 +80,7 @@ Shared marker A
 TP53 alteration
 CDKN2A loss
 Branch marker B
-KRAS copy gain",When the gain first occurred,Did the copy gain start during therapy?,A later sample reveals a new signal. A rare subclone could already have carried the gain. An association with progression alone cannot prove that it caused resistance.,"e-yach
+KRAS copy gain",When the gain first occurred,Timing of copy gain,A later sample reveals a new signal. A rare subclone could already have carried the gain. An association with progression alone cannot prove that it caused resistance.,"e-yach
 e-notta
 e-mak
 e-forest
@@ -100,7 +100,7 @@ e-blood,Month 16,A paired blood draw,Plasma,,"KRAS G12D
 TP53 alteration
 Branch marker B
 Branch marker C
-KRAS copy gain",Lesion of origin and unobserved events,Does a mixed plasma signal define one new clone?,Blood can contain DNA from several branches. Seeing B and C in one tube does not establish that a single cell carries both. No branch is drawn from a tissue sample to plasma.,"e-yach
+KRAS copy gain",Lesion of origin and unobserved events,Mixed signals in plasma,Blood can contain DNA from several branches. Seeing B and C in one tube does not establish that a single cell carries both. No branch is drawn from a tissue sample to plasma.,"e-yach
 e-notta
 e-mak
 e-forest

@@ -3,7 +3,6 @@
     {
       "id": 25,
       "title": "Two visits from a respiratory virus",
-      "question": "Can immunity shorten an illness even when a virus gets inside a cell?",
       "lead": "Return to the fictional airway. On the first visit, a virus reaches a patch of lining cells. On a later visit, the same virus meets a surface that may already carry specific antibody. Start the clock just before each exposure.",
       "sections": [
         {
@@ -15,14 +14,14 @@
           ]
         },
         {
-          "title": "Follow the antigen to a node",
+          "title": "Antigen delivery to a lymph node",
           "text": "A dendritic cell can carry viral material to a draining lymph node and display pieces of it to T cells. Selected T cells multiply. Some return to the airway, where cytotoxic T cells can recognize viral peptides on infected cells and kill those cells. With help from T cells, selected B cells give rise to antibody producers. An antibody can intercept a free virus before entry. Killing an infected cell addresses a later problem.",
           "refs": [
             "a-resp"
           ]
         },
         {
-          "title": "What changed before the second visit?",
+          "title": "Defenses present before re-exposure",
           "text": "Specific antibody in mucus may intercept the virus immediately. Resident memory cells can act locally, and other memory cells expand over time. Innate sensing still matters if cells become infected. In England’s Flu Watch study, researchers examined participants with evidence of influenza infection. Symptomatic, laboratory-confirmed influenza A was less common among those with pre-existing T cells that recognized a viral protein. This association leaves open which cells acted in their airways.",
           "refs": [
             "a-resp",
@@ -58,35 +57,12 @@
           "a-ifn"
         ]
       },
-      "takeaway": "Keep three outcomes separate when comparing visits. Infection may be prevented, cleared sooner or accompanied by less injury.",
       "lab": 2,
-      "quiz": [
-        {
-          "prompt": "Which defense could act on a viral particle before it enters the first cell?",
-          "choices": [
-            "Newly expanded T cells in a node",
-            "Specific IgA already in mucus",
-            "Recognition of a viral peptide on an infected cell"
-          ],
-          "answer": 1,
-          "explain": "IgA can bind the particle immediately. A cytotoxic T cell needs a cell displaying the peptide, and expansion takes time."
-        },
-        {
-          "prompt": "Among people already infected, a study finds fewer symptomatic cases in one group. What can it address?",
-          "choices": [
-            "Whether exposure was prevented",
-            "Whether all infection was blocked",
-            "Whether symptoms differed among infected people"
-          ],
-          "answer": 2,
-          "explain": "The study has selected people with evidence of infection. To assess infection prevention, the comparison also needs people at risk who remained uninfected."
-        }
-      ]
+      "summary": "Preventing infection, clearing it sooner and limiting tissue injury are different outcomes."
     },
     {
       "id": 26,
-      "title": "An extracellular bacterium changes location",
-      "question": "Why does a bacterium in the nose pose a different problem when it reaches blood?",
+      "title": "Extracellular bacteria at surfaces and in blood",
       "lead": "Pneumococcus is a bacterium that can live quietly in the upper airway. For a fictional comparison, picture the same kind of bacterium outside host cells in two places, first on the nasal lining and then in blood.",
       "sections": [
         {
@@ -142,35 +118,12 @@
           "a-pneu"
         ]
       },
-      "takeaway": "Location determines which defenses can reach a bacterium. A complement fragment can connect soluble recognition to cellular uptake.",
       "lab": 4,
-      "quiz": [
-        {
-          "prompt": "Why can a nasal sample positive for pneumococcus come from someone who feels well?",
-          "choices": [
-            "Carriage can occur without disease.",
-            "A nasal sample documents entry into blood.",
-            "A capsule rules out recognition by antibodies."
-          ],
-          "answer": 0,
-          "explain": "The sample establishes a location. Bacteria can live on a mucosal surface without invading another compartment."
-        },
-        {
-          "prompt": "What can remain after C3b is converted to iC3b?",
-          "choices": [
-            "The same capacity to amplify C3 cleavage",
-            "Proof of bacterial killing",
-            "A tag that phagocytes can recognize"
-          ],
-          "answer": 2,
-          "explain": "Processing limits amplification while retaining a ligand for receptors such as CR3. Engulfment and killing need additional steps."
-        }
-      ]
+      "summary": "Location determines which defenses can reach a bacterium. A complement fragment can connect soluble recognition to cellular uptake."
     },
     {
       "id": 27,
-      "title": "When a bacterium is inside a macrophage",
-      "question": "How can a helper T cell assist a macrophage with a target it cannot reach directly?",
+      "title": "Bacteria inside macrophages",
       "lead": "An immune cell has swallowed a bacterium. That image might look like the end of an infection. In tuberculosis, some bacteria can persist inside macrophages. The next question concerns what happens inside the cell that did the swallowing.",
       "sections": [
         {
@@ -189,7 +142,7 @@
           ]
         },
         {
-          "title": "Read a cluster of cells carefully",
+          "title": "Evidence from cell clusters",
           "text": "A granuloma is an organized collection of immune cells, often including macrophages and lymphocytes. Researchers staining human lymph nodes affected by tuberculosis found both cell types in these structures. A cluster can bring signals close to their targets and help contain infection. Tissue damage can develop there too. A tissue section gives a picture of the cells present at sampling. It cannot establish that all the bacteria inside that structure have died.",
           "refs": [
             "a-tb",
@@ -227,35 +180,12 @@
           "a-tb"
         ]
       },
-      "takeaway": "An engulfed microbe may survive. A lymphocyte can change the fate of an intracellular target by signaling to the cell that contains it.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "What observation would separate uptake from successful killing?",
-          "choices": [
-            "A macrophage with a visible phagosome",
-            "A helper T cell near a macrophage",
-            "Evidence that the enclosed bacteria have lost viability"
-          ],
-          "answer": 2,
-          "explain": "Viability concerns whether bacteria remain alive. Neither location inside a cell nor the arrival of a partner establishes that outcome."
-        },
-        {
-          "prompt": "A macrophage lacks a working interferon gamma receptor. Which measurement could still appear normal?",
-          "choices": [
-            "Interferon gamma released by a neighboring T cell",
-            "Interferon gamma–induced gene expression in that macrophage",
-            "STAT1 activation in that macrophage in response to interferon gamma"
-          ],
-          "answer": 0,
-          "explain": "Production in one cell and reception in another are distinct. Measuring cytokine release misses a defect on the receiving side."
-        }
-      ]
+      "summary": "An engulfed microbe may survive. A lymphocyte can change the fate of an intracellular target by signaling to the cell that contains it."
     },
     {
       "id": 28,
-      "title": "A fungus at the surface and deeper inside",
-      "question": "Why can a person have trouble controlling yeast at one site but retain defenses at another?",
+      "title": "Fungal defenses at the surface and in tissue",
       "lead": "Candida albicans is a yeast that can live in the mouth and digestive tract without causing disease. Compare a patch of inflammation at the mouth lining with an infection in a deeper organ. Different protective steps become visible.",
       "sections": [
         {
@@ -309,35 +239,12 @@
           "a-fungi"
         ]
       },
-      "takeaway": "Name the affected tissue before explaining a defense against fungi. The same organism can expose different weaknesses at different sites.",
       "lab": 3,
-      "quiz": [
-        {
-          "prompt": "Which observation most directly supports a role for IL-17 at human barriers?",
-          "choices": [
-            "Yeast recovered from a healthy mouth",
-            "Persistent mucosal infections in people with impaired IL-17 signaling",
-            "A high antibody concentration in blood"
-          ],
-          "answer": 1,
-          "explain": "The human genetic observations connect a disrupted pathway with disease at particular sites. The mere presence of yeast does not show injury."
-        },
-        {
-          "prompt": "A blood count shows many neutrophils. Which question about a deep fungal infection remains open?",
-          "choices": [
-            "Did the cells reach the affected tissue?",
-            "Was the blood devoid of neutrophils?",
-            "Were circulating neutrophils detectable at sampling?"
-          ],
-          "answer": 0,
-          "explain": "A blood count measures circulating cells. Arrival and function inside a particular organ require separate evidence."
-        }
-      ]
+      "summary": "The same fungus can expose different weaknesses at different sites."
     },
     {
       "id": 29,
-      "title": "A worm is too large to engulf",
-      "question": "How does a tissue respond to a target much larger than an immune cell?",
+      "title": "Immune responses to parasitic worms",
       "lead": "Imagine an adult parasitic worm in the intestine. A single neutrophil cannot swallow it. Instead, immune signals can change how the intestine moves, how much mucus it makes and how it repairs damage along the way.",
       "sections": [
         {
@@ -393,39 +300,16 @@
           "a-il13"
         ]
       },
-      "takeaway": "Immune signals can enlist an entire tissue in defense. Expulsion, repair and persistent infection are distinct outcomes.",
       "lab": 3,
-      "quiz": [
-        {
-          "prompt": "Which change can help an intestine remove a target too large for one cell to engulf?",
-          "choices": [
-            "Engulfment of an adult worm by a single neutrophil",
-            "Slower replacement of the lining and less intestinal movement",
-            "Increased mucus and intestinal contractions"
-          ],
-          "answer": 2,
-          "explain": "These tissue changes can help sweep a worm along. The evidence for this combination comes largely from experimental infections in mice."
-        },
-        {
-          "prompt": "A person with a known chronic worm infection reports no symptoms. What remains possible?",
-          "choices": [
-            "A lack of symptoms establishes clearance.",
-            "Regulation may limit injury while infection persists.",
-            "A lack of symptoms rules out parasite recognition."
-          ],
-          "answer": 1,
-          "explain": "Symptoms reflect many processes, including injury. Regulatory responses can coexist with recognition and continuing infection."
-        }
-      ]
+      "summary": "Immune signals can enlist an entire tissue in defense. Expulsion, repair and persistent infection are distinct outcomes."
     },
     {
       "id": 30,
-      "title": "A cut closes without an infection",
-      "question": "What starts inflammation after damage, and what brings the response to an end?",
-      "lead": "Move from the fictional airway to a shallow cut in the skin. In this version of the story, there is tissue damage and no evidence of infection. The wound edge still becomes warm and red. Which signals could explain that?",
+      "title": "Inflammation and repair after a cut",
+      "lead": "In this fictional example a shallow cut turns warm and red despite the absence of evidence for infection. Damaged tissue can trigger inflammation.",
       "sections": [
         {
-          "title": "Damage is enough to start",
+          "title": "Tissue damage as a trigger",
           "text": "A broken vessel exposes surfaces that activate platelets and clotting. The clot slows bleeding and provides a temporary scaffold. Injured cells release material that nearby cells can recognize as a sign of damage. Chemical signals recruit neutrophils from blood, and local blood vessels change. This response to injury without infection is called sterile inflammation. If microbes enter the cut, additional recognition pathways can join the response. Redness alone cannot tell those versions apart.",
           "refs": [
             "a-wound",
@@ -433,7 +317,7 @@
           ]
         },
         {
-          "title": "Clear the cells that came to help",
+          "title": "Removal of recruited cells",
           "text": "Some recruited neutrophils enter apoptosis, an organized form of cell death. Macrophages recognize and engulf them in a process called efferocytosis. Removing these cells before they spill their contents can reduce further injury. Engulfment can also change which signals a macrophage sends to its neighbors. As recruitment slows and cleanup proceeds, inflammation can resolve. The tissue is doing active work even while the visible redness fades.",
           "refs": [
             "a-skin",
@@ -442,7 +326,7 @@
           ]
         },
         {
-          "title": "Replace a barrier and remodel a scaffold",
+          "title": "Barrier repair and remodeling",
           "text": "Keratinocytes, the main cells in the outer skin, move across the wound and divide. Fibroblasts build a supporting matrix that includes collagen. Macrophages and some tissue T cells contribute signals that influence repair. These activities overlap with inflammation, and remodeling can continue after the surface closes. Returning to the airway story, a repaired barrier is a plausible outcome in both tissues. A new antigen-specific memory response requires additional evidence.",
           "refs": [
             "a-skin",
@@ -478,36 +362,13 @@
           "a-repair"
         ]
       },
-      "takeaway": "Inflammation can start with damage alone. Removing spent cells and rebuilding tissue help the response end.",
       "lab": 8,
-      "quiz": [
-        {
-          "prompt": "Which finding fits a cut with no infection?",
-          "choices": [
-            "Platelet activation and neutrophil recruitment",
-            "A requirement for antibodies specific to a new microbe",
-            "An absence of signals from injured cells"
-          ],
-          "answer": 0,
-          "explain": "Damage signals and clotting can initiate local defense on their own. Early recruitment does not establish that microbes are present."
-        },
-        {
-          "prompt": "Dying neutrophils remain in a wound because macrophages clear them poorly. What is a likely consequence?",
-          "choices": [
-            "Earlier completion of cleanup",
-            "Less risk of cell contents escaping into tissue",
-            "Longer exposure to material released by dying cells"
-          ],
-          "answer": 2,
-          "explain": "Efferocytosis contains cell contents and can help change local signals. Impaired cleanup may prolong inflammatory stimulation."
-        }
-      ]
+      "summary": "Inflammation can start with damage alone. Removing spent cells and rebuilding tissue help the response end."
     },
     {
       "id": 31,
-      "title": "Checking new receptors for self-recognition",
-      "question": "What happens when a newly made receptor recognizes the body’s own material?",
-      "lead": "Imagine a developing B cell whose first receptor binds tightly to a protein from its own body. Its receptor arose through the same process that makes recognition of new infections possible. What can the developing cell do next?",
+      "title": "Self-recognition during lymphocyte development",
+      "lead": "A developing B cell can produce a receptor that recognizes a protein in its own body. The same process also makes recognition of new infections possible.",
       "sections": [
         {
           "title": "A second chance in the marrow",
@@ -556,41 +417,18 @@
         "caption": "This is one route in marrow. Strongly self-reactive cells may also die, and developing T cells undergo selection in the thymus."
       },
       "zoom": {
-        "title": "How does a thymus display a distant organ’s proteins?",
+        "title": "Tissue-specific proteins in the thymus",
         "text": "Some epithelial cells in the inner thymus make proteins usually associated with other organs. A regulator called AIRE helps turn on genes for many of these proteins. Peptides from them can then participate in T cell selection. In people, damaging variants of AIRE can allow autoimmunity against several organs. Other regulators also help generate this display, and even a functioning thymus offers a limited sample of the body’s antigens.",
         "refs": [
           "a-central"
         ]
       },
-      "takeaway": "Central tolerance changes the developing cell population through editing, deletion and selection of regulatory cells. Some self-reactive cells still circulate.",
       "lab": 5,
-      "quiz": [
-        {
-          "prompt": "An immature B cell replaces its light chain after binding self. What can change directly?",
-          "choices": [
-            "The antibody class specified by its heavy chain",
-            "The antigen that its receptor binds",
-            "The peptide-binding groove of its HLA molecules"
-          ],
-          "answer": 1,
-          "explain": "A different light chain can reshape this cell’s binding site. Other B cells keep their own rearrangements."
-        },
-        {
-          "prompt": "Why would removing every T cell capable of recognizing self HLA create a problem?",
-          "choices": [
-            "B cell receptors need HLA to bind free antigen.",
-            "It would prevent dendritic cells from producing HLA.",
-            "Conventional T cells need self HLA to recognize displayed microbial peptides."
-          ],
-          "answer": 2,
-          "explain": "Selection preserves useful recognition of self HLA while limiting potentially harmful responses to self peptides."
-        }
-      ]
+      "summary": "Central tolerance changes the developing cell population through editing, deletion and selection of regulatory cells. Some self-reactive cells still circulate."
     },
     {
       "id": 32,
       "title": "Restraint after cells leave the thymus",
-      "question": "How can two T cells that recognize the same peptide respond differently?",
       "lead": "In a fictional lymph node, a dendritic cell displays a piece of an ordinary tissue protein. One passing T cell has a receptor that fits. Another nearby T cell is already influencing how much stimulation the dendritic cell can provide.",
       "sections": [
         {
@@ -645,35 +483,12 @@
           "a-treg"
         ]
       },
-      "takeaway": "An antigen-presenting cell can carry the same peptide while changing the additional signals it offers to the next T cell.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "What is anergy in this example?",
-          "choices": [
-            "A living T cell responds poorly to later stimulation.",
-            "A developing cell replaces an antibody light chain.",
-            "An antigen is removed from the body."
-          ],
-          "answer": 0,
-          "explain": "Anergy changes how the existing cell responds. Receptor editing and antigen clearance change other parts of the interaction."
-        },
-        {
-          "prompt": "A regulatory cell removes CD86 from a dendritic cell. Which interaction may become less frequent?",
-          "choices": [
-            "Binding of antibody to free antigen",
-            "Engagement of CD28 on another T cell",
-            "Recognition of a peptide by a T cell receptor, if display is unchanged"
-          ],
-          "answer": 1,
-          "explain": "CD86 can engage CD28. Removing CD86 can reduce co-stimulation even while peptide presentation continues."
-        }
-      ]
+      "summary": "An antigen-presenting cell can carry the same peptide while changing the additional signals it offers to the next T cell."
     },
     {
       "id": 33,
-      "title": "What the gut learns from a meal",
-      "question": "Can immune cells recognize food and resident microbes without causing symptoms?",
+      "title": "Food antigens and intestinal tolerance",
       "lead": "In the fictional breakfast case, a person eats bread and feels well. Food proteins enter an intestine already home to many microbes. Their coexistence depends on several processes, and the absence of symptoms tells us little about which one mattered today.",
       "sections": [
         {
@@ -729,36 +544,13 @@
           "a-thetis"
         ]
       },
-      "takeaway": "Coexistence can involve physical separation, antibody binding and regulation of selected cells. A quiet surface alone cannot reveal the mechanism.",
       "lab": 9,
-      "quiz": [
-        {
-          "prompt": "A healthy person has IgA-coated bacteria in the gut. What follows?",
-          "choices": [
-            "Every coated bacterium is being destroyed.",
-            "The person must have an inflammatory disease.",
-            "Antibody binding can occur during coexistence."
-          ],
-          "answer": 2,
-          "explain": "Coating can influence a microbe’s position or access to the lining. Its fate depends on additional interactions."
-        },
-        {
-          "prompt": "Which conclusion fits the mouse study of Thetis cells?",
-          "choices": [
-            "Combining presentation and signal activation on one cell mattered in this model.",
-            "A symptom-free meal proves that a human used this route.",
-            "Separating the two signals had no effect on the regulatory response."
-          ],
-          "answer": 0,
-          "explain": "The experiment compared cellular arrangements in mice. It cannot establish the mechanism behind a particular human meal."
-        }
-      ]
+      "summary": "Coexistence can involve physical separation, antibody binding and regulation of selected cells. A quiet surface alone cannot reveal the mechanism."
     },
     {
       "id": 34,
       "title": "Protection passed from parent to infant",
-      "question": "What does a baby receive when an antibody crosses the placenta?",
-      "lead": "Imagine a newborn with antibodies in cord blood that bind a respiratory virus. The mother encountered the virus before pregnancy. The baby has never encountered it directly. Where did the antibody come from, and how long can its protection last?",
+      "lead": "In this example, cord blood contains antibodies that bind a respiratory virus. The mother encountered the virus before pregnancy. The newborn has yet to encounter it directly.",
       "sections": [
         {
           "title": "Cooperation at the placenta",
@@ -813,35 +605,12 @@
           "a-fcrn"
         ]
       },
-      "takeaway": "Identify the antibody source and the compartment it reaches. Borrowed protection can act immediately and then fade.",
       "lab": 2,
-      "quiz": [
-        {
-          "prompt": "What can cord blood IgG establish on its own?",
-          "choices": [
-            "The infant has made memory B cells.",
-            "The sampled blood contains that antibody.",
-            "The infant’s airway contains enough IgG to prevent infection."
-          ],
-          "answer": 1,
-          "explain": "Maternal transfer is one possible source. The test alone leaves the infant’s own memory and the amount of protection at the airway uncertain."
-        },
-        {
-          "prompt": "Where is secretory IgA from milk particularly well placed to act?",
-          "choices": [
-            "In the infant’s circulation after placental transfer",
-            "In the maternal circulation before delivery",
-            "Along the infant’s digestive tract"
-          ],
-          "answer": 2,
-          "explain": "Milk encounters a mucosal surface after birth. Transplacental IgG takes a separate route into fetal circulation."
-        }
-      ]
+      "summary": "Protection from transferred antibody depends on its source, where it goes and how much remains over time."
     },
     {
       "id": 35,
-      "title": "The child builds a response",
-      "question": "Which parts of a newborn’s defense come from the child’s own cells?",
+      "title": "Immune development in childhood",
       "lead": "Return to the newborn with borrowed IgG. A later blood sample contains less of that antibody, yet the child has gained new immune experiences. Several developmental changes and a growing collection of memories can occur at the same time.",
       "sections": [
         {
@@ -898,36 +667,13 @@
           "a-child"
         ]
       },
-      "takeaway": "Borrowed antibody can fall while the child gains memory. Interpret age, cell type and the stimulus together.",
       "lab": 11,
-      "quiz": [
-        {
-          "prompt": "A child’s maternal IgG concentration falls. Which process can independently improve the child’s later response?",
-          "choices": [
-            "The child develops memory to a vaccine.",
-            "Transferred antibodies are broken down.",
-            "Placental transfer ended at birth."
-          ],
-          "answer": 0,
-          "explain": "A passively acquired protein can decline while the child’s own lymphocytes respond to exposures independently."
-        },
-        {
-          "prompt": "Why can linking capsule sugar to a protein improve an early-life response?",
-          "choices": [
-            "It transfers fully formed antibodies with the antigen.",
-            "It can recruit helper T cells into the response.",
-            "It removes the need for B cell recognition."
-          ],
-          "answer": 1,
-          "explain": "B cells still recognize the sugar. The protein component can bring T cell help into the interaction."
-        }
-      ]
+      "summary": "Borrowed antibody can fall while the child gains memory. Interpret age, cell type and the stimulus together."
     },
     {
       "id": 36,
-      "title": "An immune system with a long history",
-      "question": "Why can an older adult have a rich immune memory and fewer options for a new response?",
-      "lead": "Picture two blood samples collected today from people born decades apart. Their cells have different histories of infection and vaccination. A difference between the samples raises two questions. What changes with age, and what else differs between the people?",
+      "title": "Aging and immune history",
+      "lead": "People born decades apart have different histories of infection and vaccination. A difference between their blood samples can reflect those histories as well as age.",
       "sections": [
         {
           "title": "New cells and familiar clones",
@@ -938,7 +684,7 @@
           ]
         },
         {
-          "title": "Inflammation can persist",
+          "title": "Persistent inflammation",
           "text": "Some older populations have higher average levels of inflammatory signals in the absence of an acute infection. Researchers call this pattern inflammaging. Persistent stimulation, changes in tissues and shifts in immune cell populations may all contribute. Innate and adaptive cells continue to influence each other. More background inflammation can coexist with a limited response to a new antigen. A group average cannot tell us how one person will respond to a respiratory virus.",
           "refs": [
             "a-aging",
@@ -947,7 +693,7 @@
           ]
         },
         {
-          "title": "Read the study design first",
+          "title": "Study design and age comparisons",
           "text": "A 2026 study measured RNA in individual blood mononuclear cells from 167 healthy participants aged two months to 105 years. For 23 participants, researchers also measured how accessible different regions of DNA were in cell nuclei. The age groups were compared cross-sectionally, so different people represented different ages. Such data can reveal patterns worth investigating. Repeated samples from the same people, as in the receptor study, are needed to observe individual changes directly.",
           "refs": [
             "a-life",
@@ -984,35 +730,12 @@
           "a-agepair"
         ]
       },
-      "takeaway": "Cell counts, receptor diversity and background inflammation can move in different directions. Check who was sampled and whether anyone was measured twice.",
       "lab": 11,
-      "quiz": [
-        {
-          "prompt": "Two people have the same number of sampled T cells. How can one sample have fewer distinct receptors?",
-          "choices": [
-            "More copies of the same receptor appear on each cell surface.",
-            "Each cell makes more HLA molecules.",
-            "A small set of clones accounts for more cells."
-          ],
-          "answer": 2,
-          "explain": "Many copies of the same receptor can preserve the cell count while reducing the number of distinct sequences represented."
-        },
-        {
-          "prompt": "Which design directly observes change within an individual?",
-          "choices": [
-            "Measure the same people again later.",
-            "Compare infants and adults sampled this year.",
-            "Pool all cells from an age group."
-          ],
-          "answer": 0,
-          "explain": "Repeated sampling links observations to the same person. A cross-sectional comparison may also reflect different exposures or birth cohorts."
-        }
-      ]
+      "summary": "Cell counts, receptor diversity and background inflammation can move in different directions. Repeated measurements within people provide different evidence from comparisons between age groups."
     },
     {
       "id": 37,
       "title": "Three walkers in pollen season",
-      "question": "How can two people have detectable pollen-specific IgE but different experiences on the same walk?",
       "lead": "Return to the fictional airway for its third encounter. Two neighbors have detectable IgE to grass pollen. One sneezes and has itchy eyes during the season. The other feels well. A third walker feels well and has no detected sensitization.",
       "sections": [
         {
@@ -1032,7 +755,7 @@
           ]
         },
         {
-          "title": "What is the evidence for allergy?",
+          "title": "Sensitization and symptomatic allergy",
           "text": "Both neighbors have evidence of sensitization. The repeated link between exposure and symptoms adds evidence for clinical allergy in one of them. A positive antibody result alone leaves that link unresolved. The third walker’s quiet experience also tells us little about the mechanism. Hypersensitivity describes harmful immune responses more broadly. For example, a delayed rash after skin contact with nickel can involve T cells through a different route from rapid IgE-mediated symptoms.",
           "refs": [
             "a-sens",
@@ -1041,7 +764,7 @@
         }
       ],
       "figure": {
-        "title": "What happens in the symptomatic airway?",
+        "title": "Mast cell activation in the airway",
         "steps": [
           {
             "icon": "pollen",
@@ -1068,35 +791,12 @@
           "a-mast"
         ]
       },
-      "takeaway": "Exposure, sensitization and symptoms are three observations. Linking them requires more than a positive test.",
       "lab": 9,
-      "quiz": [
-        {
-          "prompt": "Which finding is shared by the two neighbors with pollen-specific IgE?",
-          "choices": [
-            "Proven symptoms caused by pollen",
-            "Evidence of sensitization",
-            "Identical mast cell activity in the nose"
-          ],
-          "answer": 1,
-          "explain": "The blood result supports recognition in both people. The reported link to symptoms differs."
-        },
-        {
-          "prompt": "What allows a resident mast cell to respond rapidly to a particular pollen protein?",
-          "choices": [
-            "Specific IgE already bound to its surface",
-            "A new antibody gene rearrangement in that mast cell",
-            "New T cell clones arriving after the sneeze"
-          ],
-          "answer": 0,
-          "explain": "Previously made IgE can connect the allergen to mast cell receptors. That gives the local cell a rapid route to release stored mediators."
-        }
-      ]
+      "summary": "Exposure, sensitization and symptoms are three observations. Linking them requires more than a positive test."
     },
     {
       "id": 38,
-      "title": "When self-recognition reaches an organ",
-      "question": "How much can an antibody result tell us about damage to a thyroid or a kidney?",
+      "title": "Self-recognition and organ injury",
       "lead": "In the fictional thyroid case, a person with established Hashimoto thyroiditis has antibodies against a thyroid protein and lymphocytes in the gland. A different test measures thyroid-related hormones. Each observation answers a different question about the same organ.",
       "sections": [
         {
@@ -1153,39 +853,16 @@
           "a-lupus"
         ]
       },
-      "takeaway": "An immune marker, a tissue finding and an organ function measurement provide different evidence. Keep them separate when explaining autoimmunity.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "What most directly addresses whether a thyroid is maintaining hormone production?",
-          "choices": [
-            "A second positive antibody test",
-            "The number of lymphocytes seen in one field",
-            "Measurements of thyroid-related hormones"
-          ],
-          "answer": 2,
-          "explain": "A marker of self-recognition can be present while hormone production is preserved. Function needs its own measurement."
-        },
-        {
-          "prompt": "How could a circulating antibody contribute to inflammation in a kidney filter?",
-          "choices": [
-            "By confining complexes to circulation away from the kidney",
-            "By forming complexes that recruit complement there",
-            "By clearing nuclear material before it reaches the kidney"
-          ],
-          "answer": 1,
-          "explain": "Complexes can localize inflammatory activity. A target found in many tissues can still be linked to injury at a particular site."
-        }
-      ]
+      "summary": "A circulating marker, a tissue finding and a measurement of organ function provide different evidence about autoimmunity."
     },
     {
       "id": 39,
-      "title": "Inflammation that returns on its own",
-      "question": "How can fever and tissue inflammation recur without a new infection each time?",
+      "title": "Recurrent inflammation without infection",
       "lead": "In a fictional case of familial Mediterranean fever, a person has episodes of fever and inflammation in the thin lining of the abdomen. This episode has no detected infection. The case draws attention to how an inflammatory response starts and stops.",
       "sections": [
         {
-          "title": "Start with an innate signal",
+          "title": "An innate signal",
           "text": "Autoinflammation describes disorders in which disturbed regulation of innate inflammatory pathways plays a leading role. In familial Mediterranean fever, changes in a gene called MEFV can affect a protein called pyrin. Pyrin is present in cells including neutrophils and monocytes. When its controls are disturbed, a signaling complex can assemble too readily. An episode can begin without a new T cell clone recognizing a self protein.",
           "refs": [
             "a-pyrin",
@@ -1193,7 +870,7 @@
           ]
         },
         {
-          "title": "A signal that promotes more signaling",
+          "title": "Amplification of inflammation",
           "text": "The assembled complex can activate a protein-cutting enzyme that helps generate active interleukin-1 beta, or IL-1β. This cytokine promotes inflammation and can increase expression of genes in its own pathway. A burst of signaling can therefore support further signaling. Damage to tissue can add more alarm signals. Normal restraints and the clearance of damaged cells help limit inflammation, although the timing of individual attacks remains incompletely understood.",
           "refs": [
             "a-pyrin",
@@ -1202,7 +879,7 @@
           ]
         },
         {
-          "title": "Compare the thyroid case",
+          "title": "A comparison with thyroid autoimmunity",
           "text": "In Hashimoto thyroiditis, lymphocytes recognize targets associated with the gland. In the fever example, an innate signaling pathway is central. Both can recruit more cells and injure tissue. Some disorders include substantial contributions from both innate and adaptive mechanisms, so these categories can overlap. Repeated fever is an observation with many possible causes. It cannot by itself establish whether the initiating signal came from a microbe or a disturbance in immune regulation.",
           "refs": [
             "a-overlap",
@@ -1239,46 +916,23 @@
           "a-pyrin"
         ]
       },
-      "takeaway": "An innate signaling pathway can sustain inflammation without a new antigen-specific response. A symptom alone cannot identify the pathway.",
       "lab": 8,
-      "quiz": [
-        {
-          "prompt": "Which feature of familial Mediterranean fever most directly points to an innate starting mechanism?",
-          "choices": [
-            "Altered regulation of pyrin in inflammatory cells",
-            "A report of feeling warm",
-            "The location of an inflamed tissue by itself"
-          ],
-          "answer": 0,
-          "explain": "Pyrin participates in an intracellular inflammatory complex. The presence of fever and the location of an inflamed tissue give much less information about the initiating pathway."
-        },
-        {
-          "prompt": "Which event is an example of positive feedback?",
-          "choices": [
-            "A macrophage removes a dying cell.",
-            "An inhibitory protein keeps pyrin inactive.",
-            "IL-1β increases expression of genes that promote further IL-1β production."
-          ],
-          "answer": 2,
-          "explain": "Positive feedback means a response promotes more of itself. The other events can help restrain inflammation."
-        }
-      ]
+      "summary": "An innate signaling pathway can sustain inflammation without a new antigen-specific response. A symptom alone cannot identify the pathway."
     },
     {
       "id": 40,
       "title": "Repeated infections and inherited differences",
-      "question": "What could a count of infections or a count of immune cells miss?",
       "lead": "A child in a fictional family has had several respiratory infections. Other people at home have been ill too. A relative wonders whether an inherited immune condition explains the pattern. First consider what the calendar leaves out.",
       "sections": [
         {
-          "title": "Look beyond the total",
+          "title": "Patterns of infection",
           "text": "Children meet new microbes as their contacts change. Age, siblings and time in group care can all affect exposure. Episodes that resolve between illnesses tell a different story from unusually severe, prolonged or hard-to-control infections. The sites involved and the organisms identified can help narrow which defenses might be relevant. A tally alone cannot separate frequent exposure from impaired protection, and the fictional history leaves the cause open.",
           "refs": [
             "a-recurrent"
           ]
         },
         {
-          "title": "Different links can fail",
+          "title": "Different points of failure",
           "text": "Inborn errors of immunity are conditions in which genetic changes affect how immune defenses develop, operate or regulate themselves. Some affect antibody production, others the development of several lymphocyte groups, complement function or the ability of phagocytes to control microbes. Inflammation, allergy or autoimmunity can be prominent. A genetic change may be inherited or arise anew, and people with changes in the same gene can have different experiences.",
           "refs": [
             "a-ieis",
@@ -1286,7 +940,7 @@
           ]
         },
         {
-          "title": "Present cells can have limited function",
+          "title": "Cell presence and cell function",
           "text": "Consider chronic granulomatous disease as a separate example. Neutrophils can be present and take up microbes, yet have a reduced ability to generate reactive oxygen compounds used in defense. People with this condition can experience particular bacterial and fungal infections as well as inflammatory complications. A count and a measure of the cells’ activity answer different questions. This example illustrates a mechanism without assigning it to the child in the opening story.",
           "refs": [
             "a-cgd"
@@ -1321,46 +975,23 @@
           "a-cgd"
         ]
       },
-      "takeaway": "Separate exposure, cell abundance and cell function. An inborn condition can disrupt immune regulation as well as protection from infection.",
       "lab": 11,
-      "quiz": [
-        {
-          "prompt": "Which detail adds the most information to the child’s infection count?",
-          "choices": [
-            "The calendar months alone",
-            "The affected sites, severity, exposures and recovery",
-            "The number of visits for each episode alone"
-          ],
-          "answer": 1,
-          "explain": "Those details help distinguish common exposures from patterns that raise questions about particular defenses. No single detail establishes a cause."
-        },
-        {
-          "prompt": "Neutrophil numbers are preserved but the oxidative burst is impaired. Which process is affected most directly?",
-          "choices": [
-            "Antibody binding to a microbial capsule",
-            "Complement deposition on a microbial surface",
-            "Production of reactive oxygen compounds by phagocytes"
-          ],
-          "answer": 2,
-          "explain": "The oxidase complex carries out a chemical reaction inside an activated phagocyte. Its activity can vary independently of how many cells circulate."
-        }
-      ]
+      "summary": "Infection patterns depend on exposure and on both the abundance and function of immune cells. Inborn conditions can affect regulation as well as defense."
     },
     {
       "id": 41,
-      "title": "Defenses can change after development",
-      "question": "How can a later event reduce protection that was once present?",
+      "title": "Acquired changes in immune defense",
       "lead": "In a second fictional history, a person who previously recovered readily from infections develops a different pattern of illness. A timeline now matters. Changes in health, medicine exposure and the body’s ability to retain proteins can all affect defenses.",
       "sections": [
         {
-          "title": "Production and loss both matter",
+          "title": "Production and loss",
           "text": "An acquired, or secondary, immune deficiency develops in association with another condition or exposure. Some medicines alter immune cell populations. Infections and poor nutrition can also affect defense. Antibody levels can fall when the kidneys or gut lose proteins faster than the body replaces them. A low concentration of IgG in blood could therefore reflect limited production, increased loss or both. The number alone cannot distinguish those explanations.",
           "refs": [
             "a-acq"
           ]
         },
         {
-          "title": "Losing a source of help",
+          "title": "Loss of helper cells",
           "text": "Human immunodeficiency virus, or HIV, can infect CD4 T cells. Without effective control, the numbers and functions of these cells can decline in blood and tissues, including the gut. This affects partners that depend on their help, from B cells making antibody to macrophages responding to infection. Persistent immune activation can accompany the loss of protection. Suppression of the virus can allow substantial recovery, though the extent varies across people and tissues.",
           "refs": [
             "a-hiv",
@@ -1370,7 +1001,7 @@
           ]
         },
         {
-          "title": "Consider the timing of a change",
+          "title": "Timing of the change",
           "text": "Compare two fictional reports of low antibody. One follows substantial urinary protein loss. The other follows a treatment that removes many B cells. The first raises a question about retention. The second raises a question about the supply of new antibody-producing cells. Earlier measurements and the timing of exposures help interpret both reports. A recent change can also reveal a pre-existing vulnerability, so timing alone cannot prove causation.",
           "refs": [
             "a-acq",
@@ -1407,35 +1038,12 @@
           "a-acq"
         ]
       },
-      "takeaway": "A measured deficiency can arise through loss, altered production or disrupted communication. Prior measurements and the affected cell stage matter.",
       "lab": 3,
-      "quiz": [
-        {
-          "prompt": "What could lower circulating IgG even if antibody production continues?",
-          "choices": [
-            "Loss of IgG in urine",
-            "More IgG retained in the circulation",
-            "An increase in antibody production with unchanged loss"
-          ],
-          "answer": 0,
-          "explain": "Concentration reflects both supply and loss. Production can continue without keeping up with an increased loss."
-        },
-        {
-          "prompt": "Why might an existing antibody remain after many CD20-positive B cells are removed?",
-          "choices": [
-            "All antibody-secreting cells depend on surface CD20.",
-            "Long-lived plasma cells generally lack CD20.",
-            "A lower B cell count proves antibody production has stopped."
-          ],
-          "answer": 1,
-          "explain": "The treatment target varies with developmental stage. Existing plasma cells can continue secretion while the supply of new responders changes."
-        }
-      ]
+      "summary": "A measured deficiency can arise through loss, altered production or disrupted communication. Prior measurements and the affected cell stage matter."
     },
     {
       "id": 42,
-      "title": "When infection disrupts organ function",
-      "question": "How can intense inflammation and poor immune responses occur together in sepsis?",
+      "title": "Sepsis and organ dysfunction",
       "lead": "In a fictional adult case, an infection begins in the lung. Later, circulation is disturbed and other organs begin to work poorly. The immune response has become part of the injury. The key change is the loss of organ function.",
       "sections": [
         {
@@ -1490,53 +1098,30 @@
           "a-sepsis"
         ]
       },
-      "takeaway": "Sepsis connects infection, a dysregulated response and organ dysfunction. Different parts of immunity can be strongly activated and impaired at the same time.",
       "lab": 8,
-      "quiz": [
-        {
-          "prompt": "What observation distinguishes the sepsis definition from uncomplicated inflammation during infection?",
-          "choices": [
-            "Any increase in temperature",
-            "Detection of an inflammatory signal",
-            "Life-threatening organ dysfunction due to the dysregulated response"
-          ],
-          "answer": 2,
-          "explain": "The definition links the response to infection with organ dysfunction. Inflammation or fever alone cannot establish that link."
-        },
-        {
-          "prompt": "How can a high inflammatory signal coexist with reduced peptide presentation by some monocytes?",
-          "choices": [
-            "Different cell functions can change in opposite directions.",
-            "All strong inflammatory responses must finish before suppression starts.",
-            "Cytokine abundance directly measures how much HLA-DR each monocyte displays."
-          ],
-          "answer": 0,
-          "explain": "The measurements describe different processes. A strong circulating signal can coexist with impaired cellular responses."
-        }
-      ]
+      "summary": "Sepsis connects infection, a dysregulated response and organ dysfunction. Different parts of immunity can be strongly activated and impaired at the same time."
     },
     {
       "id": 43,
       "title": "Counting cells in blood and tissue",
-      "question": "How could the percentage of a cell type fall even if its absolute count stays the same?",
       "lead": "Return to the fictional child with repeated infections. Two blood reports give different percentages of lymphocytes. Before explaining what changed, identify the specimen, the cells included in the total and the units beside each result.",
       "sections": [
         {
-          "title": "Give a percentage its denominator",
+          "title": "Denominators and percentages",
           "text": "In an illustrative example, one microliter of blood contains 2,000 lymphocytes among 5,000 white cells. Lymphocytes make up 40%. A later sample has 2,000 lymphocytes among 10,000 white cells per microliter. Now they make up 20%. Other cells have increased, while the absolute lymphocyte count is unchanged. A blood differential reports the distribution of white cell types. Reading the percentage alongside the concentration prevents a misleading conclusion.",
           "refs": [
             "a-cbc"
           ]
         },
         {
-          "title": "Identify a population by its features",
+          "title": "Cell identity and measured features",
           "text": "A phenotype is a set of observable features. Flow cytometry measures properties of individual cells, often using fluorescent antibodies that recognize particular proteins. A combination of markers, such as CD3 and CD4 on lymphocytes, can help identify a T cell population. The next question might concern how those cells respond to stimulation. A marker panel used to identify cells cannot by itself answer that functional question.",
           "refs": [
             "a-flow"
           ]
         },
         {
-          "title": "A tissue has a sampling history",
+          "title": "Tissue sampling",
           "text": "A human atlas compared immune cells from 16 tissues across 12 adult organ donors. Each comparison depends on the donors who actually contributed usable samples. Tissue handling and cell recovery influence which cells appear in the data. A fraction calculated by pooling all captured cells gives more influence to samples with more cells. Averaging each donor’s fraction equally answers a different question. Neither calculation alone establishes the abundance in an intact organ.",
           "refs": [
             "a-tissue",
@@ -1573,39 +1158,16 @@
           "a-flow"
         ]
       },
-      "takeaway": "Define the specimen and denominator before interpreting a difference. Counting cells and identifying their features are separate from testing their function.",
       "lab": 10,
-      "quiz": [
-        {
-          "prompt": "A lymphocyte fraction falls from 40% to 20% as total white cells per microliter double in the illustration. What happens to the lymphocyte concentration?",
-          "choices": [
-            "It halves.",
-            "It stays the same.",
-            "It doubles."
-          ],
-          "answer": 1,
-          "explain": "Multiplying the fraction by the total gives 2,000 lymphocytes per microliter in both samples. The denominator changed."
-        },
-        {
-          "prompt": "One donor contributes many more cells than another. What happens when all captured cells are pooled?",
-          "choices": [
-            "Each donor automatically has equal weight.",
-            "Uncollected tissues become observed zeros.",
-            "The larger sample has greater influence on the pooled fraction."
-          ],
-          "answer": 2,
-          "explain": "Pooling weights each captured cell equally. An equally weighted average of donor fractions gives each donor equal influence instead."
-        }
-      ]
+      "summary": "Define the specimen and denominator before interpreting a difference. Counting cells and identifying their features are separate from testing their function."
     },
     {
       "id": 44,
-      "title": "What did the test actually measure?",
-      "question": "Does an antibody that binds a virus always block it, and does a detected RNA prove a cell is active?",
+      "title": "Binding, functional activity and RNA measurements",
       "lead": "A fictional study collects blood before and after vaccination. One graph tracks antibody binding. Another shows inhibition of viral entry in a laboratory test. A third summarizes RNA in individual cells. The graphs can move in different directions.",
       "sections": [
         {
-          "title": "A binding result has a target",
+          "title": "Binding to a target",
           "text": "Serology examines blood serum for evidence such as antibodies. A binding assay asks whether antibodies in that sample recognize the particular antigen in the test. A result can depend on how much antibody is present, which parts of the antigen are available and when the sample was collected. A rise between two samples from the same person has a different interpretation from a single measurement in someone with an unknown exposure history.",
           "refs": [
             "a-serol",
@@ -1613,7 +1175,7 @@
           ]
         },
         {
-          "title": "Ask a separate question about function",
+          "title": "Tests of functional activity",
           "text": "A neutralization assay can ask whether antibodies reduce infection or viral entry under the conditions of that test. Two antibodies may bind different sites on a viral protein. One can obstruct entry while the other leaves it possible. An antibody that performs poorly in this test might still help a phagocyte recognize a coated target through its Fc receptors. Neither measurement alone observes whether a person later develops symptoms.",
           "refs": [
             "a-antiviral",
@@ -1621,7 +1183,7 @@
           ]
         },
         {
-          "title": "An RNA measurement has limits too",
+          "title": "Limits of an RNA measurement",
           "text": "Single-cell RNA sequencing records a sample of the RNA molecules in individual cells. Patterns across genes help researchers group cells and infer possible activities. A transcript for a cytokine does not establish that the cell released the protein. Cells from one donor also share biology and handling. Treating them as independent people can make evidence look far more precise than it is. Keep donors, samples and cells distinct.",
           "refs": [
             "a-sc",
@@ -1631,22 +1193,22 @@
         }
       ],
       "figure": {
-        "title": "One sample can support different questions",
+        "title": "Three kinds of evidence from one sample",
         "steps": [
           {
             "icon": "antibody",
             "label": "Binding",
-            "detail": "Does antibody recognize the test antigen?"
+            "detail": "Antibody recognition of the test antigen."
           },
           {
             "icon": "assay",
             "label": "Function",
-            "detail": "Does the sample reduce viral entry in this assay?"
+            "detail": "Reduction of viral entry under assay conditions."
           },
           {
             "icon": "rna",
             "label": "RNA",
-            "detail": "Which transcripts were detected in sampled cells?"
+            "detail": "Transcripts detected in the sampled cells."
           }
         ],
         "caption": "These are parallel measurements. None directly counts clinical outcomes in people, and the results need not agree."
@@ -1659,39 +1221,16 @@
           "a-zeros"
         ]
       },
-      "takeaway": "Match every claim to a measurement. Binding, function in an assay, RNA abundance and illness in people each require their own evidence.",
       "lab": 12,
-      "quiz": [
-        {
-          "prompt": "Two antibody samples bind equally well. What would directly compare their ability to block viral entry in a test system?",
-          "choices": [
-            "A neutralization readout",
-            "The concentration of total IgG in each sample",
-            "The number of B cells that bind the antigen"
-          ],
-          "answer": 0,
-          "explain": "Neutralization measures a defined function. Similar binding can occur at sites with very different effects on entry."
-        },
-        {
-          "prompt": "A cell has zero recorded molecules for a cytokine gene. What is justified?",
-          "choices": [
-            "The protein was never made.",
-            "No RNA molecules for that gene were detected in this cell.",
-            "That gene is absent from the cell’s DNA."
-          ],
-          "answer": 1,
-          "explain": "A zero is an observation from a limited sample of RNA. It cannot distinguish every biological absence from a missed molecule."
-        }
-      ]
+      "summary": "Match every claim to a measurement. Binding, function in an assay, RNA abundance and illness in people each require their own evidence."
     },
     {
       "id": 45,
-      "title": "What does a booster protect against?",
-      "question": "How far can an early blood measurement take us toward a claim about illness?",
-      "lead": "In the fictional vaccine study, a participant returns for a booster. There is a sample from before the dose, an early RNA result and a later antibody measurement. No one has yet counted respiratory illnesses. Which claim can the study support?",
+      "title": "Booster responses and clinical protection",
+      "lead": "A fictional vaccine study measures RNA soon after a booster and antibodies at a later visit. The study records no count of respiratory illnesses.",
       "sections": [
         {
-          "title": "Recall has a starting point",
+          "title": "Baseline immunity",
           "text": "Vaccination supplies antigen, or instructions for making it, in a context that can activate innate sensing and antigen presentation. A booster encounters a system shaped by earlier doses and infections. Antibody may already be present. Memory B cells can generate new antibody-producing cells, and memory T cells can contribute help. An antibody measurement taken immediately before the booster is useful because people can start with very different levels.",
           "refs": [
             "a-primer",
@@ -1706,7 +1245,7 @@
           ]
         },
         {
-          "title": "Define what counts as protection",
+          "title": "Clinical definitions of protection",
           "text": "A clinical endpoint is an outcome that a study specifies and measures in people. Infection, symptomatic illness and hospitalization are different endpoints. For example, a randomized influenza vaccine trial in adults evaluated symptomatic, laboratory-confirmed influenza. Its case definition specified the evidence required to count an illness. A claim about prevention needs the comparison groups, follow-up time and participants at risk. A rise in antibody alone cannot supply those clinical observations.",
           "refs": [
             "a-efficacy",
@@ -1743,35 +1282,12 @@
           "a-primer"
         ]
       },
-      "takeaway": "State what was measured, when, in whom and against which comparison. A predictor of antibody response needs separate evidence to predict protection.",
       "lab": 12,
-      "quiz": [
-        {
-          "prompt": "One participant has a baseline sample but no later measurement. What can that record contribute?",
-          "choices": [
-            "A measured change of zero",
-            "A complete paired change",
-            "A baseline observation alone"
-          ],
-          "answer": 2,
-          "explain": "The baseline is usable for a baseline description. The change is unknown because the second measurement is missing."
-        },
-        {
-          "prompt": "Which observation directly addresses protection against symptomatic influenza?",
-          "choices": [
-            "Rates of defined symptomatic influenza in comparison groups over follow-up",
-            "An early change in plasma cell gene expression",
-            "Higher binding antibody in one participant"
-          ],
-          "answer": 0,
-          "explain": "Clinical protection concerns an outcome observed in people. A laboratory result may be associated with that outcome, but it answers a different question."
-        }
-      ]
+      "summary": "Predicting a blood antibody response and predicting protection from illness require separate evidence."
     },
     {
       "id": 46,
-      "title": "A donated kidney and a reversal of roles",
-      "question": "Whose immune cells are responding, and whose tissue is the target?",
+      "title": "Transplant rejection and graft-versus-host disease",
       "lead": "In the fictional transplant case, a kidney from one person begins working in another. Blood from the recipient now passes through vessels lined by donor cells. Some of the molecular differences between those people are visible to the immune system.",
       "sections": [
         {
@@ -1789,7 +1305,7 @@
           ]
         },
         {
-          "title": "Reverse the direction",
+          "title": "Donor immunity against recipient tissue",
           "text": "Now consider transplantation of blood-forming stem cells from a donor. The graft can contain immune cells that recognize the recipient’s tissues. In acute graft-versus-host disease, donor T cells can contribute to injury in the skin, gut or liver. Damage surrounding the transplant can also activate innate inflammatory signals that shape this response. To keep the two examples straight, identify the origin of the responding cells and the identity of their target.",
           "refs": [
             "a-gvhd",
@@ -1826,39 +1342,16 @@
           "a-c3"
         ]
       },
-      "takeaway": "Name the responding cells and the target tissue. Rejection and graft-versus-host disease point in opposite directions.",
       "lab": 5,
-      "quiz": [
-        {
-          "prompt": "A recipient cell displays a peptide from donor HLA on the recipient’s own HLA. Which route is illustrated?",
-          "choices": [
-            "Direct recognition of intact donor HLA",
-            "Indirect recognition of processed donor material",
-            "Recipient antibody binding to donor HLA"
-          ],
-          "answer": 1,
-          "explain": "The peptide came from the donor, but the presenting molecule belongs to the recipient. That combination defines the indirect route."
-        },
-        {
-          "prompt": "After a blood-forming cell transplant, donor T cells injure the recipient’s gut. What is the direction?",
-          "choices": [
-            "Graft against host",
-            "Host against graft",
-            "Donor cells against a donor organ"
-          ],
-          "answer": 0,
-          "explain": "The donor immune cells came with the graft. Their targets here are tissues of the recipient."
-        }
-      ]
+      "summary": "In rejection, recipient cells respond to the graft. In graft-versus-host disease, donor immune cells respond to the recipient’s tissues."
     },
     {
       "id": 47,
-      "title": "Dampening a response or supplying a missing defense",
-      "question": "How can two immune treatments have very different goals?",
+      "title": "Immune suppression and replacement",
       "lead": "Compare the fictional kidney recipient with a different person who has difficulty producing protective antibodies. One situation raises a question about reducing immune injury, the other about supplying a missing function. Each approach also leaves some defenses unchanged.",
       "sections": [
         {
-          "title": "Limit injury to a graft",
+          "title": "Graft protection",
           "text": "Immunosuppression reduces selected immune activities. After an organ transplant, reducing T cell activation can limit rejection. Some medicines act on signaling within these cells, while others affect several cell types and inflammatory genes. Pathways involved in graft injury can also help control infection. A study of such an intervention needs evidence about both the graft and consequences for the recipient, including infections and effects outside the immune system.",
           "refs": [
             "a-medicine",
@@ -1866,7 +1359,7 @@
           ]
         },
         {
-          "title": "Supply an antibody function",
+          "title": "Antibody replacement",
           "text": "Immunoglobulin replacement supplies antibodies, chiefly IgG obtained from pooled donor plasma. Their binding sites reflect many donors’ immune histories. In selected antibody deficiencies, these antibodies can help protect against some infections. This passive protection resembles the borrowed IgG that crosses the placenta. The transferred proteins are eventually broken down, and receiving them alone cannot teach the recipient’s B cells to produce the same range of antibodies.",
           "refs": [
             "a-igg",
@@ -1875,7 +1368,7 @@
           ]
         },
         {
-          "title": "Identify what a targeted treatment reaches",
+          "title": "Effects of a targeted intervention",
           "text": "A treatment aimed at CD20 can deplete many B cells while sparing mature plasma cells that lack this marker. A treatment aimed at a co-stimulatory interaction changes how cells communicate. Neither intervention has a single consequence throughout the body. For each, distinguish the immediate target, a measurable change such as the number of circulating B cells, and a clinical outcome such as graft survival or the frequency of infections.",
           "refs": [
             "a-btherapy",
@@ -1900,7 +1393,7 @@
           {
             "icon": "organ",
             "label": "Clinical question",
-            "detail": "How often does rejection occur, and what harms accompany treatment?"
+            "detail": "Frequency of rejection and harms associated with treatment."
           }
         ],
         "caption": "This route describes suppression of a T cell response. Immunoglobulin replacement instead supplies a soluble defense that can act immediately."
@@ -1913,35 +1406,12 @@
           "a-kidney"
         ]
       },
-      "takeaway": "Connect a treatment to its target, then look separately for changes in immune function, clinical benefit and harm.",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "Which approach can supply antibodies without requiring the recipient to generate new B cell clones?",
-          "choices": [
-            "A booster dose of antigen",
-            "Blocking T cell co-stimulation",
-            "Immunoglobulin replacement"
-          ],
-          "answer": 2,
-          "explain": "Pooled donor antibodies can act passively. A booster relies on the recipient’s active response."
-        },
-        {
-          "prompt": "A drug lowers a measured B cell count. What additional observation would address a possible harm?",
-          "choices": [
-            "The amount of CD20 on the remaining B cells",
-            "The occurrence of infections in comparable groups over time",
-            "A second measurement of the same B cell marker"
-          ],
-          "answer": 1,
-          "explain": "A change in the target population confirms a biological effect. Comparing infections addresses a separate clinical outcome."
-        }
-      ]
+      "summary": "Connect a treatment to its target, then look separately for changes in immune function, clinical benefit and harm."
     },
     {
       "id": 48,
       "title": "A tumor under immune pressure",
-      "question": "Why might T cells inside a tumor recognize a target and still fail to control it?",
       "lead": "In the final fictional case, a tissue sample shows T cells among tumor cells. Some recognize a peptide associated with the tumor. Follow what helped those cells arrive, what can limit their activity and how the target itself might change.",
       "sections": [
         {
@@ -1952,7 +1422,7 @@
           ]
         },
         {
-          "title": "What remains after selection?",
+          "title": "Tumor cells after immune selection",
           "text": "If immune cells preferentially remove tumor cells displaying one target, cells displaying less of it may become more common. In a human lung cancer study, samples from different regions of tumors showed patterns consistent with immune selection. These included loss of an HLA gene copy and reduced expression of some potential targets. A tissue comparison can reveal such patterns without showing every past interaction or establishing why one particular tumor cell survived.",
           "refs": [
             "a-edit",
@@ -1960,7 +1430,7 @@
           ]
         },
         {
-          "title": "A checkpoint can protect healthy tissue too",
+          "title": "Checkpoints and healthy tissue",
           "text": "An inhibitory receptor such as PD-1 can restrain T cell activity. Blocking PD-1 can help some antitumor responses and can also permit inflammation in healthy organs. The randomized CheckMate 067 trial enrolled adults with previously untreated advanced melanoma. Overall survival was longer in both groups receiving the PD-1 blocker nivolumab, alone or with ipilimumab, than in the group receiving ipilimumab alone. These group results concern a defined cancer and comparison. They cannot predict an individual response from a tissue image.",
           "refs": [
             "a-pd1",
@@ -1997,30 +1467,8 @@
           "a-checkpoint"
         ]
       },
-      "takeaway": "Take the airway questions to any tissue. What is already there, what is recognized, which signals limit injury and what remains afterward?",
       "lab": 6,
-      "quiz": [
-        {
-          "prompt": "Which observation could help explain persistent growth despite nearby tumor-reactive T cells?",
-          "choices": [
-            "Some tumor cells no longer display a recognized target.",
-            "More of the target peptide is displayed on every tumor cell.",
-            "The T cells face fewer local inhibitory signals."
-          ],
-          "answer": 0,
-          "explain": "A T cell can recognize only certain displayed targets. A change in presentation can leave some tumor cells outside that recognition."
-        },
-        {
-          "prompt": "Transfer the airway model to a new skin cut. Which observation would best support a local response before new antigen-specific clones expand?",
-          "choices": [
-            "A later rise in antigen-specific memory cells",
-            "A later increase in antibody affinity",
-            "Early recruitment of neutrophils after tissue damage"
-          ],
-          "answer": 2,
-          "explain": "A damaged barrier can initiate local signaling and recruit innate cells. As in the airway, later adaptive changes require separate evidence."
-        }
-      ]
+      "summary": "Tissue context, target recognition and inhibitory signals all influence whether an immune response limits tumor growth or damages healthy tissue."
     }
   ],
   "sources": [

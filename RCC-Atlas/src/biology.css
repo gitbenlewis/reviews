@@ -169,9 +169,8 @@
 .specimen-label h2 {margin:11px 0 17px}
 .specimen-label .smallcap {color:var(--teal)}
 .specimen-label .record-facts>div {grid-template-columns:1fr;gap:6px}
-#specimen-question {padding:clamp(18px,2.4vw,35px);background:var(--rose)}
-#specimen-question .quiz {margin-top:0}
-#specimen-question legend {font:normal clamp(24px,2.05vw,30px)/1.2 var(--serif)}
+.specimens article {padding:clamp(18px,2.4vw,35px);background:var(--rose)}
+.specimens article h2 {margin-bottom:14px;font:normal clamp(24px,2.05vw,30px)/1.2 var(--serif)}
 
 .variant-menu,.path-select {display:grid;grid-template-columns:minmax(0,1fr) minmax(min(37%,400px),.62fr);align-items:center;gap:10px 24px;padding:16px 0;border-block:1px solid var(--line)}
 .variant-menu div,.path-select div {display:flex;flex-wrap:wrap;gap:7px}

@@ -8,27 +8,27 @@ The atlas follows lung adenocarcinoma and squamous cell carcinoma from tissue sa
 
 ## Explore offline
 
-Open `index.html` in a browser with JavaScript enabled. The reader, diagrams, three molecular structures, search and downloads work from that single file. Links to original publications, study registries and other reviews need a connection.
+Open `index.html` in a browser with JavaScript enabled. The reader, diagrams, three molecular structures, search and downloads work from that single file.
 
-| Question | Start here | What to check |
+| Topic | Start here | Evidence |
 | --- | --- | --- |
-| What did a negative panel miss? | [Follow the biopsy](index.html#cases/specimen/1) | Tissue availability, coverage, test failure and the [RNA denominator](index.html#labs/rna/attempted) |
-| How does one EGFR finding lead to different study questions? | [Three clinical settings](index.html#cases/egfr/1) | Surgery, prior chemoradiation and untreated advanced disease |
-| Who entered a squamous study? | [From biopsy to enrollment](index.html#cases/squamous/1) | Histology, treatment timing and [two KEYNOTE-407 analyses](index.html#trials/kn/kn5) |
-| What changed at progression? | [Compare the sites](index.html#cases/progression/1) | The difference between tissue, a blood draw, a missed visit and imaging |
-| Can I reproduce the published result? | [Audit a figure](index.html#cases/audit/1) | Count the exclusions, check the original source and [run both solutions](examples/README.md) |
+| Negative panels and RNA testing | [Follow the biopsy](index.html#cases/specimen/1) | Tissue availability, coverage, test failure and the [RNA denominator](index.html#labs/rna/attempted) |
+| EGFR across clinical settings | [Three clinical settings](index.html#cases/egfr/1) | Surgery, prior chemoradiation and untreated advanced disease |
+| Squamous study eligibility | [From biopsy to enrollment](index.html#cases/squamous/1) | Histology, treatment timing and [two KEYNOTE-407 analyses](index.html#trials/kn/kn5) |
+| Progression and resistance | [Compare the sites](index.html#cases/progression/1) | The difference between tissue, a blood draw, a missed visit and imaging |
+| Reproduction of published results | [Audit a figure](index.html#cases/audit/1) | Count the exclusions, check the original source and [run both solutions](examples/README.md) |
 
-1. [Read the 32 chapters](index.html#chapters) in sequence or use **Search** or the `/` key to look up a gene alias, trial name or registry ID. Each chapter includes a worked interpretation, its limitations and two questions with cited feedback.
-2. [Try the 13 labs](index.html#labs). In the [EGFR viewer](index.html#labs/structure/2ITZ/858), drag the structure or focus the canvas and use the arrow keys. A table gives the nearest modeled atoms and distances. Use **Reset view** to undo rotation and magnification.
+1. [Read the 32 chapters](index.html#chapters)  or use **Search** or the `/` key to look up a gene alias, trial name or registry ID. Each chapter includes a worked interpretation, its limitations and the supporting sources.
+2. [Explore the 13 labs](index.html#labs). In the [EGFR viewer](index.html#labs/structure/2ITZ/858), drag the structure or focus the canvas and use the arrow keys. A table gives the nearest modeled atoms and distances. Use **Reset view** to undo rotation and magnification.
 3. [Compare reports](index.html#trials/ada/laura). Check the [outcome definitions](index.html#measures) before comparing the two columns. Search the [targets](index.html#targets), [drugs](index.html#drugs) or [dated US decisions](index.html#actions) separately. Phase and lead sponsor belong to the linked registry record.
-4. Select a numbered citation for a locator, original link and list of uses. Use **Return to figure or text** to return to your place. Copy a fragment link to revisit a report pair, assay denominator, lab settings or selected residue. Quiz answers and canvas rotations are temporary.
+4. Select a numbered citation for a locator, original link and list of uses. Use **Return to figure or text** to return to your place. Copy a fragment link to revisit a report pair, assay denominator, lab settings or selected residue. Canvas rotations are temporary.
 
 ## Files to take away
 
 | File | Contents |
 | --- | --- |
 | [Illustrated reference guide](output/pdf/NSCLC-reference-guide.pdf) | Printable chapters, worked figures, study reports, dated decisions, target notes and exercises. Contents, chapter numbers, citations and registry identifiers are links. |
-| [Evidence archive](output/data/NSCLC-evidence.zip) | 18 UTF-8 CSV tables, [field definitions](data/dictionary.md) and a [numbered bibliography](REFERENCES.md). Treat IDs such as `01` as text. |
+| [Evidence archive](output/data/NSCLC-evidence.zip) | 17 UTF-8 CSV tables, [field definitions](data/dictionary.md) and a [numbered bibliography](REFERENCES.md). Treat IDs such as `01` as text. |
 | [Exercise archive](output/data/NSCLC-examples.zip) | Ten exercises with Python, R, Rust and Python + Rust, plus inputs, interpretations and expected output. Extract the complete archive before running a program. |
 | [Validation report](VALIDATION_REPORT.md) | Evidence selection, checks, limitations and build environment for this edition. |
 

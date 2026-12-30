@@ -15,9 +15,9 @@ cargo run --locked --manifest-path rust/Cargo.toml -- 5
 python3 -B python_rust.py 5
 ```
 
-## Questions to answer
+## Worked calculations
 
-| Lab | Calculation | Check and interpretation |
+| Program ID | Calculation | Result and interpretation |
 | --- | --- | --- |
 | 1 | Count independent templates | With N = 1,000 and p = 0.001, the probability of zero targets is (1 − p)ᴺ = 0.36769542. The probability of one is Np(1 − p)ᴺ⁻¹. Subtract both from one to obtain 0.26424109 for at least two. The probability of any target is 1 − 0.36769542. At N = 0 there is no specimen information. |
 | 2 | Compare one, five and twenty reads per template | The read count rises from 1,000 to 20,000 while the chance of zero targets stays unchanged. The hypothetical sampling model ignores recovery, measurement error and all clinical decisions. |
@@ -29,13 +29,13 @@ python3 -B python_rust.py 5
 ### Read the inputs
 
 1. [inputs.csv](inputs.csv) sets the hypothetical template count and probability, two population sizes, one recurrence count, assumed sensitivity and specificity in whole percentage points, missing outcomes and assignment counts. For the population examples, use percentages that yield whole people. The scenarios use different constructed populations. A row in the assignment example has no identity link to the serial example.
-2. `draws.csv` holds the scheduled and actual day, status and evaluability for each fictional visit. Blank days mark an absent collection. Failed samples retain a collection day. Lab 4 uses P01’s actual collection days. Lab 6 uses only tests for the scheduled day that were evaluable and already available in this teaching model. An evaluable result labeled `detected`, `below_quantification` or `quantified` counts as positive in this exercise. P04’s day 90 signal was detected without a reliable amount. That visit falls between the two selected landmarks.
+2. `draws.csv` holds the scheduled and actual day, status and evaluability for each fictional visit. Blank days mark an absent collection. Failed samples retain a collection day. The timeline uses P01’s actual collection days. The landmark analysis uses only tests for the scheduled day that were evaluable and already available in this teaching model. An evaluable result labeled `detected`, `below_quantification` or `quantified` counts as positive in this exercise. P04’s day 90 signal was detected without a reliable amount. That visit falls between the two selected landmarks.
 3. `events.csv` sets day zero at surgery. `recurrence_day` is the first scan showing recurrence in this example. People remain eligible through their last observed day unless recurrence or death has already occurred, including on the landmark day. The first event determines the exclusion. If the two event dates coincide, count the recurrence first. An early last observation cannot establish one-year status.
-4. In lab 5, TP and FP mean true and false positives. FN and TN mean false and true negatives. The incomplete scenario hides 25 outcomes from the original true-negative cell. An observer sees 20 known recurrences and 830 known non-events among 875 negative results. Treat all 25 unknowns as recurrences for the lower bound and as non-events for the upper bound. The result is 830/875 through 855/875, or 94.86% to 97.71%. The point estimate is unavailable. These bounds describe missing outcomes only.
+4. In the predictive value tables, TP and FP mean true and false positives. FN and TN mean false and true negatives. The incomplete scenario hides 25 outcomes from the original true-negative cell. An observer sees 20 known recurrences and 830 known non-events among 875 negative results. Treat all 25 unknowns as recurrences for the lower bound and as non-events for the upper bound. The result is 830/875 through 855/875, or 94.86% to 97.71%. The point estimate is unavailable. These bounds describe missing outcomes only.
 
-### Check a change
+### The effect of a day 90 detection
 
-Work in a second copy of the extracted project. In `draws.csv` change the P01 day 90 record from `P01,D90,90,,plasma,ctDNA,not_collected,0` to `P01,D90,90,90,plasma,ctDNA,detected,1`. Run each command above with `4`. Expect a first detection on day 90 and an interval of 120 days. Imaging and follow-up did not change. Restore the original file before comparing with the supplied answers.
+Work in a second copy of the extracted project. In `draws.csv` change the P01 day 90 record from `P01,D90,90,,plasma,ctDNA,not_collected,0` to `P01,D90,90,90,plasma,ctDNA,detected,1`. Run each command above with `4`. Expect a first detection on day 90 and an interval of 120 days. Imaging and follow-up did not change. Restore the original file before comparing with the reference results.
 
 ## Native implementations
 

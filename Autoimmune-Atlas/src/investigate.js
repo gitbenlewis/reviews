@@ -7,12 +7,12 @@ function table(head,rows,label){
 }
 function safety(trial){
   const data=D.harms.filter(x=>x.study===trial);
-  return `<section class="safety"><h3>Who was assessed for harm?</h3>
+  return `<section class="safety"><h3>Safety population</h3>
   ${table(['Event','Group','Affected','Window'],data.map(x=>[x.event,x.arm,`${x.affected}/${x.exposed}`,x.window]),trial+' · safety observations')}
   <p>People with the specified event are counted within the exposed group. Events can have several causes. A zero means none observed within this sample and window. ${cite([...new Set(data.flatMap(d=>d.refs))])}</p></section>`;
 }
 function investigations(){
-  return `<div class="crumb">Investigations</div><h1>Read the evidence</h1><p class="deck">Change one thing at a time. Start with a target, a tissue or a study. Each investigation ends with a question you can check against the source.</p>
+  return `<h1>Investigations</h1>
     <section class="two labindex">${D.labs.map((l,i)=>`<a href="#case/${l.id}" class="labcard">${icon(l.organ)}<div><div class="eyebrow">Investigation ${pad(i+1)}</div><h3>${l.title}</h3><p>${l.intro}</p></div></a>`).join('')}</section>`;
 }
 function kidneyArt(key){
@@ -63,7 +63,7 @@ function panelDescription(p){
 function panelCase(id,key){
   const rows=D.panels.filter(x=>x.caseId===id),p=rows.find(x=>x.id===key)||rows[0];
   const illustration=({kidney:kidneyArt,gut:gutArt,targets:targetArt})[id];
-  const label={kidney:'Green marks show detected immune material. The pattern is schematic and does not grade injury.',gut:'Schematic comparison. Sizes and quantities are illustrative.',targets:'One possible antibody pathway. Cytokines and clinical measures extend beyond this chain.'}[id];
+  const label={kidney:'Green marks show detected immune material. They do not indicate injury severity.',gut:'Sizes and quantities are illustrative.',targets:'One possible antibody pathway. Cytokines and clinical measures extend beyond this chain.'}[id];
   const extra=id==='targets'&&p.id==='trial'?safety('ADAPT'):'';
   return choose(rows.map(x=>[x.id,x.tab]),p.id,'case/'+id)+
     `<div class="spread"><figure class="artbox">${illustration(p.id)}<figcaption>${label} ${cite(p.refs)}</figcaption></figure>
@@ -73,14 +73,14 @@ function diabetesCase(key){
   const selected=key==='protect',i=selected?4:(key==='rates'?2:0),d=D.diabetes[i];
   const before=table(['Measure','Teplizumab','Placebo'],D.diabetes.slice(0,3).map(v=>[v.measure,`${v.active} ${v.unit}`,`${v.control} ${v.unit}`]),'TN-10 · initial report');
   const detail=[
-    `<h2>Who reached diagnosis?</h2><p>Among relatives at high risk, ${d.active}/${d.activeTotal} (${pct(d.active,d.activeTotal)}) and ${d.control}/${d.controlTotal} (${pct(d.control,d.controlTotal)}) developed clinical diabetes. The adjusted hazard ratio was ${d.effect} (95% CI ${d.low}–${d.high}). This time-to-event comparison uses the follow-up available for each person. ${cite(['tn'])}</p><p>These are the original trial results. The difference between medians is not the delay every person experiences.</p>`,
-    `<h2>Which unit belongs here?</h2><p>The publication reports annualized rates of 14.9% and 35.9% per year. A registry field labels 43 and 72 as diagnoses per 100 participant-years. Those two numbers also match the rounded fractions of participants diagnosed during follow-up. ${cite(['tn','tnreg'])}</p><p>We preserve both records and flag the unit conflict. A rate needs time at risk. Dividing two head counts cannot supply it.</p>`,
-    `<h2>What was preserved?</h2><p>PROTECT enrolled children and adolescents with recently diagnosed type 1 diabetes. Stimulated C-peptide reflects insulin made by the body. The publication reported a least-squares difference of 0.13 pmol/mL (95% CI 0.09–0.17) at week 78. Key secondary measures of glucose control and insulin use did not differ significantly. ${cite(['protect'])}</p><p>The registry specifies a log-transformed quantity. Keep its scale attached to the estimate. AUC denotes area under the response curve.</p>`];
+    `<h2>Clinical diagnoses during follow-up</h2><p>Among relatives at high risk, ${d.active}/${d.activeTotal} (${pct(d.active,d.activeTotal)}) and ${d.control}/${d.controlTotal} (${pct(d.control,d.controlTotal)}) developed clinical diabetes. The adjusted hazard ratio was ${d.effect} (95% CI ${d.low}–${d.high}). This time-to-event comparison uses the follow-up available for each person. ${cite(['tn'])}</p><p>These are the original trial results. The difference between medians is not the delay every person experiences.</p>`,
+    `<h2>Event counts and annualized rates</h2><p>The publication reports annualized rates of 14.9% and 35.9% per year. A registry field labels 43 and 72 as diagnoses per 100 participant-years. Those two numbers also match the rounded fractions of participants diagnosed during follow-up. ${cite(['tn','tnreg'])}</p><p>We preserve both records and flag the unit conflict. A rate needs time at risk. Dividing two head counts cannot supply it.</p>`,
+    `<h2>Insulin production after diagnosis</h2><p>PROTECT enrolled children and adolescents with recently diagnosed type 1 diabetes. Stimulated C-peptide reflects insulin made by the body. The publication reported a least-squares difference of 0.13 pmol/mL (95% CI 0.09–0.17) at week 78. Key secondary measures of glucose control and insulin use did not differ significantly. ${cite(['protect'])}</p><p>The registry specifies a log-transformed quantity. Keep its scale attached to the estimate. AUC denotes area under the response curve.</p>`];
   return choose([['events','TN-10 · Time to diagnosis'],['rates','Check the units'],['protect','PROTECT · After diagnosis']],selected?'protect':i===2?'rates':'events','case/tn10')+
    `<div class="spread">${wrapStudy(selected?'After clinical diagnosis':'Before clinical diagnosis',selected?
     table(['Group','People','Change'],[['Teplizumab',217,d.active],['Placebo',111,d.control]],'Week 78 · ln(AUC + 1) change')+`<p>Registry difference ${d.effect} (95% CI ${d.low} to ${d.high}) ${cite(['proreg'])}</p>`:before+`<p>Randomized groups of 44 and 32. ${cite(['tn'])}</p>`)}
     <div>${detail[selected?2:i===2?1:0]}</div></div>`+safety(d.study)+
-    `<details><summary>How does the US label differ from the original trial?</summary><p>The 2026 US label describes delaying stage 3 onset for people aged one year or older with stage 2 disease. A separate accelerated approval concerns slowing the decline of insulin production at ages 8–17 with recently diagnosed stage 3 disease. It is based on a marker of insulin secretion. Confirmation of clinical benefit matters. The label includes serious risks, including viral reactivation. These are dated regulatory statements, not an eligibility assessment. ${cite(['tz'])}</p></details>`;
+    `<details><summary>US indication and trial population</summary><p>The 2026 US label describes delaying stage 3 onset for people aged one year or older with stage 2 disease. A separate accelerated approval concerns slowing the decline of insulin production at ages 8–17 with recently diagnosed stage 3 disease. It is based on a marker of insulin secretion. Confirmation of clinical benefit matters. The label includes serious risks, including viral reactivation. These are dated regulatory statements, not an eligibility assessment. ${cite(['tz'])}</p></details>`;
 }
 
 function burden(key){
@@ -93,7 +93,7 @@ function burden(key){
 }
 function anaStudy(){
   const a=D.nhanes[0];
-  return `<h3>How was the ANA estimate calculated?</h3>
+  return `<h3>Survey weighting for ANA prevalence</h3>
    <p>NHANES sampled the US population aged 12 and older in 1999–2004. At a serum dilution of 1 in 80, the investigators assessed staining by indirect immunofluorescence. ${cite(['satoh'])}</p>
    ${table(['Age','Positive / tested','Crude','Weighted','95% CI (weighted)'],D.nhanes.map(t=>[t.ages,`${t.positive} / ${number(t.tested)}`,pct(t.positive,t.tested),`${t.weighted}%`,`${t.low}–${t.high}%`]),'Overall and selected ages · Table 1')}
    <p>${a.positive} ÷ ${number(a.tested)} gives ${pct(a.positive,a.tested)}. Survey weights account for the sampling design. The population estimate of ${a.weighted}% describes antibody positivity. It does not estimate lupus prevalence. The age rows are a subset of the overall sample. ${cite(['satoh','ana'])}</p>`;
@@ -121,7 +121,7 @@ function synovium(key){
   const pages={
     cells:`<h2>One square, many cells</h2><p>Each tile combines cells in the same one-unit square of a two-dimensional expression projection. There is no spatial unit such as a micrometer. Rotating this map would not change the biology. ${cite(['joint'])}</p><p>Only aggregate bin counts travel with this reader. A dense tile means many captured cells in that bin. It cannot establish how common they are in living tissue.</p>`,
     source:`<h2>Look for reused material</h2>${table(['Origin','Cells'],Object.entries(D.synovium.sources).map(([k,n])=>[k,number(n)]),'Pooled T-cell workbook')}<p>Four new source labels and an earlier Accelerating Medicines Partnership (AMP) collection contribute to the map. The earlier report included multiple cell types and methods. Never add these two publications as independent cohorts. ${cite(['joint','amp'])}</p>`,
-    types:`<h2>Where are the cell labels?</h2><p>The linked study describes many synovial CD8 T cells expressing granzyme K with comparatively little granzyme B or perforin. It also examined cytokine production using other assays. ${cite(['granzyme'])}</p><p>The coordinate workbook contains no subtype label. We cannot assign a particular colored square to those cells. Identifying a phenotype requires independent markers or verified annotations. ${cite(['joint'])}</p>`};
+    types:`<h2>Cell identity and the projection</h2><p>The linked study describes many synovial CD8 T cells expressing granzyme K with comparatively little granzyme B or perforin. It also examined cytokine production using other assays. ${cite(['granzyme'])}</p><p>The coordinate workbook contains no subtype label. We cannot assign a particular colored square to those cells. Identifying a phenotype requires independent markers or verified annotations. ${cite(['joint'])}</p>`};
   return choose([['cells','Recovered cells'],['source','Sample origin'],['types','CD8 phenotype']],Object.hasOwn(pages,key)?key:'cells','case/joint')+
    `<div class="spread"><div class="plot">${gridPlot()}</div><div>${Object.hasOwn(pages,key)?pages[key]:pages.cells}</div></div>
    <details><summary>Accessible data table · occupied squares</summary><p>Coordinates are the lower edges of bins. The x and y positions each span one UMAP unit.</p>${table(['UMAP 1','UMAP 2','Cells'],D.synovium.grid,'GSE202375 · pooled counts')}</details>`;
@@ -145,7 +145,7 @@ function cellStudy(key){
   const rows=D.cells.filter(x=>x.study===name);
   return choose([['series','Case series · 2024'],['castle','CASTLE · phase 1/2a']],isSeries?'series':'castle','case/cart')+
    `<div class="spread">${wrapStudy(name,table(['Group','Outcome','Met / assessed'],rows.map(r=>[r.disease,r.outcome,r.met+'/'+r.eligible]),rows[0].followUp))}
-    <div><h2>${isSeries?'What changed during follow-up?':'One protocol, three outcomes'}</h2>
+    <div><h2>${isSeries?'Clinical outcomes during follow-up':'One protocol, three outcomes'}</h2>
       <p>${isSeries?'The investigators described 15 people with severe disease after conditioning and CD19 CAR T cells. Lupus remission, major response in myositis and a lower systemic sclerosis activity score have different meanings. Follow-up varied from four to 29 months.':'In 24 people with treatment-refractory disease, early safety was primary. Clinical endpoints at week 24 were secondary. No progression of interstitial lung disease does not imply that fibrosis disappeared.'} ${cite(rows[0].refs)}</p>
       <p>DORIS is a lupus remission definition. EUSTAR measures systemic sclerosis activity. The American College of Rheumatology (ACR) response categories here concern myositis. Neither report included a randomized comparator.</p>
       <p>Do not add participants across reports or pool disease-specific results. These public summaries do not resolve every possible participant overlap. ${cite(['series','castle'])}</p></div></div>`+safety(name)+
@@ -154,14 +154,14 @@ function cellStudy(key){
 
 function investigation(id,key){
   if(id==='map')return mapPage();
-  if(id==='ana')return studyHead(1,'Does a positive test mean disease?','The study measured antibody recognition in a population.')+anaStudy()+go('exercise/2','Code · Survey estimates')+onward('case/antibody/ana','Read the assay');
+  if(id==='ana')return studyHead(1,caseTitle(id),'The study measured antibody recognition in a population.')+anaStudy()+go('exercise/2','Code · Survey estimates')+onward('case/antibody/ana','Read the assay');
   const l=D.labs.find(x=>x.id===id);
   if(!l)return missing();
   const i=D.labs.indexOf(l);
   const cases={population:burden,blood:bloodStudy,joint:synovium,genes:genetics,cart:cellStudy,tn10:diabetesCase};
   const panel=()=>cases[id]?cases[id](key):panelCase(id,key);
   let body=id==='antibody'?antibodyCase(key):id==='tulip'?tulipCase(key)+safety((D.tulip[+key]||D.tulip[0]).trial):studyHead(i+1,l.title,l.intro)+panel();
-  if(l.check)body+=check(l.check.prompt,l.check.options,l.check.correct,l.check.answer);
+  if(l.interpretation)body+=`<p class="note">${l.interpretation} ${cite(l.refs)}</p>`;
   if(id==='tulip')body+=onward('case/tn10','Follow a diabetes trial');
   const next=D.labs[i+1];
   return body+`<div class="study-end">${profileLinks(l.profiles)}<div class="turn">${go('labs','← Investigations')}${l.exercise?go('exercise/'+l.exercise,'Code · '+pad(l.exercise)):''}${next&&id!=='antibody'&&id!=='tulip'?go('case/'+next.id,next.title+' →','btn'):''}</div></div>`;

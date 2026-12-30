@@ -446,11 +446,10 @@
     {
       "number": 2,
       "title": "Mevalonate and the two lipid donors",
-      "question": "Why can two drugs that reduce protein farnesylation have different effects on geranylgeranylation?",
       "takeaway": "Farnesyl diphosphate is both a protein modification donor and a precursor for other metabolites. The inhibited step determines which branches are exposed.",
       "sections": [
         {
-          "title": "Start with a five-carbon building block",
+          "title": "Five-carbon building blocks",
           "text": "Cytosolic acetyl-coenzyme A (acetyl-CoA) supplies the carbon for 3-hydroxy-3-methylglutaryl-CoA (HMG-CoA). HMG-CoA reductase converts that intermediate to mevalonate. Two phosphorylation steps generate mevalonate 5-diphosphate. An ATP-dependent decarboxylation then removes one carbon to form the five-carbon unit isopentenyl diphosphate (IPP). IPP and its isomer dimethylallyl diphosphate (DMAPP) provide the starting materials for chain assembly.",
           "refs": [
             "b-iso",
@@ -459,7 +458,7 @@
           ]
         },
         {
-          "title": "Follow the carbon count",
+          "title": "Carbon chain length in the two donors",
           "text": "Farnesyl diphosphate synthase (FDPS, also called FPPS) joins DMAPP to one IPP to make geranyl diphosphate, then adds another IPP to yield 15-carbon farnesyl diphosphate (FPP). Geranylgeranyl diphosphate synthase adds a further IPP to FPP, giving 20-carbon geranylgeranyl diphosphate (GGPP). The terms diphosphate and pyrophosphate refer to the same donor group here.",
           "refs": [
             "b-iso",
@@ -468,7 +467,7 @@
           ]
         },
         {
-          "title": "Locate the branch point",
+          "title": "FPP at a metabolic branch point",
           "text": "FPP can supply protein farnesylation, feed the squalene and sterol pathway, or become GGPP. A statin inhibits HMG-CoA reductase upstream of all three branches. Nitrogen-containing bisphosphonates such as zoledronate inhibit FDPS. A farnesyltransferase inhibitor (FTI) acts at transfer of lipid to protein. That action alone need not deplete either donor pool.",
           "refs": [
             "b-iso",
@@ -478,34 +477,18 @@
           ]
         },
         {
-          "title": "Interpret a rescue experiment",
+          "title": "Interpretation of a rescue experiment",
           "text": "Suppose adding FPP reverses an effect of a statin. That result supports a role for metabolism downstream of HMG-CoA reductase. It still leaves several enzymes in play because the cell can extend FPP to GGPP. In pancreatic cancer cells studied by Xu and colleagues, either donor restored mutant p53 abundance under atorvastatin. The separate DNAJA1 experiments in chapter 10 address substrate identity.",
           "refs": [
             "b-iso",
             "b-chaperone"
           ]
         }
-      ],
-      "quiz": {
-        "question": "Which conversion directly connects the farnesyl and geranylgeranyl donor pools?",
-        "choices": [
-          "FTase adds a second lipid to a farnesylated protein.",
-          "Geranylgeranyl diphosphate synthase extends FPP with IPP.",
-          "HMG-CoA reductase removes five carbons from GGPP."
-        ],
-        "correct": 1,
-        "explanation": "One five-carbon unit extends the 15-carbon precursor to 20 carbons. This reaction explains why donor rescue alone cannot identify the relevant protein transferase.",
-        "refs": [
-          "b-iso",
-          "b-fdps",
-          "b-ggpp"
-        ]
-      }
+      ]
     },
     {
       "number": 3,
-      "title": "How farnesyltransferase selects and modifies a protein",
-      "question": "What distinguishes a bound peptide from a productive enzyme complex?",
+      "title": "Substrate recognition and catalysis",
       "takeaway": "The enzyme must accommodate the lipid donor, align the acceptor cysteine and release the product. A compound can occupy the active site while blocking one of those steps.",
       "sections": [
         {
@@ -518,7 +501,7 @@
           ]
         },
         {
-          "title": "Separate the metal functions",
+          "title": "Distinct roles of the metal ions",
           "text": "The acceptor is a cysteine near the protein’s carboxyl end. Its sulfur coordinates catalytic zinc, which is also held by β-subunit residues Asp297, Cys299 and His362 in human FTase. Magnesium accelerates transfer. Mutagenesis implicates β-Asp352 in magnesium-dependent positioning of the diphosphate group. Assigning a role to magnesium draws on kinetic evidence as well as structure.",
           "refs": [
             "b-ft",
@@ -527,7 +510,7 @@
           ]
         },
         {
-          "title": "Read the reaction from binding to release",
+          "title": "Binding, reaction and product release",
           "text": "In a productive complex, the cysteine sulfur forms a thioether bond to carbon 1 of the farnesyl chain as diphosphate leaves. The enzyme can retain the modified peptide after chemistry is complete. With a peptide substrate, Furfine and colleagues found faster product formation than steady-state turnover. Structural snapshots show how a new substrate can promote release of the previous product.",
           "refs": [
             "b-ft",
@@ -542,30 +525,15 @@
             "b-ft"
           ]
         }
-      ],
-      "quiz": {
-        "question": "The enzyme forms bound product rapidly but completes repeated turnovers slowly. Which step could limit the observed rate?",
-        "choices": [
-          "Synthesis of cholesterol",
-          "Transcription of the substrate gene",
-          "Release of the modified peptide"
-        ],
-        "correct": 2,
-        "explanation": "In the purified peptide assay, slow product release reconciles rapid bond formation with slower steady-state cycling. The relative rates may differ for another substrate.",
-        "refs": [
-          "b-turn",
-          "b-cycle"
-        ]
-      }
+      ]
     },
     {
       "number": 4,
       "title": "CaaX processing and membrane targeting",
-      "question": "Why might a lipidated Ras protein still be in the wrong compartment?",
       "takeaway": "The lipid, tail processing and additional targeting signals make distinct contributions. Loss of any one can change localization.",
       "sections": [
         {
-          "title": "Read the tail as a candidate signal",
+          "title": "The CaaX motif as a candidate signal",
           "text": "In a CaaX motif, C is cysteine, each a is often an aliphatic residue and X is the final amino acid. Tail sequence influences recognition by FTase and GGTase-I. However, substrate context matters. Selected five-residue C(x)₃X tails also supported farnesylation in peptide and reporter experiments. An extended motif in a sequence is a starting hypothesis for an endogenous protein.",
           "refs": [
             "b-ft",
@@ -574,7 +542,7 @@
           ]
         },
         {
-          "title": "Follow the modified cysteine",
+          "title": "Processing of the modified cysteine",
           "text": "For canonical Ras processing, the prenyl group first attaches to the cysteine sulfur. At the endoplasmic reticulum, RCE1 removes the three residues after that cysteine. Isoprenylcysteine carboxyl methyltransferase (ICMT) converts the exposed terminal carboxyl group to a methyl ester. Inhibiting either downstream enzyme can leave the lipid attached while changing the chemical state of the tail.",
           "refs": [
             "b-caax",
@@ -582,7 +550,7 @@
           ]
         },
         {
-          "title": "Add a second targeting signal",
+          "title": "The second targeting signal",
           "text": "A processed tail alone does not reliably direct Ras to the plasma membrane. H-Ras and N-Ras use additional palmitoylation, while K-Ras4B uses a stretch of basic residues. K-Ras4A has a hybrid signal. In the Tsai study, its palmitoylation site and two basic regions each contributed to efficient membrane delivery. A KRAS gene-level readout can hide this splice-isoform distinction.",
           "refs": [
             "b-anchor",
@@ -591,7 +559,7 @@
           ]
         },
         {
-          "title": "Test what the lipid changes",
+          "title": "Effects of lipid attachment",
           "text": "In mouse embryonic fibroblasts lacking Rce1 or Icmt, fluorescent Ras reporters lost normal localization more readily than the geranylgeranylated Rho reporters tested. Changing which lipid the constructs received reversed this pattern. The result connects sensitivity to processing with lipid identity in that system. Most Rab proteins use a distinct route involving an escort protein and Rab geranylgeranyltransferase. Rab8 can also accept a lipid from GGTase-I in cell-free assays.",
           "refs": [
             "b-caax",
@@ -600,50 +568,36 @@
             "b-probes"
           ]
         }
-      ],
-      "quiz": {
-        "question": "A Ras tail carries a farnesyl group and still retains its final three residues. Which step has not occurred?",
-        "choices": [
-          "Removal of aaX by the CaaX protease",
-          "Transfer of FPP-derived lipid to cysteine",
-          "Synthesis of FPP"
-        ],
-        "correct": 0,
-        "explanation": "The lipid already marks successful transfer. Proteolysis must expose the prenylcysteine carboxyl group before ICMT can methylate it.",
-        "refs": [
-          "b-caax"
-        ]
-      }
+      ]
     },
     {
       "number": 5,
-      "title": "What the human prenylated proteome measures",
-      "question": "Why are the counts of labeled proteins, mapped sites and relocalized proteins different?",
-      "takeaway": "Name the cell model and assay before counting substrates. Detection of a modified peptide provides stronger site evidence than enrichment or a change in localization alone.",
+      "title": "Measuring the human prenylated proteome",
+      "takeaway": "The number of detectable substrates varies by cell model and assay. Detection of a modified peptide provides stronger site evidence than enrichment or a change in localization alone.",
       "sections": [
         {
-          "title": "Start with the denominator",
+          "title": "The proteins included in the analysis",
           "text": "Storck and colleagues identified 80 high-confidence prenylated proteins in the human EA.hy926 cell line using separate probes that mimic farnesyl and geranylgeranyl donors. The total spans both lipid classes. It describes proteins detected in one cellular setting, so it cannot serve as the size of the human farnesylated proteome. Protein abundance and incorporation of the probes affect what can be seen.",
           "refs": [
             "b-probes"
           ]
         },
         {
-          "title": "Move from a protein to a site",
+          "title": "Site-specific evidence for prenylation",
           "text": "An enriched protein can accompany a labeled binding partner. A peptide carrying the modification provides more direct evidence. Storck and colleagues mapped 26 distinct modified peptides to 18 proteins. Several peptide forms came from different processing states of the same tail. ULK3, DCAF8 and NAP1L4 had modified peptides. For ULK3 and CEP85, replacing the predicted acceptor cysteine also prevented probe incorporation.",
           "refs": [
             "b-probes"
           ]
         },
         {
-          "title": "Ask whether position changed",
+          "title": "Changes in protein localization",
           "text": "In four lung cancer cell lines, Pan and colleagues found 116 proteins that passed both their enrichment and CXXX sequence filters, where each X can be any residue. Only 12 candidates met the study’s additional criteria for redistribution after tipifarnib in matched cell lines. A fractionation signal can change through trafficking or altered complex assembly. It cannot by itself identify the lipid on the protein.",
           "refs": [
             "b-lung"
           ]
         },
         {
-          "title": "Compare two informative exceptions",
+          "title": "Exceptions to motif-based prediction",
           "text": "The C-terminal motif of UCHL1 suggested a possible substrate, yet the dual-probe study found no labeling in EA.hy926 cells or transfer to its test peptide. INPP5A has a different evidence profile. Purified FTase modified recombinant protein, its cysteine mutant shifted toward the soluble fraction and tipifarnib redistributed the protein in all four lung cancer lines. A functional effect still needs its own evidence.",
           "refs": [
             "b-probes",
@@ -651,30 +605,15 @@
             "b-lung"
           ]
         }
-      ],
-      "quiz": {
-        "question": "A protein appears in a farnesyl-probe pull-down. What would most directly locate the modification?",
-        "choices": [
-          "Higher expression of its transcript",
-          "A mass spectrum assigning the probe to its C-terminal cysteine",
-          "A loss of membrane staining after drug exposure"
-        ],
-        "correct": 1,
-        "explanation": "Site-resolved peptide evidence places the modification on the protein. A co-purified partner or an indirect localization change can give the other signals.",
-        "refs": [
-          "b-probes",
-          "b-lung"
-        ]
-      }
+      ]
     },
     {
       "number": 6,
       "title": "RAS isoforms and alternative prenylation",
-      "question": "How can FTase inhibition displace H-Ras while leaving K-Ras membrane associated?",
-      "takeaway": "The protein tail can support a second route to prenylation. Whether a new lipid preserves location and signaling must be tested separately.",
+      "takeaway": "The protein tail can support a second route to prenylation. Acquisition of a different lipid leaves open whether the protein retains its location and signaling activity.",
       "sections": [
         {
-          "title": "Separate the nucleotide and lipid questions",
+          "title": "Nucleotide state and lipid identity",
           "text": "A RAS mutation and a prenylation assay describe different features of the same protein. The first identifies a change in sequence. The second asks whether a lipid donor reaches the C-terminal cysteine. Tipifarnib displaced HRAS from membranes in human head and neck squamous cell carcinoma models. That observation supports a localization mechanism without establishing the response of an individual tumor.",
           "refs": [
             "b-head",
@@ -682,7 +621,7 @@
           ]
         },
         {
-          "title": "Follow newly made molecules",
+          "title": "Prenylation of newly synthesized proteins",
           "text": "In the experiments of Whyte and colleagues, N-Ras and both K-Ras splice forms incorporated geranylgeranyl lipid under FTase inhibition and remained in membrane fractions. H-Ras lost normal prenylation and membrane association. Alternative prenylation means another enzyme can modify an available cysteine on a new substrate molecule. It does not exchange lipids on an already farnesylated protein.",
           "refs": [
             "b-ras",
@@ -690,44 +629,29 @@
           ]
         },
         {
-          "title": "Look for reciprocal labeling",
+          "title": "Reciprocal labeling by the two probes",
           "text": "A falling farnesyl signal alone could reflect lower protein abundance. In the dual-probe study, KRAS, NRAS and RRAS2 showed increased geranylgeranyl-probe labeling while farnesyl-probe labeling declined with tipifarnib exposure. RRAS2 took up both probes before inhibition. This difference between basal dual modification and a drug-induced shift matters when interpreting a single time point.",
           "refs": [
             "b-probes"
           ]
         },
         {
-          "title": "Check the model before predicting escape",
+          "title": "Model dependence of alternative prenylation",
           "text": "In the four lung cancer lines studied by Pan and colleagues, HRAS redistributed in all four, NRAS in NCI-H1975 alone and KRAS in none by their criteria. In separate head and neck cancer models, HRAS suppression could coexist with increased ERK or AKT phosphorylation. A change in downstream signaling can arise from network feedback even when the original substrate loses its lipid.",
           "refs": [
             "b-lung",
             "b-feedback"
           ]
         }
-      ],
-      "quiz": {
-        "question": "An FTI lowers the farnesyl-probe signal on NRAS. Which additional finding best supports alternative prenylation?",
-        "choices": [
-          "More NRAS messenger RNA",
-          "Higher ERK phosphorylation alone",
-          "A reciprocal rise in geranylgeranyl-probe labeling on NRAS"
-        ],
-        "correct": 2,
-        "explanation": "The paired lipid measurements address donor usage directly. They still leave open whether the modified protein fully maintains its original signaling.",
-        "refs": [
-          "b-probes",
-          "b-ras"
-        ]
-      }
+      ]
     },
     {
       "number": 7,
       "title": "Signaling beyond RAS",
-      "question": "How can the same inhibitor alter lysosome-associated signaling and spare a nuclear signal?",
       "takeaway": "RHEB connects farnesylation to mTOR complex 1. The strength of that connection depends on the compartment, the readout and the cellular context.",
       "sections": [
         {
-          "title": "Separate recruitment from activation",
+          "title": "Recruitment and activation",
           "text": "Mechanistic target of rapamycin complex 1 (mTORC1) integrates nutrient and growth-factor inputs. Rag GTPases and Ragulator help position mTORC1 at lysosomal membranes. RHEB bound to guanosine triphosphate (GTP) binds mTOR away from its active site and rearranges the kinase into a more active conformation. Membrane reconstitution shows that direct contacts between the membrane and mTORC1 also support activation. Each interaction contributes a different part of the mechanism.",
           "refs": [
             "b-allostery",
@@ -743,51 +667,36 @@
           ]
         },
         {
-          "title": "Interpret a rescue construct",
+          "title": "Rescue of Rheb signaling",
           "text": "Lonafarnib blocked native Rheb prenylation in the Basso study and reduced phosphorylation of ribosomal protein S6. An engineered version of Rheb that could use geranylgeranylation preserved the S6 signal. The rescue supports a role for Rheb lipidation. Its engineered tail does not establish a natural bypass route for the native protein, and S6 phosphorylation remains a downstream measurement.",
           "refs": [
             "b-rheb"
           ]
         },
         {
-          "title": "Compare nuclear and cytosolic activity",
+          "title": "Nuclear and cytosolic activity",
           "text": "In NIH3T3 fibroblasts stimulated with platelet-derived growth factor, FTI-277 reduced the response of a cytosolic mTORC1 activity reporter. The nuclear reporter retained its response. Nuclear activity still depended on Rheb and could be restored by a farnesylation-deficient form. A whole-cell measurement can obscure a response confined to one compartment.",
           "refs": [
             "b-nuclear"
           ]
         },
         {
-          "title": "Check another signaling branch",
+          "title": "Farnesylation and PRL-1 localization",
           "text": "The phosphatase PRL-1, encoded by PTP4A1, depends on farnesylation for its interphase endoplasmic reticulum distribution in HeLa cells. Its spindle localization during mitosis was less dependent on that lipid. In lung cancer cells, PTP4A1 depletion and tipifarnib both reduced baseline interferon-related signals. Feedback within that network complicates attribution to one substrate.",
           "refs": [
             "b-prl",
             "b-lung"
           ]
         }
-      ],
-      "quiz": {
-        "question": "An engineered geranylgeranylated Rheb maintains an S6 signal during FTase inhibition. What does this result support?",
-        "choices": [
-          "Rheb lipidation contributes to the measured signal in this model.",
-          "Wild-type Rheb always switches to GGTase-I.",
-          "FTase directly attaches a lipid to S6."
-        ],
-        "correct": 0,
-        "explanation": "The altered tail bypasses a requirement in the experimental system. A downstream rescue cannot identify the lipid on the native protein or establish identical effects in every compartment.",
-        "refs": [
-          "b-rheb",
-          "b-nuclear"
-        ]
-      }
+      ]
     },
     {
       "number": 8,
       "title": "The nuclear lamina and progerin",
-      "question": "Why would preventing a lipid modification help one laminopathy yet also interfere with normal lamin processing?",
       "takeaway": "Prelamin A normally loses the farnesylated segment. Progerin lacks the final cleavage site, so inhibition changes the fate of newly synthesized molecules.",
       "sections": [
         {
-          "title": "Trace the normal precursor",
+          "title": "Processing of the normal precursor",
           "text": "The nuclear lamina supports the inner surface of the nuclear envelope. Prelamin A receives a farnesyl group at its C-terminal CSIM motif. After removal of the last three residues and methylation, the protease ZMPSTE24 removes another 15 residues, including the modified cysteine. Mature lamin A therefore lacks that lipid. Blocking the initial modification can cause unprocessed prelamin A to accumulate.",
           "refs": [
             "b-lamin",
@@ -796,7 +705,7 @@
           ]
         },
         {
-          "title": "Locate the defect in Hutchinson–Gilford progeria syndrome",
+          "title": "The processing defect in Hutchinson–Gilford progeria syndrome",
           "text": "In the classic form of the disease, altered LMNA splicing deletes 50 amino acids from prelamin A. The resulting progerin retains its CaaX motif but loses the final ZMPSTE24 cleavage site. In restrictive dermopathy caused by ZMPSTE24 deficiency, the defect lies in the processing enzyme. These disorders converge on accumulation of abnormal precursors through different molecular routes.",
           "refs": [
             "b-foo",
@@ -805,7 +714,7 @@
           ]
         },
         {
-          "title": "Distinguish production from clearance",
+          "title": "Production and clearance",
           "text": "Patient fibroblasts treated with an FTI showed improved nuclear shape. An inducible human dermal fibroblast model then separated accumulation from turnover. Foo and colleagues found that FTI-277 slowed progerin accumulation during expression but did not accelerate clearance of the pre-existing farnesylated pool after expression stopped. Neither nuclear shape nor induction timing specifies a clinical treatment schedule.",
           "refs": [
             "b-fibro",
@@ -813,7 +722,7 @@
           ]
         },
         {
-          "title": "Interpret apparent bypass cautiously",
+          "title": "Evidence for a possible bypass",
           "text": "Varela and colleagues reported alternative prenylation of prelamin A and progerin under FTase inhibition. Chang and colleagues found a confound for experiments using GGTase-I inhibitors. Some of those compounds also blocked ZMPSTE24 and caused farnesylated prelamin A to accumulate. A stronger precursor band alone cannot establish geranylgeranylation. The contribution of this route in human tissues remains uncertain.",
           "refs": [
             "b-lamalt",
@@ -821,7 +730,7 @@
           ]
         },
         {
-          "title": "Keep the genetic controls distinct",
+          "title": "Genetic controls in progeria models",
           "text": "Two mouse alleles blocked progerin farnesylation by changing the terminal sequence in different ways. The SSIM variant still produced disease features. The CSM variant did not reproduce those features in the comparison study. Separately, removing the farnesylation site from lamin B1 impaired neuronal development in mice. A lifelong sequence alteration and partial pharmacological inhibition answer different questions.",
           "refs": [
             "b-ssim",
@@ -829,29 +738,15 @@
             "b-laminb"
           ]
         }
-      ],
-      "quiz": {
-        "question": "An FTI slows progerin accumulation during expression but has no effect on its disappearance after expression stops. Which inference fits?",
-        "choices": [
-          "The inhibitor repairs the missing cleavage site.",
-          "The inhibitor strips the lipid from existing molecules.",
-          "The inhibitor changes entry into the persistent pool without accelerating its clearance."
-        ],
-        "correct": 2,
-        "explanation": "The two phases isolate accumulation and removal. In the tested fibroblasts, treatment changed the first measurement while leaving the second largely unchanged.",
-        "refs": [
-          "b-foo"
-        ]
-      }
+      ]
     },
     {
       "number": 9,
       "title": "Farnesylation at the mitotic kinetochore",
-      "question": "How can losing a lipid interfere with chromosome alignment away from the plasma membrane?",
       "takeaway": "Farnesylation helps assemble and organize the outer kinetochore. Several substrates can contribute to the same delay in chromosome alignment.",
       "sections": [
         {
-          "title": "Distinguish the corona from the core",
+          "title": "The kinetochore corona and core",
           "text": "The kinetochore links a chromosome to spindle microtubules. Before stable attachment, its outer surface expands into a fibrous corona. ROD, ZW10 and ZWILCH assemble with the dynein adaptor Spindly in this layer. A change in corona organization can compromise chromosome capture even when a marker of the core attachment site remains detectable.",
           "refs": [
             "b-spindly",
@@ -859,14 +754,14 @@
           ]
         },
         {
-          "title": "Connect Spindly to dynein recruitment",
+          "title": "Spindly and dynein recruitment",
           "text": "Human Spindly, encoded by SPDL1, incorporated a farnesyl analog. Changing the acceptor cysteine at position 602 prevented labeling. Loss of farnesylation diminished Spindly accumulation at unattached kinetochores, reduced dynein and dynactin recruitment and delayed chromosome congression, the alignment of chromosomes before separation. The mutant reproduced part of the drug phenotype.",
           "refs": [
             "b-spindly"
           ]
         },
         {
-          "title": "Separate the motor and structural roles of CENP-E",
+          "title": "Motor and structural roles of CENP-E",
           "text": "CENP-E is a kinesin that helps move chromosomes. Wu and colleagues found that its C-terminal region could support corona expansion without the motor domain. Altering the farnesyl acceptor prevented that structural rescue. Motor activity and the assembly function carried by the tail can therefore be experimentally separated.",
           "refs": [
             "b-corona",
@@ -874,7 +769,7 @@
           ]
         },
         {
-          "title": "Reconcile the CENP-E and CENP-F studies",
+          "title": "Findings for CENP-E and CENP-F",
           "text": "Ashar and colleagues reported loss of CENP-E and CENP-F prenylation in DLD-1 cells while kinetochore staining persisted in a separate A549 assay. Holland and colleagues quantified reduced recruitment at unattached kinetochores in HeLa and DLD-1 cells, with Spindly most affected. Detectable staining, protein amount and corona function are different endpoints. No single assay assigns the full mitotic delay to one protein.",
           "refs": [
             "b-cenp",
@@ -882,31 +777,15 @@
             "b-corona"
           ]
         }
-      ],
-      "quiz": {
-        "question": "CENP-E remains visible at a kinetochore after drug exposure. Which conclusion is warranted?",
-        "choices": [
-          "Its lipid must be intact.",
-          "Residual localization is compatible with reduced recruitment or impaired corona function.",
-          "Only CENP-F can explain a mitotic delay."
-        ],
-        "correct": 1,
-        "explanation": "Localization by staining and biochemical evidence of prenylation measure different properties. The answer also depends on the cell line and microtubule attachment state.",
-        "refs": [
-          "b-cenp",
-          "b-spindly",
-          "b-corona"
-        ]
-      }
+      ]
     },
     {
       "number": 10,
       "title": "DNAJA1, protein quality control and mutant p53",
-      "question": "What separates an FTase activity marker from a mechanism of mutant p53 loss?",
       "takeaway": "DNAJA1 is both a measurable FTase substrate and a chaperone for certain p53 variants. Only the second claim requires evidence about the client protein.",
       "sections": [
         {
-          "title": "Recognize the same protein under two names",
+          "title": "DNAJA1 and its historical name HDJ-2",
           "text": "HDJ-2 is a historical name for the DNAJA1 co-chaperone. Inhibition of farnesylation increases its slower-migrating unprocessed form on immunoblots. A clinical pharmacodynamic study measured HDJ2 processing in peripheral blood and bone marrow cells. That assay reports a biochemical response in sampled cells. It does not measure whether p53 is a relevant client in the tumor.",
           "refs": [
             "b-hdj",
@@ -915,50 +794,33 @@
           ]
         },
         {
-          "title": "Trace the chaperone and its client",
+          "title": "The chaperone and its client",
           "text": "Parrales and colleagues found that DNAJA1 helps protect selected misfolded p53 variants. In their models, reducing mevalonate-5-phosphate weakened the interaction and promoted mutant p53 turnover through the ubiquitin ligase CHIP. Wild-type p53 and the DNA-contact variants tested were less affected. The measured pathway starts with a metabolite change upstream of protein farnesylation.",
           "refs": [
             "b-p53"
           ]
         },
         {
-          "title": "Ask what the FTI experiment adds",
+          "title": "Evidence from FTase inhibition",
           "text": "In pancreatic cancer models, Xu and colleagues observed less mutant p53 after tipifarnib exposure or depletion of the FTase β subunit. In human AsPC-1 cells expressing p53 R175H, wild-type DNAJA1 restored mutant p53 abundance after endogenous DNAJA1 depletion. The C394S variant, with serine replacing the acceptor cysteine, failed to restore it. This comparison links a specific chaperone tail to stabilization of a particular p53 client.",
           "refs": [
             "b-chaperone"
           ]
         },
         {
-          "title": "Preserve the disagreement between models",
+          "title": "Conflicting evidence for the relevant metabolite",
           "text": "Parrales and colleagues highlighted mevalonate-5-phosphate. In the pancreatic model, downstream donors also reversed atorvastatin-associated loss of mutant p53. In the human cell panel, p53 abundance decreased in several lines, including the Y220C line, while R273H and R248W lines showed no such change. Genotype, background and drug differ across experiments. A TP53 mutation alone cannot establish FTI sensitivity.",
           "refs": [
             "b-p53",
             "b-chaperone"
           ]
         }
-      ],
-      "quiz": {
-        "question": "A biopsy shows more unprocessed HDJ-2 after dosing. What is the strongest interpretation?",
-        "choices": [
-          "Processing of DNAJA1 changed in the sampled cells.",
-          "The tumor must depend on p53 R175H.",
-          "Two independent substrates, HDJ-2 and DNAJA1, confirmed a response."
-        ],
-        "correct": 0,
-        "explanation": "HDJ-2 and DNAJA1 name the same protein. A processing change provides evidence of drug action. A claim about p53 dependence requires separate client and functional measurements.",
-        "refs": [
-          "b-hdj",
-          "b-shift",
-          "b-peripheral",
-          "b-chaperone"
-        ]
-      }
+      ]
     },
     {
       "number": 11,
       "title": "RhoB, apoptosis and cellular stress",
-      "question": "Why can the same inhibitor slow growth in one model and trigger cell death in another?",
-      "takeaway": "A change in protein prenylation precedes several possible responses. Identify which death pathway was measured and whether removing a proposed mediator changed that response.",
+      "takeaway": "A change in prenylation can precede several forms of cell death. Removing a proposed mediator tests its contribution to the observed response.",
       "sections": [
         {
           "title": "A second lipid can change the outcome",
@@ -969,21 +831,21 @@
           ]
         },
         {
-          "title": "Follow the receptor through the endosome",
+          "title": "Receptor trafficking through the endosome",
           "text": "Wherlock and colleagues found farnesylated RhoB at the cell surface and geranylgeranylated RhoB (RhoB-GG) on late endosomes. FTI treatment increased endosomal RhoB-GG and more epidermal growth factor (EGF) receptors recycled to the surface. Microscopy pinpointed the change in sorting. Receptors still entered late endosomes, but fewer reached lysosomes from there. Whether this change causes cell death is a separate question.",
           "refs": [
             "b-trafficking"
           ]
         },
         {
-          "title": "Read the knockout alongside the endpoint",
+          "title": "Knockout effects by endpoint",
           "text": "In transformed mouse fibroblasts lacking RhoB, an FTI still blocked H-Ras farnesylation, yet drug-induced apoptosis was impaired. Growth inhibition also depended on whether cells grew attached to a surface or independently of attachment. Loss of the gene removed both RhoB lipid forms. The experiment identifies a requirement for RhoB in that death response while leaving other causes of growth suppression possible.",
           "refs": [
             "b-rhonull"
           ]
         },
         {
-          "title": "Compare lymphoid and myeloid models",
+          "title": "Lymphoid and myeloid models",
           "text": "In susceptible lymphoid lines, tipifarnib reduced signaling through the RAF–MEK–ERK pathway and increased BIM, a pro-apoptotic protein. In myeloid models studied in acute myeloid leukemia research, the same drug impaired Rheb-linked signaling and stabilized BAX and PUMA. Depletion of these death mediators reduced killing in the tested cells. These models offer distinct mechanisms to evaluate separately in patient specimens.",
           "refs": [
             "b-lymphoid",
@@ -991,26 +853,13 @@
           ]
         },
         {
-          "title": "Distinguish oxidative stress from apoptosis",
+          "title": "Oxidative stress and apoptosis",
           "text": "A lung cancer study detected increased lipid peroxidation after tipifarnib in two tested cell lines. Combining tipifarnib with the GPX4 inhibitor RSL3 produced synergy by the authors’ Loewe analysis in three of five lines. These findings support a possible role for ferroptosis, a lipid-peroxidation-dependent form of cell death. A viability measurement by itself cannot separate that mechanism from apoptosis or a slowing of division.",
           "refs": [
             "b-lung"
           ]
         }
-      ],
-      "quiz": {
-        "question": "An FTI still blocks H-Ras processing in RhoB-deficient cells, but fewer cells undergo apoptosis. What does this establish in the tested model?",
-        "choices": [
-          "FTase failed to engage H-Ras.",
-          "RhoB contributes to the death response even with H-Ras processing inhibited.",
-          "All forms of growth inhibition require RhoB."
-        ],
-        "correct": 1,
-        "explanation": "The experiment separates substrate processing from death. Some growth inhibition persisted under other conditions, so the dependence belongs to a defined endpoint.",
-        "refs": [
-          "b-rhonull"
-        ]
-      }
+      ]
     }
   ],
   "proteins": [

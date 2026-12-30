@@ -76,6 +76,8 @@ class Release(unittest.TestCase):
         text = " ".join(p.extract_text() for p in pdf.pages)
         self.assertIn(f'{self.d["vignette"]["scores"][0]["corrected"]:.9f}',text)
         self.assertIn(f'{self.d["chat"]["runs"]["LS"]["weight"][0][6]:.6f}',text)
+        self.assertIn("WORKED EXAMPLES", text)
+        self.assertNotRegex(text, r"(?i)answer key|independent work|worked answers")
         for e in self.d["exercises"]:
             self.assertIn(e["id"],text)
         pages = {p.indirect_reference.idnum for p in pdf.pages}

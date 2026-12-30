@@ -3,7 +3,6 @@
     {
       "number": 12,
       "title": "Surgery and treatment before resection",
-      "question": "How can a smaller operation, a clear margin and an intact tumor each tell a different story?",
       "takeaway": "An operation has several outcomes. A clear margin describes the cut edge. Rupture describes loss of tumor integrity. Organ preservation describes what the patient retains.",
       "sections": [
         {
@@ -14,7 +13,7 @@
           ]
         },
         {
-          "title": "Separate the margin from a spill",
+          "title": "Resection margins and tumor spill",
           "text": "R0 means no tumor is visible at the cut edge even under a microscope. R1 means microscopic tumor at a margin after all visible disease was removed. R2 means visible disease remains. A specimen can have clear margins even if the tumor fractured into the abdominal cavity. Conversely, the Oslo-based proposal excludes an isolated R1 margin and an uncomplicated needle biopsy from its rupture definition. It includes fracture, spillage, piecemeal resection and perforation through tumor into the abdominal cavity. Operative notes and pathology reports capture complementary observations.",
           "refs": [
             "c-30868512",
@@ -46,42 +45,12 @@
             "c-37351703"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "The operative note describes free intraperitoneal tumor spillage, and all specimen margins are clear. Which summary preserves both findings?",
-          "choices": [
-            "R1 solely because spill occurred",
-            "R0 margins with tumor rupture",
-            "R2 solely because cells might remain"
-          ],
-          "correct": 1,
-          "explanation": "The margin assessment and the spill must both be recorded. R2 requires gross residual disease.",
-          "refs": [
-            "c-30868512",
-            "c-18942073"
-          ]
-        },
-        {
-          "question": "In the Japan–Korea study, which denominator supports the reported 91% R0 rate?",
-          "choices": [
-            "All 56 enrolled",
-            "The 48 with negative margins",
-            "The 53 eligible patients who began imatinib"
-          ],
-          "correct": 2,
-          "explanation": "The numerator was 48. The full analysis set excluded two ineligible people and one who never started. The 42 who retained at least half the stomach address another outcome.",
-          "refs": [
-            "c-28535156"
-          ]
-        }
       ]
     },
     {
       "number": 13,
-      "title": "How long after surgery?",
-      "question": "Which studies test whether treatment works, and which ask whether it is worth continuing?",
-      "takeaway": "Look for the point of randomization, the definition of failure and who could still enter the study. Each changes the meaning of a duration comparison.",
+      "title": "Duration of adjuvant treatment",
+      "takeaway": "Duration trials differ in when randomization occurs and which patients remain eligible at that point. Their definitions of treatment failure also vary.",
       "sections": [
         {
           "title": "One year against placebo",
@@ -108,7 +77,7 @@
           ]
         },
         {
-          "title": "How much can genotype narrow the result?",
+          "title": "Genotype-specific estimates",
           "text": "Investigators obtained a centrally confirmed localized tumor and sequence results for 341 patients in the Scandinavian–German study. Of these, 149 had a KIT exon 11 deletion or insertion–deletion. Estimated ten-year survival in that subgroup was 86% with three years versus 64% with one. The subset analysis was exploratory. An apparently large effect in one group and an inconclusive result in a smaller group can arise even if the underlying effects are similar. A test of interaction asks directly whether the effect varies with genotype.",
           "refs": [
             "c-37014660",
@@ -124,41 +93,11 @@
           ]
         },
         {
-          "title": "Start a new clock at year three",
+          "title": "Time origin at year three",
           "text": "IMADGIST randomized 136 patients who had already received three years of adjuvant therapy and met a recurrence risk threshold of at least 35%. Another three years of treatment improved disease-free survival compared with stopping. The reported hazard ratio was 0.40 after a median 55 months from this new starting point. The article gives different uncertainty estimates in its abstract and main text. The evidence table preserves the values beside Figure 2A and flags the discrepancy. Overall survival remained immature, and the trial cannot represent patients who relapsed before randomization.",
           "refs": [
             "c-39241959",
             "c-nct02260505"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which trial directly estimated the effect of another three years after three years of prior adjuvant imatinib?",
-          "choices": [
-            "IMADGIST",
-            "PERSIST-5",
-            "SSGXVIII/AIO"
-          ],
-          "correct": 0,
-          "explanation": "IMADGIST randomized at the three-year mark. PERSIST-5 had one arm. SSGXVIII/AIO compared one and three years.",
-          "refs": [
-            "c-39241959",
-            "c-30383140",
-            "c-32469385"
-          ]
-        },
-        {
-          "question": "One participant in EORTC 62024 relapses but is alive and controlled with imatinib alone. Which event has occurred?",
-          "choices": [
-            "Both relapse and definitive imatinib failure",
-            "Relapse, with no definitive imatinib failure yet",
-            "Definitive imatinib failure before relapse"
-          ],
-          "correct": 1,
-          "explanation": "The final primary endpoint required a new systemic treatment beyond imatinib alone or death. A relapse could occur earlier.",
-          "refs": [
-            "c-33482247"
           ]
         }
       ]
@@ -166,7 +105,6 @@
     {
       "number": 14,
       "title": "First-line imatinib in advanced disease",
-      "question": "How do response, prognosis and a dose interaction differ?",
       "takeaway": "The early studies established antitumor activity. The dose trials compared two active regimens. Genotype could predict outcome on therapy, modify a dose effect, or both.",
       "sections": [
         {
@@ -205,7 +143,7 @@
         },
         {
           "title": "Controlled advanced disease still carries a risk of progression",
-          "text": "BFR14 offered separate randomizations after one, three or five years of controlled advanced disease. At three years, 25 continued treatment and 25 interrupted it. With long follow-up, median progression-free survival measured from that decision was 67 versus 7 months. This comparison addresses dependence of existing disease on ongoing inhibition. IMADGIST also randomized at year three, but those patients had undergone resection of localized disease. A shared drug and time point do not make the underlying disease states interchangeable.",
+          "text": "BFR14 offered separate randomizations after one, three or five years of controlled advanced disease. Of 50 randomized at three years, 25 continued treatment and 25 interrupted it. With long follow-up, median progression-free survival measured from that decision was 67 versus 7 months. This comparison addresses dependence of existing disease on ongoing inhibition. IMADGIST also randomized at year three, but those patients had undergone resection of localized disease. A shared drug and time point do not make the underlying disease states interchangeable.",
           "refs": [
             "c-39127063",
             "c-20864406",
@@ -213,40 +151,10 @@
           ]
         },
         {
-          "title": "Who survives long enough for another operation?",
+          "title": "Selection for further surgery",
           "text": "The broader BFR14 cohort offers a different observation. Of 434 patients studied with advanced disease, estimated survival at 20 years was 13.1%. Patients who underwent complete resection of metastases had longer survival. They also had to remain well enough, have technically removable disease and survive until that operation. Assigning all preceding time to a surgical group can make surgery look beneficial even before it occurs. A comparison starting at a common decision point among similarly eligible patients would address a narrower question.",
           "refs": [
             "c-40447230"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which analysis addressed whether the starting-dose effect differed according to KIT exon 9 status?",
-          "choices": [
-            "A comparison of time to progression by genotype in one treated cohort",
-            "A count of complete responses across both B2222 arms",
-            "A dose-by-genotype interaction in the pooled randomized data"
-          ],
-          "correct": 2,
-          "explanation": "The interaction compares dose effects across groups. Prognosis on one drug and the total number of responses ask different questions.",
-          "refs": [
-            "c-20124181",
-            "c-18955451"
-          ]
-        },
-        {
-          "question": "Why is 13.1% estimated survival at 20 years in BFR14 a different result from the three-year interruption comparison?",
-          "choices": [
-            "It describes the broader advanced-disease cohort from an earlier starting point",
-            "It measures a response rate after stopping treatment",
-            "It is the randomized effect of metastasis surgery"
-          ],
-          "correct": 0,
-          "explanation": "The whole-cohort analysis included 434 people. The interruption comparison began after three years of disease control and involved 50 randomized people.",
-          "refs": [
-            "c-40447230",
-            "c-39127063"
           ]
         }
       ]
@@ -254,7 +162,6 @@
     {
       "number": 15,
       "title": "PDGFRA exon 18 and avapritinib",
-      "question": "Why does the same drug have several defensible response rates and a negative trial?",
       "takeaway": "Response depends on which mutation, starting doses, prior treatments, imaging definitions and dates define the cohort. One indication can contain variants with unequal amounts of direct evidence.",
       "sections": [
         {
@@ -267,7 +174,7 @@
           ]
         },
         {
-          "title": "Which amino acid now occupies position 842?",
+          "title": "Substitutions at residue 842",
           "text": "Avapritinib was designed to recognize active kinase conformations, including the activation-loop variant D842V. In 2026 investigators classified other exon 18 changes using imatinib sensitivity in cellular assays. They then examined 116 previously treated cases. Median progression-free survival on first-line imatinib was 29.5 months in 36 predicted sensitive cases, 3.02 months in 74 with D842V and 12 months in just six other predicted resistant cases. This retrospective comparison connects a model to clinical observations. A randomized comparison of drugs within each rare genotype would ask a different question.",
           "refs": [
             "c-29093181",
@@ -275,7 +182,7 @@
           ]
         },
         {
-          "title": "Track the dose and genotype filters",
+          "title": "Dose and genotype restrictions",
           "text": "The US efficacy analysis of NAVIGATOR included 43 people with a PDGFRA exon 18 mutation who started avapritinib at either of two trial doses. Of the 43, 36 responded. Within that group, 34 of the 38 people with D842V responded. Thus only five participants inform the other exon 18 variants together. The US indication includes those other variants, but the overall estimate of 84% cannot describe every rare substitution or deletion separately.",
           "refs": [
             "c-fda-navigator",
@@ -284,7 +191,7 @@
           ]
         },
         {
-          "title": "Follow the same 56 people twice",
+          "title": "Two analyses of the same 56 participants",
           "text": "The initial all-dose D842V report counted 49 responses among 56 participants by November 2018. By March 2020, central review counted 51 among the same 56, or 91% with a 95% confidence interval of 80–97%. Median response duration was 27.6 months among responders. Median progression-free survival was 34.0 months, measured from a different origin in the broader D842V analysis. Cognitive effects were reported in 32 of 56. The safety history grew longer along with the opportunity to observe response.",
           "refs": [
             "c-32615108",
@@ -298,43 +205,12 @@
             "c-34343033"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which dataset supports the US label’s 84% response rate in PDGFRA exon 18 disease?",
-          "choices": [
-            "51 responses among 56 people with D842V across all starting doses",
-            "36 responses among 43 people with exon 18 variants at two starting doses",
-            "34 responses among 38 people with D842V at two starting doses"
-          ],
-          "correct": 1,
-          "explanation": "The 38 patients are a subset of the 43. The separate 56-person analysis used all starting doses and only D842V.",
-          "refs": [
-            "c-label-avapritinib",
-            "c-33465704",
-            "c-fda-navigator"
-          ]
-        },
-        {
-          "question": "What did VOYAGER establish in the full randomized population?",
-          "choices": [
-            "A numerical response advantage accompanied by superior overall survival",
-            "Equivalent progression-free survival within a predefined margin",
-            "More responses on avapritinib, without demonstrated superiority for progression-free survival"
-          ],
-          "correct": 2,
-          "explanation": "The primary progression-free survival comparison did not show superiority. The response endpoint and the small D842V subgroup cannot change that result.",
-          "refs": [
-            "c-34343033"
-          ]
-        }
       ]
     },
     {
       "number": 16,
-      "title": "After imatinib, what was compared?",
-      "question": "What evidence supports activity after prior treatments, and which trials directly compared active drugs?",
-      "takeaway": "Placebo-controlled trials established activity in defined treatment settings. An active comparison asks a harder question about the added value of one regimen over another.",
+      "title": "Treatment comparisons after imatinib",
+      "takeaway": "Placebo-controlled trials established activity in defined treatment settings. Active comparators allow a direct estimate of the relative benefit of two regimens.",
       "sections": [
         {
           "title": "Two endpoints in one sunitinib trial",
@@ -345,7 +221,7 @@
           ]
         },
         {
-          "title": "Who actually received the drug?",
+          "title": "Treatment exposure",
           "text": "By the end of enrollment, the sunitinib study had randomized 361 people. Of 118 assigned placebo, 103 eventually received open-label sunitinib. Overall survival by initial assignment was 72.7 versus 64.9 weeks. A model estimated a placebo median of 39 weeks under the hypothetical absence of crossover. That estimate depends on assumptions about treatment timing and effect. It cannot replace the observed survival of the participants assigned to the original control strategy.",
           "refs": [
             "c-22661587"
@@ -375,41 +251,11 @@
             "c-37598656"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why did the interim sunitinib report and final survival report include 312 and 361 randomized participants?",
-          "choices": [
-            "The final analysis added the two randomized arms together for the first time",
-            "More people entered after the planned interim analysis",
-            "The extra people were placebo recipients counted twice after crossover"
-          ],
-          "correct": 1,
-          "explanation": "Enrollment continued after the interim result. Crossover changes exposure but does not create another participant.",
-          "refs": [
-            "c-17046465",
-            "c-22661587"
-          ]
-        },
-        {
-          "question": "Which survival statement follows the planned hierarchy in INVICTUS?",
-          "choices": [
-            "The overall survival medians are descriptive because the response test missed its boundary",
-            "Overall survival became the primary endpoint once a response was seen",
-            "The trial formally established equal overall survival"
-          ],
-          "correct": 0,
-          "explanation": "The progression-free comparison succeeded, but the response test fell short. The plan precluded a formal overall survival test.",
-          "refs": [
-            "c-36485007"
-          ]
-        }
       ]
     },
     {
       "number": 17,
       "title": "Combining KIT inhibitors in PEAK",
-      "question": "What can adding an inhibitor tell us about the biology of resistant disease?",
       "takeaway": "A randomized add-on trial estimates the effect of including another drug in a defined regimen. Identifying the clones responsible for that benefit takes additional evidence.",
       "sections": [
         {
@@ -439,7 +285,7 @@
           ]
         },
         {
-          "title": "Read the relative and absolute results together",
+          "title": "Relative and absolute results for progression-free survival",
           "text": "Blinded central review found median progression-free survival of 16.5 months with the combination and 9.2 months with sunitinib. The difference between those group medians is 7.3 months. It cannot tell how much time any one person gained. The hazard ratio of 0.50 compares the rate of progression or death among participants still at risk across follow-up. Response estimates were 46% and 26%. Overall survival remained immature at the progression analysis. The trial lacked a bezuclastinib-only arm, so it could not establish pharmacologic synergy.",
           "refs": [
             "c-fda-bezuclastinib",
@@ -456,49 +302,19 @@
           ]
         },
         {
-          "title": "Reconstruct the crossover denominator",
+          "title": "Participants eligible for crossover",
           "text": "Of 209 initially assigned sunitinib, 128 switched to the combination. Median progression-free survival on sunitinib in these 128 was 5.7 months, compared with 9.2 months in the full control arm. People with prolonged control could remain on their initial regimen and never enter the switching group. After switching, the selected participants had a median of 7.4 months until progression or death. Subtracting 5.7 from 7.4 would compare successive periods in selected patients, without the alternative outcome had those same people continued on another strategy.",
           "refs": [
             "c-ctos-peak",
             "c-label-bezuclastinib"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which effect did the randomized part of PEAK directly estimate?",
-          "choices": [
-            "Changing from intermittent to continuous sunitinib",
-            "Bezuclastinib alone versus sunitinib alone",
-            "Adding bezuclastinib to continuous sunitinib after imatinib"
-          ],
-          "correct": 2,
-          "explanation": "Both randomized arms used continuous sunitinib. Neither a schedule change nor bezuclastinib monotherapy was tested.",
-          "refs": [
-            "c-label-bezuclastinib",
-            "c-asco-11500"
-          ]
-        },
-        {
-          "question": "Why was prior sunitinib progression-free survival shorter in the 128 crossover participants than in all 209 controls?",
-          "choices": [
-            "Selection into crossover required progression and the ability to switch",
-            "The 128 were assigned another starting dose at the original randomization",
-            "The full control arm excluded anyone who later switched"
-          ],
-          "correct": 0,
-          "explanation": "Eligibility for crossover arose after randomization. Patients still benefiting from sunitinib could remain outside that subset.",
-          "refs": [
-            "c-ctos-peak"
-          ]
-        }
       ]
     },
     {
       "number": 18,
-      "title": "Safety, denominators and trial interpretation",
-      "question": "Which adverse events count, and what does the regulatory decision actually cover?",
-      "takeaway": "Safety data need the same scrutiny as efficacy data. The population, time window, attribution and measurement schedule all affect what a percentage means.",
+      "title": "Safety populations and observation windows",
+      "takeaway": "Adverse event rates depend on the people included, the observation window, attribution and the frequency of assessment.",
       "sections": [
         {
           "title": "Three safety questions in one trial",
@@ -536,7 +352,7 @@
           ]
         },
         {
-          "title": "Read the date beside the indication",
+          "title": "Indications by decision date",
           "text": "US accelerated approval for unresectable or metastatic CD117-positive disease in 2002 and regular approval in September 2008 address one use of imatinib. The December 2008 accelerated and January 2012 regular adjuvant actions address another. A different distinction applies to ripretinib. Its label names imatinib and at least three prior inhibitors in total. INVICTUS participants had received imatinib, sunitinib and regorafenib. An indication describes a legal scope in one jurisdiction. Trial inclusion criteria identify the people who supplied the evidence.",
           "refs": [
             "c-fda-imatinib",
@@ -547,41 +363,12 @@
             "c-32511981"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why does the PEAK liver warning describe 387 combination recipients while only 204 were assigned the combination in the pivotal comparison?",
-          "choices": [
-            "The pooled group includes crossover and other study parts",
-            "The additional patients all entered a second independent randomized comparison",
-            "The number includes every participant randomized to sunitinib"
-          ],
-          "correct": 0,
-          "explanation": "The pooled exposure group adds 128 crossover recipients and 55 from other parts to the initial 204.",
-          "refs": [
-            "c-label-bezuclastinib"
-          ]
-        },
-        {
-          "question": "Why might day 29 and day 1 questionnaires in INTRIGUE differ even when completed by the same person?",
-          "choices": [
-            "Day 1 was reserved for people with progressive disease",
-            "Every participant switched drugs between assessments",
-            "The sunitinib schedule had an off-treatment interval before the next cycle"
-          ],
-          "correct": 2,
-          "explanation": "Assessments captured different parts of the treatment cycle. A symptom comparison should identify both the instrument and the timing.",
-          "refs": [
-            "c-37598656"
-          ]
-        }
       ]
     },
     {
       "number": 19,
-      "title": "What is the next trial designed to learn?",
-      "question": "How does an exploratory association become a prospective clinical question?",
-      "takeaway": "A credible study proposal specifies who enters, what they receive, how outcomes are measured and what would count as a difference. Enrollment targets carry no efficacy information.",
+      "title": "Designs for emerging therapies",
+      "takeaway": "Eligibility, treatment assignment and endpoint definitions determine what a planned trial could establish. Enrollment targets alone provide no evidence of efficacy.",
       "sections": [
         {
           "title": "From stored plasma to entry criteria",
@@ -600,7 +387,7 @@
           ]
         },
         {
-          "title": "How much shrinkage qualifies as a response?",
+          "title": "Criteria for tumor response",
           "text": "In the first-line StrateGIST 1 conference analysis, all 18 evaluable participants had some reduction in tumor volume on velzatinib, yet only 11 met unconfirmed response criteria. In the second-line group, the activity table reported 16 of 46 responses, or 35%. A related abstract reported a confirmed rate of 33% at the same cutoff. The distinction matters because confirmation requires follow-up. The figures here use the December 2025 analysis presented at the 2026 American Society of Clinical Oncology meeting. The later November program identifies an update without providing verifiable results tables.",
           "refs": [
             "c-asco-11501",
@@ -634,36 +421,6 @@
             "c-42191879",
             "c-30807645",
             "c-20124181"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which observation would directly address the question INSIGHT was designed to test?",
-          "choices": [
-            "A larger response count pooled across all INTRIGUE genotypes",
-            "A randomized progression-free comparison within the prospectively selected plasma group",
-            "A longer follow-up interval in patients with no circulating DNA detected"
-          ],
-          "correct": 1,
-          "explanation": "INSIGHT uses molecular selection before assignment. The earlier stored-plasma analysis generated the hypothesis.",
-          "refs": [
-            "c-nct05734105",
-            "c-39229786",
-            "c-38182785"
-          ]
-        },
-        {
-          "question": "A rise in serum phosphate tracked rogaratinib exposure. What did the phase 2 study also show?",
-          "choices": [
-            "The rise did not correlate with tumor response",
-            "The rise identified a group with superior survival over a randomized control",
-            "All patients with a rise met partial response criteria"
-          ],
-          "correct": 0,
-          "explanation": "Phosphate was a biological effect of exposure. Only ten of 24 had a radiographic response and there was no randomized comparator.",
-          "refs": [
-            "c-42191879"
           ]
         }
       ]

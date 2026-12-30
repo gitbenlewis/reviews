@@ -1,8 +1,8 @@
-# Ten regression exercises in Python, R, Rust and Python + Rust
+# Regression examples in Python, R, Rust and Python + Rust
 
-Predict the result before running an exercise. Start with the rental forecast if you want to practice scoring, the three-point line if you want to inspect a fit, or the risk set if you want to check a survival calculation. Each implementation reads the same local CSV files. You can run any route offline after setup.
+The rental forecast illustrates scoring, the three-point line shows how a single observation can change a fit, and the risk set explains the denominator of a survival calculation. Each implementation reads the same local CSV files and runs offline after setup.
 
-The exercises follow the 20 atlas labs in pairs. For example, exercise 1 follows labs 1 and 2, and exercise 8 follows labs 15 and 16. Some exercises use smaller simulations than the corresponding lab, especially the curve, feature screen and fold audit. Compare scores only within the same experiment.
+Each numeric ID in the headings selects a calculation at the command line. Each calculation corresponds to two interactive analyses in the atlas. The curve, feature screen and fold audit use smaller simulations here. Compare scores only within the same experiment.
 
 ## Extra case · LUMEN-301
 
@@ -26,9 +26,9 @@ Open `aml/methods/aml.md` in the extracted ZIP to fit two logistic models and tw
    Rscript --vanilla exercises.R 8 --details
    ```
 
-5. For a challenge, change the example in a **copy** and add `--explore`. This skips the answer-key comparison. The scripts assume the exercise schemas and units, so use them with the teaching inputs. The answer key gives unrounded results for the original cases only.
+5. To change an input, work in a **copy** and add `--explore`. This skips the comparison with `expected.csv`. The scripts assume the original input schemas and units. The reference values apply only to the unmodified inputs.
 
-## 1 · Which forecast could you issue at the start of a day?
+## 1 · Rental forecasts at the start of the day
 
 **Re-score observed rentals and saved forecasts.** [bike.csv](inputs/bike.csv) contains the date, assessment split, observed daily rental count and four forecasts. A day’s casual and registered counts add to its total. Those counts and the day’s weather become known too late. The seasonal forecast uses the actual count seven days earlier. In this scenario yesterday’s total is final before today’s forecast.
 
@@ -47,7 +47,7 @@ All errors above use rentals per day. Root mean squared error (RMSE) gives more 
 
 **Provenance.** H. Fanaee-T, [Bike Sharing](https://doi.org/10.24432/C5W894), UCI Machine Learning Repository, 2013, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The atlas used the [daily file](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) retrieved 29 December 2026 UTC. It retained scored dates from 5 October 2011 through 31 December 2012, renamed `dteday` and `cnt`, added split labels and derived predictions, and omitted unused fields. The included subset has SHA-256 `305dd3e891e4ac089e0aa15f98407f80bdfc8b34d8d9b92bf1523871c7120e5a`. The exercise does no forecasting or tuning itself.
 
-## 2 · How much does one point move a line?
+## 2 · The influence of one observation on a fitted line
 
 **Refit OLS.** [line.csv](inputs/line.csv) has three constructed pairs. Fit an intercept and a slope to (1, 2), (2, 2), (3, 5). At x = 2, compare uncertainty about the mean with uncertainty about a new response.
 
@@ -55,13 +55,13 @@ The slope is 1.5, the intercept is zero and the residuals, observed minus fitted
 
 With one residual degree of freedom, the two-sided 95% t multiplier is 12.706. For the mean at the middle point, the full width is 2 × 12.706 × √(1.5 × 1/3) = 17.97. Add 1 inside the leverage factor for an individual response and the width becomes 35.94. Move the last y from 5 to 7 and the slope becomes 2.5. Leverage stays unchanged because x stayed fixed. These [linear-model intervals](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html) assume a correct line with independent, constant-variance normal errors. Three points give little opportunity to check those assumptions.
 
-## 3 · Can a new reference level change a prediction?
+## 3 · Equivalent predictions under different reference levels
 
 **Refit two equivalent interaction models.** In [categories.csv](inputs/categories.csv), use only training rows to count levels. Keep levels with at least three observations. Combine C and D into an “other” category. Route unseen E to that category at assessment. This rule assumes E behaves like those rare levels.
 
 Fit one line per category using an intercept, x, two indicators and their interactions with x. With A as the [reference level](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/relevel.html), the fitted A line is 2 + 3x and the fitted B line is 4 + 4x. B minus A equals 2 + x, giving 3 at x = 1 and 6 at x = 4. Refit with B as reference and recover the same contrasts. At x = 3 the A, B and E predictions are 11, 16 and 9. Agreement between codings verifies the algebra. Evidence for the fallback line comes from just two training observations.
 
-## 4 · What doubles when the odds or the exposure doubles?
+## 4 · Doubling the odds and doubling the exposure
 
 **Refit two generalized linear models.** The [grouped binary counts](inputs/odds.csv) give events and total trials at each combination of binary indicators `high` and `x`. Use a logit link with both main effects. For `high=0`, x changes the odds from 1/9 to 2/9. Dividing odds by one plus odds gives probabilities 0.10 and 2/11, about 0.182. For `high=1`, the same odds ratio of 2 takes probability 0.50 to 2/3.
 
@@ -69,7 +69,7 @@ The [count table](inputs/exposure.csv) gives calls over team-weeks, with team A 
 
 Python solves the likelihood equations by iteratively weighted least squares. R uses [glm](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/glm.html) with the corresponding [families and links](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/family.html). Check for complete separation of the binary outcomes, nonpositive exposure and extra variation in counts before relying on such fits.
 
-## 5 · Where does squared error come from?
+## 5 · Bias, variance and noise in squared error
 
 **Enumerate, then refit simulated samples.** In [bias.csv](inputs/bias.csv), each prediction column has four equally likely training draws. An independent new response is equally likely to be 8 or 12. Its mean is 10 and noise variance is 4. Pair each prediction with both outcomes. Use divisor four for the variance of these four possible predictions.
 
@@ -93,7 +93,7 @@ In [curve.csv](inputs/curve.csv), draw 120 independent training sets on the same
 
 Here and in exercise 9, standardize every predictor within training using divisor n. Leave the intercept unpenalized and minimize RSS/(2n) + λ × sum of squared slopes / 2. The corresponding [scikit-learn Ridge](https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification) parameter is `alpha = n × λ`. For the first draw at x = 0, degree 8 predicts 0.3161 and λ = 0.05 raises that to 1.1890. The scripts encode this penalty as `ridge_005`.
 
-## 6 · Can the dominant direction miss the signal?
+## 6 · Predictive signal in a low-variance direction
 
 **Refit principal component regression and screen a separate noise panel.** In [components.csv](inputs/components.csv), x₁ = u + v, x₂ = u − v and y = 10v plus normal noise of standard deviation 0.1. The small contrast v is ±0.2. Center both predictors using training means. Keep their common scale. The first principal component explains 99.15% of predictor variance yet predicts poorly. Its test RMSE is 1.984, compared with 0.0246 for both components. Compare the off-diagonal entry of the first projection matrix, 0.5. It stays fixed if both loading signs flip. The [low-variance signal](https://scikit-learn.org/stable/auto_examples/cross_decomposition/plot_pcr_vs_pls.html) is deliberate and the test set is tiny.
 
@@ -101,13 +101,13 @@ In [genes.csv](inputs/genes.csv), the response is independent standard normal no
 
 Within each of four training partitions, choose the three largest absolute Pearson correlations with y. Break ties by column order. Fit OLS with an intercept, predict the omitted rows and pool squared errors. Honest screening gives RMSE 1.208 against 0.911 for the training-mean baseline. The mean Jaccard similarity of selected sets is only 0.033, calculated as intersection size divided by union size across pairs of folds. Global screening gives an enticing 0.863 because it saw assessment labels. Exclude this [leaked result](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) from model selection.
 
-## 7 · How much history should count for a new visit?
+## 7 · Partial pooling across repeated visits
 
 **Calculate partial pooling with known variances.** In [visits.csv](inputs/visits.csv), suppose y equals a known mean of 10 plus a person-specific normal intercept of variance 1 and independent normal noise of variance 4. The intraclass correlation is 1/(1+4) = 0.2. For n past visits, the group mean has noise variance 4/n, giving weight 1/(1+4/n) = n/(n+4) on its deviation from 10. This [random-intercept model](https://www.statsmodels.org/stable/mixed_linear.html) has no time trend. The exercise fixes both variances.
 
 A and B each have a past mean of 15. With one observation A gets weight 0.2 and a prediction of 11. With 16 observations B gets weight 0.8 and a prediction of 14. Issue all later forecasts together. A’s three absolute errors are 1, 3, 1. B’s single error is 1. Averaging by row gives 1.50. Giving each person equal weight gives (5/3 + 1)/2 = 1.33. For C and D the first-visit prediction is 10, with MAE 2. A separate per-person fit is unavailable before the person has history.
 
-## 8 · Who contributes to a tied event?
+## 8 · Risk sets with tied events
 
 **Rebuild risk sets and fit a Cox model.** [events.csv](inputs/events.csv) describes ten fictional participants followed from a common day zero. Use one row per person, include times with `entry < t ≤ time`, and code an event as 1 and right censoring as 0. The binary predictor x has reference 0. Assume proportional hazards and independent entry and censoring conditional on x for interpretation. See [Surv](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/Surv.html) and [coxph](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html).
 
@@ -123,7 +123,7 @@ Use the [clinical course](https://gitbenlewis.github.io/reviews/clinical_trial_d
 
 Count 55 people with `AVAL ≥ 118`. Among the two rows ending on day 118, one death changes survival and one censoring does not. The Kaplan–Meier multiplier is 54/55, leaving 53 at risk for the next time. Multiplying the steps through day 118 gives 0.915517. This is a check of the fictional trial’s risk set. Exercise 8 keeps its own ten-person dataset, delayed entry and Efron model.
 
-## 9 · Which observations influenced each tuning decision?
+## 9 · Nested model selection by participant
 
 **Audit three split designs and refit nested grouped cross-validation.** [folds.csv](inputs/folds.csv) has three synchronized waves for each of 12 simulated people. Each person has an independent standard normal trait and random intercept. At each visit, x₁ is the trait plus normal noise with standard deviation 0.25, x₂ is x₁ plus noise with standard deviation 0.3 and x₃ is independent standard normal noise. The response is 5 + 2x₁ + intercept + noise with standard deviation 0.5.
 
@@ -131,7 +131,7 @@ Ordinary row folds put every assessment person in training too. For a future wav
 
 Compare λ values 10, 1, 0.1 and 0.001 by pooled inner MAE. Prefer the larger penalty in a tie. Learn scaling within each fit. Refit on all outer training rows, then predict the outer fold once. Fold 1 chooses λ = 0.001 and reports inner MAE 0.857 and outer MAE 1.526. The other folds choose 0.1. Across all outer predictions, MAE is 1.168 against 2.966 for the outer training mean. The paired change is −1.798. Equal visit counts make row and person weighting equivalent here. [Nested validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) estimates the tuning procedure’s performance. Training sets overlap, so four fold scores are dependent.
 
-## 10 · Can the same ranking hide worse probabilities?
+## 10 · Probability calibration under a fixed ranking
 
 **Re-score constructed probabilities and fit a calibration line.** [probability.csv](inputs/probability.csv) contains four groups of ten records with probabilities 0.1, 0.3, 0.7 and 0.9. The observed event counts are 1, 3, 7 and 9. Double every log-odds value and map back to probability. A forecast of 0.3 falls to 0.155, while the corresponding observed fraction remains 0.3.
 

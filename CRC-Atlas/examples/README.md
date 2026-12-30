@@ -1,6 +1,6 @@
 # Colorectal cancer · Six data exercises
 
-Which people, specimens or measurements belong in the denominator? Each exercise changes one part of that question. The screening populations, RNA profiles and postoperative histories are fictional. The cohort tables and trial results describe groups. These exercises cannot predict an individual outcome.
+Each analysis defines which people, specimens or measurements enter its denominator. The screening populations, RNA profiles and postoperative histories are fictional. The cohort tables and trial results describe groups. These exercises cannot predict an individual outcome.
 
 ## Run offline
 
@@ -15,7 +15,7 @@ Rscript --vanilla examples/crc_lab.R > r.tsv
 
 The `exercise` column matches `id` in [exercises.csv](../output/data/exercises.csv). Read each `value` with its `unit`. The scripts print calculated percentages to four decimal places and RNA values to two. The `numerator` and `denominator` columns show the counts behind each fraction. In the output, a blank means the field does not apply. In the inputs, a blank can mean a missing observation.
 
-## 1. What does a positive screen mean?
+## Positive predictive value
 
 Find the two rows in [screening.csv](../output/data/screening.csv) with 100 or 1,000 cancers, 80% sensitivity and 95% specificity. Everyone receives reference assessment. Sensitivity acts on the people with cancer. Specificity acts on those without cancer.
 
@@ -26,7 +26,7 @@ Find the two rows in [screening.csv](../output/data/screening.csv) with 100 or 1
 
 In the first population, 5% of 19,900 people without cancer test positive. Those 995 false positives greatly outnumber the 80 true positives. The test assumptions stay fixed while prevalence changes. The fraction of positive screens that identify cancer therefore changes too. In [US screening guidance](https://www.cancer.org/health-care-professionals/american-cancer-society-prevention-early-detection-guidelines/colorectal-cancer-screening-guidelines.html), a positive non-colonoscopy test calls for diagnostic colonoscopy.
 
-## 2. Which cases have both files?
+## Cases with paired files
 
 Use [cohorts.csv](../output/data/cohorts.csv) for project sizes, [availability.csv](../output/data/availability.csv) for single-file counts and [overlaps.csv](../output/data/overlaps.csv) for the union, `either`. Within each project, add the cases with STAR RNA counts to those with masked somatic mutation files and subtract the cases with at least one file type. Check the result against `both`.
 
@@ -37,7 +37,7 @@ Use [cohorts.csv](../output/data/cohorts.csv) for project sizes, [availability.c
 
 These are open-file queries from the National Cancer Institute’s Genomic Data Commons on 28 December 2026. “Only” refers to this pair of file types. A case can contain several specimens. Pairing the assays requires checking the specimen identities. A mutation file alone says nothing about whether a particular variant was detected.
 
-## 3. Which specimens could show a TCF7L2 change?
+## TCF7L2 assay coverage
 
 Join `g-msk-all` in [strata.csv](../output/data/strata.csv) to `groupId` in [mutations.csv](../output/data/mutations.csv). Select `variant = any`. From 1,134 specimens, subtract those without sequencing and those on panels that omitted the gene.
 
@@ -50,7 +50,7 @@ The earliest panel in [Yaeger et al., Figure 1](https://pubmed.ncbi.nlm.nih.gov/
 
 These [cBioPortal study](https://www.cbioportal.org/study/summary?id=crc_msk_2017) summaries exclude identified germline calls and retain calls with unspecified origin. Every positive specimen in these two rows has at least one call with unspecified origin. An unlisted change cannot establish complete coverage or normal function.
 
-## 4. Can a matrix signal double with fixed profiles?
+## Matrix signal at fixed expression profiles
 
 In [mixture.csv](../output/data/mixture.csv), hold each marker’s three values fixed. Change the shares of RNA contributed by epithelial, stromal and immune cells, in that order. Multiply each value by its share and add the contributions on the linear scale.
 
@@ -61,7 +61,7 @@ In [mixture.csv](../output/data/mixture.csv), hold each marker’s three values 
 
 The matrix marker more than doubles because the stromal profile has the largest value. The shared marker stays at 30 because every profile contributes the same value per unit of RNA. These illustrative RNA shares cannot establish the proportions of cells in a tissue.
 
-## 5. Who enters the postoperative comparison?
+## Eligibility for the postoperative comparison
 
 A landmark is a time when eligibility and the test result are assessed before counting subsequent events. Rebuild the groups from [landmarks.csv](../output/data/landmarks.csv) separately at weeks 4 and 12 after surgery.
 
@@ -78,7 +78,7 @@ A landmark is a time when eligibility and the test result are assessed before co
 
 Follow K in the output’s `detail` column. K has two detected draws, no recorded recurrence and observation only through week 35. K’s status at week 52 remains unknown in both analyses. A’s recurrence at week 8 counts after the first landmark and prevents entry at the second. The second analysis also has less time until week 52. See [Giobbie-Hurder et al.](https://pubmed.ncbi.nlm.nih.gov/23835712/) on time-dependent selection.
 
-## 6. Which AZUR-1 interval can you reproduce?
+## Reproducing the AZUR-1 interval
 
 [Response counts](../output/data/response.csv) come from [US prescribing information, Table 13](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761174s015lbl.pdf#page=31). AZUR-1 was a single-arm trial of dostarlimab in locally advanced rectal cancer with high microsatellite instability or deficient mismatch repair. The endpoint here is clinical complete response sustained for 12 months (cCR12). The clock starts at the first post-treatment assessment documenting that response.
 

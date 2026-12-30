@@ -32,12 +32,12 @@ function marrow(){
  ${stat([[count(supported.length),'Assigned cells'],[num(rank,3),'Within-curve Spearman ρ']])}
  <p class="small">Ranks compare the active Palantir order with scaled curve time in assigned cells only. Shared inputs make this a consistency check. A curve weight and a fate probability have different meanings.</p>
  ${detail('All recovered paths',M.curves.paths.map((r,k)=>`<p class="small">${k+1}. ${r.join(' → ')} · ${names[M.curves.selected.indexOf(k+1)]||'No tutorial endpoint'}</p>`).join(''))}</section>
- <section class="box stack"><h2>Does ${M.genes[gene]} change?</h2>
+ <section class="box stack"><h2>Expression of ${M.genes[gene]}</h2>
  ${lines([bins.map(v=>mean(v[0])),bins.map(v=>mean(v[1]))],['All cells',names[branch]+' support'],'Palantir pseudotime · earlier to later','Mean log₂ expression',['#728387',mPal[branch]])}
  <p>Bin the active order into 12 intervals, then compare pooled and within-curve means. The selected cell has expression ${num(markers[i],3)} after depth normalization and log transformation.</p>
  ${detail('Inspect bin support',table(['Interval','All n','Assigned n','Assigned mean'],bins.map(([a,b],k)=>[k+1,a.length,b.length,num(mean(b),3)]),'Support by bin'))}
  </section></div>
- <section class="box stack"><div class="row spread"><div class="stack tight">${eyebrow('Separate mouse study · Paul et al.')}<h2>Test a gene pattern with tradeSeq</h2></div>${choose('test','Mouse gene',genes.map(x=>[x,x]),tg)}</div>
+ <section class="box stack"><div class="row spread"><div class="stack tight">${eyebrow('Separate mouse study · Paul et al.')}<h2>Gene trends and contrasts in tradeSeq</h2></div>${choose('test','Mouse gene',genes.map(x=>[x,x]),tg)}</div>
  <div class="split balanced"><div class="stack tight">
  ${lines(tr.curves[tg],['Curve 1','Curve 2'],'Within-curve position · earlier to later',tg+' · fitted mean',['#016f69','#bc522d'])}
  ${detail('Fitted values at 40 positions',table(['Grid point','Curve 1','Curve 2'],tr.curves[tg][0].map((v,k)=>[k+1,num(v,4),num(tr.curves[tg][1][k],4)]),'Fitted means for '+tg,-1,'limited'))}</div>
@@ -49,7 +49,7 @@ function marrow(){
 
 function erythroid(){
  const mode=index('stage',3);
- const title=['Look at the stages','Inspect the kinetic shift','Check the revised field'][mode];
+ const title=['Velocity against the direction of maturation','A shift in RNA kinetics','Direction after gene exclusion'][mode];
  const desc=[
  'Successive erythroid stages provide an expected order. In the mouse yolk sac example, the authors found a velocity field pointing against maturation. A convincing arrow field can still violate the developmental context.',
  'The authors identified 89 genes with a marked change in the relation between unspliced and spliced RNA. Smim1 and Hba-x illustrate the shift. Pooling different regimes can give a misleading direction even with substantial coverage.',
@@ -60,13 +60,13 @@ function erythroid(){
  if(mode)graph+=pathline(curve.slice(2),'#b74c30',4);
  graph+=curve.map((p,k)=>disc(...p,6,k>2&&mode?'#b74c30':'#176f68')).join('');
  graph+=`<g font-family="Arial" font-size="13" fill="#2e4e55"><text x="54" y="26">Unspliced</text><text x="340" y="247">Spliced</text><text x="57" y="160">Earlier</text><text x="222" y="49">${mode?'Steeper late slope':'One regime'}</text></g>`;
- return frame(caseBy('erythroid'),`<div class="controls">${tabs('stage','Evidence step',['1 · Stage','2 · Kinetics','3 · Reassessment'],mode)}</div>
+ return frame(caseBy('erythroid'),`<div class="controls">${tabs('stage','Erythroid evidence',['Maturation','Kinetics','Gene exclusion'],mode)}</div>
  <div class="split balanced"><section class="box stack"><h2>${title}</h2><p>${desc}</p>
  <p class="small">Published interpretation · Barile and colleagues, Figure 3B–E. ${refHTML([8,47])}</p>
- <div>${mode<2?`<button class="go" data-key="stage" data-val="${mode+1}">Continue ${arr}</button>`:link('Test the interpretation','lab/E11','go')}</div></section>
- <figure class="box stack"><span class="tag">Conceptual phase portrait</span>${svg(422,255,graph,'Schematic relationship between spliced and unspliced RNA')}<figcaption>Original diagram of a possible slope change. Positions illustrate the reasoning and carry no experimental units. See the linked paper for the measured points.</figcaption></figure></div>
- <div class="box stack"><h2>Where can the explanation fail?</h2>${table(['Evidence','Question it can address'],[['Sampling stage','Does direction agree with maturation?'],['Gene phase portraits','Is a single rate regime plausible?'],['Gene exclusion','Does a subset influence direction?'],['Independent series','Does the revised model generalize?']],'Checks on directional claims')}
- ${notice('A sensitivity check has limits','Removing genes because they disagree with an expected direction can select the answer in advance. Declare the rule and retain the unfiltered comparison.',true)}</div>`,['V03','V05','V08']);
+ <div>${link(D.labs.find(e=>e.id==='E11').title,'lab/E11','go compact')}</div></section>
+ <figure class="box stack">${svg(422,255,graph,'Schematic relationship between spliced and unspliced RNA')}<figcaption>The points are hypothetical. The paper reports the observed values.</figcaption></figure></div>
+ <div class="box stack"><h2>Limits of the kinetic interpretation</h2>${table(['Evidence','Comparison'],[['Sampling stage','Direction relative to maturation'],['Gene phase portraits','Plausibility of one rate regime'],['Gene exclusion','Influence of a gene subset'],['Independent series','Generalization of the revised model']],'Checks on directional claims')}
+ ${notice('Selection and independent validation','When expected maturation informs gene selection, agreement after exclusion can arise by construction. The original field provides the comparison, while an independent series can test generalization.',true)}</div>`,['V03','V05','V08']);
 }
 function transport(){
  const selected=param('transport',['balanced','diffuse','growth'],'balanced');
@@ -80,14 +80,14 @@ function transport(){
  ${choose('cluster','Source state',T.labels.map((name,i)=>'S'+(i+1)+' · '+name),k)}</div>
  <div class="split balanced"><section class="box stack"><h2>Recover day 17.5</h2>
  ${stat(total.map((v,i)=>[count(v),['Day 17 · fit','Day 17.5 · test','Day 18 · fit'][i]]))}
- <p>Can the flanking samples predict the hidden population? The local model uses 32 expression states. Each state is a cluster learned from days 17 and 18 in the serum arm.</p>
+ <p>Prediction from flanking collections The local model uses 32 expression states. Each state is a cluster learned from days 17 and 18 in the serum arm.</p>
  ${lines([freq[1],run.distribution,T.runs.mixture.distribution],['Observed','Transport','Mixture'],'State index S1 to S32 · arbitrary order','Fraction of cells',['#132f35','#cf6638','#0c8d84'])}
  <p class="small">The line connects state indices for comparison only. The horizontal axis has no time direction. See the state table for exact support.</p></section>
- <section class="box stack"><h2>Which estimate is closer?</h2><p>Total variation is half the sum of absolute differences in state proportions. Zero means the same distribution. These scores come from this local calculation.</p>
+ <section class="box stack"><h2>Distance from the held-out collection</h2><p>Total variation is half the sum of absolute differences in state proportions. Zero means the same distribution. These scores come from this local calculation.</p>
  ${table(['Estimate','All','Batch 1','Batch 2'],models.map((m,j)=>[labels[j],num(T.runs[m].tv,4),...T.runs[m].batch.map(b=>num(b,4))]),'Total variation in the held-out sample',models.indexOf(selected))}
  ${notice('The baseline wins here','A simple average of the flanking distributions has the smallest overall discrepancy. This is a coarse, local interpolation test. It cannot establish which cells were ancestors.')}
  ${textRef('The original Waddington-OT study uses a richer model. The atlas follows the notebook’s time interval and reports a separate calculation.',[10,52,53])}</section></div>
- <div class="split balanced"><section class="box stack"><h2>Where does S${k+1} send mass?</h2><p>Row mass <b>${pct(amt,3)}</b>. Divide each joint entry by this row total to get the conditional chance of each destination.</p>
+ <div class="split balanced"><section class="box stack"><h2>Transport from S${k+1}</h2><p>Row mass <b>${pct(amt,3)}</b>. Divide each joint entry by this row total to get the conditional chance of each destination.</p>
  ${amt?table(['Day 18 state','Joint','Conditional'],massRows,'Largest transport entries for the selected source'):'<p>This source has no initial mass. Its conditional distribution is undefined.</p>'}
  ${amt?`<p class="small">The strongest pair is S${k+1} to S${best+1}. Halfway between those centers, the closest fitted state${destination.length>1?'s are':' is'} ${destination.map(j=>'S'+(j+1)).join(' and ')}. Equal ties split the weight.</p>`:''}
  </section><section class="box stack"><h2>What the fit used</h2>
@@ -105,7 +105,7 @@ function clones(){
  const score=(pos,bySize=false)=>sum(selected.map(row=>cloneLoss(row,pos)*(bySize?size(row):1)))/sum(selected.map(row=>bySize?size(row):1));
  const cal=range(5).map(b=>selected.filter(r=>Math.min(4,Math.floor(5*r[8+outcome]))===b));
  const mapping=['Monocyte','Neutrophil','Other','Undifferentiated'];
- return frame(caseBy('clones'),`<section class="box stack"><h2>Which families were observed again?</h2>
+ return frame(caseBy('clones'),`<section class="box stack"><h2>Recovered families</h2>
  <div class="split balanced"><div class="stack tight">${table(['Collection','All cells','Assigned','Clones'],a.days.map(d=>['Day '+d[0],...d.slice(1).map(count)]),'LARRY in vitro experiment 1')}
  <p class="small">The experiment recovered ${count(a.cells)} cells. Only ${pct(a.days[0][2]/a.days[0][1],2)} of early cells had an assignment. A missing barcode gives no fate label.</p></div>
  <div class="stack tight">${table(['Required evidence','Clones','Of early'],[['Day 2',a.earlyClones],['Day 2 and day 6',a.both],['Any differentiated relative¹',a.mature],['Any monocyte or neutrophil¹',a.myeloid]].map(([s,v])=>[s,count(v),pct(v/a.earlyClones,2)]),'Changing clone eligibility')}
@@ -118,7 +118,7 @@ function clones(){
  ${table(['Outcome','Predicted','Observed','Baseline'],mapping.map((name,k)=>[name,pct(r[8+k],2),pct(y[k],2),pct(r[12+k],2)]),'Day-6 fractions for the selected family',outcome)}
  ${stat([[num(cloneLoss(r,8),4),'Family error'],[num(cloneLoss(r,12),4),'Baseline error']])}
  <p class="small">Add the four squared differences between predicted and recovered fractions. Lower is closer. A family with very few recovered members can have an extreme target.</p></section>
- <section class="box stack"><h2>Can expression improve the prediction?</h2>
+ <section class="box stack"><h2>Expression model and baseline errors</h2>
  ${table(['Predictor','Equal families','By late cells'],['30 neighbors','Starting group','Training mean'].map((name,k)=>[name,num(score(8+4*k),4),num(score(8+4*k,true),4)]),'Held-out mean composition errors')}
  ${notice(count(selected.length)+' families scored',`The expression model uses day-2 profiles to retrieve 30 training families. The baseline uses the training average for the starting group. Changing this subset changes scoring only. All four outcomes remain in the target.`)}
  <p class="small">For all recovered families, the mean difference in loss was ${num(L.scores[0]-L.scores[1],4)}. The middle 95% of 2,000 paired family resamples was ${num(L.interval[0],4)} to ${num(L.interval[1],4)}. This omits retraining and missing-family uncertainty.</p></section></div>
@@ -128,7 +128,7 @@ function clones(){
  <section class="box stack"><h2>Protect the holdout</h2>
  <p>Group all relatives before fitting. Each of five folds uses early expression from its training clones to select 1,500 variable features and fit 30 principal components. Predict each held-out family using the training neighbors’ later compositions.</p>
  <p>The target is composition among recovered day-6 relatives. Eventual fate probability in a model has a different time horizon.</p>
- ${detail('Which labels count?',`<p>Other combines all remaining differentiated labels. Undifferentiated is an observed annotation. LSK and LK refer to the Sca1-positive and Sca1-negative starting populations. A stratum with fewer than ten training clones uses the pooled baseline. ${a.mixed} clone columns in the full file spanned both population labels. The sensitivity excludes those families at scoring.</p>`)}
+ ${detail('Label eligibility',`<p>Other combines all remaining differentiated labels. Undifferentiated is an observed annotation. LSK and LK refer to the Sca1-positive and Sca1-negative starting populations. A stratum with fewer than ten training clones uses the pooled baseline. ${a.mixed} clone columns in the full file spanned both population labels. The sensitivity excludes those families at scoring.</p>`)}
  ${textRef('This local prediction is separate from performance reported by the study authors.',[5,54])}</section></div>`,['L04','L05','L06','Q03']);
 }
 function cycle(){
@@ -139,7 +139,7 @@ function cycle(){
  <div class="split balanced"><figure class="box stack tight"><h2>One turn, two measurements</h2>
  ${chart('circle','Outer ring shows fluorescence-derived phase, inner ring shows predicted phase. A spoke marks the cut.',{cut,selected:i,key:'pair'})}
  <figcaption>The spoke marks the display cut. Select an outer point or use the pair number. Each connection compares imaging and RNA for one cell.</figcaption></figure>
- <section class="box stack"><h2>What changes at the seam?</h2>
+ <section class="box stack"><h2>Phase at the display boundary</h2>
  ${table(['Phase','Original','From cut'],['Imaging reference','RNA prediction','Training mean'].map((n,j)=>[n,num(row[j],4),num(shifted[j],4)]),'Matched phase coordinates in turns')}
  ${stat([[num(gap,3),'Linear gap'],[num(circular,3),'Shorter arc'],[num(360*circular,1)+'°','Angular error']])}
  <div class="formula">d = min(|a − b|, 1 − |a − b|)</div>

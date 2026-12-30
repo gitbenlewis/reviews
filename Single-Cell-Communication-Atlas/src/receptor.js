@@ -17,7 +17,7 @@ function receptorPage() {
     ${id?panel(esc(d.links[id].ligand)+" · "+esc(id),components(d.links[id])):panel("No entry","Select a ligand with a curated record.")}
     </div>
     ${note("Read the subunit table",`The human resource contains ${fmt(d.counts[0])} interaction definitions, ${fmt(d.counts[1])} complexes and ${fmt(d.counts[2])} cofactor records. The interaction name can abbreviate the assembly. Modifier roles reproduce this database’s annotation and can depend on context. ${refs(["ccdb","tgfb"])}`)}
-    <section>${blockTitle("Illustrative arithmetic","If one component drops out","Try a two-member assembly with invented group summaries. The modifier below is a simple multiplier for teaching.")}
+    <section>${blockTitle("Illustrative arithmetic","If one component drops out","The two-member assembly uses illustrative group summaries. The modifier below is a simple multiplier for teaching.")}
     ${controls(select("sub","Second required member",{"9":"Measured · 9","0":"Measured · 0",unknown:"Unmeasured"},b),select("mod","Example modifier",{"1":"None · × 1","0.5":"Reduction · × 0.5"},mod))}
     ${metrics(metric("First member","4"),metric("Second member",b==="unknown"?"Unknown":b),metric("Geometric mean",score==null?"Unavailable":score,score==null?"Required input missing":"√(4 × "+b+")","violet"),metric("After modifier",score==null?"Unavailable":score*Number(mod),"Example only","rust"))}
     <p>Two cells with profiles (8, 0) and (0, 18) have group means 4 and 9. Both genes have positive group means. Neither cell contains both transcripts. ${gotoCase("A","Check the measured intersection →","?joint=table")}</p></section>

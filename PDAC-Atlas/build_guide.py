@@ -59,7 +59,7 @@ PAGES = [
     ("19", "Later lines and patient experience"),
     ("20", "The maintenance clock"),
     ("21", "A fusion and three response rates"),
-    ("21", "Which immune marker qualifies?"),
+    ("21", "Immune biomarker criteria"),
     ("22", "Reading RASolute 302"),
     ("22", "A later date and a broader label"),
     ("23", "Detecting recurrence earlier"),
@@ -68,16 +68,16 @@ PAGES = [
     ("26", "From recognition to clinical benefit"),
     ("27", "Choosing a cohort"),
     ("27", "Counting KRAS calls"),
-    ("27", "What counts as a copy gain?"),
-    ("28", "Study comparisons / Who entered?"),
-    ("28", "Study comparisons / What changed?"),
+    ("27", "Definitions of copy gain"),
+    ("28", "Study populations"),
+    ("28", "Study outcomes"),
     ("", "Case rounds / First evidence"),
     ("", "Case rounds / Over time"),
     ("", "Methods, credits and reuse"),
 ]
 GROUPS = [(3, 10, "Tissue and genes", SEA), (11, 17, "Signals and assays", TEAL),
           (18, 25, "Clinical comparisons", COPPER), (26, 32, "Evidence over time", BLUE),
-          (33, 40, "Practice and methods", TEAL)]
+          (33, 40, "Cases and methods", TEAL)]
 
 
 def register_fonts():
@@ -301,7 +301,6 @@ class Guide:
             title = f"Sources   /   {sheet[0][0]} to {sheet[-1][0]}"
             self.frame(title, "Complete atlas bibliography", SEA, "Source register" if i == 0 else None)
             self.text(L, 79, title, 23, SERIF)
-            self.text(L, 97, "Open the entry for the original. A page number links to its first citation in this guide.", 10.7, BODY, MUTED)
             y = 109
             for n, line, url, h in sheet:
                 self.line(L, y-3, R, y-3)
@@ -439,7 +438,7 @@ class Guide:
     def contents(self):
         self.frame(PAGES[1][1], "Navigation", SEA)
         self.text(L, 89, PAGES[1][1], 27, SERIF)
-        self.text(L, 112, "The small number at the left identifies the reader chapter. Select a title to open the page.", 11.5, BODY, MUTED)
+        self.text(L, 112, "Chapter numbers match the reader.", 11.5, BODY, MUTED)
         for column, left in enumerate((L, L+272)):
             for j in range(19):
                 n = 3 + column*19 + j
@@ -467,8 +466,7 @@ class Guide:
         first = len(PAGES)+1
         self.text(L, 681, f"Complete source register   /   pp. {first}-{self.total}", 13.4, BOLD, BLUE)
         self.link(f"page-{first}", L, 665, 282, 20)
-        y = self.para(L, 691, "Bracketed numbers match the offline reader. They lead to the original reports in the "
-                      "register. Following an external source requires an internet connection.", size=11.3, step=15.3)
+        y = self.para(L, 691, "Reference numbers match the offline reader.", size=11.3, step=15.3)
         self.end(y)
 
     def first_look(self):
@@ -499,7 +497,7 @@ class Guide:
         y = self.section(y, "Read the population label",
                          "The US estimate of 67,530 new pancreatic cancers in 2026 covers more than one tumor type. Most are pancreatic ductal adenocarcinomas (PDAC). The number of deaths in the same year includes people diagnosed in earlier years, so dividing the two totals cannot estimate survival.",
                          "b-seer b-p27267993")
-        y = self.note(y, "Who was under surveillance?",
+        y = self.note(y, "Surveillance population",
                       "A high-risk surveillance cohort had 10 stage I cancers among 26 people with PDAC, compared with 155 among 1,504 matched cases. Those are fractions of diagnosed cancers. They cannot estimate the yield of screening an unselected population.",
                       "b-p38959011 b-uspstf b-p31672839")
         self.end(y)
@@ -554,10 +552,10 @@ class Guide:
             ("MCN", "Mucinous cystic neoplasm has ovarian-type supporting tissue.",
              "A surgical series required this feature and no main duct connection. Nineteen of 163 contained invasion.", "b-p18362619"),
         ], [70, 192, 212, 52])
-        y = self.section(y, "What is one lesion?",
+        y = self.section(y, "The unit of observation",
                          "A winding duct may appear several times on slices through the pancreas. Three-dimensional reconstruction of 46 large samples gave an average of 13 PanINs per cubic centimeter. This reconstruction estimates burden. It cannot tell us what fraction of lesions will become invasive.",
                          "b-p38693266")
-        y = self.section(y, "Who had a tissue diagnosis?",
+        y = self.section(y, "Tissue confirmation",
                          "A study collected 626 cyst-fluid samples from 595 people. Of 102 people with surgical follow-up, all 56 with IPMN and three of ten with MCN had detectable KRAS or GNAS changes. The meaning of a negative result differed by lesion type. Only the subgroup reaching surgery had this tissue comparison.",
                          "b-p28970292")
         y = self.note(y, "Two findings in the same organ",
@@ -657,7 +655,7 @@ class Guide:
         y = self.section(y, "A single residue changes the chemistry",
                          "The G12C substitution introduces a cysteine with a sulfur-containing side chain. That can provide a site for covalent attachment. The adjacent page compares a structure that uses this feature with one that recruits a second protein.",
                          "b-p26739882 m-6oim m-9bg6")
-        y = self.note(y, "What if the other allele disappears?",
+        y = self.note(y, "Loss of the other allele",
                       "One mutant copy and no wild-type copy in a pure tumor give a 100% mutant fraction. Doubling that mutant copy leaves the fraction at 100%. To resolve the two situations, ask for local copy number and the identity of the gained or lost copy.",
                       "b-p39753968 b-p29364867", MINT, TEAL)
         self.end(y)
@@ -692,7 +690,7 @@ class Guide:
         self.end(y)
 
         y = self.begin("An apparently intact DNA sequence can coexist with loss of protein function. The mechanism and the method used to look for it both matter.")
-        y = self.table(y, ["Gene", "Normal contribution", "What can complicate the readout?", "Refs"], [
+        y = self.table(y, ["Gene", "Normal contribution", "Sources of measurement error", "Refs"], [
             ("CDKN2A", "Its p16 product restrains the cell cycle through CDK4 and CDK6.",
              "Loss of the gene, a disrupted sequence or silencing can all affect p16.", "b-p11325039 b-p9242437"),
             ("TP53", "The p53 protein can arrest proliferation after stress.",
@@ -745,7 +743,7 @@ class Guide:
         self.arrow(L+181, y0+123, L+134, y0+123, MUTED)
         self.arrow(L+72, y0+104, L+72, y0+75)
         self.text(L+15, y0+158, "Arrows trace signal flow. The lower path can restore input from a different RAS pool.", 10.5, BODY, MUTED)
-        y = self.section(y, "Follow the time course",
+        y = self.section(y, "Changes over time",
                          "An experimental KRAS G12D inhibitor reduced an input to the RAF pathway in pancreatic cancer models. Signals through the receptors EGFR and HER2 increased after treatment. A separate study found a route through lipid signaling, the adaptor GAB1, SHP2 and the exchange factor SOS1. Activating wild-type RAS can restore output even when the original mutant remains inhibited.",
                          "b-p37378556 b-p42095550")
         y = self.section(y, "The unit can be a site, a protein or a cell",
@@ -791,7 +789,7 @@ class Guide:
             self.arrow(L+325, dy+13, L+352, dy+13, color)
         self.text(L+16, y0+139, "Interleukin 1 (IL-1) stimulates production of leukemia inhibitory factor (LIF).", 10.9, BODY, MUTED)
         self.text(L+16, y0+154, "JAK enzymes and STAT transcription factors carry a signal into the cell.", 10.9, BODY, MUTED)
-        y = self.section(y, "Who is displaying the antigen?",
+        y = self.section(y, "Cells presenting antigen",
                          "Some fibroblasts express class II major histocompatibility complex (MHC) proteins without the usual companion signals for stimulating T cells. Cancer cells face a different problem. Class I MHC displays material for recognition by CD8 T cells. In pancreatic models, NBR1 helped send class I MHC to lysosomes for destruction, reducing that display.",
                          "b-p31197017 b-p35523176 b-p32376951")
         y = self.section(y, "A component can have several functions",
@@ -844,7 +842,7 @@ class Guide:
         y = self.section(y, "The choices behind a map",
                          "A region enriched for one cell type can still contain several kinds of cells. In the illustration, each count follows the legend order. Locations and proportions are invented. In a tissue study, nearby immune cells may share a compartment with cancer cells without recognizing or attacking them. Treatment history can also affect which regions are available to sample.",
                          "b-p31932730 b-p35902743")
-        y = self.note(y, "What is the independent observation?",
+        y = self.note(y, "The independent unit of analysis",
                       "A person contributing 10,000 cells can dominate an average compared with someone contributing 100. For a question about people, preserve the donor and sample structure. One starting point is to summarize each cell population within each person.",
                       "b-p34584091 b-p43186768", MINT, TEAL)
         self.end(y)
@@ -953,7 +951,7 @@ class Guide:
         self.end(y)
 
         y = self.begin("A trial that begins before surgery can include people who never reach an operation. Restricting the analysis to those who undergo resection can change the comparison.")
-        y = self.section(y, "Where does each group start?",
+        y = self.section(y, "Time origins by group",
                          "PREOPANC compared a preoperative chemoradiation strategy with surgery first in 246 eligible patients. The first survival comparison was uncertain. After a median follow-up of 59 months, the hazard ratio for death was 0.73 (95% confidence interval 0.56 to 0.96). Median survival differed by 1.4 months, but five-year estimates were 20.5% versus 6.5%.",
                          "c-32105518 c-35084987")
         y = self.table(y, ["Study", "Comparison and analysis set", "Survival finding", "Refs"], [
@@ -984,7 +982,7 @@ class Guide:
             ("Progression or death", "10.6 vs 9.3 months", "0.85 (0.68 to 1.05)", "c-40448572"),
             ("Persistent global health decline or death", "7.1 vs 5.7 months", "0.77 (0.61 to 0.97)", "c-43024239"),
         ], [155, 167, 152, 52])
-        y = self.section(y, "When did global health deteriorate?",
+        y = self.section(y, "Time to deterioration in global health",
                          "The table gives medians for 285 versus 286 assigned. The global health endpoint counted a fall of at least 10 questionnaire points without a subsequent recovery of 10 points, or death. The open design can affect reporting. A stable group average can hide deterioration in individuals.",
                          "c-43024239 c-pax")
         y = self.note(y, "Device burden and regulatory scope",
@@ -1026,7 +1024,7 @@ class Guide:
             ("PANCREOX", "108 assigned after gemcitabine-based therapy. Modified FOLFOX6 schedule.",
              "Median progression-free survival 3.1 vs 2.9 months. Median survival 6.1 vs 9.9 months.", "c-27621395"),
         ], [110, 175, 189, 52])
-        y = self.note(y, "What changed between the studies?",
+        y = self.note(y, "Differences between studies",
                       "Both controls used fluorouracil and folinic acid. Schedules differed. In PANCREOX, grade 3 or 4 events were more frequent with oxaliplatin, 63% versus 11%. More people on the control arm received treatment after progression.",
                       "c-24982456 c-27621395")
         self.end(y)
@@ -1072,11 +1070,11 @@ class Guide:
 
         y = self.begin("Mismatch repair, microsatellite instability and tumor mutational burden are related, but a test for one cannot automatically substitute for a test for another.")
         y = self.table(y, ["Measure", "What the assay asks", "Interpretive caution", "Refs"], [
-            ("Mismatch repair", "Are repair proteins retained in the tumor cells?",
+            ("Mismatch repair", "Retention of repair proteins in tumor cells",
              "A lost stain needs internal controls. A germline conclusion needs separate evidence.", "b-p29367431"),
-            ("Microsatellite instability", "Have repeated DNA segments changed length?",
+            ("Microsatellite instability", "Changes in repeat length",
              "High instability can arise with inherited or acquired repair defects.", "b-p39235819"),
-            ("Mutational burden", "How many mutations are counted per megabase of DNA assessed?",
+            ("Mutational burden", "Mutations per megabase of DNA assessed",
              "A cutoff on one platform does not validate every panel or sample type.", "c-pembro-label"),
         ], [120, 162, 192, 52])
         y = self.section(y, "Attach the criterion to the tissue",
@@ -1177,7 +1175,7 @@ class Guide:
             ("Venous clots", "With enoxaparin vs observation, 2/160 vs 15/152 had symptomatic clots in three months of chemotherapy.",
              "Major bleeding in 7/160 vs 5/152. The estimate is imprecise.", "c-25987694"),
         ], [109, 201, 164, 52])
-        y = self.note(y, "Which outcome did the study prioritize?",
+        y = self.note(y, "The prespecified primary outcome",
                       "A trial of 207 outpatients found less decline in quality of life with systematic early palliative care than with access on request. A separate pilot of community health worker visits enrolled 60 patients and 59 caregivers. Distress and caregiver preparedness improved. The primary symptom estimate remained uncertain at 5.79 points (95% CI -0.65 to 12.21).",
                       "c-27472648 c-43188849", MINT, TEAL)
         self.end(y)
@@ -1207,7 +1205,7 @@ class Guide:
         y = self.section(y, "An event can precede its first detection",
                          "A rare clone carrying extra mutant KRAS copies may be absent from an earlier biopsy. Detecting the gain later cannot prove it arose during treatment. Complex rearrangements can also change several genes together, making a single stepwise order difficult to reconstruct.",
                          "e-notta e-forest b-p39753968")
-        y = self.note(y, "What was observed in a clinical cohort?",
+        y = self.note(y, "Clinical cohort findings",
                       "Among 44 previously treated people with paired plasma samples in an early daraxonrasib trial, 26 had emerging RAS-network alterations and 16 had mutant KRAS amplification. Categories could overlap. These paired samples came from a selected subgroup.",
                       "b-p42581230")
         self.end(y)
@@ -1232,7 +1230,7 @@ class Guide:
 
     def cohort(self):
         y = self.begin("A cohort can begin with diagnosis, a successful resection, assignment to treatment or tissue available for a particular assay. The choice changes which questions it can answer.")
-        y = self.table(y, ["Collection", "Who entered?", "What can be counted?", "Refs"], [
+        y = self.table(y, ["Collection", "Participants", "Unit of analysis", "Refs"], [
             ("Memorial Sloan Kettering (MSK)", "2,336 people across disease stages. One profiled tumor from each.",
              "Sequence calls, study groups and selected copy states. Each measure has a distinct rule.", "b-p39753968 g-msk-hub"),
             ("The Cancer Genome Atlas", "150 resected primary ductal adenocarcinomas.",
@@ -1298,7 +1296,7 @@ class Guide:
         """Use the same ten comparisons and canonical citations as the reader's study lab."""
         reads = {r["id"]: r for r in self.data["trialReads"]}
         sets = [
-            ("Check who entered before comparing outcomes. Each exercise follows a comparison from the study lab. The page link beside the question opens the worked example.", [
+            ("Study populations determine how the outcomes in these comparisons can be interpreted. The page link beside the question opens the worked example.", [
                 ("adjuvant", "PRODIGE 24 and PREOPANC-2", 19,
                  "PRODIGE 24 randomized after recovery from resection. PREOPANC-2 enrolled before surgery and compared two preoperative strategies. Excluding people who never reached surgery would remove a possible consequence of assignment."),
                 ("clock", "POLO and NAPOLI 3", 24,
@@ -1340,7 +1338,7 @@ class Guide:
     def cases(self):
         stories = {r["id"]: r for r in self.data["cases"]}
         groups = [
-            ("Four fictional histories place a result beside the evidence that could change its meaning. Read the question first, then follow the observation and interpretation.", [
+            ("Four fictional histories place a result beside the evidence that could change its meaning.", [
                 ("head", "Before drainage, bilirubin is 7.8 mg/dL and CA19-9 is 840 U/mL. Two weeks later they are 1.1 mg/dL and 136 U/mL. The mass looks unchanged.",
                  "The marker fell after obstruction improved, before systemic therapy. Biopsy and vascular anatomy address separate questions."),
                 ("cyst", "Small cysts in the uncinate process remain stable. A new solid mass in the pancreatic body interrupts the main duct. The resection shows invasive cancer without a sampled transition.",

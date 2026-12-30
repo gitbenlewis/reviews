@@ -226,7 +226,7 @@ class Book:
         self.text(LEFT-2, H-158, "Gene regulatory", 55, SERIF)
         self.text(LEFT-2, H-217, "networks", 57, ITALIC, GREEN)
         self.y = H-245
-        self.para("What would convince you that one gene regulates another?", 16.5, SERIF, MUTED)
+        self.para("Evidence for gene regulation across molecular and cellular scales", 16.5, SERIF, MUTED)
         g = next(g for g in self.d["oracle"]["groups"] if g["cluster"] == "Ery_4")
         edges = g["factors"]["Gata1"]["targets"]
         self.box(LEFT, 525, WIDTH, 331, "#103b39", 12)
@@ -251,17 +251,16 @@ class Book:
         self.text(RIGHT, 61, "28 DEC 2026", 9.2, BOLD, MUTED, "right")
 
     def contents(self):
-        self.page("contents", "Start here", "Reading the evidence")
+        self.page("contents", "", "Contents")
         self.para("A line on a network can mean shared expression, a model’s prediction, protein occupancy or a measured response. Start by naming the measurement and the population. Then ask what would distinguish competing explanations.", 13.3, SERIF, MUTED, 15)
-        self.label("Select a chapter to jump to it")
-        items = [("chooser", "Decision guide", "Select a method by question and inputs."),
+        items = [("chooser", "Decision guide", "Methods by objective and input data."),
                  ("featured", "CellOracle", "Read the map, fitted links, local run and Python example."),
                  ("caseA", "Five more cases", "Follow the evidence from a promoter to a shared benchmark."),
-                 ("lessonM01", "Seven learning paths", "Study molecular, systems and computational principles."),
+                 ("lessonM01", "Scientific review", "Molecular, systems and computational principles."),
                  ("flowB1", "Analysis walkthroughs", "Follow the bulk and single-cell calculations."),
                  ("toolcelloracle", "Tool directory", "Check input orientation, outputs, caveats and software terms."),
-                 ("labE01", "Exercises and answers", "Recalculate twelve results in the companion archive."),
-                 ("glossary", "Glossary", "Review terms and their corresponding lessons."),
+                 ("labE01", "Worked examples", "Twelve calculations with code and input data."),
+                 ("glossary", "Glossary", "Definitions and related topics."),
                  ("references", "Source register", "Open original papers, datasets and software references.")]
         for i, (key, title, line) in enumerate(items, 1):
             self.line(LEFT, self.y, RIGHT, self.y)
@@ -271,29 +270,29 @@ class Book:
             self.link(key, LEFT, self.y, WIDTH, 38)
             self.y -= 39
         self.y -= 14
-        self.note("How to read the numbers", "Numbers in brackets lead to the source register. Its titles open external references. The companion reader and its embedded files work without a connection. Use the evidence ZIP for tables and the examples ZIP for Python and R.")
+        self.note("Offline files", "The companion reader includes the tables in the evidence ZIP and Python and R code in the examples ZIP.")
         self.para("Scope", 12, BOLD, GREEN, 5)
         self.para("This educational review uses public material available through 28 December 2026. It separates published observations, independent calculations and fitted predictions. It is not a systematic review. Check source-specific use terms before reusing third-party resources.", 10.5, FONT, MUTED)
 
     def chooser(self):
-        self.page("chooser", "Decision guide", "What do you want to estimate?")
+        self.page("chooser", "Decision guide", "Analytical objectives and data requirements")
         self.para("Choose the output before choosing a package. Read a row only if its inputs and independent units match your study.", 12.6, SERIF, MUTED)
-        self.table(["Question", "What you need", "Methods to inspect"], [
-            ["Which genes move together?", "Comparable profiles across biological units", "WGCNA, PyWGCNA"],
-            ["Which TF predicts a target?", "Expression and an eligible TF list", "GENIE3, GRNBoost2, Extra Trees, ARACNe-AP"],
-            ["Can prior evidence guide the fit?", "Expression with aligned regulator or interaction evidence", "Inferelator, PANDA"],
-            ["Which target sets respond?", "Expression or a contrast plus a compatible, signed network", "decoupler, decoupleR, VIPER"],
-            ["How do I keep donors separate?", "Cell counts and donor, condition and cell-type keys", "Scanpy, Seurat, then a paired design for DESeq2"],
-            ["Which cells share a program?", "Expression, cell identities and an aggregation or motif strategy", "hdWGCNA, SCENIC, pySCENIC"],
-            ["Whose motifs are accessible?", "Peak counts, motifs and genome information", "chromVAR"],
-            ["Which enhancer may link a TF and a gene?", "Joint RNA and ATAC, or matched populations with genome annotations", "SCENIC+, Pando, GRaNIE"],
-            ["How might cells respond to a modeled change?", "Single-cell RNA, base network, cell groups and a reference ordering", "CellOracle"],
-            ["How might regulation vary in time?", "Ordered trajectories with measured intervals", "dynGENIE3"]], [29, 39, 32])
+        self.table(["Objective", "Data requirements", "Methods"], [
+            ["Co-expression modules", "Comparable profiles across biological units", "WGCNA, PyWGCNA"],
+            ["Regulator ranking", "Expression and an eligible TF list", "GENIE3, GRNBoost2, Extra Trees, ARACNe-AP"],
+            ["Prior-guided networks", "Expression with aligned regulator or interaction evidence", "Inferelator, PANDA"],
+            ["Target-set scores", "Expression or a contrast plus a compatible, signed network", "decoupler, decoupleR, VIPER"],
+            ["Paired donor contrasts", "Cell counts and donor, condition and cell-type keys", "Scanpy, Seurat, then a paired design for DESeq2"],
+            ["Cellular programs", "Expression, cell identities and an aggregation or motif strategy", "hdWGCNA, SCENIC, pySCENIC"],
+            ["Motif accessibility", "Peak counts, motifs and genome information", "chromVAR"],
+            ["Factor–enhancer–gene links", "Joint RNA and ATAC, or matched populations with genome annotations", "SCENIC+, Pando, GRaNIE"],
+            ["Predicted cell-state shifts", "Single-cell RNA, base network, cell groups and a reference ordering", "CellOracle"],
+            ["Time-dependent regulation", "Ordered trajectories with measured intervals", "dynGENIE3"]], [29, 39, 32])
         self.note("When to stop", "If one donor supplied every cell, you can describe those cells. You cannot estimate donor variation from them. If one batch contains each condition, check whether technical and biological effects can be separated.")
         self.refs([18, 29, 30, 31, 35, 38, 44, 47, 59], ("Open the directory", "toolcelloracle"))
 
     def feature(self):
-        self.page("featured", "Case F   /   CellOracle", "Where would a blood cell move?")
+        self.page("featured", "Case F   /   CellOracle", "Predicted shifts in blood cells")
         self.para("Kenji Kamimoto, Samantha Morris and colleagues developed CellOracle to connect a regulatory prior with single-cell expression and explore a modeled change. Begin with the cells that were actually observed.", 12.4, SERIF, MUTED)
         y = self.y
         self.box(LEFT, y, WIDTH, 245, PAPER)
@@ -345,26 +344,26 @@ class Book:
                      sum(v[5]<0 for v in trial["vectors"])] for trial in sim["runs"]], [15, 12, 27, 19, 27])
         magnitudes = [median(abs(v[j]) for v in run["vectors"]) for j in (4, 5)]
         self.para(f"Median absolute score in the first run is {magnitudes[0]:.6f}, compared with {magnitudes[1]:.6f} after randomization.", 10)
-        self.note("What does a negative score mean?", "Multiply the projected change by the gradient component by component and sum. A negative result indicates local opposition to the chosen ordering. The grid locations share cells. They do not provide independent replication.")
+        self.note("Negative alignment", "Multiply the projected change by the gradient component by component and sum. A negative result indicates local opposition to the chosen ordering. The grid locations share cells. They do not provide independent replication.")
         self.para("The local gradient uses diffusion pseudotime. The paper’s network randomization is a different control. Neither calculation tracks individual cells.", 10.5)
         self.refs([18, 21, 22, 23, 28, 81], ("Try E12", "labE12"))
 
     def python(self):
         self.page("cointerpret", "Case F   /   Checks", "Reading a CellOracle result")
-        self.heading("What changed between releases?")
+        self.heading("Changes between releases")
         self.para("The archived links and the independent fit use the same mouse context. Feature order, software and numerical choices can change network membership. Read the row counts below before comparing any one coefficient.")
         self.table(["Cell group", "Lab list", "Local 2,000", "Shared", "Local 10,000"],
                    [self.compare(group) for group in ("Ery_4", "MEP_0", "GMP_2")], [21, 18, 21, 17, 23])
         self.para("Entries count outgoing Gata1 targets. Shared is the size of the intersection between the release and the 2,000-cap refit. The larger filter permits more candidate links before the simulation refit.", 10, FONT, MUTED)
-        self.heading("How did the authors check context?")
+        self.heading("Validation across cellular contexts")
         self.para("The paper describes a predicted erythroid block and an early granulocyte effect in the mouse data. Its human comparison retained the erythroid prediction without the same granulocyte signal. The authors discuss how cell-state coverage could contribute to the difference.")
         self.note("Two controls in the paper", "Randomizing network structure asks whether the network matters. Changing Gata1 alone without propagating a downstream response asks what propagation adds. Neither control constitutes a measured cell fate. A single propagation step is a third, different condition.")
-        self.heading("Which method matches the missing evidence?")
-        self.table(["Question", "Approach", "Readout"], [
-            ["Are targets jointly expressed?", "SCENIC", "Per-cell enrichment"],
-            ["Is a region implicated?", "SCENIC+ or Pando", "Candidate triplet"],
-            ["Is a shift predicted?", "CellOracle", "Model and projection"],
-            ["Did expression respond?", "Perturb-seq", "Observed contrast"]], [41, 27, 32])
+        self.heading("Complementary assays and predictions")
+        self.table(["Evidence", "Approach", "Readout"], [
+            ["Joint expression", "SCENIC", "Per-cell enrichment"],
+            ["Candidate regions", "SCENIC+ or Pando", "Candidate triplet"],
+            ["Model predictions", "CellOracle", "Model and projection"],
+            ["Expression response", "Perturb-seq", "Observed contrast"]], [41, 27, 32])
         self.refs([18, 21, 22, 23, 29, 30, 31, 57])
         for i in range(0, len(self.d["walkthrough"]), 2):
             self.page("py"+str(i), "Case F   /   Python", "Follow the Python workflow" if not i else "From code to evidence", not i)
@@ -380,7 +379,7 @@ class Book:
                 self.note("Where to run this", "In the examples ZIP, celloracle_walkthrough.py checks three inputs and fits with CellOracle 0.20.0 in Python 3.10. Use O1–O9 in Rust or Python + Rust to check the exported results without fitting.")
                 self.heading("Before reusing the example")
                 self.para("The Morris lab publishes specific terms for noncommercial academic use. Confirm the intended use with the rights holder if needed. The example archive contains original scripts and summary data. Obtain third-party software and databases separately.")
-                self.refs([21, 22, 23, 27, 28, 83], ("Read the lessons", "lessonO01"))
+                self.refs([21, 22, 23, 27, 28, 83], ("CellOracle topics", "lessonO01"))
 
     def compare(self, name):
         published = next(g for g in self.d["oracle"]["groups"] if g["cluster"] == name)
@@ -424,7 +423,7 @@ class Book:
                     ["CDKN1A RNA", "Pulsed p53", "Mean FPKM", f"{next(r['r2'] for r in self.d['decay'] if r['gene']=='CDKN1A'):.3f} (fit)"],
                     ["CDKN1A RNA", "Sustained p53", "Reported FPKM", f"{other[0]['r2']:.3f} (prediction)"]],
                    [25, 23, 28, 24])
-        self.note("What changed?", "The authors applied the parameters learned under pulses to a different protein input. R² compares the model with RNA in each condition. In a separate live-cell study, transcription followed p53 pulses while p21 protein accumulated in steps.")
+        self.note("Response to a different input", "The authors applied the parameters learned under pulses to a different protein input. R² compares the model with RNA in each condition. In a separate live-cell study, transcription followed p53 pulses while p21 protein accumulated in steps.")
 
     def cases(self):
         for case in self.d["cases"]:
@@ -432,7 +431,7 @@ class Book:
             if key == "F":
                 continue
             self.page("case"+key, "Case "+key, case["title"])
-            self.para(case["question"], 17.4, SERIF, GREEN)
+            self.para(case["heading"], 17.4, SERIF, GREEN)
             self.para(case["detail"], 11.6, FONT, MUTED, 18)
             extra = []
             if key == "A":
@@ -442,7 +441,7 @@ class Book:
                 self.table(["Readout", "Numerator", "Denominator", "Fraction"],
                            [["Sites within peaks", "12", "35 motifs", "34.3%"], ["WT cuts", "2", "412 in window", "0.49%"],
                             ["D3 cuts", "89", "840 in window", "10.60%"]], [33, 21, 27, 19])
-                self.note("Why the apparent reversal?", "A broad CUT&RUN peak can grow while more cuts enter the exact motif. Local protection decreased in the D3 clone. The regional signal also reflects surrounding chromatin and assay accessibility.")
+                self.note("Regional signal and local binding", "A broad CUT&RUN peak can grow while more cuts enter the exact motif. Local protection decreased in the D3 clone. The regional signal also reflects surrounding chromatin and assay accessibility.")
                 self.para("In D3, 97% of cells were HbF-positive. Gamma-globin made up 77% of beta-like globin RNA. These denominators cannot be subtracted to give a treatment effect. A separate erythroid series contributes 28 paired profiles across eight populations.")
                 extra = [1, 2, 3, 4]
             elif key == "B":
@@ -503,7 +502,7 @@ class Book:
                 self.para("The two conditions are tied to two libraries. Pairing donors does not separate technical effects from a shared stimulation effect.", 10, FONT, MUTED)
                 extra = [13, 14, 44, 45, 59, 90]
             else:
-                self.heading("Which edges enter the denominator?")
+                self.heading("Candidate pairs and denominators")
                 self.para("In the BEAR-GRN K562 archive, take the largest absolute score per ordered pair after removing self-links. Compare the methods on pairs both rank. Binding and response to perturbation define different references.")
                 entries = []
                 for name, r in self.d["benchmark"]["methods"].items():
@@ -512,30 +511,41 @@ class Book:
                         entries.append([name, pool, f"{obj['n']:,}", *["Undefined" if a is None else f"{a:.5f}" for a in obj["ap"]]])
                 self.table(["Method", "Pool", "Pairs", "Binding", "Perturb.", "Joint"], entries, [21, 13, 16, 17, 16, 17])
                 self.para("The last three columns show average precision. At each distinct score threshold, multiply precision by the increment in recall and add those contributions. The shared list has 409 binding matches, 25 perturbation matches and zero pairs matching both.")
-                self.note("Why leave a value undefined?", "If no joint positives are eligible, recall has a zero denominator. Assigning zero to average precision would invent a comparison. The archive supplies positive references, so nonmatches do not prove biological absence.")
+                self.note("Empty reference sets", "If no joint positives are eligible, recall has a zero denominator. Assigning zero to average precision would invent a comparison. The archive supplies positive references, so nonmatches do not prove biological absence.")
                 self.para("The CellOracle filename contains an E7.5 label under K562. The analysis follows the authors’ file mapping. This shared-set calculation differs from the paper’s sampled design and cannot establish which tool is generally best.")
                 extra = [24, 25, 26, 77]
-            self.refs(case["refs"]+extra, ("Exercise "+case["lab"], "lab"+case["lab"]))
+            self.refs(case["refs"]+extra, ("Example "+case["lab"], "lab"+case["lab"]))
 
     def lessons(self):
         for sec in self.d["sections"]:
             rows = [r for r in self.d["lessons"] if r["id"][0] == sec["id"]]
             for start in range(0, len(rows), 2):
                 block = rows[start:start+2]
-                self.page("lesson"+block[0]["id"], "Lessons   /   "+sec["id"], sec["title"], start==0)
+                self.page("lesson"+block[0]["id"], "Network biology", sec["title"], start==0)
                 for i, r in enumerate(block):
                     self.anchor("lesson"+r["id"])
                     if i:
                         self.divider()
-                    self.label(r["id"]+"    /    "+r["action"])
                     self.heading(r["title"])
                     self.para(r["point"], 11, BOLD, GREEN, 7)
                     self.para(r["body"], 10.5, gap=8)
-                    self.para("Limit. "+r["limit"], 10.2, FONT, MUTED, 8)
-                    self.para("Try it. "+r["tryIt"], 10.2, FONT, GREEN, 8)
-                    self.para("Check. "+r["prompt"], 10.2, BOLD, INK, 4)
-                    self.para(r["feedback"], 10.2, FONT, MUTED, 7)
-                    self.refs(r["refs"], ("Exercise "+r["exercise"], "lab"+r["exercise"]))
+                    self.para(r["example"], 10.5, gap=8)
+                    self.para(r["limit"], 10.2, FONT, MUTED, 8)
+                    self.refs(r["refs"], ("Example "+r["exercise"], "lab"+r["exercise"]))
+                    if r["id"] == "M04":
+                        top = self.y - 4
+                        self.box(LEFT, top, WIDTH, 118)
+                        self.text(W/2, top-17, "Chromosome 2   /   Erythroid DNA", 10, BOLD, GREEN, "center")
+                        for x, name, color in [(W/2-64, "GATA1", GREEN), (W/2+64, "TAL1", ORANGE)]:
+                            self.box(x-36, top-27, 72, 22, color, 11)
+                            self.text(x, top-42, name, 11, BOLD, WHITE, "center")
+                            self.line(x, top-49, x, top-64, color, 1.3)
+                        for offset in (68, 74):
+                            self.line(LEFT+38, top-offset, RIGHT-38, top-offset, GREEN, 1.2)
+                        self.box(W/2-111, top-62, 222, 18, "#f2ce91", 3)
+                        self.text(W/2, top-75, "BCL11A enhancer", 10, BOLD, INK, "center")
+                        self.text(W/2, top-101, "Spacing is schematic. Simultaneous binding is unresolved.", 10, FONT, MUTED, "center")
+                        self.y = top-127
 
     def workflows(self):
         for label, name in [("B", "From profiles to a network"), ("C", "From cells to a paired comparison")]:
@@ -562,7 +572,7 @@ class Book:
                 self.label(m["language"]+"   /   "+("Moderate workload" if m["load"]=="moderate" else "Potentially substantial workload"))
                 self.heading(m["name"])
                 self.para(m["goal"], 11.1, BOLD, GREEN, 7)
-                for text in (m["input"]+" "+m["choices"], "Output. "+m["output"], "Watch for this. "+m["risk"]):
+                for text in (m["input"]+" "+m["choices"], "Output. "+m["output"], m["risk"]):
                     self.para(text, 10.35, gap=7)
                 self.para("Example. "+m["example"], 10.35, gap=7)
                 self.para(m["status"].rstrip(".")+". "+m["license"], 9.7, FONT, MUTED, 7)
@@ -577,18 +587,17 @@ class Book:
     def labs(self):
         rows = self.d["exercises"]
         for i in range(0, len(rows), 2):
-            self.page("lab"+rows[i]["id"], "Practice   /   Answer key", "Worked exercises", not i)
+            self.page("lab"+rows[i]["id"], "Reproducible analyses", "Worked examples", not i)
             for j, r in enumerate(rows[i:i+2]):
                 if j:
                     self.divider()
                 self.anchor("lab"+r["id"])
                 self.label(r["id"]+"   /   "+r["title"])
-                self.heading(r["prompt"])
+                self.heading(r["result"])
                 self.para("   ·   ".join(f"{label} = {value}" for label, value in r["rows"]), 10.1, FONT, MUTED)
-                self.para("   /   ".join(chr(65+k)+". "+option for k, option in enumerate(r["options"])), 10.3, FONT, INK)
-                self.note("Answer "+chr(65+r["answer"]), r["solution"])
+                self.note("Calculation", r["solution"])
                 self.para(r["trap"], 10.6)
-                self.refs(r["refs"], ("Lesson "+r["lesson"], "lesson"+r["lesson"]))
+                self.refs(r["refs"], ("Related topic", "lesson"+r["lesson"]))
 
     def glossary(self):
         self.page("glossary", "Reference   /   Terms", "Glossary")
@@ -596,7 +605,7 @@ class Book:
             height = 40 + len(wrap(r["meaning"], FONT, 10.4, WIDTH))*14
             if self.y-height<49:
                 self.page("glossary"+r["id"], "Reference   /   Terms", "Glossary", False)
-            self.text(RIGHT, self.y-12, "Lesson "+r["lesson"], 9.4, BOLD, GREEN, "right")
+            self.text(RIGHT, self.y-12, "Related topic", 9.4, BOLD, GREEN, "right")
             self.link("lesson"+r["lesson"], RIGHT-80, self.y, 80, 18)
             self.para(r["name"], 12.6, SERIF, gap=4)
             self.para(r["meaning"], 10.4, FONT, MUTED, 4, leading=14)
@@ -604,7 +613,7 @@ class Book:
 
     def references(self):
         self.page("references", "Reference   /   Sources", "Source register")
-        self.para("Select a title to open the paper, project or deposit. Each locator identifies the portion used. Reanalysis of a public file is a new calculation on the same underlying observations.", 11.4, SERIF, MUTED)
+        self.para("Reanalysis of a public file is a new calculation on the same underlying observations.", 11.4, SERIF, MUTED)
         for r in self.d["sources"]:
             title = f"[{r['id']}]   {r['title']}"
             meta = f"{r['author']}  ·  {r['venue']}  ·  {r['year']}"

@@ -24,7 +24,8 @@ async function checkViews(paced=false) {
   for (const c of D.chapters) paths.add(c.route);
   for (const c of D.contacts) paths.add('labs/structure/'+c.pdb+'/'+c.residue);
   const visited=new Set();
-  let answers=0,structures=0,references=0;
+  const chapters=new Set();
+  let structures=0,references=0;
   for (const path of paths) {
     // WebKit limits history mutations to 100 per 10 seconds.
     if(paced && visited.size && visited.size%80===0)await new Promise(r=>setTimeout(r,10500));
@@ -34,16 +35,10 @@ async function checkViews(paced=false) {
     if(section==='chapter') {
       const expected=D.chapters.find(c=>c.id===id);
       verify(by('h1').textContent===expected.title,'chapter title');
-      for(const question of D.questions.filter(q=>q.chapter===id)){
-        const el=by('[data-question="'+question.id+'"]');
-        for(const key of ['wrong','right']){
-          el.querySelector('[data-choice="'+key+'"]').click();
-          verify(el.querySelector('.feedback').textContent.includes(question.why),'explanation');
-          verify(el.querySelector('.feedback .cite'),'question reference');
-          verify(el.querySelector('.feedback strong').textContent===(key==='right'?'Correct.':'Look again.'),'feedback');
-        }
-        answers++;
-      }
+      verify(by('.interpret').textContent.includes(expected.interpretation),'chapter interpretation');
+      verify(by('.interpret').textContent.includes(expected.limit),'chapter limitation');
+      verify(by('.interpret .cite') && !document.querySelector('[data-choice]'),'inline chapter evidence');
+      chapters.add(id);
     }
     if(section==='sources'&&id){
       const source=D.sources.find(s=>s.id===id);
@@ -61,9 +56,8 @@ async function checkViews(paced=false) {
     }
     if(section==='cases'&&id&&tail){
       const step=D.steps.find(s=>s.id===id+'-'+tail);
-      verify(by('summary').innerText===step.question,'case stage');
-      by('summary').click();
-      verify(by('details').open&&by('details').innerText.includes(step.answer),'case answer');
+      verify(by('.caseview h2').innerText===step.title,'case finding');
+      verify(by('.caseview .note').innerText.includes(step.answer),'case interpretation');
     }
     if(id==='structure'&&position){
       const c=D.contacts.find(r=>r.pdb===tail&&r.residue===Number(position));
@@ -98,7 +92,7 @@ async function checkViews(paced=false) {
       } else paths.add(dest);
     }
   }
-  verify(answers===D.questions.length,'unvisited questions');
+  verify(chapters.size===D.chapters.length,'unvisited chapters');
   verify(structures===D.contacts.length,'unvisited structure states');
   verify(references===D.sources.length,'unvisited sources');
   show('labs/oncoprint');
@@ -140,5 +134,5 @@ async function checkViews(paced=false) {
   verify(downloads.every(el=>el.href.startsWith('data:')),'download origin');
   verify(downloads.length===Object.keys(D.files).length,'download list');
   show('home');
-  return {width:innerWidth,routes:visited.size,answers,structures,references,downloads:downloads.length};
+  return {width:innerWidth,routes:visited.size,chapters:chapters.size,structures,references,downloads:downloads.length};
 }

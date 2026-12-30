@@ -1,16 +1,9 @@
 [
   {
     "id": "E01",
-    "title": "Count the right sites",
+    "title": "Motif overlap at the globin locus",
     "lesson": "M02",
     "route": "case/globin/motif",
-    "prompt": "Which fraction measures the share of motif occurrences inside the reported peaks?",
-    "options": [
-      "12 / 35",
-      "12 / 100",
-      "35 / 12"
-    ],
-    "answer": 0,
     "rows": [
       [
         "Inside a peak",
@@ -25,20 +18,14 @@
     "trap": "Counting cells or interpreting all motif occurrences as occupied sites changes the question.",
     "refs": [
       2
-    ]
+    ],
+    "result": "Twelve of 35 motif occurrences fall inside the reported peaks."
   },
   {
     "id": "E02",
-    "title": "Separate a footprint from a peak",
+    "title": "Local protection and regional signal",
     "lesson": "M03",
     "route": "case/globin/footprint",
-    "prompt": "Which statement correctly describes the D3 example?",
-    "options": [
-      "The larger regional signal means that the motif is better protected.",
-      "More cuts fall inside the D3 motif. The RNA fraction is 77%.",
-      "97% of the measured RNA encodes γ-globin."
-    ],
-    "answer": 1,
     "rows": [
       [
         "WT motif / window",
@@ -61,20 +48,14 @@
     "trap": "Individual cleavage events are not independent biological replicates. Keep the cell and RNA percentages separate.",
     "refs": [
       2
-    ]
+    ],
+    "result": "In clone D3 the fraction of cuts within the motif increases. The reported RNA fraction is 77%."
   },
   {
     "id": "E03",
-    "title": "Trace the net sign",
+    "title": "Net sign of a regulatory path",
     "lesson": "S01",
     "route": "case/globin/circuit",
-    "prompt": "What sign does the path take from the active enhancer to γ-globin RNA?",
-    "options": [
-      "Positive",
-      "Unknown because all four steps are positive",
-      "Negative under the stated path model"
-    ],
-    "answer": 2,
     "rows": [
       [
         "Enhancer → BCL11A RNA",
@@ -100,20 +81,14 @@
       2,
       8,
       50
-    ]
+    ],
+    "result": "The path from enhancer activity to γ-globin RNA has a negative sign under this model."
   },
   {
     "id": "E04",
-    "title": "Compare two relaxation times",
+    "title": "Transcript relaxation after production stops",
     "lesson": "S05",
     "route": "case/p53/decay",
-    "prompt": "After new production stops, which fitted RNA retains more of its starting value at three hours?",
-    "options": [
-      "CDKN1A",
-      "DDB2",
-      "Both retain exactly one quarter"
-    ],
-    "answer": 1,
     "rows": [
       [
         "CDKN1A",
@@ -134,20 +109,14 @@
       6,
       7,
       91
-    ]
+    ],
+    "result": "After three hours, DDB2 retains a larger fraction of its initial abundance than CDKN1A."
   },
   {
     "id": "E05",
-    "title": "Count profiles and people",
+    "title": "Repeated erythroid profiles",
     "lesson": "B01",
     "route": "case/globin/stages",
-    "prompt": "Which denominator represents independent people at erythroid stage P5?",
-    "options": [
-      "Two donors",
-      "Four profiles",
-      "All 28 profiles"
-    ],
-    "answer": 0,
     "rows": [
       [
         "Ludwig P5 profiles",
@@ -176,20 +145,14 @@
       10,
       11,
       76
-    ]
+    ],
+    "result": "Two donors contribute four profiles at stage P5."
   },
   {
     "id": "E06",
-    "title": "Separate a hub from a predictor",
+    "title": "Connectivity and prediction of ISG15",
     "lesson": "B04",
     "route": "case/bulk/explore",
-    "prompt": "Which gene ranks first as a predictor of ISG15 in the fitted tree example?",
-    "options": [
-      "IFI44L",
-      "ISG15",
-      "IRF7"
-    ],
-    "answer": 2,
     "rows": [
       [
         "Power",
@@ -216,20 +179,14 @@
       35,
       38,
       75
-    ]
+    ],
+    "result": "IRF7 ranks first as a predictor of ISG15 in the fitted tree model."
   },
   {
     "id": "E07",
-    "title": "Give each donor one vote",
+    "title": "Paired ISG15 responses",
     "lesson": "C02",
     "route": "case/paired/explore",
-    "prompt": "How many paired ISG15 changes are positive in CD14+ monocytes?",
-    "options": [
-      "Four of eight",
-      "Eight of eight",
-      "Every individual cell increases"
-    ],
-    "answer": 1,
     "rows": [
       [
         "Complete donors",
@@ -252,20 +209,14 @@
       15,
       59,
       60
-    ]
+    ],
+    "result": "All eight donors have positive changes in CD14+ monocytes."
   },
   {
     "id": "E08",
-    "title": "Identify the regulon denominator",
+    "title": "Regulon retention in mouse brain",
     "lesson": "C04",
     "route": "tool/scenic",
-    "prompt": "What does 151 divided by 1,046 describe in the mouse brain example?",
-    "options": [
-      "The ratio of retained regulons to starting modules",
-      "The fraction of assayed cells expressing the TF",
-      "The fraction of TFs with validated targets"
-    ],
-    "answer": 0,
     "rows": [
       [
         "Initial modules",
@@ -276,7 +227,7 @@
         "151"
       ],
       [
-        "Other exercise",
+        "Related example",
         "STAT1 prior in monocytes"
       ]
     ],
@@ -288,20 +239,14 @@
       68,
       90,
       14
-    ]
+    ],
+    "result": "The ratio 151 / 1,046 compares retained regulons with starting modules."
   },
   {
     "id": "E09",
-    "title": "Remove one link from a triplet",
+    "title": "Support for a regulatory triplet",
     "lesson": "X02",
     "route": "tool/scenicplus",
-    "prompt": "Hide the region-to-gene evidence. What survives?",
-    "options": [
-      "An experimentally established HNF4A effect on SPP1",
-      "A negative SPP1 result",
-      "A candidate HNF4A–region link"
-    ],
-    "answer": 2,
     "rows": [
       [
         "HNF4A → region",
@@ -322,20 +267,14 @@
       21,
       23,
       83
-    ]
+    ],
+    "result": "Without region-to-gene evidence, only the candidate HNF4A–region link remains."
   },
   {
     "id": "E10",
-    "title": "Evaluate a shared ranking",
+    "title": "Joint reference coverage",
     "lesson": "V02",
     "route": "case/benchmark",
-    "prompt": "What is average precision against the joint reference on the shared candidate set?",
-    "options": [
-      "Zero",
-      "Undefined because no shared candidate is joint-positive",
-      "The same as binding average precision"
-    ],
-    "answer": 1,
     "rows": [
       [
         "Ranked pairs",
@@ -361,20 +300,14 @@
       25,
       26,
       77
-    ]
+    ],
+    "result": "Average precision is undefined because the shared candidate set contains no joint-positive pair."
   },
   {
     "id": "E11",
-    "title": "Compare two Gata1 networks",
+    "title": "Overlap of two Gata1 networks",
     "lesson": "O03",
     "route": "case/celloracle/network",
-    "prompt": "How large is the overlap relative to the union of the two retained Gata1 target sets?",
-    "options": [
-      "7 / 55",
-      "7 / 109",
-      "7 / 102"
-    ],
-    "answer": 2,
     "rows": [
       [
         "Ery_4 targets",
@@ -396,20 +329,14 @@
       21,
       23,
       83
-    ]
+    ],
+    "result": "Seven retained targets are common to the two groups out of 102 distinct targets."
   },
   {
     "id": "E12",
-    "title": "Test a projected direction",
+    "title": "Alignment of projected vectors",
     "lesson": "O05",
     "route": "case/celloracle/projection",
-    "prompt": "A shift points exactly opposite a unit developmental vector and has unit length. What is the dot product?",
-    "options": [
-      "−1",
-      "0",
-      "+1"
-    ],
-    "answer": 0,
     "rows": [
       [
         "Predicted change",
@@ -428,6 +355,7 @@
       22,
       23,
       81
-    ]
+    ],
+    "result": "Opposing unit vectors have a dot product of −1."
   }
 ]

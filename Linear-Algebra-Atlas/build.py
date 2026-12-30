@@ -90,10 +90,6 @@ def validate(data):
             raise ValueError(f"Missing investigation or citation in lesson {lesson['id']}")
         if any(ref[0] not in ids["sources"] or not ref[1] for ref in lesson["refs"]):
             raise ValueError(f"Broken source link in lesson {lesson['id']}")
-        for check in lesson["checks"]:
-            if (not check["why"] or check["answer"] not in range(len(check["options"]))
-                    or len(set(check["options"])) != len(check["options"])):
-                raise ValueError(f"Invalid check in lesson {lesson['id']}")
     for item in data["labs"] + data["reference"]:
         if item["lesson"] not in ids["lessons"]:
             raise ValueError(f"Missing lesson for {item}")
@@ -145,8 +141,8 @@ def build(check):
     files["offline"] = base64.b64encode(html(data, {}).encode("utf-8")).decode("ascii")
     deliver("index.html", html(data, files), check)
     lessons = [l for part in data["lessons"] for l in part["lessons"]]
-    print(f"{len(data['lessons'])} parts, {len(lessons)} lessons, {sum(len(l['checks']) for l in lessons)} checks, "
-          f"{len(data['labs'])} labs, {len(data['exercises'])} paired exercises")
+    print(f"{len(data['lessons'])} themes, {len(lessons)} topics, "
+          f"{len(data['labs'])} analyses, {len(data['exercises'])} code examples")
 
 
 if __name__ == "__main__":

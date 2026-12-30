@@ -49,7 +49,7 @@ function pairedPage(part){
  }
  return intro+`<div class="controls">${field('group','Cell population',groupNames.map(s=>[s,s==='Mixture'?'Captured mixture':s]))}${field('gene','Gene',uniq(d.results.map(r=>r.gene)))}</div>
  ${tabs('unit',[['cells','Individual cells'],['pool','Pooled library'],['paired','Paired donors']],'Comparison unit')}
- <div class="workspace"><div class="stack">${body}${info('What did we measure?',`These are RNA measurements after six hours of interferon-β or matched control. STAT1, STAT2 and IRF9 work together in a transcriptional complex. A response in ISG15 can implicate a program while leaving its direct cause open. ${cites([13,16])}`)}</div>
+ <div class="workspace"><div class="stack">${body}${info('RNA after interferon exposure',`These are RNA measurements after six hours of interferon-β or matched control. STAT1, STAT2 and IRF9 work together in a transcriptional complex. A response in ISG15 can implicate a program while leaving its direct cause open. ${cites([13,16])}`)}</div>
  <div class="stack">${panel('From cells to people',`<p>${fmt(flow.input)} batch 2 cells → ${fmt(flow.singlets)} labeled singlets → ${fmt(flow.labeled)} with a cell type and donor.</p>
  ${stats([[a.pairs,'complete donor pairs'],[fmt(a.control.n+a.stimulated.n),'cells in this view']])}
  ${table(['Condition','Cells','Detected','Gene counts','All counts'],values.map((v,i)=>[i?'Stimulated':'Control',fmt(v.n),fmt(v.detected),fmt(v.count),fmt(v.library)]),'Aggregate library sizes')}
@@ -102,7 +102,7 @@ function bulkPage(part){
  <p>${ui.network==='signed'?'A negative correlation receives less weight. Even zero correlation can give a positive adjacency.':'Equal positive and negative correlations receive the same weight.'} Sum the weights to every other panel gene for connectivity.</p>
  ${connections.slice(0,5).map(v=>track(v.symbol,v.k/hub.k,fmt(v.k,2),v.candidate?inks[0]:inks[1])).join('')}
  <p class="small">Top five of ${names.length}. Teal indicates candidate factors and orange indicates other genes. ${cites([35,36])}</p>`)}
- ${panel('Which factors help predict '+a.symbol+'?',`<p>This is a separate Extra Trees regression with 14 candidate predictors. It uses the expression matrix directly. Moving the adjacency controls cannot change this model.</p>
+ ${panel('Predictors of '+a.symbol+' expression',`<p>This is a separate Extra Trees regression with 14 candidate predictors. It uses the expression matrix directly. Moving the adjacency controls cannot change this model.</p>
  ${score.slice(0,6).map(([name,v])=>track(name,v/score[0][1],pct(v,1,2),inks[3])).join('')}
  <p><b>${hub.symbol}</b> has the greatest whole-panel connectivity. ${hub.candidate?'It is eligible as a predictor.':'It was outside the candidate TF list.'} <b>${score[0][0]}</b> ranks first for ${a.symbol}.</p>
  <p class="small">Importance is a share of impurity reduction. It has no biochemical sign. Correlated predictors can share importance. The fit uses all samples for illustration. ${cites([38,75])}</p>`)}
@@ -123,7 +123,7 @@ function benchmarkPage(){
  <p class="small">Bars show label overlap in the same ranking. A binding match and a response match answer different biological questions. ${cites([24,25])}</p>`)}
  <div class="stack">${n===0?info('No positive labels','The denominator for recall is zero here. Average precision is undefined. This result describes reference coverage and cannot establish that the model is useless.',true):
  info('Read this number carefully','Average precision summarizes recovery of known positives at successive score thresholds. Here an unlisted pair counts as a non-match to a reference. That convention does not make it a verified biological negative. '+cites([24,77]))}
- ${info('What changed in the comparison?',ui.pool==='shared'?'Both rankings now concern the same 2,207 pairs. Restricting them this way also discards every pair in the joint binding and perturbation reference. Each method originally returned some of those pairs.':'The complete lists differ in size and coverage. Their average precision values depend on which genes and pairs entered the list. Switch to the shared set for a matched comparison.',true)}
+ ${info('Eligible pairs in this comparison',ui.pool==='shared'?'Both rankings now concern the same 2,207 pairs. Restricting them this way also discards every pair in the joint binding and perturbation reference. Each method originally returned some of those pairs.':'The complete lists differ in size and coverage. Their average precision values depend on which genes and pairs entered the list. Switch to the shared set for a matched comparison.',true)}
  </div></div>
  <section class="panel mt"><h3>Follow the ranked links</h3>
  <p class="small">Absolute scores within each method. “—” means the pair is absent from a positive list. It may be untested.</p>
@@ -148,7 +148,7 @@ function bulkPrograms(){
 function workflow(path){
  const bulk=path==='B';
  return `<div class="workspace"><div>
- ${D.workflows.filter(w=>w.id[0]===path).map(w=>`<div class="entry">${tag('Step '+w.id)}<h3>${html(w.title)}</h3><p>${html(w.step)}</p><p><b>Check.</b> ${html(w.check)} ${cites(w.refs)}</p></div>`).join('')}
+ ${D.workflows.filter(w=>w.id[0]===path).map(w=>`<div class="entry">${tag('Step '+w.id)}<h3>${html(w.title)}</h3><p>${html(w.step)}</p><p>${html(w.check)} ${cites(w.refs)}</p></div>`).join('')}
  </div><div class="stack">
  ${bulk?panel('One matrix, two layouts',`<p>Switching the axis changes the interface. It must preserve the pairs of observations underlying every correlation.</p>
  ${table(['Use','Rows','Columns','ISG15'],[['Network matrix','462 people','28 genes','Column 15'],['GENIE3 in R','28 genes','462 people','Row 15']],'Input matrix orientations')}
@@ -157,7 +157,7 @@ function workflow(path){
 change = p(stimulated) − p(control)</pre>
  ${details('Cell retention by donor label',table(['Condition','Input','Singlets','Labeled'],D.interferon.attrition.map(([c,...ns])=>[c,...ns.map(n=>fmt(n))]),'Input and retained cells per public donor label')+'<p>Sorted by size within each condition. Rows are anonymous and cannot be used to recover pairing. Multiplets are excluded before analysis.</p>')}`)}
  ${info('Report the result',bulk?'IFI44L is the most connected panel gene at signed power 4. IRF7 leads the fitted ISG15 predictor ranking. These findings describe different properties of the selected panel. '+cites([9,10,35,75]):'The average paired ISG15 increase in CD14+ monocytes is 7.26 log₂(1 + CPM) units. All eight paired changes are positive. Condition and library effects cannot be fully separated in these two libraries. '+cites([13,14]),true)}
- <div class="tools">${bulk?link('case/bulk/explore','Inspect the panel','button')+link('lab/E06','Exercise E06'):link('case/paired/programs','Inspect target scores','button')+link('tool/scenic','Follow SCENIC')}</div>
+ <div class="tools">${bulk?link('case/bulk/explore','Inspect the panel','button')+link('lab/E06','ISG15 calculation'):link('case/paired/programs','Inspect target scores','button')+link('tool/scenic','Follow SCENIC')}</div>
  </div></div>`;
 }
 function programPage(groupNames){
@@ -173,14 +173,14 @@ function programPage(groupNames){
  <p>The two readouts use the same donor groups. The target score averages across genes, while TF RNA is a single transcript.</p>
  ${details('Read the sorted changes',table(['Sorted pair','Change'],p.changes.map((x,i)=>[i+1,sign(x,5)]),'Target-set differences'))}`)}
  ${panel('Cell scores and donor scores',`${table(['Condition','Cell Q1','Cell median','Cell Q3','Donor mean'],summaries,'Individual cell quartiles and mean pseudobulk scores')}<p>Q1 and Q3 are the 25th and 75th percentiles across cells. The last column averages the ${p.pairs} donor-level library scores. Summing counts before the logarithm changes the scale.</p>`)}
- </div><div class="stack">${panel('How much of the prior is visible?',`${track('Eligible',1,fmt(p.total))}${track('Mapped',p.mapped/p.total,fmt(p.mapped))}${track('Detected',p.detected/p.total,fmt(p.detected),inks[1])}
+ </div><div class="stack">${panel('Coverage of the prior network',`${track('Eligible',1,fmt(p.total))}${track('Mapped',p.mapped/p.total,fmt(p.mapped))}${track('Detected',p.detected/p.total,fmt(p.detected),inks[1])}
  <p>${p.positive} mapped targets have positive and ${p.mapped-p.positive} have negative signs. Zero-count genes remain in the denominator. The score excludes self-links, conflicting or absent signs and ambiguous expression symbols. ${cites([45,80,90])}</p><p class="small">This atlas calculation uses a transparent signed mean. It does not measure protein activity directly.</p>`)}
  ${panel('Challenge the selection · STAT1',`<p>Hold out one donor at a time in ${html(f.group)}. Rank positive-prior targets by correlation with STAT1 across remaining control donors. Freeze ten genes and measure their mean change in the withheld pair.</p>
  ${stats([[f.used,'different genes selected'],[f.common,'common to all shortlists']])}
- <p>Across ${f.changes.length} folds the mean shift is ${sign(foldMean,3)}. A consistent change can coexist with unstable membership. This exercise always uses STAT1, whatever factor is selected above. ${cites([13,14,45,59,90])}</p>
+ <p>Across ${f.changes.length} folds the mean shift is ${sign(foldMean,3)}. A consistent change can coexist with unstable membership. This comparison always uses STAT1, whatever factor is selected above. ${cites([13,14,45,59,90])}</p>
  ${details('Held-out changes',table(['Sorted fold','Mean change'],f.changes.map((v,i)=>[i+1,sign(v,5)]),'Held-out comparison'))}`)}
  </div></div>
- <div class="tools">${link('case/paired/workflow','Review the analysis','button')+link('lab/E08','Try E08')+link('tool/scenic','Compare with SCENIC')}</div>`;
+ <div class="tools">${link('case/paired/workflow','Review the analysis','button')+link('lab/E08',byId(D.exercises,'E08').title)+link('tool/scenic','Compare with SCENIC')}</div>`;
 }
 
 function donorPlot(a,pooled){
@@ -199,7 +199,7 @@ function donorPlot(a,pooled){
    marks+=`<circle cx="${x(before)}" cy="${y(after)}" r="6.2" stroke="#fff" stroke-width="1.2" fill="#006f60" fill-opacity=".78"><title>${fmt(before,3)} to ${fmt(after,3)}</title></circle>`;
  }
  marks+=`<path transform="translate(${x(pooled[0])} ${y(pooled[1])})" d="M-8 0H8M0 -8V8" stroke="#b6481c" stroke-width="4"/>`;
- return panel('Does pooling change the comparison?',SVG(385,334,ui.gene+' expression in paired donors. Coordinates follow in the table.',
+ return panel('Pooled and paired comparisons',SVG(385,334,ui.gene+' expression in paired donors. Coordinates follow in the table.',
    marks+labelSVG(195,321,'Control · log₂(1 + CPM)','#3f5755',14)+labelSVG(0,0,'Stimulated · log₂(1 + CPM)','#3f5755',14,'middle','transform="translate(22 155) rotate(-90)"'),'chart')+
    `<div class="legend">${dot(inks[0],'One point per donor')}<span><b style="color:#a9411b">+</b> Pooled counts</span></div>
    <p>The diagonal means equal expression. The pooled point weights counts by library depth. Points can overlap. ${cites([13,14,59])}</p>

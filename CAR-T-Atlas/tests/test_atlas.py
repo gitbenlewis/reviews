@@ -289,10 +289,11 @@ class Atlas(unittest.TestCase):
         for group,field in (('chapters','id'),('cases','part'),('axes','id'),('parts','part')):
             for i,row in enumerate(self.a[group],1):
                 self.assertEqual(row[field],i)
-                for q in row.get('quiz',[]):
-                    self.assertTrue(q['why'] and q['question'])
-                    self.assertTrue(0 <= q['correct'] < len(q['options']))
-                    self.assertEqual(len(set(q['options'])),len(q['options']))
+                self.assertNotIn('quiz',row)
+        for chapter in self.a['chapters']:
+            self.assertTrue(all(chapter[k] for k in ('title','lead','text','detail','limit','refs')))
+        for case in self.a['cases']:
+            self.assertTrue(all(case[k] for k in ('story','currentTitle','current','altTitle','alt','decision','refs')))
         self.assertEqual({p['part']for p in self.a['parts']},{p['part']for p in self.a['cases']})
         for term in load('glossary'):
             self.assertTrue(0 < term['chapter'] <= len(self.a['chapters']))

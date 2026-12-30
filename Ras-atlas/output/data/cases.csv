@@ -1,5 +1,5 @@
 ﻿id,name,gene,allele,disease,question,trialIds,observations,interpretation,limitation,refs,locators,urls
-c-case-lung,A measurable baseline changes the denominator,KRAS,G12C,Non-small cell lung cancer,Why divide by 124 when 126 people entered the lung cohort?,"c-lung
+c-case-lung,A measurable baseline changes the denominator,KRAS,G12C,Non-small cell lung cancer,The lung cohort enrolled 126 people. The response analysis used 124.,"c-lung
 c-colorectal
 c-cb200
 c-k12
@@ -21,7 +21,7 @@ https://pubmed.ncbi.nlm.nih.gov/36764316/
 https://www.fda.gov/media/172696/download
 https://pubmed.ncbi.nlm.nih.gov/40783289/
 https://pubmed.ncbi.nlm.nih.gov/43186728/"
-c-case-colorectal,"Response, progression and regulation",KRAS,G12C,Colorectal cancer,Can a higher response rate coexist with a negative survival trial?,"c-colorectal
+c-case-colorectal,"Response, progression and regulation",KRAS,G12C,Colorectal cancer,A higher response rate can coexist with a negative survival trial.,"c-colorectal
 c-lung
 c-cb300
 c-cb300-os
@@ -52,7 +52,7 @@ https://doi.org/10.1016/j.annonc.2026.06.005
 https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-adagrasib-cetuximab-kras-g12c-mutated-colorectal-cancer
 https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals
 https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/216340Orig1s011ltr.pdf"
-c-case-pancreas,Read the population before the median,RAS,G12 and broader enrollment,Pancreatic ductal adenocarcinoma,Why are there two control survival medians for the same trial?,"c-dar-early
+c-case-pancreas,Read the population before the median,RAS,G12 and broader enrollment,Pancreatic ductal adenocarcinoma,The same trial reports two control survival medians for overlapping populations.,"c-dar-early
 c-rasolute-g12
 c-rasolute-all
 c-setidegrasib-pancreas
@@ -72,7 +72,7 @@ https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220910Orig1s000lbl.pdf
 https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma
 https://pubmed.ncbi.nlm.nih.gov/41879829/
 https://pubmed.ncbi.nlm.nih.gov/36546651/"
-c-case-leukemia,One patient can carry several RAS clones,NRAS and KRAS,Diagnostic and serial variants,Acute myeloid leukemia,Does a higher mutation frequency indicate selection during treatment?,"c-leukemia
+c-case-leukemia,One patient can carry several RAS clones,NRAS and KRAS,Diagnostic and serial variants,Acute myeloid leukemia,RAS mutation frequency alone cannot establish selection during treatment.,"c-leukemia
 c-aml-profile
 c-aml-clones
 c-tram-1","A diagnostic NRAS hotspot screen identified 257/2,502 patients (10.3%). A separate centralized analysis found 1,775/8,553 patients with NRAS or KRAS alterations. Of these, 1,103 had only NRAS, 445 only KRAS and 227 both. The broader question changes the numerator before any treatment comparison begins.","To study selection, investigators profiled 35 serial samples from 12 patients receiving venetoclax and gilteritinib for relapsed or refractory FLT3-mutated disease. Five had detectable NRAS- or KRAS-mutant populations at baseline. Nine pre-existing clones expanded across four people. Single-cell and bulk assays differed in what they could detect.","Different cohorts do not measure change within a person. Even in paired specimens, cell mixture, assay sensitivity and expression-state changes affect interpretation. Preclinical results with RMC-7977 cannot establish clinical efficacy.","p16434492
@@ -85,7 +85,7 @@ Abstract, RMC-7977 experiments in leukemia cell lines with acquired resistance a
 https://pubmed.ncbi.nlm.nih.gov/42886676/
 https://pubmed.ncbi.nlm.nih.gov/42224378/
 https://pubmed.ncbi.nlm.nih.gov/41144772/"
-c-case-melanoma,An immune mechanism needs its own test,NRAS,Q61 and other qualifying variants,Melanoma,Which part of the evidence actually tests T-cell involvement?,"c-nemo
+c-case-melanoma,An immune mechanism needs its own test,NRAS,Q61 and other qualifying variants,Melanoma,Evidence for T-cell involvement depends on which study tested the mechanism directly.,"c-nemo
 c-pima
 c-ribo
 c-ribo-marker
@@ -99,7 +99,7 @@ Figures 4 and 5, Supplementary Figure S4, and clinical trial methods and case de
 https://clinicaltrials.gov/study/NCT01763164
 https://pubmed.ncbi.nlm.nih.gov/35294522/
 https://pubmed.ncbi.nlm.nih.gov/41186497/"
-c-case-head-neck,"Change the reviewer, change the estimate",HRAS,High tumor variant allele frequency,Head and neck squamous cell carcinoma,"How did 31 treated patients become 20 evaluable patients, and how should a later study be read?","c-head-neck
+c-case-head-neck,"Change the reviewer, change the estimate",HRAS,High tumor variant allele frequency,Head and neck squamous cell carcinoma,The response analysis included 20 of 31 treated patients. A later study used a different review process.,"c-head-neck
 c-aim-independent
 c-aim-investigator
 c-thyroid

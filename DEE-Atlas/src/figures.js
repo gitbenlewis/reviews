@@ -52,7 +52,7 @@ function neuronArt() {
     <g><circle cx="173" cy="123" r="4"/><circle cx="315" cy="202" r="4"/><circle cx="433" cy="300" r="4"/></g>
     <text x="31" y="66">Dendrites</text><text x="420" y="122">Cell body</text><text x="351" y="388">Axon</text></g>
     </svg>
-    <figcaption>Neuron anatomy · Conceptual illustration ${cite('neuron')}</figcaption></figure>`;
+    <figcaption>${cite('neuron')}</figcaption></figure>`;
 }
 
 function channelArt() {
@@ -70,5 +70,5 @@ function channelArt() {
     <text x="63" y="60">Outside</text><text x="49" y="206">Inside</text><text x="350" y="57">Potassium pore</text>
     <text x="235" y="295">Intracellular sodium sensing</text></g>
     <path d="M281 54L247 75" stroke="currentColor" fill="none"/></svg>
-    <figcaption>KCNT1 · Conceptual channel section, not to scale ${cite('current structure')}</figcaption></figure>`;
+    <figcaption>Not to scale ${cite('current structure')}</figcaption></figure>`;
 }

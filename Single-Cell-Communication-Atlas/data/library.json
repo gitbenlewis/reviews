@@ -4,8 +4,8 @@
       "key": "A",
       "slug": "signal",
       "label": "Expression",
-      "title": "Who could send a signal?",
-      "desc": "Count ligand transcripts and find the receivers with both receptor genes.",
+      "title": "Ligand and receptor RNA in tumors",
+      "desc": "Fibroblast TGFB2 expression and joint detection of two receptor transcripts in malignant cells describe a possible signaling route.",
       "study": "Human · Head and neck cancer",
       "cohort": "GSE103322",
       "kind": "RNA observations",
@@ -19,8 +19,8 @@
       "key": "B",
       "slug": "receptors",
       "label": "Receptors",
-      "title": "What makes one receptor?",
-      "desc": "Open a curated record and inspect each required subunit and modifier.",
+      "title": "Receptor complexes and their subunits",
+      "desc": "The identity of a receptor depends on its required subunits and on how a resource records its modifiers.",
       "study": "Human · Interaction prior",
       "cohort": "CellChatDB · 75253cd",
       "kind": "Curated hypotheses",
@@ -35,8 +35,8 @@
       "key": "C",
       "slug": "cellchat",
       "label": "CellChat",
-      "title": "What does a network edge mean?",
-      "desc": "Rebuild a skin pathway from individual interactions and test a filter.",
+      "title": "A skin network at three scales",
+      "desc": "Individual interactions contribute to pathway scores and aggregate edges. These measures can change in opposite directions.",
       "study": "Human · Atopic dermatitis",
       "cohort": "CellChat · skin",
       "kind": "Saved results and local refits",
@@ -54,8 +54,8 @@
       "key": "D",
       "slug": "nichenet",
       "label": "NicheNet",
-      "title": "Which ligands fit the response?",
-      "desc": "Rank ligands against a partial EMT program and inspect the genes behind the rank.",
+      "title": "Ligands associated with a partial EMT program",
+      "desc": "The candidate ligands, gene background and prior network influence the rank of TGFB2.",
       "study": "Human · Head and neck cancer",
       "cohort": "NicheNet v2",
       "kind": "Published example and local refits",
@@ -73,8 +73,8 @@
       "key": "E",
       "slug": "compare",
       "label": "Matched cells",
-      "title": "Why do the methods disagree?",
-      "desc": "Hold the cells fixed and follow one ligand across two distinct questions.",
+      "title": "Two models on the same cells",
+      "desc": "Expression supports a candidate route. A second model scores the fit between a ligand’s prior targets and a receiver program.",
       "study": "Human · Head and neck cancer",
       "cohort": "10 tumor labels",
       "kind": "Matched refits",
@@ -91,8 +91,8 @@
       "key": "F",
       "slug": "paired",
       "label": "Paired samples",
-      "title": "Which comparisons are supported?",
-      "desc": "Check tissue pairs, inspect expression effects and follow MultiNicheNet.",
+      "title": "Paired tissue comparisons",
+      "desc": "Cell counts determine which participants support a paired expression contrast. MultiNicheNet combines several signals in a separate priority score.",
       "study": "Human · Cutaneous carcinoma",
       "cohort": "GSE144236",
       "kind": "Paired analysis",
@@ -113,8 +113,8 @@
       "key": "G",
       "slug": "spatial",
       "label": "Spatial evidence",
-      "title": "Could the cells meet?",
-      "desc": "Explore the measured spot grid and compare neighborhoods under a local shuffle.",
+      "title": "Spatial opportunity in the mouse cortex",
+      "desc": "The capture grid constrains which spots are neighbors. Local shuffling provides a reference for the observed pattern.",
       "study": "Mouse · Anterior cortex",
       "cohort": "Visium · one section",
       "kind": "Spatial summaries",
@@ -132,8 +132,8 @@
       "key": "H",
       "slug": "validation",
       "label": "Validation",
-      "title": "What does the experiment establish?",
-      "desc": "Choose the strongest claim the evidence supports and identify the missing measurement.",
+      "title": "Experimental evidence for a TGF-β response",
+      "desc": "The SCC9 experiment measured a response to TGF-β3. The proposed source of TGF-β2 in human tumors remains unresolved.",
       "study": "Human · Tumors and SCC9",
       "cohort": "Puram et al. · Figure 4",
       "kind": "Experimental evidence",
@@ -263,7 +263,6 @@
   "methods": [
     {
       "name": "CellChat",
-      "q": "Which groups could signal?",
       "input": "Nonnegative normalized RNA, a species-matched database, labels and aligned metadata.",
       "output": "Directed scores, pathway summaries and network roles.",
       "stop": "Recheck rare groups, expression summaries and database coverage. A sparse group can be filtered.",
@@ -271,11 +270,11 @@
       "sources": [
         "ccmethod",
         "ccprotocol"
-      ]
+      ],
+      "goal": "Candidate interactions between cell groups"
     },
     {
       "name": "NicheNet",
-      "q": "Which ligands could explain this program?",
       "input": "Receiver response genes, eligible background, compatible ligand–target prior and receptor evidence. Optionally define senders.",
       "output": "One activity ranking per program and background, plus prior-weighted target links.",
       "stop": "Stop if the background or response cannot be reconstructed. Verify the axes and identifier mapping.",
@@ -284,11 +283,11 @@
         "nnmethod",
         "nnprotocol",
         "nnpy"
-      ]
+      ],
+      "goal": "Ligands associated with a receiver program"
     },
     {
       "name": "MultiNicheNet",
-      "q": "What differs across conditions?",
       "input": "Raw counts, independent samples, labels, condition, participant or covariate terms and suitable priors.",
       "output": "Sample-level evidence and ranked differential interaction hypotheses.",
       "stop": "Check design rank, residual degrees of freedom and support for each cell type. One sample per group cannot estimate biological variation.",
@@ -296,22 +295,22 @@
       "sources": [
         "multi",
         "multicase"
-      ]
+      ],
+      "goal": "Differences between conditions"
     },
     {
       "name": "CellPhoneDB v5",
-      "q": "Are multisubunit partners expressed?",
       "input": "Human-compatible gene names, expression and cell groups. Some workflows also use a gene list, microenvironments or transcription factor information.",
       "output": "Pairs and complexes with method-specific expression or statistical filters.",
       "stop": "Read complex composition and distinguish expression screens from permutation enrichment.",
       "case": "B",
       "sources": [
         "cpdb"
-      ]
+      ],
+      "goal": "Expression of multisubunit partners"
     },
     {
       "name": "LIANA+",
-      "q": "Do methods or resources agree?",
       "input": "Annotated expression and a declared common resource or comparison set.",
       "output": "Individual method scores and consensus rankings.",
       "stop": "Check which methods could test each row. Shared priors can produce correlated errors.",
@@ -319,33 +318,33 @@
       "sources": [
         "liana",
         "benchmark"
-      ]
+      ],
+      "goal": "Agreement across methods and resources"
     },
     {
       "name": "OmniPath",
-      "q": "Where did this association come from?",
       "input": "Gene identifiers, species, direction and source filters.",
       "output": "Curated interaction records, references and resource provenance.",
       "stop": "Keep complex membership and deduplicate repeated references before counting supporting evidence.",
       "case": "B",
       "sources": [
         "omni"
-      ]
+      ],
+      "goal": "Provenance of molecular associations"
     },
     {
       "name": "Tensor-cell2cell",
-      "q": "Which patterns recur across contexts?",
       "input": "Comparable interaction summaries over multiple samples, directions and ligand–receptor pairs.",
       "output": "Factors describing recurring combinations of contexts, senders, receivers and interactions.",
       "stop": "Inspect missingness, factor number and stability. A factor label is an interpretation.",
       "case": "F",
       "sources": [
         "tensor"
-      ]
+      ],
+      "goal": "Recurring patterns across biological contexts"
     },
     {
       "name": "CellChat spatial",
-      "q": "Where is a route plausible?",
       "input": "Aligned expression, cell or spot annotations, section coordinates and appropriate scale factors.",
       "output": "Group networks conditioned on neighborhood and distance assumptions.",
       "stop": "Reconcile coordinate units and separate sections. An array pitch alone gives no calibrated micrometer radius.",
@@ -353,29 +352,30 @@
       "sources": [
         "ccsp",
         "spaceranger"
-      ]
+      ],
+      "goal": "Spatially plausible signaling routes"
     },
     {
       "name": "SpatialCellChat",
-      "q": "How should spatial resolution enter a model?",
       "input": "A spatially resolved assay and metadata appropriate to this separate workflow.",
       "output": "Spatially constrained communication hypotheses.",
       "stop": "Check package version, resolution and distance or contact settings independently of older CellChat tutorials.",
       "case": "G",
       "sources": [
         "spatialchat"
-      ]
+      ],
+      "goal": "Spatial resolution in communication models"
     },
     {
       "name": "COMMOT",
-      "q": "How might competing signals spread?",
       "input": "Spatial RNA, coordinates, selected interaction resources and a distance constraint.",
       "output": "Transport-based communication summaries under a competition model.",
       "stop": "Inspect distance, tissue boundaries and spot mixtures. A transport estimate cannot establish molecular flux.",
       "case": "G",
       "sources": [
         "commot"
-      ]
+      ],
+      "goal": "Competition and spatial transport of signals"
     }
   ]
 }

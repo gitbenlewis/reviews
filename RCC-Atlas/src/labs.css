@@ -35,10 +35,10 @@
 .lr-plate>.lr-picks {margin-bottom:18px}
 .lr-compare {border-top:1px solid var(--line);padding-top:22px;max-width:86ch}
 .lr-compare>.lr-duo,.lr-compare>table {margin-top:18px}
-.lr-stack,.lr-answers,.lr-list {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.lr-answers,.lr-list {gap:9px;margin:16px 0}
+.lr-stack,.lr-list {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.lr-list {gap:9px;margin:16px 0}
 .lr-list:last-child {margin-bottom:0}
-#lab :is(.lr-answers,.lr-list) button {text-align:left;justify-content:start;line-height:1.5}
+#lab .lr-list button {text-align:left;justify-content:start;line-height:1.5}
 .lr-observation {border-left:3px solid var(--teal);padding:21px clamp(16px,2.5cqi,29px);background:var(--mint)}
 .lr-tnm,.lr-numbers,.lr-partition {align-items:stretch;gap:10px;margin:16px 0 21px}
 .lr-numbers:first-child {margin-top:0}
@@ -65,7 +65,6 @@
 .lr-empty {padding:25px 0;color:var(--muted)}
 .lr-notes,.lr-events {list-style:none;padding:0;margin:0}
 .lr-notes li {border-top:1px solid var(--line);padding:15px 0}
-#lr-new {scroll-margin-top:82px;border-top:2px solid var(--plum)}
 .lr-notes .smallcap {color:var(--teal)}
 .lr-switch>b {display:block;margin-bottom:8px}
 .lr-switch .lr-picks button {flex:auto}

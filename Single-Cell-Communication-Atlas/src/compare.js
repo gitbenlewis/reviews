@@ -34,7 +34,7 @@ function comparePage() {
       ${gotoCase("D","Compare with the original tutorial →","?gene="+gene)}`,"violet-card")}
     </div>
     ${note("Read the difference",answer+" Never average these scores. "+refs(["ccdb","nncase","nnsets","cccode"]),"warn")}
-    <section>${blockTitle("Sensitivity","What changes the result?","Select a receptor row in the left panel to compare that specific route. NicheNet’s matched score stays fixed.")}
+    <section>${blockTitle("Sensitivity","Sensitivity to the model","Select a receptor row in the left panel to compare that specific route. NicheNet’s matched score stays fixed.")}
     ${sub?`<h3>${gene} → ${sub.receive.join(" + ")}</h3>
     ${table("One-at-a-time CellChat sensitivity",["Setting","Ligand in CAFs",...sub.receive.map(k=>k+" in receiver"),"Score","Shuffle","Status"],Object.entries(runNames).map(([k,l])=>{
       const run=d.runs["tumor-"+k], z=scoreInfo(run,focus,i,j);
@@ -43,11 +43,11 @@ function comparePage() {
     <p class="muted">Gene summaries use the package’s maximum-rescaled signaling matrix. Dashes mark unavailable or unexported summaries. Cofactors enter after the gene summaries. The weighted run multiplies by group fractions.</p>`:"<p>No secreted row is available in this database view.</p>"}
     ${details("Audit both candidate universes",`<p>The CellChat tumor model screened ${current.tested.length} interaction definitions in both directions and within groups. The matched NicheNet model ranks ${n.matched.length} ligand columns. ${shared.length} exact ligand names appear in both tested sets. Complex ligands keep their native names. A name match does not establish a common receptor definition.</p><p>${shared.map(esc).join(", ")}</p>`)}
     ${details("Check tumor coverage before pooling",sampleTable(gene))}
-    ${details("Interpret four possible patterns",table("Conceptual interpretation",["Route","Program","A question to ask"],[
-      ["Retained","High rank","Do independent protein or perturbation measurements support the same route?"],
-      ["Retained","Low rank","Is the response delayed, different from the chosen program or missing from the prior?"],
-      ["Weak","High rank","Is a required subunit sparse, or could another ligand generate the program?"],
-      ["Weak","Low rank","Is the assay informative enough to exclude the route?"]
+    ${details("Interpret four possible patterns",table("Conceptual interpretation",["Route","Program","Interpretation"],[
+      ["Retained","High rank","Independent protein or perturbation measurements can test the proposed route."],
+      ["Retained","Low rank","The response could be delayed, outside the chosen program or absent from the prior."],
+      ["Weak","High rank","A required subunit may be sparse. Another ligand could produce the same program."],
+      ["Weak","Low rank","Low sensitivity can leave the route unresolved."]
     ])+"<p>These are conceptual combinations. An unavailable score has no high or low category.</p>")}
     </section>`;
 }

@@ -46,9 +46,9 @@ const refs = keys => `<span class="refs">${uniq(keys).map(k=>{
 const cite = (...keys) => refs(keys);
 const part = (label,body) => `<section class="panel"><h2>${q(label)}</h2>${body}</section>`;
 const methodRoute = id => (D.structure.some(v=>v.id===id) ? 'structure/' : 'assays/')+id;
-const labLine = id => ['lab/'+id, id+' · '+labIndex[id].title,labIndex[id].question];
-const caseLine = c => ['cases/'+c.slug,c.id+' · '+c.title,c.steps.length+' decisions · '+c.labs.join(' & ')];
-const lessonLine = id => ['lesson/'+id,id+' · '+lessonIndex[id].title,lessonIndex[id].question];
+const labLine = id => ['lab/'+id, labIndex[id].title,labIndex[id].lead];
+const caseLine = c => ['cases/'+c.slug,c.title,c.opening];
+const lessonLine = id => ['lesson/'+id,lessonIndex[id].title,lessonIndex[id].lead];
 const allResults = id => labIndex[id].fields.map((f,i)=>[f.label,fmt(scores[id][i],f.decimals)+f.unit]);
 const readings = (keys) => `<div class="readings"><h3>Sources</h3>${keys.map(k=>{
   const s=sourceIndex[k];

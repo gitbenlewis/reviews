@@ -53,7 +53,7 @@ function htmlRoute() {
     case 'glossary':return glossary();
     case 'downloads':return downloads();
     case 'report':return report();
-    default:return titleBlock('Address not found','Find your place','This fragment does not match a lesson, lab or case.')+link('home','Open the atlas','btn');
+    default:return titleBlock('Address not found','Find your place','This fragment does not match a method, analysis or case.')+link('home','Open the atlas','btn');
   }
 }
 const widths=new ResizeObserver(entries=>{
@@ -61,7 +61,7 @@ const widths=new ResizeObserver(entries=>{
 });
 function draw(previous=null){
   const rect=previous?.getBoundingClientRect();
-  const focus=previous?['action','flip','quiz','index','set','value'].filter(k=>previous.hasAttribute('data-'+k)).map(k=>`[data-${k}="${CSS.escape(previous.dataset[k])}"]`).join(''):'';
+  const focus=previous?['action','flip','set','value'].filter(k=>previous.hasAttribute('data-'+k)).map(k=>`[data-${k}="${CSS.escape(previous.dataset[k])}"]`).join(''):'';
   const expanded=previous?new Set([...main.querySelectorAll('details[open]')].map(x=>x.querySelector('summary')?.textContent)):new Set();
   widths.disconnect();
   main.innerHTML=htmlRoute();
@@ -72,11 +72,11 @@ function draw(previous=null){
     target.focus({preventScroll:true});
     window.scrollBy(0,target.getBoundingClientRect().top-rect.top);
   }
-  if(previous && !target && !previous.hasAttribute('data-quiz')){
+  if(previous && !target){
     const alt=main.querySelector('[data-action="unlock"],[data-action="lock"],.experiment h2,.experiment table, h1');
     if(alt) {alt.tabIndex=-1;alt.focus({preventScroll:true});alt.scrollIntoView({block:'nearest'});}
   }
-  if(previous && !previous.dataset.quiz && !previous.dataset.action?.match(/^(compare|lock|unlock)$/)){
+  if(previous && !previous.dataset.action?.match(/^(compare|lock|unlock)$/)){
     const msg=main.querySelector('.metrics, .experiment .warn, .experiment figure p');
     if(msg) $('#changes').textContent=[...msg.children].map(x=>x.innerText).join(' · ')||msg.innerText;
   }
@@ -110,7 +110,7 @@ function setValue(target,value) {
   state[k]=typeof labs[activeLab-1].defaults[k]==='string'?value:Number(value);
   if(k==='hold') state.count=null;
   if(['threshold','truth','schedule'].includes(k)) {
-    state.compare=0; delete notes.justified;
+    state.compare=0;
     if(k!=='truth') { state.locked=0; survey=null; }
   }
   refresh(target);
@@ -119,7 +119,6 @@ main.addEventListener('input',e=>{
   const t=e.target;
   if(t.matches('[data-note]')) {
     notes[t.dataset.note]=t.value;
-    if(t.dataset.note==='reason')delete notes.justified;
   }
   if(t.type==='range'){
     const label=t.value+t.dataset.unit;
@@ -136,29 +135,12 @@ main.addEventListener('input',e=>{
 main.addEventListener('change',e=>{
   if(e.target.matches('input[type="range"]')) setValue(e.target,Number(e.target.value)/Number(e.target.dataset.scale));
 });
-main.addEventListener('submit',e=>{
-  if(e.target.id!=='audit') return;
-  e.preventDefault();
-  const missing=[...e.target.querySelectorAll('textarea')].find(t=>!t.value.trim());
-  if(missing){missing.focus();alertReader('Please complete this response first.');return;}
-  exportReport(true);
-});
 main.addEventListener('click',async e=>{
   const t=e.target.closest('button');
   if(!t)return;
   if(t.dataset.download){
     const f=DATA.downloads[t.dataset.key];
     saveFile(f.name,Uint8Array.from(atob(f.data),c=>c.charCodeAt(0)),f.name.endsWith('pdf')?'application/pdf':'application/zip');
-    return;
-  }
-  if(t.dataset.quiz){
-    const key=t.dataset.quiz;
-    answers[key]=Number(t.dataset.index);
-    const [id,i]=key.split('-').map(Number);
-    t.closest('fieldset').outerHTML=quiz(lessons[id-1],i);
-    const newButton=main.querySelector(`[data-quiz="${key}"][aria-pressed=true]`);
-    newButton.focus({preventScroll:true});
-    $('#changes').textContent=newButton.closest('fieldset').querySelector('.feedback').innerText;
     return;
   }
   if(t.hasAttribute('data-set')) {setValue(t,t.dataset.value);return;}
@@ -179,17 +161,16 @@ main.addEventListener('click',async e=>{
     }
     case 'reset':
       state={...lab.defaults};
-      if(activeLab===11){survey=null;delete notes.justified;delete notes.reason;}
+      if(activeLab===11) survey=null;
       break;
     case 'numbers':saveFile('Bayesian-lab-'+pad(activeLab)+'.json',JSON.stringify({lab:lab.id,settings:state,values:labData(lab,state)},null,2),'application/json');return;
     case 'reverse':state.bits=state.bits.split('').reverse().join('');break;
     case 'reveal':state.reveal=1-state.reveal;break;
     case 'restore-count':state.count=null;break;
     case 'lock':state.locked=1;break;
-    case 'unlock':state.locked=0;state.compare=0;survey=null;delete notes.justified;break;
-    case 'compare':
-      if(!notes.reason?.trim()){alertReader('Give a reason before comparing the schedules.');main.querySelector('[data-note="reason"]').focus();return;}
-      notes.justified=designKey(state);state.compare=1;break;
+    case 'unlock':state.locked=0;state.compare=0;survey=null;break;
+    case 'compare':state.compare=1;break;
+    case 'audit':exportReport(true);return;
     case 'draft':exportReport(false);return;
     default:return;
   }

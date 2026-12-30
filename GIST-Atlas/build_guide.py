@@ -44,17 +44,17 @@ PAGES = [
     ("07", "Beyond KIT and PDGFRA"),
     ("08", "How a lineage signal persists"),
     ("09", "Two views of the KIT pocket"),
-    ("09", "Which protein is in the crystal?"),
+    ("09", "Protein identity in the crystal"),
     ("10", "Counting specimens and people"),
     ("11", "Site, size and risk after surgery"),
     ("12", "Margins, rupture and resection"),
     ("13", "What adjuvant trials measured"),
     ("13", "Starting a new clock at year three"),
     ("14", "Imatinib in advanced disease"),
-    ("15", "Who entered the response count?"),
+    ("15", "The response population"),
     ("16", "Comparisons after imatinib"),
     ("17", "The added effect in PEAK"),
-    ("18", "Who enters a safety analysis?"),
+    ("18", "Safety populations"),
     ("18", "Reading a US approval"),
     ("19", "From early signals to trial designs"),
     ("20", "Resistance across lesions"),
@@ -399,7 +399,7 @@ class Guide:
         self.text(L+14, 681, "Full source index", 12.6, BOLD, TEAL)
         self.text(R-15, 681, str(len(PAGES)+1), 12, BOLD, BLUE, "right")
         self.link(f"page-{len(PAGES)+1}", L, 658, WIDTH, 29)
-        self.para(L+14, 689, "Titles link to the original reports, which need an internet connection. The text, drawings, examples and study locators are all available offline.", WIDTH-28, 10.9, 14)
+        self.para(L+14, 689, "The text, drawings, examples and study locators are all available offline.", WIDTH-28, 10.9, 14)
         self.end(729)
 
     def tissue(self):
@@ -423,13 +423,13 @@ class Guide:
         self.dot(L+193, top+116, 57, PLUM)
         self.dot(L+193, top+116, 50, HexColor("#9f5674"))
         self.text(L+193, top+120, "Wall mass", 12, BOLD, white, "center")
-        y = self.section(y, "Why look at a pacemaker cell?",
+        y = self.section(y, "The pacemaker cell link",
                          "Interstitial cells of Cajal coordinate rhythmic electrical activity between muscle layers. Mice with impaired Kit signaling lost a network of these cells and normal pacemaker activity. Recordings from individual cells revealed a rhythmic inward current. In human tissue, investigators recognized similarities between GIST and Cajal cells, including the KIT receptor. Mouse models also implicate earlier progenitor cells. The first cell to acquire a driver in a particular tumor remains uncertain.",
                          "b-p7530333 b-p9662380 b-p9588894 b-p20621681")
         y = self.section(y, "A site distribution and a population rate",
                          "The stomach accounts for roughly 55% of GISTs and the small intestine about 31% in one guideline summary. In western Sweden, a review covering 1983 to 2000 found 288 primary cases and estimated 14.5 new diagnoses per million people per year. Ten percent of cases were identified at autopsy. More intensive searches can change the observed rate.",
                          "b-p37655207 b-p15648083 b-p41780155")
-        self.end(self.note(y, "How many tumors are in 35 stomachs?",
+        self.end(self.note(y, "Tumor counts in 35 stomachs",
                            "Pathologists examined 100 stomachs removed for gastric cancer. They found 50 microscopic GISTs in 35 stomachs. Only 35 of the 100 specimens were affected, and the study could not follow these tiny lesions to see which would grow.",
                            "b-p16996566"))
 
@@ -462,14 +462,14 @@ class Guide:
         y = self.begin("Immunohistochemistry locates proteins in a tissue section. Sequencing asks which genetic changes the assay can detect. The same lesion can yield apparently discordant answers.")
         y = self.table(y, ["Observation", "Evidence", "Remaining question", "Ref."], [
             ("KIT or DOG1", "In 1,168 known GISTs, sensitivity was 94.7% for KIT (CD117) and 94.4% for DOG1, a chloride channel.", "The overlap was incomplete. Sensitivity alone cannot predict whether an unknown mass is a GIST.", "b-p19606013"),
-            ("Absent KIT stain", "A selected series of 25 KIT-negative tumors contained 18 PDGFRA-mutant and four KIT-mutant tumors.", "Was the molecular assay able to detect the relevant variant classes?", "b-p15223958"),
+            ("Absent KIT stain", "A selected series of 25 KIT-negative tumors contained 18 PDGFRA-mutant and four KIT-mutant tumors.", "Coverage of the relevant class of variants", "b-p15223958"),
             ("SDHB absent", "Loss of granular staining in tumor cells with retained staining in nearby vessels supports loss of succinate dehydrogenase function.", "If vessels are also blank, the section lacks an internal positive control.", "b-p20890271 b-p23282968"),
             ("Exon boundary", "In 19 tumors a DNA deletion crossed from KIT intron 10 into exon 11. Four had RNA evidence of altered processing.", "A test confined to coding bases may miss where a deletion begins.", "b-p15507676"),
         ], [98, 211, 158, 59], 10.8, 13.8, 6)
-        y = self.section(y, "What became of 162 primary tumors?",
+        y = self.section(y, "Follow-up of 162 primary tumors",
                          "Expanded testing recovered seven difficult KIT exon 11 changes missed initially. In the final classification, 149 tumors had KIT or PDGFRA alterations and eight had other candidate drivers. Two remained unexplained despite testing. Three failed analysis. Treating all five as biologically negative would erase an important technical distinction.",
                          "b-p33258138")
-        y = self.section(y, "Which material answers the next question?",
+        y = self.section(y, "Specimen choice and test coverage",
                          "An RNA assay can show expression of a fusion transcript such as TRIM4::BRAF. Poor RNA quality can leave this question unanswered. Inherited risk calls for a different comparison. In a study of 499 paired tumor and normal samples, 103 consenting patients formed a clinical germline subset. A tumor finding alone cannot establish inheritance.",
                          "b-p33258138 b-p35238118 b-p36593350")
         self.end(self.note(y, "A check on joint positivity",
@@ -504,13 +504,13 @@ class Guide:
             self.text(L+244, top+row, title, 11.4, BOLD, PLUM)
             self.para(L+244, top+row+4, caption, WIDTH-259, 10.8, 13.5)
         self.text(L+20, top+148, "Membrane", 9.8, BOLD, TEAL)
-        y = self.section(y, "What does an exon label leave out?",
+        y = self.section(y, "Limits of an exon label",
                          "Exons are sequence segments retained in processed RNA. A502_Y503dup in KIT exon 9 adds two residues in the fifth outer domain. W557_K558del removes two residues near the inner face of the membrane. V560D replaces a valine with aspartate in the same exon 11 region. Early experiments found mutant receptors from five GISTs active even without stem cell factor.",
                          "b-p10702394 b-p36943885 b-p15685537 b-p9438854")
         y = self.section(y, "An exon can appear at two stages",
                          "A pre-imatinib collection identified 33 primary KIT exon 13 and 21 primary exon 17 tumors. The most frequent respective variants were K642E and N822K. N822K has also appeared as a secondary change after treatment. The exon number alone cannot date a mutation.",
                          "b-p18246046 b-p42905366 b-p22932406")
-        self.end(self.note(y, "What can establish a later change?",
+        self.end(self.note(y, "Evidence for a later change",
                            "A baseline specimen and a progressing lesion permit comparison of the precise variants. In a surgical series, additional KIT mutations were detectable in seven of 15 patients with acquired imatinib resistance. A sampled lesion may miss resistance elsewhere.",
                            "b-p15930355 b-p30792533"))
 
@@ -570,7 +570,7 @@ class Guide:
 
     def signaling(self):
         y = self.begin("A report of wild-type disease might mean only that an assay found no KIT or PDGFRA mutation. In one profiling study, 24 of 186 tumors lacked a canonical alteration in those genes or the RAS pathway.")
-        y = self.section(y, "Which classes were actually tested?",
+        y = self.section(y, "Variant classes covered by testing",
                          "Of those 24 tumors, 12 had no identified SDH alteration and 12 had unknown SDH status. A report that names the genes, covered regions, quality checks and type of SDH assessment keeps these groups separate. A 2026 study still found diverse mutations and fusions after exclusion of four major driver classes.",
                          "b-p27974047 b-p25239601 b-p41342592")
         y = self.table(y, ["Finding", "What the study showed", "Interpretive limit", "Ref."], [
@@ -600,7 +600,7 @@ class Guide:
         y = self.section(y, "Where a receptor signals can matter",
                          "Mutant KIT accumulated in the Golgi apparatus, a compartment involved in processing proteins. Blocking its arrival there reduced AKT, STAT5 and ERK signaling in cells. In mice with an activating Kit deletion, removing a docking site at mouse tyrosine 719 interrupted a growth signal through phosphoinositide 3-kinase and prevented tumor development. Cajal cells still developed.",
                          "b-p28192400 b-p28923937")
-        self.end(self.note(y, "How much did adding a MEK inhibitor contribute?",
+        self.end(self.note(y, "The contribution of the MEK inhibitor",
                            "With imatinib plus binimetinib, 29 of 42 evaluable adults with untreated advanced disease had a confirmed partial response by RECIST 1.1. The estimated response rate was 69.0% (95% confidence interval 52.9% to 82.4%). A single arm cannot isolate binimetinib’s added benefit or harm.",
                            "b-p35041493", MINT, TEAL))
 
@@ -681,13 +681,13 @@ class Guide:
             rows.append((code, f"{s['gene']} {m['observed']}{residue}", s["drug"], pair, s["refs"][0]))
         y = self.table(y, ["PDB", "Gatekeeper", "Inhibitor", "Nearest heavy atoms", "Ref."],
                        rows, [63, 121, 107, 181, 54], size=10.7, step=14, pad=6.2)
-        y = self.section(y, "Which two atoms are now closest?",
+        y = self.section(y, "The closest atom pair",
                          "With avapritinib bound, the KIT structures 8PQ9 and 8PQG carry threonine (T) and isoleucine (I) at 670, respectively. Other engineered changes are present in both. The nearest pair changes from oxygen and carbon to carbon and nitrogen. Comparing these distances alone cannot establish a change in binding energy.",
                          "m-8pq9 m-8pqg m-p38167404")
         y = self.section(y, "Look beyond the PDGFRA gatekeeper",
                          "PDGFRA has threonine 674 in 5K5X. Both 8PQK and 8PQH have the engineered T674I change. All three show aspartate at 842. Even in the avapritinib complex 8PQH, three side-chain atoms of that aspartate are missing.",
                          "m-5k5x m-8pqk m-8pqh m-p38167404")
-        self.end(self.note(y, "Does 8PQH show drug binding to D842V?",
+        self.end(self.note(y, "The sequence modeled in 8PQH",
                            "The modeled residue is Asp842, whereas D842V means valine at this position. Evidence of antitumor activity in people with the substitution comes from NAVIGATOR on page 19. PDB refers to the Protein Data Bank.",
                            "m-8pqh b-p33465704"))
 
@@ -743,7 +743,7 @@ class Guide:
             ("4 cm stomach, no rupture", "Very low, 1.9%", "Low", "e-afip e-18774375"),
             ("4 cm stomach, spillage", "Rupture omitted", "High", "c-30868512 e-18774375"),
         ], [187, 136, 132, 71], 10.9, 14, 5.3)
-        self.end(self.note(y, "Where does a genomic risk model belong?",
+        self.end(self.note(y, "Scope of a genomic risk model",
                            "A retrospective study built separate rules for 152 localized gastric and 80 localized small bowel tumors. Loss of chromosome arm 1p entered different branches by site. Applying the rules across all 469 portal tumors would include metastases and recurrences outside the derivation setting.",
                            "g-msk23-paper g-msk23"))
 
@@ -769,10 +769,10 @@ class Guide:
         y = self.section(y, "Cut edge and operative event",
                          "R0 means a microscopically clear margin. With R1, tumor reaches a margin microscopically after removal of all visible disease. R2 means visible tumor remains. In an Oslo series of 410 people, 47 had an R1 resection and 52 had rupture. The groups overlapped. Rupture retained an association with recurrence after adjustment. The study could not establish equivalence between operations.",
                          "c-30868512 c-30507040")
-        y = self.section(y, "What counted as success before surgery?",
+        y = self.section(y, "Response before surgery",
                          "RTOG 0132 planned 8 to 12 weeks of imatinib. In the primary disease group, two of 30 had a partial size response, 25 had stable disease and three had unknown response. In a separate Japan-Korea study of gastric tumors at least 10 cm, planned treatment lasted six to nine months. Of 53 treated patients, 48 had R0 surgery and 42 of those retained at least half the stomach.",
                          "c-18942073 c-28535156 c-37351703")
-        self.end(self.note(y, "Which size belongs in an untreated risk model?",
+        self.end(self.note(y, "Tumor size before treatment",
                            "A 12 cm tumor may measure 7 cm after treatment. Its pretreatment size describes a different biological state. Neither preoperative study randomized the time of surgery. A resection rate cannot be compared directly with an imaging response rate.",
                            "b-p37655207 c-18942073 c-28535156"))
 
@@ -824,7 +824,7 @@ class Guide:
             ("Results at Figure 2A", "0.19 to 0.80", "0.008, log-rank", "c-39241959"),
             ("Discussion", "0.20 to 0.81", "See Results", "c-39241959"),
         ], [173, 153, 151, 49], 10.9, 14, 5.5)
-        y = self.section(y, "How many people completed five years?",
+        y = self.section(y, "Completion of five years",
                          "In the single-arm PERSIST-5 study, 46 of 91 completed five years and estimated five-year recurrence-free survival was 90% (95% confidence interval 80% to 95%). Discontinuation alone was not a recurrence. Six of seven recurrences occurred after stopping.",
                          "c-30383140")
         self.end(self.note(y, "Three years versus five years",
@@ -833,7 +833,7 @@ class Guide:
 
     def advanced(self):
         y = self.begin("In B2222, 147 people with unresectable or metastatic KIT-positive tumors were assigned one of two imatinib doses. The same participants contributed to two early response estimates.")
-        y = self.section(y, "Which cutoff supplied the numerator?",
+        y = self.section(y, "Data cutoff and response counts",
                          "At the initial US regulatory assessment, 56 of 147 had a confirmed response (38%, 95% confidence interval 30% to 46%). In the published analysis through 15 October 2001, 79 of 147 had a partial response (53.7%, 45.3% to 62.0%). Seven unevaluable patients remained in the denominator. Both arms received imatinib.",
                          "c-12374669 c-12181401 c-fda-imatinib-dates")
         y = self.table(y, ["Dose trial", "800 versus 400 mg per day at assignment", "Ref."], [
@@ -841,14 +841,14 @@ class Guide:
             ("EORTC 62005", "946 randomized. The initial hazard ratio for progression or death was 0.82 (95% confidence interval 0.69 to 0.98). At longer follow-up it was 0.91 (P = 0.18).", "c-15451219 c-28362562"),
             ("MetaGIST", "1,640 analyzed from both trials. Progression-free survival hazard ratio 0.89 (95% confidence interval 0.79 to 1.00, Wald P = 0.0412). Overall survival hazard ratio 1.00 (0.86 to 1.15).", "c-20124181"),
         ], [112, 345, 69])
-        y = self.section(y, "Is the starting-dose effect different by genotype?",
+        y = self.section(y, "Starting dose and genotype",
                          "Of 772 people with mutation data in MetaGIST, those with KIT exon 9 mutations had an estimated 42% lower hazard of progression or death with the higher dose. The interaction test across genotypes gave P = 0.012. One trial largely drove this finding. In EORTC 62005, 282 of 472 versus 77 of 470 needed dose reductions.",
                          "c-20124181 c-15451219")
         self.end(self.note(y, "Three years in advanced disease",
                            "BFR14 assigned 25 people with controlled advanced disease to continue imatinib and 25 to interrupt after three years. Median progression-free survival from that point was 67 versus 7 months. The hazard ratio was 0.15 (95% confidence interval 0.07 to 0.32). This differs from the postsurgical question on page 17.",
                            "c-39127063 c-20864406"))
 
-        y = self.begin("NAVIGATOR tested avapritinib in advanced disease without a concurrent control. To reconcile its response figures, track three details together. Which mutation, which starting doses and which date?")
+        y = self.begin("NAVIGATOR tested avapritinib in advanced disease without a concurrent control. The reported responses depend on the mutation, starting doses and date of analysis.")
         y = self.table(y, ["Population", "Dose and cutoff", "Response (95% interval)", "Ref."], [
             ("PDGFRA D842V", "All doses, 16 Nov 2018", "49/56, 88% (76% to 95%)", "c-32615108"),
             ("Exon 18", "300 or 400 mg, 16 Nov 2018", "36/43, 84% (69% to 93%)", "c-fda-navigator"),
@@ -858,13 +858,13 @@ class Guide:
         y = self.section(y, "Only five in the regulatory group had other exon 18 variants",
                          "The 38 with D842V sit inside the 43. The all-dose analyses follow the same 56 people twice. In the later report median response duration was 27.6 months among responders. Median progression-free survival was 34.0 months across the D842V group. Thirty-two of 56 experienced cognitive effects. The duration estimate conditions on an earlier response.",
                          "c-fda-navigator b-p33465704 c-32615108")
-        y = self.section(y, "What makes a molecular cohort?",
+        y = self.section(y, "Defining the molecular cohort",
                          "The all-dose D842V group included 20 people from dose escalation and 36 from expansion. Eleven of the 56 had no prior tyrosine kinase inhibitor exposure. The initial safety analysis comprised 82 patients across disease genotypes. A toxicity count in that group needs its own denominator.",
                          "c-32615108 b-p33465704")
         y = self.section(y, "VOYAGER asked about a broader population",
                          "After two or three inhibitors, 240 patients were assigned avapritinib and 236 regorafenib. Only 13 had D842V detected in plasma. Median progression-free survival was 4.2 versus 5.6 months, hazard ratio 1.25 (95% confidence interval 0.99 to 1.57, P = 0.055). The trial did not demonstrate superiority. The secondary response rates of 17.1% versus 7.2% do not change that conclusion.",
                          "c-34343033")
-        self.end(self.note(y, "Can an observed zero rule out all activity?",
+        self.end(self.note(y, "Uncertainty around an observed zero",
                            "On imatinib, one series found no objective response among 31 evaluable patients with D842V. A separate series using Choi criteria reported two partial responses among 16 with measurable disease. Selection and assessment differ. Neither series was a randomized comparison with avapritinib.",
                            "c-22718859 c-28284172 c-17470865"))
 
@@ -875,7 +875,7 @@ class Guide:
             ("GRID", "After imatinib and sunitinib, 133 assigned regorafenib and 66 placebo.", "Progression-free survival, 4.8 vs 0.9 months. Hazard ratio 0.27 (0.19 to 0.39).", "c-23177515"),
             ("INVICTUS", "After at least three inhibitors, 85 assigned ripretinib and 44 placebo.", "Progression-free survival, 6.3 vs 1.0 months. Hazard ratio 0.15 (0.09 to 0.25).", "c-32511981 c-36485007"),
         ], [92, 177, 187, 70], 10.8, 14, 6)
-        y = self.section(y, "What happened to deaths and switches?",
+        y = self.section(y, "Deaths and treatment switches",
                          "The sunitinib trial’s separate progression-free endpoint counted deaths and yielded 24.1 versus 6.0 weeks. By the longer analysis, 361 people had entered and 103 of 118 assigned placebo received open-label sunitinib. Median survival by assignment was 72.7 versus 64.9 weeks. The modeled placebo median of 39 weeks assumes no switching and depends on assumptions about treatment effects.",
                          "c-label-sunitinib c-22661587")
         y = self.section(y, "An earlier line required a new randomized test",
@@ -886,7 +886,7 @@ class Guide:
                            "c-32511981 c-36485007"))
 
         y = self.begin("Sunitinib and bezuclastinib cover different KIT alterations in laboratory studies. In PEAK part 2, the randomized question was whether adding bezuclastinib improved outcomes on continuous sunitinib.")
-        y = self.section(y, "Who entered the primary comparison?",
+        y = self.section(y, "The primary comparison",
                          "After progression on or intolerance to imatinib, 204 people were assigned the combination and 209 sunitinib alone. Known platelet-derived growth factor receptor drivers and known SDH deficiency were excluded. Blinded independent review assessed progression or death. A first-line exon 9 substudy has different eligibility. The earlier PLX9486 (bezuclastinib) combination cohort had 15 efficacy-evaluable patients without a randomized control.",
                          "c-nct05208047 c-asco-11500 c-label-bezuclastinib c-34236401 b-p30792533")
         top = y
@@ -908,10 +908,10 @@ class Guide:
             self.dot(axis(b), h, 5, color)
             self.text(R-15, h+4, f"{b:.2f} ({a:.2f} to {c:.2f})", 11, BOLD, color, "right")
         self.text(W/2, top+160, "Below 1 favors the combination. The axis is logarithmic. Data cutoff 30 September 2025.", 10.6, BODY, MUTED, "center")
-        y = self.section(y, "What did the combination add?",
+        y = self.section(y, "Effect of the combination",
                          "Median progression-free survival was 16.5 versus 9.2 months. Response rates were 46% versus 26%. The 7.3-month difference between group medians is not an individual gain. Overall survival was immature. Without a bezuclastinib-only arm, the trial cannot establish synergy. The November 2026 conference subgroup above included 32 versus 34 people. Its interval crosses 1 and cannot establish a different effect by exon status.",
                          "c-fda-bezuclastinib c-asco-11500 c-ctos-peak")
-        self.end(self.note(y, "Why did 9.2 months become 5.7?",
+        self.end(self.note(y, "The change from 9.2 to 5.7 months",
                            "Only 128 of 209 controls switched to the combination. Among these 128, median progression-free survival was 5.7 months before switching and 7.4 months after. Those with prolonged initial control could remain on sunitinib. The switch was not randomized.",
                            "c-ctos-peak c-label-bezuclastinib"))
 
@@ -997,7 +997,7 @@ class Guide:
         self.text(L+426, top+86, "Month 15   /   ATP pocket", 10.6, BOLD, TEAL, "center")
         self.text(L+426, top+150, "Month 21   /   activation loop", 10.6, BOLD, PLUM, "center")
         self.para(L+16, top+166, "At month 21 plasma contains all three alterations. Tissue localizes the new findings. The branches describe the biopsies and do not establish exactly when each variant arose.", WIDTH-32, 10.8, 14.1)
-        y = self.section(y, "How much diversity can one sample miss?",
+        y = self.section(y, "Diversity beyond one sample",
                          "Among 14 selected patients operated on after progression, 11 had primary KIT mutations. Nine of those 11 had secondary mutations. Six of the nine had different secondary changes across metastases. Three had two secondary mutations within a metastasis. This surgical sample demonstrates heterogeneity without estimating its prevalence in all advanced disease.",
                          "e-18623623")
         y = self.section(y, "Different mechanisms can preserve ancestry",
@@ -1027,7 +1027,7 @@ class Guide:
         y = self.section(y, "A partial response under Choi criteria",
                          "Without progression elsewhere, a drop of at least 10% in size or 15% in density can qualify under the cited Choi table. The attenuation change above meets that condition. Contrast timing and region placement must be comparable. A new enhancing nodule inside the mass can indicate progression even as the average attenuation falls.",
                          "e-39136705 c-17470865")
-        self.end(self.note(y, "Why compare attenuation at all?",
+        self.end(self.note(y, "Attenuation and size",
                            "The original imatinib study compared CT with metabolic imaging in 40 people with 172 lesions. Another analysis examined two-month response and subsequent progression in 58 people. Substituting a new response rule in another trial would change what that trial measured.",
                            "c-17470865 e-17470866", SKY, BLUE))
 
@@ -1042,7 +1042,7 @@ class Guide:
             self.box(L+215, h-3, 230*row["people"]/plasma[0]["people"], 16, (INK, BLUE, PLUM, TEAL)[i])
             self.text(R-18, h+9, row["people"], 11.5, BOLD, INK, "right")
         self.text(L+15, top+171, "Each bar counts people, once per stage. A person may contribute several mutations.", 10.8)
-        y = self.section(y, "Does 213 mean 59% or 47%?",
+        y = self.section(y, "The same 213 cases at 59% and 47%",
                          "Among 362 people with an analyzed baseline sample, 213 had a KIT call (59%). Of all 453 randomized, 213 had a documented KIT call here (47%). Molecular status is unknown for 91 people outside the plasma analysis. In a separate 31-person combination study, 12 had the primary driver detected at baseline. Sixteen had already received imatinib.",
                          "c-38182785 g-msk25-paper")
         y = self.table(y, ["Exploratory KIT profile", "Ripretinib", "Sunitinib", "Ref."], [
@@ -1083,19 +1083,19 @@ class Guide:
     def cases(self):
         groups = [
             ("Three fictional referrals illustrate why the original specimen matters. Read the first observation, pause to name what is missing, then compare your answer with the next finding.", [
-                ("e-operative", "A gastric spindle cell tumor stains for KIT and DOG1. After surgery it measures 4 cm with three mitoses in 5 mm². A microscopic margin is involved. What could change the risk category?",
+                ("e-operative", "A gastric spindle cell tumor stains for KIT and DOG1. After surgery it measures 4 cm with three mitoses in 5 mm². A microscopic margin is involved.",
                  "The operative note describes fracture with spillage. Margin involvement alone would not supply that information. The modified NIH scheme places rupture in its high-risk category. Three recurrence-free years later, an extension trial has its own eligibility rules."),
-                ("e-sdh", "Gastric nodules have rounded cells and no detected KIT or PDGFRA change. SDHB is absent in the tumor and present in adjacent normal cells. What could sequencing have missed?",
+                ("e-sdh", "Gastric nodules have rounded cells and no detected KIT or PDGFRA change. SDHB is absent in the tumor and present in adjacent normal cells.",
                  "The tumor shows SDHC promoter methylation. The stain and the methylation result support a functional explanation. They do not establish a familial syndrome. A response rate from adults with advanced disease cannot forecast this person’s course."),
-                ("e-nf1", "A person with neurofibromatosis type 1 has three small bowel nodules. The sampled nodules contain KIT-positive spindle cells with retained SDHB. Are all three metastases?",
+                ("e-nf1", "A person with neurofibromatosis type 1 has three small bowel nodules. The sampled nodules contain KIT-positive spindle cells with retained SDHB.",
                  "Separate primaries are possible. Two nodules had no qualifying KIT or PDGFRA alteration. The third was untested. Shared morphology cannot establish common ancestry. A proposed risk score from a retrospective cohort also needs independent validation."),
             ]),
             ("Three more fictional histories follow findings across an imaging study, a structural model and a later blood sample. A change of material can alter the question even when the gene stays the same.", [
-                ("e-bowel", "A jejunal tumor carries a KIT exon 9 duplication. Liver metastases are confirmed. A 60 mm target becomes 57 mm and drops from 80 to 56 HU on matched scans. Which evidence travels with the variant?",
+                ("e-bowel", "A jejunal tumor carries a KIT exon 9 duplication. Liver metastases are confirmed. A 60 mm target becomes 57 mm and drops from 80 to 56 HU on matched scans.",
                  "The density drop meets the illustrated Choi criterion without a size response by RECIST. The MetaGIST interaction concerned starting dose in advanced disease. A second referral after complete resection raises a separate adjuvant question."),
-                ("e-loop", "An unresectable gastric tumor has a PDGFRA exon 18 mutation. The laboratory clarifies p.Asp842Val. A colleague opens 8PQH. Does the crystal depict that substitution?",
+                ("e-loop", "An unresectable gastric tumor has a PDGFRA exon 18 mutation. The laboratory clarifies p.Asp842Val. A colleague opens 8PQH.",
                  "The crystal contains Asp842. NAVIGATOR supplies D842V clinical data. After response, progression samples show an additional V658A call. A prior specimen and its assay coverage help evaluate timing. A small series cannot identify an optimal subsequent treatment."),
-                ("e-branches", "Two metastases share a KIT exon 11 deletion. At progression one carries V654A and the other N822K. Both later appear in plasma. Does one of the two INTRIGUE subgroup results apply?",
+                ("e-branches", "Two metastases share a KIT exon 11 deletion. At progression one carries V654A and the other N822K. Both later appear in plasma.",
                  "Both groups on page 27 excluded mixed secondary classes. The tissue samples localize the findings. Plasma alone cannot assign a mutation to a lesion or place both changes on the same DNA molecule."),
             ]),
         ]
@@ -1133,11 +1133,11 @@ class Guide:
     def audit(self):
         y = self.begin("This is a selective educational review of evidence available through 22 December 2026. Its examples show how to check an interpretation. They cannot provide personal treatment advice.")
         y = self.table(y, ["Question", "A worked check", "Page", "Ref."], [
-            ("What was tested?", "KIT staining identifies protein in particular cells. DNA and RNA tests have different coverage and failure modes.", "5", "b-p19606013 b-p33258138"),
-            ("Which denominator?", "The same D842V response cohort was reported twice. The FDA exon 18 group uses a different dose restriction.", "19", "c-fda-navigator b-p33465704"),
-            ("What was assigned?", "The PEAK crossover cohort was selected after initial assignment. A treatment switch starts a new clock.", "21", "c-ctos-peak"),
-            ("What was measured?", "A size-only comparison can overlook a large attenuation change in a treated lesion.", "26", "e-39136705"),
-            ("Which records overlap?", "The two MSK studies share specimen and patient keys. Tissue and plasma answer different questions.", "13", "g-msk23 g-msk25"),
+            ("Assay target", "KIT staining identifies protein in particular cells. DNA and RNA tests have different coverage and failure modes.", "5", "b-p19606013 b-p33258138"),
+            ("Denominator", "The same D842V response cohort was reported twice. The FDA exon 18 group uses a different dose restriction.", "19", "c-fda-navigator b-p33465704"),
+            ("Treatment assignment", "The PEAK crossover cohort was selected after initial assignment. A treatment switch starts a new clock.", "21", "c-ctos-peak"),
+            ("Outcome measure", "A size-only comparison can overlook a large attenuation change in a treated lesion.", "26", "e-39136705"),
+            ("Overlapping records", "The two MSK studies share specimen and patient keys. Tissue and plasma answer different questions.", "13", "g-msk23 g-msk25"),
         ], [131, 281, 45, 69], 10.9, 14, 6)
         y = self.section(y, "Study dates and sources",
                          "The linked index covers the complete atlas, including background reading. Numbers match the offline reader. Source IDs also appear in sources.csv. A registry date records an update. A paper can use an earlier data cutoff, and a later label can revise safety information. Abstract-only reports can omit details. The IMADGIST example on page 17 preserves conflicting precision estimates from a single paper.",
@@ -1173,7 +1173,6 @@ class Guide:
             title = f"Sources   /   {page[0][0]} to {page[-1][0]}"
             self.frame(title, "Full atlas source index", BLUE)
             self.text(L, 80, title, 23, SERIF)
-            self.text(L, 99, "Open a blue title for the source. A page link returns to its first citation in this guide.", 10.8, BODY, MUTED)
             y = top
             for n, header, locator, url, h in page:
                 self.pdf.bookmarkPage(f"ref-{n}", fit="FitH", top=H-y+15)
@@ -1203,7 +1202,7 @@ class Guide:
         ]
         self.box(L, 426, WIDTH, 305, PAPER)
         self.text(L+16, 457, "Clinical study finder", 21, SERIF)
-        self.text(L+16, 478, "Select a study to return to its main discussion. Numbers below are guide pages.", 11, BODY, MUTED)
+        self.text(L+16, 478, "Numbers below are guide pages.", 11, BODY, MUTED)
         for i, (label, page) in enumerate(rows):
             x = L+16+257*(i//11)
             y = 504+20.5*(i%11)

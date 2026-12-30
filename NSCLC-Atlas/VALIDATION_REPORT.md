@@ -8,11 +8,11 @@ This report covers the [standalone reader](index.html), [field guide](output/pdf
 
 | Area | Scope in this edition |
 | --- | --- |
-| Course | 32 chapters, 64 questions with explanations, five guided cases with 16 steps, 13 interactive labs |
+| Reader | 32 chapters with worked examples, five cases with 16 findings, 13 interactive labs |
 | Molecular evidence | 28 target entries, 16 drug or regimen entries, three experimental EGFR structures |
 | Clinical evidence | 22 report populations or endpoints across 17 study or pooled-series names, 19 registry records, five additional burden outcomes and five dated US decisions |
 | References | 80 numbered records, plus the registry crosswalk in [REFERENCES.md](REFERENCES.md) |
-| Files | 18 evidence CSVs and two archives, an illustrated 83-page guide and a single-file reader containing all 21 downloads |
+| Files | 18 evidence CSVs and two archives, an illustrated 83-page guide and a single-file reader containing all 20 downloads |
 
 ## Evidence search and selection
 
@@ -46,13 +46,13 @@ The local build used macOS 26.7.3, Python 3.12.16, ReportLab 4.4.10, pypdf 6.21.
 
 | Check | Local result |
 | --- | --- |
-| `python3 -B build.py --check` | Passed. Compared 27 generated outputs in memory. A separate clean build with no previously generated tables reproduced the same bytes. Deliberately stale or missing outputs were detected without a rewrite. |
+| `python3 -B build.py --check` | Passed. Compared 26 generated outputs in memory. A separate clean build with no previously generated tables reproduced the same bytes. Deliberately stale or missing outputs were detected without a rewrite. |
 | `python3 -B -m unittest discover -s tests -v` | 19 tests passed. Checked references, row keys, published precision, missing calls, cohort overlap, structural geometry, PDF destinations, archives and embedded bytes. |
 | Extracted exercise archive | Python and R reproduced all 32 expected rows to six decimal places. An altered example returned zero for a measured zero and `NA` for an empty eligible population. |
-| `node tests/smoke.cjs` | Chrome passed offline at 320, 390, 768 and 1360 CSS pixels and via loopback at 1280. Traversed 337 distinct routes per tested layout. Verified both choices for all 64 questions, 80 source views and all 63 selected residues. No page or console errors in the passing run. |
-| Interaction checks | Tested keyboard entry, touch emulation, source return links, browser Back, reload, focus, empty filters, reset and a twofold CSS zoom on representative routes. Compared all 21 downloaded files with their disk bytes. Checked all 15 local routes in the README and the five related review destinations in the checkout. |
-| Native WebKit | Ran the shared [view checks](tests/views.js) in a nonpersistent macOS WKWebView with external requests blocked at 320, 390, 768 and 1360 CSS pixels. The 337 routes passed with no reported errors or network resource loads. Physical iPhone Safari, native mobile download behavior and a full screen-reader audit remain untested. |
-| Print preview | Rendered all 83 pages with Poppler 26.11.0. Reviewed the page overviews and inspected representative figures, chapters, study reports and sources at reading size. Checked PDF text, embedded TrueType font subsets, the 83 bookmark destinations, 504 internal links and 104 external links. The latter comprise 80 sources and 24 registry links across reports. |
+| `node tests/smoke.cjs` | Chrome passed offline at 320, 390, 768 and 1360 CSS pixels and via loopback at 1280. Traversed 337 distinct routes per tested layout. Verified the chapter interpretations, 80 source views and all 63 selected residues. No page or console errors in the passing run. |
+| Interaction checks | Tested keyboard entry, touch emulation, source return links, browser Back, reload, focus, empty filters, reset and a twofold CSS zoom on representative routes. Compared all 20 downloaded files with their disk bytes. Checked all 15 local routes in the README and the five related review destinations in the checkout. |
+| Earlier WebKit review | The earlier edition passed the shared [view checks](tests/views.js) in a nonpersistent macOS WKWebView with external requests blocked at 320, 390, 768 and 1360 CSS pixels. The 337 routes passed with no reported errors or network resource loads. Physical iPhone Safari, native mobile download behavior and a full screen-reader audit remain untested. |
+| Print preview | Checked the text bounds, 424 internal links and 104 external links in the 83-page guide. The external destinations include 80 sources and 24 registry links. |
 | Packaging | Rebuilt the evidence and examples ZIPs from explicit file lists. Verified their membership, CRCs, content, and the embedded payloads. Checked for local path strings and private working files. The example and evidence archives have different input lists. |
 | Repository | The catalog check, catalog test and site browser suite passed with the NSCLC Atlas included. The standalone reader also passed its own file and loopback checks. |
 
@@ -76,7 +76,7 @@ These SHA-256 values identify this build for comparison. Regenerating the editio
 
 | File | SHA-256 |
 | --- | --- |
-| `index.html` | `82f5ca7c573f422132d340d614d6c42bb5a1153d5e5855f1d30a10b02e912bbe` |
-| `output/pdf/NSCLC-reference-guide.pdf` | `1e1bc989458e4799ae948df0655c8d38766f88ea215b07fd34aed00fd9f89097` |
-| `output/data/NSCLC-evidence.zip` | `d15c709ce0049942dc2427ee2ef472bd6a4631e3481fc1a185907427cf1a773c` |
-| `output/data/NSCLC-examples.zip` | `342b90bfe63113e363c8607bf67fac0a1e63fdc8b261ce9e92bc069e02a8c871` |
+| `index.html` | `f3ccdf7412f5a784b8147d6e1e558c511b473610cfda2faeab4f6a0ff90d7479` |
+| `output/pdf/NSCLC-reference-guide.pdf` | `ef5d8502fe972cc051b255ffec3d8753782c7ea891a79ed67085294147cd4bbc` |
+| `output/data/NSCLC-evidence.zip` | `0c09d514b9437db545ca9c544fccbfbc460076c2f1bf22997cb42b694bbe68f1` |
+| `output/data/NSCLC-examples.zip` | `5c938b5c129f0c603f044a6262b75c621bcb4fe0b564083be4d9ef24782fccc4` |

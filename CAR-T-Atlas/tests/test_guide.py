@@ -1,6 +1,7 @@
 """Check the links, destinations and reading text inside the shipped guide."""
 
 import csv
+import json
 from pathlib import Path
 import unittest
 
@@ -49,6 +50,10 @@ class Guide(unittest.TestCase):
         self.assertTrue(seen<=sources.keys())
         self.assertEqual(online,{sources[k]for k in seen})
         self.assertIn('CARTITUDE-4',pages[targets['/early']].extract_text())
+        for c in json.loads((ROOT/'data/cases.json').read_text()):
+            content=' '.join(pages[targets[f'/case-{c["part"]}']].extract_text().split())
+            for label in ('currentTitle','altTitle'):
+                self.assertIn(c[label],content)
         self.assertTrue(pdf.trailer['/Root']['/StructTreeRoot'])
 
 

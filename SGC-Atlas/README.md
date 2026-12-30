@@ -2,35 +2,35 @@
 
 **[Open the interactive atlas](index.html) · [Explore HRAS-mutant disease](index.html#hras) · [Read the PDF](output/pdf/SGC-reference-guide.pdf)**
 
-An international pathology series counted 508 mucoepidermoid carcinomas. How can that be both 9% and 26%? [Change the denominator](index.html#labs/X01), open the numbered source and check [Table 1 in Alsanie and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9729635/).
+In an international pathology series, the same 508 mucoepidermoid carcinomas accounted for 9% of all tumors and 26% of malignant tumors after rounding. [Change the denominator](index.html#labs/X01), open the numbered source and check [Table 1 in Alsanie and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9729635/).
 
-The second route starts with two fictional tumors carrying *HRAS* p.Q61R. [Compare their tissue patterns](index.html#hras), then [trace a clinical response claim](index.html#cases/claim/1). Ask which patients entered the study, which had evaluable imaging and which findings came from a selected table.
+Two fictional tumors carry *HRAS* p.Q61R. [Compare their tissue patterns](index.html#hras), then [trace a clinical response claim](index.html#cases/claim/1). The analysis distinguishes everyone enrolled from patients with evaluable imaging and subgroups in selected tables.
 
 ## Find a topic
 
-| Question | Where to start |
+| Topic | Where to start |
 | --- | --- |
-| Where did the tumor arise? | [Gland map](index.html#glands/parotid) · [A mass in the palate](index.html#cases/site/1) |
-| Which patterns can look alike? | [Compare tumor types](index.html#types/acc/accc) · [Review a historical diagnosis](index.html#cases/fusion/1) |
-| What can a test establish? | [Biomarker index](index.html#assays) · [Assay results](index.html#labs/X03) · [Variant allele fraction](index.html#labs/X08) |
-| What happens after surgery and radiation? | [Local treatment](index.html#chapter/G17) · [Nerve involvement](index.html#cases/nerve/1) · [Follow-up gaps](index.html#labs/X04) |
-| Which outcomes can I compare? | [Study reports](index.html#studies/acc/key) · [Endpoint glossary](index.html#glossary) · [Dated US decisions](index.html#actions) |
-| How does HRAS fit the diagnosis? | [Pathology series](index.html#labs/X06) · [Co-alterations](index.html#labs/X07) · [Lipid processing](index.html#hras/mechanism) |
-| What do the clinical reports show? | [Tipifarnib](index.html#chapter/H06) · [FIT-001 table audit](index.html#labs/X10) · [Evidence timeline](index.html#hras/evidence) |
+| Anatomical origin | [Gland map](index.html#glands/parotid) · [A mass in the palate](index.html#cases/site/1) |
+| Overlapping tissue patterns | [Compare tumor types](index.html#types/acc/accc) · [Review a historical diagnosis](index.html#cases/fusion/1) |
+| Diagnostic tests | [Biomarker index](index.html#assays) · [Assay results](index.html#labs/X03) · [Variant allele fraction](index.html#labs/X08) |
+| Follow-up after local treatment | [Local treatment](index.html#chapter/G17) · [Nerve involvement](index.html#cases/nerve/1) · [Follow-up gaps](index.html#labs/X04) |
+| Clinical endpoints | [Study reports](index.html#studies/acc/key) · [Endpoint glossary](index.html#glossary) · [Dated US decisions](index.html#actions) |
+| HRAS and diagnosis | [Pathology series](index.html#labs/X06) · [Co-alterations](index.html#labs/X07) · [Lipid processing](index.html#hras/mechanism) |
+| Clinical reports | [Tipifarnib](index.html#chapter/H06) · [FIT-001 table audit](index.html#labs/X10) · [Evidence timeline](index.html#hras/evidence) |
 
 ## Use the reader
 
-1. Open `index.html` in a browser with JavaScript enabled. The file includes all figures, tables, exercises and downloads. Internet access is needed only for the optional external links.
-2. Read [24 general chapters and eight HRAS chapters](index.html#chapters), or choose among [seven cases](index.html#cases) and [ten labs](index.html#labs). Each chapter has a worked interpretation and two questions with feedback. Try the questions before reading the solutions in the guide.
+1. Open `index.html` in a browser with JavaScript enabled. The file includes all figures, tables, exercises and downloads.
+2. Read [24 general chapters and eight HRAS chapters](index.html#chapters), or choose among [seven cases](index.html#cases) and [ten labs](index.html#labs). Each chapter connects a worked interpretation to its evidence and limitations.
 3. Press `/` or select **Search**. Try `HRAS-m`, `p.Q61R`, `MASC`, `R115777`, `KO-2806`, `FIT-001` or a trial identifier. Press Enter for the first match. Use the menu to see all sections.
-4. Select a numbered citation to see the source, location and correction where applicable. Press Escape or choose **Return to reading**. Fragment links retain a selected comparison, case step or lab condition. Answers, expanded panels and alternative fictional findings are temporary.
-5. Use **Print chapter** for the open lesson. For a complete reference with linked contents, worked solutions and citations, use the [74-page guide](output/pdf/SGC-reference-guide.pdf).
+4. Select a numbered citation to see the source, location and correction where applicable. Press Escape or choose **Return to reading**. Fragment links retain a selected comparison, case step or lab condition. Expanded panels and alternative fictional findings are temporary.
+5. Use **Print chapter** for the open chapter. For a complete reference with linked contents, worked examples and citations, use the [74-page guide](output/pdf/SGC-reference-guide.pdf).
 
 ## Offline resources
 
 | File | Contents |
 | --- | --- |
-| [Evidence ZIP](output/data/SGC-evidence.zip) | 21 CSV tables, [field definitions](data/dictionary.md) and the [numbered bibliography](REFERENCES.md) |
+| [Evidence ZIP](output/data/SGC-evidence.zip) | 20 CSV tables, [field definitions](data/dictionary.md) and the [numbered bibliography](REFERENCES.md) |
 | [Examples ZIP](output/data/SGC-examples.zip) | Ten exercises in Python, R, Rust and Python + Rust, local inputs, explanations, expected outputs and [instructions](examples/README.md) |
 | [Validation report](VALIDATION_REPORT.md) | Source review, calculation checks, offline and browser testing, and limitations |
 

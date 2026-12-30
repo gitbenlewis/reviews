@@ -1,23 +1,23 @@
 # Verification of the Bayesian Statistics Atlas
 
-**29 December 2026 UTC · Release checks**
+**29 December 2026 · Chapter validation**
 
-The reader, PDF, archives and original 560 × 560 WebP passed the checks below. The checks cover the standalone reader and its integration with the reviews catalog.
+The revised reader, guide and archives were checked locally. The original release also covered the catalog and artwork.
 
 ## What was checked
 
 | Area | Evidence |
 | --- | --- |
-| Curriculum | 36 lessons in six units, 72 questions, 216 explanations, 136 linked glossary terms, four investigations and one audit. All lesson, lab, exercise and source IDs resolve. |
+| Methods | 36 topics, 12 interactive analyses, 136 linked glossary terms, four cases and a worked decision analysis. Legacy links still resolve. |
 | Evidence | 39 linked claims in 13 source families. Each claim includes a locator and access type. See the [source register](REFERENCES.md) and [search limits](methods/search.md). |
-| Scientific review | Separate numerical and curriculum reviews checked the inputs, equations, quiz choices and source locators. The review corrected link-function direction, the centered intercept example, the comparison at site E and the time unit in the Gamma rate. This is an internal checks record. No external peer review is claimed. |
+| Scientific review | Separate numerical and editorial reviews checked the inputs, equations and source locators. The review corrected link-function direction, the centered intercept example, the comparison at site E and the time unit in the Gamma rate. This is an internal checks record. No external peer review is claimed. |
 | Calculations | 102 independent numerical reference rows and 36 chapter tests passed. Separate evaluations covered 7,239 distinct numeric settings across 11 live calculators. A further test replays each diagnostic run and both calibration procedures. |
 | Fictional data | The 120 randomized rows and 240 selected response flags reconciled to the course and regression records, with no unmatched, missing, duplicated or inconsistent endpoint keys. Negative tests reject silently dropped flags, invalid responses, non-nested outcomes and out-of-window successes. |
 | Programs | All 114 default outputs agreed to ten decimal places across Python, R, standalone Rust and Python calling Rust. The last two share the native implementation. Five Rust tests passed. Formatting and strict Clippy checks passed. |
-| Offline reader | 74 routes exercised on disk and over loopback at 320, 390, 640, 768 and 1280 CSS pixels. Chrome exercised all 216 feedback paths, navigation, controls, reset, invalid addresses, keyboard focus, touch emulation, search, the downloadable audit and all three embedded downloads. |
-| Print | 101 A4 pages, 975 internal annotations and 39 unique source URLs. Every question, answer rationale, equation, lab caption and glossary definition matched the chapter records. A rendered sample from each unit and representative index, case, reference and answer pages were inspected. |
-| Archives | Checked exact member lists, byte equality with the HTML downloads, CRCs and privacy. The evidence archive has 34 entries, including numerical scripts and claim tables. The examples archive has 16 entries. Both omit environments, compiled libraries, participant records and private planning files. |
-| Rebuild | The reader, guide, references and both ZIPs rebuilt byte for byte in a disposable export from the repository with generated chapter files removed. A separate cover render matched the WebP. |
+| Offline reader | 74 routes exercised on disk and over loopback at 320, 390, 640, 768 and 1280 CSS pixels. Chrome exercised direct access to results, optional notes, navigation, controls, reset, invalid addresses, keyboard focus, touch emulation, search, the downloadable audit and all three embedded downloads. |
+| Print | 83 A4 pages, 811 internal annotations and 39 unique source URLs. Worked examples, caveats, equations, case interpretations, figure captions and definitions matched their source records. |
+| Archives | Checked exact member lists, byte equality with the HTML downloads, CRCs and privacy. The evidence archive has 33 entries, including numerical scripts and claim tables. The examples archive has 16 entries. Both omit environments, compiled libraries, participant records and private planning files. |
+| Rebuild | The reader, guide, references and both ZIPs passed local build checks. At the original release, a clean export also reproduced the files byte for byte and a separate cover render matched the WebP. |
 
 ## Numerical evidence
 
@@ -28,7 +28,7 @@ The reader, PDF, archives and original 560 × 560 WebP passed the checks below. 
 5. NumPy and a separate R implementation agreed on both split statistics, bulk and tail effective sizes and Monte Carlo error. The intentionally poor run gave R-hat 3.459861 and bulk effective size 4.43553 despite very high acceptance. This is the expected failure. Mean calibration ranks were 49.8835 for correct updating and 24.738 for omitted failures. See [diagnostic methods](methods/diagnostics.md).
 6. The current 3/10 and historical 14/20 case gave historical mixture weight 0.224448. In the unrelated one-arm example, exact first crossings at 8/10 and 14/20 give false-alarm probabilities 0.057659 for one look and 0.088888 for two. At true rate 0.70 the corresponding powers are 0.608010 and 0.649125.
 7. By day 60 the fictional experimental and control arms had 45/60 versus 40/60 broad responses, and 39/60 versus 36/60 strict complete remissions. Under independent uniform priors, the chances of exceeding a five-point difference were 0.647875 and 0.493600. Adaptive integration, polynomial checks and arm reversal agreed. Results have no clinical application.
-8. The numerical tests use absolute tolerance 10⁻¹⁰ for direct probabilities, 10⁻⁹ for the arm integration comparisons and Monte Carlo errors for simulated frequencies. See [the numerical protocol](methods/README.md) for the seeds, units and bounds. In the extracted, perturbed example set every language recomputed each exercise without the answer key and rejected a malformed case for each ID. This check exposed an equal-cost tie with an odd batch, now covered by the smallest-capacity tests.
+8. The numerical tests use absolute tolerance 10⁻¹⁰ for direct probabilities, 10⁻⁹ for the arm integration comparisons and Monte Carlo errors for simulated frequencies. See [the numerical protocol](methods/README.md) for the seeds, units and bounds. In the extracted, perturbed example set every language recomputed each exercise without reference outputs and rejected a malformed case for each ID. This check exposed an equal-cost tie with an odd batch, now covered by the smallest-capacity tests.
 
 ## Checks and environments
 
@@ -42,4 +42,4 @@ The [rebuild procedure](README.md#rebuild-and-verify) lists build and shared exa
 
 The browser checks exercised reduced motion, keyboard and touch input, 200% CSS zoom and a 640-pixel reflow viewport. No physical phone, screen reader, physical printer, Safari, Firefox, Linux or Windows test was performed. External references were reviewed as documented in the source register. Offline activities do not fetch these references. Byte-for-byte regeneration assumes matching fonts and tool versions.
 
-The release catalog includes 25 chapters and 91 downloads. The site test checks that searching for LUMEN-301 returns the clinical data course, the Regression Atlas and the Bayesian Statistics Atlas. A separate rehearsal restored the chapter to draft status and reproduced the original catalog and README byte for byte.
+At the original release, the catalog included 25 chapters and 91 downloads. The site test checks that searching for LUMEN-301 returns the clinical data course, the Regression Atlas and the Bayesian Statistics Atlas. A separate rehearsal restored the chapter to draft status and reproduced the original catalog and README byte for byte.

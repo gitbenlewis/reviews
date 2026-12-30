@@ -25,24 +25,19 @@ def read(name):
 
 
 class Reader(unittest.TestCase):
-    def test_curriculum(self):
+    def test_worked_examples_and_figures(self):
         d = build.contents()
         labs = {r["id"]:r["lessons"] for r in d["labs"]}
         self.assertEqual(list(labs),list(range(1,21)))
         self.assertEqual([v["id"] for v in d["lessons"]],list(range(1,51)))
         self.assertEqual({n for group in labs.values() for n in group},set(range(1,51)))
-        questions = set()
         for lesson in d["lessons"]:
             with self.subTest(lesson=lesson["id"]):
                 self.assertIn(lesson["id"],labs[lesson["lab"]])
                 self.assertTrue(all(lesson.values()))
-                self.assertEqual(len(lesson["quiz"]),2)
-                for q in lesson["quiz"]:
-                    self.assertTrue(q["why"])
-                    self.assertIn(q["answer"],range(len(q["options"])))
-                    self.assertNotIn(q["q"],questions)
-                    questions.add(q["q"])
-                    self.assertEqual(len(q["options"]),len(set(q["options"])))
+                self.assertNotIn("quiz",lesson)
+                self.assertNotIn("?",lesson["title"]+lesson["lead"])
+                self.assertTrue(lesson["worked"] and lesson["caution"])
                 figure=lesson["figure"]
                 self.assertIn(figure["kind"],{"bar","line"})
                 for row in figure["series"]:

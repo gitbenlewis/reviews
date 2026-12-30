@@ -33,17 +33,17 @@ PARTS = (
 PLATES = {
     0: ("opening", "Two tumors, two starting points"),
     1: ("layers", "From the lumen to the outer surface"),
-    2: ("screening", "What does a positive test mean?"),
+    2: ("screening", "Meaning of a positive result"),
     7: ("wnt", "How APC changes the WNT signal"),
-    13: ("stains", "Which nuclei should stain?"),
-    15: ("cohorts", "Who enters the analysis?"),
+    13: ("stains", "Expected staining by cell type"),
+    15: ("cohorts", "The analysis population"),
     16: ("mixture", "When the cell mixture changes"),
     17: ("structure", "Two numbers for one EGFR residue"),
     18: ("blood", "A signal before a scan"),
     21: ("colon_trial", "After colon surgery"),
     25: ("pelvis", "The tissue around the rectum"),
     29: ("response", "A response that lasts a year"),
-    34: ("targets", "Which alteration and which setting?"),
+    34: ("targets", "Alteration and disease setting"),
 }
 TRANSLATE = str.maketrans("–—‑−₂", "----2")
 
@@ -275,8 +275,6 @@ class Guide:
     def contents(self):
         self.page("contents", "Reading guide", "CONTENTS")
         self.text(L, 59, "Colorectal cancer", 30, SERIF, NAVY)
-        self.text(L, 102, "Select a title to read a chapter. Numbered citations open the corresponding source record.",
-                  11.3, BODY, MUTED)
         for i, title in enumerate(PARTS):
             x = L if i < 3 else RIGHT
             y = 137 + (i % 3) * 191
@@ -298,7 +296,7 @@ class Guide:
     def index(self):
         self.page("index", "Reading guide", "FIND A TOPIC")
         self.text(L, 59, "Figures, cases and sources", 28, SERIF, NAVY)
-        self.text(L, 100, "Start with the two opening cases or follow a question through the study records.",
+        self.text(L, 100, "Two case studies connect tumor biology, staging and treatment evidence.",
                   11.3, BODY, MUTED)
         for x, title in ((L, "Illustrated notes"), (RIGHT, "Fictional case histories")):
             self.line(x, 132, x + COL, 132, BLUE, 1.2)
@@ -321,8 +319,8 @@ class Guide:
             self.text(x + stride - 21, y, self.folio[key], 10, BOLD, BLUE, "right")
             self.link(key, x, y - 3, stride - 21, 19)
         self.paragraph(L, 690, WIDTH, "The numbers match the offline atlas. Use its trial records for the precise "
-                       "population, comparison, follow-up and safety data. The atlas also contains the quizzes, "
-                       "interactive labs and downloadable tables.", 10.6, 14, BODY, MUTED)
+                       "population, comparison, follow-up and safety data. The atlas also contains "
+                       "interactive figures and downloadable tables.", 10.6, 14, BODY, MUTED)
 
     def section(self, row, x, y, size, paint):
         head = wrap(row["title"], COL, BOLD, size + 0.9)
@@ -343,11 +341,10 @@ class Guide:
     def chapter_layout(self, row, sections):
         title_size = max(19.5, min(24, (WIDTH - 63) / measure(row["title"], SERIF, 1)))
         title = wrap(row["title"], WIDTH - 62, SERIF, title_size)
-        question = wrap(row["question"], WIDTH - 62, ITALIC, 12.1)
+        lead = wrap(row["takeaway"], WIDTH - 62, ITALIC, 12.1)
         start = 63 + len(title) * (title_size + 3) + 8
-        top = start + len(question) * 15.5 + 21
-        summary = wrap(row["takeaway"], WIDTH - 28, BODY, 10.7)
-        bottom = 728 - (37 + len(summary) * 13.8)
+        top = start + len(lead) * 15.5 + 21
+        bottom = 698
         for size in (11.4, 11.2, 11, 10.8, 10.6, 10.4, 10.2, 10, 9.8, 9.6):
             heights = [self.section(s, 0, 0, size, False) for s in sections]
             options = []
@@ -358,8 +355,8 @@ class Guide:
                     options.append((used, split))
             if options:
                 _, split = min(options)
-                return (sections, split, heights, size, title, title_size, question,
-                        start, top, bottom, summary)
+                return (sections, split, heights, size, title, title_size, lead,
+                        start, top, bottom)
         return None
 
     def chapter_parts(self, row):
@@ -374,23 +371,10 @@ class Guide:
             raise ValueError(f"Reflow chapter {row['number']} before printing")
         return pages
 
-    def reading_check(self, quiz, x, top, width, bottom):
-        answer = quiz["choices"][quiz["correct"]].rstrip(".") + ". " + quiz["explanation"]
-        question = wrap(quiz["question"], width - 25, BOLD, 10.4)
-        body = wrap(answer, width - 25, BODY, 10.4)
-        height = 40 + (len(question) + len(body)) * 13.4
-        if top + height > bottom:
-            return
-        self.rect(x, top, width, height, SAND)
-        self.text(x + 12, top + 10, "READING CHECK", 8.9, BOLD, RUST)
-        self.citations(x + width - 12, top + 10, quiz["refs"], align="right")
-        y = self.lines(x + 12, top + 26, question, 10.4, 13.4, BOLD)
-        self.lines(x + 12, y + 5, body, 10.4, 13.4)
-
     def chapter(self, n):
         pages = self.layouts[n]
         for i, layout in enumerate(pages):
-            sections, split, heights, size, title, title_size, question, start, top, bottom, summary = layout
+            sections, split, heights, size, title, title_size, lead, start, top, bottom = layout
             key = f"ch{n}" if i == 0 else f"ch{n}more"
             status = f"CHAPTER   {n:02}"
             if len(pages) > 1:
@@ -398,30 +382,20 @@ class Guide:
             self.page(key, PARTS[(n - 1) // 6], status)
             self.text(L, 58, f"{n:02}", 34, SERIF, RUST)
             self.lines(L + 62, 63, title, title_size, title_size + 3, SERIF, NAVY)
-            self.lines(L + 62, start, question, 12.1, 15.5, ITALIC, TEAL)
+            self.lines(L + 62, start, lead, 12.1, 15.5, ITALIC, TEAL)
             self.line(L, top - 12, R, top - 12)
-            ends = {}
             for x, a, b in ((L, 0, split), (RIGHT, split, len(sections))):
                 gap = min(28, (bottom - top - sum(heights[a:b])) / (b - a))
                 y = top
                 for section in sections[a:b]:
                     y = self.section(section, x, y, size, True) + gap
-                ends[x] = y - gap
             if i + 1 < len(pages):
-                self.reading_check(self.ch[n]["quizzes"][i], L, max(ends.values()) + 25, WIDTH, 698)
                 self.figure_link(f"ch{n}more", L, 714, "Continue reading")
                 continue
-            if len(sections) % 2:
-                x = min(ends, key=ends.get)
-                self.reading_check(self.ch[n]["quizzes"][i], x, ends[x] + 25, COL, bottom - 13)
-            self.rect(L, bottom, WIDTH, 728 - bottom, MINT)
-            self.rect(L, bottom, 3, 728 - bottom, TEAL)
-            self.text(L + 14, bottom + 10, "TAKEAWAY", 9, BOLD, TEAL)
             if n in PLATES:
                 key, name = PLATES[n]
-                self.text(R - 14, bottom + 9, f"{name}   /   p. {self.folio[key]}",
+                self.text(R, bottom + 9, f"{name}   /   p. {self.folio[key]}",
                           9.4, BOLD, TEAL, "right", key)
-            self.lines(L + 14, bottom + 27, summary, 10.7, 13.8)
 
     def case(self, i, y, size, paint):
         row = self.d["cases"][i]
@@ -492,7 +466,6 @@ class Guide:
         key = f"refs{i}"
         self.page(key, "Reference list", f"SOURCES   /   {i + 1:02}")
         self.text(L, 56, self.pages[key], 19, SERIF, NAVY)
-        self.text(R, 63, "Select a title to open its source online", 9.4, BODY, MUTED, "right")
         y = 87
         gap = (644 - sum(row[4] * 11 for row in entries)) / len(entries)
         for n, row, title, locator, _ in entries:
@@ -617,7 +590,7 @@ class Guide:
         end = self.text(L - 1, 78, "Colorectal", 58, SERIF, NAVY)
         self.text(end + 13, 78, "cancer", 58, ITALIC, RUST)
         self.text(L, 157, "Two tumors have the same repair defect.", 16.2, SERIF, NAVY)
-        self.text(L, 180, "What counts as success?", 17, ITALIC, TEAL)
+        self.text(L, 180, "Recurrence and sustained response", 17, ITALIC, TEAL)
         self.bowel(64, 191, .75)
         self.line(L, 348, 150, 348, BLUE, 1.1)
         self.line(150, 348, 181, 361, BLUE, 1.1)
@@ -675,9 +648,8 @@ class Guide:
             self.line(L + 12, y + 171, R - 12, y + 171)
             self.paragraph(L + 12, y + 182, 359, note, 10.3, 13.4, BODY, MUTED)
             self.citations(R - 12, y + 185, row["refs"], align="right")
-        self.band(641, "The same question to ask of both studies",
-                  "What starts the clock, what counts as an event or response, and who has had enough time to qualify? "
-                  "The two timelines are schematic. Comparing their percentages would not compare treatments.", height=86)
+        self.band(641, "Time origin, outcome and follow-up",
+                  "The two schematic timelines differ in their starting points, event definitions and required follow-up. Comparing their percentages would not compare treatments.", height=86)
 
 
     def layers(self):
@@ -736,7 +708,7 @@ class Guide:
             (308, 253, "Submucosa", "Colorectal carcinoma that invades this layer has passed beyond the mucosa."),
             (368, 321, "Muscularis propria", "A thicker muscle layer surrounds the bowel and moves its contents."),
             (441, 390, "Pericolic tissue", "Outside the muscle, fat and connective tissue contain vessels and regional lymphatic channels."),
-            (486, 465, "Serosa", "This drawing shows a covered surface. Other sites have a surgical plane instead."),
+            (486, 465, "Serosa", "Some sites have a surgical plane instead of a serosal covering."),
         ]
         for site, top, title, note in labels:
             self.dot(x + w - 7, site, 4, BLUE, WHITE)
@@ -1195,7 +1167,7 @@ class Guide:
             self.rect(RIGHT, y, 4, 43, color)
             self.text(RIGHT + 13, y, name, 11.3, BOLD, INK)
             self.paragraph(RIGHT + 13, y + 17, COL - 14, s, 10.2, 13.4)
-        self.subhead(417, "Four findings   /   Which count at 1 mm or less?", findings[0]["refs"])
+        self.subhead(417, "Four findings   /   The 1 mm boundary", findings[0]["refs"])
         self.paragraph(L, 457, WIDTH, "Read the numbered findings separately. Suppose each is the only structure "
                        "within 1 mm of the fascia. The schematic enlarges the tissue planes for clarity.", 10.7, 14)
         for i, row in enumerate(findings):
@@ -1219,7 +1191,7 @@ class Guide:
         treated = central["treated"]
         self.plate("response", f"AZUR-1 treated {treated} people with previously untreated, locally advanced stage II or III "
                    "rectal cancer with MSI-H or dMMR. Everyone entered the same dostarlimab treatment group.")
-        self.subhead(144, "When does the cCR12 clock start?", central["refs"])
+        self.subhead(144, "Time origin for cCR12", central["refs"])
         self.line(L + 9, 211, R - 10, 211, LINE, 1.35)
         self.line(L + 172, 211, R - 10, 211, TEAL, 2)
         self.text(L + 349, 185, "12 months of sustained response", 10.5, BOLD, TEAL, "center")
@@ -1248,7 +1220,7 @@ class Guide:
                 x += w
             self.text(L, y + 56, f"{met} responses among {n} evaluable", 10.6, BOLD, TEAL)
             self.text(R, y + 56, f"{treated - n} outside this denominator", 10.3, BODY, MUTED, "right")
-        self.text(L, 555, "What if we start with complete responders?", 11.4, BOLD, BLUE)
+        self.text(L, 555, "Analysis restricted to complete responders", 11.4, BOLD, BLUE)
         self.citations(R, 556, central["refs"], align="right")
         self.paragraph(L, 575, WIDTH, "Among evaluable people who reached cCR, 54/55 by central review and 98/100 by "
                        "investigator review maintained it for a year. Both round to 98%. The bars above use all evaluable "

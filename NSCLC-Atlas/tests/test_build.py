@@ -45,7 +45,7 @@ class DeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Incomplete source'):
                 validate(data)
         data = load()
-        data['questions'][0]['sources'] = 'lost'
+        data['chapters'][0]['sources'] = 'lost'
         with self.assertRaisesRegex(ValueError, 'Unresolved source'):
             validate(data)
 

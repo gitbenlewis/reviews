@@ -79,10 +79,7 @@
 .l-post {display:flex;align-items:end;justify-content:center;height:52px;background:linear-gradient(transparent 48%,#81969d3b 48% 50%,transparent 50%);border-bottom:1px solid #99b1b5;margin-bottom:5px}
 .l-post i {width:42%;border-radius:3px 3px 0 0}
 .l-now i {background:#ad4e23}
-#lab .l-answer {background:var(--mint);border:none;padding:0 var(--lab-padding)}
-#lab .l-answer[open] {padding-bottom:17px}
-.l-answer summary span {display:inline-block;margin-left:.5em;font-weight:400;font-size:14px;text-decoration:underline}
-.l-answer[open] span {display:none}
+#lab .l-answer {background:var(--mint);padding:17px var(--lab-padding)}
 #lab .l-pair h3 {color:var(--plum);background:var(--rose);padding:9px 16px;margin:0}
 .l-pair>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);font-size:16px}
 .l-pair>div>div {padding:13px 16px}
@@ -149,7 +146,6 @@ a.l-peer:hover,a.l-peer[aria-current] {background:var(--mint);box-shadow:inset 4
   .l-pair>div>div {padding:12px}
   .l-pair>div>div+div {border-left:none;border-top:1px solid var(--line)}
   #lab .l-pair h3 {padding:9px 12px}
-  .l-answer summary span {margin-left:0}
   .l-trio {gap:5px}
 }
 @media(max-width:400px){

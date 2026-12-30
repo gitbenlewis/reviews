@@ -148,16 +148,7 @@ dialog::backdrop {background:#0f2d3e80}
 .reader [data-section] {margin-top:38px;scroll-margin-top:22px}
 .reader [data-section]>p {font:normal clamp(18px,1.54vw,22px)/1.75 var(--serif);margin-top:13px}
 .section-link {margin-top:12px}
-.takeaway {margin:38px 0;border-left:4px solid var(--teal);padding:25px;background:var(--wash);color:#134748;font:23px/1.42 var(--serif)}
 fieldset {min-width:0;border:0;padding:0}
-.quiz {margin-top:25px;display:grid;gap:9px}
-.quiz legend {font-weight:620;margin-bottom:15px;font-size:17px;line-height:1.5}
-.quiz button[data-choice] {display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 16px;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:8px}
-.quiz [data-choice] b {color:var(--teal);font-family:var(--mono)}
-.quiz [data-choice]:hover,.quiz [data-choice][aria-pressed=true] {border-color:var(--teal);background:var(--wash)}
-.quiz [data-choice][aria-pressed=true] {box-shadow:inset 4px 0 var(--teal)}
-.feedback:not(:empty) {margin-top:7px;border-left:3px solid var(--rust);padding-left:15px}
-.feedback.correct {border-color:var(--teal)}
 .steps {display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:42px;padding-top:18px;border-top:1px solid var(--line)}
 .steps a {max-width:48%}
 .steps a:last-child {text-align:right}
@@ -433,8 +424,6 @@ caption {text-align:left;color:var(--soft);font-size:15px;padding-bottom:10px}
   .steps {flex-direction:column;gap:10px;align-items:flex-start}
   .steps a,.steps a:last-child {max-width:100%;text-align:left}
   .reader [data-section] {margin-top:24px}
-  .takeaway {padding:15px;font-size:21px}
-  .quiz button[data-choice] {padding:12px;gap:10px}
   .filters {margin-bottom:16px;gap:9px 10px}
   .filters .field:first-child,.filters .field:has(#pair-membership),.filters .field:has(#pair-cohort) {flex-basis:100%}
   .filters .field:has(#pair-gene) {flex-basis:95px}

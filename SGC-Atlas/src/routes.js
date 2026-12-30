@@ -1,7 +1,7 @@
 const current=()=>location.hash.slice(1)||'home';
 function sourceList(){
-  return intro('Evidence','Sources and scope','Selected evidence reviewed 28 December 2026. Follow the numbered notes to a specific table or passage. External links require a connection.')+
-    `<details class="register"><summary>What does this review cover?</summary><p>This adult-focused review covers primary epithelial cancers of major and minor salivary glands in the head and neck. The selected international evidence includes mixed populations and dated US regulatory decisions. We distinguish study findings, sponsor forecasts and fictional teaching cases. This is a selective educational review. Clinical decisions require current guidance and an individual assessment.</p><p>Examples use aggregate results. The source notes flag corrections, differences between reports and limits on what was available. The tables and bibliography are included in the evidence download.</p>${anchor('downloads','Download the evidence')}</details>${filterBox('Find a study, identifier or author')}<div class="cards" id="records">${D.sources.map(sourceCard).join('')}</div>`;
+  return intro('Evidence','Sources and scope','Selected evidence reviewed 28 December 2026. Follow the numbered notes to a specific table or passage.')+
+    `<details class="register"><summary>Scope of this review</summary><p>This adult-focused review covers primary epithelial cancers of major and minor salivary glands in the head and neck. The selected international evidence includes mixed populations and dated US regulatory decisions. We distinguish study findings, sponsor forecasts and fictional teaching cases. This is a selective educational review. Clinical decisions require current guidance and an individual assessment.</p><p>Examples use aggregate results. The source notes flag corrections, differences between reports and limits on what was available. The tables and bibliography are included in the evidence download.</p>${anchor('downloads','Download the evidence')}</details>${filterBox('Find a study, identifier or author')}<div class="cards" id="records">${D.sources.map(sourceCard).join('')}</div>`;
 }
 function missing(){return intro('Navigation','This section is unavailable')+anchor('home','Back to overview')}
 function page(path){
@@ -36,16 +36,11 @@ function render(){
   const y=scrollY, focusID=document.activeElement?.id;
   const clicked=document.activeElement?.getAttribute('href');
   const restoreFilter=stay&&document.getElementById('filter')?.value;
-  const previous=stay?[...view.querySelectorAll('[data-answer][aria-pressed=true]')].map(el=>[el.closest('.question').dataset.question,el.dataset.answer]):[];
   if(overlay.open)overlay.close();
   view.innerHTML=`<div class="frame ${name==='home'?'landing':'page'}">${page(path)}</div>`;
   view.dataset.route=path;
   if(restoreFilter&&document.getElementById('filter')){
     document.getElementById('filter').value=restoreFilter;filterRecords();
-  }
-  for(const [qid,choice] of previous){
-    const el=view.querySelector(`[data-question="${qid}"] [data-answer="${choice}"]`);
-    if(el)answer(el);
   }
   document.title=view.querySelector('h1').innerText.replace(/\s+/g,' ')+' · SGC Atlas';
   document.querySelectorAll('nav a').forEach(a=>{
@@ -64,12 +59,11 @@ function render(){
 document.addEventListener('click',e=>{
   const el=e.target.closest('button,a');
   if(!el)return;
-  if(el.hasAttribute('data-restart')&&el.hash===location.hash){e.preventDefault();render()}
-  else if(el.id==='search')search();
+  if(el.id==='search')search();
   else if(el.id==='menu')sectionMenu();
   else if(el.hasAttribute('data-clear')){
     document.getElementById('filter').value='';filterRecords();document.getElementById('filter').focus();
-  }else if(el.dataset.answer)answer(el);
+  }
   else if(el.hasAttribute('data-close'))overlay.close();
   else if(el.dataset.cite){e.preventDefault();sourceDialog(el.dataset.cite)}
   else if(el.dataset.download)download(el.dataset.download);

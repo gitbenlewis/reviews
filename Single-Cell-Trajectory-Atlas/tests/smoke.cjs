@@ -79,7 +79,12 @@ async function inspect(page,offline){
   await page.selectOption('#test','Mpo');
   await page.getByText('Unavailable',{exact:true}).first().waitFor();
   await visit(page,'case/erythroid');
-  await page.locator('[data-key=stage][data-val="2"]').first().click();
+  for(const stage of [0,1,2]){
+    await page.locator('[data-key=stage][data-val="'+stage+'"]').click();
+    const article=page.locator('main .split.balanced').first();
+    assert.equal(await article.locator('a[href="#lab/E11"]').innerText().then(t=>t.trim()),'Gene selection informed by maturation stage');
+    assert.equal(await article.locator('[data-key=stage]').count(),0);
+  }
   await visit(page,'case/transport');
   for(const key of ['growth','balanced','diffuse'])await page.selectOption('#transport',key);
   await page.selectOption('#cluster','3');
@@ -105,14 +110,17 @@ async function inspect(page,offline){
     for(const record of read('lessons')){
       await visit(page,'lesson/'+record.id);
       assert.equal(await page.locator('h1').textContent(),record.title);
+      assert.ok((await page.locator('main').innerText()).includes(record.note));
     }
-    for(const [i,lab] of read('labs').entries()){
+    for(const lab of read('labs')){
       await visit(page,'lab/'+lab.id);
-      await page.locator('.choice').nth((lab.correct+1)%3).click();
-      await page.locator('.choice.wrong').waitFor();
-      await page.locator('.choice').nth(lab.correct).click();
-      assert.equal(await page.locator('main [role=status] strong').innerText(),'Correct',i);
+      assert.equal(await page.locator('main .result').innerText(),lab.result);
+      assert.ok((await page.locator('main').innerText()).includes(lab.interpretation));
+      assert.equal(await page.locator('.choice,[data-key=answer],[data-act=reveal]').count(),0);
+      assert.equal(await page.locator('example-code').getAttribute('exercise'),lab.id);
     }
+    await visit(page,'lab/E08?answer=0');
+    assert.match(await page.locator('main .result').innerText(),/30% A and 70% B/);
   }
   await visit(page,'downloads');
   for(const [n,file] of ['pdf/Trajectory-reference-guide.pdf','data/Trajectory-evidence.zip','data/Trajectory-examples.zip'].entries()){
@@ -164,7 +172,7 @@ async function run(){
         }
       }
       await page.close();assert.deepEqual(errors,[]);
-      console.log('PASS',offline?'offline reader, lessons, answer checks and narrow layouts':'single-page HTTP reader','and all downloads');
+      console.log('PASS',offline?'offline reader, topics, worked examples and narrow layouts':'single-page HTTP reader','and all downloads');
     }
   }finally{await browser.close();server.close();}
 }

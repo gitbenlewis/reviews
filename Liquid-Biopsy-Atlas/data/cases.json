@@ -2,102 +2,70 @@
   "cases": [
     {
       "id": "A",
-      "title": "Did deeper reading solve sampling?",
-      "story": "A report boasts 20,000 reads. The same 1,000 templates were each read twenty times. Assume each original independently has a target probability of 0.001. A second specimen failed review.",
-      "question": "Which claim can be defended?",
+      "title": "Sampling depth and assay failure",
+      "story": "A fictional report counts 20,000 reads from 1,000 independent templates, each read twenty times. Each original has a target probability of 0.001. A second specimen failed review.",
       "steps": [
         [
           1,
-          "Compare 100 and 1,000 independent templates."
+          "Independent template sampling"
         ],
         [
           2,
-          "Select twenty reads per template."
+          "Repeated reads per template"
         ],
         [
           4,
-          "Mark day 90 as failed and compare it with undetected."
+          "Detection and imaging timeline"
         ]
-      ],
-      "options": [
-        "The 20,000 reads provide 20,000 independent chances.",
-        "The chance of sampling no target stays at 36.77% for the original pool. The failed specimen has no valid result.",
-        "A failed result confirms a sampling miss."
-      ],
-      "answer": 1,
-      "feedback": [
-        "A repeated observation does not supply a new independent template.",
-        "The two statements belong to different layers. The sampling model tracks originals and a failed assay supplies no usable category.",
-        "Failure does not reveal which targets were present. The model cannot diagnose a technical cause."
       ],
       "key": "Use a sentence each for sample absence, measurement error and an unevaluable test. A report of extra reads addresses only part of that chain.",
       "refs": [
         "limits",
         "origin"
-      ]
+      ],
+      "finding": "The chance of sampling no target stays at 36.77% for the original pool. The failed specimen has no valid result.",
+      "interpretation": "The two statements belong to different layers. The sampling model tracks originals and a failed assay supplies no usable category."
     },
     {
       "id": "B",
-      "title": "What is the right denominator?",
+      "title": "Incomplete outcomes and landmark eligibility",
       "story": "A team reports 97.71% NPV for a year, then admits that 25 people with negative results had no complete one-year reference. Another team begins its analysis on day 150.",
-      "question": "Which revision respects both changes?",
       "steps": [
         [
           5,
-          "Recover the 10% and 1% population tables. Hide 25 outcomes."
+          "Predictive values at one year"
         ],
         [
           6,
-          "Compare day 30 with day 150. Identify the test and eligibility exclusions."
+          "Landmark populations"
         ]
-      ],
-      "options": [
-        "Report the partial-data bounds and specify a new day 150 risk set.",
-        "Keep 97.71% and count everyone without a recorded event as event-free.",
-        "Use 830/850 as an unbiased estimate for all negatives."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Among 875 negatives the known event-free count is 830 and the maximum is 855. In the separate timeline example five people qualify at day 150 and four have valid results.",
-        "This gives all 25 unresolved outcomes the same unverified value.",
-        "The complete records alone do not show that their outcomes represent the missing group."
       ],
       "key": "Report the one-year reference, missing count and bounds of 94.86% to 97.71%. Keep the eight-person timeline separate from the reference table.",
       "refs": [
         "censor",
         "competing",
         "guarantee"
-      ]
+      ],
+      "finding": "Missing outcomes bound the estimate. Moving the time origin to day 150 also changes the risk set.",
+      "interpretation": "Among 875 negatives the known event-free count is 830 and the maximum is 855. In the separate timeline example five people qualify at day 150 and four have valid results."
     },
     {
       "id": "C",
-      "title": "Does acting earlier help?",
+      "title": "Intervention effects in selected populations",
       "story": "A marker strongly separates recurrence risk in one cohort. A colleague proposes using that difference as the expected benefit of acting on a positive result in every disease.",
-      "question": "Which evidence design fits the proposed claim?",
       "steps": [
         [
           7,
-          "Compare the two AML methods with plasma surveillance."
+          "Assay definitions across studies"
         ],
         [
           8,
-          "Identify when DYNAMIC and IMvigor011 assigned people."
+          "Enrollment and treatment assignment"
         ],
         [
           9,
-          "Compare the primary endpoints of ALTAIR and IMvigor011."
+          "Endpoint comparisons"
         ]
-      ],
-      "options": [
-        "The higher event rate in marker-positive people measures the effect of intervention.",
-        "The AML consensus defines a universal threshold for all settings.",
-        "Use the specific randomized action and comparator within the population actually assigned."
-      ],
-      "answer": 2,
-      "feedback": [
-        "Different baseline risks can generate this contrast without any treatment effect.",
-        "A consensus defines interpretation within particular settings. It cannot supply an intervention contrast in a different cancer.",
-        "A strategy trial and a selected-positive trial answer distinct questions. Keep the action, comparator, timing and eligible population together."
       ],
       "key": "DYNAMIC evaluated a decision strategy. IMvigor011 and ALTAIR studied particular interventions among selected participants with different diseases. An AML assay definition cannot substitute for any of those comparisons.",
       "refs": [
@@ -105,73 +73,51 @@
         "imvigor011-2025",
         "altair-2026",
         "eln"
-      ]
+      ],
+      "finding": "The randomized action and comparator define the treatment effect within the population actually assigned.",
+      "interpretation": "A strategy trial and a selected-positive trial answer distinct questions. Keep the action, comparator, timing and eligible population together."
     }
   ],
   "capstone": {
-    "title": "Audit the claim",
+    "title": "Lead time and survival",
     "claim": "A negative result rules out relapse, and 60 days of lead time proves better survival.",
-    "intro": "Review this statement as if it were a figure caption. Choose the defensible line in each pair. Then compare your reasoning with the worked answer.",
+    "intro": "The fictional P01 timeline connects a day 30 result with later imaging. The original claim conflates detection, prognosis and treatment benefit.",
     "parts": [
       {
         "label": "Specimen and timing",
-        "options": [
-          "Day 30 plasma was undetected in the fictional postsurgical record.",
-          "All disease was absent on day 30."
-        ],
-        "answer": 0,
         "explain": "Undetected refers to a particular specimen, marker, time and method.",
-        "lab": 4
+        "lab": 4,
+        "finding": "The day 30 plasma test detected no ctDNA."
       },
       {
         "label": "Sampling",
-        "options": [
-          "Detection is guaranteed when the expected count is one.",
-          "At 1,000 templates and p = 0.001, the probability of no targets is 36.77%."
-        ],
-        "answer": 1,
         "explain": "This is an ideal independent sampling model. Analytical failures require separate evidence.",
-        "lab": 1
+        "lab": 1,
+        "finding": "At 1,000 templates and p = 0.001, the probability of no targets is 36.77%."
       },
       {
         "label": "One-year outcomes",
-        "options": [
-          "A negative result was followed by recurrence in 20 of 875 people in the complete example.",
-          "The 36.77% sampling probability is the recurrence risk."
-        ],
-        "answer": 0,
         "explain": "Of the 875 negative results, 855 were event-free and 20 had recurrence by one year.",
-        "lab": 5
+        "lab": 5,
+        "finding": "A negative result was followed by recurrence in 20 of 875 people in the complete example."
       },
       {
         "label": "Missingness",
-        "options": [
-          "A missing day 90 result is the same as a measured negative.",
-          "Day 90 supplies no observed result. A later detection cannot date biological onset."
-        ],
-        "answer": 1,
         "explain": "P01 had no collection at day 90. A failed sample would be a separate reason for having no usable result.",
-        "lab": 4
+        "lab": 4,
+        "finding": "Day 90 supplies no observed result. A later detection cannot date biological onset."
       },
       {
         "label": "Time difference",
-        "options": [
-          "Day 150 detection to day 210 imaging is a 60-day observation gap.",
-          "Survival increased by 60 days."
-        ],
-        "answer": 0,
         "explain": "Earlier observation can change lead time even if the date of death never changes.",
-        "lab": 4
+        "lab": 4,
+        "finding": "Day 150 detection to day 210 imaging is a 60-day observation gap."
       },
       {
         "label": "Benefit and population",
-        "options": [
-          "A prognostic association establishes a survival benefit for everyone tested.",
-          "Compare the specified action with an alternative under random assignment and retain the eligibility conditions."
-        ],
-        "answer": 1,
         "explain": "A strategy comparison and a trial confined to eligible positive participants target different populations. Assess harms and the actual survival endpoint.",
-        "lab": 8
+        "lab": 8,
+        "finding": "Compare the specified action with an alternative under random assignment and retain the eligibility conditions."
       }
     ],
     "conclusion": "In this fictional sequence a plasma result was undetected on day 30, unobserved on day 90 and detected on day 150. The first positive scan came 60 days later. Neither the initial result nor the interval settles the eventual outcome. A survival claim needs a comparison of defined actions in the population of interest.",

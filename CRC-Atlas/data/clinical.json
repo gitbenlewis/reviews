@@ -2,12 +2,11 @@
   "chapters": [
     {
       "number": 19,
-      "title": "What surgery can establish",
-      "question": "Two colon specimens have no positive nodes. Why does the team ask how many were examined?",
-      "takeaway": "A negative node report depends on the sampling. Read the depth of invasion, adequacy of resection, complications and repair status before interpreting recurrence risk.",
+      "title": "Surgical pathology and recurrence",
+      "takeaway": "A negative nodal assessment depends on the nodes sampled. Invasion depth, adequacy of resection, complications and mismatch repair status also shape the interpretation of recurrence risk.",
       "sections": [
         {
-          "title": "Start with the operative question",
+          "title": "Extent of the tumor at surgery",
           "text": "A fictional ascending colon mass touches the abdominal wall on CT. The surgeon wants to know whether both can be removed together with a clear margin. Before that decision, imaging looks for distant disease and the team assesses whether the person can tolerate the proposed operation. Technical resectability and fitness for surgery can give different answers. Obstruction, perforation or severe bleeding can change the immediate priority.",
           "refs": [
             "c-34775402",
@@ -15,7 +14,7 @@
           ]
         },
         {
-          "title": "Preserve the plane of invasion",
+          "title": "Resection and the plane of invasion",
           "text": "Oncologic colectomy removes the affected bowel with its draining mesocolon and regional nodes. An adherent neighboring structure may contain invasion or only inflammation. When a curative resection is feasible, removing the adherent area in one piece lets pathology examine the interface. Peeling a tumor away can disrupt that plane. R0 denotes no residual tumor by gross or microscopic assessment. Even this finding cannot exclude every cell elsewhere.",
           "refs": [
             "c-34775402",
@@ -23,7 +22,7 @@
           ]
         },
         {
-          "title": "Count what was examined",
+          "title": "Nodes examined in the resection specimen",
           "text": "Imagine two resection reports, both pT3 N0 with no distant disease. The first lists 18 negative nodes and the second lists seven. Both describe extension through the muscular wall, but the smaller sample leaves more uncertainty about occult nodal disease. In untreated colon cancer, fewer than 12 examined nodes is a high-risk feature in the ASCO stage II framework. It can prompt a further search of the specimen. It cannot turn an unobserved metastasis into a positive node.",
           "refs": [
             "c-34775402",
@@ -31,14 +30,14 @@
           ]
         },
         {
-          "title": "Separate the reasons for concern",
+          "title": "Sources of risk in stage II disease",
           "text": "The ASCO guideline gives T4 invasion particular weight in a discussion of adjuvant chemotherapy. Other features include obstruction or perforation, invasion of vessels or nerves, high-grade budding, poor differentiation and limited node sampling. Budding describes isolated cells or small clusters at the invasive edge. Repair status modifies interpretation. Poor differentiation alone does not carry the same high-risk meaning in mismatch repair-deficient disease.",
           "refs": [
             "c-34936379"
           ]
         },
         {
-          "title": "Translate a relative effect cautiously",
+          "title": "Relative and absolute effects in QUASAR",
           "text": "In QUASAR the risk ratio for death with fluorouracil-based treatment versus observation was 0.82. If the untreated risk over a fixed interval were 20%, applying that ratio would give 16.4%, an absolute difference of 3.6 points. At 10% it would give 8.2%, a difference of 1.8 points. Both are illustrations. The study included rectal primaries and some disease outside stage II. Risk features and molecular testing affect how closely a present-day case resembles those participants.",
           "refs": [
             "c-18083404",
@@ -46,52 +45,22 @@
           ]
         },
         {
-          "title": "Ask what repair testing changes",
+          "title": "Implications of mismatch repair status",
           "text": "For resected stage II disease with deficient mismatch repair (dMMR) or high microsatellite instability (MSI-H), the ASCO guideline advises against routine adjuvant chemotherapy. When additional high-risk findings lead to a decision to treat, the guideline favors an oxaliplatin-containing regimen. The evidence in stage III disease comes from a different population. The same stain result does not make the two postoperative questions interchangeable.",
           "refs": [
             "c-34936379",
             "c-41880612"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Seven nodes from an untreated pT3 colon resection are all negative. What does that imply?",
-          "choices": [
-            "Stage III is established",
-            "Nodal sampling is limited and occult involvement remains possible",
-            "No regional disease could have been missed"
-          ],
-          "correct": 1,
-          "explanation": "Fewer than 12 examined nodes raises concern about the completeness of staging. It supplies no positive node.",
-          "refs": [
-            "c-34775402",
-            "c-34936379"
-          ]
-        },
-        {
-          "question": "Which detail matters when interpreting poor differentiation as the only proposed high-risk feature in stage II?",
-          "choices": [
-            "The day the report was signed",
-            "Whether the tumor is larger than 4 cm",
-            "Whether the tumor is mismatch repair deficient"
-          ],
-          "correct": 2,
-          "explanation": "The stage II guideline treats poor differentiation differently in dMMR or MSI-H tumors. T4 invasion is a separate finding.",
-          "refs": [
-            "c-34936379"
-          ]
-        }
       ]
     },
     {
       "number": 20,
-      "title": "Three months or six after colectomy",
-      "question": "If two courses give similar five-year survival, what could still make the shorter course fail its trial?",
-      "takeaway": "Duration trials set a limit on the possible loss of benefit. The confidence interval, the chemotherapy regimen and cumulative nerve injury all affect interpretation.",
+      "title": "Duration of chemotherapy after colectomy",
+      "takeaway": "Duration trials set a limit on the possible loss of benefit. The confidence interval, chemotherapy regimen and cumulative nerve injury affect the comparison of three and six months.",
       "sections": [
         {
-          "title": "Define the treatment being shortened",
+          "title": "Treatment duration in stage III disease",
           "text": "Stage III colon cancer includes regional nodal disease or qualifying tumor deposits without distant metastases. After resection, adjuvant therapy aims to reduce later recurrence. FOLFOX combines fluorouracil, folinic acid (leucovorin) and oxaliplatin. CAPOX replaces the fluorouracil infusion and leucovorin with oral capecitabine, a precursor of fluorouracil. Both regimens expose sensory nerves to oxaliplatin. Persistent numbness can interfere with fastening buttons or walking on uneven ground.",
           "refs": [
             "c-nci-colon",
@@ -100,7 +69,7 @@
           ]
         },
         {
-          "title": "Find the earlier comparison",
+          "title": "Oxaliplatin in MOSAIC",
           "text": "MOSAIC asked what adding oxaliplatin to fluorouracil and leucovorin could achieve. Among stage III participants, estimated ten-year overall survival was 67.1% with the addition and 59.0% without it. The stage II analysis showed no comparable survival gain. The later duration question keeps oxaliplatin in both groups. Reading those experiments together explains why a three-month course should never be described as observation.",
           "refs": [
             "c-15175436",
@@ -108,14 +77,14 @@
           ]
         },
         {
-          "title": "Read the margin before the point estimate",
+          "title": "The noninferiority margin in IDEA",
           "text": "The IDEA collaboration pooled six randomized duration trials. An upper 95% confidence bound at or below 1.12 for the hazard ratio of recurrence or death would establish noninferiority of three months. In the primary pooled analysis the estimate was 1.07 and the upper bound was 1.15. The point estimate met the desired tolerance, but plausible effects still extended beyond it. Failure to establish noninferiority leaves open how much efficacy differs.",
           "refs": [
             "c-29590544"
           ]
         },
         {
-          "title": "Keep the subgroup labels attached",
+          "title": "Duration effects by regimen",
           "text": "For CAPOX the duration hazard ratio was 0.95 (95% CI 0.85–1.06). For FOLFOX it was 1.16 (1.06–1.26). Regimen choice generally preceded or accompanied randomization to duration. Differences between the groups receiving each regimen could reflect the patients or trials in which it was chosen. In a separate exploratory analysis, T1–3 N1 disease carried less recurrence risk than T4 or N2 disease. Both categories belonged to stage III.",
           "refs": [
             "c-29590544",
@@ -123,7 +92,7 @@
           ]
         },
         {
-          "title": "Count days with symptoms as well as years alive",
+          "title": "Neurotoxicity and symptom burden",
           "text": "In IDEA, at least grade 2 neurotoxicity with FOLFOX occurred in 16.6% with three months and 47.7% with six. Longer follow-up found five-year survival estimates within half a percentage point across all regimens, yet overall noninferiority was not established for survival. Ask which symptoms persist after treatment and how participants value avoiding them. The high-risk stage II duration analysis used its own statistical margin and included some rectal cancers.",
           "refs": [
             "c-29590544",
@@ -132,38 +101,10 @@
           ]
         },
         {
-          "title": "Distinguish host metabolism from tumor biology",
+          "title": "DPD and drug metabolism",
           "text": "The enzyme dihydropyrimidine dehydrogenase (DPD) clears most fluorouracil. Inherited variants in DPYD can lower its activity and expose normal tissues to dangerous toxicity early in treatment. The FDA safety update calls for testing before fluorouracil or capecitabine unless immediate treatment is necessary and warns against use in specified complete deficiencies. A tumor mismatch repair test cannot answer this safety question.",
           "refs": [
             "c-dpd"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "The point estimate for a shorter course is 1.07, with a 95% upper bound of 1.15. The trial requires an upper bound no higher than 1.12. What follows?",
-          "choices": [
-            "Noninferiority has not been established",
-            "The point estimate alone establishes noninferiority",
-            "The two durations must have identical survival"
-          ],
-          "correct": 0,
-          "explanation": "The rule concerns the interval. It permits a range of effects that still includes losses larger than the chosen margin.",
-          "refs": [
-            "c-29590544"
-          ]
-        },
-        {
-          "question": "Why does the CAPOX subgroup in IDEA fail to establish that CAPOX is superior to FOLFOX?",
-          "choices": [
-            "It contained no participants receiving oxaliplatin",
-            "Duration was randomized and regimen selection generally was not",
-            "It measured only blood biomarkers"
-          ],
-          "correct": 1,
-          "explanation": "Within-regimen duration results do not identify the effect of switching regimens in the same population.",
-          "refs": [
-            "c-29590544"
           ]
         }
       ]
@@ -171,11 +112,10 @@
     {
       "number": 21,
       "title": "Immunity before and after colon surgery",
-      "question": "A dMMR colon tumor has been removed with clear margins. What can an immunotherapy trial still measure?",
       "takeaway": "After resection ATOMIC counted time to recurrence or death. Before surgery NICHE-2 could also examine the treated tumor bed. These outcomes require different observations.",
       "sections": [
         {
-          "title": "Put the operation on the timeline",
+          "title": "Mismatch repair testing at surgery",
           "text": "In a fictional case, mismatch repair stains on a colectomy show loss in tumor nuclei with staining in nearby lymphocytes. Two regional nodes contain tumor. There is no evident distant disease and the margins are clear. The team can follow this stage III case for recurrence. It cannot measure how much the original mass shrinks during postoperative treatment, because the mass has already been removed.",
           "refs": [
             "c-41880612",
@@ -183,7 +123,7 @@
           ]
         },
         {
-          "title": "Reconstruct ATOMIC",
+          "title": "The randomized comparison in ATOMIC",
           "text": "All 712 participants had completely resected stage III dMMR colon cancer. Both groups were assigned six months of modified FOLFOX6. The experimental group also received the PD-L1 antibody atezolizumab during chemotherapy and continued it for a further six months. Disease-free survival ran from randomization to recurrence or death from any cause. The design estimates the effect of the full strategy. It has no group that stopped just the antibody after six months.",
           "refs": [
             "c-41880612",
@@ -191,7 +131,7 @@
           ]
         },
         {
-          "title": "Explain the two ways of counting",
+          "title": "Event counts and survival estimates",
           "text": "At the February 2025 cutoff there were 46 events among 355 assigned atezolizumab and chemotherapy, and 81 among 357 assigned chemotherapy alone. The three-year disease-free estimates were 86.3% and 76.2%. Participants had unequal observation time, so subtracting each raw event fraction from one gives a different calculation. The hazard ratio of 0.50 compares event rates among people still at risk. The absolute difference at three years was 10.1 percentage points.",
           "refs": [
             "c-41880612",
@@ -199,7 +139,7 @@
           ]
         },
         {
-          "title": "Read the survival and harm records separately",
+          "title": "Overall survival and toxicity",
           "text": "Overall survival remained uncertain at that analysis, with a death hazard ratio of 0.90 (95% CI 0.55–1.47). By treatment received, 291/346 (84.1%) versus 240/334 (71.9%) had grade 3 or 4 events of any cause. Four assigned to the combination received chemotherapy alone and counted with that group for safety. In October 2026 the US indication specified a fluoropyrimidine and oxaliplatin with atezolizumab. The intravenous and subcutaneous products have different age and weight limits. Only one child entered the pivotal trial.",
           "refs": [
             "c-41880612",
@@ -208,7 +148,7 @@
           ]
         },
         {
-          "title": "Move the first treatment earlier",
+          "title": "Preoperative chemotherapy in FOxTROT",
           "text": "In FOxTROT, giving part of the chemotherapy before surgery reduced residual or recurrent disease by two years in the overall operable colon population. A small number developed obstruction requiring earlier surgery. The dMMR subgroup showed little apparent chemotherapy benefit. A different preoperative study, NICHE-2, used checkpoint blockade in dMMR disease and kept the operation in the plan. The studies selected different tumors and cannot rank the two regimens.",
           "refs": [
             "c-36657089",
@@ -216,8 +156,8 @@
           ]
         },
         {
-          "title": "Examine the tumor bed",
-          "text": "In NICHE-2, 113 of 115 treated participants had timely surgery. Among 111 evaluated for efficacy, 75 had no viable tumor and 105 had at most 10% viable tumor. The 75 are included in the 105. At longer follow-up the estimated three-year disease-free survival from surgery was 100%. This encouraging single-arm observation still includes the effect of surgery. AZUR-2 also retains surgery. It is testing perioperative dostarlimab against surgery first in resectable dMMR or MSI-high cT4 N0 or stage III colon cancer. Its planned event-free endpoint includes toxicity that rules out surgery.",
+          "title": "Tumor bed findings in NICHE-2",
+          "text": "In NICHE-2, 113 of 115 treated participants had timely surgery. Among 111 evaluated for efficacy, 75 had no viable tumor and 105 had at most 10% viable tumor. The 75 are included in the 105, leaving 30 with some viable tumor within the 10% threshold. At longer follow-up the estimated three-year disease-free survival from surgery was 100%. This encouraging single-arm observation still includes the effect of surgery. AZUR-2 also retains surgery. It is testing perioperative dostarlimab against surgery first in resectable dMMR or MSI-high cT4 N0 or stage III colon cancer. Its planned event-free endpoint includes toxicity that rules out surgery.",
           "refs": [
             "c-38838311",
             "c-42906564",
@@ -225,45 +165,15 @@
             "c-41492912"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why can an ATOMIC event count differ from one minus the reported three-year disease-free percentage?",
-          "choices": [
-            "Only patients with measurable residual tumors entered",
-            "Every event after randomization occurred exactly at three years",
-            "The fixed-time estimate accounts for unequal observation times"
-          ],
-          "correct": 2,
-          "explanation": "A time-to-event curve uses the risk set at each event time. The crude count includes observed events across the available follow-up.",
-          "refs": [
-            "c-41880612",
-            "c-atomic-label"
-          ]
-        },
-        {
-          "question": "How many NICHE-2 participants with a major pathologic response still had some viable tumor?",
-          "choices": [
-            "75",
-            "30",
-            "105"
-          ],
-          "correct": 1,
-          "explanation": "Major response included complete response. Of 105 with at most 10% viable tumor, 75 had none, leaving 30 with some residual tumor.",
-          "refs": [
-            "c-38838311"
-          ]
-        }
       ]
     },
     {
       "number": 22,
-      "title": "Can a postoperative blood test change care?",
-      "question": "What would make a test useful even if it never prevents a recurrence itself?",
+      "title": "Postoperative testing and adjuvant treatment decisions",
       "takeaway": "A decision strategy can reduce chemotherapy exposure while preserving an outcome within a prespecified margin. The acceptable loss and the test schedule belong to each trial.",
       "sections": [
         {
-          "title": "Define a usable negative result",
+          "title": "Requirements for an informative negative result",
           "text": "A tumor-informed assay starts with variants identified in the resection specimen and looks for their signal in plasma. A valid sample with no detectable circulating tumor DNA (ctDNA) leaves open the possibility of microscopic disease. A missed draw or failed assay provides no negative measurement. Record when blood was collected, what the assay tracked and whether any other treatment had started by then.",
           "refs": [
             "c-35657320",
@@ -272,7 +182,7 @@
           ]
         },
         {
-          "title": "Randomize the decision rule",
+          "title": "The randomized decision rule in DYNAMIC",
           "text": "DYNAMIC randomized 455 people with stage II colon cancer. In the guided group detection at week 4 or 7 after surgery prompted chemotherapy. The comparison used conventional clinicopathologic assessment. The result was a policy comparison in 441 analyzed participants. The separate question of chemotherapy versus observation among people with detectable DNA would require randomization within that group.",
           "refs": [
             "c-35657320",
@@ -280,7 +190,7 @@
           ]
         },
         {
-          "title": "Look at both parts of the result",
+          "title": "Chemotherapy use and recurrence outcomes",
           "text": "Chemotherapy use was 15% with the guided policy and 28% under standard management. Two-year recurrence-free survival was 93.5% and 92.4%. The confidence interval for the difference extended down to −4.1 percentage points, inside the trial’s −8.5 point limit. At five years the estimates were 88% and 87%. Following the same participants longer gives additional time information without adding another independent sample.",
           "refs": [
             "c-35657320",
@@ -288,7 +198,7 @@
           ]
         },
         {
-          "title": "Change the stage and repeat the test",
+          "title": "Stage III disease in DYNAMIC-III",
           "text": "DYNAMIC-III sampled plasma 5–6 weeks after surgery for stage III disease. Among the 702 negative participants, de-escalation reduced oxaliplatin exposure and hospitalizations. Three-year recurrence-free survival was 85.3% versus 88.1%. The lower confidence limit of −8.0 points crossed the −7.5 point boundary. The stage II result cannot supply a different margin or resolve the stage III uncertainty.",
           "refs": [
             "c-41115959",
@@ -305,7 +215,7 @@
           ]
         },
         {
-          "title": "Separate two trials called CIRCULATE",
+          "title": "Distinct CIRCULATE protocols",
           "text": "NRG-GI008, also called CIRCULATE-US, has its own protocol for resected stage IIB, IIC or III repair-proficient or microsatellite-stable colon cancer. It compares immediate treatment with a monitoring strategy in a ctDNA-negative cohort and tests more intensive chemotherapy in a positive cohort. The registry specifies different rules for when a positive blood test counts as an event. Planned comparisons cannot supply missing outcomes for either cohort.",
           "refs": [
             "c-circus-reg",
@@ -313,53 +223,22 @@
             "c-36260786"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A blood tube was never collected at week 7. What should the assay record show?",
-          "choices": [
-            "Missing observation",
-            "No tumor DNA detected",
-            "A confirmed conversion to negative"
-          ],
-          "correct": 0,
-          "explanation": "A negative result requires an evaluable specimen. Without one the trajectory remains incomplete.",
-          "refs": [
-            "c-35657320",
-            "c-39284954"
-          ]
-        },
-        {
-          "question": "Which question did stage II DYNAMIC directly randomize?",
-          "choices": [
-            "Whether more DNA means more residual cells",
-            "Whether to use the test-guided policy or standard management",
-            "Whether to treat each positive person or observe them"
-          ],
-          "correct": 1,
-          "explanation": "The trial assigned management policies. Marker-positive and marker-negative groups within a policy had different baseline risks.",
-          "refs": [
-            "c-35657320",
-            "c-40055522"
-          ]
-        }
       ]
     },
     {
       "number": 23,
-      "title": "A molecular signal before a visible recurrence",
-      "question": "A plasma test is positive while CT remains clear. What outcome would show that acting earlier helps?",
-      "takeaway": "A marker can separate recurrence risks without identifying a successful early intervention. Compare patients from a common starting point and preserve the original endpoint.",
+      "title": "Molecular evidence before visible recurrence",
+      "takeaway": "A marker can separate recurrence risks without identifying a successful early intervention. Comparisons depend on a common starting point and a consistent endpoint.",
       "sections": [
         {
-          "title": "Choose a landmark that everyone could reach",
+          "title": "The postoperative landmark in GALAXY",
           "text": "The updated GALAXY analysis included 2,240 people after resection. The prespecified molecular window extended from 2 to 10 weeks after surgery, before adjuvant treatment. There were 2,110 with an available window result. One death preceded the landmark, leaving 2,109 in the outcome comparison. Starting follow-up at the assessment aligns the risk period with when the marker became observable.",
           "refs": [
             "c-39284954"
           ]
         },
         {
-          "title": "Read prognosis before causality",
+          "title": "Prognostic value of a positive result",
           "text": "Of 336 marker-positive participants, 263 had an observed recurrence. Among 1,773 marker-negative participants, 233 recurred. The 24-month disease-free survival estimates from the landmark were 20.57% and 85.10%. The counts and the time-specific estimates answer different questions. GALAXY did not randomly assign treatment in those groups. Differences in stage, health and therapy could all influence the observed course.",
           "refs": [
             "c-39284954",
@@ -367,21 +246,21 @@
           ]
         },
         {
-          "title": "Look for the randomized intervention",
+          "title": "The randomized intervention in ALTAIR",
           "text": "ALTAIR enrolled 243 people with detectable ctDNA after standard management and no radiologic disease. Trifluridine and tipiracil were compared with placebo. Median investigator-assessed disease-free survival was 9.30 versus 5.55 months. The hazard ratio was 0.79 (95% CI 0.60–1.05). The primary test did not establish benefit. Grade 3 or worse adverse events affected 89 of 122 versus four of 121. Earlier intervention also means earlier exposure to harm.",
           "refs": [
             "c-42260101"
           ]
         },
         {
-          "title": "Keep a later reading in its place",
+          "title": "Independent review after database lock",
           "text": "After the database was locked, independent reviewers re-examined scans for 242 participants. They changed ten classifications and the nominal P value fell below 0.05. This unplanned assessment helps explain how sensitive the result was to judging recurrence. It cannot replace the prespecified local assessment. Counting both analyses as separate successes or failures would count almost everyone twice.",
           "refs": [
             "c-42260101"
           ]
         },
         {
-          "title": "Ask what detection changes",
+          "title": "Detection and outcomes in FACS",
           "text": "Conventional surveillance has a similar problem. In FACS, scheduled carcinoembryonic antigen (CEA) tests or CT increased operations for recurrence with curative intent compared with minimal follow-up. Cure was a different endpoint. In COLOFOL, five scheduled test rounds versus two did not demonstrate lower mortality at five or ten years. Neither comparison tested every possible response to an abnormal result.",
           "refs": [
             "c-24430319",
@@ -389,44 +268,15 @@
             "c-39570590"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which denominator belongs to the updated GALAXY landmark outcome analysis?",
-          "choices": [
-            "All 2,240 included participants",
-            "The 2,110 with a result before checking event timing",
-            "The 2,109 with a window result and eligible follow-up"
-          ],
-          "correct": 2,
-          "explanation": "The analysis excluded a death before the landmark. The larger populations answer questions about study inclusion and assay availability.",
-          "refs": [
-            "c-39284954"
-          ]
-        },
-        {
-          "question": "Which ALTAIR result governs the planned efficacy claim?",
-          "choices": [
-            "The original investigator assessment",
-            "The later assessment with a smaller P value",
-            "The mean of the two hazard ratios"
-          ],
-          "correct": 0,
-          "explanation": "The central review was added after database lock. It informs sensitivity to classification without changing the original test.",
-          "refs": [
-            "c-42260101"
-          ]
-        }
       ]
     },
     {
       "number": 24,
       "title": "Health after chemotherapy",
-      "question": "What can survivors learn from trials of exercise and aspirin when eligibility and outcomes differ?",
-      "takeaway": "Read survivorship studies with the same attention to selection and safety as drug trials. A structured program, a biomarker-selected intervention and routine follow-up answer different questions.",
+      "takeaway": "Survivorship studies differ in eligibility and safety assessment. A structured program, a biomarker-selected intervention and routine follow-up measure different aspects of life after treatment.",
       "sections": [
         {
-          "title": "Follow recovery beyond the next scan",
+          "title": "Function during recovery",
           "text": "A fictional survivor reports clear scans but has trouble using a keyboard after oxaliplatin and has stopped meeting friends for meals because of unpredictable bowel habits. Document symptom onset, daily impact, medications and support at home and work. Recurrence surveillance will not capture all of these effects. A shared care summary can identify who follows neuropathy, bowel symptoms, distress and prevention of additional cancers.",
           "refs": [
             "c-26348643",
@@ -434,21 +284,21 @@
           ]
         },
         {
-          "title": "Know what the exercise group received",
+          "title": "The exercise intervention in CHALLENGE",
           "text": "CHALLENGE assigned 889 people who had completed adjuvant chemotherapy for colon cancer to a three-year structured exercise program or health education materials. Participation involved sustained support for activity. Its randomized contrast cannot isolate the effect of one type of exercise. Eligibility after completion of chemotherapy also limits extrapolation to someone unable to complete that treatment.",
           "refs": [
             "c-40450658"
           ]
         },
         {
-          "title": "Separate a composite from survival",
+          "title": "The composite endpoint and overall survival",
           "text": "At five years the exercise group had a 6.4 percentage point advantage in disease-free survival. An event could be recurrence, another primary cancer or death. Overall survival was reported separately at eight years. Musculoskeletal adverse events occurred in 18.5% versus 11.5%. The duration of observation, event definition and capacity to participate matter as much as the headline percentage.",
           "refs": [
             "c-40450658"
           ]
         },
         {
-          "title": "Compare two aspirin experiments",
+          "title": "Two aspirin trials",
           "text": "ASCOLT studied 200 mg of aspirin daily versus placebo for three years after standard adjuvant treatment. The trial did not require a PI3K pathway alteration and did not show a statistically significant improvement in five-year disease-free survival. ALASCCA used 160 mg daily and selected tumors by somatic alterations. The principal comparison counted recurrences in people with prespecified PIK3CA hotspots in exons 9 or 20.",
           "refs": [
             "c-39824200",
@@ -456,52 +306,22 @@
           ]
         },
         {
-          "title": "Read the genomic denominator",
+          "title": "Genomic eligibility in ALASCCA",
           "text": "Of 2,980 ALASCCA participants with complete genomic data, 515 had group A hotspots. The randomized analysis of this group included 314. Three-year cumulative recurrence was 7.7% with aspirin versus 14.1% with placebo. The disease-free survival interval for that same group still included no effect. Severe events were more common with aspirin across both molecular groups. Bleeding risk and trial exclusions matter even for familiar nonprescription medicines.",
           "refs": [
             "c-40961426",
             "c-39824200"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which event could lower CHALLENGE disease-free survival without a colon cancer recurrence?",
-          "choices": [
-            "Stopping an exercise session",
-            "A change of physiotherapist",
-            "Diagnosis of a new primary cancer"
-          ],
-          "correct": 2,
-          "explanation": "The composite included another primary cancer, recurrence or death. Exercise attendance is a different measure.",
-          "refs": [
-            "c-40450658"
-          ]
-        },
-        {
-          "question": "Why can ASCOLT and ALASCCA give different impressions of aspirin?",
-          "choices": [
-            "Biomarker selection, timing, dose and principal outcomes differ",
-            "Both enrolled only PIK3CA hotspot carriers",
-            "Each reported the same overall survival endpoint"
-          ],
-          "correct": 0,
-          "explanation": "ALASCCA selected molecular groups and prioritized recurrence in group A. ASCOLT examined disease-free survival after adjuvant therapy in a broader population.",
-          "refs": [
-            "c-39824200",
-            "c-40961426"
-          ]
-        }
       ]
     },
     {
       "number": 25,
-      "title": "Reading the pelvic MRI",
-      "question": "Two rectal cancers are both cT3. Why might one be much harder to remove with clear margins?",
-      "takeaway": "Locate the primary and its extensions in relation to the planned surgical plane. Keep baseline MRI risk distinct from what pathology finds at the cut edge.",
+      "title": "Pelvic MRI and the surgical plane",
+      "takeaway": "Baseline MRI locates the primary and its extensions in relation to the anticipated surgical plane. Pathology describes the tissue actually present at the cut edge.",
       "sections": [
         {
-          "title": "Locate the tumor before assigning risk",
+          "title": "Tumor location in the pelvis",
           "text": "A report says “12 cm from the anal verge.” The team asks how the distance was measured, where the bowel turns into the sigmoid and where the peritoneum reflects off the rectum. These landmarks answer different questions. The sigmoid take-off helps distinguish a rectal from a sigmoid primary. The anterior peritoneal reflection helps identify which surface is covered by peritoneum. Below it, the relationship to the mesorectal fascia takes on particular importance.",
           "refs": [
             "c-41609770",
@@ -510,7 +330,7 @@
           ]
         },
         {
-          "title": "Look beyond the deepest point",
+          "title": "Findings in the mesorectum",
           "text": "The mesorectum is the fatty envelope around the rectum. It contains vessels, nodes and possible tumor deposits. In total mesorectal excision, or TME, surgery aims to remove the rectum and this envelope along an intact plane. On MRI, record how far tumor extends through the muscle wall and how close any concerning extension comes to the fascia around the envelope. The greatest depth and shortest clearance can occur at different positions.",
           "refs": [
             "c-41609770",
@@ -518,14 +338,14 @@
           ]
         },
         {
-          "title": "Name the structure closest to the fascia",
+          "title": "The structure nearest the fascia",
           "text": "Consider a primary 4 mm from the fascia and a vein expanded by tumor just 0.7 mm away. Under the 2026 European MRI consensus, extramural vascular invasion this close makes the fascia involved. A primary, deposit or irregular node with tumor extending beyond its capsule can also qualify at ≤1 mm. A smooth node close to the fascia alone does not meet that rule. Report the measured distance and the reason for concern.",
           "refs": [
             "c-41609770"
           ]
         },
         {
-          "title": "Keep stage and margin distinct",
+          "title": "Stage and resection margin",
           "text": "A cT3 tumor can reach the mesorectal fascia without invading another organ. Conversely, invasion of the peritoneal surface is T4a and direct invasion of a neighboring organ is T4b. For low tumors, map the sphincters and pelvic floor explicitly. The external sphincter and levator muscles affect the surgical plan in ways that an isolated height or node count cannot convey. Record suspicious lateral pelvic nodes separately because they may lie beyond a standard TME specimen.",
           "refs": [
             "c-41609770",
@@ -534,7 +354,7 @@
           ]
         },
         {
-          "title": "Follow the prediction to the specimen",
+          "title": "MRI predictions and pathology findings",
           "text": "In the MERCURY follow-up, MRI evidence of an involved radial margin was associated with worse survival. That association helps identify risk before treatment. A pathologist measures the actual circumferential resection margin on the excised specimen. Therapy, the plane of surgery and limits of imaging can all change the correspondence. If no operation occurs, there is no specimen on which to declare a negative resection margin.",
           "refs": [
             "c-24276776",
@@ -542,45 +362,15 @@
             "c-37647138"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which finding changes the margin assessment in the example with 4 mm of primary clearance?",
-          "choices": [
-            "Twelve centimeters of reported tumor height",
-            "Tumor in a vein 0.7 mm from the fascia",
-            "The absence of a liver lesion"
-          ],
-          "correct": 1,
-          "explanation": "The closest malignant extension can be in a vessel beyond the bowel wall. Its distance counts under the specified MRI criteria.",
-          "refs": [
-            "c-41609770"
-          ]
-        },
-        {
-          "question": "MRI suggests an involved mesorectal fascia. What can be concluded before surgery?",
-          "choices": [
-            "The pathologic margin is already positive",
-            "The primary must invade an adjacent organ",
-            "The planned dissection deserves review for possible margin involvement"
-          ],
-          "correct": 2,
-          "explanation": "Fascia proximity can occur in T3 disease. The pathologic margin depends on the specimen ultimately removed.",
-          "refs": [
-            "c-41609770",
-            "c-24276776"
-          ]
-        }
       ]
     },
     {
       "number": 26,
-      "title": "Putting treatment in sequence",
-      "question": "How can a trial reduce the total number of treatment failures and still raise concern about pelvic recurrence?",
-      "takeaway": "Draw each treatment schedule and separate local recurrence, distant spread and survival. Read the original composite endpoint beside its components.",
+      "title": "Treatment sequencing in rectal cancer",
+      "takeaway": "Local recurrence, distant spread and survival can respond differently to a change in treatment sequence. Individual events help explain a composite endpoint.",
       "sections": [
         {
-          "title": "Begin with two threats",
+          "title": "Local and distant recurrence",
           "text": "For a low rectal adenocarcinoma with extramural vascular invasion, the team is concerned both about securing a clear local margin and about distant relapse. Radiation targets the pelvis. Systemic drugs can reach disease elsewhere. The anatomy, repair status and treatment goals matter before choosing a sequence. The ASCO guideline discusses total neoadjuvant therapy for lower or higher-risk locally advanced, repair-proficient disease. It considers immunotherapy separately for MSI-high or repair-deficient disease.",
           "refs": [
             "c-39116386",
@@ -588,7 +378,7 @@
           ]
         },
         {
-          "title": "Move the same component earlier",
+          "title": "Earlier delivery of treatment",
           "text": "The German CAO/ARO/AIO-94 trial compared fluorouracil-based chemoradiation before or after surgery. At five years, local relapse estimates were 6% and 13%, while overall survival was 76% and 74%. The later report still found a local difference without a significant survival difference. Pelvic control matters to a person facing pain, obstruction or another operation even when distant disease drives many deaths.",
           "refs": [
             "c-15496622",
@@ -597,7 +387,7 @@
           ]
         },
         {
-          "title": "Name what comes before what",
+          "title": "Sequence of total neoadjuvant therapy",
           "text": "In total neoadjuvant therapy, systemic chemotherapy and pelvic radiation are delivered before the intended operation or definitive response assessment. Induction means chemotherapy first. Consolidation means chemotherapy after radiation. A short course of radiation and a longer course with a concurrent radiosensitizing drug differ in more than appointment count. Compare the planned drugs, intervals and reassessment as well as the radiation schedule.",
           "refs": [
             "c-39116386",
@@ -606,14 +396,14 @@
           ]
         },
         {
-          "title": "Open the RAPIDO composite",
+          "title": "Components of the RAPIDO endpoint",
           "text": "RAPIDO selected MRI high-risk disease. Five radiation fractions, chemotherapy and surgery reduced three-year disease-related treatment failure to 23.7% versus 30.4% with long-course chemoradiation, surgery and optional postoperative drugs. The first qualifying event could be locoregional failure, distant metastasis, another colorectal primary or treatment-related death. A reduction in a frequent component can outweigh an increase in another component. Preoperative severe diarrhea was more frequent with the short-course strategy.",
           "refs": [
             "c-33301740"
           ]
         },
         {
-          "title": "Ask who remained at risk locally",
+          "title": "Population at risk for local recurrence",
           "text": "At longer follow-up, RAPIDO investigators examined recurrence after removal of all gross tumor. It occurred in 44 of 431 after the short-course strategy and 26 of 428 after the comparator. This narrower analysis excludes people who never reached that surgical result. The broader local-failure analysis counted 54 of 460 and 36 of 446. Keep the initial composite, broad local failure and recurrence after resection in separate columns.",
           "refs": [
             "c-36661037",
@@ -621,38 +411,8 @@
           ]
         },
         {
-          "title": "Recognize a different intensification",
+          "title": "Treatment intensification in PRODIGE 23",
           "text": "PRODIGE 23 added preoperative modified FOLFIRINOX before long-course chemoradiation and shortened postoperative chemotherapy. Both groups still had planned surgery and postoperative drugs. In fit participants aged 18–75 with cT3 or cT4 M0 disease, the induction strategy improved disease-free survival and later overall survival. Induction carried risks including neutropenia and diarrhea. The study did not randomize its regimen against RAPIDO or against nonoperative care.",
-          "refs": [
-            "c-33862000",
-            "c-38986769"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Why can a favorable RAPIDO composite coexist with more recurrences after resection?",
-          "choices": [
-            "Components can move in different directions and the resected subset differs",
-            "Every recurrence must have occurred after the original trial closed",
-            "The composite counted only pelvic recurrences"
-          ],
-          "correct": 0,
-          "explanation": "The early composite included distant and other failures. The later recurrence comparison required macroscopically complete resection.",
-          "refs": [
-            "c-33301740",
-            "c-36661037"
-          ]
-        },
-        {
-          "question": "What did the experimental group in PRODIGE 23 retain?",
-          "choices": [
-            "Observation in place of surgery for every responder",
-            "Radiation as the only preoperative treatment",
-            "Chemoradiation, surgery and postoperative chemotherapy"
-          ],
-          "correct": 2,
-          "explanation": "Induction chemotherapy was added and the postoperative component shortened. The survival result applies to that comparison.",
           "refs": [
             "c-33862000",
             "c-38986769"
@@ -662,12 +422,11 @@
     },
     {
       "number": 27,
-      "title": "When radiation was selective",
-      "question": "A patient in PROSPECT started with chemotherapy. What had to happen before the team could proceed directly to surgery?",
+      "title": "Selective use of radiation",
       "takeaway": "PROSPECT tested a monitored strategy in selected surgical candidates. The option to add chemoradiation was built into the comparison.",
       "sections": [
         {
-          "title": "Check the intended operation",
+          "title": "The intended operation in PROSPECT",
           "text": "PROSPECT enrolled people with clinical T2 node-positive or T3 rectal cancer for whom sphincter-sparing surgery was considered feasible. T4 extension, bulky nodal disease meeting the trial exclusion and tumor within 3 mm of the radial margin were among the reasons for exclusion. A lesion 2 mm from the margin could therefore fall outside the trial even without meeting a modern MRI definition of involved fascia. Trial eligibility and imaging terminology serve different purposes.",
           "refs": [
             "c-37272534",
@@ -675,59 +434,31 @@
           ]
         },
         {
-          "title": "Follow the response rule",
+          "title": "The response rule",
           "text": "One strategy began with six cycles of FOLFOX. Restaging used imaging and clinical assessment to estimate shrinkage of the primary. A reduction below 20% or stopping chemotherapy because of toxicity triggered chemoradiation before surgery. A 15% decrease and a 25% decrease would take different paths if treatment was otherwise completed. Neither finding establishes disappearance of the tumor. The comparison group began with planned fluoropyrimidine chemoradiation.",
           "refs": [
             "c-37272534"
           ]
         },
         {
-          "title": "Keep the rescue option in the analysis",
+          "title": "Selective radiation in the randomized comparison",
           "text": "Of 1,194 people assigned, 1,128 began treatment and entered the primary comparison. In the FOLFOX strategy, 53 of 585 received preoperative chemoradiation and another eight received it postoperatively. Moving those 53 into the comparator would place poor responders or people with intolerance in a group to which they had never been assigned. It would answer a different question and undermine randomization.",
           "refs": [
             "c-37272534"
           ]
         },
         {
-          "title": "Read the noninferiority margin",
+          "title": "The noninferiority margin",
           "text": "The trial asked whether the risk of recurrence or death with selective radiation stayed within a prespecified limit relative to routine chemoradiation. The hazard ratio was 0.92 with a 90.2% confidence interval of 0.74–1.14. The upper limit was below 1.29, the trial boundary. Five-year disease-free estimates were 80.8% and 78.6%. The interval includes 1, so this comparison also accommodates no difference.",
           "refs": [
             "c-37272534"
           ]
         },
         {
-          "title": "Ask about burden at more than one visit",
+          "title": "Symptom burden across visits",
           "text": "During preoperative therapy, participants assigned to FOLFOX reported less diarrhea and more neuropathy and nausea. A year after surgery, fatigue and neuropathy favored the FOLFOX strategy, and a subset reported better sexual function. The treatments and the reporting groups changed over time. Compare symptoms at matching times and distinguish the detailed function questionnaires from overall quality-of-life scores.",
           "refs": [
             "c-37270691",
-            "c-37272534"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A PROSPECT participant completes FOLFOX with an estimated 15% reduction. What was the study rule?",
-          "choices": [
-            "Start watch-and-wait",
-            "Add preoperative chemoradiation",
-            "Reclassify the participant into the original comparator"
-          ],
-          "correct": 1,
-          "explanation": "Less than 20% shrinkage triggered chemoradiation within the original selective strategy. Surgery remained part of the plan.",
-          "refs": [
-            "c-37272534"
-          ]
-        },
-        {
-          "question": "Which value established noninferiority under this design?",
-          "choices": [
-            "The upper confidence limit of 1.14 lay below 1.29",
-            "The lower confidence limit of 0.74 lay below 1",
-            "The point estimate was exactly 1"
-          ],
-          "correct": 0,
-          "explanation": "The prespecified upper boundary limited how much relative harm could remain compatible with the interval. It did not require superiority.",
-          "refs": [
             "c-37272534"
           ]
         }
@@ -735,12 +466,11 @@
     },
     {
       "number": 28,
-      "title": "What watch-and-wait requires",
-      "question": "If a rectal tumor can no longer be seen, what does the team need to learn at the next visit?",
-      "takeaway": "Clinical response is a judgment drawn from several observations. Organ preservation depends on sustained control, reliable follow-up and the ability to act on regrowth.",
+      "title": "Response assessment and watch-and-wait",
+      "takeaway": "Clinical response draws on several observations. Organ preservation depends on sustained control, reliable follow-up and the ability to act on regrowth.",
       "sections": [
         {
-          "title": "Use more than a view of the surface",
+          "title": "Components of response assessment",
           "text": "At restaging, examination can detect a firm nodule, endoscopy can show a scar or ulcer, and pelvic MRI can assess the wall, surrounding tissues and nodes. Read T2-weighted and diffusion images together. Inflammation can mimic residual disease and fibrosis can obscure it. A surface biopsy samples only part of the treated bed. A reassuring result on one test still needs reconciliation with a suspicious finding on another.",
           "refs": [
             "c-26198074",
@@ -749,7 +479,7 @@
           ]
         },
         {
-          "title": "Leave room for a near-complete response",
+          "title": "Near-complete response",
           "text": "Small residual abnormalities can regress with time. The European imaging consensus describes repeat endoscopy and MRI after a further 6–12 weeks when response remains uncertain or nearly complete. Clear residual tumor raises a different question about definitive treatment. A clinical complete response, or cCR, describes what the assessment can detect. A pathologic complete response, or pCR, requires tissue assessment after resection.",
           "refs": [
             "c-41609771",
@@ -757,7 +487,7 @@
           ]
         },
         {
-          "title": "Find the randomization in OPRA",
+          "title": "The randomized comparison in OPRA",
           "text": "OPRA compared chemotherapy before chemoradiation with chemotherapy afterward. About eight weeks after completing treatment, with a four-week allowance either way, participants were reassessed. Those with complete or near-complete response could enter watch-and-wait. Incomplete response prompted a recommendation for TME. At five years, TME-free survival was 39% with induction and 54% with consolidation. The corresponding disease-free estimates were 71% and 69%. The randomized contrast was the sequence.",
           "refs": [
             "c-35483010",
@@ -765,14 +495,14 @@
           ]
         },
         {
-          "title": "Distinguish response from continued preservation",
+          "title": "Initial response and sustained preservation",
           "text": "In the OPRA analysis of 304 people graded at restaging, estimated organ preservation at three years was 77% after a complete response and 40% after a near-complete response. Both groups included people who kept the rectum and people who ultimately needed surgery. The grade helps frame expectations. The groups formed after treatment, so their difference cannot measure the effect of delaying surgery.",
           "refs": [
             "c-38194231"
           ]
         },
         {
-          "title": "Give surveillance an explicit job",
+          "title": "Surveillance for local regrowth",
           "text": "In OPRA, the first two years of watch-and-wait included digital examination and flexible sigmoidoscopy every four months and pelvic MRI every six months. During the next three years these intervals extended to six months and one year, respectively. Distant surveillance still mattered. A new lesion in the retained rectum is called local regrowth. It prompts reassessment for salvage treatment, including surgery when feasible. Access to that follow-up is part of the strategy.",
           "refs": [
             "c-35483010",
@@ -781,52 +511,22 @@
           ]
         },
         {
-          "title": "Read the denominator after regrowth",
+          "title": "Outcomes after regrowth in OPRA",
           "text": "OPRA counted 81 regrowths. Of those, 94% occurred within two years. The international registry asked a different question among 880 people with cCR and estimated a 25.2% two-year cumulative incidence of regrowth. Among registry regrowths, 97% arose in the bowel wall. The first and last percentages describe timing and location conditional on regrowth. Only the middle estimate starts with everyone in the selected response cohort.",
           "refs": [
             "c-37883738",
             "c-29976470"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A flat scar is seen endoscopically, but MRI shows a suspicious node. Which inference is safest?",
-          "choices": [
-            "A scar proves pathologic complete response",
-            "A negative surface biopsy would establish nodal clearance",
-            "The team needs to reconcile the node with the other restaging findings"
-          ],
-          "correct": 2,
-          "explanation": "Endoscopy sees the luminal surface. A mesorectal node lies outside it and needs its own assessment.",
-          "refs": [
-            "c-41609771",
-            "c-26198074"
-          ]
-        },
-        {
-          "question": "What is the denominator behind the 94% timing figure in OPRA?",
-          "choices": [
-            "All randomized participants",
-            "The 81 people with regrowth",
-            "Every person who began watch-and-wait"
-          ],
-          "correct": 1,
-          "explanation": "This is the fraction of observed regrowths that occurred early. Estimating absolute risk after entry into surveillance requires a cohort at risk and follow-up.",
-          "refs": [
-            "c-37883738"
-          ]
-        }
       ]
     },
     {
       "number": 29,
-      "title": "Two readings of one response",
-      "question": "How did the same dostarlimab study produce sustained response estimates of 47% and 68%?",
-      "takeaway": "Record the reviewer, the first qualifying assessment and the time available to verify persistence. Keep each trial and each response window separate.",
+      "title": "Response review and confirmation",
+      "takeaway": "The reviewer, first qualifying assessment and time available for confirmation can change how a trial classifies a response.",
       "sections": [
         {
-          "title": "Return to the two repair-deficient tumors",
+          "title": "Two mismatch repair-deficient tumors",
           "text": "The colon primary in ATOMIC had been resected. Its primary endpoint measured time from randomization to recurrence or death. In AZUR-1 the rectum was still present. The study enrolled 154 people with previously untreated stage II or III MSI-high or mismatch repair-deficient rectal cancer. Nine cycles of the PD-1 antibody dostarlimab were planned. The team could now ask whether a visible tumor disappeared and stayed undetectable.",
           "refs": [
             "c-41880612",
@@ -835,14 +535,14 @@
           ]
         },
         {
-          "title": "Separate early shrinkage from sustained disappearance",
+          "title": "Early shrinkage and sustained disappearance",
           "text": "AZUR-1 used endoscopy, rectal MRI and CT of the chest, abdomen and pelvis. The first or second assessment after treatment showed an objective response by central review in 121 of 154. That total includes 43 complete, 44 near-complete and 34 partial responses. A later complete response could still count toward sustained response. The early window and the duration window answer different questions.",
           "refs": [
             "c-azur-label"
           ]
         },
         {
-          "title": "Start the year at a qualifying assessment",
+          "title": "The first qualifying assessment",
           "text": "The cCR12 clock began at the first assessment after the last dose showing a clinical complete response under that reviewer’s reading. At the 20 April 2026 cutoff, central review counted 54 sustained responses among 116 evaluable patients. Another 38 had a complete response by central review with too little elapsed time to verify a full year. Central review often identified complete response later. Among the 55 evaluable patients with a central complete response, 54 maintained it for a year. This explains the publication’s 98% durability figure.",
           "refs": [
             "c-azur-label",
@@ -850,7 +550,7 @@
           ]
         },
         {
-          "title": "Keep the two reviewers paired",
+          "title": "Paired assessments by two reviewers",
           "text": "Investigators counted 98 of 144, or 68%, with a 95% confidence interval of 60–76%. Central review gave 54 of 116, or 47%. Table 13 of the US label gives an exact 95% interval of 37–56%, whereas the FDA notice prints 27–56%. The label interval matches the reported counts under its stated method. The two reviews overlap. Aggregate totals alone cannot show how often the reviewers agreed for the same person.",
           "refs": [
             "c-azur-label",
@@ -858,7 +558,7 @@
           ]
         },
         {
-          "title": "Follow the other outcomes",
+          "title": "Other outcomes under follow-up",
           "text": "In AZUR-1, a complete response at the first or second assessment after treatment allowed nonoperative monitoring. The protocol used four-month intervals for two years, then six-month intervals. By the cutoff, 26 of 154 had undergone surgery. Of the 15 operated on after dostarlimab alone, 12 had a pathologic complete response. A surgical specimen from that selected group cannot establish what pathology would show in those under observation. Serious adverse reactions occurred in 20% of the treated cohort. Four patients experienced grade 3 or higher immune-mediated events.",
           "refs": [
             "c-azur-label",
@@ -866,7 +566,7 @@
           ]
         },
         {
-          "title": "Identify the separate MSK study",
+          "title": "The separate MSK study",
           "text": "The 2025 MSK report included 117 people across two cohorts. In the rectal cohort, all 49 treatment completers had cCR and 37 had already sustained it for at least a year after completing treatment. The 2026 FDA summary of MSK reports a 93% sustained rate without both underlying counts. These reports overlap. Neither supplies an independent comparison group for AZUR-1. The October 2026 US accelerated approval rests on clinical response evidence, with confirmation of benefit still important.",
           "refs": [
             "c-35660797",
@@ -875,44 +575,15 @@
             "c-azur-notice"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A participant first has a complete response by central review six months before cutoff and remains under observation. What is known at cutoff?",
-          "choices": [
-            "There has been too little time to confirm central cCR12",
-            "The participant has a confirmed year of complete response",
-            "The participant must have progressed"
-          ],
-          "correct": 0,
-          "explanation": "Time accrues from the first qualifying assessment after treatment. Six months of observed response cannot establish twelve.",
-          "refs": [
-            "c-azur-label"
-          ]
-        },
-        {
-          "question": "Why does the early response count of 121 exceed the central cCR12 count of 54?",
-          "choices": [
-            "The first count comes from a separate MSK trial",
-            "Every early response is complete and sustained by definition",
-            "The early endpoint includes near-complete and partial responses without the same duration requirement"
-          ],
-          "correct": 2,
-          "explanation": "The two analyses use different response criteria, opportunities for follow-up and denominators. Their difference cannot be read as a count of relapses.",
-          "refs": [
-            "c-azur-label"
-          ]
-        }
       ]
     },
     {
       "number": 30,
-      "title": "What recovery feels like",
-      "question": "A scan is clear and a stoma has been closed. Why might returning to work still be difficult?",
-      "takeaway": "Measure what people can do, including bowel control, intimacy and daily activities. Recovery has its own timeline after treatment.",
+      "title": "Function and recovery after treatment",
+      "takeaway": "Bowel control, intimacy and daily activities can recover at different rates. These outcomes describe aspects of recovery that tumor measurements cannot capture.",
       "sections": [
         {
-          "title": "Ask about a typical morning",
+          "title": "Bowel symptoms in everyday life",
           "text": "A fictional survivor needs four trips to the bathroom before leaving home and cannot predict the next urge. The total number of stools is only one part of the burden. After a low anterior resection, clustering, sudden urgency or leakage can change commuting, sleep and social plans. The international definition of low anterior resection syndrome, or LARS, links bowel symptoms to their consequences for the person.",
           "refs": [
             "c-32037685",
@@ -920,7 +591,7 @@
           ]
         },
         {
-          "title": "Read the score and the story",
+          "title": "The LARS score and patient experience",
           "text": "The LARS questionnaire weights five domains. It asks about leakage of gas and liquid stool, frequency, clustering and urgency. The original scale ranges from 0 to 42, with 0–20 classified as no LARS, 21–29 as minor and 30–42 as major. The category helps track change. Two people with the same score can face very different constraints depending on work, travel, support and access to a bathroom.",
           "refs": [
             "c-22504191",
@@ -928,7 +599,7 @@
           ]
         },
         {
-          "title": "Recognize different recovery paths",
+          "title": "Differences in recovery",
           "text": "A stoma diverts bowel contents through an opening in the abdomen. Some diversions are temporary and others permanent. A person living with one may need help with pouch fit, skin care, supplies, confidence or intimacy. After reversal, bowel function can take time to stabilize. Ask when continuity was restored before comparing two people at “six months after surgery.” The date of resection alone may conceal very different experience.",
           "refs": [
             "c-nci-rectal",
@@ -937,21 +608,21 @@
           ]
         },
         {
-          "title": "Check function even without an operation",
+          "title": "Function without surgery",
           "text": "In two prospective Dutch watch-and-wait cohorts, 221 of 278 people avoided additional surgery through 24 months. Of those 221, 55 reported major bowel dysfunction at that point. Severe erectile dysfunction was reported by 48 of 151 men assessed in that group. Avoiding TME leaves the rectum in place, but the tumor and prior radiation can still affect function. People who later underwent surgery formed a selected comparison group.",
           "refs": [
             "c-36988922"
           ]
         },
         {
-          "title": "Follow changes over time",
+          "title": "Functional changes over time",
           "text": "In a randomized rehabilitation study starting a month after surgery or stoma closure, more participants assigned to pelvic floor training improved their LARS category by month four. By month twelve the between-group difference was no longer statistically significant. Earlier relief can still be valuable. The trial did not demonstrate a lasting difference in overall quality of life. A symptom score and a broad quality-of-life measure need separate interpretation.",
           "refs": [
             "c-35894434"
           ]
         },
         {
-          "title": "Make room for the questions people hesitate to ask",
+          "title": "Urinary and sexual function",
           "text": "Pelvic treatment can affect urinary control, erections, lubrication, pain with sex and body image. A private conversation can establish baseline function, changes since treatment and which concerns matter most. In PROSPECT, sexual function differed at a year even though overall quality-of-life scores did not significantly differ. A follow-up plan can connect individual concerns with stoma care, rehabilitation, sexual health or psychological support while cancer surveillance continues.",
           "refs": [
             "c-26348643",
@@ -959,44 +630,15 @@
             "c-36988922"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which comparison best captures what the rehabilitation trial showed?",
-          "choices": [
-            "A sustained difference in overall quality of life",
-            "Earlier improvement in LARS category with an uncertain difference at one year",
-            "An absence of bowel symptoms after every reversal"
-          ],
-          "correct": 1,
-          "explanation": "The category difference was detectable at four months and no longer statistically significant at twelve months. Timing changes the interpretation.",
-          "refs": [
-            "c-35894434"
-          ]
-        },
-        {
-          "question": "Why ask about bowel and sexual function during watch-and-wait?",
-          "choices": [
-            "Both can be impaired even when the rectum is retained",
-            "Avoiding TME means the pelvis received no treatment",
-            "Function can establish whether a person has a complete tumor response"
-          ],
-          "correct": 0,
-          "explanation": "The prospective cohorts recorded symptoms among people who avoided surgery. Functional outcomes and assessments of residual cancer answer separate questions.",
-          "refs": [
-            "c-36988922"
-          ]
-        }
       ]
     },
     {
       "number": 31,
-      "title": "Could every site be treated?",
-      "question": "One scan shows four liver lesions. Another shows one beside a major vessel. Which patient has resectable disease?",
-      "takeaway": "Count lesions, then map what treatment would leave behind. Technical feasibility, the biology of spread and the person’s goals all affect the decision.",
+      "title": "Local treatment of metastatic sites",
+      "takeaway": "The distribution of lesions and the disease likely to remain after local treatment matter alongside the biology of spread and the person’s goals.",
       "sections": [
         {
-          "title": "Draw the full distribution",
+          "title": "Distribution of metastatic disease",
           "text": "A fictional scan shows three small liver lesions and an indeterminate lung nodule. Whether the nodule is benign, another primary or another metastasis changes the aim of local treatment. The team reviews earlier images, the primary tumor, other organs, lymph nodes and peritoneum. It also asks about symptoms. Elective removal of an asymptomatic primary did not improve survival in iPACS with unresectable synchronous metastases. An obstructed or perforated bowel presents a different problem.",
           "refs": [
             "c-41990853",
@@ -1005,7 +647,7 @@
           ]
         },
         {
-          "title": "Plan for the liver that stays",
+          "title": "The future liver remnant",
           "text": "Resectability depends on clearing the disease while preserving enough functional liver with intact blood supply, venous outflow and bile drainage. Position can matter more than count. A specialist team can distinguish immediate resection, possible conversion to local treatment after systemic therapy and disease unlikely to be cleared. For possible conversion, name the obstacle before treatment and revisit the same anatomy on follow-up imaging. Shrinking a lesion does not by itself show that a safe margin is achievable.",
           "refs": [
             "c-32635230",
@@ -1014,7 +656,7 @@
           ]
         },
         {
-          "title": "Ask what chemotherapy adds",
+          "title": "Perioperative chemotherapy in EORTC 40983",
           "text": "EORTC 40983 compared surgery alone with FOLFOX4 before and after liver surgery. The progression-free comparison differed between all randomized and eligible participants. Long follow-up did not show a significant overall survival gain. In JCOG0603, postoperative mFOLFOX6 improved disease-free survival, yet the 2026 report again found no overall survival advantage. New EPOC found worse survival after adding cetuximab around resection. Drug activity in unresectable disease cannot answer the perioperative question.",
           "refs": [
             "c-18358928",
@@ -1024,21 +666,21 @@
           ]
         },
         {
-          "title": "Read the early stopping rule",
+          "title": "The stopping rule in COLLISION",
           "text": "COLLISION compared thermal ablation with resection for liver-only disease with at most ten metastases, each no larger than 3 cm. Serious adverse events occurred in 11/148 and 29/146 treated, respectively. The trial stopped under an interim rule incorporating the conditional likelihood of demonstrating survival noninferiority, local control and safety. At that point, the observed survival hazard ratio interval still extended above the noninferiority limit of 1.30. The distinction matters for longer-term uncertainty.",
           "refs": [
             "c-39848272"
           ]
         },
         {
-          "title": "Recognize exceptional selection",
+          "title": "Selection for transplantation in TransMet",
           "text": "TransMet examined transplantation in younger, fit participants with permanently unresectable disease confined to the liver. The primary had been resected, BRAF mutation was absent and the cancer had responded to chemotherapy. The five-year survival estimates by assignment were 56.6% with a transplant strategy versus 12.6% with chemotherapy alone. Organ access, major complications and care after transplantation remain part of the decision. The trial cannot describe everyone with liver metastases.",
           "refs": [
             "c-39306468"
           ]
         },
         {
-          "title": "Separate two peritoneal questions",
+          "title": "Cytoreduction and intraperitoneal chemotherapy",
           "text": "Cytoreduction removes visible implants. Heated intraperitoneal chemotherapy, or HIPEC, exposes the abdominal cavity to a drug during the operation. In PRODIGE 7, adding oxaliplatin-based HIPEC after extensive cytoreduction did not improve survival and increased severe events at day 60. In CAIRO6, both strategies included cytoreduction and HIPEC. Adding perioperative systemic therapy did not significantly improve survival. Neither study randomized surgery itself against systemic treatment alone.",
           "refs": [
             "c-33476595",
@@ -1046,45 +688,15 @@
             "c-36252154"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What makes “three liver lesions” insufficient to judge operability?",
-          "choices": [
-            "Their positions and the function of the expected liver remnant are unknown",
-            "Any three lesions prove that the disease is permanently unresectable",
-            "The primary tumor’s side determines resectability"
-          ],
-          "correct": 0,
-          "explanation": "The team must map clearance, residual functioning liver and disease outside the liver before estimating what an operation could achieve.",
-          "refs": [
-            "c-32635230",
-            "c-41990853"
-          ]
-        },
-        {
-          "question": "What did PRODIGE 7 isolate?",
-          "choices": [
-            "Transplantation versus resection",
-            "Surgery versus no surgery for peritoneal disease",
-            "The addition of heated intraperitoneal oxaliplatin after cytoreduction"
-          ],
-          "correct": 2,
-          "explanation": "Both groups had extensive surgery and systemic treatment. The randomized difference was the particular HIPEC strategy.",
-          "refs": [
-            "c-33476595"
-          ]
-        }
       ]
     },
     {
       "number": 32,
-      "title": "Which checkpoint comparison?",
-      "question": "A survival curve reads “nivolumab plus ipilimumab.” What else is needed before interpreting it?",
-      "takeaway": "Identify the comparator, treatment line and molecular confirmation set. A survival result across lines need not meet a stricter test within one line.",
+      "title": "Comparing checkpoint inhibitors",
+      "takeaway": "The comparator, treatment line and method of molecular confirmation define the analysis population. A survival result across treatment lines may differ from the result within a single line.",
       "sections": [
         {
-          "title": "Validate the marker and setting",
+          "title": "Biomarker confirmation and disease setting",
           "text": "A metastatic biopsy shows absent mismatch repair proteins, but the normal cells on the slide also fail to stain. Until a reliable result is obtained, that observation cannot establish dMMR. Review of controls, additional tissue and an independent method such as microsatellite testing can help resolve uncertainty. CheckMate 8HW enrolled by local results and evaluated primary efficacy in centrally confirmed disease. Lack of confirmation can have more than one cause.",
           "refs": [
             "c-35920830",
@@ -1095,7 +707,7 @@
           ]
         },
         {
-          "title": "Start with the randomized first-line evidence",
+          "title": "Randomized first-line evidence",
           "text": "In KEYNOTE-177, 307 adults with untreated MSI-high or mismatch repair-deficient metastatic disease were assigned pembrolizumab or chemotherapy with optional biologic treatment. Median time to progression or death was 16.5 versus 8.2 months. Severe treatment-related events were less frequent with pembrolizumab, and participant-reported global health favored it at week 18. Some tumors still progressed. A predictive marker changes expectations without guaranteeing response.",
           "refs": [
             "c-33264544",
@@ -1104,7 +716,7 @@
           ]
         },
         {
-          "title": "Read each survival report in order",
+          "title": "Successive survival reports",
           "text": "At the prespecified final survival analysis, the publication reported P = 0.036 against a threshold of 0.025. Superiority was not demonstrated. By extended follow-up, 62% of those assigned chemotherapy had received a PD-1 or PD-L1 inhibitor. The later median survival estimates were 77.5 and 36.7 months. Extended observation helps describe durability while the original statistical decision stays attached to its planned test.",
           "refs": [
             "c-35427471",
@@ -1112,7 +724,7 @@
           ]
         },
         {
-          "title": "Switch comparators within CheckMate 8HW",
+          "title": "Comparators in CheckMate 8HW",
           "text": "With chemotherapy as the first-line control, the central efficacy set comprised 171 versus 84 of 303 locally selected participants. Two-year progression-free estimates were 72% versus 14%. With nivolumab alone as the control across treatment lines, 296 versus 286 of 707 had central confirmation. The progression-free hazard ratio was 0.62. Combination recipients overlap across these analyses. Neither comparison directly tests pembrolizumab against the combination.",
           "refs": [
             "c-39602630",
@@ -1121,7 +733,7 @@
           ]
         },
         {
-          "title": "Locate the statistical boundary",
+          "title": "The statistical boundary for survival",
           "text": "Final 2026 survival results favored nivolumab plus ipilimumab over chemotherapy in the first line and over nivolumab across lines. Against nivolumab in the first line alone, the death hazard ratio was 0.66 with a nominal 95% interval of 0.44–0.99. P = 0.0432 missed the specified 0.006 threshold. Severe treatment-related toxicity across lines was more frequent with the combination. Both the uncertainty and the extra risk belong in the discussion.",
           "refs": [
             "c-42926106",
@@ -1129,7 +741,7 @@
           ]
         },
         {
-          "title": "Keep mutation burden separate",
+          "title": "Mutation burden as a separate marker",
           "text": "The October 2026 US pembrolizumab label specifies at least 13 mutations per megabase for its separate tumor mutational burden indication, after progression on prior therapy with no satisfactory alternatives. The FDA conversion table preserves the original lower threshold. In the amended label’s basket analysis, 79 of 220 responded across tumor types and one of ten with colorectal cancer responded. The latter estimate has a 95% interval of 0.3–45%. Neither number replaces a direct mismatch repair assessment.",
           "refs": [
             "c-kn-label",
@@ -1137,46 +749,15 @@
             "c-conversions"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why did the 2026 first-line comparison against nivolumab miss its survival test even with a nominal upper interval limit of 0.99?",
-          "choices": [
-            "No deaths occurred",
-            "The two groups received identical drugs",
-            "The planned threshold for that comparison was P = 0.006"
-          ],
-          "correct": 2,
-          "explanation": "A conventional 95% interval need not correspond to the stricter criterion required for this test among several comparisons.",
-          "refs": [
-            "c-42926106"
-          ]
-        },
-        {
-          "question": "Which denominator describes the primary first-line progression comparison against chemotherapy in CheckMate 8HW?",
-          "choices": [
-            "All 839 people assigned across the trial",
-            "The 255 participants centrally confirmed in this comparison",
-            "The 582 centrally confirmed across both immunotherapy groups"
-          ],
-          "correct": 1,
-          "explanation": "The chemotherapy comparison included 171 plus 84 centrally confirmed participants. The other efficacy set used a different control across treatment lines.",
-          "refs": [
-            "c-39602630",
-            "c-nivo-label",
-            "c-42926106"
-          ]
-        }
       ]
     },
     {
       "number": 33,
-      "title": "Why EGFR sensitivity can change",
-      "question": "A left-sided tumor initially responded to EGFR blockade. A later blood test finds KRAS, then a subsequent sample does not. What changed?",
-      "takeaway": "Keep the primary site fixed and track the assay, treatment pressure and shedding at each time point. A resistant population can fall below detection without disappearing.",
+      "title": "Changes in sensitivity to EGFR blockade",
+      "takeaway": "Treatment pressure, assay sensitivity and shedding can change the detected fraction of resistant cells over time. A population may fall below detection without disappearing.",
       "sections": [
         {
-          "title": "Locate the primary and test the pathway",
+          "title": "Primary site and pathway testing",
           "text": "Primary sidedness describes where the colorectal tumor arose, even if the current biopsy comes from liver. In previously untreated, repair-proficient unresectable disease, the ASCO framework distinguishes left- and right-sided RAS wild-type tumors when discussing EGFR and VEGF antibodies with chemotherapy. A report covering KRAS exon 2 alone leaves other KRAS and NRAS sites unresolved. BRAF, mismatch repair and other actionable findings can also change the relevant comparison.",
           "refs": [
             "c-36252154",
@@ -1185,14 +766,14 @@
           ]
         },
         {
-          "title": "Count the right participants in PARADIGM",
+          "title": "The analysis population in PARADIGM",
           "text": "Of 823 randomized in Japan, 802 entered the as-treated analysis. The left-sided survival analysis included 312 given panitumumab and 292 given bevacizumab, each with mFOLFOX6. Median survival was 37.9 versus 34.3 months. The response analysis used 308 and 287, and progression-free survival showed little difference. The right-sided analysis was exploratory. Testing the combined population after the left-sided group does not make the two analyses independent.",
           "refs": [
             "c-37071094"
           ]
         },
         {
-          "title": "Read the blood sample before the result",
+          "title": "The plasma sample and its limitations",
           "text": "A baseline PARADIGM analysis found that some tissue RAS wild-type cancers already had plasma alterations associated with resistance. The panel also covered selected fusions, amplifications and EGFR extracellular-domain variants. The absence of these signals depends on enough tumor DNA reaching the sample. In GOZILA, paired blood and tissue RAS/BRAF results agreed more often with liver-only disease than with lung-only or peritoneal-only spread. Low shedding can make an apparently negative plasma result difficult to interpret.",
           "refs": [
             "c-38347302",
@@ -1200,7 +781,7 @@
           ]
         },
         {
-          "title": "Follow several populations over time",
+          "title": "Resistant subclones over time",
           "text": "During EGFR inhibition, resistant cells may expand. Different subclones can carry RAS alterations, changes in the EGFR binding region or bypass mechanisms such as MET amplification. After treatment stops, some variants decline relative to other DNA in blood. One model estimated a combined half-life of 4.4 months for relative RAS and EGFR mutant frequencies. Copy gains can behave differently. An average decline cannot supply a reliable waiting period for a particular tumor.",
           "refs": [
             "c-30462160",
@@ -1208,7 +789,7 @@
           ]
         },
         {
-          "title": "Inspect the rechallenge screen",
+          "title": "Eligibility for rechallenge",
           "text": "Rechallenge means returning to a drug after benefit, acquired resistance and an intervening period off it. CHRONOS screened 52, excluded 16 with detected resistance mutations and treated 27 of 36 molecularly eligible participants in the efficacy cohort. Eight had partial responses, six confirmed. In PURSUIT, seven of 50 had confirmed responses to panitumumab plus irinotecan. The studies used different selection panels, partners and confirmation rules. Dividing eight by 52 would answer a screening question.",
           "refs": [
             "c-35915157",
@@ -1216,7 +797,7 @@
           ]
         },
         {
-          "title": "Ask what the randomized trial settled",
+          "title": "Treatment sequence in PARERE",
           "text": "PARERE compared panitumumab followed by regorafenib with the reverse order in plasma-selected disease. Starting with panitumumab produced more responses, but overall survival did not significantly differ by sequence. For a person hoping to relieve symptoms, shrinkage may matter. The trial still cannot establish that a negative blood test restores sensitivity for everyone. Timing, prior benefit, an informative sample and the feasibility of another treatment all matter.",
           "refs": [
             "c-41115464",
@@ -1224,45 +805,15 @@
             "c-38592721"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A prior KRAS variant disappears from plasma as measurable disease becomes limited to small lung nodules. What is a plausible explanation?",
-          "choices": [
-            "The primary must have changed sides",
-            "The tumor may release less DNA into blood at this distribution",
-            "All resistant cells must have been eliminated"
-          ],
-          "correct": 1,
-          "explanation": "The fraction of circulating tumor DNA can be lower in lung-only than liver-only disease. A below-limit clone can remain present.",
-          "refs": [
-            "c-35544728",
-            "c-36007218"
-          ]
-        },
-        {
-          "question": "What population supplied the eight responses in CHRONOS?",
-          "choices": [
-            "The 27 in the treated efficacy cohort",
-            "The 52 screened before applying molecular criteria",
-            "The 32 assessed for safety across study versions"
-          ],
-          "correct": 0,
-          "explanation": "Six confirmed and two unconfirmed responses were reported among 27 treated for efficacy. Earlier-version recipients also contributed to safety.",
-          "refs": [
-            "c-35915157"
-          ]
-        }
       ]
     },
     {
       "number": 34,
-      "title": "When the treatment partner matters",
-      "question": "Why combine EGFR blockade with drugs directed at BRAF V600E or KRAS G12C, and what happens when a later trial disappoints?",
-      "takeaway": "Read the exact variant, treatment line, drug pair and endpoint together. An early response signal and a later regulatory withdrawal can both be valid parts of the history.",
+      "title": "Drug combinations and regulatory history",
+      "takeaway": "The molecular variant, treatment line, drug combination and endpoint define each result. An early response signal and a later regulatory withdrawal can both be part of the same history.",
       "sections": [
         {
-          "title": "Recognize feedback",
+          "title": "Pathway feedback",
           "text": "A colorectal tumor can restore MAP kinase signaling through EGFR after inhibition of BRAF V600E. Laboratory research also found adaptive EGFR signaling during KRAS G12C inhibition. These observations provide a rationale for combining an inhibitor of the mutant protein with an EGFR antibody. They cannot predict which combination, chemotherapy partner or line will improve survival. That requires a clinical comparison.",
           "refs": [
             "c-22281684",
@@ -1271,7 +822,7 @@
           ]
         },
         {
-          "title": "Place the BRAF trial on the timeline",
+          "title": "Updated results from BEACON",
           "text": "In previously treated BRAF V600E disease, the updated BEACON analysis found median survival of 9.3 months with encorafenib plus cetuximab and 5.9 with chemotherapy plus cetuximab. A third arm included binimetinib. After prior therapy, the US colorectal doublet action concerns encorafenib and cetuximab. A tumor progressing after exposure to that pair up front presents a new sequencing question that BEACON did not test.",
           "refs": [
             "c-31566309",
@@ -1280,7 +831,7 @@
           ]
         },
         {
-          "title": "Expand the BREAKWATER denominator",
+          "title": "Expanded analysis in BREAKWATER",
           "text": "In untreated metastatic disease, the first 110 per arm provided the early response comparison. Central review found 67 responses with encorafenib, cetuximab and mFOLFOX6 versus 44 with standard care. The progression analysis included 236 versus 243. Median progression-free survival was 12.8 versus 7.1 months, and the second interim overall survival analysis favored the combination. MSI-high or repair-deficient cancers were excluded unless checkpoint treatment was unsuitable.",
           "refs": [
             "c-39863775",
@@ -1290,7 +841,7 @@
           ]
         },
         {
-          "title": "Keep the backbones distinct",
+          "title": "Differences between chemotherapy backbones",
           "text": "BREAKWATER Cohort 3 randomized another 147 people. Adding encorafenib and cetuximab to FOLFIRI yielded 47 responses in 73 versus 29 in 74 receiving FOLFIRI with optional bevacizumab. A later cutoff also supported progression-free benefit. February 2026 US traditional approval names fluorouracil-based chemotherapy, extending beyond the earlier accelerated wording. Comparing medians between cohorts would discard each cohort’s concurrent control.",
           "refs": [
             "c-42219860",
@@ -1299,7 +850,7 @@
           ]
         },
         {
-          "title": "Read a G12C withdrawal in sequence",
+          "title": "Regulatory history of the KRYSTAL-1 combination",
           "text": "KRYSTAL-1 reported 32 responses in 94 centrally reviewed recipients of adagrasib plus cetuximab. The US accelerated approval followed in June 2024. The randomized second-line KRYSTAL-10 conference report found more responses, 108/231 versus 36/230, but neither progression-free nor overall survival improved significantly. FDA records document voluntary withdrawal of this colorectal indication on 1 September 2026. The original response finding remains an observation from a different setting.",
           "refs": [
             "c-38587856",
@@ -1310,7 +861,7 @@
           ]
         },
         {
-          "title": "Check which pair is still relevant",
+          "title": "Sotorasib and panitumumab in CodeBreaK 300",
           "text": "CodeBreaK 300 tested sotorasib plus panitumumab after earlier chemotherapy. FDA found improved progression-free survival with the higher-dose combination compared with trifluridine/tipiracil or regorafenib. The survival analysis was underpowered and not statistically significant. The January 2025 US action concerns this particular pair in previously treated KRAS G12C metastatic CRC. A G12D report or an unspecified KRAS mutation does not meet the same molecular definition.",
           "refs": [
             "c-37870968",
@@ -1319,48 +870,15 @@
             "c-pan-label"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Why does a BREAKWATER response report use 110 per group while its progression comparison uses 236 and 243?",
-          "choices": [
-            "More than half the progression events had missing scans",
-            "The initial response analysis used a prespecified early subset",
-            "The two reports studied different BRAF variants"
-          ],
-          "correct": 1,
-          "explanation": "The first 110 per group were nested within the later full comparison. Their early responses cannot be added to it as independent evidence.",
-          "refs": [
-            "c-39863775",
-            "c-bw-review",
-            "c-40444708"
-          ]
-        },
-        {
-          "question": "What did the September 2026 US withdrawal remove?",
-          "choices": [
-            "The sotorasib and panitumumab indication",
-            "All uses of EGFR antibodies in colorectal disease",
-            "The accelerated colorectal indication for adagrasib with cetuximab"
-          ],
-          "correct": 2,
-          "explanation": "The FDA withdrawal is product- and indication-specific. The sotorasib combination has its own randomized trial and dated action.",
-          "refs": [
-            "c-adag-ltr",
-            "c-withdrawn",
-            "c-soto-notice"
-          ]
-        }
       ]
     },
     {
       "number": 35,
-      "title": "What a positive target result means",
-      "question": "Three reports mention ERBB2. One describes a sequence variant, one a copy gain and one intense membrane staining. Are they interchangeable?",
-      "takeaway": "Match the assay and threshold to the exact study or indication. For rare fusions, find the colorectal subgroup before quoting a basket-wide response.",
+      "title": "Targeted treatment and biomarker definitions",
+      "takeaway": "Assays and thresholds differ across studies and indications. For rare fusions, the colorectal subgroup may contribute only a small share of a basket trial’s response estimate.",
       "sections": [
         {
-          "title": "Translate the laboratory result",
+          "title": "Interpretation of the laboratory result",
           "text": "ERBB2 encodes HER2. Immunohistochemistry, or IHC, grades protein staining. In situ hybridization, or ISH, can establish gene amplification. Sequencing can identify a sequence variant or, with a suitable assay, amplification. Each observation has its own technical limits. The MOUNTAINEER study accepted local evidence of overexpression or amplification using specified methods. The US solid-tumor indication for trastuzumab deruxtecan specifies IHC 3+. A variant alone cannot fill that field.",
           "refs": [
             "c-tuc-label",
@@ -1369,7 +887,7 @@
           ]
         },
         {
-          "title": "Follow selection into the combination study",
+          "title": "Screening and selection in HERACLES",
           "text": "HERACLES screened 914 people with KRAS exon 2 wild-type disease, identified 48 HER2-positive cancers and reported eight responses among 27 enrolled. MOUNTAINEER tested tucatinib plus trastuzumab in a different RAS wild-type population after chemotherapy. The primary endpoint pooled combination cohorts A and B. Three complete and 29 partial responses made 32 of 84. The safety set included 86 exposed to the pair. The later response report follows the same participants.",
           "refs": [
             "c-27108243",
@@ -1379,7 +897,7 @@
           ]
         },
         {
-          "title": "Distinguish an antibody from a conjugate",
+          "title": "Antibodies and antibody–drug conjugates",
           "text": "Trastuzumab binds HER2. Trastuzumab deruxtecan uses an antibody to deliver a topoisomerase I inhibitor. In DESTINY-CRC01, 24/53 in the higher-expression or amplified cohort responded, compared with zero of 15 in the IHC 2+/ISH-negative cohort and zero of 18 in IHC 1+. These are measured zeros with wide intervals. The cohorts were selected by a biomarker and received the drug without randomized controls.",
           "refs": [
             "c-tra-label",
@@ -1388,7 +906,7 @@
           ]
         },
         {
-          "title": "Account for the nested subgroup",
+          "title": "The nested subgroup in DESTINY-CRC02",
           "text": "DESTINY-CRC02 randomized two dose groups, then expanded the lower dose. At that dose, central review counted 31 responses in 82. The IHC 3+ subgroup contributed 30 of 64, and IHC 2+/ISH-positive disease contributed one of 18. The two subgroups reconstruct the whole group. For safety, 83 actually received the lower dose. New cough or breathlessness raises concern for potentially serious drug-related lung inflammation and warrants prompt clinical evaluation.",
           "refs": [
             "c-39116902",
@@ -1397,7 +915,7 @@
           ]
         },
         {
-          "title": "Inspect a fusion report",
+          "title": "Evidence in a fusion report",
           "text": "An NTRK fusion can produce an active TRK kinase. A positive sequencing report still needs the actual alteration, prior resistance history and disease context. In NAVIGATE, 26 gastrointestinal participants had colorectal cancer and 25 entered independent response review. Eleven responded. In a separate three-study FDA analysis, the colorectal subset numbered 24. There is no reason to force these analysis sets to match or pool them.",
           "refs": [
             "c-40068370",
@@ -1406,7 +924,7 @@
           ]
         },
         {
-          "title": "Find the row for this tumor type",
+          "title": "Colorectal evidence for RET fusions",
           "text": "The July 2026 selpercatinib decision addressed qualifying RET fusion-positive solid tumors. In the updated LIBRETTO-001 analysis outside lung and thyroid indications, 47% of 75 responded overall. Ten of 22 colorectal cases responded, with a 95% interval of 24–68%. Small samples leave uncertainty even when the molecular rationale is strong. A RET point mutation is a different laboratory finding.",
           "refs": [
             "c-ret-label",
@@ -1414,47 +932,15 @@
             "c-36108661"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "What explains 31/82 versus 30/64 in DESTINY-CRC02?",
-          "choices": [
-            "The latter restricts the lower-dose group to IHC 3+",
-            "The two fractions are randomized dose groups",
-            "The latter includes all treated patients across tumor types"
-          ],
-          "correct": 0,
-          "explanation": "The other 18 lower-dose participants had IHC 2+/ISH-positive disease. One response there completes the total of 31.",
-          "refs": [
-            "c-39116902",
-            "c-destiny-abstract",
-            "c-tdxd-label"
-          ]
-        },
-        {
-          "question": "What can a confirmed RET fusion establish by itself?",
-          "choices": [
-            "A precise personal probability of benefit",
-            "A response to every kinase inhibitor",
-            "A molecular match for review against the remaining indication criteria"
-          ],
-          "correct": 2,
-          "explanation": "Disease extent, age, prior therapy or alternatives and test requirements still matter. The small subgroup provides an estimate with substantial uncertainty.",
-          "refs": [
-            "c-ret-notice",
-            "c-ret-label"
-          ]
-        }
       ]
     },
     {
       "number": 36,
-      "title": "Choosing the outcome that matters",
-      "question": "When a person values walking to the shops and spending less time in clinic, what can a later-line trial tell them?",
-      "takeaway": "Compare like outcomes against the assigned control. Bring symptoms, treatment burden, organ function and the person’s priorities into the same discussion.",
+      "title": "Clinical outcomes and patient priorities",
+      "takeaway": "The value of a treatment depends on its effect relative to the comparator and on symptoms, treatment burden, organ function and the person’s priorities.",
       "sections": [
         {
-          "title": "Reconstruct the treatment history",
+          "title": "Prior lines of treatment",
           "text": "After progression, a treatment list needs reasons for stopping. Persistent sensory loss after oxaliplatin, delayed diarrhea on irinotecan and a short-lived response to an EGFR antibody imply different constraints. Recheck sites of disease, actionable findings, activity level, marrow reserve, kidney and liver function. The goals might include relief of pain or obstruction, time at home, preserving independence or trying to extend life. Those goals can change between visits.",
           "refs": [
             "c-41990853",
@@ -1464,7 +950,7 @@
           ]
         },
         {
-          "title": "Compare the right controls",
+          "title": "Control groups in later-line trials",
           "text": "In CORRECT and RECOURSE, supportive care was available in both groups and the control included placebo. SUNLIGHT tested adding bevacizumab to trifluridine/tipiracil, an active drug combination. Median survival was 10.8 versus 7.5 months. In FRESCO-2, participants had a median of four previous lines and received fruquintinib or placebo with supportive care. Its 7.4 versus 4.8 months belong to that comparison. Trial medians cannot be added to forecast a sequence.",
           "refs": [
             "c-23177514",
@@ -1474,7 +960,7 @@
           ]
         },
         {
-          "title": "Measure independence directly",
+          "title": "Performance status in SUNLIGHT",
           "text": "SUNLIGHT reported a median of 9.3 versus 6.3 months before performance status worsened from ECOG 0 or 1 to at least 2. ECOG grades a clinician’s assessment of activity. Participants also described their own health on questionnaires. Average quality-of-life scores looked similar through six cycles, yet time to definitive worsening favored the combination. An average among people still answering and the time each participant reaches a deterioration threshold measure different aspects of health.",
           "refs": [
             "c-37133585",
@@ -1482,7 +968,7 @@
           ]
         },
         {
-          "title": "Ask which burden the person can manage",
+          "title": "Treatment burden and patient priorities",
           "text": "An oral drug can still mean repeated blood counts, blood-pressure checks or interruptions. Neutropenia can increase infection risk on trifluridine/tipiracil. Hand-foot skin reactions on regorafenib or fruquintinib can interfere with walking. Bevacizumab adds infusion visits, bleeding and wound-healing concerns. A report of new fever, severe diarrhea or abrupt breathlessness during treatment deserves prompt clinical assessment. A checklist of common events cannot determine the cause.",
           "refs": [
             "c-ftd-label",
@@ -1494,7 +980,7 @@
           ]
         },
         {
-          "title": "Read the negative and positive comparisons together",
+          "title": "Positive and negative trial comparisons",
           "text": "In previously treated non-MSI-high disease, LEAP-017 missed its overall survival threshold with lenvatinib plus pembrolizumab. STELLAR-303 compared a different pair, zanzalintinib plus atezolizumab, with regorafenib. Survival improved in the full randomized population, with more severe treatment-related toxicity. The sponsor reported that the separate final test without active liver metastases was not significant. Its update on regulatory review describes a future decision target. A study result alone grants no authorization.",
           "refs": [
             "c-38833658",
@@ -1504,39 +990,8 @@
           ]
         },
         {
-          "title": "Return to the person",
+          "title": "Daily function in a survivor’s account",
           "text": "A fictional survivor says, “I can still walk to the shops, but sore soles make me turn back.” That detail can be missed by a general activity score. Ask what changed since treatment began, what support is available and which outcome would justify continuing. Specialist palliative care can address symptoms, distress, family needs and planning alongside cancer-directed treatment. Reassessing goals is appropriate even when the scan is stable.",
-          "refs": [
-            "c-38748941",
-            "c-39952149",
-            "c-reg-label"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Why is comparing the SUNLIGHT and FRESCO-2 survival medians an unreliable way to rank drugs?",
-          "choices": [
-            "Both trials enrolled exactly the same people",
-            "The prior treatments and comparison groups differed",
-            "Neither trial measured survival"
-          ],
-          "correct": 1,
-          "explanation": "SUNLIGHT used trifluridine/tipiracil as an active control. FRESCO-2 used placebo with supportive care in a more heavily treated population.",
-          "refs": [
-            "c-37133585",
-            "c-37331369"
-          ]
-        },
-        {
-          "question": "A participant’s ECOG score is unchanged but painful soles limit a favorite walk. Which finding should the team retain?",
-          "choices": [
-            "Both the activity grade and the specific limitation",
-            "Only the unchanged grade",
-            "Only a future scan could validate the pain"
-          ],
-          "correct": 0,
-          "explanation": "A broad score can miss a personally important problem. Direct symptom reporting complements function grading and tumor assessment.",
           "refs": [
             "c-38748941",
             "c-39952149",

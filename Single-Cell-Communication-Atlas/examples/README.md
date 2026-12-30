@@ -8,7 +8,7 @@ Extract the entire archive and open a terminal in the folder containing this fil
 4. Pass both `CXCR7` and `ACKR3` to `harmonize` and inspect the collision error. Try a duplicate group key with `align`.
 5. Vary the minimum count in the paired example. A larger cell threshold changes the available people.
 
-The scripts reproduce selected calculations in exercises E02–E15. The complex and Hill constants are illustrative. All study values come from the supplied public-data summaries. These exercises use saved scores. [Full model refits](https://github.com/gitbenlewis/reviews/tree/main/Single-Cell-Communication-Atlas/analysis) have separate requirements.
+The scripts reproduce selected calculations in examples E02–E15. The complex and Hill constants are illustrative. All study values come from the supplied public-data summaries. These examples use saved scores. [Full model refits](https://github.com/gitbenlewis/reviews/tree/main/Single-Cell-Communication-Atlas/analysis) have separate requirements.
 
 | File | Interpretation |
 | --- | --- |

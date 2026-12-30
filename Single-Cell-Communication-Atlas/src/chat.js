@@ -105,7 +105,7 @@ cc@netP$prob`)}<p>The package’s raw.use option selects unsmoothed normalized s
 }
 function hillPanel(){
   const L=number("L",0,10,5)/10,R=number("R",0,10,5)/10,p=L*R;
-  return details("Try the Hill term on illustrative inputs",`<p>This isolates saturation before cofactors, composition or distance. Set Kh = 0.5 and exponent n = 1.</p>
+  return details("The Hill term on illustrative inputs",`<p>This isolates saturation before cofactors, composition or distance. Set Kh = 0.5 and exponent n = 1.</p>
     ${[["L",L,"Ligand"],["R",R,"Effective receptor"]].map(([k,v,l])=>`<label class="range">${l} · ${v}<input id="f-${k}" data-key="${k}" type="range" min="0" max="10" value="${10*v}"></label>`).join("")}
     <p class="formula">LR / (0.5 + LR) = ${fmt(p,2)} / ${fmt(p+.5,2)} = <b>${fmt(p/(p+.5),4)}</b></p>${refs(["cccode"]) }`);
 }

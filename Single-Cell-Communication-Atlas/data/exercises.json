@@ -2,297 +2,207 @@
   {
     "id": "E01",
     "case": "A",
-    "q": "Of 4,541 primary cells, 2,817 have only the non-cancer flag and 1,427 only the cancer flag. How many have neither?",
-    "options": [
-      "1,724",
-      "297",
-      "324"
-    ],
-    "answer": 1,
-    "hint": "Remove both disjoint classes from the primary total.",
-    "why": "4,541 − 2,817 − 1,427 = 297. Keep these cells separate when defining malignant receivers.",
     "sources": [
       "hnfile"
-    ]
+    ],
+    "title": "Primary cells without either classification",
+    "context": "The 4,541 primary cells include 2,817 with only the non-cancer flag and 1,427 with only the cancer flag.",
+    "result": "4,541 − 2,817 − 1,427 = 297 cells with neither flag.",
+    "interpretation": "These cells remain unclassified and outside the malignant receiver denominator."
   },
   {
     "id": "E02",
     "case": "A",
-    "q": "What fraction of primary cells labeled exactly Fibroblast has detectable TGFB2?",
-    "options": [
-      "19.6%",
-      "80.4%",
-      "4.8%"
-    ],
-    "answer": 0,
-    "hint": "Use 218 detections in the specified sender group.",
-    "why": "218 ÷ 1,112 is 19.6%. Other primary cells and the separate -Fibroblast label do not enter this denominator.",
     "sources": [
       "hnfile"
-    ]
+    ],
+    "title": "TGFB2 detection among fibroblasts",
+    "context": "Across primary tumors, 1,112 cells carry the exact label “Fibroblast”. Of these, 218 have detectable TGFB2.",
+    "result": "218 ÷ 1,112 = 19.6%.",
+    "interpretation": "Cells labeled “-Fibroblast” and other primary cells fall outside this denominator."
   },
   {
     "id": "E03",
     "case": "A",
-    "q": "With 734 TGFBR1 detections, 330 TGFBR2 detections and 213 double positives, how many malignant cells show exactly one?",
-    "options": [
-      "851",
-      "1,064",
-      "638"
-    ],
-    "answer": 2,
-    "hint": "The two marginal counts each include the intersection.",
-    "why": "734 + 330 − 2 × 213 = 638. The two exclusive cells of the table contain 521 and 117.",
     "sources": [
       "hnfile"
-    ]
+    ],
+    "title": "Detection of a single receptor component",
+    "context": "Among malignant cells, TGFBR1 is detected in 734 and TGFBR2 in 330. Both occur in 213 cells.",
+    "result": "734 + 330 − 2 × 213 = 638 cells with exactly one transcript. The two exclusive counts are 521 and 117.",
+    "interpretation": "Both marginal totals include the double-positive cells. Excluding those cells from each total leaves the single-positive groups."
   },
   {
     "id": "E04",
     "case": "B",
-    "q": "Why does an exact search for ACKR3 miss a measured gene in the tumor matrix?",
-    "options": [
-      "The source uses CXCR7",
-      "The receptor is absent",
-      "The sample is mouse"
-    ],
-    "answer": 0,
-    "hint": "Look up human gene 57007.",
-    "why": "CXCR7 is an earlier name for ACKR3. Retain the source label and reconcile collisions before counting symbols.",
     "sources": [
       "ackr3",
       "hnfile"
-    ]
+    ],
+    "title": "The CXCR7 alias for ACKR3",
+    "context": "An exact symbol search for ACKR3 misses a measured gene in the tumor expression matrix.",
+    "result": "The source uses CXCR7, an earlier name for ACKR3.",
+    "interpretation": "Retaining the original label makes alias mapping auditable. Multiple rows can converge on one symbol and change counts if left unresolved."
   },
   {
     "id": "E05",
     "case": "B",
-    "q": "Two required subunits have illustrative summaries of 4 and 9. What happens to their geometric mean when the second is zero, then unmeasured?",
-    "options": [
-      "6 → 2 → 2",
-      "6 → 0 → unavailable",
-      "6 → 0 → 0"
-    ],
-    "answer": 1,
-    "hint": "A missing feature has no measured value.",
-    "why": "√(4 × 9) = 6 and √(4 × 0) = 0. With no measurement the required input is unknown.",
     "sources": [
       "cccode",
       "ccdb"
-    ]
+    ],
+    "title": "A missing receptor subunit",
+    "context": "Two required subunits have illustrative group summaries of 4 and 9. A second scenario replaces the latter with zero.",
+    "result": "The geometric mean changes from √(4 × 9) = 6 to √(4 × 0) = 0.",
+    "interpretation": "If the second subunit was never measured, a required input is unknown and the geometric mean is unavailable."
   },
   {
     "id": "E06",
     "case": "C",
-    "q": "How can 218 fibroblasts have positive TGFB2 while the group trimean is zero?",
-    "options": [
-      "The database lacks TGFB2",
-      "Every detection was removed",
-      "All three quartiles are zero"
-    ],
-    "answer": 2,
-    "hint": "Consider the 894 measurements equal to zero.",
-    "why": "Over three quarters of the 1,112 values are zero. Each term in (Q1 + 2Q2 + Q3) ÷ 4 is zero.",
     "sources": [
       "hnfile",
       "cccode"
-    ]
+    ],
+    "title": "A zero trimean despite detectable RNA",
+    "context": "Among 1,112 fibroblasts, 218 have positive TGFB2 values.",
+    "result": "More than three quarters of the values are zero. All three quartiles are zero, so (Q1 + 2Q2 + Q3) ÷ 4 = 0.",
+    "interpretation": "The group trimean can suppress a transcript carried by a minority of cells."
   },
   {
     "id": "E07",
     "case": "C",
-    "q": "For L = 0.5, R = 0.5, Kh = 0.5 and n = 1, what is the isolated Hill term?",
-    "options": [
-      "1/3",
-      "1/4",
-      "1/2"
-    ],
-    "answer": 0,
-    "hint": "The denominator includes the product as well as Kh.",
-    "why": "The product is 0.25. Divide by 0.25 + 0.5 to get 1/3. This exercise omits modifiers and spatial terms.",
     "sources": [
       "cccode"
-    ]
+    ],
+    "title": "Saturation in a Hill term",
+    "context": "An illustrative calculation uses L = 0.5, R = 0.5, Kh = 0.5 and n = 1.",
+    "result": "The product L × R is 0.25. Its ratio to 0.25 + 0.5 is 1/3.",
+    "interpretation": "This isolates saturation. Cofactors, composition and spatial terms can further modify a model score."
   },
   {
     "id": "E08",
     "case": "C",
-    "q": "The saved lesional tensor has 365 positive entries below 0.05 and two at 0.05. What does an inclusive rule retain?",
-    "options": [
-      "363",
-      "367",
-      "365"
-    ],
-    "answer": 1,
-    "hint": "Include equality once for each positive entry on the boundary.",
-    "why": "The pathway rule includes the two boundary scores. The default aggregate count uses the strict rule and totals 365.",
     "sources": [
       "lsfile",
       "cccode"
-    ]
+    ],
+    "title": "Inclusion at the permutation threshold",
+    "context": "The saved lesional tensor has 365 positive entries below 0.05 and two exactly at 0.05.",
+    "result": "An inclusive cutoff retains 365 + 2 = 367 entries. A strict cutoff retains 365.",
+    "interpretation": "The pathway summary includes the boundary values. The default aggregate count uses the strict rule."
   },
   {
     "id": "E09",
     "case": "C",
-    "q": "The saved non-lesional CCL19–CCR7 score and permutation field are both zero for inflammatory fibroblast to inflammatory DC. What do you check first?",
-    "options": [
-      "Mark it as the strongest edge",
-      "Infer ligand absence",
-      "Check group support and the filter mask"
-    ],
-    "answer": 2,
-    "hint": "The receiving group contains one cell.",
-    "why": "The cell-count filter suppresses the score. A surviving zero in the permutation field supplies no positive evidence for that edge.",
     "sources": [
       "nlfile",
       "cccode"
-    ]
+    ],
+    "title": "A filtered inflammatory dendritic group",
+    "context": "For inflammatory fibroblasts to inflammatory dendritic cells, the saved non-lesional CCL19–CCR7 score and permutation field both read zero.",
+    "result": "The dendritic group fails the cell-count filter, which suppresses the score.",
+    "interpretation": "The remaining zero in the permutation field provides no positive evidence for this edge."
   },
   {
     "id": "E10",
     "case": "C",
-    "q": "Moving from lesional to non-lesional skin, how does CXCL12–CXCR4 from APOE+ FIB to LC compare with total retained weight?",
-    "options": [
-      "Both rise",
-      "The interaction rises and total weight falls",
-      "Both fall"
-    ],
-    "answer": 1,
-    "hint": "Compare the same group pair at two levels of aggregation.",
-    "why": "The individual score rises from 0.1212 to 0.1452. Total retained weight falls from 0.5599 to 0.3854. The two candidate universes differ.",
     "sources": [
       "skinfit"
-    ]
+    ],
+    "title": "One interaction and the total edge weight",
+    "context": "The two stored skin objects report CXCL12–CXCR4 and total retained weight from APOE+ fibroblasts to Langerhans cells.",
+    "result": "From lesional to non-lesional skin, the individual score rises from 0.1212 to 0.1452. Total retained weight falls from 0.5599 to 0.3854.",
+    "interpretation": "The two objects have different candidate sets. A change in one interaction need not track the aggregate."
   },
   {
     "id": "E11",
     "case": "D",
-    "q": "Which cutoff reproduces the published HNSCC ligand screen?",
-    "options": [
-      "Mean TPM ≥ 15 after inversion",
-      "At least 15% positive cells",
-      "Mean transformed value ≥ 4"
-    ],
-    "answer": 0,
-    "hint": "Take the inverse of log2(mean TPM + 1) ≥ 4.",
-    "why": "2⁴ − 1 equals 15. Recover TPM in each cell before averaging. The source matrix is log2(TPM/10 + 1).",
     "sources": [
       "nncase"
-    ]
+    ],
+    "title": "The ligand screen on the TPM scale",
+    "context": "The head and neck cancer matrix stores log₂(TPM/10 + 1). The ligand screen operates after conversion back to TPM in each cell.",
+    "result": "The published screen uses a mean of at least 15 TPM, with 2⁴ − 1 = 15 defining the numerical cutoff.",
+    "interpretation": "The threshold calculation and the conversion of individual matrix entries use different scales. Averaging the logged entries first changes the quantity being tested."
   },
   {
     "id": "E12",
     "case": "D",
-    "q": "A toy response has 3 genes. The background has 9, with 2 shared. What is the positive fraction after the union?",
-    "options": [
-      "0.25",
-      "0.33",
-      "0.30"
-    ],
-    "answer": 2,
-    "hint": "Count shared genes once.",
-    "why": "The evaluation universe has 3 + 9 − 2 = 10 distinct genes. Three are positive. The remaining seven are negatives.",
     "sources": [
       "nnsets"
-    ]
+    ],
+    "title": "Response genes and background overlap",
+    "context": "An illustrative response contains three genes. The background contains nine, including two also in the response.",
+    "result": "The union contains 3 + 9 − 2 = 10 distinct genes. Three are positive and seven are negative.",
+    "interpretation": "The positive fraction is 3 ÷ 10 = 0.30. It depends on overlap between the two input lists."
   },
   {
     "id": "E13",
     "case": "D",
-    "q": "With AUPR 0.48 and prevalence 0.30, what is corrected AUPR?",
-    "options": [
-      "1.60",
-      "0.18",
-      "0.78"
-    ],
-    "answer": 1,
-    "hint": "Subtract the expected precision under random selection.",
-    "why": "0.48 − 0.30 = 0.18. This expresses ranking performance above baseline. It carries no hypothesis-test interpretation.",
     "sources": [
       "nnscores"
-    ]
+    ],
+    "title": "Precision–recall area above baseline",
+    "context": "An illustrative ranking has precision–recall area 0.48 and positive prevalence 0.30.",
+    "result": "The corrected area is 0.48 − 0.30 = 0.18.",
+    "interpretation": "The difference measures ranking performance above baseline. It has no hypothesis-test interpretation."
   },
   {
     "id": "E14",
     "case": "E",
-    "q": "One ligand maps to four receptor assemblies. How many single-ligand activity scores are there for one fixed program, background and prior?",
-    "options": [
-      "One",
-      "Two",
-      "Four"
-    ],
-    "answer": 0,
-    "hint": "Identify the unit scored by each method.",
-    "why": "NicheNet evaluates one ligand column once. Four receptor-specific hypotheses can remain separate in CellChat.",
     "sources": [
       "nnapp",
       "ccdb"
-    ]
+    ],
+    "title": "Four receptor assemblies for one ligand",
+    "context": "A candidate ligand maps to four receptor assemblies. The receiver program, background and prior are fixed.",
+    "result": "NicheNet evaluates one ligand column once, yielding one activity score.",
+    "interpretation": "The four receptor-specific hypotheses can still remain separate in CellChat. The two methods report different units."
   },
   {
     "id": "E15",
     "case": "F",
-    "q": "How many complete participant pairs have more than 5, then more than 10 cells in each broad fibroblast and epithelial tissue group?",
-    "options": [
-      "9 and 7",
-      "5 and 1",
-      "7 and 5"
-    ],
-    "answer": 2,
-    "hint": "Use the minimum over the four counts for each person.",
-    "why": "Seven minima exceed 5, and five exceed 10. This descriptive screen differs from the multi-sample tutorial’s rule.",
     "sources": [
       "sccmeta"
-    ]
+    ],
+    "title": "Participant support under two thresholds",
+    "context": "A complete comparison requires broad fibroblast and epithelial groups in both tissues of each participant.",
+    "result": "Seven participant pairs have minima greater than five cells. Five pairs have minima greater than ten.",
+    "interpretation": "This descriptive availability rule differs from the multi-sample analysis criteria. It also changes the participants represented."
   },
   {
     "id": "E16",
     "case": "F",
-    "q": "A tumor edge passes its screen while the normal group fails the cell filter. Is a condition effect established?",
-    "options": [
-      "Yes, its normal score is zero",
-      "No, check support and test a replicated contrast",
-      "Yes, if many cells were sequenced"
-    ],
-    "answer": 1,
-    "hint": "Inspect who could contribute evidence in both conditions.",
-    "why": "A suppressed edge has no comparable estimate. A condition effect requires a direct comparison with the biological replication accounted for.",
     "sources": [
       "replicate",
       "multicase"
-    ]
+    ],
+    "title": "Asymmetric group filtering",
+    "context": "A tumor edge passes its expression screen while the corresponding normal group fails the cell-count filter.",
+    "result": "The suppressed edge lacks a comparable estimate in the normal group.",
+    "interpretation": "A condition effect requires a direct contrast accounting for biological replication."
   },
   {
     "id": "E17",
     "case": "G",
-    "q": "A ligand and a receptor occur in one capture spot. What follows?",
-    "options": [
-      "Both transcripts were detected in the spot",
-      "Two cells made physical contact",
-      "The signal was autocrine"
-    ],
-    "answer": 0,
-    "hint": "How many cells can contribute RNA to a spot?",
-    "why": "A mixture can contain both transcripts without identifying their source cells or demonstrating contact. Resolve the cell boundaries independently.",
     "sources": [
       "brainfile",
       "spaceranger"
-    ]
+    ],
+    "title": "Two transcripts in one capture spot",
+    "context": "A spatial capture spot contains both a ligand transcript and a receptor transcript.",
+    "result": "The measurement places both transcripts in one capture area.",
+    "interpretation": "The spot can contain several cells. Source identity and physical contact require independent evidence at cell boundaries."
   },
   {
     "id": "E18",
     "case": "H",
-    "q": "Which conclusion follows from the illustrated SCC9 experiment in Figure 4?",
-    "options": [
-      "Fibroblasts secreted TGFB2 in all tumors",
-      "TGFB2 specifically drove the response",
-      "The cell line responded to a TGF-β3 perturbation"
-    ],
-    "answer": 2,
-    "hint": "Read the exact ligand and model in panels G–I.",
-    "why": "The treatment supports pathway responsiveness in SCC9. Endogenous source identity and a specific TGFB2 effect in human tumors remain open.",
     "sources": [
       "puramfig"
-    ]
+    ],
+    "title": "The TGF-β isoform in Figure 4",
+    "context": "The illustrated SCC9 experiment used TGF-β3 and measured a partial epithelial-to-mesenchymal transition (p-EMT) response.",
+    "result": "The cell line showed pathway responsiveness to TGF-β3 in this experiment.",
+    "interpretation": "The endogenous source and a specific TGFB2 effect in human tumors remain unresolved."
   }
 ]

@@ -108,8 +108,8 @@ class AtlasBuild(unittest.TestCase):
             (("proteins", 0, "refs"), ["b-missing"], "Unknown or repeated source"),
             (("proteins", 0, "role"), "downstream", "alternative prenylation"),
             (("proteins", 0, "pathway"), "missing", "pathway"),
-            (("chapters", 0, "quiz", "correct"), -1, "quiz"),
-            (("chapters", 0, "quiz", "correct"), False, "quiz"),
+            (("chapters", 0, "takeaway"), " ", "takeaway"),
+            (("chapters", 0, "sections", 0, "text"), "", "text"),
             (("chapters", 0, "number"), 1, "chapter"),
         ]
         for keys, value, message in cases:

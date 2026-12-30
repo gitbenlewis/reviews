@@ -6,7 +6,7 @@ The public summaries are keyed by gene symbols, study-specific group labels and 
 
 1. `sources.csv` and `REFERENCES.md` identify papers, source locations, deposits and software. The `refs` lists in other files point to the numeric source IDs. `inputs.csv` gives a local filename, original URL, optional archive member and SHA-256 of that file or extracted member. An upstream service may change.
 2. `datasets.csv` distinguishes design, use and limits. `runs.csv` separates local analyses, inspection of archived output and literature interpretation. `methods.csv` describes applicability, language, reference needs, typical computational load, intended output and constraints. Check the linked terms before using any package or resource.
-3. `workflows.csv`, `walkthrough.csv` and `glossary.csv` contain the bulk and single-cell guides, CellOracle code excerpts and definitions. Identifiers belong to their respective tables. Lesson keys link to the reader with the fragment `#lesson/B03`, for example.
+3. `workflows.csv`, `walkthrough.csv` and `glossary.csv` contain the bulk and single-cell guides, CellOracle code excerpts and definitions. Identifiers belong to their respective tables. Topic keys link to the reader with the fragment `#lesson/B03`, for example.
 
 ## Molecular measurements
 
@@ -24,7 +24,7 @@ The public summaries are keyed by gene symbols, study-specific group labels and 
 8. `populations.csv` includes paired population-level means and positive-change counts repeated on both condition rows. Each row also supplies the cell total n, gene count, all-gene library total and cells detected above zero. Low and high are the range of leave-one-out means. The mixture comprises all retained cell labels. Never add the mixture to those labels.
 9. `donor_pairs.csv` pairs control and stimulated cells, summed gene counts and whole-library totals. Within a row, change = log2(1 + 10^6 × stimulated count / stimulated library) minus its control counterpart. Rank is local to a gene and a population. It is not a donor key. No cross-gene matching is possible from that rank.
 10. `programs.csv` uses the OmniPath human CollecTRI query [44,45,80,90]. Retain directed non-self entries explicitly tagged CollecTRI with one consistent sign from the stimulation and inhibition flags. Drop conflicting or unsigned target symbols. Total counts eligible targets, mapped counts unique expression matches, positive counts positive weights and detected counts targets seen at least once in the population. Average signed log2(1 + CPM) over all mapped genes, including zeros. Means and three cell quartiles are ordered control then stimulated. Changes are sorted within the row. This is an independent score, distinct from AUCell or a decoupler statistic.
-11. `selection.csv` describes a leave-one-donor-out STAT1 exercise. Select the ten highest Pearson correlations among variable positive-prior targets in the remaining control donors. Resolve ties by symbol. Report the number used in any fold, the number common to every fold and sorted held-out mean changes. Do not compare scores as if identical genes entered every fold.
+11. `selection.csv` describes a leave-one-donor-out STAT1 analysis. Select the ten highest Pearson correlations among variable positive-prior targets in the remaining control donors. Resolve ties by symbol. Report the number used in any fold, the number common to every fold and sorted held-out mean changes. Do not compare scores as if identical genes entered every fold.
 
 ## Bulk profiles
 

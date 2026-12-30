@@ -1,12 +1,12 @@
 # Twelve Bayesian calculations in four languages
 
-Predict an answer, run a calculation, then change one assumption in a copy. Exercise 1 is a good starting point. Exercise 4 turns its posterior into a decision. Exercise 9 shows how two groups of simulated draws can tell different stories about the same probability.
+The same five observations support two different forecasts under two priors. The batch example turns a forecast into a capacity decision. A separate simulation shows why agreement across chains matters even when the pooled mean looks plausible.
 
-## Run one exercise
+## Run a calculation
 
-1. Extract the whole ZIP. Open a terminal in `examples/` beside this README and [inputs.csv](inputs.csv). The [exercise index](../data/exercises.json) gives the question, method, interpretation and one change to try for each exercise.
+1. Extract the whole ZIP. Open a terminal in `examples/` beside this README and [inputs.csv](inputs.csv). The [calculation index](../data/exercises.json) gives the context (`question`), method, interpretation and a sensitivity comparison (`try`). These field names are retained for compatibility.
 2. Choose one route from the table. Python and R need no additional packages. The first Rust build needs a stable Rust toolchain with Cargo and access to the pinned crates or a local cache. Python + Rust needs the setup below.
-3. Replace `1` with any ID through `12`, or omit it to run all calculations. The programs read local data. No route reads the answer key.
+3. Replace `1` with any ID through `12`, or omit it to run all calculations. The programs read local data. Each implementation computes the results from the inputs independently of `expected.tsv`.
 
 | Route | Command from `examples/` |
 | --- | --- |
@@ -55,9 +55,9 @@ diff -u expected.tsv results.tsv
 
 Each row of [inputs.csv](inputs.csv) gives an exercise ID, parameter name and space-separated numeric values. A sample such as `3 5` means three successes among five trials. Beta shape pairs are positive integers. Scale parameters are standard deviations in exercises 6 and 9. Exercise 5 uses a Gamma **rate**, measured in hours. Within each exercise, retain the parameter names and change only the values. Inputs repeated in different exercises are independent copies so that a change affects just one lab.
 
-The programs target these small teaching cases. Keep counts and whole-unit costs near the supplied examples. Exercise 8 enumerates every binary sequence and accepts lengths 1 through 16. Exercise 9 needs at least two starts strictly between zero and one and a seed between 1 and 2,147,483,646 inclusive. The default answer key applies to the original inputs only.
+The programs target these small examples. Keep counts and whole-unit costs near the supplied examples. Exercise 8 enumerates every binary sequence and accepts lengths 1 through 16. Exercise 9 needs at least two starts strictly between zero and one and a seed between 1 and 2,147,483,646 inclusive. The expected results apply only to the original inputs.
 
-## Work through the cases
+## Worked analyses
 
 ### 1 · Five results, two priors
 
@@ -65,7 +65,7 @@ Add three successes to the first shape and two failures to the second. Beta(2, 2
 
 ### 2 · A flag in a large population
 
-One percent of 10,000 items gives 100 affected items. The expected true flag count is 100 × 0.90 = 90. The other 9,900 items contribute 9,900 × 0.05 = 495 false flags. The answer is 90/585, or 15.38%. Multiplying prior odds of 1/99 by the likelihood ratio 18 gives posterior odds of 18/99. Count an identical report once. With no flags, the program omits the undefined conditional probability. It also omits odds calculations that would divide by zero.
+One percent of 10,000 items gives 100 affected items. The expected true flag count is 100 × 0.90 = 90. The other 9,900 items contribute 9,900 × 0.05 = 495 false flags. The fraction affected among flagged items is 90/585, or 15.38%. Multiplying prior odds of 1/99 by the likelihood ratio 18 gives posterior odds of 18/99. Count an identical report once. With no flags, the program omits the undefined conditional probability. It also omits odds calculations that would divide by zero.
 
 ### 3 · A surprising result under the prior
 
@@ -101,7 +101,7 @@ After all six sites, the forecast for one outcome at a new seventh site is 0.608
 
 Both sequences give Beta(8, 8). For each of the 4,096 possible strings of length 12, divide the beta-binomial probability of its total k by the number of strings with that total. This integrates over one common rate per replicated string. The clustered example has one adjacent switch and the alternating example has eleven. The probabilities of at most one and at least eleven switches are 0.016699 and 0.000367, respectively. Holding the total at six successes gives 2/924 in either extreme tail. These checks describe replicated outcomes under the model.
 
-### 9 · Find the unreliable chain
+### 9 · Agreement across Markov chains
 
 The analytic mean is 5/9. For each independent Beta(5, 4) draw take the fifth smallest of eight uniforms. The 4,096 draws have mean 0.553116 and estimated Monte Carlo standard error 0.002518, calculated as the sample standard deviation divided by the square root of the number of draws.
 
@@ -112,7 +112,7 @@ The random walks start at 0.15, 0.40, 0.70 and 0.95 for each Gaussian proposal s
 | 0.30 | 0.537075 | 0.530759 | 0.554192 | 52.59% |
 | 0.001 | 0.560046 | 0.188905 | 0.924575 | 99.46% |
 
-The second pooled mean is closer to 5/9 even though the chains explore different parts of the distribution. Withhold that estimate. The spread is a simple warning. Use the main lab's separate recorded simulations for rank-based convergence checks, effective sample sizes and calibration. The independent-draw standard error above applies only to the independent draws.
+The second pooled mean is closer to 5/9 even though the chains explore different parts of the distribution. Withhold that estimate. The spread is a simple warning. The reader uses separate recorded simulations for rank-based convergence checks, effective sample sizes and calibration. The independent-draw standard error above applies only to the independent draws.
 
 For exact replay across languages, start with state 20261229. Each uniform updates the state to `16807 × state mod 2147483647`, then divides by 2147483647. Consume the stream continuously for independent draws, regular chains, then narrow chains in starting-point order. Each transition consumes two uniforms for a Box–Muller normal using cosine, then one for the acceptance test even if the proposal is outside the support.
 

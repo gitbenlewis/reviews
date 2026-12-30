@@ -74,13 +74,13 @@ The [coverage table](../data/coverage.csv) distinguishes incomplete extraction, 
 
 ## The journey to treatment
 
-### Who reached treatment?
+### Access from intended treatment to infusion
 
 In a French study of axi-cel, hospitals recorded 626 intended treatments, 562 collections and 501 infusions. In a separate UK study, 38 of 981 approved patients experienced a product failure. Thirteen of the 38 received a product outside the usual specifications, 11 received a later conforming product and 14 did not receive a CAR-T infusion. [C205](../REFERENCES.md#c205) · [C199](../REFERENCES.md#c199)
 
 A delay, a product failure and a missed infusion describe different events. A study that starts at infusion leaves out people who became too unwell while waiting.
 
-### Which remission rate belongs in the answer?
+### ELIANA remission across analysis populations
 
 In the first ELIANA analysis, 61 children and young adults had a remission within three months. Those 61 represented 81% of the 75 infused and 66% of the 92 enrolled. The US label describes another analysis of 63 evaluable patients with 52 responses. Later trial follow-up also changed the size of the cohort. [C1](../REFERENCES.md#c1) · [C2](../REFERENCES.md#c2) · [R33](../REFERENCES.md#r33)
 
@@ -88,13 +88,13 @@ For someone deciding whether to enter a treatment program, the enrollment figure
 
 ## Technology comparisons
 
-### How many targets does a product recognize?
+### Binding domains and target counts
 
 Cilta-cel has two binding domains for the same target, BCMA. Two studies of CD19 and CD22 used different architectures. One placed both specificities in a single receptor. AUTO3 expressed two receptors in a cell. Other trials delivered distinct cell populations together or in sequence. [T1](../REFERENCES.md#t1) · [T15](../REFERENCES.md#t15) · [T13](../REFERENCES.md#t13) · [T16](../REFERENCES.md#t16) · [T17](../REFERENCES.md#t17)
 
 Count targets, receptors, cell populations and treatment episodes separately. The same pair of antigen names can refer to very different exposures. In a sequential study, check how many participants actually received both treatments.
 
-### What did studies of three or four targets show?
+### Three- and four-target studies
 
 The trispecific CD19, CD20 and CD22 trial treated 16 people with B-cell cancers and reported a 50% overall response rate. The BrainChild-04 preprint describes a different population with brain tumors. The team made a four-target product for 26 enrollees. Twenty-one received treatment, accounting for 190 infusions. [C242](../REFERENCES.md#c242) · [C243](../REFERENCES.md#c243) · [C244](../REFERENCES.md#c244)
 
@@ -102,13 +102,13 @@ Four targets in a product do not establish that every cell carries four receptor
 
 ## Cell source and delivery
 
-### When does a product change?
+### Product versions in the ALPHA studies
 
 The ALPHA programs studied donor-derived cells in two related versions. A combined report cannot isolate the effect of the difference between them. In PLAT-02, a change in preparation defined another product version. The PLAT-03 pilot asked a new question by adding companion cells to a treatment course. [T18](../REFERENCES.md#t18) · [T417](../REFERENCES.md#t417) · [T418](../REFERENCES.md#t418) · [T419](../REFERENCES.md#t419) · [T420](../REFERENCES.md#t420)
 
 A new cohort need not indicate a new receptor. Count a documented process change separately, and check whether companion studies reuse people from a parent trial.
 
-### What happens after an in vivo treatment?
+### In vivo CAR T-cell generation
 
 JY231 delivers an agent that allows T cells to express the receptor in the body. A pooled report from two trials describes three participants with lymphoma. All three had a complete metabolic response at one month. By the cutoff only one remained in remission without further lymphoma treatment. Another entered a second remission after several additional therapies. [C240](../REFERENCES.md#c240)
 
@@ -116,13 +116,13 @@ All three also had severe blood-related adverse events. A favorable early scan d
 
 ## Safety and uncertainty
 
-### Can clinicians reverse a serious reaction?
+### Safety controls and severe reactions
 
 In a study of five people treated with CD37-directed cells, three had prolonged, severe reductions in their blood cell counts. Two underwent an attempt to remove the modified cells through a marker carried by the cells. Neither attempt succeeded. Both recovered blood production after donor transplantation. [C167](../REFERENCES.md#c167) · [T258](../REFERENCES.md#t258)
 
 A clinical safety feature has a purpose, a record of how often it was used and a record of what happened afterward. Five recipients, three complications and two attempted reversals are the denominators for three different questions.
 
-### What does a suspected malignancy tell us?
+### Reported T-cell malignancies and attribution
 
 European regulators examined 38 reports of T-cell malignancies. Tumor material was tested for the CAR in 19 cases. Seven were positive. The article says 22 of 35 with known timing were diagnosed within a year, while the abstract gives 22 of 33. Figure 1 identifies three missing times, which supports 35. [C247](../REFERENCES.md#c247) · [C171](../REFERENCES.md#c171) · [C248](../REFERENCES.md#c248)
 
@@ -130,13 +130,13 @@ Seven of 19 is a fraction among tested cases. It cannot estimate the risk of mal
 
 ## Beyond tumor response
 
-### What counts as improvement outside oncology?
+### Mobility in stiff person syndrome
 
 In a study of stiff person syndrome, 26 of 27 enrollees received mivocabtagene. At week 16 the mean time to walk 25 feet had fallen by 7.69 seconds from baseline. Only 16 participants had reached 24 weeks of follow-up. A separate randomized myasthenia gravis trial used a composite of symptoms and examination findings. [C245](../REFERENCES.md#c245) · [C22](../REFERENCES.md#c22) · [C144](../REFERENCES.md#c144)
 
 Walking faster is meaningful for mobility. An uncontrolled change cannot establish the effect relative to another treatment. Trial-specific functional measures and cancer remission rates answer different questions.
 
-### What if the goal is immune tolerance?
+### Regulatory T cells and immune tolerance
 
 A regulatory T cell can dampen an immune response. One program studied HLA-A2 recognition in a transplant model. Another examined the production and function of modular regulatory cells from healthy donors. These studies ask whether cells can be directed toward suppression in a particular setting. [T69](../REFERENCES.md#t69) · [T177](../REFERENCES.md#t177)
 
@@ -144,13 +144,13 @@ A production result, a suppression assay and an animal outcome cannot establish 
 
 ## Living with treatment
 
-### Who was followed for late events?
+### Survivor selection in late-event analyses
 
 A Spanish study selected 172 adults alive three months after treatment who had received no further lymphoma therapy by entry. The investigators recorded 442 ongoing or new adverse events in 135 people. Infections were the most common events and accounted for seven deaths without relapse. [C200](../REFERENCES.md#c200)
 
 One person may have several events. Entry at three months leaves earlier deaths outside this study. Preserve both the entry criteria and the number of people when describing risk.
 
-### What gets lost between clinic visits?
+### Patients’ and caregivers’ experiences between visits
 
 Nine patients and five caregivers interviewed in the UK described uncertain access, difficult symptoms and the work of balancing hope with fear of relapse. Participants identified a dedicated nurse as an important source of support. In ELIANA, the people completing quality-of-life forms changed during follow-up. [C204](../REFERENCES.md#c204) · [S1](../REFERENCES.md#s1)
 

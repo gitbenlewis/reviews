@@ -34,7 +34,7 @@ const notice=(title,body,warm=false)=>`<div class="notice${warm?' warm':''}"><st
 const stat=items=>`<div class="statline">${items.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
 const bars=(names,p,palette=ends)=>`<div class="bars">${names.map((n,j)=>`<div class="barline"><span class="label">${n}</span><span class="track"><i style="--c:${palette[j]};width:${Math.max(0,100*p[j])}%"></i></span><b>${pct(p[j],2)}</b></div>`).join('')}</div>`;
 const page=(kicker,title,text='')=>`<div class="pagehead">${eyebrow(kicker)}<h1>${title}</h1>${text?`<p class="lead">${text}</p>`:''}</div>`;
-const rail=(no,title,href,sub='',active=false)=>`<a class="railitem${active?' active':''}" href="#${href}" ${active?'aria-current="page"':''}><span class="number">${no}</span><span><strong>${title}</strong>${sub?`<small>${sub}</small>`:''}</span>${arr}</a>`;
+const rail=(no,title,href,sub='',active=false)=>`<a class="railitem${active?' active':''}" href="#${href}" ${active?'aria-current="page"':''}>${no?`<span class="number">${no}</span>`:''}<span><strong>${title}</strong>${sub?`<small>${sub}</small>`:''}</span>${arr}</a>`;
 const sourceLabel=(ids,text='Evidence')=>`<div class="studyinfo"><span>${text}</span> ${refHTML(ids)}</div>`;
 const choose=(key,label,options,val)=>`<label class="control"><span>${label}</span><select id="${key}" data-set="${key}">${options.map((o,i)=>{let [v,n]=Array.isArray(o)?o:[i,o];return `<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(n)}</option>`}).join('')}</select></label>`;
 const tabs=(key,label,options,val,small=false)=>`<div class="tabs${small?' mini':''}" role="group" aria-label="${label}">${options.map((o,i)=>{const [v,n]=Array.isArray(o)?o:[i,o];return `<button data-key="${key}" data-val="${v}" aria-pressed="${String(v)===String(val)}">${n}</button>`}).join('')}</div>`;
@@ -67,11 +67,11 @@ function frame(info,content,links){
  let nav=shared?`<div class="casebar" role="navigation" aria-label="Track the same cell">${D.cases.slice(0,3).map((c,j)=>`<a href="#${esc(contextLink(c.id))}" ${j===k?'aria-current="page"':''}>${['Pseudotime','RNA velocity','Fate'][j]}</a>`).join('')}</div>`:'';
  let next=D.cases[(k+1)%D.cases.length];
  let labs=D.labs.filter(l=>l.example===info.id);
- return `<div class="pagehead"><div class="crumbs"><a href="#cases">Investigations</a><span> / </span><span class="number">${two(k+1)} · ${info.tag}</span><button class="link right" data-act="reset">Reset view</button></div>
+ return `<div class="pagehead"><div class="crumbs"><a href="#cases">Investigations</a><span> / </span><span class="number">${info.tag}</span><button class="link right" data-act="reset">Reset view</button></div>
  <h1>${info.name}</h1><p class="lead">${info.intro}</p>${sourceLabel(info.refs,info.study+' · '+info.scale)}</div>
  <div class="sheets">${nav}${content}
- <div class="split balanced"><section class="stack tight"><h3>Read the method</h3>${links.map(id=>rail(id,lessonBy(id).title,'lesson/'+id)).join('')}</section><section class="stack tight"><h3>Try it yourself</h3>${labs.map(l=>rail(l.id,l.title,'lab/'+l.id)).join('')}</section></div></div>
- <div class="caseend row spread">${link('All investigations','cases','outline compact')}${link('Next · '+next.name,contextLink(next.id))}</div>`;
+ <div class="split balanced"><section class="stack tight"><h3>Related topics</h3>${links.map(id=>rail('',lessonBy(id).title,'lesson/'+id)).join('')}</section><section class="stack tight"><h3>Worked examples</h3>${labs.map(l=>rail('',l.title,'lab/'+l.id)).join('')}</section></div></div>
+ <div class="caseend row spread">${link('All investigations','cases','outline compact')}${link(next.name,contextLink(next.id))}</div>`;
 }
 function chart(kind,label,opts={},cls=''){
  const id=plots.length;plots.push({kind,label,...opts});

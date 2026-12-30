@@ -1,4 +1,4 @@
-"""Cross-check the reader, citations, printable guide and portable exercises."""
+"""Cross-check the reader, citations, printable guide and portable examples."""
 import csv
 from io import StringIO
 import json
@@ -38,10 +38,12 @@ class Delivery(unittest.TestCase):
             self.assertIn(tool["link"], ids["sources"])
         for key in ("lessons", "labs"):
             self.assertEqual({r["example"] for r in d[key]}, ids["cases"])
+        for topic in d["lessons"]:
+            self.assertTrue(topic["note"])
+            self.assertNotIn("?", topic["title"])
         for lab in d["labs"]:
-            self.assertTrue(0 <= lab["correct"] < len(lab["choices"]))
-            self.assertEqual(len(set(lab["choices"])), len(lab["choices"]))
-            self.assertTrue(lab["answer"] and lab["hint"])
+            self.assertTrue(lab["context"] and lab["result"] and lab["interpretation"])
+            self.assertNotIn("choices", lab)
         with (ROOT/"analysis/inputs.csv").open() as stream:
             seen = set()
             for f in csv.DictReader(stream):
@@ -87,7 +89,8 @@ class Delivery(unittest.TestCase):
             self.assertEqual(run.stdout.split(), (Path(folder)/"expected.txt").read_text().split())
             notes = (Path(folder)/"exercises.md").read_text()
             for lab in self.records["labs"]:
-                self.assertIn(lab["answer"], notes)
+                self.assertIn(lab["result"], notes)
+                self.assertIn(lab["interpretation"], notes)
 
     def test_python_examples(self):
         self.check_examples([sys.executable, "-B", "check.py"])
@@ -117,5 +120,7 @@ class Delivery(unittest.TestCase):
         for s in self.records["sources"]:
             self.assertIn(s["url"], external)
         body = "\n".join(contents)
+        self.assertIn("Worked examples", body)
+        self.assertNotRegex(body, r"(?i)practice and answer key|learning path|online exercise")
         for row in self.records["lessons"] + self.records["labs"]:
             self.assertIn(row["id"], body)

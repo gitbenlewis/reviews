@@ -1,22 +1,10 @@
 const moduleTitle=c=>c.id[0]==='H'?'HRAS focus':Number(c.id.slice(1))<=7?'Anatomy & diagnosis':Number(c.id.slice(1))<=14?'Tumor families':Number(c.id.slice(1))<=20?'Testing & local care':'Advanced disease';
 function contents(chapters){
-  return `<div class="toc">${chapters.map(c=>`<a href="#chapter/${c.id}"><span class="index">${c.id}</span><span><b>${fmt(c.title)}</b><small>${fmt(c.lead)}</small></span>${arrow}</a>`).join('')}</div>`;
+  return `<div class="toc">${chapters.map(c=>`<a href="#chapter/${c.id}"><span><b>${fmt(c.title)}</b><small>${fmt(c.lead)}</small></span>${arrow}</a>`).join('')}</div>`;
 }
 function chapterList(){
-  return intro('Reading guide','Chapters','Read in order or choose a question. The final section follows HRAS from pathology to clinical studies.')+
+  return intro('Salivary gland cancer','Contents','The review covers gland anatomy, tumor types, treatment and clinical studies, with a separate section on HRAS.')+
     [...new Set(D.chapters.map(moduleTitle))].map(m=>`<section class="group"><h2>${esc(m)}</h2>${contents(D.chapters.filter(c=>moduleTitle(c)===m))}</section>`).join('');
-}
-function quiz(q){
-  return `<div class="question" data-question="${q.id}"><h3>${fmt(q.ask)}</h3><div class="options">${['a','b'].map(k=>`<button data-answer="${k}" aria-pressed="false"><span>${k.toUpperCase()}</span>${fmt(q[k])}</button>`).join('')}</div><div role="status" class="feedback"></div></div>`;
-}
-function questions(id){
-  return `<section class="checks"><div class="tag line">Check your understanding</div>${D.questions.filter(q=>q.chapter===id).map(quiz).join('')}</section>`;
-}
-function answer(button){
-  const row=button.closest('.question'), q=get('questions',row.dataset.question)||get('steps',row.dataset.question);
-  for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed',String(button===b));
-  const right=q.answer===button.dataset.answer;
-  row.querySelector('.feedback').innerHTML=`<p><strong>${right?'Correct.':'Look again.'}</strong> ${fmt(q.explain)} ${cite(q.sources)}</p>`;
 }
 function chapter(id,state){
   const c=get('chapters',id);
@@ -24,15 +12,15 @@ function chapter(id,state){
   const i=D.chapters.indexOf(c), group=moduleTitle(c), hr=id[0]==='H';
   const figure=chapterFigure(c,state);
   const neighbor=(d,label)=>d?anchor('chapter/'+d.id,label+' · '+d.title):anchor('chapters','All chapters');
-  return intro(hr?id+' · Molecular evidence':id+' · '+group,c.title,c.lead,hr?'hras':'chapters',hr?'HRAS focus':'Chapters')+
+  return intro(group,c.title,c.lead,hr?'hras':'chapters',hr?'HRAS focus':'Chapters')+
    `<div class="reading"><article class="copy">
     <p>${fmt(c.body)} ${cite(c.sources)}</p><p>${fmt(c.detail)}</p>
-    <div class="worked"><div class="tag">Worked interpretation</div><p>${fmt(c.example)} ${cite(c.sources)}</p></div>
-    ${note('Keep in mind',c.caution)}
+    <div class="worked"><p>${fmt(c.example)} ${cite(c.sources)}</p></div>
+    ${note('Limitations',c.caution)}
     </article><aside class="rail"><div class="tag">In this section</div>
-    ${D.chapters.filter(r=>moduleTitle(r)===group).map(r=>`<a href="#chapter/${r.id}" ${r===c?'aria-current="page"':''}><span>${r.id}</span> ${fmt(r.title)}</a>`).join('')}
+    ${D.chapters.filter(r=>moduleTitle(r)===group).map(r=>`<a href="#chapter/${r.id}" ${r===c?'aria-current="page"':''}>${fmt(r.title)}</a>`).join('')}
     ${anchor(c.next,c.link,'btn')}<button class="textlink print" data-print>Print chapter</button></aside></div>
-    ${figure}${questions(id)}
+    ${figure}
     <div class="between">${neighbor(D.chapters[i-1],'Previous')}${neighbor(D.chapters[i+1],'Next')}</div>`;
 }
 function chapterFigure(c,state){
@@ -61,7 +49,7 @@ function types(id,other){
   const pairs={acc:'accc',accc:'sc',sc:'accc',emc:'sdc',sdc:'emc',myo:'emc',cxpa:'sdc',mec:'sc',pac:'acc',ccc:'emc',bca:'idc',idc:'sdc'};
   const b=get('histology',other&&other!==id?other:pairs[a.id]||'sdc');
   if(!b)return missing();
-  return intro('Pathology','Compare tumor types','Compare a pattern, its closest diagnostic questions and the boundaries of each test. Sites are illustrative and overlap.')+
+  return intro('Pathology','Compare tumor types','Morphology, the differential diagnosis and the boundaries of each test. Sites are illustrative and overlap.')+
    pairedSelect('histology',a.id,b.id,'types')+
    compareTable(a,b,[['short','Abbreviation'],['sites','Sites'],['pattern','Morphology'],['context','Interpretation'],['tests','Molecular clues'],['caveat','Limit'],['course','Disease course']])+
    `<div class="actions">${[...new Set([a.chapter,b.chapter])].map(ch=>anchor('chapter/'+ch,get('chapters',ch).title,'ghost')).join('')}
@@ -71,10 +59,10 @@ function types(id,other){
 function glands(id='parotid'){
   const r=get('sites',id);
   if(!r)return missing();
-  return intro('Anatomy','Where does the tumor arise?','Select a gland to examine the structures nearby and the questions they raise.')+
+  return intro('Anatomy','Primary sites and routes of spread')+
     `<div class="tabs">${D.sites.map(s=>chip('glands/'+s.id,s.name,s===r)).join('')}</div>
     <section class="sitegrid"><figure class="anatomy">${D.plate.replace('href="#glands/'+id+'" class="maplink"','href="#glands/'+id+'" class="maplink selected"')}
-    <figcaption>Schematic lateral view · labels mark selected sites ${cite('site anat image')}</figcaption></figure><div class="panel">
+    <figcaption>Lateral view ${cite('site anat image')}</figcaption></figure><div class="panel">
     <div class="tag">${esc(r.location)}</div><h2>${esc(r.name)}</h2>
     <p>${fmt(r.anatomy)} ${cite(r.sources)}</p>${rows([['Look for',r.assess],['Example',r.example]])}
     ${anchor('chapter/'+r.related,'Read the related chapter')}</div></section>`+ductsPlate()+nervePlate();
@@ -88,7 +76,7 @@ function ductsPlate(){
   <path d="M106 53H333V119H106" fill="#bee0cd" stroke="#40846c"/><path d="M99 76H334V96H99" fill="#fff" stroke="#40846c"/>
   ${Array.from({length:8},(_,i)=>`<path d="M${157+i*22} 53v23m0 20v23" stroke="#40846c"/>`).join('')}
   ${cells}<path d="M86 86H315l-8-6m8 6-8 6" stroke="#126157" fill="none" stroke-width="2"/></svg>
-  <figcaption>Secretory unit and duct · simplified section ${cite('site anat')}</figcaption></figure>
+  <figcaption>Secretory unit and duct ${cite('site anat')}</figcaption></figure>
   <div><div class="tag">From tissue to function</div><h2>Where saliva begins</h2><p>Secretory cells form a cluster called an acinus. The cells surround a tiny space, the lumen. Saliva moves into a duct and then toward the mouth. Histology uses the arrangement of cells around spaces as one clue to differentiation. ${cite('site anc')}</p>${anchor('types/accc/sc','Compare two patterns')}</div></section>`;
 }
 function nervePlate(){
@@ -100,7 +88,7 @@ function nervePlate(){
    <circle cx="${189+14*i}" cy="${144-10*i+Math.sin(i*.6+3)*23}" r="6"/>`).join('')}</g>
    <path d="M235 65Q325 91 360 28l-12 4m12-4 2 12" stroke="#147662" stroke-width="2" fill="none"/>
    <g font-family="Arial,sans-serif" font-size="15" text-anchor="middle" fill="#163c36"><text x="74" y="188">Microscopy</text><text x="276" y="188">Anatomic route</text></g></svg>
-   <figcaption>Rust circles represent tumor cells. Gold marks nerve tissue. Schematic only. ${cite('asco image')}</figcaption></figure>
+   <figcaption>Rust circles represent tumor cells. Gold marks nerve tissue. ${cite('asco image')}</figcaption></figure>
    <div><div class="tag">Two scales</div><h2>Following a nerve</h2>
    <p>On a slide, a pathologist can identify tumor around or within a nerve. Imaging may show more extensive spread along a nerve toward the skull base. A microscopic focus can fall below imaging resolution. ${cite('asco esmo esmoErr')}</p>${anchor('cases/nerve','Follow the case')}</div></section>`;
 }

@@ -46,16 +46,13 @@ def validate(data):
                 refs = set(row["refs"].split())
                 if not refs or refs - ids["sources"]:
                     raise ValueError(f"Unresolved citation for {row['id']}")
-    if ids["questions"] & ids["steps"]:
-        raise ValueError("Duplicate answer key across lessons and cases")
     for row in data["lessons"]:
         if row["next"] not in ids["lessons"] or not row["exampleRefs"] or set(row["exampleRefs"].split()) - ids["sources"]:
             raise ValueError(f"Unknown lesson reference {row['id']}")
-    for table in ("questions", "steps"):
-        for row in data[table]:
-            if row["a"] == row["b"] or row["answer"] not in ("A", "B"):
-                raise ValueError(f"Check choices {row['id']}")
-    for table, field, target in [("questions", "lesson", "lessons"), ("cases", "lab", "labs"),
+    for row in data["steps"]:
+        if not all(row[name].strip() for name in ("heading", "context", "interpretation")):
+            raise ValueError(f"Incomplete case interpretation {row['id']}")
+    for table, field, target in [("cases", "lab", "labs"),
                                  ("steps", "caseId", "cases"), ("cases", "chapter", "lessons"),
                                  ("patterns", "lesson", "lessons"), ("calculations", "lab", "labs"),
                                  ("labs", "lesson", "lessons")]:
@@ -139,7 +136,7 @@ def references(data):
     numbers = {s["id"]: n for n, s in enumerate(data["sources"], 1)}
     lines = ["# DEE Atlas · Public references", "",
              "Reviewed through 28 December 2026. Numbers correspond to the reader and printable guide. "
-             "Select a title to reach the original record. Study populations and analysis windows "
+             "Study populations and analysis windows "
              "are described in the accompanying evidence tables.", ""]
     for i, s in enumerate(data["sources"], 1):
         update = s["correction"]

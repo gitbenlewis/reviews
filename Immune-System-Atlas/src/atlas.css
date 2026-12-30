@@ -137,17 +137,9 @@ details+details,.band>details{margin:0}
 .band>details:first-of-type{margin-top:20px}
 fieldset{padding:0;border:0;min-inline-size:0}
 legend{padding:0;line-height:1.35}
-.quiz{margin:8px 0 25px}
-.quiz legend{font:500 1.37rem/1.3 var(--type);letter-spacing:-.02em;margin-bottom:16px}
-.quiz button{display:flex;width:100%;gap:13px;align-items:baseline;text-align:left;padding:13px 14px;border:1px solid #acbcb1;border-radius:5px;margin-bottom:8px;font:1.02rem/1.4 var(--ui)}
-.quiz button b{font-size:.84rem;color:var(--sea)}
-.quiz button:hover,.quiz button[aria-pressed=true]{background:var(--sand);border-color:var(--warm)}
-.quiz button.correct{background:var(--pale);border-color:var(--sea)}
-.feedback:not(:empty){font-size:1.08rem;padding:14px 0;line-height:1.5}
 .caseGrid{align-items:start;gap:6%;padding:12px 0 45px}
 .caseGrid .diagram{position:sticky;top:30px}
 .largeArt{width:min(68%,275px);margin:18px auto}
-.prompt{font-style:italic;font-size:1.27rem}
 #caseResult .btn{margin-right:18px}
 .pager{border-top:1px solid var(--sea);margin-top:35px;padding:23px 0 0;align-items:flex-start;font-size:1.12rem}
 .pager a{max-width:49%;line-height:1.3}
@@ -286,7 +278,6 @@ dialog::backdrop{background:#041d1ccb}
   .tableWrap{margin-top:18px}th,td{font-size:.87rem;padding:8px;min-width:70px}
   .study th,.study td{min-width:108px}.study td:nth-child(2){min-width:68px}
   .dialogHead,#dialogBody{padding:15px}.hit{display:block}.hit .tag{margin-bottom:5px}
-  .quiz legend{font-size:1.25rem}.quiz button{font-size:.96rem}
   .tile .glyph{width:58px}.tile h2{font-size:1.58rem}.tile p{font-size:1rem}
   .note{padding:18px 19px}.flow,.between{gap:10px 13px}.pager{gap:10px;font-size:1rem}
 }
@@ -302,7 +293,7 @@ dialog::backdrop{background:#041d1ccb}
   .wrap{width:100%}body{background:white;color:black;font-size:11pt}
   .caseGrid .diagram{position:static}.reading,.caseGrid,.labPair{display:block}
   .workbench{border:0;padding:0}.tableWrap{overflow:visible}th,td,.study th,.study td{font-size:8pt;min-width:0}
-  h1,h2,h3,summary{break-after:avoid}figure,tr,.quiz,.note{break-inside:avoid}
+  h1,h2,h3,summary{break-after:avoid}figure,tr,.note{break-inside:avoid}
 }
 
 

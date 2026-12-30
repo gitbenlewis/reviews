@@ -1,19 +1,19 @@
 const labData=[
- ['Who reaches treatment?','Change the starting point in a fictional referral cohort. Watch the denominator and typical waiting time change together.','Fictional data',1],
- ['Reconstruct ELIANA','Keep the same 61 remissions and change the group underneath them. Then compare the separate US label analysis.','Leukemia trial',3],
- ['Read a receptor','Trace a CD19-directed receptor from the binding region to the inside of the cell.','Conceptual illustration',7],
- ['Count the targets','Compare five uses of “dual” and decide what the number two describes in each case.','Technology',13],
- ['Explore the technology map','Combine evidence stage, cell source, expression and route. Inspect each matched profile before counting it as a distinct design.','Evidence map',18],
- ['When does the clock start?','Choose a time interval. Identify reports that use both of your endpoints.','Access and logistics',19],
- ['One patient, three trial clocks','Move a fictional assessment across the follow-up windows of three randomized lymphoma trials.','Fictional scenario',22],
- ['How long did response last?','Change the follow-up month to see what happens when some fictional responders leave observation.','Fictional data',24],
- ['What is a safety event?','Count episodes and people over different windows. See why the same table can support several answers.','Fictional data',31],
- ['Whose voice is missing?','Compare available questionnaire scores with paired responses. Then examine a published missing-data analysis.','Fictional data and ELIANA',35],
- ['Trace an indication','Read the dates, jurisdictions and approval pathways behind the same product name.','Regulatory records',40],
- ['Audit a claim','Trace a trial result, a model finding or a secondary analysis through the selection log to the original source.','Review methods',40]
+ ['Access from referral to infusion','The starting population affects the fraction reaching infusion and the median wait in this fictional cohort.','Fictional data',1],
+ ['Remission in ELIANA','The ELIANA paper reports 61 remissions. The US label uses a separate analysis of the same trial.','Leukemia trial',3],
+ ['CD19 receptor domains','Trace a CD19-directed receptor from the binding region to the inside of the cell.','CD19 recognition',7],
+ ['Strategies for multiple targeting','Five reported designs use different combinations of binding domains, targets, receptors, cell populations and infusions.','Technology',13],
+ ['Cell source, expression and route','Combine evidence stage, cell source, expression and route. Inspect each matched profile before counting it as a distinct design.','Evidence map',18],
+ ['Reported waiting times','Choose a time interval. Identify reports that use both of your endpoints.','Access and logistics',19],
+ ['Three definitions of an event','Move a fictional assessment across the follow-up windows of three randomized lymphoma trials.','Fictional scenario',22],
+ ['Response duration and censoring','Change the follow-up month to see what happens when some fictional responders leave observation.','Fictional data',24],
+ ['Safety events and affected people','A person may experience several episodes. The observation window affects both counts.','Fictional data',31],
+ ['Missing quality-of-life scores','Compare available questionnaire scores with paired responses. Then examine a published missing-data analysis.','Fictional data and ELIANA',35],
+ ['Changes in approved indications','Read the dates, jurisdictions and approval pathways behind the same product name.','Regulatory records',40],
+ ['Source records and review decisions','Trace a trial result, a model finding or a secondary analysis through the selection log to the original source.','Review methods',40]
 ];
 function labList(){
-  return head('Learn by testing a claim','Twelve evidence labs','Change a single assumption, follow the numbers and see what changed in the question. The fictional datasets are separate from the published studies.')+
+  return head('Clinical and technology comparisons','Twelve evidence labs','Study populations, response definitions and observation windows affect the interpretation of a result. Fictional examples appear separately from published studies.')+
     deck(labData.map(([title,info,tag],i)=>['lab/'+(i+1),pad(i+1)+' / '+tag,title,info,'Open lab']));
 }
 function lab(id,q){
@@ -22,10 +22,10 @@ function lab(id,q){
   if(!meta)return missing();
   return crumb('labs','All labs',link('chapter/'+meta[3],'Related chapter →'))+head(`Lab ${pad(id)} · ${meta[2]}`,meta[0],meta[1])+
    `<div class="labframe" id="experiment">${labBody(id,q)}</div>
-    ${exercise?`<details class="listed"><summary>Related calculation · Exercise ${exercise}</summary>
+    ${exercise?`<details class="listed"><summary>Code and calculation</summary>
     <p>The code uses the fixed example data in the ZIP. Changes to this lab stay in the browser.</p>
     <example-code exercise="${exercise}">${link('downloads','Get the programs and inputs')}</example-code></details>`:''}
-    <nav class="pager">${id>1?link('lab/'+(id-1),'← Previous lab'):link('labs','← All labs')}${id<labData.length?button('lab/'+(id+1),labData[id][0]+' →'):button('downloads','Get the evidence →')}</nav>`;
+    <nav class="pager">${id>1?link('lab/'+(id-1),'← '+labData[id-2][0]):link('labs','← All labs')}${id<labData.length?button('lab/'+(id+1),labData[id][0]+' →'):button('downloads','Get the evidence →')}</nav>`;
 }
 function labBody(id,q){
   const fn=[queueLab,()=>remission(q.group,false),receptorLab,targetsLab,mapLab,timesLab,clockLab,responseLab,safetyLab,surveyLab,labelLab,auditLab][id-1];
@@ -92,7 +92,7 @@ function receptorLab(q){
     ['2','Anchor','The transmembrane region crosses the T-cell membrane, keeping the receptor in place.','The label identifies the region. It does not quantify receptor motion or clustering on an individual cell.'],
     ['3','Signals','CD3 zeta participates in activation. The 4-1BB region supplies an additional signal. Both are inside the T cell.','A domain name cannot establish whether a person will have a durable response.']];
   const [part,name,desc,limit]=pick(q.part,items);
-  return choices('part','Receptor region',items,part)+`<div class="pair"><figure class="exhibit">${receptorDrawing(+part)}${caption('Tisagenlecleucel','Conceptual map of function. Relative sizes and orientation are illustrative.')}</figure>
+  return choices('part','Receptor region',items,part)+`<div class="pair"><figure class="exhibit">${receptorDrawing(+part)}${caption('Tisagenlecleucel','Relative sizes and orientation are illustrative.')}</figure>
    <article data-summary><div class="kicker">Region ${+part+1} of four</div><h2>${name}</h2><p>${desc}</p>${tip('What remains unknown',limit,'cut')}${refs(['T4'])}${link('variant/v-tisa-cel','Read the product profile →')}</article></div>`;
 }
 const multiDesigns=[
@@ -128,7 +128,7 @@ function timesLab(q){
   const a=pick(q.from,starts)[0],b=pick(q.to,ends)[0],hits=intervals.filter(r=>r[2]===a&&r[3]===b);
   return `<div class="minor">Start</div>${choices('from','Starting event',starts,a)}<div class="minor">End</div>${choices('to','End event',ends,b)}
     <div data-summary>${tip(a+' → '+b,a===b?'Both ends are the same milestone. Pick two different events.':a==='Release'&&b==='Delivery'?'No matching interval was extracted. A delivery delay cannot be calculated by subtracting unrelated medians.':hits.length?`${hits[0][1]} reports a median of ${hits[0][4]} for this interval. ${hits[0][6]} No second row matches both endpoints.`:'No matching interval in these examples. Missing information is not a wait of zero days.')}</div>`+
-    table('Examples · medians from different populations',['Report','Origin','End','Same interval?','Source'],intervals.map(row=>[link('study/'+row[0],row[1]),row[2],row[3],hits.includes(row)?'<strong>Yes · '+row[4]+'</strong>':row[4]==='Inapplicable'?row[4]:'No',sourceLink(row[5])]),true)+
+    table('Examples · medians from different populations',['Report','Origin','End','Interval match','Source'],intervals.map(row=>[link('study/'+row[0],row[1]),row[2],row[3],hits.includes(row)?'<strong>Yes · '+row[4]+'</strong>':row[4]==='Inapplicable'?row[4]:'No',sourceLink(row[5])]),true)+
     `<p>Cell collection here means leukapheresis, the procedure used to obtain white blood cells. Release and delivery are separate milestones. The in vivo approach does not have a patient-specific ex vivo manufacturing interval. ${sourceLink('C24')}</p>
     <details><summary>Read the original intervals separately</summary>${intervals.map(r=>`<p><strong>${r[1]}</strong> · ${r[2]} → ${r[3]} · ${r[4]}. ${r[6]} ${sourceLink(r[5])}</p>`).join('')}</details>`;
 }
@@ -144,8 +144,8 @@ function clockLab(q){
   const answers=rows.map(([id,name,at,rule,,ids])=>[link('study/'+id,name),death?'Death counts':day>=at?'Rule reached':'Too early for this rule',rule,refs(ids,'')]);
   return choices('event','Fictional event',scenario,death?'death':'stable')+choices('day','Day after assignment',times,day)+
    `<div data-summary>${tip('Fictional course through day '+day,death?'A death on day 30 counts in all three trials. This event precedes each scheduled response deadline.':`Assume a patient remains alive with stable disease at every required assessment. There is no progression, treatment change or response. By day ${day}, ${rows.filter(x=>day>=x[2]).length} of the three definitions have reached their response criterion.`)}</div>
-   ${table('The question is whether an event qualifies, not the exact date entered by the trial',['Trial','By this day','Response rule','Evidence'],answers,true)}
-   <h3>What happens if people switch?</h3><p>A later switch can change survival under the assigned strategy. It does not rerandomize anyone. Those who can switch may differ from those who cannot.</p>
+   ${table('Event eligibility under each rule. Exact event dates depend on trial definitions.',['Trial','By this day','Response rule','Evidence'],answers,true)}
+   <h3>Treatment switching and survival</h3><p>A later switch can change survival under the assigned strategy. It does not rerandomize anyone. Those who can switch may differ from those who cannot.</p>
    ${rows.map(([id,name,,,text,ids])=>`<p><b>${name}</b> · ${text} ${sourceLink(ids[id==='belinda'?0:ids.length-1])}</p>`).join('')}
    ${link('synthesis?result=EFS','Read event-free survival comparisons →')}`;
 }
@@ -191,7 +191,7 @@ function safetyLab(q){
     ${choices('grade','Minimum grade',[[1,'Any grade'],[3,'Grade 3 or higher']],min)}
     ${choices('window','Observation window',[[30,'Through day 30'],[100,'Through day 100']],windowDay)}</div>
     <div class="wash">${big((min===3?'Severe':'All')+' · day '+windowDay,unit==='people'?percent(people,8):hits.length+' episodes',unit==='people'?`${people} of 8 people had at least one qualifying episode. Each person contributes once.`:`${hits.length} episodes occurred in ${people} people. An episode count is not a percentage of people.`)}</div></div>
-    ${table('Simulated episodes',['Recipient','Day','Grade','In selected window and severity?'],events.map(r=>[...r,counted(r)?'<strong>Yes</strong>':'No']))}
+    ${table('Simulated episodes',['Recipient','Day','Grade','Meets both criteria'],events.map(r=>[...r,counted(r)?'<strong>Yes</strong>':'No']))}
     ${tip('Before comparing studies','Different grading systems, ascertainment periods, treated groups and coding conventions can defeat a comparison. A clinical severity grade and the regulatory category “serious” answer different questions.','cut')}
     <p>${link('study/grading-agreement','See what happened when the same charts were graded again →')}</p>`;
 }
@@ -211,7 +211,7 @@ function surveyLab(q){
   }
   const paired=mode==='paired',delta=paired?mean(changes):mean(after)-mean(before);
   return controls+`<div class="pair"><div>${big('Fictional questionnaire',`+${delta.toFixed(1)} points`,paired?`Average change among ${changes.length} people with both scores. Results for people missing either visit remain unknown.`:`Mean at month three (${mean(after).toFixed(1)}, n = ${after.length}) minus baseline (${mean(before).toFixed(1)}, n = ${before.length}). The two groups differ.`)}</div>
-  ${tip('Why the gap?','Two lower baseline scores lack follow-up. A high month-three score lacks a baseline. Counting everyone available at each visit mixes change in scores with change in who answered.')}</div>`+
+  ${tip('Missing paired measurements','Two lower baseline scores lack follow-up. A high month-three score lacks a baseline. Counting everyone available at each visit mixes change in scores with change in who answered.')}</div>`+
   table('Simulated scores · a dash means missing',['Person','Baseline','Month three','Paired change'],rows.map(r=>[r.fictional_id,r.baseline||'—',r.month3||'—',complete.includes(r)?String(+r.month3-+r.baseline):'—']));
 }
 function labelLab(q){
@@ -221,7 +221,7 @@ function labelLab(q){
   const what={R22:'This is the original US follicular lymphoma decision. Follow it to February 2026 to check the pathway.',R23:'This action concerns a different disease and specifies prior exposure to a BTK inhibitor.',R24:'This decision adds marginal zone lymphoma. It does not change the earlier follicular lymphoma pathway.',R25:'The conversion concerns follicular lymphoma alone. The 2024 news release still describes its original pathway.',R32:'A revision can change a warning or limitation without adding a new indication.',R12:'This date is the first EU authorization. The summary includes later indications and cannot establish which uses were in place on that first date.'};
   return `<p>Follow one product, <b>Breyanzi (lisocabtagene maraleucel)</b>. Choose a dated US action or open the EU product summary. Compare the name of the disease and any prior treatment requirements.</p>`+
     choices('notice','Jurisdiction and action',items,ref)+`<div class="pair"><div data-summary><span class="kicker">${esc(d.country)} · ${esc(d.first)}</span><h2>${esc(d.stage)}</h2><p>${esc(d.body)}</p>${refs([d.ref])}</div>
-    ${tip('What does this date tell us?',what[ref])}</div>
+    ${tip('Decision and date',what[ref])}</div>
     ${table('Selected actions and summary dates',['Region','Date','Record','Source'],records.map(r=>[r.country,r.first,r.stage,sourceLink(r.ref)]),true)}
     <p>Each authority defines its own setting. This history cannot determine an individual’s eligibility. ${link('decisions?brand=Breyanzi','See all dated Breyanzi entries →')}</p>`;
 }

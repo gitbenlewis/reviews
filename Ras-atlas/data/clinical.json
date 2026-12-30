@@ -959,11 +959,10 @@
     {
       "number": 9,
       "title": "Co-mutations and dependencies",
-      "question": "Two tumors carry the same KRAS variant. What evidence would show that their survival depends on different genes?",
-      "takeaway": "Count co-occurrence in comparable samples, test dependency by perturbation and use a treatment comparison to establish whether a biomarker predicts relative benefit.",
+      "takeaway": "Co-occurrence describes a pattern across samples. Perturbation experiments test whether a tumor depends on a particular gene, and treatment comparisons establish whether a marker predicts relative benefit.",
       "sections": [
         {
-          "title": "Start with the overlap",
+          "title": "Overlap of alterations",
           "text": "A variant report lists genes. A co-occurrence analysis needs a denominator. Restrict each comparison to patients tested adequately for both genes, use one prespecified time point and retain the disease subtype. In a large acute myeloid leukemia series, 227 patients had alterations in both NRAS and KRAS. Bulk co-detection can reflect separate clones within one patient. Single-cell genotyping can test whether two variants share a cell.",
           "refs": [
             "p42886676",
@@ -978,7 +977,7 @@
           ]
         },
         {
-          "title": "Separate an adverse marker from a treatment interaction",
+          "title": "Prognostic markers and treatment interactions",
           "text": "Among 424 patients with KRAS G12C non-small cell lung cancer treated with single-agent inhibitors, alterations in KEAP1, SMARCA4 and CDKN2A were associated with poorer outcomes. Consider a competing explanation. Aggressive tumors might progress quickly on either therapy. In randomized CodeBreaK 200 the KEAP1-by-treatment interaction for progression-free survival was inconclusive after adjustment for multiple tests. A marker can identify higher risk while leaving the relative treatment effect uncertain.",
           "refs": [
             "p37068173",
@@ -986,14 +985,14 @@
           ]
         },
         {
-          "title": "Check which participants entered the molecular analysis",
+          "title": "Eligibility for the molecular analysis",
           "text": "A trial of binimetinib with ribociclib in NRAS-mutated melanoma reported 8/41 responses in its phase 2 expansion. An exploratory analysis used specimens from 80 participants across phases. Responses occurred in 13/40 with a CDKN2A, CDK4 or CCND1 alteration and 4/40 without one. Both groups received both agents. A treatment arm without ribociclib would be needed to isolate its incremental effect within each biomarker group.",
           "refs": [
             "p35294522"
           ]
         },
         {
-          "title": "Design a test that could fail",
+          "title": "Evidence for a selective dependency",
           "text": "Suppose a second alteration creates a selective dependency in a defined lineage. Compare several matched models with and without that alteration, measure viability after perturbing the candidate target and account for baseline growth. Include independent perturbations and a rescue that restores target function. An equally large loss of viability in both groups argues for a shared requirement. A difference that vanishes when lineage is balanced argues against a genotype-specific explanation.",
           "refs": [
             "p19477428",
@@ -1001,7 +1000,7 @@
           ]
         },
         {
-          "title": "Keep drug sensitivity as a separate measurement",
+          "title": "Drug sensitivity as a separate measurement",
           "text": "Genetic depletion can remove several functions of a protein. An inhibitor may reach only one nucleotide state or leave a parallel route open. In G12C models, newly synthesized active mutant protein and reactivation of wild-type RAS both permitted pathway recovery. A dependency score and a short exposure to one compound can therefore give different answers in the same model.",
           "refs": [
             "p31915379",
@@ -1009,45 +1008,15 @@
             "p19477428"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which observation most directly supports a KRAS dependency in a particular model?",
-          "choices": [
-            "Frequent co-occurrence of KRAS and another variant",
-            "Loss of viability after selective KRAS depletion, reversed by restoring KRAS",
-            "High baseline KRAS transcript abundance"
-          ],
-          "correct": 1,
-          "explanation": "A controlled perturbation and rescue connect viability to KRAS function in that model. Mutation frequency and abundance can help select models for testing.",
-          "refs": [
-            "p19477428"
-          ]
-        },
-        {
-          "question": "A marker correlates with rapid progression during a single treatment. What would test whether it predicts the relative benefit of that treatment?",
-          "choices": [
-            "Test the marker-by-treatment interaction in a randomized comparison",
-            "Pool patients with every tumor type to increase sample size",
-            "Compare marker frequency before and after excluding nonresponders"
-          ],
-          "correct": 0,
-          "explanation": "A treatment interaction addresses whether effects differ by marker status. The clinicogenomic and randomized analyses of KEAP1 illustrate the distinction.",
-          "refs": [
-            "p37068173",
-            "p40437272"
-          ]
-        }
       ]
     },
     {
       "number": 10,
-      "title": "Hematologic malignancies",
-      "question": "When a RAS variant becomes more prominent during leukemia treatment, what changed in the patient and what changed in the measurement?",
-      "takeaway": "Follow patients, specimens and clones separately. Clinical response, molecular clearance and selection of a resistant population can diverge.",
+      "title": "RAS in hematologic malignancies",
+      "takeaway": "Clinical response and molecular clearance can diverge as treatment selects for resistant populations. Serial samples reveal how a clone changes within a patient.",
       "sections": [
         {
-          "title": "Compare like denominators at diagnosis",
+          "title": "Denominators at diagnosis",
           "text": "An acute myeloid leukemia screen detected NRAS hotspot mutations in 257 of 2,502 patients at diagnosis. A separate centralized series profiled 8,553 patients and counted 1,103 with NRAS alone, 445 with KRAS alone and 227 with both. Those mutually exclusive groups add to 1,775. Counting each gene separately and adding the results would count the 227 twice. Differences between the studies cannot demonstrate a change in prevalence over time.",
           "refs": [
             "p16434492",
@@ -1055,7 +1024,7 @@
           ]
         },
         {
-          "title": "Follow a clone through treatment",
+          "title": "Clonal changes during treatment",
           "text": "A study of relapsed or refractory FLT3-mutated acute myeloid leukemia examined 35 serial specimens from 12 people treated with venetoclax and gilteritinib. Five had pre-existing NRAS- or KRAS-mutated populations. In four of the five, nine such clones expanded during therapy. In two patients, baseline bulk sequencing had missed RAS alterations detected by single-cell profiling. A later positive test can reflect selection of a small population that was already present.",
           "refs": [
             "p42224378"
@@ -1094,39 +1063,11 @@
           ]
         },
         {
-          "title": "Ask how far treatment evidence travels",
+          "title": "Scope of the trametinib evidence",
           "text": "A trametinib cohort combined relapsed or refractory acute myeloid leukemia with high-risk myelodysplastic syndromes. Ten of 50 RAS-mutated patients met a composite response definition. A separate chronic myelomonocytic leukemia cohort recorded three of 11. Laboratory studies of RMC-7977 used resistant cells and mouse xenografts. These experiments support a resistance hypothesis while leaving the clinical benefit of that compound in leukemia unmeasured.",
           "refs": [
             "p26990290",
             "p41144772"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "In the longitudinal venetoclax–gilteritinib analysis, what does the number nine describe?",
-          "choices": [
-            "Nine independent trials",
-            "Nine patients with recurrent disease",
-            "Nine pre-existing RAS-mutated clones that expanded across four patients"
-          ],
-          "correct": 2,
-          "explanation": "Patients can carry multiple clones and provide multiple samples. The longitudinal analysis included 35 specimens from 12 patients.",
-          "refs": [
-            "p42224378"
-          ]
-        },
-        {
-          "question": "A child has a clinical response while the initial pathway variant fraction remains high. Which conclusion fits the evidence?",
-          "choices": [
-            "Clinical improvement can occur without measurable depletion of that variant",
-            "The laboratory must have switched specimens",
-            "The clinical endpoint proves eradication of the clone"
-          ],
-          "correct": 0,
-          "explanation": "The juvenile myelomonocytic leukemia study measured clinical response separately from serial variant fraction. A persistent molecular signal remains compatible with improvement in the clinical criteria.",
-          "refs": [
-            "p38867349"
           ]
         }
       ]
@@ -1134,8 +1075,7 @@
     {
       "number": 18,
       "title": "Adaptive and acquired resistance",
-      "question": "Pathway output returns during treatment. Which observations would distinguish rapid adaptation, clonal selection and a change in tumor identity?",
-      "takeaway": "Interpret a progression sample in the context of prior benefit, sampling time and specimen type. Distinguish a candidate mechanism from experimental evidence of causality.",
+      "takeaway": "Prior benefit, sampling time and specimen type shape the interpretation of a progression sample. A newly detected alteration can suggest a mechanism that still needs experimental confirmation.",
       "sections": [
         {
           "title": "Different clocks measure different events",
@@ -1146,7 +1086,7 @@
           ]
         },
         {
-          "title": "Ask which RAS protein is active",
+          "title": "Activity of different RAS proteins",
           "text": "In some G12C models receptor signaling reactivated wild-type RAS, and SHP2 inhibition dampened that response. In a separate single-cell study, newly synthesized KRAS G12C entered an active state that escaped the tested inactive-state drug. EGFR and aurora kinase A contributed. A bulk ERK measurement integrates both routes. Resolving the active isoform and nucleotide state helps discriminate between them.",
           "refs": [
             "p31776128",
@@ -1154,7 +1094,7 @@
           ]
         },
         {
-          "title": "Test a second-site substitution in context",
+          "title": "Second-site substitutions in context",
           "text": "An alteration near the drug-binding pocket can change sensitivity without removing the original G12C. In engineered cells, R68S and Y96C combined with G12C reduced sensitivity to both adagrasib and sotorasib. Substitutions at H95 behaved differently across drugs. A plasma report listing two changes may not show whether they share an allele, a cell or even a lesion. The engineered result supplies a hypothesis for that patient.",
           "refs": [
             "p34161704"
@@ -1168,47 +1108,18 @@
           ]
         },
         {
-          "title": "Read a falling copy-number signal cautiously",
+          "title": "Declining copy-number signals",
           "text": "A colorectal cancer series followed circulating DNA after combined KRAS G12C and EGFR inhibition. KRAS G12C amplification sometimes tracked progression and declined rapidly after treatment stopped. In complementary experimental models, drug withdrawal produced a senescent state with increased mTOR signaling. Re-exposure remained ineffective. A declining plasma signal alone cannot demonstrate restored drug sensitivity.",
           "refs": [
             "p36355783"
           ]
         },
         {
-          "title": "Look beyond the tumor genotype",
+          "title": "Transcriptional states in acute myeloid leukemia",
           "text": "In acute myeloid leukemia, RAS-associated transcriptional states and monocytic differentiation appeared alongside genetically distinct resistant clones. In melanoma models, loss of durable control coincided with altered T-cell infiltration and antigen presentation. These observations suggest different specimen needs at progression. Tumor DNA can describe clonal sequence changes, RNA can reveal a cell-state shift, and tissue can show immune context and histology.",
           "refs": [
             "p42224378",
             "p41186497"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Why does the adagrasib report use nine as the denominator for squamous transformation?",
-          "choices": [
-            "Nine patients received a second drug",
-            "Nine patients with lung adenocarcinoma had paired tissue for histology",
-            "Nine patients had plasma sequencing at exactly 12 weeks"
-          ],
-          "correct": 1,
-          "explanation": "Only the paired tissue subset could support this comparison. Two of those nine patients showed squamous histology at progression.",
-          "refs": [
-            "p34161704"
-          ]
-        },
-        {
-          "question": "Which observation most directly supports rapid adaptive signaling?",
-          "choices": [
-            "A newly detected mutation on a single progression scan",
-            "A low baseline tumor variant fraction",
-            "A time course showing ERK rebound that is attenuated by blocking an upstream pathway"
-          ],
-          "correct": 2,
-          "explanation": "A controlled time course and a pathway perturbation support feedback in that model. Newly detected DNA changes can reflect emerging or previously undetected clones.",
-          "refs": [
-            "p32430388",
-            "p31776128"
           ]
         }
       ]
@@ -1216,11 +1127,10 @@
     {
       "number": 20,
       "title": "Clinical development and regulation",
-      "question": "Which question can a clinical trial answer, and what changes when a regulator acts?",
-      "takeaway": "Read each estimate against its population, comparator and cutoff. Look up the indication and date separately. An authorization can be narrower or broader than a trial population and may later change.",
+      "takeaway": "Population, comparator and data cutoff define the clinical estimate. A regulatory indication may differ from the trial population and can change over time.",
       "sections": [
         {
-          "title": "Put each date beside its event",
+          "title": "Regulatory and study milestones",
           "text": "A registry records study-wide recruitment and a verification date. A publication reports outcomes through an analysis cutoff. An FDA action has its own effective date. In the sosimerasib phase 2 cohort, an early conference abstract reported a 52.4% response rate in 145 patients and the December 2026 report gave 56.6%. The later abstract specifies 3 August 2026 for progression-free survival. Assigning that date to every endpoint or adding the two enrollment counts would overstate the evidence.",
           "refs": [
             "c-sosi-asco",
@@ -1230,7 +1140,7 @@
           ]
         },
         {
-          "title": "Read randomized results alongside trial conduct",
+          "title": "Randomized results and trial conduct",
           "text": "In previously treated KRAS G12C non-small cell lung cancer, CodeBreaK 200 and KRYSTAL-12 each randomized patients against docetaxel. Each publication reported longer progression-free survival in the targeted arm. For CodeBreaK 200, FDA reviewers identified unequal treatment initiation and consent withdrawal between arms. Blinding central readers reduces assessment bias but cannot restore missing follow-up. The studies do not compare the two targeted agents directly.",
           "refs": [
             "p36764316",
@@ -1246,7 +1156,7 @@
           ]
         },
         {
-          "title": "Track an indication across time",
+          "title": "Changes in the indication over time",
           "text": "The FDA announced accelerated approval of adagrasib with cetuximab for previously treated KRAS G12C colorectal cancer on 21 June 2024. The withdrawal register lists the earlier approval as 1 June. This timeline uses the original action notice for approval and the register and letter for withdrawal on 1 September 2026. The withdrawal concerned that combination. Adagrasib monotherapy for lung cancer and sotorasib with panitumumab for colorectal cancer have separate regulatory histories.",
           "refs": [
             "c-fda-adagrasib-crc",
@@ -1257,7 +1167,7 @@
           ]
         },
         {
-          "title": "Separate the study population from label eligibility",
+          "title": "Trial populations and label eligibility",
           "text": "RASolute 302 tested two primary endpoints in 459 patients with RAS G12 variants. The overall population included 500 people after one previous line. Median overall survival in all randomized patients was 13.2 versus 6.7 months, hazard ratio 0.40 (95% CI 0.30–0.53). On 26 August 2026 the FDA approved daraxonrasib for metastatic pancreatic adenocarcinoma after prior systemic treatment or when multiagent treatment is unsuitable. No RAS mutation test is required by that indication.",
           "refs": [
             "p42223072",
@@ -1267,7 +1177,7 @@
           ]
         },
         {
-          "title": "Define the selected population and account for harm",
+          "title": "Selection and toxicity with avutometinib plus defactinib",
           "text": "Accelerated approval of avutometinib with defactinib in recurrent KRAS-mutated low-grade serous ovarian cancer drew on 25/57 confirmed responses after prior systemic treatment including platinum. The FDA review cautioned that the small number of duration events limited precision. Creatine phosphokinase elevations and visual adverse reactions also appear in the FDA summary. The selected efficacy group cannot isolate the contribution of either agent or establish equal activity across KRAS variants.",
           "refs": [
             "c-fda-avutometinib",
@@ -1275,39 +1185,10 @@
           ]
         },
         {
-          "title": "Keep treatment history in view",
+          "title": "Prior treatment in the ADEPPT cohorts",
           "text": "The December ADEPPT report examined two nonrandomized cohorts with pretreated lung cancer. Confirmed responses by week 12 reached the prespecified count in patients aged at least 70 with good performance status (10/32). The cohort with ECOG performance status 2 recorded 6/34. One treatment-related death occurred in that second cohort. Different eligibility and incomplete quality-of-life follow-up limit comparisons between the groups.",
           "refs": [
             "p43186728"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which finding describes KRYSTAL-10 as reported at the 2026 meeting?",
-          "choices": [
-            "A higher response proportion with both primary survival tests missed",
-            "Proven survival benefit solely because more patients responded",
-            "A first-line comparison against sotorasib and panitumumab"
-          ],
-          "correct": 0,
-          "explanation": "The second-line trial used a chemotherapy comparator. Its response finding did not establish a difference in either progression-free or overall survival.",
-          "refs": [
-            "c-krystal10"
-          ]
-        },
-        {
-          "question": "Which population was actually randomized in RASolute 302?",
-          "choices": [
-            "Only people with KRAS G12C pancreatic cancer",
-            "Only previously untreated patients unable to receive combination chemotherapy",
-            "500 patients after one line of therapy, including a prespecified RAS G12 group"
-          ],
-          "correct": 2,
-          "explanation": "The US indication also addresses people unable to receive multiagent therapy. The randomized estimates describe the previously treated trial population.",
-          "refs": [
-            "p42223072",
-            "c-fda-daraxonrasib-label"
           ]
         }
       ]
@@ -1315,12 +1196,11 @@
     {
       "number": 21,
       "title": "Biomarkers and patient selection",
-      "question": "A laboratory result says that a KRAS mutation was not detected. Which clinical questions remain open?",
-      "takeaway": "Record the intended use, specimen, assay coverage, detection limit and sampling time before interpreting a result. Predictive evidence requires a treatment comparison.",
+      "takeaway": "Specimen type, sampling time, assay coverage and detection limits shape a biomarker result. Establishing predictive value requires a treatment comparison.",
       "sections": [
         {
-          "title": "Specify the intended use first",
-          "text": "The same word, biomarker, can describe different measurements. A tissue test may determine eligibility. Baseline KEAP1 status may identify a group with poorer outcomes. A fall in phosphorylated ERK can report a pharmacodynamic effect downstream of a drug target. Prediction of relative treatment benefit asks a further question. Does the treatment effect differ between biomarker groups?",
+          "title": "Intended use of the biomarker",
+          "text": "The same word, biomarker, can describe different measurements. A tissue test may determine eligibility. Baseline KEAP1 status may identify a group with poorer outcomes. A fall in phosphorylated ERK can report a pharmacodynamic effect downstream of a drug target. A biomarker predicts relative benefit when the treatment effect differs between biomarker groups.",
           "refs": [
             "c-fda-sotorasib-crc",
             "p37068173",
@@ -1329,7 +1209,7 @@
           ]
         },
         {
-          "title": "Rebuild a two-by-two assay table",
+          "title": "The two-by-two assay table",
           "text": "In an extended non-small cell lung cancer agreement study, 116 of 189 paired results were tissue positive for KRAS G12C. Plasma testing identified 82 and missed 34 relative to tissue. All 73 tissue-negative pairs were also plasma negative. Positive percent agreement is 82/116. Starting instead from the 107 negative plasma results, 34 were tissue positive. Swapping the conditioning group changes the question. The study’s enrichment also affects the second fraction.",
           "refs": [
             "p34838325"
@@ -1345,7 +1225,7 @@
           ]
         },
         {
-          "title": "Test prediction with both marker groups",
+          "title": "Treatment effects in both marker groups",
           "text": "In a trial of cetuximab plus supportive care versus supportive care alone, KRAS exon 2 status was available for 394/572 patients. A treatment-by-marker interaction for overall survival supported differential benefit. The later PRIME analysis extended RAS testing beyond KRAS exon 2. These historical comparisons concern particular EGFR-containing regimens. A trial of an EGFR antibody together with a direct G12C inhibitor asks a different question in a molecularly selected population.",
           "refs": [
             "p18946061",
@@ -1363,7 +1243,7 @@
           ]
         },
         {
-          "title": "Treat an on-treatment marker as a new time point",
+          "title": "On-treatment markers and time origin",
           "text": "In CodeBreaK 200, an exploratory analysis associated undetectable circulating KRAS G12C on cycle 1 day 8 with longer progression-free survival on sotorasib. To study true clearance, begin with detectable baseline samples and define a common follow-up landmark. Report who progressed, withdrew or lacked a second sample before that landmark. Otherwise a favorable result can reflect who remained available for measurement. In an olomorasib study, 91 of 112 baseline-positive patients had on-treatment data. Clearance occurred both with and without an imaging response.",
           "refs": [
             "p40437272",
@@ -1376,35 +1256,6 @@
           "text": "CHRONOS screened 52 patients for resistance alterations after previous EGFR therapy. Of 36 molecularly eligible patients, 27 received panitumumab rechallenge in the primary analysis. The reported eight partial responses included two that were unconfirmed. This demonstrates that a prospective screening strategy was feasible. To establish the clinical utility of screening, compare decision strategies and follow outcomes from the time of screening, including patients excluded by the assay.",
           "refs": [
             "p35915157"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which denominator gives plasma positive percent agreement when tissue is the comparator?",
-          "choices": [
-            "All 189 paired specimens",
-            "The 116 tissue-positive pairs",
-            "The 107 plasma-negative pairs"
-          ],
-          "correct": 1,
-          "explanation": "Positive agreement conditions on the 116 positive tissue results. Plasma detected 82. Conditioning on negative plasma results answers a different question.",
-          "refs": [
-            "p34838325"
-          ]
-        },
-        {
-          "question": "Which observation supports calling an undetectable plasma result clearance?",
-          "choices": [
-            "The patient is enrolled in a randomized study",
-            "A previous scan showed a measurable lesion",
-            "The variant was detectable at baseline and no longer detected using a comparable assay at a defined visit"
-          ],
-          "correct": 2,
-          "explanation": "A baseline signal and a comparable follow-up measurement are needed. Even then, assay-level clearance cannot establish eradication of every tumor cell.",
-          "refs": [
-            "p40437272",
-            "p34838325"
           ]
         }
       ]
@@ -3415,7 +3266,7 @@
       "gene": "KRAS",
       "allele": "G12C",
       "disease": "Non-small cell lung cancer",
-      "question": "Why divide by 124 when 126 people entered the lung cohort?",
+      "question": "The lung cohort enrolled 126 people. The response analysis used 124.",
       "trialIds": [
         "c-lung",
         "c-colorectal",
@@ -3443,7 +3294,7 @@
       "gene": "KRAS",
       "allele": "G12C",
       "disease": "Colorectal cancer",
-      "question": "Can a higher response rate coexist with a negative survival trial?",
+      "question": "A higher response rate can coexist with a negative survival trial.",
       "trialIds": [
         "c-colorectal",
         "c-lung",
@@ -3474,7 +3325,7 @@
       "gene": "RAS",
       "allele": "G12 and broader enrollment",
       "disease": "Pancreatic ductal adenocarcinoma",
-      "question": "Why are there two control survival medians for the same trial?",
+      "question": "The same trial reports two control survival medians for overlapping populations.",
       "trialIds": [
         "c-dar-early",
         "c-rasolute-g12",
@@ -3500,7 +3351,7 @@
       "gene": "NRAS and KRAS",
       "allele": "Diagnostic and serial variants",
       "disease": "Acute myeloid leukemia",
-      "question": "Does a higher mutation frequency indicate selection during treatment?",
+      "question": "RAS mutation frequency alone cannot establish selection during treatment.",
       "trialIds": [
         "c-leukemia",
         "c-aml-profile",
@@ -3523,7 +3374,7 @@
       "gene": "NRAS",
       "allele": "Q61 and other qualifying variants",
       "disease": "Melanoma",
-      "question": "Which part of the evidence actually tests T-cell involvement?",
+      "question": "Evidence for T-cell involvement depends on which study tested the mechanism directly.",
       "trialIds": [
         "c-nemo",
         "c-pima",
@@ -3547,7 +3398,7 @@
       "gene": "HRAS",
       "allele": "High tumor variant allele frequency",
       "disease": "Head and neck squamous cell carcinoma",
-      "question": "How did 31 treated patients become 20 evaluable patients, and how should a later study be read?",
+      "question": "The response analysis included 20 of 31 treated patients. A later study used a different review process.",
       "trialIds": [
         "c-head-neck",
         "c-aim-independent",
@@ -3665,7 +3516,7 @@
     },
     {
       "id": "c-marker-compartment",
-      "name": "The specimen defines the clone you see",
+      "name": "Clones detected in different specimens",
       "context": "Clonal monitoring · acute myeloid leukemia",
       "model": "Longitudinal single-cell DNA profiling with bulk comparison in 12 patients",
       "evidence": "Two of five patients with detectable pretreatment RAS-mutated populations had mutations missed by bulk sequencing. On therapy some mutant populations expanded, while another remained detectable without expansion.",

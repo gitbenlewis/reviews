@@ -2,12 +2,11 @@
   "chapters": [
     {
       "number": 21,
-      "title": "Stage, veins and tumor thrombus",
-      "question": "Can a 3 cm tumor reach stage III while a larger tumor stays at stage I?",
-      "takeaway": "Start with the structures the tumor has invaded. A continuous column of tumor inside a vein changes local stage. Distant spread requires separate evidence.",
+      "title": "Stage, venous invasion and tumor thrombus",
+      "takeaway": "A continuous column of tumor inside a vein changes local stage. Distant spread requires separate evidence.",
       "sections": [
         {
-          "title": "Read the prefix before the number",
+          "title": "Clinical and pathologic staging",
           "text": "A scan describes the suspected extent of disease before treatment. Surgery can reveal microscopic invasion beyond the apparent boundary. Clinical TNM uses the prefix c. The prefix p identifies a pathologic assessment, as in pT3a. T describes the primary tumor, N the regional lymph nodes and M distant metastasis. A radiologically normal node assessment can be cN0 while a pathology report without sampled nodes reads pNX. Preserve both observations. A pathologist has no negative node specimen to report in that example.",
           "refs": [
             "c-eau-stage",
@@ -16,7 +15,7 @@
           ]
         },
         {
-          "title": "Use size while the mass remains confined",
+          "title": "Size thresholds for a confined mass",
           "text": "In the 2017 TNM system reproduced in the 2026 European Association of Urology (EAU) guideline, the largest diameter separates four categories for a tumor limited to the kidney. T1a extends through 4 cm and T1b from above 4 through 7 cm. T2a starts above 7 and includes 10 cm. Anything larger and still confined is T2b. Thus a 7 cm mass confined to the kidney with N0 M0 is stage I. An 8 cm confined mass with N0 M0 is stage II.",
           "refs": [
             "c-eau-stage",
@@ -24,7 +23,7 @@
           ]
         },
         {
-          "title": "Look for an anatomic route out",
+          "title": "Anatomical routes of extension",
           "text": "Consider a fictional 3 cm lower-pole tumor. A section from the inner edge shows growth into a segmental branch of the renal vein. That establishes pT3a even when the outer contour of the kidney looks smooth. Invasion of the renal vein itself, the urine-collecting calyces or pelvis, renal sinus fat, or fat around the kidney can also establish T3a within Gerota fascia, the fibrous envelope around the kidney. Direct growth beyond that fascia, including into the adjacent adrenal gland, qualifies as T4.",
           "refs": [
             "c-eau-stage",
@@ -32,7 +31,7 @@
           ]
         },
         {
-          "title": "Describe what the vein contains",
+          "title": "Tumor thrombus and bland thrombus",
           "text": "A tumor thrombus contains tumor growing inside a vessel. A bland thrombus is clotted blood. They can coexist. Enhancement after contrast and continuity with the mass support tumor extension. MRI can clarify the upper margin when CT leaves it uncertain. Gross extension into the inferior vena cava below the diaphragm is T3b unless the tumor invades the caval wall. Extension above the diaphragm or invasion of that wall at any height is T3c. The relation to the diaphragm and vessel wall also matters for planning surgery.",
           "refs": [
             "c-29399520",
@@ -42,40 +41,11 @@
           ]
         },
         {
-          "title": "Build the stage group separately from grade",
+          "title": "Stage grouping and grade",
           "text": "T3 N0 M0 and T1 through T3 with regional nodal metastasis (N1) and M0 belong to stage III. T4 M0 is stage IV regardless of the nodes. Distant metastasis (M1) also establishes stage IV at any T and N. Grade describes the appearance of the tumor cells. The WHO/ISUP grading system applies to clear cell and papillary RCC. The EAU advises against routinely grading chromophobe RCC this way. A high grade can change prognosis without altering the anatomic stage.",
           "refs": [
             "c-eau-stage",
             "c-nci-stage",
-            "c-eau-risk"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "A fictional 3 cm RCC invades a segmental renal vein. Regional nodes are negative and no distant disease is found. Which classification fits?",
-          "choices": [
-            "T1a N0 M0, stage I",
-            "T3a N0 M0, stage III",
-            "T3a N0 M1, stage IV"
-          ],
-          "correct": 1,
-          "explanation": "The branch invasion changes T despite the diameter. Continuous venous extension alone supplies no evidence of a distant metastasis.",
-          "refs": [
-            "c-eau-stage"
-          ]
-        },
-        {
-          "question": "Tumor reaches the vena cava below the diaphragm. Which additional finding changes T3b to T3c?",
-          "choices": [
-            "A diameter above 10 cm",
-            "Grade 4 morphology",
-            "Invasion of the vena cava wall"
-          ],
-          "correct": 2,
-          "explanation": "Caval wall invasion qualifies as T3c even below the diaphragm. Size subdivisions concern confined tumors and grade describes microscopic appearance.",
-          "refs": [
-            "c-eau-stage",
             "c-eau-risk"
           ]
         }
@@ -84,7 +54,6 @@
     {
       "number": 22,
       "title": "Surveillance, surgery and ablation",
-      "question": "What does choosing observation today commit someone to tomorrow?",
       "takeaway": "Active surveillance keeps delayed treatment available. Comparisons with surgery or ablation depend on why participants entered each group and which outcome the study measured.",
       "sections": [
         {
@@ -96,7 +65,7 @@
           ]
         },
         {
-          "title": "Follow the people who change course",
+          "title": "Treatment changes in DISSRM",
           "text": "In the prospective DISSRM registry, 581 of 958 participants chose active surveillance and 377 chose immediate intervention for a clinical T1a mass. Later, 88 of those initially observed underwent intervention. They belong to the original surveillance group when comparing initial strategies. Four-year overall survival was estimated at 88% versus 95%. Participants chose their care, and health differences could influence both their choice and their risk of dying from other causes. The registry spanned 12 years. Median follow-up among survivors was 4.15 years.",
           "refs": [
             "c-40262276",
@@ -114,7 +83,7 @@
           ]
         },
         {
-          "title": "Read an ablation comparison",
+          "title": "Local recurrence after ablation",
           "text": "A tumor that returns at the treated kidney site counts as a local recurrence. An isolated new lung metastasis counts as distant spread. Cryoablation destroys tissue by freezing it. Radiofrequency ablation uses heat. The EAU recommends a separate biopsy before thermal ablation. In a retrospective series of clinical T1a masses, 187 underwent cryoablation and 1,055 had partial surgery. The adjusted hazard ratio for local recurrence was 1.88 with a 95% confidence interval of 0.76 to 4.66. The interval includes lower and substantially higher hazards after ablation. Selection of treatment also complicates a claim of equivalent cancer control.",
           "refs": [
             "c-eau-treatment",
@@ -123,37 +92,8 @@
           ]
         },
         {
-          "title": "Keep control of the target distinct from survival",
+          "title": "Local control and survival in FASTRACK II",
           "text": "FASTRACK II studied focused ablative radiation in people with biopsy-proven primary RCC who could not have surgery, faced high operative risk or declined surgery. Seventy received treatment. The initial report estimated 100% local control at twelve months. Seven participants had grade 3 treatment-related events. The later report still observed no local progression with a median follow-up of 62 months. This single-arm study supplies evidence about the irradiated mass. A direct survival comparison with surgery would require a different design.",
-          "refs": [
-            "c-38423047",
-            "c-42144018"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Where do the 88 DISSRM participants who underwent delayed intervention belong in a comparison by initial management choice?",
-          "choices": [
-            "With those who began surveillance",
-            "With those who chose immediate treatment",
-            "Outside both initial groups"
-          ],
-          "correct": 0,
-          "explanation": "Delayed treatment was available within surveillance. Reassigning people based on what happened later would change the comparison.",
-          "refs": [
-            "c-40262276"
-          ]
-        },
-        {
-          "question": "What did the 100% one-year estimate in FASTRACK II describe?",
-          "choices": [
-            "Preservation of pretreatment kidney function",
-            "Freedom from progression of the irradiated primary",
-            "Freedom from distant metastases"
-          ],
-          "correct": 1,
-          "explanation": "Local control follows the treated primary mass. Kidney function and disease at other sites are separate outcomes.",
           "refs": [
             "c-38423047",
             "c-42144018"
@@ -164,11 +104,10 @@
     {
       "number": 23,
       "title": "Kidney function and life after treatment",
-      "question": "When does a low filtration result represent lasting loss of function?",
-      "takeaway": "Interpret filtration alongside urine findings, baseline health and time. The lowest recorded value in a trial answers a different question from a diagnosis of chronic kidney disease.",
+      "takeaway": "Baseline health, urine findings and duration of impairment influence the interpretation of filtration measurements. A trial’s lowest recorded value alone cannot establish chronic kidney disease.",
       "sections": [
         {
-          "title": "Read a pair of measurements",
+          "title": "Measures of kidney function",
           "text": "The estimated glomerular filtration rate (eGFR) approximates the volume filtered by the kidneys each minute, usually standardized to 1.73 m² of body surface area. An estimate based on blood creatinine can be misleading when muscle mass is unusually low or changing. A urine albumin-to-creatinine ratio captures albumin loss, a different sign of kidney damage. Two people with the same eGFR may have different amounts of albumin in the urine. A pretreatment baseline helps put both measurements in context.",
           "refs": [
             "c-kdigo",
@@ -176,7 +115,7 @@
           ]
         },
         {
-          "title": "Give a result a time axis",
+          "title": "Kidney function over time",
           "text": "Imagine a fictional chart with an eGFR of 76 before surgery, 52 during the admission and 66 at a later visit, in mL/min/1.73 m². A study counting any reading below 60 records an event. A diagnosis of chronic kidney disease requires evidence of abnormal kidney structure or function for at least three months. Low filtration can be one criterion. Persistent albuminuria can also qualify even at higher filtration rates. The inpatient reading alone cannot show how much function was lost permanently.",
           "refs": [
             "c-kdigo",
@@ -184,7 +123,7 @@
           ]
         },
         {
-          "title": "Check which threshold the trial used",
+          "title": "Thresholds in EORTC 30904",
           "text": "EORTC 30904 randomized 541 people with a solitary renal mass no larger than 5 cm and a normal opposite kidney. Follow-up filtration data were available for 259 assigned radical and 255 assigned partial surgery. Using the lowest measured eGFR, 85.7% versus 64.7% fell below 60 mL/min/1.73 m². That difference was 21.0 percentage points (95% confidence interval 13.8 to 28.3). At the much lower threshold of 15, the proportions were 1.5% versus 1.6%. Neither threshold directly counts people starting dialysis.",
           "refs": [
             "c-23850254",
@@ -192,7 +131,7 @@
           ]
         },
         {
-          "title": "Inspect the trade-off",
+          "title": "Surgical complications and kidney function",
           "text": "In the same randomized study, severe bleeding occurred in 3.1% after kidney-sparing surgery and 1.2% after radical surgery. The separate survival report favored radical surgery in the full randomized population. Only 12 of 117 deaths were attributed to renal cancer. The difference was less clear among those with confirmed RCC. Recruitment ended early and took place from 1992 to 2003. These details limit how confidently a filtration benefit can be translated into a survival claim in contemporary practice.",
           "refs": [
             "c-17140723",
@@ -201,7 +140,7 @@
           ]
         },
         {
-          "title": "Keep survivorship in view",
+          "title": "Kidney health after treatment",
           "text": "After cancer treatment, the timetable for scans may change while the need to follow renal and cardiovascular health continues. Blood pressure, kidney function, fatigue and distress can all affect life after surgery. During checkpoint treatment, an abrupt creatinine rise could reflect immune injury or another cause of acute kidney injury. A 2026 international consensus emphasized diagnostic uncertainty and collaboration across specialties. Recording the timing of medicines, symptoms and laboratory changes helps distinguish an acute episode from an established postsurgical baseline.",
           "refs": [
             "c-eau-follow",
@@ -210,47 +149,16 @@
             "c-37589219"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which observation alone satisfies the EORTC endpoint of ever having an eGFR below 60 mL/min/1.73 m²?",
-          "choices": [
-            "Persistent urine albumin loss with eGFR of 80",
-            "A single eGFR of 60",
-            "One recorded eGFR of 52 with later recovery"
-          ],
-          "correct": 2,
-          "explanation": "The endpoint used the lowest follow-up measurement and a strict threshold. Chronicity was a separate question.",
-          "refs": [
-            "c-23850254",
-            "c-kdigo"
-          ]
-        },
-        {
-          "question": "Why could kidney follow-up continue after routine recurrence imaging ends?",
-          "choices": [
-            "Functional and cardiovascular risks can persist independently of recurrence",
-            "A low eGFR is a direct test for metastatic spread",
-            "Albuminuria identifies the histology of a recurrent mass"
-          ],
-          "correct": 0,
-          "explanation": "The EAU separates the timescale of functional follow-up from the duration of cancer imaging. Filtration and albumin loss measure different aspects of kidney health.",
-          "refs": [
-            "c-eau-follow",
-            "c-kdigo"
-          ]
-        }
       ]
     },
     {
       "number": 24,
       "title": "Recurrence risk after resection",
-      "question": "Which model fits the histology, operation and event of interest?",
       "takeaway": "Leibovich and VENUSS use different pathology findings and predict different events. A trial also has its own eligibility rules for resected metastases.",
       "sections": [
         {
-          "title": "Name the event before the score",
-          "text": "A pathology report can support several distinct questions. How far had the tumor spread at surgery? What is the chance of a later distant metastasis? Would the case have qualified for an adjuvant study? The first question uses stage. The second requires a prognostic model developed in a comparable population. The third requires the trial protocol. Even a model that accurately separates people at higher and lower risk cannot establish which group gains more from treatment. That requires evidence about treatment effects.",
+          "title": "Event definitions in recurrence models",
+          "text": "Stage describes disease extent at surgery. Estimating the chance of later distant metastasis requires a prognostic model developed in a comparable population. Eligibility for an adjuvant study depends on the trial protocol. Even a model that accurately separates people at higher and lower risk cannot establish which group gains more from treatment. That requires evidence about treatment effects.",
           "refs": [
             "c-eau-risk",
             "c-12655523",
@@ -259,7 +167,7 @@
           ]
         },
         {
-          "title": "Reconstruct the 2003 Leibovich model",
+          "title": "The 2003 Leibovich model",
           "text": "The original series included 1,671 patients with sporadic, unilateral, clinically localized clear cell RCC treated by radical nephrectomy between 1970 and 2000. The outcome was distant metastasis. The 2003 score assigns 0, 2, 3 or 4 points for pT1a, pT1b, pT2 or pT3–4, respectively. Positive regional nodes add 2. A diameter of at least 10 cm adds 1. Grade 3 adds 1 and grade 4 adds 3. Histologic tumor necrosis adds 1. Later models bearing the same author’s name use different rules.",
           "refs": [
             "c-12655523",
@@ -267,7 +175,7 @@
           ]
         },
         {
-          "title": "Switch the rules for papillary RCC",
+          "title": "VENUSS for papillary RCC",
           "text": "VENUSS was developed after complete resection in 556 people with nonmetastatic papillary RCC and evaluated separately in 150 ASSURE participants. It assigns 0, 1 or 2 points for pT1, pT2 or pT3–4. Positive regional nodes add 3. Diameter above 4 cm, grade 3–4 and venous tumor thrombus each add 2. Both scores assign zero nodal points for pNX or pN0. The observations remain different. Missing evidence about a feature such as necrosis should stay unknown unless the model explicitly defines how to handle it.",
           "refs": [
             "c-31578141",
@@ -275,7 +183,7 @@
           ]
         },
         {
-          "title": "Interpret a risk group in its own cohort",
+          "title": "Risk estimates in the development cohort",
           "text": "Both systems use 0–2 points for low, 3–5 for intermediate and at least 6 for high risk. In the VENUSS development group, the estimated five-year cumulative incidence of recurrence was 2.9%, 15.4% and 54.5%, respectively. Death before recurrence was a competing event because it prevented a later recurrence from being observed. These are group estimates for the papillary cohort. A person with a clear cell tumor and the same numerical score cannot be assigned one of these percentages.",
           "refs": [
             "c-31578141",
@@ -283,7 +191,7 @@
           ]
         },
         {
-          "title": "Separate trial entry from prognosis",
+          "title": "Trial eligibility and prognosis",
           "text": "KEYNOTE-564 required a clear cell component. Its intermediate-high-risk M0 category included node-negative pT2 with grade 4 or sarcomatoid features and pT3 of any grade. High risk included pT4 N0 M0 or any T with regional node involvement and M0. The protocol specified the grading convention and negative surgical margins. A fictional pT3a N0 M0, grade 2 clear cell tumor of 5 cm without necrosis scores 4 on the 2003 model. Its trial category is intermediate-high even though its model group is called intermediate.",
           "refs": [
             "c-kn564-reg",
@@ -293,7 +201,7 @@
           ]
         },
         {
-          "title": "Specify when metastases were removed",
+          "title": "Timing of metastasis removal",
           "text": "M1 NED means known distant metastases were removed and no disease was evident at entry. KEYNOTE-564 permitted complete removal of isolated soft tissue metastases at nephrectomy or within a year afterward. Only 58 participants entered this group. LITESPARK-022 allowed up to two years. Both protocols excluded preexisting brain or bone metastases. A resected lung lesion found at 18 months illustrates why these groups differ. Neither study randomized the decision to remove metastases. Neither group represents the M0 population used to develop the risk scores.",
           "refs": [
             "c-kn564-reg",
@@ -303,53 +211,22 @@
           ]
         },
         {
-          "title": "Read the follow-up schedule in context",
+          "title": "Context for surveillance schedules",
           "text": "The EAU’s 2026 follow-up table describes a proposed schedule based on expert opinion. Its CT examinations cover chest and abdomen. Abdominal MRI is an alternative for the abdominal component. The follow-up chapter points to the 2003 Leibovich model for clear cell disease and the UCLA integrated staging system for non-clear cell disease. Its separate prognostic chapter recognizes VENUSS for papillary tumors. The expected value of further scans also depends on competing illness, time since surgery and what could be done if recurrence were detected.",
           "refs": [
             "c-eau-follow",
             "c-eau-risk"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "A fictional resected M0 papillary tumor measures 5 cm, is pT1b N0 and grade 3, with no venous thrombus. What does VENUSS assign?",
-          "choices": [
-            "2 points, low risk",
-            "4 points, intermediate risk",
-            "6 points, high risk"
-          ],
-          "correct": 1,
-          "explanation": "Size above 4 cm and grade 3 each add two. VENUSS gives zero for pT1, negative nodes and absent thrombus. The pT1b weight from Leibovich does not apply.",
-          "refs": [
-            "c-31578141",
-            "c-eau-risk"
-          ]
-        },
-        {
-          "question": "An isolated soft tissue metastasis is completely removed 18 months after nephrectomy. Which protocol’s timing rule could include this event?",
-          "choices": [
-            "KEYNOTE-564 only",
-            "Both protocols",
-            "LITESPARK-022 only"
-          ],
-          "correct": 2,
-          "explanation": "The later trial allowed up to two years. KEYNOTE-564 allowed up to one year. Timing alone does not establish full eligibility.",
-          "refs": [
-            "c-kn564-reg",
-            "c-ls022-reg"
-          ]
-        }
       ]
     },
     {
       "number": 25,
-      "title": "What adjuvant trials can establish",
-      "question": "What changes when a postoperative trial assigns pembrolizumab to both groups?",
+      "title": "Evidence from adjuvant trials",
       "takeaway": "KEYNOTE-564 measured the effect of pembrolizumab versus placebo. LITESPARK-022 measured the incremental effect of belzutifan. The survival evidence has matured differently for each comparison.",
       "sections": [
         {
-          "title": "Start the clock after surgery",
+          "title": "Time origin after surgery",
           "text": "Adjuvant treatment begins after the known tumor has been removed. A person can feel well, have no measurable disease and still face a risk of recurrence. In KEYNOTE-564 and LITESPARK-022, investigators followed time from randomization to recurrence or death, called disease-free survival (DFS). Overall survival (OS) measures time to death from any cause. A participant whose cancer recurs and who then lives for years has an early DFS event while continuing to contribute follow-up to the OS analysis.",
           "refs": [
             "c-34407342",
@@ -359,7 +236,7 @@
           ]
         },
         {
-          "title": "Compare pembrolizumab with placebo",
+          "title": "Pembrolizumab and placebo",
           "text": "KEYNOTE-564 randomized 994 people after complete resection. At the first analysis, 109 of 496 assigned pembrolizumab and 151 of 498 assigned placebo had a DFS event. Estimated two-year DFS was 77.3% versus 68.1%. The hazard ratio (HR) of 0.68 compares the rates of events over follow-up among those still at risk. Its 95% confidence interval (CI) was 0.53–0.87. The estimated absolute difference at two years was 9.2 percentage points. The hazard ratio and the difference at a fixed time answer different questions.",
           "refs": [
             "c-34407342",
@@ -368,7 +245,7 @@
           ]
         },
         {
-          "title": "Allow time for deaths to accrue",
+          "title": "Overall survival at the third interim analysis",
           "text": "At the third interim analysis, there were 55 versus 86 deaths. Estimated four-year OS was 91.2% versus 86.0%, with an HR of 0.62 (95% CI 0.44–0.87). Among treated participants, serious events of any cause occurred in 20.7% versus 11.5%. A later peer-reviewed analysis estimated five-year OS at 87.7% versus 82.3%. The final seven-year conference update also favored pembrolizumab. These reports follow the same people. Counting them as three independent studies would overstate the amount of evidence.",
           "refs": [
             "c-38631003",
@@ -379,7 +256,7 @@
           ]
         },
         {
-          "title": "Hold pembrolizumab constant",
+          "title": "The added effect of belzutifan in LITESPARK-022",
           "text": "LITESPARK-022 randomized 1,841 participants to pembrolizumab with either belzutifan or oral placebo. Investigators observed 186 versus 246 DFS events at the August 2025 cutoff. Estimated two-year DFS was 80.7% versus 73.7%, an absolute difference of 7.0 percentage points. The HR was 0.72 (95% CI 0.59–0.87). Both groups were assigned pembrolizumab. Comparing the 80.7% estimate with the earlier trial’s 68.1% placebo estimate would combine two studies with different enrollment rules, follow-up and randomization.",
           "refs": [
             "c-42384869",
@@ -389,7 +266,7 @@
           ]
         },
         {
-          "title": "Read benefit and harm at the same cutoff",
+          "title": "Benefit and harm at a common cutoff",
           "text": "Only 29% of the deaths planned for the final LITESPARK-022 survival analysis had occurred. The OS estimate remained uncertain (HR 0.78, 95% CI 0.51–1.19). Among 915 versus 913 treated participants, adverse events of grade 3 or higher occurred in 52.1% versus 30.2%. Anemia and low oxygen are important belzutifan risks. The US approval on 12 June 2026 specifies adults with a clear cell component at intermediate-high or high recurrence risk after qualifying surgery and names both pembrolizumab formulations.",
           "refs": [
             "c-42384869",
@@ -398,7 +275,7 @@
           ]
         },
         {
-          "title": "Keep the unsuccessful comparisons",
+          "title": "Unsuccessful adjuvant comparisons",
           "text": "S-TRAC found a centrally assessed DFS benefit with sunitinib, but its updated survival estimate remained uncertain. ASSURE did not establish a DFS benefit for sunitinib or sorafenib. EVEREST illustrates the importance of the analysis plan. Its recurrence-free survival P value of 0.050 missed the prespecified 0.044 threshold. Checkpoint studies also differed. Adjuvant atezolizumab in IMmotion010, nivolumab with or without ipilimumab in CheckMate 914 and perioperative nivolumab in PROSPER all missed their primary efficacy comparisons.",
           "refs": [
             "c-27718781",
@@ -412,41 +289,11 @@
           ]
         },
         {
-          "title": "Identify the shared control in RAMPART",
+          "title": "The shared control in RAMPART",
           "text": "RAMPART randomized 790 participants among durvalumab plus tremelimumab, durvalumab alone and active monitoring. The December 2026 report found longer DFS with the combination versus monitoring (HR 0.65, 95% CI 0.45–0.93, one-sided P = 0.009). Durvalumab alone missed its threshold. Grade 3–5 events occurred in 41%, 30% and 9% across the three groups. Two tests against the same control cannot establish a difference between the active arms simply because one test succeeded. The trial did not include a pembrolizumab arm.",
           "refs": [
             "c-43205649",
             "c-34538402"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Which effect does the LITESPARK-022 randomization estimate directly?",
-          "choices": [
-            "Adding belzutifan to pembrolizumab after resection",
-            "Adding pembrolizumab to belzutifan alone",
-            "Giving both drugs versus surgery alone"
-          ],
-          "correct": 0,
-          "explanation": "Pembrolizumab was given in both arms. The randomized difference was belzutifan versus oral placebo.",
-          "refs": [
-            "c-42384869",
-            "c-b022"
-          ]
-        },
-        {
-          "question": "Why did the first positive LITESPARK-022 report leave overall survival open?",
-          "choices": [
-            "The study measured recurrence without recording deaths",
-            "Only 29% of the planned deaths had accrued and the OS interval included one",
-            "The seven-year KEYNOTE-564 report superseded its OS data"
-          ],
-          "correct": 1,
-          "explanation": "The trial could establish its DFS comparison while deaths were still accruing. KEYNOTE-564 cannot resolve this incremental survival question.",
-          "refs": [
-            "c-42384869",
-            "c-38631003"
           ]
         }
       ]
@@ -454,11 +301,10 @@
     {
       "number": 26,
       "title": "Prognosis and local treatment in metastatic disease",
-      "question": "What can removing or irradiating a tumor change when disease is present at other sites?",
-      "takeaway": "Metastatic prognosis, removal of the primary tumor and control of individual metastases are separate questions. The starting point and the event counted can change how long a strategy appears to work.",
+      "takeaway": "Survival estimates after removal of a primary tumor or control of individual metastases depend on baseline prognosis, when follow-up begins and which event the study counts.",
       "sections": [
         {
-          "title": "Change the population before changing the score",
+          "title": "Prognostic models for metastatic disease",
           "text": "The International Metastatic Renal Cell Carcinoma Database Consortium (IMDC) model describes prognosis around the start of systemic treatment for metastatic disease. Its developers analyzed 645 people starting a first VEGF-targeted treatment. An independent validation cohort included 1,028 people, of whom 849 had all the required measurements. These historical cohorts help explain how a score can group participants by expected survival. Their absolute survival estimates come from an earlier treatment era. A postoperative recurrence score would address a different population and event.",
           "refs": [
             "c-19826129",
@@ -467,7 +313,7 @@
           ]
         },
         {
-          "title": "Count six baseline factors",
+          "title": "The six IMDC factors",
           "text": "IMDC gives one point each for a Karnofsky performance score below 80%, reflecting limits on everyday activity, and less than one year from diagnosis to treatment. Four laboratory abnormalities each add one point. Hemoglobin is below the laboratory’s lower limit, or corrected calcium, neutrophils or platelets exceed their respective upper limits. Zero factors indicates favorable risk, one or two intermediate risk, and three to six poor risk. An unmeasured platelet count cannot be assumed normal. A missing value may leave more than one group possible.",
           "refs": [
             "c-19826129",
@@ -476,7 +322,7 @@
           ]
         },
         {
-          "title": "Compare initial strategies in CARMENA",
+          "title": "Initial strategies in CARMENA",
           "text": "Cytoreductive nephrectomy removes the primary kidney tumor while metastatic disease remains. CARMENA enrolled 450 people with synchronous metastases and intermediate or poor risk under the Memorial Sloan Kettering model. It compared starting sunitinib without planned upfront surgery against nephrectomy followed by sunitinib. For death, the HR was 0.89 (95% CI 0.71–1.10). The upper bound was below the prespecified noninferiority limit of 1.20. The result concerned starting treatment in this population. It leaves open the role of deferred surgery after a response.",
           "refs": [
             "c-29860937",
@@ -485,7 +331,7 @@
           ]
         },
         {
-          "title": "Account for selection before surgery",
+          "title": "Selection before surgery",
           "text": "SURTIME compared immediate nephrectomy with a strategy of giving sunitinib first and operating if disease had not progressed. Progression led to a recommendation against surgery in 14 people assigned to the deferred strategy. Enrollment stopped at 99, and the revised 28-week progression-free rates were 43% with deferral and 42% with immediate surgery. A survival signal was secondary. The PROBE protocol asks about nephrectomy after initial immunotherapy-based treatment. Its registry design shows when selection occurs but supplies no outcome estimate.",
           "refs": [
             "c-30543350",
@@ -494,47 +340,18 @@
           ]
         },
         {
-          "title": "Follow limited spread on two clocks",
+          "title": "Time to progression and further treatment",
           "text": "In a single-arm study of clear cell RCC with one to five metastases, radiation targeted all known sites. Additional local therapy could follow limited progression. Median progression-free survival was 17.7 months among 120 treated participants. Median time to systemic therapy or death from clear cell RCC was 34.0 months among 121 enrolled. Tumor growth could end the first interval without starting systemic treatment. The difference between medians cannot measure the time gained from radiation. There was no randomized observation group.",
           "refs": [
             "c-40915303"
           ]
         },
         {
-          "title": "Distinguish observation from treatment of a growing site",
+          "title": "Observation and treatment of a growing site",
           "text": "An earlier prospective surveillance study followed selected people with asymptomatic metastatic RCC before systemic therapy. Among 48 analyzed participants, the median time until therapy began was 14.9 months. Starting treatment involved clinical judgment and personal choice. A separate 2026 study examined people already receiving first-line drugs. Radiation targeted a limited number of growing sites, called oligoprogression, while the systemic treatment continued. The study counted 53 progressive lesions in 39 people. Its progression-free survival estimate concerns the people, with a historical benchmark for comparison.",
           "refs": [
             "c-27498080",
             "c-43098276"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "In a fictional metastatic study, two IMDC factors are present. Three are absent. Platelets were never measured. What can be concluded?",
-          "choices": [
-            "Risk must be intermediate",
-            "Risk must be poor",
-            "Either intermediate or poor risk remains possible"
-          ],
-          "correct": 2,
-          "explanation": "A normal platelet count would leave two points. A count above the laboratory limit would raise the total to three. The missing value crosses a group boundary.",
-          "refs": [
-            "c-eau-risk",
-            "c-23312463"
-          ]
-        },
-        {
-          "question": "How could systemic therapy-free survival exceed progression-free survival in the study of limited metastases?",
-          "choices": [
-            "A new lesion could receive local treatment without immediately starting systemic therapy",
-            "Progression-free survival counted only kidney cancer deaths",
-            "Each irradiated lesion entered a separate survival analysis"
-          ],
-          "correct": 0,
-          "explanation": "The first progression could occur while additional local treatment was still possible. The two outcomes also used slightly different analysis populations.",
-          "refs": [
-            "c-40915303"
           ]
         }
       ]
@@ -542,11 +359,10 @@
     {
       "number": 27,
       "title": "Initial treatment for advanced clear cell disease",
-      "question": "What can a trial against sunitinib tell us about two combinations tested years apart?",
-      "takeaway": "Read each comparison within its randomized groups. Identify the prespecified risk population and endpoint before comparing follow-up, toxicities or exploratory biomarkers.",
+      "takeaway": "The randomized treatment groups, prespecified risk population and endpoint define each trial’s comparison. Follow-up, toxicity and exploratory biomarker results need that same context.",
       "sections": [
         {
-          "title": "Locate the active comparison",
+          "title": "Active comparators in first-line trials",
           "text": "Initial treatment trials can pair two immune checkpoint antibodies or combine one antibody with a kinase inhibitor. Nivolumab and pembrolizumab block PD-1, a receptor that restrains T-cell activity. Ipilimumab targets another checkpoint, CTLA-4. Oral drugs including axitinib, cabozantinib and lenvatinib inhibit VEGF receptors involved in new blood vessel formation, with different additional targets. In several pivotal trials the other group received sunitinib, itself an active kinase inhibitor. Randomization compares the complete regimens in each study.",
           "refs": [
             "c-opdivo",
@@ -559,7 +375,7 @@
           ]
         },
         {
-          "title": "Find the primary CheckMate 214 population",
+          "title": "The primary CheckMate 214 population",
           "text": "Of 1,096 randomized participants, 847 had intermediate or poor IMDC risk. This group supplied the primary comparisons of nivolumab plus ipilimumab with sunitinib. At 18 months, estimated OS was 75% versus 60% (HR 0.63, 99.8% CI 0.44–0.89). Progression-free survival (PFS) follows time to disease progression or death. Its P value of 0.03 exceeded the prespecified 0.009 threshold. The study divided statistical testing across endpoints. A conventional 0.05 rule applied to each result separately would misstate the conclusion.",
           "refs": [
             "c-29562145",
@@ -567,7 +383,7 @@
           ]
         },
         {
-          "title": "Follow the original groups",
+          "title": "Follow-up by original assignment",
           "text": "At a median follow-up of 9.3 years, the OS HR in the primary risk groups was 0.69 (95% CI 0.59–0.81). The exploratory favorable-risk analysis involved the other 249 participants and had a wider interval (HR 0.80, 95% CI 0.59–1.09). A separate analysis of 139 intermediate- or poor-risk participants with sarcomatoid features found responses in 60.8% versus 23.1%. Those 139 people belonged to the original trial. The finding cannot be applied automatically to sarcomatoid tumors arising in another histology.",
           "refs": [
             "c-41786248",
@@ -576,7 +392,7 @@
           ]
         },
         {
-          "title": "Read three different sunitinib groups",
+          "title": "Three distinct sunitinib groups",
           "text": "KEYNOTE-426 paired pembrolizumab with axitinib. Its initial median PFS was 15.1 versus 11.1 months. CheckMate 9ER paired nivolumab with cabozantinib and reported 16.6 versus 8.3 months. CLEAR paired pembrolizumab with lenvatinib and reported 23.9 versus 9.2 months. The second number in each pair describes a different group receiving sunitinib. Eligibility, distribution of prognostic factors, timing of scans and subsequent care can vary. No participant in these comparisons was randomized between the three antibody and kinase inhibitor combinations.",
           "refs": [
             "c-30779529",
@@ -585,7 +401,7 @@
           ]
         },
         {
-          "title": "Check later survival and molecular analyses",
+          "title": "Later survival and molecular analyses",
           "text": "Later OS analyses also favored the combinations over their respective controls. The HR was 0.84 in the five-year KEYNOTE-426 report, 0.79 in the final CheckMate 9ER analysis and 0.79 in the final prespecified CLEAR analysis. Equal rounded estimates can arise from different event histories. In KEYNOTE-426, 730 of 854 treated participants had evaluable RNA. A higher T-cell-inflamed expression score tracked with longer survival in the combination arm. Selecting treatment by that score would require evidence of a differential treatment effect and a validated decision threshold.",
           "refs": [
             "c-40750932",
@@ -595,7 +411,7 @@
           ]
         },
         {
-          "title": "Ask what a third drug added",
+          "title": "Addition of cabozantinib in COSMIC-313",
           "text": "COSMIC-313 added cabozantinib or placebo to nivolumab plus ipilimumab for intermediate or poor risk. PFS favored the triplet among the first 550 randomized participants. Final OS among all 855 was similar in the two groups (HR 1.02, 95% CI 0.85–1.23). Grade 3–4 treatment-related events occurred in 75% versus 43% of treated participants at the final analysis. The PFS and OS results have different events and denominators. Both matter when considering what was gained at the cost of extra toxicity.",
           "refs": [
             "c-37163623",
@@ -603,40 +419,10 @@
           ]
         },
         {
-          "title": "Carry the negative first-line result forward",
+          "title": "The negative first-line result in LITESPARK-012",
           "text": "LITESPARK-012 tested a different combination in previously untreated advanced disease. Adding belzutifan to pembrolizumab and lenvatinib did not improve PFS (HR 1.08, 95% CI 0.93–1.26) or OS (HR 1.04, 95% CI 0.87–1.25). The other experimental group added quavonlimab. Its prespecified intermediate- or poor-risk comparisons also missed their objectives. All three groups included an active antibody and kinase inhibitor pair. The design leaves open whether belzutifan helps after prior therapy or when disease has been completely removed.",
           "refs": [
             "c-42927856"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "Why did P = 0.03 fail the original CheckMate 214 progression comparison?",
-          "choices": [
-            "The favorable-risk group had more events",
-            "The prespecified PFS threshold was 0.009",
-            "The study tested only overall survival"
-          ],
-          "correct": 1,
-          "explanation": "The trial prespecified different thresholds for its primary outcomes. The intermediate- and poor-risk survival comparison succeeded while this PFS comparison did not.",
-          "refs": [
-            "c-29562145",
-            "c-yervoy"
-          ]
-        },
-        {
-          "question": "Which comparison in COSMIC-313 was evaluated among all 855 randomized participants in the final report?",
-          "choices": [
-            "First-line pembrolizumab versus nivolumab",
-            "The original primary PFS analysis in the first 550",
-            "Overall survival with cabozantinib versus placebo added to dual checkpoint blockade"
-          ],
-          "correct": 2,
-          "explanation": "All 855 contributed to the randomized survival comparison. The initial progression endpoint deliberately used the first 550 randomized participants.",
-          "refs": [
-            "c-37163623",
-            "c-41720427"
           ]
         }
       ]
@@ -644,11 +430,10 @@
     {
       "number": 28,
       "title": "Treatment after progression and HIF-2α inhibition",
-      "question": "How can the same drug improve a later-line endpoint and miss a first-line endpoint?",
       "takeaway": "Prior therapy, partner drugs and the control group define what a trial can establish. The US indications for belzutifan distinguish four RCC settings.",
       "sections": [
         {
-          "title": "Reconstruct prior exposure",
+          "title": "Previous treatment exposure",
           "text": "After progression, a line number alone leaves out which targets the tumor has encountered. CheckMate 025 and METEOR each compared an active drug with everolimus following antiangiogenic therapy. Nivolumab and cabozantinib, respectively, improved survival in those settings. Current first-line combinations can expose tumors to an immune checkpoint inhibitor and a VEGF receptor inhibitor at the same time. A single prior regimen may therefore satisfy two drug-class requirements. Prior surgery alone supplies neither exposure.",
           "refs": [
             "c-26406148",
@@ -659,7 +444,7 @@
           ]
         },
         {
-          "title": "Connect target biology to inherited disease",
+          "title": "Target biology in inherited disease",
           "text": "When VHL function is lost, HIF-2α can accumulate despite available oxygen. Belzutifan binds HIF-2α and interferes with its pairing with HIF-1β, reducing transcription of target genes. Erythropoietin can fall. Anemia and low blood oxygen are important clinical risks. In LITESPARK-004, adults with inherited VHL disease had measurable RCC without an immediate need for surgery. Confirmed renal responses increased from 30 of 61 at the first report to 41 of the same 61 with longer observation. The trial had no randomized control.",
           "refs": [
             "c-welireg",
@@ -669,7 +454,7 @@
           ]
         },
         {
-          "title": "Explain the identical medians",
+          "title": "Equal medians in LITESPARK-005",
           "text": "LITESPARK-005 compared belzutifan with everolimus in advanced clear cell disease after both PD-1 or PD-L1 blockade and VEGF receptor therapy. Both groups had a median PFS of 5.6 months. The median describes when the estimated curve reaches one half. At 18 months, the estimated proportions alive without progression were 24.0% versus 8.3%. The first PFS HR was 0.75 (95% CI 0.63–0.90). The FDA highlighted nonproportional hazards, meaning the relative event rates changed over time. One summary ratio cannot describe every interval.",
           "refs": [
             "c-39167807",
@@ -678,7 +463,7 @@
           ]
         },
         {
-          "title": "Keep the final report with its cohort",
+          "title": "The final LITESPARK-005 report",
           "text": "The final LITESPARK-005 paper appeared online on 21 December 2026 using an April 2024 cutoff. At a median interval of 35.8 months from randomization, responses were reported in 22.7% versus 3.5% of the randomized groups. Median OS was 21.4 versus 18.2 months (HR 0.92, 95% CI 0.77–1.10). The survival comparison did not reach significance. The earlier meeting presentation described the same cutoff. The September 2026 US label uses a narrower baseline-measurable group for response.",
           "refs": [
             "c-43223352",
@@ -688,7 +473,7 @@
           ]
         },
         {
-          "title": "Change both the prior treatment rule and comparator",
+          "title": "Eligibility and comparator in LITESPARK-011",
           "text": "LITESPARK-011 compared belzutifan plus lenvatinib with cabozantinib after PD-1 or PD-L1 inhibition. Previous VEGF receptor treatment was optional. The second interim report estimated median PFS at 14.8 versus 10.7 months (HR 0.70, 95% CI 0.59–0.84). The US regulatory analysis reported 14.6 versus 10.6 months (HR 0.74, 95% CI 0.61–0.89). The final publication gave a PFS HR of 0.74 (95% CI 0.62–0.88). Keep the confidence limits and medians attached to the report that provided them.",
           "refs": [
             "c-42586114",
@@ -698,7 +483,7 @@
           ]
         },
         {
-          "title": "Read the US indication alongside the final test",
+          "title": "The US indication and final survival analysis",
           "text": "Final OS in LITESPARK-011 was 33.7 versus 28.6 months at the median. The one-sided P value of 0.04689 exceeded the 0.0223 boundary (HR 0.85, 95% CI 0.70–1.03). The US action of 24 September 2026 covers the doublet after PD-1 or PD-L1 inhibition in adults with advanced RCC containing a clear cell component. Monotherapy requires prior VEGF kinase inhibition as well. Adjuvant therapy with pembrolizumab, inherited VHL disease and the unsuccessful first-line triplet address separate questions.",
           "refs": [
             "c-42927855",
@@ -709,7 +494,7 @@
           ]
         },
         {
-          "title": "Test checkpoint reuse directly",
+          "title": "Trials of checkpoint inhibitor reuse",
           "text": "After prior checkpoint treatment, CONTACT-03 compared atezolizumab plus cabozantinib with cabozantinib alone. PFS did not improve and serious events occurred in 126 of 262 versus 84 of 256 treated participants. TiNivo-2 also missed its progression endpoint when it paired nivolumab with a lower dose of tivozanib versus standard-dose tivozanib alone. The two trials discourage assuming a benefit from simply returning to checkpoint blockade. A trial after VEGF treatment in a largely checkpoint-naive population, such as FRUSICA-2 in China, asks a different question.",
           "refs": [
             "c-37290461",
@@ -718,46 +503,15 @@
             "c-fru-reg"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "How can two groups with identical median PFS have different 18-month PFS estimates?",
-          "choices": [
-            "The curves can cross 50% at the same time and then separate",
-            "The median includes only patients who responded",
-            "The 18-month analysis automatically excludes early progression events"
-          ],
-          "correct": 0,
-          "explanation": "The median locates one point on each curve. The later proportions in LITESPARK-005 retained information about longer disease control.",
-          "refs": [
-            "c-39167807",
-            "c-b005"
-          ]
-        },
-        {
-          "question": "An adult with advanced clear cell RCC has received a PD-1 inhibitor but no VEGF receptor kinase inhibitor. Which prior-treatment condition in the September 2026 US label is met?",
-          "choices": [
-            "Both advanced belzutifan indications",
-            "The belzutifan and lenvatinib condition only",
-            "The belzutifan monotherapy condition only"
-          ],
-          "correct": 1,
-          "explanation": "The doublet requires prior PD-1 or PD-L1 inhibition. Monotherapy requires prior treatment with both classes. Other clinical and eligibility considerations remain separate.",
-          "refs": [
-            "c-welireg",
-            "c-b011"
-          ]
-        }
       ]
     },
     {
       "number": 29,
-      "title": "Trials across papillary and rare renal cancers",
-      "question": "Which findings still apply when a central pathologist changes the diagnosis?",
-      "takeaway": "Preserve the study’s histology, molecular criteria and analysis population. A result pooled across non-clear cell cancers may say little about a rare subtype.",
+      "title": "Papillary and rare renal cancer trials",
+      "takeaway": "Histology and molecular criteria determine which patients a trial represents. A pooled result across non-clear cell cancers may say little about a rare subtype.",
       "sections": [
         {
-          "title": "Start with the pathology review",
+          "title": "Pathology review",
           "text": "A trial open to non-clear cell RCC can include several diseases with different biology. SUNNIFORECAST illustrates how tissue review changes the population being described. Central review revised 56 of 173 local papillary diagnoses. The final confirmed papillary group contained 127 of the 309 randomized participants. The three incoming cases listed in Results do not fully reconcile these totals. Use the authors’ confirmed analysis population. A comparison by confirmed subtype requires the reviewed assignments in both arms.",
           "refs": [
             "c-40180121",
@@ -765,7 +519,7 @@
           ]
         },
         {
-          "title": "Read the time point as part of the endpoint",
+          "title": "Endpoint timing in SUNNIFORECAST",
           "text": "In SUNNIFORECAST, initial ipilimumab plus nivolumab followed by nivolumab was compared with investigator-selected standard care. Estimated survival at twelve months was 78% versus 68% (one-sided P = 0.026), meeting the primary objective. The secondary survival comparison over follow-up gave an HR of 0.81 (95% CI 0.61–1.09, P = 0.163). Survival at a specified month and hazards over time summarize different aspects of a curve. The exploratory papillary subset had fewer participants and less precise evidence.",
           "refs": [
             "c-40180121",
@@ -774,7 +528,7 @@
           ]
         },
         {
-          "title": "Distinguish histologic from molecular selection",
+          "title": "Histologic and molecular selection",
           "text": "PAPMET enrolled papillary RCC without requiring a MET alteration. Of 152 randomized participants, 147 were eligible across four groups. The comparison of cabozantinib with sunitinib involved 44 versus 46. Median PFS was 9.0 versus 5.6 months (HR 0.60, 95% CI 0.37–0.97). The final OS interval included one. Cabozantinib inhibits several kinases. SAVOIR instead screened for MET-driven disease using a definition that included chromosome 7 gain. Only 60 were randomized before enrollment stopped. Its PFS interval was wide (HR 0.71, 95% CI 0.37–1.36).",
           "refs": [
             "c-33592176",
@@ -784,7 +538,7 @@
           ]
         },
         {
-          "title": "Look for a new comparator in the next study",
+          "title": "Cabozantinib as the control in PAPMET2",
           "text": "PAPMET2 moved cabozantinib to the control arm and asked what adding atezolizumab changed. The 2026 conference report described 33 eligible participants, 17 versus 16. The PFS estimate favored the combination (HR 0.46, 90% CI 0.22–0.97, one-sided P = 0.043). Its small size, 90% confidence level and conference status matter. In another strategy, CALYPSO studied savolitinib with durvalumab. Its final molecular analysis included 17 participants classified as MET driven, a nested subgroup without a randomized comparator.",
           "refs": [
             "c-s2200",
@@ -793,7 +547,7 @@
           ]
         },
         {
-          "title": "Recover the treated denominator",
+          "title": "Treated participants in KEYNOTE-B61",
           "text": "KEYNOTE-B61 tested pembrolizumab plus lenvatinib in untreated advanced non-clear cell RCC. The US label describes 160 enrollments and 158 treated participants. The initial study report counted 78 responses among those 158 (49%, 95% CI 41–57%), including nine complete responses. After median follow-up of 41.6 months, the conference report counted 80 responses, including 16 complete. These were the same 158 people, with more time to respond and for responses to deepen.",
           "refs": [
             "c-37451291",
@@ -803,7 +557,7 @@
           ]
         },
         {
-          "title": "Read the fine print on an expanding cohort",
+          "title": "An expanding cabozantinib and nivolumab cohort",
           "text": "A cabozantinib plus nivolumab study initially reported 19 responses among 40 participants in its mixed first cohort. The 2026 meeting report expanded that cohort to 53. Its table now lists FH-deficient disease separately, with seven partial responses among eight people. This small subgroup belongs inside the 53. In a separate cohort, none of seven participants with chromophobe RCC responded. The large uncertainty in both subtypes and the absence of a randomized comparison limit claims about treatment selection.",
           "refs": [
             "c-35298296",
@@ -812,7 +566,7 @@
           ]
         },
         {
-          "title": "Keep hereditary and sporadic cohorts intact",
+          "title": "Hereditary and sporadic disease cohorts",
           "text": "Hereditary leiomyomatosis and renal cell cancer (HLRCC) involves a germline pathogenic variant in FH, which encodes fumarate hydratase. An NCI trial studied bevacizumab plus erlotinib in two disease groups. Responses occurred in 31 of 43 participants with HLRCC-associated papillary cancer (72%, 95% CI 57–83%) and 14 of 40 with sporadic papillary cancer (35%, 95% CI 22–51%). Both groups received the same regimen. This design cannot establish how inherited status changes the effect of treatment compared with an alternative, or represent every sporadic FH-deficient tumor.",
           "refs": [
             "c-40532152",
@@ -820,7 +574,7 @@
           ]
         },
         {
-          "title": "Keep collecting duct and medullary tumors apart",
+          "title": "Collecting duct and medullary tumors",
           "text": "Two single-arm studies in metastatic collecting duct carcinoma each treated 23 participants. The GETUG study reported a 26% response rate with gemcitabine and platinum chemotherapy. BONSAI reported 35% with cabozantinib. They were conducted separately. In a renal medullary carcinoma study, all ten participants given nivolumab plus ipilimumab progressed rapidly. Five met the study’s imaging definition of hyperprogression, an unusually rapid increase in disease. That finding raises concern, although the clinical series lacked a control group to quantify how much growth treatment itself caused.",
           "refs": [
             "c-17437788",
@@ -828,45 +582,15 @@
             "c-41290625"
           ]
         }
-      ],
-      "quizzes": [
-        {
-          "question": "Which SUNNIFORECAST statement describes its prespecified primary endpoint?",
-          "choices": [
-            "The papillary subgroup showed significantly longer median survival",
-            "The progression hazard was lower in all confirmed subtypes",
-            "The estimated proportion alive at twelve months favored the checkpoint combination"
-          ],
-          "correct": 2,
-          "explanation": "The primary comparison used a fixed survival milestone in the randomized population. The whole-curve secondary analysis and the papillary subgroup address separate questions.",
-          "refs": [
-            "c-40180121",
-            "c-42235464"
-          ]
-        },
-        {
-          "question": "Why are 31 of 43 and 14 of 40 insufficient to prove that HLRCC predicts extra benefit from bevacizumab plus erlotinib?",
-          "choices": [
-            "Both cohorts received the same regimen with no alternative treatment arm",
-            "The smaller number of responses was measured in a placebo arm",
-            "All 83 participants had the same inherited syndrome"
-          ],
-          "correct": 0,
-          "explanation": "The observed response proportions describe two disease cohorts. A predictive claim would need to compare treatment effects across those contexts.",
-          "refs": [
-            "c-40532152"
-          ]
-        }
       ]
     },
     {
       "number": 30,
-      "title": "Toxicity, quality of life and reading a result",
-      "question": "Why can severe events increase while average quality of life appears similar?",
-      "takeaway": "Count the people who could contribute to each outcome. Keep severity, seriousness, attribution and patient experience separate, then place benefits and harms on the same timeline.",
+      "title": "Toxicity and quality of life",
+      "takeaway": "Severity, seriousness, attribution and patient experience describe different aspects of harm. A comparison with benefit depends on who contributed data and over what period.",
       "sections": [
         {
-          "title": "Read three labels on an adverse event",
+          "title": "Classification of adverse events",
           "text": "An adverse event is an unfavorable medical occurrence during a study. The Common Terminology Criteria for Adverse Events (CTCAE) grade severity using event-specific definitions. Grade 3 generally means severe, grade 4 life-threatening and grade 5 death associated with the event. Seriousness follows regulatory criteria such as hospitalization or a life-threatening outcome. Attribution asks whether investigators judge a relationship to treatment. An admission for an unrelated illness can count as a serious event of any cause while being absent from a treatment-related event table.",
           "refs": [
             "c-ctcae",
@@ -874,7 +598,7 @@
           ]
         },
         {
-          "title": "Specify what was stopped",
+          "title": "Treatment discontinuation",
           "text": "During combination therapy, worsening kidney function can have several explanations. Checkpoint inhibition can produce immune-mediated kidney injury. A VEGF receptor inhibitor can cause high blood pressure or proteinuria. An abnormal laboratory result alone rarely identifies the responsible agent. The same care applies to treatment discontinuation. In CheckMate 9ER, adverse events led 19.7% of the combination safety group to stop at least one drug and 5.6% to stop both. The second group is included in the first. Adding the two percentages double-counts participants.",
           "refs": [
             "c-42536415",
@@ -884,7 +608,7 @@
           ]
         },
         {
-          "title": "Ask whose symptoms were measured",
+          "title": "Participants with symptom measurements",
           "text": "In KEYNOTE-564, 484 pembrolizumab and 493 placebo recipients contributed at least one EORTC QLQ-C30 assessment, a patient questionnaire covering health and quality of life. At week 52, completion was 62.8% versus 65.9%. The adjusted difference in mean change in global health and quality of life was −2.5 points (95% CI −5.2 to 0.1). This small average difference can coexist with important treatment-related harms for some people. Missing questionnaires complicate interpretation if declining health also reduces the chance of replying.",
           "refs": [
             "c-37589219",
@@ -892,7 +616,7 @@
           ]
         },
         {
-          "title": "Keep the scale and time window",
+          "title": "Symptom scales and assessment windows",
           "text": "LITESPARK-005 used the same questionnaire to assess change to week 17. Among 366 versus 354 participants contributing to the analysis, the adjusted difference in global health and quality of life favored belzutifan by 6.4 points (95% CI 3.2–9.6). CheckMate 9ER used a kidney cancer symptom instrument and examined how long it took to confirm clinically meaningful worsening. A change in points at a visit, time to deterioration and the fraction with a grade 3 event cannot substitute for one another.",
           "refs": [
             "c-40112850",
@@ -901,7 +625,7 @@
           ]
         },
         {
-          "title": "Follow 755 enrollments through LITESPARK-005",
+          "title": "The 755 participants in LITESPARK-005",
           "text": "The registry lists 755 participants. Nine entered a separate safety run-in. The trial randomized 374 to belzutifan and 372 to everolimus. The US label reports 372 versus 360 treated in its safety groups. For objective response, central reviewers assessed changes in measurable disease. A response is a complete or partial response under the study’s imaging rules, counted once per participant even when several lesions shrink. Table 18 restricts response to 373 versus 364 people with measurable disease at baseline. These groups answer different questions.",
           "refs": [
             "c-l5-reg",
@@ -911,7 +635,7 @@
           ]
         },
         {
-          "title": "Reconcile different response percentages",
+          "title": "Differences between reported response rates",
           "text": "The initial randomized report gave response rates of 21.9% versus 3.5%. The FDA table records 82 of 373 versus 13 of 364 in its measurable-disease groups, rounded to 22% and 4%. The final randomized report, with longer follow-up, gave 22.7% and 3.5%. Differences can arise from the analysis population, observation time and rounding. An exact count belongs to the table that reported it. Multiplying a rounded percentage from a different analysis by an enrollment total can create a count that the source never supplied.",
           "refs": [
             "c-39167807",
@@ -921,44 +645,13 @@
           ]
         },
         {
-          "title": "Write a conclusion that a reader can verify",
+          "title": "Benefits and harms in the trial population",
           "text": "A useful conclusion names the setting, comparator, outcome and main uncertainty. For example, among people with previously treated advanced clear cell RCC in LITESPARK-005, belzutifan improved PFS versus everolimus while final OS remained uncertain. The initial curves separated more at later times. Week 17 quality-of-life results favored belzutifan on average, with incomplete questionnaire follow-up. Anemia and hypoxia remained important risks. That account preserves both the benefit and the limits of this comparison without turning it into a ranking against drugs studied elsewhere.",
           "refs": [
             "c-39167807",
             "c-43223352",
             "c-40112850",
             "c-welireg"
-          ]
-        }
-      ],
-      "quizzes": [
-        {
-          "question": "An unexpected illness leads to hospital admission, and investigators judge it unrelated to treatment. How can it be counted?",
-          "choices": [
-            "Only as a treatment-related grade 3 event",
-            "As a serious event of any cause without treatment attribution",
-            "Only if the study drug was stopped permanently"
-          ],
-          "correct": 1,
-          "explanation": "Hospitalization can meet a seriousness criterion independently of attribution. The event-specific grading criteria determine severity.",
-          "refs": [
-            "c-ctcae",
-            "c-serious"
-          ]
-        },
-        {
-          "question": "Which denominator belongs with the FDA’s 82 belzutifan responses in LITESPARK-005?",
-          "choices": [
-            "372 who received the drug",
-            "374 assigned to the drug",
-            "373 with measurable disease at baseline"
-          ],
-          "correct": 2,
-          "explanation": "Table 18 uses the baseline-measurable set. The treated and randomized groups have different definitions, even though their sizes are close.",
-          "refs": [
-            "c-welireg",
-            "c-l5-reg",
-            "c-39167807"
           ]
         }
       ]

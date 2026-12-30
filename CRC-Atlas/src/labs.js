@@ -43,7 +43,7 @@ function render(id,host,{esc,cite,replace}){
   const edge=(title,content)=>`<details class="lr-detail"><summary>${esc(title)}</summary>${content}</details>`;
   const panels=(a,b,cls='')=>`<div class="lr-duo ${cls}"><div>${a}</div><div>${b}</div></div>`;
   host.innerHTML='<div id="lr-work"></div><div class="lr-sr" role="status" id="lr-status"></div>'+
-    `<aside class="constraint"><b>How to read this lab</b><p>${esc(lab.limitation)}</p>${refs(byId(D.labs,'e-lab-'+id).refs)}</aside>`;
+    `<aside class="constraint"><p>${esc(lab.limitation)}</p>${refs(byId(D.labs,'e-lab-'+id).refs)}</aside>`;
   const work=$('#lr-work');
   let onPick;
   const announce=text=>{$('#lr-status').textContent=text;};
@@ -103,7 +103,7 @@ function render(id,host,{esc,cite,replace}){
         <p>${fmt(tp)} of ${fmt(tp+fp)} people with a positive test have the target condition. This fraction is the positive predictive value.</p>
         <figure class="cr-fig">${picture}</figure>
         <p>${fmt(fn)} cancers were missed. A new symptom needs evaluation regardless of a prior screening result.</p></div>`;
-      show(ctrls+panels(matrix,result)+note('Try changing frequency alone','Keep both test characteristics fixed and change how many people have cancer. The pool of people without cancer supplies most false positives when the target is uncommon.')+
+      show(ctrls+panels(matrix,result)+note('Effect of disease frequency','With sensitivity and specificity held constant, disease frequency changes the predictive value of a positive result. The pool of people without cancer supplies most false positives when the target is uncommon.')+
         edge('Why published tests need their own definitions',`<p>ECLIPSE studied a blood test. BLUE-C evaluated a stool test against colonoscopy and included a stool blood test comparison. A specificity denominator that excludes advanced precancer differs from the “no cancer” group above. Neither trial supplies these invented settings.</p>${refs(row.refs)}`)+
         links(['cases/e-screen','Follow a positive test'],['downloads/e-ex-screening','Reproduce the table'],['chapter/2','Read the screening chapter']),ppv+' of '+fmt(tp+fp)+' positive screens identify cancer.');
     }
@@ -112,30 +112,26 @@ function render(id,host,{esc,cite,replace}){
   }
 
   function diagnostics(){
-    let r=pick(D.specimens,args[0]),phase=from([1,2,3],args[1]),answer=phase===3?from(r.choices.map((_,i)=>i),args[2],null):null;
-    function draw(focusId){
+    let r=pick(D.specimens,args[0]),phase=from([1,2,3],args[1],3);
+    const levels=[[1,'Presentation'],[2,'Findings'],[3,'Full report']];
+    function draw(){
       const observations=`<section class="lr-plate">${heading('Fictional specimen',r.name)}
         ${facts([['Presentation',r.presentation],...(phase>=2?[['Findings',r.findings]]:[])])}</section>`;
-      const feedback=answer===null?'':`<div class="cr-verdict" tabindex="-1" id="lr-outcome">
-        ${note(answer===r.correct?'That conclusion fits the evidence':'Reconsider the finding',r.explanation)}
-        <p><b>Supported interpretation</b> · ${esc(r.choices[r.correct])}</p>${refs(r.refs)}
-        ${tools(btn('nextfile','1','Next specimen'),btn('again',1,'Start over'))}</div>`;
-      const question=phase===1?'Which part of the report would you check next?':phase===2?'What does the specimen establish?':r.question;
-      const task=`<section id="lr-new" tabindex="-1">${heading('Step '+phase+' of 3',question)}
-        ${phase===1?'<p>Consider the tissue type and why it was sampled. Identify what might be missing before you reveal the findings.</p>':
-        phase===2?'<p>Look for controls, test coverage, orientation and sampling limits. Decide what you could report with confidence.</p>':''}
-        ${phase===3?`<div class="lr-answers">${r.choices.map((c,i)=>btn('answer',i,c,i===answer)).join('')}</div>${feedback}`:
-        tools(btn('next',phase,phase===1?'Reveal the findings':'Check my interpretation'))}</section>`;
-      show(tools(choose('file','Choose a specimen',D.specimens,r.id))+panels(observations,task)+
-        links(['specimens/'+r.id,'Open the full report'],['assays','Read about tests and stains'],['chapter/13','Resolve discordant results']),answer===null?question:r.explanation,focusId);
+      const detail=phase===3?r.explanation:phase===2?
+        'Controls, test coverage, orientation and the extent of sampling limit what a report can establish.':
+        'The tissue type and the reason for sampling determine which parts of the report matter for interpretation.';
+      const interpretation=note(phase===3?r.interpretation:'Evidence available',detail)+(phase===3?refs(r.refs):'')+
+        tools(btn('nextfile',1,'Next specimen'));
+      show(tools(choose('file','Fictional specimen',D.specimens,r.id),buttons('level','Report detail',levels,phase))+
+        panels(observations,`<div>${interpretation}</div>`)+
+        links(['specimens/'+r.id,'Specimen summary'],['assays','Tests and stains'],['chapter/13','Discordant results']),detail);
     }
     onPick=(key,value)=>{
       if(key==='file')r=byId(D.specimens,value);
       if(key==='nextfile')r=D.specimens[(D.specimens.indexOf(r)+1)%D.specimens.length];
-      phase=key==='next'?phase+1:key==='answer'?3:1;
-      answer=key==='answer'?+value:null;
-      address(r.id,phase,...(answer===null?[]:[answer]));
-      draw(key==='answer'?'lr-outcome':key==='file'?null:'lr-new');
+      if(key==='level')phase=+value;
+      address(r.id,phase);
+      draw();
     };
     draw();
   }
@@ -427,7 +423,7 @@ function render(id,host,{esc,cite,replace}){
       const detail=`<p>Count missense, nonsense, nonstop, splice-site, translation start, and frameshift or in-frame insertions and deletions. A named variant also requires an exact match to the reported protein change. Exclude records labeled germline. A missing origin stays unspecified and does not imply confirmed somatic origin.</p>
         <p>The exome list or panel membership defines a test opportunity. An unlisted change can reflect technical limits. Counts include changes of uncertain effect. Copy number, fusions and protein loss answer separate questions.</p>
         <p>Study groups overlap. Source categories for “left” can include rectal primaries in one series and list them separately in another. The age study leaves missing age groups unassigned.</p>`;
-      return [c+panels(panel,report)+edge('Which changes and which groups count?',detail),term+'. '+positive+'.'];
+      return [c+panels(panel,report)+edge('Variants and groups in the analysis',detail),term+'. '+positive+'.'];
     }
     function matched(){
       const options=tissues(),r=options.find(x=>x.first+'-'+x.second===pair);
@@ -448,7 +444,7 @@ function render(id,host,{esc,cite,replace}){
     function draw(){
       const source=D.inputs.find(r=>r.name===cohort.name);
       const modeLabel=mode()==='pairs'?'Paired RNA':'Gene frequencies';
-      const picker=tools(choose('study','Which collection?',D.cohorts,cohort.id),
+      const picker=tools(choose('study','Collection',D.cohorts,cohort.id),
         mode()!=='files'?buttons('view','Analysis',[[mode(),modeLabel],['files','Assay overlap']],view):'');
       const intro=`<div class="lr-cohort"><div>${heading(cohort.study,fmt(cohort.size)+' '+cohort.unit+(cohort.people?' · '+fmt(cohort.people)+' people':''))}
         <span class="lr-caption">${esc(source.release)} · Checked ${source.retrieved}</span></div>
@@ -506,7 +502,7 @@ function render(id,host,{esc,cite,replace}){
       const calc=`<section>${heading('Fixed input profiles','Hold the cells constant')}
         ${table('Pure profiles in linear units',['Marker','Epithelial','Stromal','Immune'],rows.map(r=>[r.marker.replace(' marker',''),...r.inputs]))}
         <p class="lr-caption">The shared marker has the same level in every input. Its mixture value stays fixed at 30.</p>
-        ${note('Matrix marker',matrix.parts.map(fmt).join(' + ')+' = '+fmt(matrix.total)+' units. Multiply each input by its RNA share before adding. Try 30%, 55% and 15%.')}
+        ${note('Matrix marker',matrix.parts.map(fmt).join(' + ')+' = '+fmt(matrix.total)+' units. Each input contributes in proportion to its share of the RNA.')}
         </section>`;
       $('#lr-mix-result').innerHTML=panels(plot,calc);
       announce('RNA shares '+shares.join(', ')+' percent. Matrix marker '+fmt(matrix.total)+'.');
@@ -561,12 +557,12 @@ function render(id,host,{esc,cite,replace}){
           <rect x="264" y="45" width="80" height="29" rx="6" fill="#fffaf4" stroke="#172f3e"/>
           <text x="304" y="65" text-anchor="middle" font-size="16">${mm} mm</text>
         </g>`);
-      const left=`<figure class="lr-box cr-fig">${picture}<figcaption>Axial schematic of the mid rectum. Green outlines the mesorectal fascia. Red marks the selected finding. The gap is enlarged for teaching.</figcaption></figure>`;
+      const left=`<figure class="lr-box cr-fig">${picture}<figcaption>Axial schematic of the mid rectum. Green outlines the mesorectal fascia. Red marks the selected finding. The schematic exaggerates the gap for visibility.</figcaption></figure>`;
       const detail=`<section>${heading('Baseline MRI · ESGAR 2026',label)}
         <p>${esc(feature.observation)}</p>
-        ${facts([['Gap to the mesorectal fascia (MRF)',mm+' mm'],['Does this feature count?',feature.applies?'Yes. A distance of 1 mm or less meets the baseline definition.':'No. A smooth node alone does not qualify, even within 1 mm.'],['Read separately',feature.meaning]])}
+        ${facts([['Gap to the mesorectal fascia (MRF)',mm+' mm'],['Baseline MRI criterion',feature.applies?'A distance of 1 mm or less meets the baseline definition.':'A smooth node alone does not qualify, even within 1 mm.'],['Read separately',feature.meaning]])}
         ${refs(feature.refs)}
-        ${note('Try 1 mm, then change the finding','Compare direct tumor extension with a smooth node. MRI predicts anatomical risk. A pathologist measures a resection margin on an operative specimen.')}</section>`;
+        ${note('Tumor extension and smooth nodes at 1 mm','At the same distance, direct extension and a smooth node have different implications. MRI predicts anatomical risk. A pathologist measures a resection margin on an operative specimen.')}</section>`;
       show(controls+panels(left,detail)+links(['chapter/25','Read the staging chapter'],['chapter/28','Read about follow-up'],['cases/e-rectum','Follow case B']),feature.name+'. '+mm+' mm. '+label);
     }
     onPick=(k,v)=>{if(k==='mm')mm=+v;else feature=byId(D.pelvis,v);address(feature.id,mm);draw();};
@@ -603,13 +599,13 @@ function render(id,host,{esc,cite,replace}){
         <div class="cr-key"><span><i style="background:${swatch[1]}"></i>${x} sustained</span><span><i style="background:#7292b4"></i>${n-x} other evaluable</span>
         <span><i style="background:white;border:1px solid"></i>${treated-n} outside denominator</span></div>
         <p>${esc(row.note)}</p></section>`;
-      const text=`<section>${heading(assessor,'Who had enough follow-up?')}
+      const text=`<section>${heading(assessor,'Participants with sufficient follow-up')}
         <p>All ${treated} participants received study treatment. At the interim cutoff on 20 April 2026, ${n} were evaluable for this assessment. The endpoint was a clinical complete response sustained for 12 months (cCR12).</p>
         ${facts([['Observed cCR12',x+' / '+n+' = '+pct(x,n)],['Exact 95% interval',low+' to '+high],['US label · Table 13',row.lower+'% to '+row.upper+'%']])}
         ${row.noticeLower===null?'<p>Different assessors can identify different dates of complete response. The aggregate data cannot show how often they agreed on each patient.</p>':
         `<p>The FDA announcement prints ${row.noticeLower}% as its lower limit. The label and the two-sided Clopper–Pearson calculation agree at ${row.lower}% after rounding. The atlas retains the difference.</p>`}
         ${refs(row.refs)}</section>`;
-      const course=`<section class="lr-box">${heading('Fictional follow-up','When does the year begin?')}
+      const course=`<section class="lr-box">${heading('Fictional follow-up','Start of the 12-month interval')}
         <p>Start at the first assessment after the last dose that shows a complete clinical response. Suppose each assessment below still shows that response.</p>
         <div class="cr-months">${[0,4,8,12].map(m=>btn('month',m,m?'Month '+m:'First cCR',month===m)).join('')}</div>
         <div class="cr-progress"><span style="width:${month*100/12}%"></span></div>
@@ -630,7 +626,7 @@ function render(id,host,{esc,cite,replace}){
     const rows=()=>D.visits.filter(r=>r.series===series);
     let i=integer(args[1],1,rows().length,1),week=from([4,12],args[1]);
     function draw(){
-      const menu=buttons('series','Example',[...sets.map(r=>[r.series,r.name]),['landmark','Who is eligible?']],series);
+      const menu=buttons('series','Example',[...sets.map(r=>[r.series,r.name]),['landmark','Landmark eligibility']],series);
       if(series==='landmark'){
         const groups={prior:[],lost:[],missing:[],Detected:[],Undetected:[]};
         for(const r of D.landmarks){
@@ -665,10 +661,10 @@ function render(id,host,{esc,cite,replace}){
          <p class="lr-caption">Weeks since ${series==='escape'?'starting treatment':'surgery'}. Choose a visit to reveal the evidence available by then.</p>
          <ol class="cr-visits">${entries.map((x,j)=>`<li class="${j<i?'seen':''}">${btn('visit',j+1,'Week '+x.week,j+1===i)}
            <span>${j<i?esc(x.result):'Not yet revealed'}</span></li>`).join('')}</ol></section>`;
-      const detail=`<section class="lr-plate">${heading('Week '+v.week,'What is known now?')}
+      const detail=`<section class="lr-plate">${heading('Week '+v.week,'Findings at this visit')}
         ${facts([['Plasma',v.result],['Other evidence',v.imaging]])}<p>${esc(v.interpretation)}</p>${refs(v.refs)}
         ${tools(btn('advance',1,i===entries.length?'Back to first visit':'Next visit'))}</section>`;
-      show(menu+panels(rail,detail)+links(['cases/'+v.caseId,'Follow the related case'],['chapter/18','Read about sampling'],['labs/blood/landmark/4','Try the landmark analysis']),
+      show(menu+panels(rail,detail)+links(['cases/'+v.caseId,'Follow the related case'],['chapter/18','Read about sampling'],['labs/blood/landmark/4','Landmark analysis']),
         'Week '+v.week+'. '+v.result+'. '+v.imaging);
     }
     onPick=(key,v)=>{
@@ -690,7 +686,6 @@ function render(id,host,{esc,cite,replace}){
       D.trials.find(r=>r.id!==first.id&&r.setting===first.setting)||D.trials.find(r=>r.id!==first.id);
     let pair=[first,byId(D.trials,args[1])||partner];
     if(pair[0]===pair[1])pair[1]=partner;
-    let open=args[2]==='open';
     function draw(){
       const [a,b]=pair;
       const guided=prompts.find(r=>[r.first,r.second].every(v=>pair.some(t=>t.id===v)));
@@ -701,9 +696,8 @@ function render(id,host,{esc,cite,replace}){
       const compare=`<div class="lr-tools">${select('prompt','Worked comparisons',opt('','Select a comparison',!guided?'':null)+prompts.map((r,i)=>opt(r.id,(i+1)+' · '+r.question,guided?.id)).join(''))}
          ${btn('swap',1,'Swap reports')}</div>
         <div class="lr-duo lr-select-pair">${pair.map((row,i)=>choose('trial'+i,'Report '+(i?'B':'A'),D.trials,row.id,r=>r.study+' · '+r.endpoint)).join('')}</div>`;
-      const guide=guided?`<section class="lr-comparison">${heading('Read the comparison',guided.question)}
-        ${btn('why',1,open?'Hide explanation':'Show explanation',open)}
-        ${open?`<p>${esc(guided.answer)}</p>${refs(guided.refs)}`:''}</section>`:'';
+      const guide=guided?`<section class="lr-comparison"><h2>${esc(guided.question)}</h2>
+        <p>${esc(guided.answer)}</p>${refs(guided.refs)}</section>`:'';
       const tag=i=>`<span class="lr-tag">${i?'B':'A'}</span>`;
       const labels=pair.map((r,i)=>`<div>${tag(i)} <b>${esc(r.study)}</b></div>`).join('');
       const identity=`<div class="lr-pair-head">${labels}</div>`;
@@ -718,7 +712,7 @@ function render(id,host,{esc,cite,replace}){
         ${pair.map((r,i)=>`<p>${tag(i)} ${esc(get(r))}</p>`).join('')}</div></section>`).join('');
       const details=pair.map((r,i)=>`<div>${tag(i)} <a href="#trials/${r.id}">${esc(r.study)}</a>${refs(r.refs)}</div>`);
       show(compare+note(key,msg)+guide+identity+table+panels(...details)+
-        links(['chapter/18','Read about trial endpoints'],['labs/response','Revisit AZUR-1'],['actions','Check US decisions']),a.study+'. '+b.study+'. '+key+(open&&guided?'. '+guided.answer:''));
+        links(['chapter/18','Read about trial endpoints'],['labs/response','Revisit AZUR-1'],['actions','Check US decisions']),a.study+'. '+b.study+'. '+key+(guided?'. '+guided.answer:''));
     }
     onPick=(key,value)=>{
       if(key==='prompt'){
@@ -731,8 +725,7 @@ function render(id,host,{esc,cite,replace}){
         if(pair[1-index].id===value)pair.reverse();
         else pair[index]=byId(D.trials,value);
       }
-      open=key==='why'&&!open;
-      address(...pair.map(r=>r.id),...(open?['open']:[]));
+      address(...pair.map(r=>r.id));
       draw();
     };
     draw();

@@ -1,4 +1,4 @@
-"""Audit page destinations, source links, chart keys and every lesson's answer text."""
+"""Audit page destinations, source links, chart keys and worked examples."""
 import json
 from pathlib import Path
 from pypdf import PdfReader
@@ -41,27 +41,26 @@ def main():
     for l in load("data/lessons.json"):
         i=l["id"]-1
         src=4+i+i//3
-        key=57+i//2
-        eq=75+i//9
+        eq=57+i//9
         lab=7+4*(i//3)
-        assert {key,lab}<=targets[src] and src in targets[key] and src in targets[eq] and src in targets[lab],src
+        assert lab in targets[src] and src in targets[eq] and src in targets[lab],src
         assert compact(l["title"]) in text[src],l["id"]
         assert compact(l["formula"]) in text[eq] and compact(l["formula"]) in text[src],src
-        for q in l["quiz"]:
-            assert compact(q["q"]) in text[src] and compact(q["q"]) in text[key],src
-            for j,option in enumerate(q["choices"]):
-                assert compact(option) in text[src],(src,option)
-                assert compact(q["why"][j]) in text[key],(key,q["why"][j])
-            assert "ABC"[q["answer"]]+"✓Correct."+compact(q["why"][q["answer"]]) in text[key],key
+        for k in ("intro","worked","pitfall"):
+            assert compact(l[k]) in text[src],(src,k)
+    for i,c in enumerate(load("data/cases.json"),52):
+        assert compact(c["heading"]) in text[i] and compact(c["reading"]) in text[i],i
+    for name,content in load("data/audit.json"):
+        assert compact(content) in text[56],name
     for f in load("data/figures.json"):
         p=3+4*f["lab"]
         assert all(compact(f[k]) in text[p] for k in ("title","xlabel","ylabel","first","second","reading")),p
-    glossary="".join(text[i] for i in range(79,93))
+    glossary="".join(text[i] for i in range(61,75))
     for term in load("data/terms.json"):
         assert compact(term["term"]) in glossary and compact(term["definition"]) in glossary,term
     assert all(2 in targets[i] for i in targets if i!=1)
-    assert all(dest in targets[2] for dest in (3,4,12,20,28,36,44,52,56,57,75,79,93))
-    print(f"{len(doc.pages)} A4 pages, {links} internal links, {len(urls)} unique source URLs, all answers and definitions matched")
+    assert all(dest in targets[2] for dest in (3,4,12,20,28,36,44,52,56,57,61,75))
+    print(f"{len(doc.pages)} A4 pages, {links} internal links, {len(urls)} unique source URLs, worked examples, cases and definitions matched")
 
 
 if __name__=="__main__":

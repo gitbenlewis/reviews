@@ -102,9 +102,9 @@ function plateData(id){
     22:['Stable disease as an event',['Trial','Assessment'],[['TRANSFORM','Week 9'],['BELINDA','Week 12, scan window opens day 71'],['ZUMA-7','Day 150']]],
     27:['Number of previous treatment lines',['Trial','Eligible range'],[['CARTITUDE-4','1–3'],['KarMMa-3','2–4']]]
   };
-  if(alternatives[id])return `<details><summary>Read the comparison</summary>${table(...alternatives[id])}</details>`;
+  if(alternatives[id])return `<details><summary>${esc(alternatives[id][0])}</summary>${table(...alternatives[id])}</details>`;
   const rows=quantitativePlates[id];
-  return rows?`<details><summary>Read the numbers</summary>${table(rows[0],id===38?['Endpoint','Met','Total']:['Group','Count'],rows.slice(1))}</details>`:'';
+  return rows?`<details><summary>${esc(rows[0])} · counts</summary>${table(rows[0],id===38?['Endpoint','Met','Total']:['Group','Count'],rows.slice(1))}</details>`:'';
 }
 function barPlate(id){
   const [title,...rows]=quantitativePlates[id];
@@ -226,7 +226,7 @@ function chapterPlate(c){
       s=cell(75,52,25)+dot(35,46,7,rust)+arrow(39,45,55,48)+
         path('M28 133 H124 M28 133 V100',navy,1.4)+path('M34 109 q36 28 83 21',teal,3)+path('M34 109 H116',blue,2,'none','4 5')+
         path('M35 189 Q57 161 78 189 T121 189 M35 189 Q57 217 78 189 T121 189',blue,3.5)+dot(81,188,6,rust);
-      s+=l.map((title,i)=>word(160,48+i*73,title,18,navy,'start',650)+word(160,71+i*73,['What arrived?','How long was it present?','Was another change reported?'][i],16,teal,'start')).join('');break;
+      s+=l.map((title,i)=>word(160,48+i*73,title,18,navy,'start',650)+word(160,71+i*73,['Material delivered','Duration of expression','Additional modifications'][i],16,teal,'start')).join('');break;
     case 19:
       s=repeat(4,i=>{const x=60+i*120;return (i===3?person(x,100,1.6,teal):i===0?cell(x,100,34):i===1?box(x-25,66,50,70,aqua,teal)+path(`M${x-12} 99 l9 9 16 -18`,teal,4):box(x-32,81,64,39,ice,blue)+path(`M${x-31} 91 h62 M${x} 82 v36`,blue,2))+(i<3?arrow(x+39,99,x+79,99):'')+word(x,173,l[i],16)});
       s+=path('M180 191 v12 h120 v-12',rust,2)+word(240,233,'A released lot can still be in transit.',16,rust);break;

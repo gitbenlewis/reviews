@@ -190,8 +190,12 @@ class Results(unittest.TestCase):
                 self.assertTrue(row["sources"] and set(row["sources"])<=keys)
                 if "case" in row:
                     self.assertIn(row["case"],cases)
-                if "answer" in row:
-                    self.assertTrue(0 <= row["answer"] < len(row["options"]))
+        for example in data("exercises"):
+            self.assertTrue(example["context"] and example["result"] and example["interpretation"])
+            self.assertNotIn("options", example)
+        for topic in data("lessons"):
+            self.assertTrue(topic["note"])
+            self.assertNotIn("?", topic["title"])
         with (ROOT/"analysis/inputs.csv").open() as f:
             files = list(csv.DictReader(f))
         self.assertEqual(len(files),len({r["file"] for r in files}))

@@ -4,7 +4,7 @@ Reviewed **22 December 2026**. This report describes the standalone edition of [
 
 ## What was verified
 
-The review contains 22 chapters, 146 teaching sections and 44 questions. Each section and answer cites one or more records. The 425 distinct sources include 237 papers indexed in PubMed, 54 ClinicalTrials.gov records, 38 chemical records, 32 cohort snapshots, 22 US regulatory or prescribing documents, 18 experimental structures and 24 additional records. A database entry, an abstract and a peer-reviewed trial report can describe the same intervention. Source counts do not measure the number of independent results.
+The review contains 22 chapters, 146 sections. Each section cites one or more records. The 425 distinct sources include 237 papers indexed in PubMed, 54 ClinicalTrials.gov records, 38 chemical records, 32 cohort snapshots, 22 US regulatory or prescribing documents, 18 experimental structures and 24 additional records. A database entry, an abstract and a peer-reviewed trial report can describe the same intervention. Source counts do not measure the number of independent results.
 
 1. Compared all PubMed identifiers with Europe PMC metadata, including title, first author, year of print or online publication and the linked identifier. Reviewed primary experiments, assays and outcomes using journal text, available tables, abstracts, registry results, conference materials and regulatory documents. Coverage is selective. A bibliographic match does not establish access to an entire article.
 2. Checked chapter and evidence references, linked cases, individual record IDs and source URLs for internal consistency. The first twelve source numbers and four original study comparisons are preserved in the web edition. Separate records retain study analysis dates, registry dates, regulatory event dates and the atlas review date.
@@ -56,12 +56,12 @@ The review contains 22 chapters, 146 teaching sections and 44 questions. Each se
 
 ## Browser and downloads
 
-1. Regenerated the 25 artifacts from an isolated copy of public inputs. Two complete builds with different Python hash seeds matched byte for byte. The check mode detected missing or changed artifacts and left them untouched. Unlisted scripts, an extra dataset, an unrelated image and a private planning file did not enter the outputs. Simulated CRLF line endings on files outside the LF-pinned and binary paths also passed. These checks used macOS, without a native Windows build.
-2. Compared every field in all 20 [CSV tables](output/data/RAS-evidence.zip) to the curated records. The 4,403 exported rows contain 4,626 links to sources. The source IDs, locators and URLs align line for line. All members of both archives match their individual files. The [examples package](output/data/RAS-examples.zip) includes instructions, nine synthetic CSVs, the Python and R references, the Rust project and its Python driver. The reference scripts produced the same 47 result rows after extraction, including an absolute path containing spaces.
-3. Opened a copy of the HTML with no sibling files and the network disabled. Verified all 146 sections, 132 answer choices, matching explanation text, 425 source records, cohort and co-mutation counts, 64 clinical observations and six cases. Explicitly checked unavailable GENIE results, an empty denominator, an unmeasurable rate, filter resets, keyboard focus, dialog dismissal and calculation limits.
+1. Regenerated the 24 artifacts from an isolated copy of public inputs. Two complete builds with different Python hash seeds matched byte for byte. The check mode detected missing or changed artifacts and left them untouched. Unlisted scripts, an extra dataset, an unrelated image and a private planning file did not enter the outputs. Simulated CRLF line endings on files outside the LF-pinned and binary paths also passed. These checks used macOS, without a native Windows build.
+2. Compared every field in all 19 [CSV tables](output/data/RAS-evidence.zip) to the curated records. The 4,359 exported rows contain 4,551 links to sources. The source IDs, locators and URLs align line for line. All members of both archives match their individual files. The [examples package](output/data/RAS-examples.zip) includes instructions, nine synthetic CSVs, the Python and R references, the Rust project and its Python driver. The reference scripts produced the same 47 result rows after extraction, including an absolute path containing spaces.
+3. Opened a copy of the HTML with no sibling files and the network disabled. Verified all 146 sections, 425 source records, cohort and co-mutation counts, 64 clinical observations and six cases. Explicitly checked unavailable GENIE results, an empty denominator, an unmeasurable rate, filter resets, keyboard focus, dialog dismissal and calculation limits.
 4. Checked all 755 displayed reference positions and 38 rate estimates. Rotated and reset all 18 structural models. Compared each of the 219 displayed distances and atom labels to the selected coordinates. Following KRAS4A Met189 into 6OIM preserves the requested position and explains the lack of coordinates. Moving to KRAS4B explains why its sequence ends at 188. Tested all 41 drug profiles and the 33 enlarged chemical drawings.
-5. Saved all 23 embedded downloads across four offline Chrome sessions and compared every byte with the files on disk. An initial rapid sequence of downloads in a single session timed out. The checks distribute file saves across sessions. For all tables in a single download, use the evidence ZIP.
-6. Checked desktop and narrow-screen layouts, native controls and keyboard and touch interactions in Chrome. A separate macOS WebKit run caught long menu choices extending past the viewport. After correction, all 22 chapters and the longest choices in 29 additional selectors fit at 320, 390, 768 and 1,270 CSS pixels. The WebKit checks exercised chapter questions, source navigation, study records, molecular views and calculators. A physical iPhone and assistive technologies were outside the test setup.
+5. Saved all 22 embedded downloads across four offline Chrome sessions and compared every byte with the files on disk. An initial rapid sequence of downloads in a single session timed out. The checks distribute file saves across sessions. For all tables in a single download, use the evidence ZIP.
+6. Checked desktop and narrow-screen layouts, native controls and keyboard and touch interactions in Chrome. A macOS WebKit run on the earlier edition caught long menu choices extending past the viewport. After correction, all 22 chapters and the longest choices in 29 additional selectors fit at 320, 390, 768 and 1,270 CSS pixels. The WebKit checks exercised chapter navigation, source navigation, study records, molecular views and calculators. A physical iPhone and assistive technologies were outside the test setup.
 
 ## Printable guide
 
@@ -75,11 +75,11 @@ The [build and test commands](README.md#rebuild-and-check) were run locally. The
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [index.html](index.html) | `95d025441d930bec73816fb006131e93ffdbc4aa82c079f8474da8fbfb244c8c` |
-| [RAS-reference-guide.pdf](output/pdf/RAS-reference-guide.pdf) | `b15fd7ff23af15b02e2dc9bc2b34fa10acaa8878f40e01f6ed9383d35b51d3ec` |
-| [RAS-evidence.zip](output/data/RAS-evidence.zip) | `d39fdcdc351289dced77c4f3657dd4ae6d3379bcd3a1c240ad63cb4310acb5b3` |
+| [index.html](index.html) | `7641be9bc1be00e877b473d52a5d4154f015c9a22fa1e15bfb5d393f853e7b98` |
+| [RAS-reference-guide.pdf](output/pdf/RAS-reference-guide.pdf) | `3237e7e1decad02eb9e095c3cc452b56adf0624d47b6af030b56c384bc72d1f8` |
+| [RAS-evidence.zip](output/data/RAS-evidence.zip) | `e73a6201a00a4113427cf57dcdc630d522df320bbd81413fa9ff72ebafebc79f` |
 | [RAS-examples.zip](output/data/RAS-examples.zip) | `c287b8c09f360bf413d20ce0928dd2b419bf0a08d0ed2e29c27f57bcf3f94da7` |
-| [REFERENCES.md](REFERENCES.md) | `5d39701c4cb25443a78467402265e1528159daf28c89a2279ad10019e69ca97b` |
+| [REFERENCES.md](REFERENCES.md) | `85bd9b6a31f3ecafb70468850709e3912c063027cde83bd41abe677cf44af68f` |
 
 ## Standalone Rust and Python + Rust
 

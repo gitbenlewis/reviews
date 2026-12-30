@@ -9,10 +9,10 @@ python3 -B examples/check.py
 python3 -B examples/check.py --only r
 ```
 
-1. Start with [the prompts](../data/exercises.json) or the lesson reader. Run each calculation before comparing [the reference outputs](expected.tsv). The [data notes](../data/README.md) and [source register](../data/sources.json) cover provenance, units and reuse.
+1. Start with [the calculations](../data/exercises.json) or the interactive reader. Run each calculation before comparing [the reference outputs](expected.tsv). The [data notes](../data/README.md) and [source register](../data/sources.json) cover provenance, units and reuse.
 2. Python requires Python 3.10 or later with NumPy. R uses base and recommended components shipped with R. These examples were checked on Python 3.12.16 with NumPy 2.3.5 and R 4.5.3 using double precision. The normal programs do not install software, fetch data or require Bioconductor. The separate optional public data audit uses SummarizedExperiment 1.40.0.
 3. Compare values with relative and absolute tolerances of 10⁻⁸. In E04 the deliberately near-dependent system uses 2×10⁻⁷ relative and 5×10⁻⁷ absolute for cross-platform QR calculations. The rank rule retains singular values above max(n,p) ε σ₁. Binary64 ε is about 2.22×10⁻¹⁶. Tiny residuals can differ between libraries. Keep full precision during calculation. The reader normally displays four decimal places, percentage results two and exercise values up to six. The command line prints twelve significant digits.
-4. Use [the worked audits](AUDIT.md) after making a judgment in E10. The final test results are fixed. Opening the solution files reveals them.
+4. Use [the worked audits](AUDIT.md) for interpretation of E10. The final test results are fixed. Opening the solution files reveals them.
 
 | ID | Work to reproduce | Inputs and controls |
 | --- | --- | --- |

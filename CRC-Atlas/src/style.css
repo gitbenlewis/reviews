@@ -177,8 +177,6 @@ body:has(dialog[open]) {overflow:hidden}
 .reader article section {padding-top:21px;scroll-margin-top:5px;margin-bottom:17px}
 .reader article section h2 {font-size:clamp(26px,2.4vw,36px);margin-bottom:14px}
 .reader article section p {font:normal clamp(18px,1.45vw,21px)/1.68 var(--serif)}
-.takeaway {background:var(--mint);border-left:3px solid var(--teal);padding:22px 25px;margin:35px 0 21px}
-.takeaway p {margin-top:8px;font-size:18px;line-height:1.6}
 .steps {display:flex;justify-content:space-between;gap:14px 28px;align-items:baseline;border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
 .steps a {text-decoration:none;font-size:15px;font-weight:600;line-height:1.4}
 .steps a:hover {text-decoration:underline}
@@ -194,14 +192,6 @@ body:has(dialog[open]) {overflow:hidden}
 .chapter-row span,.chapter-row b {font:normal 24px/1.2 var(--serif);color:var(--rust)}
 .chapter-row:hover h3 {text-decoration:underline}
 .chapter-row p {color:var(--muted);margin-top:5px;font-size:16px;line-height:1.45}
-.quiz {min-width:0;padding:0;border:none;margin:28px 0}
-.quiz legend {width:100%;padding:0;margin-bottom:14px;font-size:17px;line-height:1.5;font-weight:620}
-.quiz button[data-choice] {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 15px;margin-top:9px;text-align:left;line-height:1.45;background:#fff;border:1px solid #d2cdc4;border-radius:5px}
-.quiz button[data-choice] b {display:grid;place-items:center;background:var(--paper);width:27px;height:27px;font:600 14px/1 var(--mono);color:var(--plum);border-radius:50%}
-.quiz button[data-choice]:is(:hover,[aria-pressed=true]) {border-color:var(--plum);background:var(--mist)}
-.quiz button[data-choice][aria-pressed=true] b {color:#fff;background:var(--plum)}
-.feedback:not(:empty) {margin-top:12px;padding:16px 18px;border-left:3px solid var(--rust);background:#fdf0e5}
-.feedback.correct {border-color:var(--teal);background:var(--mint)}
 
 /* Evidence directory */
 .filters {display:flex;align-items:end;gap:12px;border-block:1px solid var(--line);padding:17px 0}
@@ -257,11 +247,10 @@ body:has(dialog[open]) {overflow:hidden}
 #case-stage {padding:clamp(19px,2.6vw,38px);background:white;border-top:2px solid var(--plum);scroll-margin-top:12px}
 #case-stage h2 {margin:7px 0 16px}
 #case-stage>p {font-size:18px}
-.reveal {padding:13px 18px;margin-top:22px;background:var(--mint)}
-.reveal summary {font-weight:600;color:var(--teal)}
-.reveal p {margin-top:9px}
-.reveal h3 {margin-top:18px}
-.reveal .constraint {background:#fff;margin:18px 0 6px}
+.interpretation {padding:13px 18px;margin-top:22px;background:var(--mint)}
+.interpretation p {margin-top:9px}
+.interpretation h3:not(:first-child) {margin-top:18px}
+.interpretation .constraint {background:#fff;margin:18px 0 6px}
 .download-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,3.8vw,64px);align-items:start}
 .download-grid aside {background:var(--mist);padding:25px}
 .download-grid h2 {margin:7px 0 18px}
@@ -327,9 +316,6 @@ body:has(dialog[open]) {overflow:hidden}
   .chapter-row p {font-size:15px}
   .chapter-row span,.chapter-row b {font-size:20px}
   #reading-list h2 {align-items:start;flex-direction:column;gap:5px}
-  .takeaway {padding:17px 15px;margin:20px 0 12px}
-  .takeaway p {font-size:16px}
-  .quiz button[data-choice] {padding:11px;gap:8px}
   .steps {align-items:stretch;flex-direction:column;gap:15px}
   .steps button {width:100%}
   .filters {gap:8px;padding:12px 0}
@@ -364,6 +350,6 @@ body:has(dialog[open]) {overflow:hidden}
   .skip,.utilities,#primary,.reader-nav,.section-nav,.reader aside,.mobile-outline,.endmatter,.steps,.records,.filters {display:none}
   .reader,.browser,.case-page,.download-grid {display:block}
   .reader article,.wrap {max-width:none;width:100%}
-  #record,.source-record,.study-result,figure,.quiz,.takeaway,.record-facts>div {break-inside:avoid}
+  #record,.source-record,.study-result,figure,.record-facts>div {break-inside:avoid}
   .reader article section p {font-size:12pt}
 }

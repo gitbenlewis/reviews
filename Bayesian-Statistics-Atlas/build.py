@@ -67,13 +67,7 @@ def evidence(data):
     files["tables/claims.csv"] = csv_bytes([
         {**c, "source": s["id"], "lessons": s["lessons"], "limit": s["limit"], "reviewed": s["reviewed"]}
         for s in data["sources"] for c in s["claims"]])
-    files["tables/lessons.csv"] = csv_bytes([
-        {k: v for k, v in l.items() if k != "quiz"} for l in data["lessons"]])
-    files["tables/answers.csv"] = csv_bytes([
-        dict(lesson=l["id"], question=i, prompt=q["q"], option="ABC"[j], text=option,
-             correct=j == q["answer"], explanation=q["why"][j])
-        for l in data["lessons"] for i, q in enumerate(l["quiz"], 1)
-        for j, option in enumerate(q["choices"])])
+    files["tables/lessons.csv"] = csv_bytes(data["lessons"])
     files["tables/arms.csv"] = csv_bytes([dict(arm=k, **v) for k, v in data["aml"]["arms"].items()])
     files["tables/diagnostics.csv"] = csv_bytes([
         {k: v for k, v in r.items() if k not in {"chains", "index"}} for r in data["diagnostics"]["runs"].values()])
@@ -100,7 +94,7 @@ def references(data):
              "Selected methods review checked 29 December 2026. The numerical examples are original. "
              "See the [search record](methods/search.md) for scope and access limits.", ""]
     for s in data["sources"]:
-        lines += [f'## {s["id"]} · {s["title"]}', "", f'Lessons {s["lessons"]}. {s["limit"]}', ""]
+        lines += [f'## {s["id"]} · {s["title"]}', "", f'{s["limit"]} [Related methods](index.html#source-{int(s["id"][1:])})', ""]
         for i, c in enumerate(s["claims"], 1):
             lines += [f'{i}. **{c["id"]}** {c["claim"]} [{c["ref"]}]({c["url"]}) '
                       f'({c["year"]}). {c["locator"]}. {c["kind"]}.']

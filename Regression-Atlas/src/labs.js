@@ -31,27 +31,25 @@ class Controls {
 function lab(l){
   const c=new Controls(), ex=Math.ceil(l.id/2);
   const result=experiments[l.id-1](c);
-  const shortcut={1:[9,'Fit the noise'],9:[20,'Defend the forecast'],20:[1,'Start again']}[l.id];
-  return `<nav class="crumb">${link('labs','Labs')} <span>/</span> Exercise ${digits(ex)} · ${e(exercises[ex-1])}</nav>
-  <section class="lab-heading"><p class="eyebrow">Lab ${digits(l.id)} · ${e(l.source)}</p><h1>${e(l.title)}</h1>
-  <p class="lead">${e(l.question)}</p></section>
+  return `<nav class="crumb">${link('labs','Analyses')} <span>/</span> ${e(exercises[ex-1])}</nav>
+  <section class="lab-heading"><p class="eyebrow">${e(l.source)}</p><h1>${e(l.title)}</h1>
+  <p class="lead">${e(l.intro)}</p></section>
   <div class="workbench">
-    <aside class="controls"><div class="control-head"><h2>Try it</h2><button data-reset>Reset</button></div>
+    <aside class="controls"><div class="control-head"><h2>Inputs</h2><button data-reset>Reset</button></div>
     <p>${e(l.action)}</p>${c.html}</aside>
     <div class="results" id="results">${result}
-    ${l.id!==1||state.get('reveal')==='1'?note('How to read this',l.read)+note('Where it can fail',l.limit,'warn'):''}
+    <div class="note"><p>${e(l.read)}</p></div>${note('Limits',l.limit,'warn')}
     </div>
   </div>
-  ${shortcut?`<div class="fast"><span class="eyebrow">15-minute route</span>${link('lab/'+shortcut[0],shortcut[1]+' →','primary')}</div>`:''}
-  <section class="reading-end"><h2>Follow the calculation</h2>
+  <section class="reading-end"><h2>Related methods</h2>
   <div class="further">${l.lessons.map(lessonLink).join('')}</div>
-  <details><summary>Exercise ${digits(ex)} · Compare the four implementations</summary>
+  <details><summary>Code in Python, R, Rust and Python + Rust</summary>
     <p>Extract the examples folder and open it in a terminal. Add <code>--details</code> to see intermediate values. Use <code>--explore</code> when changing inputs.</p>
     <example-code exercise="${ex}"></example-code>
     <p>${e(exerciseNotes[ex-1])} The scripts use fixed inputs, independent of your current controls. The evidence bundle contains the full analysis.</p>
     ${download('examples','Get exercises')} ${download('evidence','Get evidence')}</details>
-  ${ex===8?`<details><summary>Try a risk set in the fictional AML trial</summary>
-    <p>In the LUMEN-301 control arm, one person dies and one is censored on day 118. Both belong to the 55 people at risk just before that day. What changes the survival estimate?</p>
+  ${ex===8?`<details><summary>Day 118 in the fictional AML trial</summary>
+    <p>In the LUMEN-301 control arm, one person dies and one is censored on day 118. Both belong to the 55 people at risk just before that day.</p>
     <p>Only the death lowers the Kaplan–Meier curve. Multiply the previous estimate by 54/55. Both exits reduce the next risk set to 53. The multiplier describes one step, while cumulative survival through day 118 is 0.915517.</p>
     <p>${link('aml/survival','Explore the separate AML case')} or <a href="https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html#survival" target="_blank" rel="noopener">inspect the clinical course table</a> for overall survival by assigned arm.</p></details>`:''}
   ${citations(l.refs)}</section>${chapterNav('lab',l.id,D.labs)}`;
@@ -78,23 +76,17 @@ const score=(y,p)=>{
 const measures=s=>[num(s.mae,1),num(s.rmse,1),num(s.bias,1),num(s.r2,3)];
 const scoreHead=['Forecast','MAE','RMSE','Signed error','R²'];
 function firstForecast(c){
-  const before=c.choose('time','When are you adding up rentals?',[['start','Start of day'],['end','After closing']],'start',true)==='start';
+  const before=c.choose('time','Time of calculation',[['start','Start of day'],['end','After closing']],'start',true)==='start';
   const flags=[['calendar','Weekday and holiday'],['lag','Earlier rental totals'],['weather','Today’s recorded weather'],['casual','Casual rentals today'],['registered','Registered rentals today']];
   const chosen=flags.filter(([key,title],i)=>c.check(key,title,i===0)).map(([k])=>k);
   const leak=chosen.includes('registered')&&chosen.includes('casual');
   const future=chosen.filter(k=>!['lag','calendar'].includes(k));
-  const shown=state.get('reveal')==='1';
-  c.button('reveal',shown?0:1,shown?'Hide the answer':'Reveal the total →');
   const o=D.overview;
-  if(!shown) return `<div class="case-paper"><div class="rowline"><span>Capital Bikeshare</span><span>01 Jan 2011</span></div>
-  <h2>Saturday’s dispatch sheet</h2><p>A dispatcher wants an estimate before anyone takes the first bike. A colleague says two of the available columns give a perfect answer.</p>
-  <div class="receipt"><div>Casual rentals<b>?</b></div><div>Registered rentals<b>?</b></div><div>Total rentals<b>?</b></div></div>
-  <p>Choose the information you would use. Which fields exist at your chosen time?</p></div>`;
   return metrics(['Casual',o.firstCasual],['Registered',o.firstRegistered],['Total',o.firstTotal])+
   note(!before?'A reconciliation after closing':!chosen.length?'Start with a baseline':future.length?'Future information entered the forecast':'The timing check passes',
     (leak?'331 + 654 = 985. The two counts reconstruct every total in the file. ':'The two user counts add to 985. ')+
     (!before?'This can verify the records, but the staffing decision has already passed.':future.length?'Remove all same-day counts and the observed weather.':chosen.includes('lag')?'The lag is usable on later dates. This first row needs a calendar-only fallback or a warm-up period.':'Calendar fields are available. A useful next baseline uses the same weekday one week earlier.'),before&&future.length?'warn':'')+
-    grid(['Your input','Available at start?','When known'],flags.filter(([key])=>chosen.includes(key)).map(([k,t])=>[t,k==='calendar'?'Yes':k==='lag'?'After warm-up':'No',k==='calendar'?'In advance':k==='lag'?'After earlier days':'At closing']),'Field availability')+
+    grid(['Selected input','Available at opening','When known'],flags.filter(([key])=>chosen.includes(key)).map(([k,t])=>[t,k==='calendar'?'Yes':k==='lag'?'After warm-up':'No',k==='calendar'?'In advance':k==='lag'?'After earlier days':'At closing']),'Field availability')+
     '<p>Across '+o.days+' daily records, the number of exceptions to casual + registered = total is zero.</p>'+link('lab/2','Compare fair forecasts →','primary');
 }
 function forecast(c){
@@ -116,16 +108,16 @@ function forecast(c){
   const data=all.map((r,i)=>({...r,p:final?r[family]:D.practice[ci][i]})).filter(r=>!win||+r.fold===win);
   const field=c.choose('plot','Vertical axis',[['values','Rentals'],['residual','Residuals']],'values',true);
   const day=c.range('day','Inspect date',1,data.length,1,1,k=>data[k-1].date);
-  c.hint(final?'Frozen choices only. A return to practice cannot undo exposure to this assessment.':'Use only the development windows when deciding on a model. The final choice is already locked by mean absolute error.');
-  c.button('held',final?0:1,final?'Return to practice':'Reveal final period →');
+  c.hint(final?'The final period uses the frozen choices. Revisions informed by these dates require fresh assessment data.':'Use only the development windows when deciding on a model. The final choice is already locked by mean absolute error.');
+  c.button('held',final?0:1,final?'Development windows':'Final period →');
   const y=data.map(r=>r.actual),p=data.map(r=>r.p),s=score(y,p), selected=data[day-1],base=data.map(r=>r.seasonal);
   const rows=data.map(r=>[r.date,r.through,r.actual,r.lag1,r.seasonal,num(r.p),num(r.p-r.actual)]);
   const m=familyNames[family];
   const ref=family==='seasonal'?[]:[series('Seven days ago',base.map((v,i)=>field==='values'?v:y[i]-v),{color:palette(2),width:1.8,dash:'5 5'})];
   const lines=field==='values'?[series('Observed',y,{width:2.4}),series(m,p,{width:2.5}),...ref]:[series(m,y.map((v,i)=>v-p[i]),{width:2.3}),...ref];
   const interval=D.forecast.intervals[family];
-  const practice=state.get('revised')==='1'?note('Exploratory change','A practice setting changed after the final period was visible. The archived model choice is fixed. Any new choice needs another assessment period.','warn'):'';
-  return `${practice}<p class="eyebrow">${final?'Final assessment · locked':'Development · practice'} · ${data.length} days</p>
+  const practice=state.get('revised')==='1'?note('Exploratory change','A development setting changed after the final period was visible. The archived model choice is fixed. Any new choice needs another assessment period.','warn'):'';
+  return `${practice}<p class="eyebrow">${final?'Final assessment · locked':'Development'} · ${data.length} days</p>
     ${metrics(['MAE · rentals',num(s.mae,1)],['RMSE · rentals',num(s.rmse,1)],['Signed error',num(s.bias,1)],['R²',num(s.r2,3)])}
     ${plot({title:data[0].date+' to '+data.at(-1).date,unit:'Rentals',axis:'Day in this window',series:lines,x:seq(data.length).map(i=>i+1),cursor:day,zero:true,caption:field==='values'?'The vertical marker locates the selected date.':'Residual = observed minus forecast. A positive value indicates underprediction.'})}
     <h3>${selected.date} · model trained through ${selected.through}</h3>
@@ -299,7 +291,7 @@ function biasVariance(c){
     const lines=[series('True mean',s.truth,{dash:'8 4',color:palette(1)}),series('Average of 320',t.fitted,{dash:'',width:4,color:palette(0)})];
     if(draw===1)lines.push(series('First sample',t.y,{x:t.x,kind:'dot',color:'#a43612',r:3.2,symbol:0}));
     lines.push(...t.curves.map((v,i)=>series('Draw '+(i+1),v,{color:palette(2),width:draw===i+1?3:1.4,opacity:draw===i+1?1:.24,silent:draw!==i+1,dash:''})));
-    art=plot({title:'How much does a new sample move the line?',unit:'Response',x:s.grid,axis:'Input x',series:lines,caption:'Faint curves are other fits. Draw 1 includes the actual training points. All fits use the same input spacing within a sample size.'});
+    art=plot({title:'Fitted curves across samples',unit:'Response',x:s.grid,axis:'Input x',series:lines,caption:'Faint curves are other fits. Draw 1 includes the actual training points. All fits use the same input spacing within a sample size.'});
   } else if(view==='point'){
     art=plot({title:'Pointwise decomposition',unit:'Squared units',x:s.grid,cursor:s.grid[cursor],zero:true,axis:'Input x',series:[series('Squared bias',t.pointBias),series('Variance',t.pointVar),series('Noise',s.grid.map(()=>t.noise))]})+
       metrics(['x',num(s.grid[cursor])],['Bias² here',num(t.pointBias[cursor],4)],['Variance here',num(t.pointVar[cursor],4)],['Total here',num(t.pointBias[cursor]+t.pointVar[cursor]+t.noise,4)]);
@@ -362,7 +354,7 @@ function screenFeatures(c){
   const all=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
   return plot({title:'Mean squared error on the same 120 rows',kind:'bar',unit:'Squared units',labels:['Fixed','Leaked','Nested'],series:[series('Outer-fold predictions',rows.map(q=>q.mse))],
       caption:'Fixed screens within training. Leaked sees all outcomes before the split and is invalid. Nested chooses a feature count using training rows only.'})+
-    grid(['Screening','MSE','Eligible for assessment?'],rows.map(r=>[names[r.method],r.mse,r.method==='leaked'?'No':'Yes']),'Screening comparison')+
+    grid(['Screening','MSE','Eligible for assessment'],rows.map(r=>[names[r.method],r.mse,r.method==='leaked'?'No':'Yes']),'Screening comparison')+
     '<p>Generate 500 features in correlated blocks of ten. In the signal setting, y = x₁ − x₁₁ + 0.6x₂₁ + noise. The control shuffles y across independent rows. Each valid fit ranks predictors by training F statistics, then standardizes the chosen columns and fits ridge with alpha 20.</p>'+
     note('Outer fold '+fold+' chose '+f.k+' features','The five outer splits each hold out 24 independent rows. The procedure uses the four inner validation partitions to choose among 3, 10, 40 and 100 features. The resulting outer error measures the whole procedure.')+
     grid(['Feature count','Mean inner MSE'],g.candidates.map((k,i)=>[k,f.validation[i]]),'Inner choice')+
@@ -379,7 +371,7 @@ function pooling(c){
   const w=k=>k*tau/(k*tau+within), est=k=>10+w(k)*(raw-10);
   const xs=seq(24).map(i=>i+1);
   return metrics(['ICC',num(tau/(tau+within),3)],['Group weight',pct(w(n))],['Partial mean',num(est(n))])+
-    plot({title:'Who gets more of the group’s own information?',axis:'Earlier visits',unit:'Estimated mean',x:xs,cursor:n,series:[
+    plot({title:'Estimated means by visit count',axis:'Earlier visits',unit:'Estimated mean',x:xs,cursor:n,series:[
       series('Partial pooling',xs.map(est)),series('Separate',xs.map(()=>raw)),series('Complete',xs.map(()=>10))]})+
     '<div class="formula">w = nτ² / (nτ² + σ²) · μ̂ = 10 + w(ȳ − 10)</div>'+
     grid(['Visits','Group weight','Estimated mean'],[...new Set([1,n,16])].sort((a,b)=>a-b).map(k=>[k,w(k),est(k)]),'Group size comparison')+
@@ -398,14 +390,14 @@ function groups(c){
     const people=[...new Set(rows.map(v=>v[0]))],averages=people.map(p=>mean(rows.filter(r=>r[0]===p).map(r=>r[5])));
     return metrics(['People',people.length],['Visits',rows.length],['MAE per person',num(mean(averages),3)],['MAE per visit',num(mean(rows.map(r=>r[5])),3)])+
       grid(['Person','Visit','Earlier rows','Forecast','Observed','Error size'],rows,'Visit predictions')+
-      note('Which history is allowed?',target==='later'?'A has one earlier visit and B has sixteen. Both earlier means are 15. Freeze those histories and forecast the whole later block, so A keeps the same estimate at all three visits.':'C and D have no recorded history. Both receive the population mean of 10. Using even one new outcome to estimate their group effects would change the task.')+
+      note('Available visit history',target==='later'?'A has one earlier visit and B has sixteen. Both earlier means are 15. Freeze those histories and forecast the whole later block, so A keeps the same estimate at all three visits.':'C and D have no recorded history. Both receive the population mean of 10. Using even one new outcome to estimate their group effects would change the task.')+
       foldTable(['Person','Visit','Role','Value'],D.visits.map(r=>[r.person,r.visit,r.split,r.y]),'All simulated visits');
   }
   if(sample==='voice'){
     const method=c.choose('split','Partition',[['person','People'],['row','Recordings']],'person',true);
     const d=D.mixed.voice, f=d[method];
     return metrics(['Participants',42],['Recordings',5875],['Equal-person MAE',num(f.ridge.macro,3)],['Recording MAE',num(f.ridge.row,3)])+
-      plot({kind:'bar',title:'What changes when people are held out?',unit:'MAE · motor score points',labels:['By recording','By person'],series:[series('Training mean',[d.row.mean.macro,d.person.mean.macro]),series('Ridge',[d.row.ridge.macro,d.person.ridge.macro])],
+      plot({kind:'bar',title:'Error by holdout unit',unit:'MAE · motor score points',labels:['By recording','By person'],series:[series('Training mean',[d.row.mean.macro,d.person.mean.macro]),series('Ridge',[d.row.ridge.macro,d.person.ridge.macro])],
         caption:'Pool all held-out predictions for each person, then average the 42 personal MAEs. Rows in the table below describe the selected split.'})+
       grid(['Fold','Train','Test','People','Shared people','Person MAE','Row MAE'],f.folds.map(r=>[r.fold,r.training,r.assessment,r.ridge.groups,r.overlap,r.ridge.macro,r.ridge.row]),'Six assessment folds')+
       grid(['Personal MAE','Minimum','Q1','Median','Q3','Maximum'],[['Ridge',...f.ridge.distribution],['Training mean',...f.mean.distribution]],'Distribution across people')+
@@ -455,7 +447,7 @@ function riskSets(c){
     grid(['Day','Risk set','Deaths','Survival','Factor'],steps.map(v=>[v.t,ids(v.eligible),ids(v.deaths),num(v.survival,4),num(v.product,6)]),'Risk set at each failure')+
     '<h3>Efron contribution on day '+time+'</h3><div class="formula">exp('+num(beta,1)+' × '+sum(row.deaths.map(v=>v.x))+') / ('+row.factors.map(v=>num(v,4)).join(' × ')+') = '+num(row.product,6)+'</div>'+
     '<p>Each weight is exp(βx). For d tied deaths subtract 0/d, 1/d, …, (d−1)/d of their combined weight from the risk sum in successive denominators. With β = 0 and C censored on day 3, the first factor is 1/(8 × 7). The Kaplan–Meier calculation is independent of β.</p>'+
-    grid(['ID','Enter','Exit','Outcome','x','At risk?'],rows.map(v=>[v.id,v.entry,v.time,v.event?'Event':'Censor',v.x,row.eligible.includes(v)?'Yes':'No']),'Constructed delayed-entry case');
+    grid(['ID','Enter','Exit','Outcome','x','At risk'],rows.map(v=>[v.id,v.entry,v.time,v.event?'Event':'Censor',v.x,row.eligible.includes(v)?'Yes':'No']),'Constructed delayed-entry case');
 }
 function hazard(c){
   const d=D.survival;
@@ -508,12 +500,12 @@ function hazard(c){
     grid(['Days','Deaths by day','Known beyond','Mean risk','Weighted events','Min G'],d.summary.map(v=>[v.day,v.cases,v.controls,pct(v.predicted),pct(v.observed),num(v.minG,3)]),'Horizon calibration in the large')+
     '<p>The five assessment folds use their own training estimates of coefficients, baseline survival and censoring. Similar mean risk and observed event fractions can hide errors in subgroups.</p>'+
     grid(['Fold','Assessed','Cases','Controls','Censored by h','G(h)','AUC','Brier'],more.map(r=>[r.fold,r.n,r.deaths,r.controls,r.omitted,num(r.G,3),num(r.area,3),num(r.brier,3)]),'Follow-up support')+
-    note('Which pairs count?','Within folds, the strictly earlier time must be a death. Omit tied times, including death and censor ties. Give half credit for equal scores. This unadjusted concordance can depend on censoring.')+
+    note('Comparable pairs','Within folds, the strictly earlier time must be a death. Omit tied times, including death and censor ties. Give half credit for equal scores. This unadjusted concordance can depend on censoring.')+
     '<details><summary>Censoring weights and horizon support</summary><p>Estimate the probability G of still being uncensored with training reverse Kaplan–Meier, removing deaths before censoring at ties. Deaths by h receive weight 1/G(T−), controls beyond h receive 1/G(h), others zero. Divide weighted squared errors by the full assessment count. Cumulative/dynamic AUC pools within-fold case–control pairs weighted by the case weight, with half credit for tied scores.</p><p>This requires censoring independent of outcome times and predictors. Stop if a fold lacks follow-up, positive G, cases or controls. A score beyond the observed support is unavailable.</p></details>';
 }
 
 function splitPlan(c){
-  const scenario=c.choose('task','Who is new?',[
+  const scenario=c.choose('task','Prediction target',[
     ['person','An unseen participant'],['time','A future day · labels delayed'],['row','An independent row · hypothetical']],'person');
   const schemes={holdout:'One chronological holdout',five:'Shuffled five-fold',ten:'Shuffled ten-fold',repeat:'Five-fold · another seed',strata:'Stratified five-fold',
     person:'Grouped by person',balanced:'Stratified group folds',leavePerson:'Leave one person out',loo:'Leave one row out',forward:'Expanding window',gap:'Rolling window · gap of two'};
@@ -605,88 +597,65 @@ function classification(c){
     grid(['Actual','Predicted positive','Predicted negative'],[['Event',b.tp,b.fn],['No event',b.fp,b.tn]],'Decision matrix')+
     metrics(['Sensitivity / recall',ratio(b.tp,20)],['Specificity',ratio(b.tn,20)],['Precision',ratio(b.tp,b.tp+b.fp)])+
     note('Calibration intercept '+num(q.cal[0])+' · slope '+num(q.cal[1]),'Regress the outcome on the predicted log odds using a logistic model. The ideal line has intercept 0 and slope 1. Here each false positive costs one unit and each false negative costs '+cost+'. A threshold of '+pct(1/(1+cost),1)+' minimizes expected cost under these costs if probabilities are calibrated and there are no other consequences.')+
-    grid(['Score','Events / 10','Positive decision?'],q.prob.map((p,i)=>[num(p,5),y[i],p+1e-14>=threshold?'Yes':'No']),'Decisions by score')+
+    grid(['Score','Events / 10','Positive decision'],q.prob.map((p,i)=>[num(p,5),y[i],p+1e-14>=threshold?'Yes':'No']),'Decisions by score')+
     '<details><summary>Look inside the average</summary><p>The same 40 cases split into two hypothetical sites. Overall calibration can hide differences within sites. With just 20 rows each, uncertainty is substantial. This describes a difference and cannot establish its cause.</p>'+
     grid(['Site','Cases','Event fraction','Brier score'],sites,'Site-specific scores')+'</details>';
 }
 
-const auditChecks=[
- ['today','Uses same-day counts',true,'The target equals the two counts. They arrive after the forecast.'],
- ['intercept','Includes an intercept',false,'An intercept usually supplies a baseline level and introduces no leakage on its own.'],
- ['shuffle','Shuffles dates and claims transfer to new users',true,'Tomorrow is later, and daily records for the same system can be dependent. Protect chronology. New-user claims would also need user IDs.'],
- ['search','Tunes on the evaluation rows',true,'Selecting against the final period uses up that period for model assessment.'],
- ['linear','Includes a linear model',false,'A linear predictor is a legitimate comparator on a common split.'],
- ['metric','Uses correlation alone',true,'Correlation can be perfect despite a large systematic error in rental units.']
-];
 let reportText='';
-function capstone(c){
-  const audited=state.get('audited')==='1';
-  const selected=auditChecks.map(([k,t])=>c.check(k,t));
-  const units=c.choose('design','Evaluation design',[['choose','Choose a split'],['random','Shuffle dates'],['future','Train on earlier dates'],['last','Tune on the final dates']],'choose');
-  const baseline=c.choose('baseline','Comparator',[['choose','Choose a baseline'],['same','Same day counts'],['lag','Same weekday last week'],['best','Best on final results']],'choose');
-  const guess=c.range('guess','Your forecast · rentals',0,10000,25,6000);
-  if(!audited&&assessmentSeen)c.hint('Final results were already visible in this tab. Treat changes to your analysis as exploratory.');
-  if(!audited)c.button('audited',1,'Check the argument →');
-  const memo=`<div class="case-paper"><span class="eyebrow">Review this proposal · intentionally flawed</span>
-    <h2>“Our forecast has a perfect correlation.”</h2>
-    <p>We added today’s casual and registered counts to a linear model with an intercept. We shuffled daily rows from one bike system, tested 22 settings and picked the highest correlation on the same evaluation rows. We can now set staffing tomorrow and confidently expand to new users in another city.</p>
-    <p><b>Mark every flaw.</b> Choose a split and baseline. For Sunday, 1 July 2012, yesterday’s observed count was 5,687. The previous Sunday had 6,891 rentals. Make a one-day forecast before revealing the count.</p></div>`;
-  const complete=units!=='choose'&&baseline!=='choose';
-  if(!audited||!complete)return memo+(audited?note('Finish the design','Choose a split and baseline to reveal the comparison.','warn'):'');
+function forecastCase(c){
+  const guess=c.range('guess','Alternative forecast · rentals',0,10000,25,6000);
   markAssessment();
   const final=D.bike.filter(r=>r.split==='final'),z=final[0],v=D.forecast.scores.final,ci=D.forecast.intervals.ridge;
-  const mistakes=auditChecks.filter(([k,t,valid],i)=>selected[i]!==valid);
-  const correct=6-mistakes.length+Number(units==='future')+Number(baseline==='lag');
-  const part=c.choose('group','Inspect final-period errors',[['month','Month'],['day','Weekday or weekend'],['holiday','Holiday status']],'month');
-  const reuse=c.check('reuse','I changed a model or claim after seeing final results')||state.get('revised')==='1';
-  const answer=c.choose('decision','Recommendation',[['choose','Choose a conclusion'],['transfer','Deploy to a new city'],['study','Study locally before transfer'],['reject','Reject the perfect-score claim']],'choose');
-  const reason=c.choose('reason','What supports that conclusion?',[['choose','Choose a reason'],['correlation','High correlation is sufficient'],['limits','One system and period limit transfer'],['timing','Inputs are unavailable at forecast time'],['mae','The lowest MAE proves it']],'choose');
+  const part=c.choose('group','Final-period errors by',[['month','Month'],['day','Weekday or weekend'],['holiday','Holiday status']],'month');
+  const reuse=c.check('reuse','Revised model after reviewing final results')||state.get('revised')==='1';
+  const memo=`<div class="case-paper"><span class="eyebrow">Capital Bikeshare · 1 July 2012</span>
+    <h2>Forecasting before opening</h2>
+    <p>Yesterday’s count was 5,687. The previous Sunday had 6,891 rentals. Both were known before the first ride. The same-day casual and registered counts sum to the target and arrive too late to guide staffing.</p></div>`;
+  const design=[
+    ['Input timing','The same-day counts reconstruct observed demand. Lagged counts can support a forecast.'],
+    ['Data split','Shuffling dates allows future observations to inform earlier predictions. Training on earlier dates preserves chronology.'],
+    ['Model selection','Choosing among 22 settings on the final period would use those outcomes for tuning. The archived comparison selected settings on development dates.'],
+    ['Linear model','An intercept provides a baseline level. Including one and comparing linear fits under a shared split are both valid.'],
+    ['Error scale','Correlation can be perfect despite a systematic error in rental units. Mean absolute error measures the size of a staffing miss.'],
+    ['Transfer','The data cover one system. A new city requires a separate evaluation, and a new-user analysis would need individual identifiers.']
+  ];
   const groupOf=r=>part==='holiday'?(r.holiday?'Holiday':'Other days'):part==='day'?([0,6].includes(r.weekday)?'Weekend':'Weekday'):r.date.slice(0,7);
   const labels=[...new Set(final.map(groupOf))].sort();
   const groups=labels.map(g=>{
     const a=final.filter(r=>groupOf(r)===g),y=a.map(r=>r.actual),s=score(y,a.map(r=>r.ridge));
     return [g,a.length,s.mae,score(y,a.map(r=>r.seasonal)).mae,s.bias];
   });
-  const defended=answer==='study'&&reason==='limits'||answer==='reject'&&reason==='timing';
-  const rationale=defended?'Your reason supports the scope of your conclusion.':answer==='choose'||reason==='choose'?'Choose a conclusion and its reason.':'Reconsider the claim. The original perfect model leaks the outcome. The corrected local comparison cannot establish transfer to a new city.';
-  const message=reuse?'Exploratory. Freeze any revision and assess it on new future dates.':'The archived model choice preceded final scoring. This reader exposes the data. A personal forecast made after seeing them is practice only.';
-  const notes=auditChecks.map(([k,t,valid,why],i)=>[t,selected[i]?'Flagged':'Accepted',selected[i]===valid?'Correct':'Revisit',why]);
-  const recommendation={choose:'Pending',transfer:'Deploy to a new city',study:'Study locally before transfer',reject:'Reject the perfect-score claim'}[answer];
-  const justification={choose:'Pending',correlation:'High correlation is sufficient',limits:'One system and period limit transfer',timing:'Inputs are unavailable at forecast time',mae:'The lowest MAE proves it'}[reason];
+  const message=reuse?'Exploratory. A revision informed by these results needs assessment on new future dates.':'The archived model choice preceded final scoring. Alternative forecasts made after seeing these results are exploratory.';
+  const conclusion='The same-day model cannot support a staffing decision. The ridge comparison supports further evaluation in this system. It does not establish performance in a different city.';
   const locked='Use the calendar, lag 7 and lag 1 with training-only standardization. Development selected ridge with alpha 1 by MAE in three expanding 90-day windows. Freeze through 30 June 2012 and update the available lags each morning.';
   const evidence='Across '+final.length+' days from 1 July through 31 December 2012 the ridge MAE was '+num(v.ridge.mae)+' versus '+num(v.seasonal.mae)+' for the previous week. Change '+num(ci.change)+' rentals. A descriptive 95% moving-block interval runs from '+num(ci.bounds[0])+' to '+num(ci.bounds[1])+'. It conditions on these fitted models and 2,000 paired seven-day resamples.';
   const scoreTable=modelKeys.map(k=>[familyNames[k],...measures(v[k])]);
-  const choice=$key=>({random:'Shuffle dates',future:'Train on earlier dates',last:'Tune on the final dates',same:'Same-day counts',lag:'Same weekday last week',best:'Best on final results'})[$key];
-  const myPlan='Chosen split — '+choice(units)+'. Comparator — '+choice(baseline)+'.';
-  const designAdvice=units==='future'&&baseline==='lag'?'The split protects time and the baseline is available.':'Use earlier dates for training and the previous week for comparison. Both the horizon and information set matter.';
   reportText=[
     '# One-day demand forecast · model review',
     'Estimate total daily rentals at opening for the same Capital Bikeshare system. One day is the scoring unit. Assume yesterday’s final counts are available.',
-    '## My audit · '+correct+' of 8 design checks',
-    ...notes.map(([title,response,grade,why],i)=>(i+1)+'. '+title+' — '+response+'. '+grade+'. '+why),
-    myPlan+' '+designAdvice,
-    'My 1 July forecast was '+guess+' rentals against '+z.actual+' observed. Absolute error '+Math.abs(guess-z.actual)+'.',
+    '## Design and interpretation',
+    ...design.map(([name,why])=>'**'+name+'**. '+why),
+    'Alternative forecast for 1 July, '+guess+' rentals against '+z.actual+' observed. Absolute error '+Math.abs(guess-z.actual)+'.',
     '## Locked analysis',locked,evidence,message,
     'Errors are in rentals. Signed error means average forecast minus observed. R² uses the final sample mean.',
     [scoreHead,scoreHead.map(()=>'---'),...scoreTable].map(r=>r.join(' | ')).join('\n'),
     '## Descriptive subgroups · '+part,
     ['Group | Days | Ridge MAE | Baseline MAE | Signed ridge error','--- | --- | --- | --- | ---',...groups.map(r=>r.map((v,i)=>i>1?num(v):v).join(' | '))].join('\n'),
-    '## Decision',recommendation+'. '+justification+'. '+rationale,
+    '## Decision',conclusion,
     'Evaluate by date on the same future block. Check staffing costs, reporting delays and drift before deployment. A different city or new-user claim needs separate data. Small time groups can give unstable estimates.',
     'Data adapted from H. Fanaee-T (2013), Bike Sharing, UCI. https://doi.org/10.24432/C5W894 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/'
   ].join('\n\n')+'\n';
-  return metrics(['Design checks',correct+' / 8'],['Your forecast',guess],['Observed',z.actual],['Absolute error',Math.abs(guess-z.actual)])+
-    note(myPlan,designAdvice,units==='future'&&baseline==='lag'?'':'warn')+
-    grid(['Audit','Your call','Check','Reason'],notes,'Review of all flags')+
-    '<h3>What the locked comparison supports</h3><p>'+e(locked)+'</p>'+
+  return memo+metrics(['Alternative forecast',guess],['Observed',z.actual],['Absolute error',Math.abs(guess-z.actual)])+
+    '<h3>Design and interpretation</h3>'+grid(['Issue','Consequence'],design,'The forecast design')+
+    '<h3>Evaluation on future dates</h3><p>'+e(locked)+'</p>'+
     grid(scoreHead,scoreTable,'Final-period performance')+'<p>'+e(evidence)+'</p>'+
     plot({title:'Errors by '+part,unit:'MAE · rentals',labels:part==='month'?['Jul','Aug','Sep','Oct','Nov','Dec']:labels,kind:'bar',series:[series('Ridge',groups.map(r=>r[2])),series('Seasonal',groups.map(r=>r[3]))]})+
     grid(['Group','Days','Ridge MAE','Baseline MAE','Ridge signed error'],groups,'Subgroup support and performance')+
     '<p>These groups are descriptive. The period covers one system for half a year. Small groups are sensitive to single dates. Investigate reporting delays, staffing costs and changing demand before acting.</p>'+
     note(reuse?'Fresh assessment needed':'What was locked',message,reuse?'warn':'')+
-    note('Does the reason support the decision?',rationale,defended?'':'warn')+
-    (answer!=='choose'&&reason!=='choose'?'<button class="primary" data-report>Save my report · Markdown ↓</button>':'<p>Choose a recommendation and a supporting reason to save the report.</p>')+
-    '<details><summary>Reread the original proposal</summary>'+memo+'</details>';
+    note('Scope of the evidence',conclusion)+
+    '<button class="primary" data-report>Save report · Markdown ↓</button>';
 }
 const experiments=[firstForecast,forecast,fitLine,diagnose,relevel,encoding,inverseLink,exposure,biasVariance,penalty,
-  components,screenFeatures,pooling,groups,riskSets,hazard,splitPlan,validationSearch,classification,capstone];
+  components,screenFeatures,pooling,groups,riskSets,hazard,splitPlan,validationSearch,classification,forecastCase];

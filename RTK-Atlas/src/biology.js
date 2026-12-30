@@ -13,9 +13,9 @@ function renderBiologyLab(root,id,params,helpers){
   const dots=(coords,r=3)=>coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
   const legend=(left,right)=>`<div class="bio-legend"><span>${esc(left)}</span><span>${esc(right)}</span></div>`;
 
-  // The two controls stay mounted so the reader can operate either without losing focus.
+  // Controls stay mounted to retain keyboard focus when results update.
   function run(fields,draw){
-    let invalid=params.length>fields.length;
+    let invalid=id!=='A3'&&params.length>fields.length;
     const controls=fields.map(({key,label,items},i)=>{
       const value=items.find(([v])=>v===params[i]);
       if(params[i]!==undefined&&!value)invalid=true;
@@ -144,7 +144,7 @@ function renderBiologyLab(root,id,params,helpers){
 
   if(id==='A3'){
     const outcomes=[
-      ['predict','Choose a phenotype…'],['disorder','Disorganized vessels'],['stable','Vessels largely normal'],
+      ['disorder','Disorganized vessels'],['stable','Vessels largely normal'],
       ['early','Early blood and vessel defects'],['maturation','Impaired vessel maturation'],
       ['synapse','No neuromuscular synapses'],['cluster','Less receptor clustering'],
       ['growth','Longer bones'],['missing','No matching experiment']
@@ -167,9 +167,8 @@ function renderBiologyLab(root,id,params,helpers){
       ['unknown','Flt1 binding defect only','missing','Hypothetical comparison','Suppose only VEGF recognition is disrupted while the kinase domain remains intact.',
         'Neither deletion tests that precise alteration. The Flt1-null model loses the receptor and the kinase deletion preserves ligand binding. No phenotype can be assigned here.',['p7596436','p9689083']]
     ];
-    run([field('model','Change in the model',trials),field('outcome','Your prediction',outcomes)],(key,choice)=>{
+    run([field('model','Change in the model',trials)],key=>{
       const [,name,answer,context,design,result,refs]=trials.find(([k])=>k===key);
-      const asked=choice!=='predict',match=asked?choice===answer:undefined;
       const missing=key==='unknown',absent=['flt1','kdr','musk','fgfr3'].includes(key);
       const shape=(x,caption,modified)=>`<g transform="translate(${x},0)">
         <path d="M-62 82H62M-62 89H62" stroke="#82bdb2" stroke-width="4"/>
@@ -183,12 +182,10 @@ function renderBiologyLab(root,id,params,helpers){
         <text y="160" font-size="15" text-anchor="middle" fill="#152f40">${caption}</text></g>`;
       const art=label(context)+diagram(166,shape(78,'Reference',false)+shape(242,'Change',true))+
         `<p class="bio-caption">${esc(name)}. The cross marks the affected part. Red represents ligand, green the receptor exterior and blue the kinase.${key==='lrp4'?' Purple marks LRP4.':''}</p>`;
-      const answerTitle=!asked?'Make a prediction':match?'Your prediction fits':'Check the endpoint';
-      const body=`<h3>${answerTitle}</h3><p>${esc(design)}</p>`+
-        (asked?`${note(outcomes.find(([k])=>k===answer)[1]+'.',result)}
-          ${missing?'<p class="bio-caption">Sources document the neighboring comparisons only.</p>':''}${sources(refs)}`:
-          '<p class="bio-caption">Select an outcome to compare it with the model. Choose “No matching experiment” if the evidence here cannot answer the question.</p>');
-      return {html:panel(art,body),match,message:answerTitle+'. '+(asked?result:design)};
+      const title=outcomes.find(([k])=>k===answer)[1];
+      const body=`<h3>${esc(title)}</h3><p>${esc(design)}</p><p>${esc(result)}</p>
+        ${missing?'<p class="bio-caption">Sources document the neighboring comparisons only.</p>':''}${sources(refs)}`;
+      return {html:panel(art,body),message:title+'. '+result};
     });
     return;
   }
@@ -244,9 +241,9 @@ function renderBiologyLab(root,id,params,helpers){
       };
       const captions={cajal:'Loss of the pacemaker network in the inherited Kit model',microglia:time==='during'?'Microglial depletion during inhibition':'Repopulation after withdrawal',
         myeloid:'Impaired uptake of dying cells',skin:'Contribution of MET-positive cells to repair',fat:'Traffic of GLUT4 to the surface'};
-      const art=match?label(context)+diagram(150,plates[cell])+`<p class="bio-caption">${esc(captions[cell])}. The drawing illustrates the process. Symbols do not represent counts.</p>`:
+      const art=match?label(context)+diagram(150,plates[cell])+`<p class="bio-caption">${esc(captions[cell])}. Symbols do not represent counts.</p>`:
         label('No matching window',true)+`<p class="bio-caption">Available comparisons for this compartment</p>${available.map(([,w])=>`<strong>${esc(windows.find(([k])=>k===w)[1])}</strong>`).join('') }`;
-      const body=match?`<h3>What changed?</h3><p>${esc(result)}</p>${note('Safety hypothesis',hypothesis)}
+      const body=match?`<h3>Observed change</h3><p>${esc(result)}</p>${note('Safety hypothesis',hypothesis)}
           <p><strong>Evidence still needed</strong><br>${esc(test)}</p><p class="bio-caption">The study supports the model observation. It supplies no human adverse-event rate.</p>${sources(refs)}`:
         `<h3>This combination is unmeasured</h3><p>The selected cell type and time window do not occur together in these records. That leaves the effect unknown.</p>
           <p class="bio-caption">The available sources cover a different time window.</p>${sources(available.flatMap(row=>row[6]))}`;
@@ -337,19 +334,19 @@ function renderBiologyLab(root,id,params,helpers){
       });
       return;
     }
-    const claims=[['predict','Choose a claim…'],['external','SCF bridges two KIT chains'],['inactive','Imatinib occupies the pocket'],
+    const claims=[['predict','Structure and binding partner'],['external','SCF bridges two KIT chains'],['inactive','Imatinib occupies the pocket'],
       ['auto','Sunitinib binds inactive KIT'],['variant','The chain contains D816V'],['span','Activation motion is visible']];
-    run([modelField,field('claim','What can this model show?',claims)],(pdb,claim)=>{
+    run([modelField,field('claim','Structural evidence',claims)],(pdb,claim)=>{
       const m=models.find(m=>m.pdb===pdb);
       const asked=claim!=='predict',match=asked?claim===({'2E9W':'external','1T46':'inactive','3G0E':'auto'})[pdb]:undefined;
-      const title=!asked?'Read the construct':match?'Supported by this model':'Beyond this structure';
+      const title=!asked?'Construct and binding partner':match?'Supported by this model':'Beyond this structure';
       const variant=m.residues.find(r=>r[2]===816);
       const reason=claim==='variant'?(variant?'Chain A contains '+variant[1]+' at 816. D816V describes a proposed substitution at that site.':'Position 816 lies outside the external region in this model.'):
         claim==='span'?'A fitted fragment gives a static view. Joining several structures still leaves membrane-spanning motion unmeasured.':
         match?m.teaching:'Check the partner and the resolved segment. The construct lacks evidence for the selected claim.';
       const body=identity(m)+`<h3>${title}</h3><p>${esc(m.construct)}</p>`+
         (asked?`${note(m.state+'.',reason)}<p class="bio-caption">${esc(m.limitation)}</p>`:
-          '<p class="bio-caption">Choose a claim to check it against the resolved chain.</p>')+
+          `${note(m.state+'.',m.teaching)}<p class="bio-caption">${esc(m.limitation)}</p>`)+
         `<p class="bio-caption">${esc(m.variant)}</p>${modelNotes(m)}${sources(m.refs)}
           ${link('structures/'+pdb+'/'+(pdb==='2E9W'?381:816),'Inspect the coordinates')}`;
       return {html:panel(coverage(m,claim==='variant'?816:null),body),match,message:asked?title+'. '+reason:m.construct};

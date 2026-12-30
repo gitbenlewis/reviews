@@ -1,8 +1,8 @@
 [
   {
     "id": 1,
-    "title": "Compare study populations",
-    "prompt": "How does each study define who could be counted?",
+    "title": "Study populations and case definitions",
+    "prompt": "Eligibility rules, disease lists and observation windows determine which individuals each study can count.",
     "analysis": "Print the setting, time window, list size, eligible records and published estimate. Compare the rules before the percentages.",
     "result": "The US figure is an extrapolated national estimate. The UK figure covers a different period and case list. Neither is a denominator for the other.",
     "input": "population",
@@ -14,8 +14,8 @@
   },
   {
     "id": 2,
-    "title": "Read a weighted survey",
-    "prompt": "Why does simple division miss the survey estimate?",
+    "title": "Weighted survey estimates",
+    "prompt": "Dividing the number of positive samples by the number tested gives an unweighted proportion. Survey weights account for differences in representation.",
     "analysis": "Divide positive samples by tested samples for each row. Place the survey-weighted estimate and its published interval alongside the calculation.",
     "result": "The overall sample fraction rounds to 14.1%. The weighted estimate is 13.8%. The age bands are selected subsets and should not be summed.",
     "input": "nhanes",
@@ -26,8 +26,8 @@
   },
   {
     "id": 3,
-    "title": "Reconcile sample counts",
-    "prompt": "How many independent participants supplied the lupus samples?",
+    "title": "Participants, specimens and repeat measurements",
+    "prompt": "The study counted people with lupus separately from specimens collected across repeated visits.",
     "analysis": "Separate biological specimens from technical repeats before adding the microarray records. Preserve missing donor counts.",
     "result": "The 996 arrays include 24 technical repeats. The lupus study had 158 participants and 924 samples with lupus. Do not infer healthy donors from the sample total.",
     "input": "arrays",
@@ -39,8 +39,8 @@
   },
   {
     "id": 4,
-    "title": "Audit the T-cell map",
-    "prompt": "Can the plotted cell count be reconciled with the source totals?",
+    "title": "T-cell counts in the joint map",
+    "prompt": "The cells plotted in the projection can also be counted by source collection.",
     "analysis": "Sum counts across occupied squares of the UMAP projection. Independently sum new and reused material.",
     "result": "Both views account for the same 3,884 captured T cells. Neither count represents people or an estimate of tissue prevalence.",
     "input": "bins origins",
@@ -53,8 +53,8 @@
   },
   {
     "id": 5,
-    "title": "Compare genetic markers",
-    "prompt": "Which marker appears in more than one disease comparison?",
+    "title": "Genetic markers across diseases",
+    "prompt": "An association can recur across phenotypes. The marker, effect allele and uncertainty interval identify the comparison.",
     "analysis": "Group the associations by marker and effect allele. List the phenotypes and odds ratios with their intervals. Keep study populations distinct.",
     "result": "The STAT4 marker appears with two phenotypes. The insulin-region example contributes one phenotype to this selection. That alone cannot establish specificity.",
     "input": "genetics",
@@ -67,8 +67,8 @@
   },
   {
     "id": 6,
-    "title": "Recalculate a trial difference",
-    "prompt": "Can you recover a reported effect from the response counts alone?",
+    "title": "Trial response rates and adjusted effects",
+    "prompt": "A difference calculated from raw response counts can differ from a published adjusted effect.",
     "analysis": "Calculate crude arm percentages and subtract control from active. Compare each result in percentage points with the reported estimate and interval.",
     "result": "TULIP-2 has a crude difference of about 16.5 percentage points. The reported estimate of 16.3 accounts for the randomization strata. A post hoc row reuses TULIP-1 participants.",
     "input": "tulip",
@@ -83,8 +83,8 @@
   },
   {
     "id": 7,
-    "title": "Keep the clock attached",
-    "prompt": "Are 43 and 72 annualized rates or percentages during follow-up?",
+    "title": "Diagnoses and annualized rates",
+    "prompt": "The registry fields reading 43 and 72 require comparison with the reported event counts and follow-up periods.",
     "analysis": "Compute fractions for the event-count row only. Then print time, annualized rates, the disputed registry field and the separate PROTECT endpoint with their units.",
     "result": "Observed fractions round to 43% and 72%. The primary paper reports 14.9% and 35.9% per year. A transformed C-peptide measurement is a separate outcome.",
     "input": "diabetes",
@@ -98,8 +98,8 @@
   },
   {
     "id": 8,
-    "title": "Inspect durability claims",
-    "prompt": "Which outcomes were assessed for each disease after cell therapy?",
+    "title": "Outcomes after cell therapy",
+    "prompt": "Reports of CD19-directed therapy used distinct disease outcomes and observation windows.",
     "analysis": "Produce an outcome grid by report and disease. Repeat each assessment time and keep a separate record of the clinical definition.",
     "result": "The series and CASTLE used different follow-up and disease-specific definitions. Combining their outcomes into one response rate would lose that information.",
     "input": "cells",

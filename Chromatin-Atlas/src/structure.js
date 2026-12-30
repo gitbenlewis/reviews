@@ -1,6 +1,6 @@
 const matrixNames={raw:'Raw counts',balanced:'SCALE balanced',oe:'Local observed / expected'};
 function structurePage() {
-  return heading('04 · Genome structure','Hi-C & the 3D genome',
+  return heading('Genome structure','Hi-C & the 3D genome',
     'Change resolution on the same half-megabase of human chromosome 11. See which parts of a matrix survive balancing and a local correction for genomic distance.',cta('structure/matrix','Open contact lab'))+
     `<div class="layout"><div>
       <section class="panel"><div class="section-head"><div><span class="eyebrow">K562 · 5 kb bins</span><h2>Read one contact</h2></div>
@@ -9,15 +9,15 @@ function structurePage() {
       <div><h3>The two ends matter</h3><p>Each square describes two positions. Symmetry displays the same pair twice away from the diagonal. The selected anchors of loop 1 touch the 80 kb example at just one end.</p>
       ${cta('structure/matrix/1','Inspect loop 1','outline')}</div></div>
       </section>
-      ${cardTitle('What does a multiway assay add?','See one ordered observation projected into adjacent links and all possible pairs.','lab/X18')}
-      <h2>Which structure assay?</h2>
+      ${cardTitle('Evidence from multiway contacts','See one ordered observation projected into adjacent links and all possible pairs.','lab/X18')}
+      <h2>Structural assays</h2>
       <p>This index starts from all ${D.structure.filter(a=>a.survey).length} entries in the 3D survey’s Table 1. It also includes targeted protocols, multiway contacts, imaging and computational comparisons. ${cite('t3','t4','nuc')}</p>
       ${link('assays/structure','Search and compare the index →')}
       <div class="method-sections">${uniq(D.structure.map(a=>a.group)).map(title=>{
         const items=D.structure.filter(a=>a.group===title);
         return details(title+' · '+items.length,`<p>${q(items[0].analysis)}</p>${methodLinks(items)}`,title==='Nucleosome-scale contacts');
       }).join('')}</div>
-    </div><aside>${part('16 structure lessons',lessonList('D'))}${lineList([caseLine(D.cases[8]),caseLine(D.cases[9]),caseLine(D.cases[10])])}</aside></div>`;
+    </div><aside>${part('Genome structure topics',lessonList('D'))}${lineList([caseLine(D.cases[8]),caseLine(D.cases[9]),caseLine(D.cases[10])])}</aside></div>`;
 }
 
 function mapFigure(key,id=key) {
@@ -90,18 +90,18 @@ function contactLab() {
       <p>The small window gives few observations at large separations. Use chromosome-wide background and replicate support for inference. The local ratio is an illustration of distance adjustment. ${cite('cool','fold','ENCFF080DPJ')}</p>`)}
     </section>
     <section class="panel"><h2>Three ways to summarize a matrix</h2>
-      <div class="section-head"><h3>1 · Virtual viewpoint</h3><span class="tag">One row</span></div>
+      <div class="section-head"><h3>Virtual viewpoint</h3><span class="tag">One row</span></div>
       <div id="viewpoint"></div><p class="caption">Each bar gives the raw contact count with the selected row bin. The outlined bar is the selected column. This is a slice through Hi-C. Capture experiments select different molecules.</p>
-      <div class="section-head"><h3>2 · Contacts across a boundary</h3>
+      <div class="section-head"><h3>Contacts across a boundary</h3>
         <label>Span per side<select id="crosswin"><option value="20000">20 kb</option><option value="50000" selected>50 kb</option><option value="100000">100 kb</option></select></label></div>
       <div id="boundary"></div>
       <p class="caption">For each cut, average the square of balanced pixels linking the neighboring windows on opposite sides. A dip means fewer crossing contacts on this scale. Incomplete edge windows stay blank. This teaching statistic does not call domains. ${cite('cool','ENCFF173VDJ')}</p>
-      <div class="section-head"><h3>3 · Aggregate loop signal</h3><span class="tag">Mean local O/E</span></div>
+      <div class="section-head"><h3>Aggregate loop signal</h3><span class="tag">Mean local O/E</span></div>
       <div id="pile"></div>
       ${details('Accessible bin and crossing values', '<div id="view-table"></div>')}
     </section>
-    ${part('Which loop file belongs here?',loopTable()+`<p>Both annotations use analysis ENCAN264HBR. The alternative loop file ENCFF693XIL derives from ENCFF616PUW, a different map. We exclude that analysis from the overlay. ${cite('ENCFF693XIL','ENCFF616PUW')}</p>`)}
-    <div class="actions">${cta('structure','Structure methods','outline')}${cta('locus','Back to 80 kb','outline')}${link('cases/anchors','Try the anchor case →')}</div>`;
+    ${part('Loop calls and parent matrix',loopTable()+`<p>Both annotations use analysis ENCAN264HBR. The alternative loop file ENCFF693XIL derives from ENCFF616PUW, a different map. We exclude that analysis from the overlay. ${cite('ENCFF693XIL','ENCFF616PUW')}</p>`)}
+    <div class="actions">${cta('structure','Structure methods','outline')}${cta('locus','Back to 80 kb','outline')}${link('cases/anchors','Anchor overlap →')}</div>`;
 }
 
 function profileSvg(values,index,color,label) {
@@ -135,7 +135,7 @@ function bindMap(loopIndex) {
         `These ${m.binsize/1000} kb bins contain the anchor midpoints. Their boundaries differ from the original intervals. ${link('structure/matrix/'+(index+1),'Inspect at '+width/1000+' kb →')}`;
       check.innerHTML=`<p><strong>Loop ${index+1}</strong> · The source reports ${fmt(region.loopObserved[index])} contacts between two ${width/1000} kb anchors. ${note} ${cite('ENCFF134HIZ')}</p>`;
     }
-    $('#matrix-what').innerHTML=callout('What changed?',
+    $('#matrix-what').innerHTML=callout('Interpretation',
       `The ${m.binsize/1000} kb matrix has ${m.n} bins per axis and ${fmt(m.count)} raw contacts in its upper triangle, including the diagonal. This total is preserved at both resolutions. Balancing changes each pixel using the two SCALE factors (${fmt(m.scale[a],4)} and ${fmt(m.scale[b],4)}). The local expectation uses ${m.n-d} possible pairs at this separation.${d===0?' Both endpoints fall within one bin. Their true genomic separation can be nonzero.':''}`);
     const counts=Array.from({length:m.n},(_,j)=>m.raw(a,j));
     const across=counts.map((_,i)=>m.crossing(i,+radius.value/m.binsize));
@@ -206,7 +206,7 @@ function projection() {
       <select id="event-order">${choices([2,3,4,5].map(i=>[i,i+' fragments']),5)}</select></label>
       ${action('Reset','reset-event')}</div>
     <div id="projected" aria-live="polite"></div>
-    <p class="caption">Mathematical illustration. Letters represent distinct positions in the recorded order, independent of spatial distance or genomic order. No contact frequencies are simulated. ${cite('multi','pore')}</p>
+    <p class="caption">Letters represent distinct positions in the recorded order, independent of spatial distance or genomic order. No contact frequencies are simulated. ${cite('multi','pore')}</p>
     </section>`;
 }
 function bindProjection() {
@@ -234,7 +234,7 @@ function bindProjection() {
     }
     const total=scores.X18[n-2], extra=total-(n-1);
     $('#projected').innerHTML=`<div class="pair">${view(false)}${view(true)}</div>`+
-      callout('What changed?',extra?`The ${n-1} solid links connect immediate neighbors along the read. Projecting all pairs adds ${extra} dashed ${extra===1?'link':'links'}. Giving each projected pair a weight of 1/${total} keeps the event’s total weight at one. The pairs still come from one event.`:
+      callout('Interpretation',extra?`The ${n-1} solid links connect immediate neighbors along the read. Projecting all pairs adds ${extra} dashed ${extra===1?'link':'links'}. Giving each projected pair a weight of 1/${total} keeps the event’s total weight at one. The pairs still come from one event.`:
         'Two fragments give one link under both rules. For a complex without a measured order, a nearest-neighbor walk is undefined.');
   }
   control.onchange=draw;

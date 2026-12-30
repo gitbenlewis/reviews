@@ -1,13 +1,13 @@
-# Eight public-data exercises
+# Analyses of published results
 
 These examples use aggregate evidence from the Parkinson’s Cell Therapy Atlas dated 28 December 2026. Both scripts read the files next to them. They run offline using the Python standard library or base R.
 
 1. Extract the entire archive and open a terminal in that folder.
 2. Run `python3 -B exercises.py` with Python 3.10 or later, or `Rscript --vanilla exercises.R` with R 4 or later.
-3. Compare the printed answers with `expected.txt`. Read `exercises.csv` for each question, its reasoning and limits. The answer choices are JSON and the correct index starts at zero.
+3. Compare the printed results with `expected.txt`. The file `exercises.csv` contains the reasoning and limits for each calculation.
 4. Look up each input in `outcomes.csv`, keeping the population, visit, measurement state and unit with the value. E02 additionally checks the cohort link in `studies.csv`. E08 uses study windows and the Japanese action in `decisions.csv`. Match space-separated reference IDs to `sources.csv`.
 
-| Exercise | Interpretation |
+| Analysis | Interpretation |
 | --- | --- |
 | E01 | The Kyoto OFF and ON exams involve the same efficacy group. |
 | E02 | An extension does not add another twelve recipients. |
