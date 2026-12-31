@@ -66,10 +66,16 @@ function saveState(params) {
   if (url.href !== location.href) history.replaceState(null, '', url);
 }
 
+function titleFirst(entries, term) {
+  const title = normalize(term);
+  const exact = title && entries.find(entry => normalize(entry.querySelector('h2 a, h3 a').textContent) === title);
+  return exact ? [exact, ...entries.filter(entry => entry !== exact)] : entries;
+}
+
 function renderLibrary(save = true) {
   const term = query.value.trim();
   const by = sort.value;
-  const sorted = cards.slice();
+  const sorted = by === 'recommended' ? titleFirst(cards, term) : cards.slice();
   if (by === 'az') {
     sorted.sort((a, b) => a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent, 'en'));
   } else if (by === 'added' || by === 'updated') {
@@ -99,12 +105,18 @@ function renderLibrary(save = true) {
 }
 
 function renderFiles(save = true) {
+  // A language alone selects runnable examples. A chapter title can match every file.
+  const term = fileQuery.value.trim();
+  const languageOnly = /^(?:rust|r|python(?:\s*\+\s*rust)?|pyo3)$/i.test(term);
   let count = 0;
-  for (const row of releases) {
+  const list = $('#releases');
+  for (const [index, row] of titleFirst(releases, term).entries()) {
+    if (list.children[index] !== row) list.insertBefore(row, list.children[index]);
     let found = false;
     for (const link of row.querySelectorAll('.file')) {
       const selected = !fileType.value || fileType.value === link.dataset.kind;
-      link.hidden = !selected || !matches(files.get(link), fileQuery.value);
+      const words = languageOnly ? tokens(link.dataset.languages || '') : files.get(link);
+      link.hidden = !selected || !matches(words, term);
       if (!link.hidden) {
         found = true;
         count++;

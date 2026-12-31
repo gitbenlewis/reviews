@@ -14,7 +14,7 @@ PAGES = "https://gitbenlewis.github.io/reviews/"
 TOPICS = {
     "cancer": "Cancer biology", "blood": "Hematology", "immunity": "Immunology",
     "neuro": "Neuroscience", "genes": "Genetics & genomics", "pharma": "Molecular pharmacology",
-    "clinical": "Clinical research", "statistics": "Statistics & ML",
+    "clinical": "Clinical research", "statistics": "Statistics & ML", "computing": "Scientific computing",
 }
 # Short card label, download label, icon, allowed release files relative to a chapter.
 RESOURCES = {
@@ -209,7 +209,7 @@ def topic_controls(chapters):
 
 
 def stats(chapters):
-    names = {"atlas": "interactive atlas", "review": "research review", "course": "practical course",
+    names = {"atlas": "interactive atlas", "review": "standalone review", "course": "practical course",
              "exercise": "exercise"}
     counts = Counter(c["format"] for c in chapters)
     if counts.keys() - names.keys():

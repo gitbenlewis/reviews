@@ -23,7 +23,7 @@ Open `index.html` directly to try the fictional survey exercise. The example use
 | `entry` | Exact HTML filename inside the chapter. `index.html` uses the folder URL. |
 | `title`, `summary` | Plain-text heading and one-sentence description for the homepage and README. Spell out disease names. |
 | `category`, `action` | Homepage label and link prompt. |
-| `topics` | Choose the main subjects from `blood`, `cancer`, `clinical`, `genes`, `immunity`, `neuro`, `pharma` and `statistics`. Use `keywords` for secondary subjects. |
+| `topics` | Choose the main subjects from `blood`, `cancer`, `clinical`, `genes`, `immunity`, `neuro`, `pharma`, `statistics` and `computing`. Use `keywords` for secondary subjects. |
 | `keywords` | Additional searchable terms, separated by spaces. |
 | `exampleLanguages` | List verified paths for a chapter with an `examples` or `practice` archive. Omit this field for other chapters. |
 | `artwork` | Filename of a unique square WebP in `assets/covers/` at the repository root. Replace the example `survey.webp` with your own filename before publication. Match capitalization exactly. |
@@ -60,4 +60,5 @@ The generator also supports a chapter-level PDF or trial CSV (`trials`), a pract
 2. Add a 560 × 560 pixel cover with a recognizable subject and no embedded text. Run `python -B tests/catalog.py` to exercise draft and published states in a temporary copy.
 3. After approval, change the chapter status to `published` and remove the draft label from the page. Run `python -B scripts/build_catalog.py`.
 4. Run `node tests/site.cjs` to check the catalog, URLs and interactions. Review the generated changes to `index.html` and `README.md` before publishing.
-5. For an examples archive, run `python -B tests/example_coverage.py --drafts Example-Review` and `node tests/examples.cjs --drafts Example-Review` before promotion. Substitute the actual folder. Use `--inspect` for a Python-only check of the packaged files and reader. The full checks require Rust with rustfmt, maturin 1.10.2, Python 3.10+ with pip, the original scripts’ prerequisites, and Playwright with Chrome.
+5. For a Python + Rust examples archive, run `python -B tests/example_coverage.py --drafts Example-Review` and `node tests/examples.cjs --drafts Example-Review` before promotion. Substitute the actual folder. Use `--inspect` for a Python-only check of the packaged files and reader. The full checks require Rust with rustfmt, maturin 1.10.2, Python 3.10+ with pip, the original scripts’ prerequisites, and Playwright with Chrome.
+6. For Rust-only examples, declare `"exampleLanguages": ["Rust"]` and check the extracted archive and reader with the chapter’s own tests. See the [Rust fundamentals build and checks](../../Rust-Fundamentals/README.md#rebuild-and-check).

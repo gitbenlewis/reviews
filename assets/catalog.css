@@ -73,8 +73,8 @@ kbd { color: var(--muted); font: 14px/22px var(--sans); border: 1px solid var(--
 #suggestions button { border-radius: 6px; color: var(--green); background: var(--tint); padding: 7px 10px }
 #suggestions button:hover { background: var(--green); color: white }
 .tools { flex-wrap: wrap; justify-content: space-between }
-.topics { flex-wrap: wrap; width: 100%; gap: clamp(2px,.52vw,12px); padding-bottom: 14px; border-bottom: 1px solid var(--line) }
-.topics button { padding: 9px clamp(8px,.85vw,15px); border-radius: 7px; white-space: nowrap }
+.topics { flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+.topics button { padding: 9px 8px; border-radius: 7px; white-space: nowrap }
 .topics button:hover, .choice:hover, #menu:hover, .file:hover { background: var(--tint); text-decoration: none }
 .topics [aria-pressed="true"], .topics [aria-pressed="true"]:hover, .empty button { background: var(--green); color: white }
 .tools, .download-tools { min-height: 60px }
@@ -164,21 +164,25 @@ footer nav { flex-wrap: wrap; gap: 14px 24px }
   article:has(h2 a:is(:hover,:focus-visible)) .cta .icon { transform: translateX(3px) }
 }
 
+@media (max-width: 1420px) {
+  .topics { font-size: 13px }
+  .topics button { padding-inline: 5px }
+}
 @media (max-width: 1350px) {
-  .topics { font-size: 13px; gap: 2px; justify-content: space-between }
-  .topics button { padding: 9px 7px }
   .grid { gap: 16px }
   article { grid-template-columns: 31% minmax(0,1fr) }
   .files { gap: 0 }
   .file { padding-inline: 5px }
   .cta { font-size: 13px }
 }
-@media (max-width: 1150px) {
+@media (max-width: 1259px) {
   .topics { display: none }
   .tools .mobile-topic { display: flex !important; margin-left: -9px }
   .tools { justify-content: flex-start; border-top: 1px solid var(--line); gap: 16px }
   .results { gap: 15px }
   .sort { margin-left: auto }
+}
+@media (max-width: 1150px) {
   .release .files { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .release { grid-template-columns: 1fr 1.6fr }
   .actions { gap: 0 8px }

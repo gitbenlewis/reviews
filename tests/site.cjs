@@ -84,6 +84,7 @@ async function checkCatalog(page) {
     ['Neuroscience', 'neuro'],
     ['Molecular pharmacology', 'pharma'],
     ['Statistics & ML', 'statistics'],
+    ['Scientific computing', 'computing'],
     ['Cancer biology', 'cancer'],
     ['Clinical research', 'clinical'],
     ['Genetics & genomics', 'genes'],
@@ -101,6 +102,9 @@ async function checkCatalog(page) {
     await search.fill(text);
     assert.deepEqual(await visible(), catalog.filter(c => c.exampleLanguages?.includes(language)).map(c => c.url), text);
   }
+  await search.fill('Rust fundamentals');
+  const rust = catalog.find(c => c.folder === 'Rust-Fundamentals');
+  assert.equal((await visible())[0], rust.url);
   await search.fill('ATAC-seq');
   const seq = await visible();
   assert.ok(seq.includes('Chromatin-Atlas/') && seq.includes('GRN-Atlas/'));
@@ -182,6 +186,11 @@ async function checkCatalog(page) {
       .map(c => c.folder + '/' + (c.resources.examples || c.resources.practice)).sort();
     assert.deepEqual((await links.evaluateAll(list => list.map(a => a.getAttribute('href')))).sort(), archives, text);
   }
+  await page.locator('#file-query').fill('Rust fundamentals');
+  const firstMatch = page.locator('.release:visible').first();
+  assert.equal(await firstMatch.locator('h3 a').getAttribute('href'), rust.url);
+  assert.deepEqual((await firstMatch.locator('.file:visible').evaluateAll(list => list.map(a => a.getAttribute('href')))).sort(),
+    Object.values(rust.resources).map(name => rust.folder + '/' + name).sort());
   await page.locator('#file-type').selectOption('examples');
   await page.locator('#file-query').fill('celloracle');
   assert.equal(await links.count(), 1);
@@ -274,6 +283,9 @@ async function checkMobile(page, home) {
   await fits();
   await page.locator('#topic').selectOption('immunity');
   assert.ok((await page.locator('#grid article:visible h2').allInnerTexts()).includes('The immune system'));
+  await page.locator('#topic').selectOption('computing');
+  assert.ok((await page.locator('#grid article:visible h2').allInnerTexts()).includes('Rust fundamentals'));
+  await fits();
   await page.locator('#reset').tap();
   await page.locator('#sort').selectOption('updated');
   await page.locator('#topic').selectOption('pharma');

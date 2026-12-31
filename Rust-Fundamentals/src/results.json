@@ -1,0 +1,233 @@
+{
+  "samples": {
+    "loop": {
+      "rows": 2,
+      "bytes": "24750000"
+    },
+    "try_fold": {
+      "rows": 2,
+      "bytes": "24750000"
+    },
+    "map_while": {
+      "rows": 2,
+      "bytes": "24750000"
+    },
+    "trace": [
+      {
+        "line": "S01\t24 mb",
+        "rows": 1,
+        "bytes": "24000000",
+        "amount": "24000000"
+      },
+      {
+        "line": "S02\t750 kb",
+        "rows": 2,
+        "bytes": "24750000",
+        "amount": "750000"
+      }
+    ]
+  },
+  "damaged": {
+    "loop": {
+      "error": "line 2: read error"
+    },
+    "try_fold": {
+      "error": "line 2: read error"
+    },
+    "map_while": {
+      "rows": 1,
+      "bytes": "24000000"
+    },
+    "trace": [
+      {
+        "line": "S01\t24 mb",
+        "rows": 1,
+        "bytes": "24000000",
+        "amount": "24000000"
+      },
+      {
+        "line": "\\xff",
+        "error": "line 2: read error"
+      }
+    ]
+  },
+  "blank": {
+    "loop": {
+      "error": "line 3: unknown unit"
+    },
+    "try_fold": {
+      "error": "line 3: unknown unit"
+    },
+    "map_while": {
+      "error": "line 3: unknown unit"
+    },
+    "trace": [
+      {
+        "line": "S01\t24 mb",
+        "rows": 1,
+        "bytes": "24000000",
+        "amount": "24000000"
+      },
+      {
+        "line": "",
+        "rows": 1,
+        "bytes": "24000000"
+      },
+      {
+        "line": "S02\t7 xb",
+        "error": "line 3: unknown unit"
+      },
+      {
+        "line": "S03",
+        "skipped": true
+      }
+    ]
+  },
+  "range": {
+    "loop": {
+      "error": "line 1: invalid number"
+    },
+    "try_fold": {
+      "error": "line 1: invalid number"
+    },
+    "map_while": {
+      "error": "line 1: invalid number"
+    },
+    "trace": [
+      {
+        "line": "S01\t18446744073709551616 b",
+        "error": "line 1: invalid number"
+      }
+    ]
+  },
+  "convert": {
+    "loop": {
+      "error": "line 1: overflow"
+    },
+    "try_fold": {
+      "error": "line 1: overflow"
+    },
+    "map_while": {
+      "error": "line 1: overflow"
+    },
+    "trace": [
+      {
+        "line": "S01\t18446744073709552 kb",
+        "error": "line 1: overflow"
+      }
+    ]
+  },
+  "total": {
+    "loop": {
+      "error": "line 2: total overflow"
+    },
+    "try_fold": {
+      "error": "line 2: total overflow"
+    },
+    "map_while": {
+      "error": "line 2: total overflow"
+    },
+    "trace": [
+      {
+        "line": "S01\t18446744073709551615 b",
+        "rows": 1,
+        "bytes": "18446744073709551615",
+        "amount": "18446744073709551615"
+      },
+      {
+        "line": "S02\t1 b",
+        "error": "line 2: total overflow",
+        "amount": "1"
+      }
+    ]
+  },
+  "repeated": {
+    "loop": {
+      "rows": 2,
+      "bytes": "1002"
+    },
+    "try_fold": {
+      "rows": 2,
+      "bytes": "1002"
+    },
+    "map_while": {
+      "rows": 2,
+      "bytes": "1002"
+    },
+    "trace": [
+      {
+        "line": "S01\t1 kb",
+        "rows": 1,
+        "bytes": "1000",
+        "amount": "1000"
+      },
+      {
+        "line": "",
+        "rows": 1,
+        "bytes": "1000"
+      },
+      {
+        "line": "S01\t2 b",
+        "rows": 2,
+        "bytes": "1002",
+        "amount": "2"
+      }
+    ]
+  },
+  "rounded": {
+    "loop": {
+      "rows": 2,
+      "bytes": "1500000"
+    },
+    "try_fold": {
+      "rows": 2,
+      "bytes": "1500000"
+    },
+    "map_while": {
+      "rows": 2,
+      "bytes": "1500000"
+    },
+    "trace": [
+      {
+        "line": "S01\t750 kb",
+        "rows": 1,
+        "bytes": "750000",
+        "amount": "750000"
+      },
+      {
+        "line": "S02\t750 kb",
+        "rows": 2,
+        "bytes": "1500000",
+        "amount": "750000"
+      }
+    ]
+  },
+  "zero": {
+    "loop": {
+      "rows": 2,
+      "bytes": "1000"
+    },
+    "try_fold": {
+      "rows": 2,
+      "bytes": "1000"
+    },
+    "map_while": {
+      "rows": 2,
+      "bytes": "1000"
+    },
+    "trace": [
+      {
+        "line": "S01\t0 b",
+        "rows": 1,
+        "bytes": "0",
+        "amount": "0"
+      },
+      {
+        "line": "S02\t1 kb",
+        "rows": 2,
+        "bytes": "1000",
+        "amount": "1000"
+      }
+    ]
+  }
+}

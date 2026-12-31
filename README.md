@@ -2,15 +2,17 @@
 
 [Browse the library](https://gitbenlewis.github.io/reviews/) · [Reading paths](https://gitbenlewis.github.io/reviews/#paths) · [Downloads](https://gitbenlewis.github.io/reviews/#downloads) · [Editorial methodology](https://gitbenlewis.github.io/reviews/#methodology) · [Project documentation](https://gitbenlewis.github.io/)
 
-Explore interactive atlases, research reviews and a clinical trial data course by Benjamin Lewis. Topics include cancer biology, hematology, immunology, neuroscience, genomics, pharmacology and statistics. These AI-assisted educational materials open in a browser.
+Explore interactive atlases, research and technical reviews, and a clinical trial data course by Benjamin Lewis. Topics include cancer biology, hematology, immunology, neuroscience, genomics, pharmacology, statistics and scientific computing. These AI-assisted educational materials open in a browser.
 
 Press `/` to search by topic, gene, trial or method. Copy the address to share your search, topic and sort order. The downloads library lists offline readers, PDF guides, evidence tables, trial data and practice files. Chapter references and review dates describe the scope of the evidence.
 
 ## Run an example
 
-Search the [download library](https://gitbenlewis.github.io/reviews/#downloads) for `Rust`, `Python + Rust` or `PyO3`. Look for **Worked examples** in an atlas or **Practice files** in the clinical course. Extract the complete ZIP and read its README. The readers show the source and run instructions. The programs run locally on your computer.
+Search the [download library](https://gitbenlewis.github.io/reviews/#downloads) for `Rust`, `Python + Rust` or `PyO3`. Look for **Worked examples** in a review or atlas, or **Practice files** in the clinical course. Extract the complete ZIP and read its README. The readers show the source and run instructions. The programs run locally on your computer.
 
-Start with [six fictional observations](https://gitbenlewis.github.io/reviews/NSCLC-Atlas/#exercises/8) to see how censoring changes a survival calculation. [Call the Rust function from Python](NSCLC-Atlas/examples/README.md#call-the-rust-function-from-python) and check each step by hand. For a second example, [reverse the denominator](https://gitbenlewis.github.io/reviews/RTK-Atlas/#downloads) in a comparison of ERBB2 alterations. Each standalone Rust program and its Python extension share one Rust library. The original Python and R programs remain independent where offered.
+[Rust fundamentals](https://gitbenlewis.github.io/reviews/Rust-Fundamentals/) compares three ways to handle a failed read. Its [standalone Rust package](Rust-Fundamentals/examples/README.md) runs offline with Cargo and the Rust standard library.
+
+Start with [six fictional observations](https://gitbenlewis.github.io/reviews/NSCLC-Atlas/#exercises/8) to see how censoring changes a survival calculation. [Call the Rust function from Python](NSCLC-Atlas/examples/README.md#call-the-rust-function-from-python) and check each step by hand. For a second example, [reverse the denominator](https://gitbenlewis.github.io/reviews/RTK-Atlas/#downloads) in a comparison of ERBB2 alterations. Where a Python extension is available, it shares the Rust library with the standalone program. The original Python and R programs remain independent where offered.
 
 ## Chapters
 
@@ -119,6 +121,10 @@ Change a prior, predict the next ten outcomes, spot a misleading simulation and 
 ### [Liquid biopsy and measurable residual disease](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/)
 
 Follow a blood test from circulating DNA to a scan, rebuild a study population and ask when acting on molecular evidence changes outcomes.
+
+### [Rust fundamentals](https://gitbenlewis.github.io/reviews/Rust-Fundamentals/)
+
+A read error can turn a partial file into a plausible total. Compare Rust ownership, iteration and error handling in a streaming parser.
 
 <!-- END GENERATED CHAPTERS -->
 
