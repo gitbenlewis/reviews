@@ -16,7 +16,7 @@
       "title": "MSK pancreatic adenocarcinoma · pdac_msk_2024",
       "kind": "Public study snapshot",
       "url": "https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/public/pdac_msk_2024",
-      "locator": "13 May 2026 revision 407d7340aeee. Clinical sample and patient annotations, case lists, assay matrix, mutations and discrete copy calls. Aggregate adaptation under ODbL 1.0."
+      "locator": "13 May 2026 revision 407d7340aeee. Clinical sample and patient annotations, case lists, assay matrix, mutations and discrete copy calls. Aggregate adaptation under ODbL 1.0. The archived counts differ from the 31 December 2026 API check for KMT2D calls and fractional copy codes. See VALIDATION_REPORT.md for the comparison."
     },
     {
       "id": "g-panels",
@@ -62,6 +62,15 @@
       "kind": "Single-nucleus and spatial study",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35902743/",
       "locator": "Figs. 1a, 6a and 7, spatial profiling Results and Supplementary Table 1. Counts of patients, nuclei, spatial specimens and overlap. Three communities and treatment-associated patterns."
+    },
+    {
+      "id": "g-msk-api",
+      "author": "cBioPortal for Cancer Genomics",
+      "year": "2026",
+      "title": "Pancreatic Adenocarcinoma (MSK, Nat Med 2024)",
+      "kind": "Portal comparison",
+      "url": "https://www.cbioportal.org/study/summary?id=pdac_msk_2024",
+      "locator": "31 December 2026 comparison. Study pdac_msk_2024, sequenced specimens, KMT2D (Entrez 8085) somatic coding calls and SMAD4 copy codes. The atlas tables use the May release."
     }
   ],
   "cohorts": [
@@ -72,13 +81,14 @@
       "people": 2336,
       "unit": "One sequenced tumor per person",
       "scope": "Memorial Sloan Kettering. Patients across stages at diagnosis, with primary or metastatic tissue sampled for targeted profiling. The study appeared online in 2024 and in the 2025 journal issue.",
-      "basis": "Recount of a fixed public release. The originating investigators assigned genomic groups. This atlas counts selected somatic sequence records independently.",
+      "basis": "Recount of the 13 May 2026 Datahub release. The originating investigators assigned genomic groups. This atlas counts selected somatic sequence records independently.",
       "limitation": "A clinical sequencing series can overrepresent patients who reach testing. Sample site, stage at diagnosis and disease status at testing are separate fields. A sequence call need not be a driver.",
       "refs": [
         "g-varghese",
         "g-msk-hub",
         "g-panels",
-        "g-license"
+        "g-license",
+        "g-msk-api"
       ]
     },
     {

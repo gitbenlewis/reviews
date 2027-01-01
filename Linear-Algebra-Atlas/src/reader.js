@@ -12,14 +12,16 @@ function home(){
   return `<section class="hero"><div class="intro">
     ${mark('Linear algebra for machine learning and bioinformatics')}
     <h1>One projection,<br> two orientations</h1>
-    <p>Two principal component plots of the same four samples can be mirror images. Distances and fitted values stay fixed when the scores and their matching loadings reverse sign together.</p>
+    <p>Distances and fitted values stay fixed when a principal component’s scores and loadings reverse sign together. Refitting the axes with two more samples can change both.</p>
+    <div class="row">${go('airway','Project an unseen airway pair →','primary')}</div>
+    <div class="provenance">GSE52778 · Six runs define the axes. Two from N061011 are projected. ${sourceLink(20,'Study design')}</div>
     </div>
     <div id="opening" class="plate">${openingView()}</div></section>
-    <div class="underhero">${go('replay','Reconstruct a sample →','primary')}${go('lab/10','PCA and feature scale','secondary')}${go('lab/15','Condition and batch','link')}</div>
+    <div class="underhero">${go('replay','Reconstruct a sample →','secondary')}${go('lab/10','PCA and feature scale','secondary')}${go('lab/15','Condition and batch','link')}</div>
     <section class="block">${mark('One row, one projection')}<h2>The first coordinate of S1</h2>
     ${duo(projectionArt(),`<p>These four profiles are invented continuous values in arbitrary units. Subtract the feature means (10, 10, 4) from S1 to get (2, −2, 1). Project that row onto the unit arrow (1, −1, 0)ᵀ/√2.</p>
     ${formula(['S1 · v₁ = (2 + 2 + 0)/√2 = 2√2','Keep PC1 → (12, 8, 4) after restoring the means'])}
-    <p>Keeping PC2 too recovers C. In the opening orientation the first component accounts for 8/9 of the centered sum of squares. ${cites([2,6])}</p>`)}
+    <p>Adding PC2 restores feature C. In the opening orientation the first component accounts for 8/9 of the centered sum of squares. ${cites([2,6])}</p>`)}
     ${details('Inspect the four input rows and metadata',teachingTable()+`<p>Condition and batch do not enter the projection. Their identical columns allow only a combined effect. ${jump('lab',7,'The null direction →')}</p>`)}
     </section>
     ${block('Topics',routeCards())}
@@ -92,15 +94,15 @@ function lessonPage(l){
   const i=list.indexOf(l), next=list[i+1],prev=list[i-1];
   const lab=D.labs[l.lab-1];
   return `${crumb(paths[pathName][0],'lessons/'+pathName)}
-    <div class="reading"><article>${lead(p.title,l.title,l.summary)}
-    <div class="shape">${safe(l.shape)}</div><p>${safe(l.idea)}</p>
+    <div class="reading"><article>${lead(p.title,l.title,l.summary)}${methodRefs(l.refs)}
+    <div class="shape">${safe(l.shape)}</div>
+    ${l.id===1?details('Notation for a scalar, vector and matrix',`<p>${safe(l.idea)}</p>`):`<p>${safe(l.idea)}</p>`}
     <section><h2>Worked calculation</h2>${formula(l.work)}<p>${safe(l.read)}</p></section>
     <p>${safe(l.comparison)}</p>
     <div class="row">${jump('lab',lab.id,lab.title,'secondary')}${l.id===49?go('wine','Open Wine →'):l.id===50?go('airway','Open airway →'):''}</div>
     ${note('Interpretation and limits',l.trap,'warning')}
     ${details('Derivation',`<p>${safe(l.derive)}</p>`)}
     ${details('Run the same calculation in Python or R',`<p>Python with <code>import numpy as np</code></p>${code(l.python)}<p>Base R</p>${code(l.r)}${jump('exercise',p.part,'Complete code example →')}`)}
-    <div class="refs">${cites(l.refs)}</div>
     <nav class="pager" aria-label="Related topics">${prev?go(lHref(prev),'← '+prev.title):go('start','← Overview')}${next?go(lHref(next),next.title+' →'):go(pathName==='core'?'replay':'cases',pathName==='core'?'Sample reconstruction →':'Case studies →')}</nav></article>
     <aside><h2>${p.title}</h2>${p.lessons.map(s=>`<a href="#${lHref(s)}" ${s.id===l.id?'aria-current="page"':''}>${safe(s.title)}</a>`).join('')}
     ${D.labs.filter(b=>Math.ceil(b.id/2)===p.part).map(b=>jump('lab',b.id,b.title)).join('')}${jump('exercise',p.part,'Reproducible code')}${go('reference','Symbols and troubleshooting')}</aside></div>`;
@@ -114,12 +116,12 @@ function sourcesPage(id){
     const s=D.sources.find(r=>r.id===id);
     if(!s)return unknown();
     const related=lessons.filter(l=>l.refs.some(([n])=>n===id));
-    return `${crumb('All sources','sources')}<h1>Source ${id}</h1>${sourceEntry(s)}
+    return `${crumb('All sources','sources')}<h1>Source ${id} · ${safe(s.author)}</h1>${sourceEntry(s)}
       <div class="row"><button data-back class="secondary">Return to reading</button>${related.map(l=>go(lHref(l),l.title)).join('')}</div>`;
   }
-  return `${lead('Evidence and conventions','Sources and methods','Original calculations and figures accompany the references.')}
-    ${details('Dates, units and numerical conventions',`<p>Reviewed 29 December 2026. This teaching collection has no systematic literature cutoff. Its examples use real-valued matrices with observations down rows unless labeled otherwise. The invented table, vectors, simulated cells and regression examples are independent of the two public datasets.</p>
-    <p>Display values round to at most four decimal places unless a different precision is shown. Percentages use two decimals. Calculations use unrounded values. The downloadable reference stores ten significant digits. Use binary64 ε≈2.22×10⁻¹⁶ and compare singular values to max(n,p)εσ₁. Treat complete tied subspaces as a unit. ${cites([7,30])}</p>
+  return `${lead('Evidence and conventions','Sources and methods','The experiment, counts and run metadata come from separate records. The choice of panel, held-out line and PCA fit belongs to this review.')}
+    ${details('Dates, units and numerical conventions',`<p>Selected methods review through 29 December 2026. The sources document the experimental design, data, software and mathematics. The projections and test scores are original recalculations. Its examples use real-valued matrices with observations down rows unless labeled otherwise. The invented table, vectors, simulated cells and regression examples are independent of the two public datasets.</p>
+    <p>Display values round to at most four decimal places unless a different precision is shown. Percentages use two decimals. Calculations use unrounded values. The downloadable reference stores ten significant digits. The airway display uses those saved values for its reconstruction check. Use binary64 ε≈2.22×10⁻¹⁶ and compare singular values to max(n,p)εσ₁. Treat complete tied subspaces as a unit. ${cites([7,30])}</p>
     <p>In every PCA, V has unit feature directions, scores are XcV and the sample divisor is n−1. Signs can vary. Numerical checks compare invariant quantities and use scale-dependent error bounds. The code archive records software versions.</p>`)}
     ${details('Public data and attribution',attribution())}${filterBox('sources','Filter the sources','Author, title, topic or accession')}`;
 }
@@ -127,7 +129,7 @@ function attribution(){
   const m=D.manifest;
   return `<p>${safe(m.wine.license)}. ${safe(m.wine.changes)} ${cites([15])} <a href="${m.wine.terms}" target="_blank" rel="noopener noreferrer">License ↗</a></p>
     <p>${safe(m.airway.license)} ${safe(m.airway.changes)} ${cites([18,19,20,21])} <a href="${m.airway.terms}" target="_blank" rel="noopener noreferrer">License ↗</a></p>
-    <p>The evidence archive includes retrieval dates, source hashes, transformation details, the LGPL text and source for regenerating the extracts. No complete sequencing reads are needed.</p>`;
+    <p>${sourceLink(33,'GEO series matrix (GZIP)')} and ${sourceLink(32,'ENA run metadata (TSV)')} connect the source samples and runs. The evidence archive includes retrieval dates, source hashes, transformation details, the LGPL text and source for regenerating the extracts. No complete sequencing reads are needed.</p>`;
 }
 function downloadLink(key,label,cls='secondary'){
   return `<a class="${cls}" href="${D.files[key]}" download="${D.files[key].split('/').at(-1)}" data-file="${key}">${safe(label)} ↓</a>`;

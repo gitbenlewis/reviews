@@ -1,5 +1,9 @@
 # Regression examples in Python, R, Rust and Python + Rust
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Selected methods review · Evidence through 29 December 2026
+
 The rental forecast illustrates scoring, the three-point line shows how a single observation can change a fit, and the risk set explains the denominator of a survival calculation. Each implementation reads the same local CSV files and runs offline after setup.
 
 Each numeric ID in the headings selects a calculation at the command line. Each calculation corresponds to two interactive analyses in the atlas. The curve, feature screen and fold audit use smaller simulations here. Compare scores only within the same experiment.

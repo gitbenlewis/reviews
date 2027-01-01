@@ -39,6 +39,10 @@ class AtlasTests(unittest.TestCase):
             self.assertEqual(urlsplit(ref["url"]).scheme, "https")
             for field in ("title", "authors", "year", "venue", "locator", "access", "note"):
                 self.assertTrue(str(ref[field]).strip(), ref["id"])
+        for row in d["results"]:
+            if row["result_id"] in {"dynamic3-rfs", "dynamic3-positive"}:
+                self.assertIn("from randomization", row["horizon"])
+                self.assertTrue({"dynamic3-sap","dynamic3-reporting"} <= set(row["source_ids"].split("|")))
         linked = set()
         units = self.index(d["units"], "id")
         labs = self.index(d["labs"], "id")
@@ -110,6 +114,7 @@ class AtlasTests(unittest.TestCase):
                 self.assertEqual(e["last_day"], e["death_day"])
         self.assertEqual(draws["P01", "D90"]["status"], "not_collected")
         self.assertEqual(draws["P04", "D30"]["status"], "failed")
+        self.assertEqual(draws["P02", "D30"]["status"], "undetected")
         self.assertEqual(draws["P01", "D150"]["status"], "detected")
         self.assertEqual(int(events["P01"]["recurrence_day"]) - int(draws["P01", "D150"]["actual_day"]), 60)
         self.assertLess(int(events["P02"]["last_day"]), 365)
@@ -150,7 +155,13 @@ class AtlasTests(unittest.TestCase):
                     self.assertTrue(0 <= n <= total and total > 0)
                     value = r[prefix + "value"].removesuffix("%")
                     precision = len(value.split(".")[1]) if "." in value else 0
-                    self.assertAlmostEqual(n * 100 / total, float(value), delta=0.5 * 10 ** -precision)
+                    if r["result_id"] == "dynamic3-exposure" and prefix == "comparator_":
+                        # Table 2 gives counts by regimen. The abstract gives the sum of rounded percentages.
+                        self.assertEqual((n, total), (166 + 143, 349))
+                        self.assertEqual(float(value), round(16600 / total, 1) + round(14300 / total, 1))
+                        self.assertEqual(round(n * 100 / total, 1), 88.5)
+                    else:
+                        self.assertAlmostEqual(n * 100 / total, float(value), delta=0.5 * 10 ** -precision)
             if not r["comparator"]:
                 self.assertFalse(any(r[k] for k in r if k.startswith("comparator_")))
             if r["margin"]:
@@ -166,7 +177,30 @@ class AtlasTests(unittest.TestCase):
             r = rows[k]
             self.assertEqual(int(r["denominator"]) + int(r["comparator_denominator"]),
                              int(studies[r["study_id"]]["analysis_n"]))
-        self.assertFalse(rows["dynamic3-positive"]["denominator"])
+        # DYNAMIC-III Fig. 1 separates valid tests from the post-withdrawal RFS analyses.
+        d3 = studies["dynamic3"]
+        negative, positive = rows["dynamic3-rfs"], rows["dynamic3-positive"]
+        assigned = int(d3["randomized"])
+        tested = int(d3["assay_evaluable"])
+        self.assertEqual(assigned, int(d3["screened"]) - 23 - 15)
+        self.assertEqual(tested, assigned - (3 + 7) - (2 + 5) - (11 + 6))
+        self.assertEqual(tested, (355 + 351) + (131 + 131))
+        for field, expected in (("denominator", (355 - 2, 131 - 2)),
+                                ("comparator_denominator", (351 - 2, 131 - 1))):
+            self.assertEqual((int(negative[field]), int(positive[field])), expected)
+            self.assertEqual(rows["dynamic3-exposure"][field], negative[field])
+            self.assertEqual(rows["dynamic3-toxicity"][field], negative[field])
+        self.assertEqual(int(d3["analysis_n"]), tested - 4 - 3)
+        self.assertEqual(int(d3["analysis_n"]), sum(int(row[k]) for row in (negative, positive)
+                                                   for k in ("denominator", "comparator_denominator")))
+        # Overall events in Fig. 2d are not two-year event counts.
+        self.assertFalse(positive["numerator"] or positive["comparator_numerator"])
+        self.assertIn("1.16", positive["estimate"])
+        self.assertIn("0.87 to 1.53", positive["interval"])
+        self.assertEqual(int(rows["dynamic3-exposure"]["numerator"]), 117 + 6)
+        toxicity = rows["dynamic3-toxicity"]
+        self.assertEqual((toxicity["numerator"], toxicity["comparator_numerator"]), ("22", "37"))
+        self.assertIn("Grade 3 or 4 treatment-related", toxicity["endpoint"])
         self.assertFalse(rows["imvigor011-neg1"]["comparator"])
         self.assertEqual(rows["imvigor011-neg2"]["denominator"], "357")
         self.assertEqual(rows["imvigor011-dfs"]["comparator_denominator"], "83")

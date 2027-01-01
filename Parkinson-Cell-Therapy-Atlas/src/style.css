@@ -375,3 +375,16 @@ footer button {color:var(--green)}
   footer .wrap {display:block}
   .btn {color:var(--ink)}
 }
+
+.review-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem 1.2rem;padding-block:.75rem;color:var(--sub);font:500 .875rem/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.review-credit a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.review-credit span:last-child{margin-inline-start:auto}
+.review-credit time{white-space:nowrap}
+@media(max-width:860px){.review-credit{gap:.22rem .9rem;font-size:.82rem}.review-credit span:last-child{flex-basis:100%}}
+.kyoto-flow {text-align:center;color:#cae6e0;font-size:.87rem;line-height:1.48;margin-top:.8rem}
+#page .hero .kyoto-paper,.kyoto-flow a {color:#a7e3cf}
+.kyoto-flow ol {margin:.52rem 0;padding:.42rem 0 .65rem;border-block:1px solid #a7e3cf44;display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+.kyoto-flow li {padding:0 .22em;text-wrap:balance}
+.kyoto-flow b {display:block;color:var(--gold);font:1.8rem/1.2 var(--serif)}
+.hero .anatomy {max-height:290px}
+@media print {#page .hero .kyoto-paper,.kyoto-flow,.kyoto-flow b,.kyoto-flow a {color:var(--ink)}}

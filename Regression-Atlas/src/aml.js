@@ -207,7 +207,16 @@ function amlCase(item){
   const go=k=>'aml/'+k+'?person='+who;
   const nav=Object.entries(amlPanels).map(([k,t])=>`<a href="#${go(k)}" ${k===panel?'class="active" aria-current="page"':''}>${e(t)}</a>`).join('');
   const keys=Object.keys(amlPanels),next=keys[keys.indexOf(panel)+1];
-  return section('LUMEN-301 · Fictional trial','From an AML record to a model','Follow one participant through a synthetic acute myeloid leukemia study. These invented data teach statistical methods and provide no clinical evidence.')+
+  const findings={
+    records:['One person, several analysis populations','Of 120 randomized participants, 117 received a dose. Joining visits to people changes the number of rows without changing who was randomized.'],
+    remission:['Response depends on the endpoint','The same 120 participants contribute to both binary models. The broader remission endpoint includes responses that fall short of complete remission.'],
+    visits:['Repeated counts within participants','The analysis uses 649 measured neutrophil counts. Several measurements from one person share a baseline and cannot stand in for independent people.'],
+    survival:['Seven deaths fall after the cutoff','The complete file contains 61 deaths. Only 54 contribute events to the overall survival comparison at 30 June 2026.'],
+    validation:['Assessment follows the participant','Each of five folds holds out 24 participants. Repeated records from the same person stay together.'],
+    code:['The same model across implementations','The endpoint flag and analysis time determine which records enter each likelihood. Each implementation uses the same fixed participant table.']
+  };
+  return section('LUMEN-301 · Fictional acute myeloid leukemia trial',...findings[panel])+
+    evidenceAt(amlRefs[panel][0],'Synthetic records at 30 June 2026 · analysis/aml.py and data/aml.json. These examples provide no clinical evidence.')+
     `<nav class="tabs case-tabs" aria-label="AML analysis">${nav}</nav>
     <div class="workbench"><aside class="controls"><div class="control-head"><h2>${e(amlPanels[panel])}</h2><button data-reset>Reset</button></div>${c.html}</aside>
     <div class="results" id="results">${result}</div></div>

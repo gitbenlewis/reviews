@@ -101,7 +101,7 @@ class Guide:
         self.pdf = Canvas(stream, pagesize=letter, invariant=1, pageCompression=1, initialFontName=BODY, lang="en-US")
         self.pdf.setTitle("PDAC Atlas | Pancreatic ductal adenocarcinoma")
         self.pdf.setCreator("PDAC Atlas")
-        self.pdf.setAuthor("PDAC Atlas")
+        self.pdf.setAuthor("Benjamin Lewis")
         self.pdf.setSubject("Educational review, evidence through " + DATE)
         self.pdf.setDateFormatter(lambda *_: "D:20261222120000Z")
         self.data = data
@@ -418,18 +418,19 @@ class Guide:
 
     def cover(self):
         self.frame(PAGES[0][1], "Illustrated field guide", SEA)
+        self.text(L, 74, "Benjamin Lewis   ·   Scientific reviews", 11, BOLD, SEA)
+        self.link("https://gitbenlewis.github.io/reviews/", L, 60, 197, 19)
         self.text(L, 113, "Pancreatic ductal", 47, SERIF)
         self.text(L, 165, "adenocarcinoma", 47, SERIF)
         self.text(L+404, 163, "PDAC", 21, BOLD, TEAL)
-        self.text(L, 200, "A guide to the tissue, the evidence and the people behind the numbers", 14, BODY, SEA)
+        self.text(L, 200, "Tissue composition, spatial evidence and molecular selection", 14, BODY, SEA)
         self.box(L, 232, WIDTH, 297, PAPER)
         self.anatomy(L+14, 255, 1.06)
         self.text(L+17, 510, "Anterior view    /    The head lies inside the curve of the duodenum.", 11.2, BOLD, SEA)
         self.cite("b-anatomy b-vascular", R-14, 510)
-        self.text(L, 582, "How to use this guide", 23, SERIF)
-        self.para(L, 599, "Read from the organ to the clinic, or start with a question on the next page. "
-                  "Worked examples follow a molecular signal through a specimen, an assay and a study. "
-                  "Each step can change what a number means.", size=12.6, step=17.5)
+        self.text(L, 568, "Macrophages within 20 µm of a tumor cell", 21, SERIF)
+        self.cite("b-p33262135", R, 568)
+        self.para(L, 587, "In 292 patients, greater proximity to M2-like macrophages was associated with shorter disease-free survival. The adjusted hazard ratio was 1.72 (95% CI 1.14–2.60), highest versus lowest quartile. Repeated tissue cores came from the same tumors.", size=12.5, step=16.8)
         self.line(L, 677, R, 677)
         self.text(L, 700, "Evidence through 22 December 2026", 11.5, BOLD, COPPER)
         self.text(L, 720, "For education only. The comparisons do not provide individual medical advice.", 11.3, BODY, MUTED)
@@ -839,9 +840,9 @@ class Guide:
         y = self.section(y, "Two groups of eighteen",
                          "Hwang and colleagues retained 224,988 nuclear RNA profiles from 43 primary tumors. Eighteen were untreated and 25 had received treatment before surgery. A spatial analysis covered 21 tumors. Eighteen of those had matching nuclear data. One count of 18 marks treatment history. The other identifies a pairing across assays.",
                          "b-p35902743")
-        y = self.section(y, "The choices behind a map",
-                         "A region enriched for one cell type can still contain several kinds of cells. In the illustration, each count follows the legend order. Locations and proportions are invented. In a tissue study, nearby immune cells may share a compartment with cancer cells without recognizing or attacking them. Treatment history can also affect which regions are available to sample.",
-                         "b-p31932730 b-p35902743")
+        y = self.section(y, "Measured proximity and illustrative counts",
+                         "The icons and their locations are invented. A separate imaging study obtained macrophage measurements from 513 cores of 296 tumors in a cohort of 305 resections. Its proximity statistic starts at a tumor cell and counts whether at least one specified macrophage lies within the radius. Density alone can change that probability.",
+                         "b-p33262135 b-p35902743")
         y = self.note(y, "The independent unit of analysis",
                       "A person contributing 10,000 cells can dominate an average compared with someone contributing 100. For a question about people, preserve the donor and sample structure. One starting point is to summarize each cell population within each person.",
                       "b-p34584091 b-p43186768", MINT, TEAL)
@@ -1385,8 +1386,8 @@ class Guide:
                          "The anatomy, tissue diagrams, worked comparisons and fictional cases are educational illustrations. Page 8 projects Protein Data Bank coordinates, entries 6OIM and 9BG6 (CC0 1.0). Protein identities follow the UniProt Consortium’s UniProtKB records P01116-2 and P62937 (CC BY 4.0). Study results describe selected groups. US indications refer to dated regulatory actions. Comparisons in this guide do not specify treatment for an individual.",
                          "b-anatomy m-6oim m-9bg6 m-4b m-cyp")
         y = self.note(y, "Study and database credit",
-                      "MSK aggregates adapt Varghese and colleagues’ pancreatic adenocarcinoma study in cBioPortal Datahub, pdac_msk_2024, revision 407d7340aeee of 13 May 2026. The adapted aggregate tables are available under the Open Database License 1.0 (ODbL). Published comparisons credit The Cancer Genome Atlas, PASS-01 and Hwang and colleagues separately.",
-                      "g-msk-hub g-license b-p39753968 b-p28810144 b-p40929627 b-p35902743", MINT, TEAL)
+                      "MSK aggregates adapt Varghese and colleagues’ pancreatic adenocarcinoma study in cBioPortal Datahub, pdac_msk_2024, revision 407d7340aeee of 13 May 2026. The tables use the Open Database License 1.0. For KMT2D, the snapshot has 86 positive tumors among 2,336. An API check on 31 December 2026 found 100. The cause is unresolved. Published comparisons credit The Cancer Genome Atlas, PASS-01 and Hwang and colleagues separately.",
+                      "g-msk-hub g-msk-api g-license b-p39753968 b-p28810144 b-p40929627 b-p35902743", MINT, TEAL)
         url = "https://opendatacommons.org/licenses/odbl/1-0/"
         self.text(L, y+18, url, 10.8, BODY, BLUE)
         self.link(url, L, y+5, span(url, 10.8), 17)

@@ -74,7 +74,14 @@ async function interact(page) {
   await page.locator("#f-hits").press("ArrowRight");
   assert.equal(await page.locator("#f-hits").inputValue(),"6");
   await go(page,"case/compare");
+  assert.match(await page.title(),/Single-cell communication analysis · Benjamin Lewis/);
+  assert.match(await page.locator(".comparison .big-value").first().innerText(),/0\s+of 4/i);
+  assert.match(await page.locator(".comparison .big-value").last().innerText(),/1\s+of 212/i);
   await select(page,"model","trim");
+  assert.match(await page.locator(".comparison .big-value").first().innerText(),/1\s+of 4/i);
+  assert.match(await page.locator(".comparison .big-value").last().innerText(),/1\s+of 212/i);
+  assert.match(await page.locator(".comparison").innerText(),/ACVR1 \+ TGFBR1 \+ TGFBR2/);
+  assert.match(await page.locator(".comparison").innerText(),/strictly exceeded/);
   assert.match(await page.locator(".investigation").innerText(),/0\.26/);
   await select(page,"gene","CXCL12");
   await go(page,"case/paired");

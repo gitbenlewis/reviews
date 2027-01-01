@@ -1,6 +1,6 @@
 const stages = {
   send:["Sender","218 / 1,112","Primary fibroblasts with detectable TGFB2 RNA","Almost one in five primary fibroblasts has detectable TGFB2 RNA. The matrix cannot tell us which cells released protein.","A","Inspect the sender","hnfile"],
-  bind:["Receptor","213 / 1,427","Malignant cells with both receptor transcripts","The two receptor components occur together in about 15% of malignant cells. Surface assembly and binding remain open questions.","B","Open the complex","ccdb"],
+  bind:["Receptor","213 / 1,427","Malignant cells with both receptor transcripts","TGFBR1 and TGFBR2 RNA occur together in about 15% of malignant cells. Surface assembly and binding remain open questions.","B","Open the complex","ccdb"],
   read:["Response","1 of 212","TGFB2 rank for a partial EMT gene program","NicheNet connects a more specific fibroblast subset to a receiver gene program. Its ranking depends on which ligands are allowed to compete.","D","Inspect the ranking","nncase"],
   test:["Experiment","TGF-β3","The ligand tested in the SCC9 experiment","The SCC9 cell line responded to TGF-β3. A specific effect of TGF-β2 in human tumors remains unresolved.","H","Check the evidence","puramfig"]
 };
@@ -14,12 +14,19 @@ function homePage() {
   return `<section class="hero">
     <div>${eyebrow("Single-cell communication atlas")}
       <h1>Signals <br><em>between cells</em></h1>
-      <p>A possible signal from a fibroblast to a tumor cell illustrates how <b>CellChat</b> estimates a route and <b>NicheNet</b> ranks ligands for a response.</p>
-      <div class="actions">${entry("case/signal","Trace the signal <span>→</span>","btn")}${entry("methods","Choose a method ↗","inline-link")}</div>
+      <p>For 404 fibroblasts and 1,388 malignant cells from head and neck tumors, <b>NicheNet</b> ranked TGFB2 first among 212 ligands. <b>CellChat</b> retained none of four candidate receptor assemblies with a trimean and one with a 10% trimmed mean.</p>
+      <div class="actions">${entry("case/compare","Compare the models →","btn")}${entry("case/signal","RNA detection","inline-link")}</div>
     </div>
-    <figure>${signalPlate(tab)}<figcaption>Illustrated hypothesis · Human head and neck cancer</figcaption></figure>
+    <figure>${signalPlate(tab)}<figcaption>Two-subunit hypothesis · TGFBR1 + TGFBR2 alone did not pass the matched CellChat cutoff.</figcaption></figure>
+  </section>
+  <section>
+    <h2>One ligand, four possible receptors</h2>
+    <p>The matched analysis used 404 cancer-associated fibroblasts (CAFs) and 1,388 malignant cells from ten shared tumor labels. NicheNet scored how well a ligand’s predicted targets matched a partial epithelial-to-mesenchymal transition program. That ranking cannot identify the receptor.</p>
+    <p>CellChat’s trimean gave zero for all four routes. With a 10% trimmed mean only the assembly requiring <b>ACVR1, TGFBR1 and TGFBR2</b> passed the unadjusted cutoff. Both results come from a local analysis of <a class="evidence-link" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103322">GSE103322</a> and the ${link(bySource.nnexpr,"matched expression release")}. ${refs(["ccdb","cccode","nnv2"])}</p>
   </section>
   <section class="walk" aria-label="Follow the evidence">
+    <h2>RNA detection and experimental evidence</h2>
+    <p>The sender and receptor counts below use the broader primary tumor groups. The response estimate uses the matched CAF subset. The experiment used a different ligand.</p>
     <div class="steps">${Object.entries(stages).map(([key,row],i)=>setButton("step",key,`<span>${pad(i+1)}</span> ${row[0]}`,tab===key,"step")).join("")}</div>
     <div class="walk-body"><div class="fact"><strong>${num}</strong><span>${cap}</span></div><p>${detail} ${refs([src])}</p>${gotoCase(dest,label+" →")}</div>
   </section>

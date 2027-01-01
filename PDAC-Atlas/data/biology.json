@@ -888,8 +888,8 @@
       "year": "2021",
       "title": "Composition, Spatial Characteristics, and Prognostic Significance of Myeloid Cell Infiltration in Pancreatic Cancer",
       "kind": "Spatial pathology cohort",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/33262135/",
-      "locator": "Clin Cancer Res. Abstract, Experimental Design and Results. Multiplex imaging, 305 primary resections, myeloid density and proximity to tumor cells."
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8345232/",
+      "locator": "Methods, spatial analyses. Results, evaluable cores and tumors. Figure 4 and Table 2, 20 μm Gcross quartiles and multivariable DFS. Supplementary Table S13 addresses density."
     },
     {
       "id": "b-p32706635",
@@ -1088,11 +1088,13 @@
       "takeaway": "The relationship of a pancreatic tumor to surrounding ducts and vessels helps explain its presentation. Population studies describe how the risk of developing cancer varies across groups.",
       "sections": [
         {
-          "title": "The route from an acinus to the intestine",
-          "text": "Picture a cluster of enzyme-producing cells at the end of a tiny tube. The cluster is an acinus. Its cells supply digestive enzymes, while duct cells add water and bicarbonate. Branching ducts carry that mixture toward the duodenum, the first segment of small intestine. A second route carries hormones from endocrine cell clusters called islets into the blood. Obstructing a duct and losing endocrine function can therefore have different consequences. Pancreatic ductal adenocarcinoma (PDAC) belongs to the exocrine cancers. Its name describes the gland-forming differentiation seen by a pathologist.",
+          "title": "Ductal differentiation and tissue of origin",
+          "text": "The ductal designation in pancreatic ductal adenocarcinoma (PDAC) describes exocrine differentiation. Histology alone cannot identify the cell in which the first oncogenic change occurred. Acinar cells supply digestive enzymes to the duct system, which adds water and bicarbonate en route to the duodenum. A distinct endocrine compartment releases hormones into the circulation. Obstruction and loss of endocrine function therefore reflect different processes.",
           "refs": [
             "b-anatomy",
-            "b-p17486053"
+            "b-p17486053",
+            "b-p23201164",
+            "b-p34009137"
           ]
         },
         {
@@ -1640,8 +1642,8 @@
           ]
         },
         {
-          "title": "Cell abundance and cell location",
-          "text": "Consider two tissue fields with the same number of macrophages. In one, these immune cells sit in dense connective tissue far from the cancer. In the other, they line the glands. Multiplex imaging of 305 primary pancreatic cancer resections linked high densities of particular myeloid populations to worse survival. Distance from macrophages with an M2-like marker profile to tumor cells also carried information about disease-free survival beyond density. These marker combinations describe a measured phenotype. Proximity alone cannot show which cell influenced the other.",
+          "title": "Macrophage density and tumor-centered proximity",
+          "text": "Among 305 primary resections at three centers, the macrophage panel yielded 513 cores from 296 tumors. The investigators used marker profiles to classify polarization. Their spatial statistic estimated the chance that a tumor cell had at least one M2-like macrophage within a specified radius. They corrected for field edges using the Kaplan–Meier method and defined quartiles within each center. At 20 µm, the highest versus lowest quartile had an adjusted hazard ratio of 1.72 for disease-free survival (95% CI 1.14–2.60, 73 patients per quartile). The analogous density estimate was 1.32 (0.90–1.94). These are separate models. Table 2 adjusts for clinicopathological factors. Supplementary Table S13 considers density and proximity together. Neither analysis shows that an individual macrophage changed a tumor cell’s behavior.",
           "refs": [
             "b-p33262135"
           ]
@@ -1732,9 +1734,10 @@
       "sections": [
         {
           "title": "Units in the tissue map",
-          "text": "Single-cell RNA sequencing can separate cell populations but generally loses each cell’s original coordinates. A tissue map retains position, yet one measurement can cover several cells. Moncada and colleagues linked multicellular spots to single-cell profiles from the same sample. They found that areas enriched in inflammatory fibroblasts also contained cancer cells with a stress-response program. Such a map supports a neighborhood hypothesis. It cannot by itself distinguish direct signaling from two cell types responding to the same local stress.",
+          "text": "A mixed spatial spot and an imaged cell centroid support different inferences. Spot-level coexpression can arise in separate cells. A proximity statistic requires a defined reference cell, radius, tissue mask and edge correction. Moncada and colleagues linked multicellular spots to single-cell profiles from the same sample. They found that areas enriched in inflammatory fibroblasts also contained cancer cells with a stress-response program. Such a map supports a neighborhood hypothesis. It cannot by itself distinguish direct signaling from two cell types responding to the same local stress.",
           "refs": [
-            "b-p31932730"
+            "b-p31932730",
+            "b-p33262135"
           ]
         },
         {

@@ -45,6 +45,9 @@ class Reader(unittest.TestCase):
                     self.assertTrue(all(math.isfinite(v) for v in row["values"]))
         terms=[v["term"].casefold() for v in d["terms"]]
         self.assertEqual(len(terms),len(set(terms)))
+        for item in d["lessons"] + d["labs"]:
+            self.assertIn(item["primary"],item["refs"])
+            self.assertTrue(item["origin"].strip())
         for source in d["sources"]:
             self.assertTrue(source["url"].startswith("https://") and source["locator"])
         for field in ("methods","labs"):

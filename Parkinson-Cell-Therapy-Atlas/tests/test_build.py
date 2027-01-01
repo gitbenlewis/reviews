@@ -30,7 +30,9 @@ class Delivery(unittest.TestCase):
         for k in TABLES:
             self.assertEqual(self.payload[k], self.source[k], k)
         self.assertNotIn("local draft", self.html.lower())
-        self.assertNotRegex(self.html, r'<(?:script|iframe|img|link|video|audio)\b[^>]+(?:src|href)="https?://')
+        canonical = '<link rel="canonical" href="https://gitbenlewis.github.io/reviews/Parkinson-Cell-Therapy-Atlas/">'
+        self.assertEqual(self.html.count(canonical), 1)
+        self.assertNotRegex(self.html.replace(canonical, ''), r'<(?:script|iframe|img|link|video|audio)\b[^>]+(?:src|href)="https?://')
         self.assertNotRegex(self.html, r'\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(')
         for marker in ("__STYLES__", "__DATA__", "__SCRIPTS__", "__BRAIN__", "__CELLS__"):
             self.assertNotIn(marker, self.html)
@@ -69,14 +71,23 @@ class Delivery(unittest.TestCase):
         text = []
         for page in self.pdf.pages:
             content = page.extract_text()
-            self.assertIn("EVIDENCE REVIEW", content)
+            if text:
+                self.assertIn("EVIDENCE REVIEW", content)
+            else:
+                self.assertIn("NARRATIVE REVIEW", content)
+                self.assertIn("Benjamin Lewis", content)
+                self.assertEqual(self.pdf.metadata.author, "Benjamin Lewis")
             self.assertNotIn("\ufffd", content)
             self.assertNotRegex(content, r"agent_files|/Users/|\.PLAN\.md")
             text.append(content)
+            line_links = {}
             for ref in page["/Annots"]:
                 link = ref.get_object()
                 x0, y0, x1, y1 = link["/Rect"]
                 self.assertTrue(0 <= x0 < x1 <= page.mediabox.width and 0 <= y0 < y1 <= page.mediabox.height)
+                for left, right in line_links.setdefault(y0, []):
+                    self.assertTrue(x1 <= left or x0 >= right, f"Overlapping links on page {len(text)}")
+                line_links[y0].append((x0, x1))
                 if "/Dest" in link:
                     self.assertIn(link["/Dest"][0].idnum, ids)
                 else:
@@ -88,7 +99,9 @@ class Delivery(unittest.TestCase):
         for e in self.source["exercises"]:
             self.assertIn(e["result"], flat)
             self.assertIn(e["reason"], flat)
-        self.assertEqual(seen, {r["url"] for r in self.source["sources"]})
+        extra = {"https://gitbenlewis.github.io/reviews/", "https://gitbenlewis.github.io/reviews/#methodology",
+                 "https://pmc.ncbi.nlm.nih.gov/articles/PMC12095070/#Fig1"}
+        self.assertEqual(seen, {r["url"] for r in self.source["sources"]} | extra)
         self.assertEqual(len(self.pdf.outline), len(self.pdf.pages))
 
     def check_script(self, command):

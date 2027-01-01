@@ -29,6 +29,7 @@ const kitSites = {scf: 381, juxtamembrane: 557, pocket: 670, loop: 816};
 const links = new Set(['#paths', ...'ABCD'.split('').map(path => '#paths/' + path),
   ...data.investigations.map(lab => '#lab/' + lab.id), '#view', '#home', '#chapters', '#structures', '#pairs', '#downloads', '#kit',
   ...Object.keys(kitSites).map(mode => '#kit/' + mode),
+  'https://gitbenlewis.github.io/reviews/', 'https://gitbenlewis.github.io/reviews/#methodology',
   'https://creativecommons.org/licenses/by/4.0/', ...data.sources.map(s => s.url)]);
 for (const name of browsers) {
   links.add('#' + name);
@@ -90,6 +91,8 @@ async function contains(page, ...values) {
 
 async function checkOpening(page) {
   await page.locator('.rtk-plate').waitFor();
+  assert.match(await page.locator('.kit-readouts').innerText(), /ectodomains[\s\S]*Tyr703[\s\S]*24\.7 months[\s\S]*randomized dose/);
+  assert.match(await page.locator('.rtk-parallel').innerText(), /different subsets/);
   for (const mode of ['sequence', 'copy', 'stain']) {
     const item = record('assays', 'r-test-her2-' + mode);
     const button = page.locator('[data-test-mode="' + mode + '"]');

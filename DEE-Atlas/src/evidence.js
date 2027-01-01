@@ -7,7 +7,7 @@ function backgroundLinks() {
 function kPage(view = 'overview', detail) {
   const head = smallHead(crumb('kcnt1','KCNT1')+' / '+esc({phenotypes:'Presentations',cohorts:'Cohorts',mechanism:'Channel biology',evidence:'Treatment evidence',course:'Topics'}[view]||'Overview'));
   const top = title => head + `<h1 class="secondary">${title}</h1>`+kMenu(view);
-  if(view==='cohorts') return top('Reading two cohorts')+cohorts(detail);
+  if(view==='cohorts') return top('KCNT1 and migrating seizures')+cohorts(detail);
   if(view==='course') return top('KCNT1 topics')+courseList(true)+backgroundLinks();
   if(view==='phenotypes') return top('The spectrum of epilepsy')+
     `<div class="two splittext"><div><h2>Migrating focal seizures</h2><p>In epilepsy of infancy with migrating focal seizures (EIMFS), independent brain regions can become involved in sequence during one seizure. The onset criterion is under 12 months. Development can slow or regress. ${cite('eimfs eimfsEEG')}</p>

@@ -1,30 +1,30 @@
 [
   [
-    "Claim to test",
-    "“There is a 95% chance the method works, so only 5% of future studies can make a false claim.” Replace “works” with a binary endpoint, an observation window and a target rate before evaluating the statement."
+    "One decision after 20 outcomes",
+    "At a true rate p = 0.50, looking only at 20 outcomes gives a 5.7659% false-alarm probability. Adding a look at ten raises it to 8.8888%. Both exceed an illustrative 5% budget."
   ],
   [
-    "Assumptions · define the experiment",
-    "In a fictional one-arm study, everyone contributes one binary outcome. Assume independent observations with a common rate p, a Beta(1, 1) prior and complete follow-up. Declare success when Pr(p > 0.5 | data) reaches 0.95 at a scheduled look. Stop at first success."
+    "The observation model",
+    "This fictional one-arm study observes one complete binary outcome per participant. Assume independent outcomes with common probability p and a Beta(1, 1) prior. Stop at the first planned look where Pr(p > 0.5 | data) ≥ 0.95. There is no early stop for futility."
   ],
   [
-    "Given these data · a posterior probability",
-    "Eight successes at the first look of ten give Beta(9, 3). The posterior probability above one half is 0.967285. This describes uncertainty about p for the assumed model after this observation."
+    "The posterior after one sample",
+    "Eight successes in ten update the prior to Beta(9, 3). The posterior probability above one half is 0.967285. Seven successes give 0.88672. Thus the early boundary is eight. The final boundary is 14 successes in 20."
   ],
   [
-    "Across studies · a counterexample",
-    "Fix the true rate at 0.50. With one final look at 20 the boundary is 14 and the chance of declaring success is 5.7659%. Adding a look at ten with boundary eight raises this to 8.8888%. Of all studies, 5.46875% succeed early. Only paths still running can contribute later."
+    "First crossings at the null rate",
+    "Each of 1,048,576 possible complete sequences has equal probability when p = 0.50. A final look alone accepts 60,460. With two looks, 57,344 cross early and 35,862 more cross at 20. The sum is 93,206. Counting all continuations of an early stop gives its correct probability. No continuation gets a second decision. Mean enrollment is 19.453125."
   ],
   [
-    "Trade-off · choose what to compare",
-    "At p = 0.70 the two-look rule gives 64.91% power and uses 16.17 observations on average. The fixed rule gives 60.80% power with 20 observations. The null rates differ. Calibrate to a common false-alarm budget before attributing the gain to timing alone."
+    "Power depends on the error allowance",
+    "At p = 0.70, power is 60.80% with one look and 64.91% with two. Mean enrollment is 20 and 16.17. The schedules spend different amounts of false-alarm risk. A comparison under the 5% limit would first require recalibration."
   ],
   [
-    "Checks · look for other explanations",
-    "Repeat the calculation with a different prior and check how the boundaries move. Compare independent simulation with exact paths, allowing for Monte Carlo error. For ordered outcomes compare switch counts with replications. If success clusters over time, revisit the assumption of a common independent process."
+    "A stronger prior changes both boundaries",
+    "As a separate sensitivity analysis, a Beta(5, 5) prior gives 0.916466 above half after eight of ten. The first eligible counts rise to 9 and 15. At p = 0.50, false alarms fall to 2.0695% and 2.7147%. The prior would need justification before observing outcomes."
   ],
   [
-    "Recommendation · keep the two probabilities separate",
-    "Report the posterior conditional on the observed data and the false-alarm probability under the full rule. Do not promise a 5% false-alarm rate from the posterior threshold alone. This illustration has no prescriptive clinical meaning. See sources S01 and S12."
+    "Numerical and model checks",
+    "In 20,000 simulated studies at p = 0.50, the two-look rule with the original prior gives 8.77%, with Monte Carlo standard error 0.20 percentage points. Clustering or drift would change the path probabilities. The rule describes a fictional design and carries no clinical recommendation."
   ]
 ]

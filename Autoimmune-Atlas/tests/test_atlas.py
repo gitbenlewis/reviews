@@ -199,6 +199,9 @@ class Delivery(unittest.TestCase):
                     url = link["/A"]["/URI"]
                     self.assertTrue(url.startswith("https://") and "guide.invalid" not in url)
                     links.add(url)
+        self.assertIn("Benjamin Lewis", pdf.pages[0].extract_text())
+        self.assertTrue({"https://gitbenlewis.github.io/reviews/", "https://gitbenlewis.github.io/reviews/#methodology"} <= links)
+        self.assertIn("20550534", pdf.pages[0].extract_text())
         for ref in SOURCES.values():
             self.assertIn(ref["url"], links)
             if ref.get("correction"):

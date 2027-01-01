@@ -12,7 +12,10 @@ a:hover{color:var(--rust)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d96632;outline-offset:3px}
 .skip{position:absolute;top:-100px;background:white;padding:1em;z-index:5}
 .skip:focus{top:0}
-header,footer,main{width:min(1220px,91%);margin:auto}
+.credit{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.3rem;margin:auto;padding-top:.85rem;color:var(--mute);font-size:.9rem}
+.credit a:first-child{font-weight:600}
+@media(max-width:580px){.credit{justify-content:space-between;gap:.25rem .6rem;font-size:.84rem}}
+header,footer,main,.credit{width:min(1220px,91%);margin:auto}
 header,footer,.brand,nav,.down,#search,.row{display:flex;align-items:center;gap:1rem}
 header{height:84px;border-bottom:1px solid var(--line);gap:clamp(.6rem,2.3vw,2.3rem);font-size:.95rem}
 header a,.btn,.crumb a{text-decoration:none}

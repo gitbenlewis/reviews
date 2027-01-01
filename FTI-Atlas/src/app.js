@@ -181,9 +181,17 @@ function network(id, status) {
   const shortcuts = ['rheb','kras','progerin','spdl1'].map(name => get(substrates, 'b-protein-' + name));
   view.innerHTML = `<div class="hero"><div><div class="kicker"><i></i> 22 Dec 2026</div>
     <h1>Farnesyltransferase inhibitors</h1>
-    <p>Biology, mechanisms and therapeutic opportunities</p></div>
-    <div class="starts"><a href="#chapter/1" class="primary">Start reading <span aria-hidden="true">→</span></a>
+    <p>Blocking the same enzyme leaves different substrates with different routes to the membrane.</p></div>
+    <div class="starts"><a href="#chapter/1" class="primary">Discovery studies <span aria-hidden="true">→</span></a>
     <a href="#chapters">${D.chapters.length} chapters</a></div></div>
+    <section class="substrate-contrast" aria-label="Substrate-specific evidence">
+      <div><h2><a href="#network/b-protein-rheb/on">RHEB and mTORC1</a></h2>
+        Lonafarnib suppressed S6 phosphorylation. An engineered RHEB tail that accepts a geranylgeranyl group preserved the signal. The rescue tests the role of RHEB processing. ${cite(['b-rheb'])}</div>
+      <div><h2><a href="#network/b-protein-kras/on">RAS isoforms</a></h2>
+        In COS cells, K-Ras4A, K-Ras4B and N-Ras incorporated a geranylgeranyl group and remained in the membrane fraction. H-Ras lost its normal membrane association. ${cite(['b-ras'])}</div>
+      <div><h2><a href="#network/b-protein-progerin/on">Prelamin A and progerin</a></h2>
+        Mature lamin A loses the lipid-bearing segment. Progerin lacks the normal final cleavage site. Blocking new modification can improve nuclear shape in fibroblasts. Mortality is a separate clinical endpoint. ${cite(['b-lamin','b-fibro','d29710166'])}</div>
+    </section>
     <section class="lab" aria-labelledby="lab-title">
       <div class="controls"><div><span class="kicker">Interactive pathway</span><h2 id="lab-title">Fates of different FTase substrates</h2></div>
       <div class="choose"><label>Protein substrate<select id="substrate">${substrates.map(p => option(p.id,proteinName(p),chosen.id)).join('')}</select></label>
@@ -782,8 +790,9 @@ function render() {
   });
   resizeView = undefined;
   pages[route](id,detail);
-  document.title = `FTI Atlas · ${$('h1').textContent}`;
-  const section = route === 'chapter' && document.getElementById(`section-${detail}`);
+  document.title = `FTI Atlas · ${$('h1').textContent} · Benjamin Lewis`;
+  const section = route === 'chapter' ? document.getElementById(`section-${detail}`) :
+    page === 'network' && id && $('#substrate').value === id && $('.lab');
   if (section) {
     section.tabIndex = -1;
     section.focus({preventScroll:true});
@@ -803,6 +812,12 @@ document.addEventListener('keydown',e => {
   }
 });
 document.addEventListener('click',e => {
+  const jump = e.target.closest('.substrate-contrast a');
+  if (jump && jump.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    render();
+    return;
+  }
   const ref = e.target.closest('button[data-ref]');
   if (ref) {
     $('#citation-body').innerHTML = sourceInfo(sources.get(ref.dataset.ref),true);

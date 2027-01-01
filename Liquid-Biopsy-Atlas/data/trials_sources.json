@@ -30,9 +30,9 @@
     "year": 2025,
     "venue": "Nature Medicine",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41115959/",
-    "locator": "Trial design, reported marker strata and endpoint summary",
+    "locator": "Abstract, study design, median follow-up and rounded efficacy estimates",
     "access": "Indexed report and abstract",
-    "note": "Full article unavailable for inspection. Trial-group and congress records corroborate the negative stratum. A secondary review supports the positive-stratum percentages only.",
+    "note": "The abstract places 702 negatives beside 968 evaluable patients. Figure 1 distinguishes 968 tests from 961 participants in the survival analyses.",
     "doi": "10.1038/s41591-025-04030-w"
   },
   {
@@ -66,7 +66,7 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13631563/",
     "locator": "ctDNA discussion, paragraph citing reference 34",
     "access": "Secondary review, text excerpt and bibliographic record",
-    "note": "Cross-check for the two-year positive-stratum percentages only. The final trial report’s arm sizes and uncertainty remain unverified.",
+    "note": "A secondary check on the rounded positive-group rates. Figures 1 and 2 of the original report give the group sizes and hazard ratio.",
     "doi": "10.1002/mco2.71028"
   },
   {
@@ -76,9 +76,9 @@
     "year": 2026,
     "venue": "Nature Medicine",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13375530/",
-    "locator": "Patient cohort, Figs. 1–2, Extended Data Fig. 4, Table 3 and Methods",
+    "locator": "Methods, trial design. Table 1 and Figs. 1–2. Extended Data Fig. 4b. Results and Table 3, any grade 3 or higher adverse event.",
     "access": "Full article text via Europe PMC",
-    "note": "Separate the prespecified investigator assessment from the exploratory central review. The safety row uses the main text definition.",
+    "note": "Methods specifies stages I–IV and Table 1 lists those stages. The abstract says 0–IV. Table 3 counts any grade 3 or higher adverse event. The abstract uses a hematologic label for the same percentages.",
     "doi": "10.1038/s41591-026-04428-0"
   },
   {
@@ -154,10 +154,10 @@
     "authors": "Powles T et al.",
     "year": 2025,
     "venue": "Annals of Oncology · ESMO Congress",
-    "url": "https://www.annalsofoncology.org/article/S0923-7534%2825%2904879-3/fulltext",
-    "locator": "Results, final sentence on the 357 persistently negative participants",
-    "access": "Indexed congress abstract",
-    "note": "Confirms both monitored-group percentages. The figure footnote supplies the inclusion rule. This was an observed group.",
+    "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/LBA8.html.pdf",
+    "locator": "Page 1, Results, last sentence before the table",
+    "access": "ESMO 2025 congress PDF",
+    "note": "The 357 persistently negative participants received no study treatment. The abstract gives both observed rates. The presentation figure defines eligibility.",
     "doi": "10.1016/j.annonc.2025.09.109"
   },
   {
@@ -166,10 +166,10 @@
     "authors": "Tie J et al.",
     "year": 2025,
     "venue": "Annals of Oncology · ESMO Congress",
-    "url": "https://www.annalsofoncology.org/article/S0923-7534%2825%2904808-2/abstract",
-    "locator": "Methods and Results, negative stratum, assignment, margin and adverse events",
-    "access": "Indexed congress abstract",
-    "note": "Reports 45 months of follow-up. The journal report gives 47 months overall. Do not infer arm-specific safety denominators.",
+    "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/LBA9.html.pdf",
+    "locator": "Page 1, Methods and Results, negative group",
+    "access": "ESMO 2025 congress PDF",
+    "note": "Median follow-up was 45 months at the meeting and 47 months overall in the journal. Figure 1 distinguishes tested and analyzed patients. Table 3 specifies grades 3 and 4.",
     "doi": "10.1016/j.annonc.2025.09.038"
   },
   {
@@ -183,5 +183,75 @@
     "access": "Full manuscript via NCBI BioC",
     "note": "Prospective cohort. Treatment was chosen outside the marker comparison. The serial subset has a distinct denominator.",
     "doi": "10.1126/scitranslmed.aaf6219"
+  },
+  {
+    "id": "dynamic3-sap",
+    "title": "DYNAMIC-III protocol and statistical analysis plan",
+    "authors": "Tie J et al. · Analysis plan by Espinoza D",
+    "year": 2025,
+    "venue": "Nature Medicine · Supplementary information",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-025-04030-w/MediaObjects/41591_2025_4030_MOESM1_ESM.pdf#page=62",
+    "locator": "PDF p. 47, protocol v8, 18 Sep 2023. PDF pp. 62–63 and 66, statistical analysis plan v1, 11 Nov 2024, RFS and §8.5.",
+    "access": "Protocol and statistical analysis plan",
+    "note": "The protocol censored deaths other than those from colon cancer. The later plan counts all deaths, as does the published reporting summary. The stage III margin is 7.5 percentage points."
+  },
+  {
+    "id": "dynamic3-reporting",
+    "title": "DYNAMIC-III reporting summary",
+    "authors": "Tie J et al.",
+    "year": 2025,
+    "venue": "Nature Medicine · Reporting summary",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-025-04030-w/MediaObjects/41591_2025_4030_MOESM2_ESM.pdf#page=3",
+    "locator": "24 Sep 2025. PDF p. 2, sample size. PDF p. 3, data collection and outcomes.",
+    "access": "Authors’ reporting summary",
+    "note": "Enrollment of 1,040. Recurrence-free survival starts at assignment and includes confirmed recurrence or death from any cause. Censoring is at last follow-up."
+  },
+  {
+    "id": "dynamic3-fig1",
+    "title": "DYNAMIC-III · Participant flow",
+    "authors": "Tie J, Wang Y, Loree JM et al.",
+    "year": 2025,
+    "venue": "Nature Medicine",
+    "url": "https://www.nature.com/articles/s41591-025-04030-w/figures/1",
+    "locator": "Figure 1, allocation, postoperative testing and survival analyses",
+    "access": "Original journal figure",
+    "note": "Of 968 tested, 706 were negative and 262 positive. Seven withdrew before treatment. The two survival analyses include 702 and 259.",
+    "doi": "10.1038/s41591-025-04030-w"
+  },
+  {
+    "id": "dynamic3-fig2",
+    "title": "DYNAMIC-III · Recurrence-free survival",
+    "authors": "Tie J, Wang Y, Loree JM et al.",
+    "year": 2025,
+    "venue": "Nature Medicine",
+    "url": "https://www.nature.com/articles/s41591-025-04030-w/figures/2",
+    "locator": "Figure 2a–b, three-year negative group. Figure 2c–d, two-year positive group and overall hazard ratio.",
+    "access": "Original journal figure",
+    "note": "The curves start at assignment. The positive-group hazard ratio compares the arms over follow-up. It is a different quantity from the two-year percentages.",
+    "doi": "10.1038/s41591-025-04030-w"
+  },
+  {
+    "id": "dynamic3-tab2",
+    "title": "DYNAMIC-III · Treatment delivery",
+    "authors": "Tie J, Wang Y, Loree JM et al.",
+    "year": 2025,
+    "venue": "Nature Medicine",
+    "url": "https://www.nature.com/articles/s41591-025-04030-w/tables/2",
+    "locator": "Table 2, chemotherapy regimen received, first two columns",
+    "access": "Original journal table",
+    "note": "The negative group received 117 + 6 and 166 + 143 oxaliplatin doublets. Counts give 88.5% in standard care. The abstract gives 88.6%.",
+    "doi": "10.1038/s41591-025-04030-w"
+  },
+  {
+    "id": "dynamic3-tab3",
+    "title": "DYNAMIC-III · Treatment-related toxicity",
+    "authors": "Tie J, Wang Y, Loree JM et al.",
+    "year": 2025,
+    "venue": "Nature Medicine",
+    "url": "https://www.nature.com/articles/s41591-025-04030-w/tables/3",
+    "locator": "Table 3, grade 3 or 4 events of special interest and footnote a",
+    "access": "Original journal table",
+    "note": "The journal row counts 22 of 353 and 37 of 349 negative participants. The footnote mentions six grade 5 events separately.",
+    "doi": "10.1038/s41591-025-04030-w"
   }
 ]

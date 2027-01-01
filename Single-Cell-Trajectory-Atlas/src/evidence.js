@@ -78,9 +78,9 @@ function transport(){
  const list=range(n).map(j=>[`<button data-key="cluster" data-val="${j}">S${j+1}</button>`,T.labels[j],...T.counts.map(row=>row[j]),pct(run.distribution[j])]);
  return frame(caseBy('transport'),`<div class="controls toolbar">${choose('transport','Transport scenario',models.slice(1).map((m,i)=>[m,labels[i+1]]),selected)}
  ${choose('cluster','Source state',T.labels.map((name,i)=>'S'+(i+1)+' · '+name),k)}</div>
- <div class="split balanced"><section class="box stack"><h2>Recover day 17.5</h2>
+ <div class="split balanced"><section class="box stack"><h2>Cell states on day 17.5</h2>
  ${stat(total.map((v,i)=>[count(v),['Day 17 · fit','Day 17.5 · test','Day 18 · fit'][i]]))}
- <p>Prediction from flanking collections The local model uses 32 expression states. Each state is a cluster learned from days 17 and 18 in the serum arm.</p>
+ <p>The model groups serum-arm cells from days 17 and 18 into 32 expression states. Cells collected on day 17.5 are held out to assess how well each method recovers their distribution.</p>
  ${lines([freq[1],run.distribution,T.runs.mixture.distribution],['Observed','Transport','Mixture'],'State index S1 to S32 · arbitrary order','Fraction of cells',['#132f35','#cf6638','#0c8d84'])}
  <p class="small">The line connects state indices for comparison only. The horizontal axis has no time direction. See the state table for exact support.</p></section>
  <section class="box stack"><h2>Distance from the held-out collection</h2><p>Total variation is half the sum of absolute differences in state proportions. Zero means the same distribution. These scores come from this local calculation.</p>
@@ -107,7 +107,7 @@ function clones(){
  const mapping=['Monocyte','Neutrophil','Other','Undifferentiated'];
  return frame(caseBy('clones'),`<section class="box stack"><h2>Recovered families</h2>
  <div class="split balanced"><div class="stack tight">${table(['Collection','All cells','Assigned','Clones'],a.days.map(d=>['Day '+d[0],...d.slice(1).map(count)]),'LARRY in vitro experiment 1')}
- <p class="small">The experiment recovered ${count(a.cells)} cells. Only ${pct(a.days[0][2]/a.days[0][1],2)} of early cells had an assignment. A missing barcode gives no fate label.</p></div>
+ <p class="small">The <a class="evidence-link" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4185642">in vitro study</a> recovered ${count(a.cells)} cells. Only ${pct(a.days[0][2]/a.days[0][1],2)} of early cells had an assignment. A missing barcode gives no fate label.</p></div>
  <div class="stack tight">${table(['Required evidence','Clones','Of early'],[['Day 2',a.earlyClones],['Day 2 and day 6',a.both],['Any differentiated relative¹',a.mature],['Any monocyte or neutrophil¹',a.myeloid]].map(([s,v])=>[s,count(v),pct(v/a.earlyClones,2)]),'Changing clone eligibility')}
  <p class="small">¹ Among clones observed on days 2 and 6. A later member is a relative. The sequenced early cell itself was consumed by the assay.</p></div></div>
  ${detail('Recovery by early population and library',table(['Stratum','Cells','Assigned','Early clones','Recovered'],a.recovery.map(r=>[esc(r[1]),...r.slice(2).map(count)]),'Early clone recovery by acquisition stratum')+'<p class="small">Clones can span strata, so these rows are not additive. Retain the clone as the splitting unit.</p>')}</section>

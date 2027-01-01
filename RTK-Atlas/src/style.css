@@ -481,3 +481,7 @@ caption {text-align:left;color:var(--soft);font-size:15px;padding-bottom:10px}
   .scene-buttons .plain {font-size:14px;padding:8px 7px}
   #molecule {height:284px}
 }
+.library-credit{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem 1.1rem;flex-wrap:wrap;padding-top:.85rem;font-size:.9rem;line-height:1.45}
+.library-credit a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.library-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:640px){.library-credit{font-size:.86rem;gap:.36rem .72rem}.library-credit span:first-child{flex-basis:100%}}

@@ -62,7 +62,7 @@ All 114 PubMed or PubMed Central records matched Europe PMC metadata on normaliz
 
 ## Printable guide
 
-Reviewed all 18 US Letter pages. The case studies occupy pages 9–11. The guide numbers 68 sources independently of the interactive review. Source IDs connect the bibliography to the complete source table. All 150 internal links resolve to pages in the guide, and the 68 external destinations match their source records. The guide includes 12 outline entries and three embedded fonts.
+Reviewed all 18 US Letter pages. The case studies occupy pages 9–11. The guide numbers 69 sources independently of the interactive review. Source IDs connect the bibliography to the complete source table. All 155 internal links resolve to pages in the guide. The 70 external destinations include 69 cited sources and the library. The guide includes 12 outline entries and three embedded fonts.
 
 An early page 10 layout placed the short response table too close to the chart. After the correction, the chart and the four response fractions are legible and separate. Text extraction recovered 11/20, 10/19, 10/50 and 15/50. A geometry check over all pages found no clipped characters, missing glyph markers or substantial collisions between lines. Reproducibility was checked on macOS. The Linux Liberation font fallback has not been tested and may change line breaks and output bytes.
 
@@ -72,6 +72,6 @@ The catalog check and catalog tests passed with six published reviews. The stand
 
 | Release artifact | SHA-256 |
 | --- | --- |
-| [Offline atlas](index.html) | `95c4fa538d30c3942c07ab3da320a595ed7bc64da52ce4d38e9a4c079aa216db` |
-| [Printable guide](output/pdf/FTI-reference-guide.pdf) | `96e9a23aa93795a82be2c3659e2b40b21eef99567a3aad9b4a48457a0412c881` |
+| [Offline atlas](index.html) | `b29146bf23305f8cf910a2db27d90239860035a64516917edad6733bf8c8b670` |
+| [Printable guide](output/pdf/FTI-reference-guide.pdf) | `614c3cc2a18617ad787f2c1331072184606a5699eaef5f053df5f7246e4bbf45` |
 | [Evidence archive](output/data/FTI-evidence.zip) | `4a83bb3cdbff1ec8633cdb89b5122b0c2001267109812bc727e7e1a267732c50` |

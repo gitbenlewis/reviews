@@ -1,10 +1,12 @@
 # CAR-T therapy
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 [Open the interactive atlas](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/) · [Illustrated guide](output/pdf/CAR-T-reference-guide.pdf) · [Evidence archive](output/data/CAR-T-evidence.zip) · [Worked examples](output/data/CAR-T-examples.zip) · [Offline reader](index.html)
 
 **Interim systematic review · Evidence checked 29 December 2026 UTC**
 
-In ELIANA, 61 of 75 young people who received an infusion achieved remission within three months. The trial enrolled 92 participants. The review traces the difference between these populations through referral, treatment access, clinical outcomes and longer follow-up.
+The [ELIANA comparison](index.html#lab/2) shows how 61 remissions within three months give 81% of recipients and 66% of all enrollees. The [original report](https://pmc.ncbi.nlm.nih.gov/articles/PMC5996391/) describes both analyses in its efficacy section and the treatment flow in Figure 1. The [US label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aad3ba54-dfd3-4cb3-9e2b-c5ef89559189) uses a separate efficacy set in section 14.1, Table 11. These populations overlap.
 
 ## Review topics
 

@@ -164,8 +164,9 @@ def cover():
     text(L, 148, "Single-cell", 45, "Serif")
     text(L, 206, "communication", 50, "Italic", TEAL)
     text(L, 258, "analysis", 45, "Serif")
-    para(L, 310, "Trace a ligand from a fibroblast to a tumor cell. Use CellChat and NicheNet to examine different parts of the signal.",
-         span=451, size=15.2, lead=22)
+    text(L, 289, "Benjamin Lewis    /    Selected methods review", 11, "Bold", TEAL)
+    para(L, 320, "TGFB2 ranked first among 212 ligands for a tumor cell response. On the same cells, CellChat retained one of four receptor assemblies with a 10% trimmed mean and none with a trimean.",
+         span=481, size=13.3, lead=19)
     # An illustrative membrane cross-section, separate from the measured examples.
     c.saveState()
     path = c.beginPath()
@@ -198,12 +199,20 @@ def cover():
     for x, s, col in ((120,"FIBROBLAST",TEAL),(295,"LIGAND",RUST),(477,"TUMOR CELL",VIOLET)):
         text(x, 624, s, 10, "Bold", col, align=.5)
     c.restoreState()
-    text(L, 697, "Evidence for a fibroblast signal", 18, "Serif")
-    para(L, 724, "The proposed signaling route is a hypothesis.", size=11.5, lead=17, color=GRAY)
+    text(L, 685, "A possible route in head and neck tumors", 17.5, "Serif")
+    para(L, 710, "404 cancer-associated fibroblasts and 1,388 malignant cells from ten tumor labels. Only ACVR1 + TGFBR1 + TGFBR2 passed the unadjusted cutoff. Neither that score nor NicheNet’s ligand rank proves receptor assembly.", size=10.6, lead=14, color=GRAY)
+    text(L, 767, "Matched data · GSE103322", 9.6, "Bold", TEAL)
+    link(L, 751, 160, 19, "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103322")
+    text(R, 767, "Two models on the same cells    /    E", 9.6, "Bold", TEAL, align=1)
+    link(R-215, 751, 215, 19, "compare")
     line(L, 776, R, 776)
-    text(L, 801, "Open contents", 11, "Bold", TEAL)
-    link(L, 781, 95, 26, "contents")
-    text(R, 801, "29 December 2026", 10, "Bold", GRAY, align=1)
+    text(L, 801, "Contents", 9, "Bold", TEAL)
+    link(L, 781, 57, 26, "contents")
+    text(L+66, 801, "Scientific reviews", 9, "Bold", TEAL)
+    link(L+66, 781, 91, 26, "https://gitbenlewis.github.io/reviews/")
+    text(L+171, 801, "Methods & sources", 9, "Bold", TEAL)
+    link(L+171, 781, 100, 26, "https://gitbenlewis.github.io/reviews/#methodology")
+    text(R, 801, "Evidence through 29 Dec 2026", 9, "Bold", GRAY, align=1)
     c.showPage()
 
 
@@ -356,15 +365,17 @@ def nichenet(d):
 
 def compare(d):
     y = begin("compare", "E   /   Matched head and neck cells", "Two models on the same cells",
-              "Match the cells first. Here both tools use the same CAFs and malignant cells in the same direction. The original GEO group and the ten-tumor CAF subset remain distinct.", "#case/compare")
+              "404 cancer-associated fibroblasts (CAFs) and 1,388 malignant cells share ten tumor labels. The full GEO sample includes other cell groups.", "#case/compare")
     n = d["nichenet"]
     u = n["info"]
-    y = section(y, "Harmonize without double counting", f"An exact join recovered {u['sharedCells']:,} cells and {u['sharedGenes']:,} measured features. The symbol conversion changed {u['renamed']:,} names. Exclude all {u['ambiguous']} colliding rows in the matched run. CellChat uses ln(1 + TPM / 10), while NicheNet applies a mean TPM screen.")
-    y = grid(y, ["CAF ligand and receptor", "CellChat trimean", "10% trim", "NicheNet rank"],
-             [["TGFB2 · TGFBR1 + TGFBR2", "0", "0.000230", "1 of 212"],
-              ["CXCL12 · ACKR3", "0.130816", "0.120081", "4 of 212"]], [38, 23, 18, 21], 36)
-    y = section(y, "Read across the first row", f"CellChat scores a specific assembly in this direction. Changing its expression summary gives TGFB2 a small positive estimate with permutation p = 0.26. NicheNet ranks a ligand once, even with several possible receptors. Its corrected AUPR is {n['matched'][0]['corrected']:.6f} on {u['matchedUniverse']:,} evaluation rows.")
-    y = section(y, "Trace a hypothesis through the prior", "One route in the weighted prior links TGFB2 to TGFBR1, then SMAD3, then SERPINE1. Stored network weights have different meanings across layers. Multiplying the three weights does not reconstruct the learned target score.")
+    y = section(y, "Identical expression, different inputs", f"The two releases agree on {u['sharedCells']:,} cells and {u['sharedGenes']:,} features. Conversion renamed {u['renamed']:,} genes and excluded {u['ambiguous']} rows with ambiguous symbols. CellChat uses ln(1 + TPM / 10). NicheNet screens on mean TPM.")
+    y = grid(y, ["TGFB2 receptor genes", "Trimean", "10% trim", "Shuffle p (trim)"],
+             [["ACVR1 + TGFBR1 + TGFBR2", "0", "0.000886", "0.00"],
+              ["TGFBR1 + TGFBR2", "0", "0.000230", "0.26"],
+              ["ACVR1B + TGFBR2", "0", "0.000056", "0.08"],
+              ["ACVR1C + TGFBR2", "0", "0", "1.00"]], [42, 15, 20, 23], 24)
+    y = section(y, "Only the three-subunit prediction passes", "With 10% trimming, none of 100 shuffled scores exceeded the first score. CellChat assigns p = 1 to zero scores. A cutoff of unadjusted p < 0.05 per assembly leaves uncertainty. Shuffling cell labels cannot establish replication across tumors.")
+    y = section(y, "One rank for the ligand", f"NicheNet ranks TGFB2 first of 212 ligands for a partial epithelial-to-mesenchymal transition program. Its corrected area under the precision–recall curve is {n['matched'][0]['corrected']:.6f} on {u['matchedUniverse']:,} evaluation rows. Only TGFBR1 passes the receptor screen. A path in the prior does not identify the physical assembly.")
     for i, gene in enumerate(["TGFB2", "TGFBR1", "SMAD3", "SERPINE1"]):
         x = L+13+i*133
         box(x, y, 86, 33, MINT if i < 2 else PLUM, 6)
@@ -373,8 +384,8 @@ def compare(d):
             line(x+86, y+16, x+133, y+16, GRAY)
             line(x+128, y+12, x+133, y+16, GRAY)
             line(x+128, y+20, x+133, y+16, GRAY)
-    y = note(y+57, "Keep the two outputs separate", "For CXCL12 the route also has support in the trimean model. Either pattern still permits a different ligand, a different sender or a shared tissue program. Avoid combining the two outputs into a numerical average.", True)
-    end(y, (3, 6, 9, 10, 14, 22, 24))
+    y = note(y+49, "A different ligand in SCC9 cells", "Figure 4G–I of Puram et al. [1] reports a response to TGF-β3. An ACVR1-dependent response to TGF-β2 would help distinguish the two leading predictions.", True)
+    end(y, (1, 3, 6, 9, 10, 14, 22, 24))
 
 
 def paired(d):
@@ -586,7 +597,7 @@ def draw(d):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     c = Canvas(str(OUT), pagesize=A4, invariant=1, pageCompression=1)
     c.setTitle("Single-cell communication analysis · Illustrated field guide")
-    c.setAuthor("Systems biology · Reviews")
+    c.setAuthor("Benjamin Lewis")
     c.setSubject("Ligand and receptor analysis, CellChat, NicheNet and MultiNicheNet")
     index = {s["key"]: s["id"] for s in d["sources"]}
     cover()

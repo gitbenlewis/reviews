@@ -11,8 +11,16 @@ const root=path.resolve(__dirname,'..');
 // The catalog smoke test supplies a loaded page under its own URL prefix.
 async function smoke(page){
   const which=(sel)=>page.locator(sel).first();
+  assert.match(await page.title(),/CAR-T therapy · Benjamin Lewis/);
+  assert.match(await which('.review-credit').innerText(),/Interim systematic review/);
+  const screening=await page.evaluate(()=>[A.flow.status.unreviewed,A.flow.report_keys].map(n=>n.toLocaleString('en-US')).join(' of '));
+  assert.ok((await which('.status').innerText()).includes(screening));
+  assert.match(await which('.hero p.small a').getAttribute('href'),/PMC5996391/);
+  await which('#home-demo [data-value=label]').press('Enter');
+  assert.match(await which('#home-demo').innerText(),/52 of 63 people/);
   await which('[data-value=enrolled]').press('Enter');
   assert.match(await which('#home-demo').innerText(),/66\.3%/);
+  assert.match(await which('#home-demo').innerText(),/Table S3 could not/);
   await which('[data-ref=C1]').press('Enter');
   await page.locator('dialog[open]').waitFor();
   assert.match(await which('dialog a').getAttribute('href'),/^https:\/\//);
@@ -66,6 +74,7 @@ async function inspect(page,wide){
       try{
         history.replaceState(null,'','#'+r);
         route();
+        if(!document.title.endsWith('CAR-T therapy · Benjamin Lewis'))issues.push('Missing topic or author '+r);
         if(!main.querySelector('h1')||/Page unavailable/.test(main.textContent)&&r!=='decision-not-found')issues.push('Missing '+r);
         if(/\bundefined\b|\[object Object\]|\bNaN\b/.test(main.textContent))issues.push('Missing value '+r);
         if(document.documentElement.scrollWidth>innerWidth+1)issues.push('Overflow '+r+' '+document.documentElement.scrollWidth);

@@ -28,12 +28,26 @@ class Controls {
   button(key,to,label) { this.html+=`<button class="primary" data-set="${key}" data-to="${to}">${e(label)}</button>`; }
 }
 
+function analysisHeading(l){
+  if(l.id===14&&state.get('sample')==='voice')
+    return ['Observed · Parkinsons Telemonitoring','A new speaker changes the error','On 5,875 recordings from 42 people, participant-weighted mean absolute error rises from 6.57 to 7.03 motor-score points with whole-speaker folds. Scores are interpolated.','D2','UCI · subject#, motor_UPDRS and the 16 voice measures. Original analysis in mixed.py, voice.'];
+  if(l.id===14&&state.get('sample')==='growth')
+    return ['Observed · ChickWeight','Growth trajectories in unseen chicks','The 578 measurements come from 50 chicks. Holding out a chick removes its full growth history, including its earliest weight.','D3','Format · weight, Time, Chick and Diet. Original analysis in mixed.py, growth.'];
+  if(l.id===16&&['observed','ph','score'].includes(state.get('panel')))
+    return ['Observed · NCCTG lung','Survival over recorded follow-up','In 228 records with 165 deaths, the age-adjusted hazard ratio for recorded female versus male sex was 0.60 (95% Wald interval 0.43 to 0.83). This is a full-sample association.','D4','Format · time in days, status 2 for death, age and sex. The data dictionary does not specify the clinical time origin. Original analysis in survival.R.'];
+  if(l.id===16&&state.get('panel')==='vary')
+    return ['Simulated · changing hazards','A constant coefficient can hide a reversal','Different effects early and late can yield a single fitted ratio that describes neither period.','D14','Schoenfeld diagnostics · cox.zph. The simulated records in survival.R are separate from the lung data.'];
+  if(l.id===2&&state.get('held')==='1')
+    return [l.source,'184 forecasts with fixed models','On the later dates the weekly baseline missed by 1,129.79 rentals per day on average. Ridge missed by 879.34 and least squares by 880.10.',l.primary,l.origin];
+  return [l.source,l.title,l.intro,l.primary,l.origin];
+}
 function lab(l){
   const c=new Controls(), ex=Math.ceil(l.id/2);
   const result=experiments[l.id-1](c);
+  const [source,title,intro,primary,origin]=analysisHeading(l);
   return `<nav class="crumb">${link('labs','Analyses')} <span>/</span> ${e(exercises[ex-1])}</nav>
-  <section class="lab-heading"><p class="eyebrow">${e(l.source)}</p><h1>${e(l.title)}</h1>
-  <p class="lead">${e(l.intro)}</p></section>
+  <section class="lab-heading"><p class="eyebrow">${e(source)}</p><h1>${e(title)}</h1>
+  <p class="lead">${e(intro)}</p>${evidenceAt(primary,origin)}${l.id===1?forecastPanel():''}</section>
   <div class="workbench">
     <aside class="controls"><div class="control-head"><h2>Inputs</h2><button data-reset>Reset</button></div>
     <p>${e(l.action)}</p>${c.html}</aside>
@@ -380,7 +394,7 @@ function pooling(c){
 function groups(c){
   const sample=c.choose('sample','Study',[['visits','Simulated visits'],['voice','Repeated voice recordings'],['growth','Chick growth']],'visits');
   if(sample==='visits'){
-    const target=c.choose('target','Question',[['later','Known person'],['new','New person']],'later',true);
+    const target=c.choose('target','Prediction target',[['later','Known person'],['new','New person']],'later',true);
     const test=D.visits.filter(r=>r.split===target);
     const rows=test.map(r=>{
       const past=D.visits.filter(v=>v.person===r.person&&v.split==='past').map(v=>v.y);
@@ -611,9 +625,9 @@ function forecastCase(c){
   const reuse=c.check('reuse','Revised model after reviewing final results')||state.get('revised')==='1';
   const memo=`<div class="case-paper"><span class="eyebrow">Capital Bikeshare · 1 July 2012</span>
     <h2>Forecasting before opening</h2>
-    <p>Yesterday’s count was 5,687. The previous Sunday had 6,891 rentals. Both were known before the first ride. The same-day casual and registered counts sum to the target and arrive too late to guide staffing.</p></div>`;
+    <p>Yesterday’s count was 5,687. The previous Sunday had 6,891 rentals. The analysis assumes both were available by opening. The source gives dates without publication times. The same-day casual and registered counts sum to the target and arrive too late to guide staffing.</p></div>`;
   const design=[
-    ['Input timing','The same-day counts reconstruct observed demand. Lagged counts can support a forecast.'],
+    ['Input timing','The same-day counts reconstruct recorded rentals. Lagged counts can support a forecast.'],
     ['Data split','Shuffling dates allows future observations to inform earlier predictions. Training on earlier dates preserves chronology.'],
     ['Model selection','Choosing among 22 settings on the final period would use those outcomes for tuning. The archived comparison selected settings on development dates.'],
     ['Linear model','An intercept provides a baseline level. Including one and comparing linear fits under a shared split are both valid.'],
@@ -627,12 +641,14 @@ function forecastCase(c){
     return [g,a.length,s.mae,score(y,a.map(r=>r.seasonal)).mae,s.bias];
   });
   const message=reuse?'Exploratory. A revision informed by these results needs assessment on new future dates.':'The archived model choice preceded final scoring. Alternative forecasts made after seeing these results are exploratory.';
-  const conclusion='The same-day model cannot support a staffing decision. The ridge comparison supports further evaluation in this system. It does not establish performance in a different city.';
+  const conclusion='The same-day model cannot support a staffing decision. Ridge outperformed the weekly baseline here. Its 0.76-rental advantage over least squares gives little evidence of a lasting difference. It does not establish performance in a different city.';
   const locked='Use the calendar, lag 7 and lag 1 with training-only standardization. Development selected ridge with alpha 1 by MAE in three expanding 90-day windows. Freeze through 30 June 2012 and update the available lags each morning.';
   const evidence='Across '+final.length+' days from 1 July through 31 December 2012 the ridge MAE was '+num(v.ridge.mae)+' versus '+num(v.seasonal.mae)+' for the previous week. Change '+num(ci.change)+' rentals. A descriptive 95% moving-block interval runs from '+num(ci.bounds[0])+' to '+num(ci.bounds[1])+'. It conditions on these fitted models and 2,000 paired seven-day resamples.';
   const scoreTable=modelKeys.map(k=>[familyNames[k],...measures(v[k])]);
   reportText=[
     '# One-day demand forecast · model review',
+    'Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)',
+    'Selected methods review · Evidence through 29 December 2026',
     'Estimate total daily rentals at opening for the same Capital Bikeshare system. One day is the scoring unit. Assume yesterday’s final counts are available.',
     '## Design and interpretation',
     ...design.map(([name,why])=>'**'+name+'**. '+why),
@@ -644,6 +660,7 @@ function forecastCase(c){
     ['Group | Days | Ridge MAE | Baseline MAE | Signed ridge error','--- | --- | --- | --- | ---',...groups.map(r=>r.map((v,i)=>i>1?num(v):v).join(' | '))].join('\n'),
     '## Decision',conclusion,
     'Evaluate by date on the same future block. Check staffing costs, reporting delays and drift before deployment. A different city or new-user claim needs separate data. Small time groups can give unstable estimates.',
+    'Original analysis in analysis/forecast.py, design, select, assess and block_interval. Daily paired errors from data/predictions/bike.csv. Source variables in day.csv include casual, registered and cnt. Only earlier counts and calendar terms enter the prospective comparison.',
     'Data adapted from H. Fanaee-T (2013), Bike Sharing, UCI. https://doi.org/10.24432/C5W894 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/'
   ].join('\n\n')+'\n';
   return memo+metrics(['Alternative forecast',guess],['Observed',z.actual],['Absolute error',Math.abs(guess-z.actual)])+

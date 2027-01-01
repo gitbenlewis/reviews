@@ -36,7 +36,7 @@ function patch(patch,replace=true){
 function link(path,label,cls='link'){return `<a class="${cls}" href="#${esc(path)}">${esc(label)}</a>`}
 function button(path,label,alt=false){return link(path,label,'action'+(alt?' alt':''))}
 function external(address,text){
-  return `<a href="${esc(address)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+  return `<a href="${esc(address)}" target="_blank" rel="noopener noreferrer">${esc(text)}&nbsp;↗</a>`;
 }
 function field(name,label,values,value='',all=''){
   return `<label class="field">${esc(label)}<select name="${name}">${opts(all?[['',all],...values]:values,value)}</select></label>`;
@@ -81,12 +81,17 @@ function pageSlice(rows,draw,noun,n=12){
   return `<div class="spread"><strong>${count(rows.length)} ${esc(noun)}</strong>${controls}</div>${draw(row)}${controls?`<div class="spread long">${controls}</div>`:''}`;
 }
 function details(rows){return `<dl>${rows.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`}
+function reportLink(id,locator){
+  const source=srcMap.get(id);
+  return external(source.url,source.author+' · '+locator);
+}
 function home(){
   return `<section class="hero">
-  <div><div class="eyebrow">Cellular immunotherapy</div><h1>CAR-T therapy</h1>
-  <p class="dek">A chimeric antigen receptor gives a T cell a new way to recognize a target. The choice of target affects both treatment response and the risk to healthy tissue.</p>
-  <div class="actions">${button('chapter/1','Follow a patient →')}${link('technology','Compare technologies')}</div>
-  <div class="status"><span>${link('review','Systematic review in progress')}<br>Evidence checked 29 December 2026</span></div></div>
+  <div><div class="eyebrow">B-cell acute lymphoblastic leukemia · ELIANA</div><h1>CAR-T therapy</h1>
+  <p class="dek">In ELIANA, 61 of 75 young people who received CAR T cells achieved remission within three months. Counting all 92 enrolled lowers the estimate from 81% to 66%.</p>
+  <p class="small">${reportLink('C1','Figure 1 and Efficacy')} · 25 April 2017 cutoff</p>
+  <p class="status"><span>Screening is incomplete. ${link('audit?status=unreviewed',count(A.flow.status.unreviewed)+' of '+count(A.flow.report_keys)+' report keys')} await an eligibility decision. The studies summarized here favor readily available reports.</span></p>
+  <div class="actions">${button('lab/2','Compare analysis groups →')}${link('technology','Compare technologies')}${link('chapter/1','Cells after infusion')}</div></div>
   <figure class="plate">${$('#cover').innerHTML}</figure></section>
   <section class="section">${heading('Remission after infusion and enrollment in ELIANA',link('lab/2','Explore the ELIANA trial →'))}<div id="home-demo">${remission(state().q.group,true)}</div></section>
   <section class="section">${heading('Treatment, technology and evidence',link('glossary','Open glossary →'))}
@@ -104,6 +109,7 @@ function chapter(c){
   const part=A.parts[c.part-1], prev=A.chapters[c.id-2], next=A.chapters[c.id];
   return crumb('course','Chapters',link('glossary','Glossary'))+head(part.title,c.title)+
   `<article class="layout"><div><div class="reading"><p class="lead">${esc(c.lead)}</p><p>${esc(c.text)}</p><p>${esc(c.more)}</p>
+  ${c.evidence?`<p class="small source-locator">${c.evidence.map(([id,locator])=>reportLink(id,locator)).join(' · ')}</p>`:''}
   <details><summary>${esc(c.detailTitle)}</summary><p>${esc(c.detail)}</p></details>${tip('Limits of the evidence',c.limit,'cut')}</div>
   ${refs(c.refs)}<div class="actions">${button(c.route,activityTitle(c.route)+' →',true)}</div></div>
   <aside><figure class="exhibit">${chapterPlate(c)}${caption('Plate '+pad(c.id),c.caption)}${plateData(c.id)}</figure>
@@ -239,7 +245,9 @@ function outcome(o){
   <h3>${esc(o.measure)}</h3><div class="spread"><span class="report">${esc(o.result)}</span>${fraction?`<span class="tag cool">${esc(fraction)}</span>`:''}</div>
   <div class="small">${esc(o.interval)}</div>
   ${details([['Analysis population',o.group],['Window',o.time],['Time origin',o.origin],['Data cutoff or follow-up',o.cutoff]])}
-  <p class="small">${esc(o.note)}</p>${link('study/'+o.id.slice(0,-4)+'?outcome='+o.id,'Link to this result','small')}</article>`;
+  <p class="small">${esc(o.note)}</p>
+  <p class="small source-locator">${reportLink(o.ref,srcMap.get(o.ref).year)} · ${esc(srcMap.get(o.ref).locator)}</p>
+  ${link('study/'+o.id.slice(0,-4)+'?outcome='+o.id,'Link to this result','small')}</article>`;
 }
 function study(s,q){
   if(!s)return missing();
@@ -410,9 +418,10 @@ function review(){
   const f=A.flow;
   const rail=[[f.hits,'Search occurrences'],[f.identifiers,'Unique identifiers'],[f.indexed_report_keys,'Indexed report keys'],[f.report_keys,'Keys after other searches']];
   const routes=Object.keys(f.status);
-  return head('Methods · 29 December 2026','How the review works','The first track maps the CAR-T technologies researchers have described or tested. The second examines outcomes for people referred for or treated with these therapies. The two evidence sets overlap.')+refNav('review')+
-    `<section class="layout long"><div><h2>Screening is in progress</h2>
-    <p class="lead">${count(f.status.unreviewed)} of ${count(f.report_keys)} report keys have no eligibility decision. This is an interim systematic review. The selection still favors familiar trials and designs with available reports.</p>
+  return head('Eligibility and evidence gaps','Screening is in progress',count(f.status.unreviewed)+' of '+count(f.report_keys)+' report keys have no eligibility decision. Selection still favors familiar trials and accessible reports.')+
+    `<p>${link('lab/2','ELIANA by analysis population')}. The same 61 remissions within three months represent 81% of 75 recipients and 66% of 92 enrollees. ${reportLink('C1','Fig. 1 and Efficacy')}</p>`+refNav('review')+
+    `<section class="layout long"><div><h2>Technology and clinical outcomes</h2>
+    <p class="lead">A receptor design can appear in a cell model, a patient series and a randomized study. Each supports a different conclusion. A report can contribute to both evidence tracks.</p>
     <p>We searched without a disease, age, language or positive-result restriction. Track A describes identifiable technologies, including experimental models. Track B follows clinical populations. One paper can inform both. An early signal can justify further review without establishing clinical benefit.</p>
     <p>The local protocol was written after exploratory reading and before formal selection. It is unregistered. AI reviewers screened records in separate passes. They assessed titles and available abstracts in a clinical subset and routed additional titles separately. No independent human review or complete double extraction has taken place.</p></div>
     <aside><div class="panel"><div class="kicker">Inspect the evidence</div>${listline('lab/12','01','Audit a claim')}${listline('audit','02','Read screening decisions')}${listline('synthesis','03','Check randomized results')}${listline('downloads','04','Download protocol, searches and tables')}</div></aside></section>
@@ -653,7 +662,7 @@ function route(){
     if(a.getAttribute('href')==='#'+section)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  document.title=($('h1',main)?.textContent||'CAR-T therapy')+' · CAR-T Atlas';
+  document.title=(page==='home'?'':($('h1',main)?.textContent||'Study evidence')+' · ')+'CAR-T therapy · Benjamin Lewis';
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
 }

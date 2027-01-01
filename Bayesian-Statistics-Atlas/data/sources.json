@@ -210,7 +210,7 @@
     "id": "S07",
     "title": "Out-of-sample evaluation",
     "lessons": "12, 19–24, 36",
-    "limit": "The atlas refits each held-out site exactly. It computes no Pareto diagnostic on the six sites.",
+    "limit": "The atlas refits each omitted site. The paper’s erratum corrects references and Pareto notation. No Pareto estimate enters these site scores.",
     "reviewed": "2026-12-29",
     "claims": [
       {
@@ -239,6 +239,15 @@
         "locator": "Diagnostic thresholds and recommendations",
         "kind": "loo documentation",
         "url": "https://mc-stan.org/loo/reference/pareto-k-diagnostic.html"
+      },
+      {
+        "id": "S07.4",
+        "claim": "The correction distinguishes the estimated Pareto shape from its population value.",
+        "ref": "Vehtari, Gelman & Gabry. Erratum to Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing 27, 1433",
+        "year": "2017",
+        "locator": "Figure 1 caption and panel c, and panels 5a–11a. DOI 10.1007/s11222-016-9709-3",
+        "kind": "Publisher correction",
+        "url": "https://link.springer.com/article/10.1007/s11222-016-9709-3"
       }
     ]
   },
@@ -377,11 +386,11 @@
     "claims": [
       {
         "id": "S11.1",
-        "claim": "Power priors incorporate historical information through a likelihood exponent.",
+        "claim": "Ibrahim and Chen describe power priors for regression. The fixed discount construction below is documented in the later methods paper.",
         "ref": "Ibrahim & Chen. Power prior distributions for regression models. Statistical Science 15, 46–60",
         "year": "2000",
-        "locator": "DOI 10.1214/ss/1009212673, abstract and bibliographic record",
-        "kind": "Journal record",
+        "locator": "DOI 10.1214/ss/1009212673. Crossref title and year",
+        "kind": "Bibliographic record",
         "url": "https://doi.org/10.1214/ss/1009212673"
       },
       {
@@ -389,8 +398,8 @@
         "claim": "With a fixed discount, combine the powered likelihood and an initial prior before adding current data.",
         "ref": "Ibrahim et al. The Power Prior: Theory and Applications. Statistics in Medicine 34, 3724–3749",
         "year": "2015",
-        "locator": "section 2, equations 2.1–2.2, indexed extract",
-        "kind": "Indexed excerpt",
+        "locator": "Section 2, equations 2.1–2.2. DOI 10.1002/sim.6728",
+        "kind": "Full manuscript via PMC",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4626399/"
       },
       {
@@ -399,8 +408,8 @@
         "ref": "Schmidli et al. Robust meta-analytic-predictive priors in clinical trials with historical control information. Biometrics 70, 1023–1032",
         "year": "2014",
         "locator": "Abstract, DOI 10.1111/biom.12242",
-        "kind": "Publisher abstract",
-        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/biom.12242"
+        "kind": "Indexed abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25355546/"
       }
     ]
   },
@@ -408,7 +417,7 @@
     "id": "S12",
     "title": "Trial design and reporting",
     "lessons": "28–36",
-    "limit": "US draft guidance, nonbinding and subject to change. The numerical thresholds and schedules in this atlas are invented, with no regulatory endorsement.",
+    "limit": "The US guidance is a nonbinding draft. The methods papers discuss design principles. The thresholds, counts and probabilities here are original fictional examples.",
     "reviewed": "2026-12-29",
     "claims": [
       {
@@ -425,9 +434,27 @@
         "claim": "Review the success criterion together with repeated-study properties, prior justification, estimands, missing data, computation and reporting.",
         "ref": "US Food and Drug Administration. Draft guidance for industry",
         "year": "January 2026",
-        "locator": "sections IV–VIII, pp. 5–21, draft for comment",
+        "locator": "Section IV.B, pp. 8–10, operating characteristics. Sections V–VIII, prior, estimand, computation and reporting. Draft for comment",
         "kind": "Official PDF",
         "url": "https://www.fda.gov/media/190505/download"
+      },
+      {
+        "id": "S12.3",
+        "claim": "An interim opportunity for early success can change the probability of a false declaration at a fixed true rate.",
+        "ref": "Ryan, Brock, Gates & Slade. Do we need to adjust for interim analyses in a Bayesian adaptive trial design? BMC Medical Research Methodology 20, 150",
+        "year": "2020",
+        "locator": "Methods and Results, case study 2, binary outcome and Fig. 3. DOI 10.1186/s12874-020-01042-7",
+        "kind": "Full text",
+        "url": "https://link.springer.com/article/10.1186/s12874-020-01042-7"
+      },
+      {
+        "id": "S12.4",
+        "claim": "A design can be chosen under explicit constraints on its repeated-study behavior.",
+        "ref": "Ventz & Trippa. Bayesian designs and the control of frequentist characteristics. Biometrics",
+        "year": "2015",
+        "locator": "Abstract, design constraints. PMID 25196832. DOI 10.1111/biom.12226",
+        "kind": "Indexed abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25196832/"
       }
     ]
   },

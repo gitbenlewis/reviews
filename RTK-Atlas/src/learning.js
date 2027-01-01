@@ -44,13 +44,13 @@ function learningTools({D,view,heading,cite,esc,link,opts,select,href,replace}) 
     return `<section class="learning-overview"><div class="lesson-head"><h2>KIT from four perspectives</h2>${link('chapters','Browse all '+D.chapters.length+' chapters')}</div>${menu()}</section>`;
   }
   function unknown() {
-    document.title='Research themes · RTK Atlas';
+    document.title='Research themes · RTK Atlas · Benjamin Lewis';
     view.innerHTML=heading('Research themes','This example could not be found','The examples are grouped by theme.')+menu();
   }
   function paths(id,...extra){
     const r=routes.find(t=>t.id===(id??'A'));
     if(!r||extra.length)return unknown();
-    document.title=r.name+' · RTK Atlas';
+    document.title=r.name+' · RTK Atlas · Benjamin Lewis';
     const detail=kitRegions[r.kit];
     view.innerHTML=heading('Research themes · KIT','The meaning of a positive KIT stain',
       'A stain detects the protein. Ligand supply, receptor activation, tumor dependence and treatment benefit each require different evidence.')+menu(r)+
@@ -75,7 +75,7 @@ function learningTools({D,view,heading,cite,esc,link,opts,select,href,replace}) 
     if(!entry)return unknown();
     const r=routes.find(route=>route.id===id[0]);
     const next=D.investigations[D.investigations.indexOf(entry)+1];
-    document.title=entry.title+' · RTK Atlas';
+    document.title=entry.title+' · RTK Atlas · Benjamin Lewis';
     view.innerHTML=`<nav class="lesson-crumb" aria-label="Example navigation">${href(pathLink(r),'← '+r.name)}
       ${select('lesson-select','Example',opts(D.investigations,l=>l.id,l=>l.title,id))}</nav>
       <section class="lesson" data-lesson="${id}">

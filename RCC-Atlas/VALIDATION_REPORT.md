@@ -12,7 +12,7 @@
 | [Biology](https://gitbenlewis.github.io/reviews/RCC-Atlas/#subtypes) | 11 anatomical sites, 26 assays, 28 tumor entities and comparisons, 13 variant examples, 13 pathways and two experimental structures. |
 | [Populations](https://gitbenlewis.github.io/reviews/RCC-Atlas/#labs/cohorts) | Eight study or project views. The three TCGA project views overlap the pathology-reviewed study, and the TRACERx analyses share participants. |
 | [Clinical evidence](https://gitbenlewis.github.io/reviews/RCC-Atlas/#trials) | 138 analysis records, 20 therapy profiles and 18 dated US decisions. Of the records, 133 cite 53 distinct ClinicalTrials.gov identifiers, one cites the Chinese Clinical Trial Registry and four list no registration number. |
-| [Evidence archive](output/data/RCC-evidence.zip) | 34 CSVs with 8,843 rows including sources. All keys, 75,762 cells, missing values, field names and citation joins checked against the reader. |
+| [Evidence archive](output/data/RCC-evidence.zip) | 34 CSVs with 8,845 rows including sources. All keys, 75,778 cells, missing values, field names and citation joins checked against the reader. |
 | [Exercise archive](output/data/RCC-examples.zip) | Four language options, instructions and seven tables. After extraction to a folder with spaces, Python and base R produced identical tab-separated output for five exercises, 56 rows plus a header. |
 | [Printable guide](output/pdf/RCC-reference-guide.pdf) | 67 US Letter pages, eight illustrated plates, all chapter sections, the ten cases and all source locators. |
 
@@ -20,10 +20,10 @@ These counts describe this edition. The tests verify the relationships between r
 
 ## Source identity and access
 
-The build combined 334 citation records into [328 numbered sources](output/data/sources.csv) by exact URL, retained the distinct locations and assigned numbers in reading order. A separate check reconciled the CSVs, reference index, source dialogs, return links and printed destinations. Numbered chapter citations link to the source register.
+The build combined 336 citation records into [330 numbered sources](output/data/sources.csv) by exact URL, retained the distinct locations and assigned numbers in reading order. A separate check reconciled the CSVs, reference index, source dialogs, return links and printed destinations. Numbered chapter citations link to the source register.
 
 1. Retrieved the 217 distinct PubMed records through [Europe PMC](https://europepmc.org/). Compared normalized titles, author attribution and dates, including publication online before issue assignment. Checked the 53 NCT identifiers against [ClinicalTrials.gov](https://clinicaltrials.gov/) and ChiCTR2000032947 against the [radiotherapy publication](https://pubmed.ncbi.nlm.nih.gov/43098276/). Two rows share a [Mayo Clinic series](https://pubmed.ncbi.nlm.nih.gov/31060824/). Two others cite [surveillance](https://pubmed.ncbi.nlm.nih.gov/27498080/) and [collecting duct](https://pubmed.ncbi.nlm.nih.gov/17437788/) reports whose abstracts supply no registry number. A bibliographic match establishes identity only. The targeted numerical checks below use the reports and regulatory documents.
-2. Requested the other 111 source URLs. Of 107 HTTP 200 responses, 28 showed a browser verification page and two led to publisher redirect pages. Four requests returned HTTP 403. These included the ASCO follow-ups for LITESPARK-004, TiNivo-2 and CA209-9KU and the ESMO REPRINT report. A successful HTTP response alone does not establish access to the paper.
+2. In the initial link check, requested the 111 other source URLs then listed. Of 107 HTTP 200 responses, 28 showed a browser verification page and two led to publisher redirect pages. Four requests returned HTTP 403. These included the ASCO follow-ups for LITESPARK-004, TiNivo-2 and CA209-9KU and the ESMO REPRINT report. A successful HTTP response alone does not establish access to the paper.
 3. Reconciled seven meeting records through [Crossref](https://www.crossref.org/), including the abstract number prefixed to the KEYNOTE-B61 title. Checked the registry, transcript and ClinVar identifiers independently through structured records. For restricted reports, the reader identifies which figures came from a primary abstract, investigator report or meeting coverage. No claim of unrestricted full-text access is made.
 4. Reviewed the [EAU 2026 pathology chapter](https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology), [diagnostic chapter](https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation), [treatment chapter](https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management), [NCI hereditary cancer review](https://www.cancer.gov/types/kidney/hp/renal-cell-carcinoma-genetics) and the papers linked to individual entities. Checked grading scope, sarcomatoid and rhabdoid features, molecular confirmation, differential diagnoses and the distinction between tumor and germline testing. Historical papillary categories stay attached to their source studies.
 
@@ -56,6 +56,7 @@ The build combined 334 citation records into [328 numbered sources](output/data/
 4. **Histology and safety.** [SUNNIFORECAST](https://pubmed.ncbi.nlm.nih.gov/42235464/) reports 127 centrally confirmed papillary cases. The listed reclassifications from 173 local diagnoses, with 56 removed and three added, do not reconcile to 127. Kept the reported analysis population and distinguished the treated groups. The [hereditary and sporadic papillary cohorts](https://pubmed.ncbi.nlm.nih.gov/40532152/) retain 31/43 and 14/40 separately. Their shared safety population cannot support a rate for either subgroup by itself.
 5. **Repeated and early reports.** [CA209-9KU](https://doi.org/10.1200/JCO.2026.44.16_suppl.4521) expanded cohort 1 from 40 to 53. Its seven-person chromophobe cohort retains an explicit zero response count. [PAPMET2](https://doi.org/10.1016/j.annonc.2026.08.3844) and [REPRINT](https://doi.org/10.1016/j.annonc.2026.08.3865) have incomplete safety detail in the accessible primary excerpts. The [renal medullary carcinoma protocol](https://cdn.clinicaltrials.gov/large-docs/58/NCT03274258/Prot_SAP_000.pdf) counts subsequent therapy in its progression endpoint.
 6. **Unreported outcomes.** The records for [PROBE](https://gitbenlewis.github.io/reviews/RCC-Atlas/#trials/c-probe), [SAMETA](https://gitbenlewis.github.io/reviews/RCC-Atlas/#trials/c-sameta) and [STELLAR-304](https://gitbenlewis.github.io/reviews/RCC-Atlas/#trials/c-stellar304-pfs) represent four planned analyses with no results posted in the checked registries. Across the trial table, 17 rows contain both response numerator and denominator. Blank fields remain blank when a report lacks a supported pair. The examples never infer counts from rounded percentages.
+7. **Assignment and exposure.** In CLEAR, the [primary report](https://pubmed.ncbi.nlm.nih.gov/33616314/) and [participant flow](https://clinicaltrials.gov/study/NCT02811861?tab=results) distinguish 355 assigned to lenvatinib plus pembrolizumab from 352 treated. In the lenvatinib plus everolimus and sunitinib arms, 357 and 357 were assigned and 355 and 340 were treated.
 
 ## Local verification
 
@@ -66,7 +67,7 @@ The build combined 334 citation records into [328 numbered sources](output/data/
 | Earlier lab checks | Each engine and width passed 59 control interactions and a separate sweep of 725 states. Covered sampling, all specimens and oxygen states, structures, study denominators, expression, 80 combinations of extent and context, both follow-up series, the full set of trial reports and all worked comparisons in either order. A separate review covered 192 sampling states and 1,136 structural views. |
 | Input and accessibility | Checked visible keyboard focus and return from dialogs, accessible control names, specimen interpretations, keyboard rotation and emulated touch. Reopened a rotated structure with its position, angle and zoom intact. Gaps in the time series do not draw a measurement. |
 | Downloads | Compared all 37 embedded files with the files on disk. The browser test also saves three files per width and compares their bytes. |
-| Print | Checked text bounds and link destinations on all 67 pages. The guide has 872 internal links, 328 source URLs and a license link. It includes all 177 sections, case observations and interpretations, and source locators. |
+| Print | Checked text bounds and link destinations on all 67 pages. The guide has 874 internal links, 330 source URLs, a license link and the library link. It includes all 177 sections, case observations and interpretations, and source locators. |
 | Repository | Checked the catalog before and after adding the RCC entry. Local site tests covered all eleven reviews, existing offline cases, filtering and narrow-width interactions. |
 
 The authoring and review roles checked each other’s work. Corrections included separating assigned and treated populations, preserving a failed assay in the simulation, keeping arm labels with their counts when reversing a comparison, bounding an incomplete mixture URL, and moving keyboard focus to the selected visit. The revised versions passed the corresponding checks.
@@ -89,7 +90,7 @@ python3 -B tests/catalog.py
 node tests/site.cjs
 ```
 
-The Python suite passed all 14 tests with R available. The [reader test](tests/smoke.cjs) ran against a copy containing only the HTML file at 320 and 1280 pixels. It exercises all nine labs and verifies the downloads, including three actual saves per width. The earlier edition also received four-width runs, a separate documentation link review, a full download series, independent source checks and a page-by-page print review.
+The Python suite passed all 15 tests with R available. The [reader test](tests/smoke.cjs) ran against a copy containing only the HTML file at 320 and 1280 pixels. It exercises all nine labs and verifies the downloads, including three actual saves per width. The earlier edition also received four-width runs, a separate documentation link review, a full download series, independent source checks and a page-by-page print review.
 
 The reader, tables, extracted archives and PDF text, links and metadata were checked for local paths, private planning material and participant or specimen identifiers. The distribution includes aggregate results, gene summaries, experimental coordinates and explicitly fictional teaching records. Opening source articles still requires a network connection and may require publisher access.
 
@@ -105,9 +106,9 @@ From the repository root, `python3 -B tests/example_coverage.py RCC-Atlas` check
 
 | File | Digest |
 | --- | --- |
-| [index.html](index.html) | `db47323df4966d9ce0b8201f6f4656b2c802e5eeca6e34260ea0ce3107061f34` |
-| [REFERENCES.md](REFERENCES.md) | `9adc20dcf646f0883cc7d62827ac1835404595d7ddd002a7fad15b98606b0165` |
-| [RCC-reference-guide.pdf](output/pdf/RCC-reference-guide.pdf) | `ddea3655a233590789dfd977ee5ca399bdb53f2ba81a79227dcfb5cf7522502d` |
-| [RCC-evidence.zip](output/data/RCC-evidence.zip) | `05ad297e746882660bc32eb0066cb53d088ea323acfcb266cfcced3ab1c887e6` |
-| [RCC-examples.zip](output/data/RCC-examples.zip) | `a09421a2be7eab0a1803ccc0cac5ae7afb362dcee23e97806a2f2e0ffcba7230` |
+| [index.html](index.html) | `eac6df8bf258020726ab12a184415850b6b801fcc9571c2dd69d1f14f6c77a02` |
+| [REFERENCES.md](REFERENCES.md) | `6dfed29c720240fcb56f8e9f9f6537f4a6fb90ce0d98e8e5ca22ff9d81d55deb` |
+| [RCC-reference-guide.pdf](output/pdf/RCC-reference-guide.pdf) | `ed0fc41c9f98fb88b40e5ad8cf39f9efe83d65884f5e17d9397a1e2b2ed2cf8d` |
+| [RCC-evidence.zip](output/data/RCC-evidence.zip) | `0bb8f3d29f9f228b5cb1f3feb549d874c196203f0fb44354cd02678b63a7c55e` |
+| [RCC-examples.zip](output/data/RCC-examples.zip) | `244c6ee9ed9454b1ae4941daf285774cdc6e43bbe62e6dfbe740641bc9024d0e` |
 | Tab-separated output from either script | `699799b30de21e6a29edb62e0027e99e79a7270fc735fcd236d1cf38bf9dc863` |

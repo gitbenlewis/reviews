@@ -1,10 +1,14 @@
 # Linear Algebra for Machine Learning and Bioinformatics
 
-**Reviewed 29 December 2026 UTC** · [Open the interactive atlas](https://gitbenlewis.github.io/reviews/Linear-Algebra-Atlas/) · [Offline reader](index.html)
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
 
-Two principal component plots can mirror each other while preserving all distances and fitted values. Four illustrative expression profiles connect this symmetry to the choice of units, the rank of the matrix and the study design.
+Methods review · Evidence through 29 December 2026
 
-This chapter assumes elementary algebra and a familiar table. It uses original worked problems, mathematical references, public data and software documentation. A systematic literature cutoff does not apply. Calculations teach geometry and model evaluation. They support neither clinical inference nor a causal interpretation of a plot.
+[Open the review](https://gitbenlewis.github.io/reviews/Linear-Algebra-Atlas/) · [Offline reader](index.html) · [Paired airway projection](index.html#airway)
+
+Reversing an axis and its scores preserves the fitted values. Adding an unseen pair to the fit changes the directions. In the airway panel, the first component explains 79.21% of variation among six training runs. A descriptive refit on all eight explains 72.57% of a different total.
+
+These are original calculations from public extracts, separate from the source studies’ analyses. The four opening profiles and the cell graph are invented examples. The review selects mathematical methods and software references. It makes no clinical or causal inference.
 
 ## Methods and applications
 

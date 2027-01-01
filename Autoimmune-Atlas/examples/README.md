@@ -1,5 +1,7 @@
 # Autoimmune Disease Atlas · Worked investigations
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 The examples use published aggregate measurements, study designs and a pooled two-dimensional cell map. They teach interpretation and arithmetic. The original Python and R paths run offline without extra packages. The two Rust paths require a one-time build.
 
 1. Extract the entire examples archive into one directory. Preserve the `inputs/` directory. Use Python 3.10 or later, or base R. Run commands from the extracted directory.

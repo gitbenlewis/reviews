@@ -8,8 +8,8 @@ Reviewed on 29 December 2026 UTC. This report covers the public-data snapshot an
 | --- | --- |
 | Review | 40 topics, 32 linked profiles, 12 investigations, 12 boundary discussions and 46 glossary entries |
 | Directory | 131 displayed terms across 15 NIH groups. 110 have a short note. The other 21 link directly to a detailed profile. Some notes also link to profiles. |
-| Sources | 171 distinct source URLs and five linked correction notices. The retraction notice is historical only. |
-| Deliverables | A self-contained reader, 204-page illustrated PDF, 21 CSV files in the evidence archive, eight pairs of Python and R examples with expected output and nine input tables |
+| Sources | 177 distinct source URLs and five linked correction notices. The retraction notice is historical only. |
+| Deliverables | A self-contained reader, 205-page illustrated PDF, 21 CSV files in the evidence archive, eight pairs of Python and R examples with expected output and nine input tables |
 | Environment | Python 3.12.16, pypdf 6.21.4, R 4.5.3, Node.js 24.24.0, Playwright 1.62.1 and headless Chrome 159.0.8154.113 on macOS |
 
 ## Scientific checks
@@ -31,7 +31,7 @@ Reviewed on 29 December 2026 UTC. This report covers the public-data snapshot an
 | `python3 -B -m unittest discover -s tests -v` | Eight tests passed. Extracted the example archive in a temporary directory. All 16 scripts matched the eight expected files, totaling 39 lines per language. |
 | `python3 -B tests/check_sources.py` | Compared selected protocol, primary outcome and safety fields with six public ClinicalTrials.gov v2 records. Reproduced the GEO aggregate from the checked workbook. |
 | `node tests/smoke.cjs` | Followed 583 generated routes at 320, 390, 768 and 1,280 CSS pixels. Checked keyboard navigation, interpretations, citations, focus return, search, Back, navigation, mobile menu taps and a wide table. Both embedded ZIP downloads matched the files on disk. A local PDF link opened the neighboring file. The HTTP download matched its bytes. |
-| PDF inspection | Checked text and consecutive folios on every page, 1,364 internal link annotations, the source and correction URLs, and representative targets. Visually inspected the cover, contents, review topic, profile, antibody, trial, directory and reference layouts. |
+| PDF inspection | Checked text and consecutive folios on every page, 1,371 internal link annotations, the source and correction URLs, and representative targets. Visually inspected the cover, contents, review topic, profile, antibody, trial, directory and reference layouts. |
 | Root checks | Verified draft exclusion, then the generated catalog, standalone files, links and interactions on the release copy with `python3 -B scripts/build_catalog.py --check`, `python3 -B tests/catalog.py`, `python3 -B scripts/build_atlases.py --check` and `node tests/site.cjs`. |
 
 ## Standalone Rust and Python + Rust

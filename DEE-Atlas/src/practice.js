@@ -24,7 +24,7 @@ function lessonPage(id) {
     <h1>${copy(l.title)}</h1><p class="lead">${copy(l.lead)}</p>
     <h2>${copy(l.head)}</h2><p>${copy(l.body)} ${cite(l.refs)}</p>
     <div class="worked"><h2>${copy(l.example)}</h2><p>${copy(l.interpretation)} ${cite(l.exampleRefs)}</p>
-    ${id==='K01'?cohortTable():link(l.tool,pathLabel(l.tool))}</div>
+    ${id==='K01'?cohortTable()+link(l.tool,'Compare study populations'):link(l.tool,pathLabel(l.tool))}</div>
     ${id==='G20'?safetyLinks():''}
     <div class="turnpage">${link('chapter/'+l.next,copy(related.title))}
       <button class="textbtn" data-action="print">Print section</button></div>
@@ -36,14 +36,13 @@ function lessonPage(id) {
 }
 function cohortTable() {
   const rows = [
-    ['EIMFS, all participants','KCNT1','ek','eim'],
-    ['EIMFS, genetic cause identified','KCNT1','ek','solved'],
-    ['KCNT1-related disorders','EIMFS','ke','kAll']
+    ['All EIMFS cases','KCNT1','ek','eim','burgess','Burgess'],
+    ['EIMFS with a genetic cause identified','KCNT1','ek','solved','burgess','Burgess'],
+    ['KCNT1 series','EIMFS','ke','kAll','bonardi','Bonardi']
   ];
-  return `<table class="ascertainment"><caption>Findings by study population</caption>
-    <thead><tr><th scope="col">Population</th><th scope="col">Finding</th><th scope="col">Proportion</th></tr></thead>
-    <tbody>${rows.map(([label,condition,n,d])=>`<tr><th scope="row">${label}</th><td>${condition}</td><td>${value(n)}/${value(d)}<br>${percent(n,d)}%</td></tr>`).join('')}</tbody></table>
-    ${link('kcnt1/cohorts/all','Compare study populations')}`;
+  return `<table class="ascertainment"><caption>One syndrome, two ways to select a study group</caption>
+    <thead><tr><th scope="col">Entry group</th><th scope="col">Finding</th><th scope="col">Seen in</th></tr></thead>
+    <tbody>${rows.map(([label,condition,n,d,ref,author])=>`<tr><th scope="row">${label}<br><a href="${esc(sources[ref].url)}">${author} et al.</a> ${cite(ref)}</th><td>${condition}</td><td>${value(n)}/${value(d)}<br>${percent(n,d)}%</td></tr>`).join('')}</tbody></table>`;
 }
 function printRefs(refs) {
   return `<div class="printonly"><h2>Sources</h2>${[...new Set(words(refs))].map(id=>{const r=sources[id];return `<p>[${numbers[id]}] ${esc(r.author)}. ${esc(r.title)}. ${r.year}. ${esc(r.locator)}. ${esc(r.url)}</p>`}).join('')}</div>`;

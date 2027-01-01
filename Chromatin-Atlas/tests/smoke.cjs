@@ -96,7 +96,23 @@ async function download(page, selector) {
 }
 
 async function otherViews(page) {
+  await go(page, 'locus/HBG1');
+  assert.match(await page.title(), /Chromatin and epigenomics · Benjamin Lewis/);
+  assert.match(await page.innerText('#boundary-result'), /2 overlapping intervals/);
+  assert.match(await page.innerText('#interval-details'), /Peak_9228/);
+  assert.match(await page.innerText('#interval-details'), /5,249,959/);
+  await page.selectOption('#coords','0');
+  await page.selectOption('#calls','summits');
+  assert.match(await page.innerText('#boundary-result'), /1 summit inside/);
+  assert.match(await page.innerText('#interval-details'), /Peak_9228.*ENCFF333TAT/s);
+  assert.match(await page.innerText('#interval-details'), /5,249,958/);
+  await page.selectOption('#calls','calls');
+  await page.selectOption('#coords','1');
+  assert.match(await page.innerText('#interval-details'), /Peak_9228/);
+  assert.match(await page.innerText('#boundary-result'), /5,248,269–5,249,857/);
+  assert.equal(await page.locator('#calls option:disabled').allInnerTexts().then(v=>v.join(';')), 'Fragments · unavailable;Insertion ends · unavailable');
   await go(page, 'locus');
+  assert.match(await page.innerText('#range-label'), /5,230,001–5,310,000/);
   assert.ok(await page.isDisabled('#layers input:last-child:disabled'));
   await page.selectOption('#coords','0');
   assert.match(await page.innerText('#range-label'), /\[5,230,000, 5,310,000\)/);
@@ -112,7 +128,9 @@ async function otherViews(page) {
   await page.click(action('locus-reset'));
   await page.selectOption('#calls','summits');
   await page.locator('#browser [data-interval="0-2"]').click();
-  assert.match(await page.innerText('#interval-details'), /5,234,645/);
+  assert.match(await page.innerText('#interval-details'), /Summit · 1-based\s+5,234,646/);
+  await page.selectOption('#coords','0');
+  assert.match(await page.innerText('#interval-details'), /Summit · BED\s+5,234,645/);
   await page.locator('#browser [data-profile="1"]').click();
   assert.equal(await page.inputValue('#filepick'),'1');
 

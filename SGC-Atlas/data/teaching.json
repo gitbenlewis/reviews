@@ -2,15 +2,15 @@
   "chapters": [
     {
       "id": "G01",
-      "title": "Major and minor salivary glands",
-      "lead": "The site of a biopsy can narrow the tissue of origin of a salivary tumor.",
-      "body": "Saliva begins in clusters of secretory cells called acini. Ducts carry it to the mouth. Three paired major glands have different relationships to the jaw, tongue and facial nerve. Many tiny minor glands sit beneath the lining of the upper aerodigestive tract, including the palate.",
+      "title": "Palatal origin and gland distribution",
+      "lead": "Among 508 mucoepidermoid carcinomas, 285 arose in minor glands. Of those 285, 172 arose in the palate. A major-gland series would miss this component.",
+      "body": "The pathology series lists 285 minor, 173 parotid, 36 submandibular and 12 sublingual tumors of this histology. These counts sum to 506. The paper reports 508 overall, so the site breakdown leaves two cases unaccounted for.",
       "detail": "The parotid lies in front of and below the ear. Its duct crosses the masseter, a chewing muscle, on the way to the inner cheek. The facial nerve branches within the gland. Below the mandible, the submandibular gland curves around the floor of the mouth. The sublingual gland lies higher, just under the tongue.",
-      "example": "A biopsy from a small palatal mass shows salivary-type cells. Minor salivary tissue is present there, so a nearby major gland need not be the source.",
-      "caution": "Location is the first clue. The organ sampled and the organ of origin may differ.",
+      "example": "Minor glands under the palatal mucosa provide a local origin for a salivary-type tumor. A palatal biopsy samples that compartment but cannot by itself exclude spread from elsewhere.",
+      "caution": "The proportion of these cancers found in the palate and the proportion of palatal tumors with this histology require different denominators.",
       "next": "glands/parotid",
       "link": "Explore the anatomy",
-      "sources": "site image anat nci"
+      "sources": "series site image anat nci"
     },
     {
       "id": "G02",
@@ -27,8 +27,8 @@
     {
       "id": "G03",
       "title": "The reference population for tumor frequency",
-      "lead": "In one international series, the same 508 mucoepidermoid carcinomas made up about 9% of all tumors and 26% of malignant tumors.",
-      "body": "The participating centers compiled 5,739 eligible primary salivary tumors. Among these, 3,751 were benign and 1,988 malignant. Cases with incomplete information, duplicates and recurrences were removed. The series also excluded certain locations, including the sinonasal region.",
+      "lead": "The investigators could review the histological diagnosis for 65% of cases. Changes in classification complicate comparisons between referral series.",
+      "body": "Fifteen centers contributed primary tumors from major and minor glands during 2006–2019. The investigators excluded mesenchymal neoplasms, lymphomas, tumors in the sinonasal region, nose and trachea, incomplete records, duplicates and recurrences. The 5,739 retained tumors included 3,751 benign and 1,988 malignant cases.",
       "detail": "Counting 508 among all tumors gives 8.9%. Counting the same 508 within malignancies gives 25.6%. The paper rounds these values to 9% and 26%. Both are measures of composition. Population incidence needs new diagnoses in a defined population over time.",
       "example": "A German registry study covered 2009–2022 and counted primary malignant tumors of major glands. It used person-time for incidence. Its site restrictions and sampling frame differ from those of a referral series that includes minor glands.",
       "caution": "Neither fraction describes a particular person’s chance of developing cancer.",
@@ -255,26 +255,26 @@
     {
       "id": "G22",
       "title": "AR and HER2 in ductal disease",
-      "lead": "Two biomarkers can coexist while the trials that studied them remain separate.",
-      "body": "In a prospective single-arm study, 15 of 36 participants with AR-positive salivary carcinoma responded to combined androgen blockade. The study included 34 salivary duct carcinomas and two adenocarcinomas NOS. Its AR threshold and the observed staining distribution are both relevant.",
-      "detail": "A different single-arm trial evaluated trastuzumab plus docetaxel in 57 HER2-positive SDC cases. It reported 70.2% overall response and grade 3 febrile neutropenia in 8 of 57. A later analysis of trastuzumab deruxtecan pooled 17 HER2-expressing salivary cases from two early trials, including 14 previously treated with HER2-targeted agents.",
-      "example": "For a simulated report positive for both markers, list the sites, prior therapies, assay rules and safety outcomes in each study. Subtracting their response rates would not estimate which treatment was better for that sample.",
-      "caution": "Distinguish the HER2 assay used for enrollment from the conditions in a dated regulatory action.",
+      "lead": "Two reports share registration UMIN000009437. Each estimates response in a different biomarker-selected group.",
+      "body": "Combined androgen blockade produced responses in 15 of 36 AR-positive cases. The series included 34 salivary duct carcinomas and two adenocarcinomas NOS. Eligibility required ≥1% nuclear staining, yet all enrolled tumors had at least 30%.",
+      "detail": "Trastuzumab plus docetaxel produced a 70.2% response rate among 57 patients with HER2-positive salivary duct carcinoma. Eight had grade 3 febrile neutropenia. A separate pooled analysis of trastuzumab deruxtecan included 17 HER2-expressing salivary cancers, 14 previously treated with HER2-directed agents.",
+      "example": "A tumor with both markers could meet both assay criteria. The two single-arm reports cannot establish a treatment preference. The counts do not establish how many unique patients participated across reports.",
+      "caution": "The HER2 report required IHC 3+ or IHC 2+ with positive FISH. A regulatory indication can specify different criteria.",
       "next": "studies/ar/her2",
-      "link": "Compare the two studies",
-      "sources": "ar her2 herTest adc fher"
+      "link": "Compare the two reports",
+      "sources": "ar her2 uminAR herTest adc fher"
     },
     {
       "id": "G23",
       "title": "A gene fusion across tumor types",
-      "lead": "A positive stain can lead to fusion testing. A verified molecular event defines the population in a fusion-selected trial.",
+      "lead": "Investigators recorded responses in 22 of 24 larotrectinib-treated salivary cancers (92%, 95% CI 73–99%). All 24 carried ETV6::NTRK3.",
       "body": "An NTRK gene fusion can produce an active TRK kinase. A positive screening stain prompts a question about the underlying event. A validated partner-resolving result can distinguish ETV6::NTRK3 from an ETV6 rearrangement involving another gene.",
-      "detail": "Le and colleagues identified 24 fusion-positive salivary cancers treated with larotrectinib across two studies. All had ETV6::NTRK3. Secretory carcinoma accounted for 54% of the selected group. Three complete and 19 partial responses gave an investigator-assessed response rate reported as 92%.",
-      "example": "A reader asks whether 54% of all secretory carcinomas have an NTRK fusion. The denominator in this report consists of selected fusion-positive cancers. A prevalence question would instead need an appropriately tested secretory carcinoma cohort.",
+      "detail": "The salivary subgroup came from two parent trials. At the July 2020 cutoff, investigators counted three complete and 19 partial responses by RECIST 1.1. The Results list one partial response pending confirmation despite the general confirmation rule in Methods. Adding the subgroup to pooled reports from the same trials can count participants twice.",
+      "example": "Secretory carcinoma accounted for 54% of this fusion-selected group. Estimating fusion prevalence within secretory carcinoma would require testing a series selected by histology, including fusion-negative cases.",
       "caution": "A tumor-agnostic indication can span histologies and still have specific molecular, age, disease and treatment conditions. Check the named drug.",
       "next": "studies/trk/adc",
       "link": "Inspect the fusion cohort",
-      "sources": "trk trktest who fntrk"
+      "sources": "trk trktest who fntrk trk1 trk2"
     },
     {
       "id": "G24",

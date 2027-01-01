@@ -72,6 +72,13 @@ kbd { color: var(--muted); font: 14px/22px var(--sans); border: 1px solid var(--
 #suggestions span { width: 100%; color: var(--muted); font-weight: 400; margin-bottom: 3px }
 #suggestions button { border-radius: 6px; color: var(--green); background: var(--tint); padding: 7px 10px }
 #suggestions button:hover { background: var(--green); color: white }
+.comparisons {
+  display: flex; align-items: center; gap: 0 clamp(20px,3vw,44px); flex-wrap: wrap;
+  margin: -10px 0 16px; font: 400 15px/1.4 var(--sans)
+}
+.comparisons strong { color: var(--muted); font-weight: 500 }
+.comparisons a { padding: 9px 0; text-decoration: underline; text-decoration-color: #91a499 }
+.comparisons a:hover { text-decoration-color: currentColor }
 .tools { flex-wrap: wrap; justify-content: space-between }
 .topics { flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
 .topics button { padding: 9px 8px; border-radius: 7px; white-space: nowrap }
@@ -191,6 +198,11 @@ footer nav { flex-wrap: wrap; gap: 14px 24px }
 @media (min-width: 1041px) and (max-width: 1220px) {
   .actions .file .icon { display: none }
   .actions .file { padding-inline: 6px }
+}
+@media (max-width: 850px) {
+  .comparisons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; font-size: 14px }
+  .comparisons strong { grid-column: 1 / -1 }
+  .comparisons a { padding: 10px 0 }
 }
 @media (max-width: 1040px) {
   .grid { grid-template-columns: 1fr }

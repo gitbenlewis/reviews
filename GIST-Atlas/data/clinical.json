@@ -94,7 +94,7 @@
         },
         {
           "title": "Time origin at year three",
-          "text": "IMADGIST randomized 136 patients who had already received three years of adjuvant therapy and met a recurrence risk threshold of at least 35%. Another three years of treatment improved disease-free survival compared with stopping. The reported hazard ratio was 0.40 after a median 55 months from this new starting point. The article gives different uncertainty estimates in its abstract and main text. The evidence table preserves the values beside Figure 2A and flags the discrepancy. Overall survival remained immature, and the trial cannot represent patients who relapsed before randomization.",
+          "text": "IMADGIST randomized 136 patients after three years of adjuvant imatinib. Sites enrolled patients with an estimated relapse risk of at least 35%. The study statisticians recalculated risk and placed 13 patients below that threshold. Continuing for another three years improved disease-free survival compared with stopping. The reported hazard ratio was 0.40 after a median 55 months from this new starting point. The article gives different uncertainty estimates in its abstract and main text. The evidence table preserves the values beside Figure 2A and flags the discrepancy. Overall survival remained immature, and the trial cannot represent patients who relapsed before randomization.",
           "refs": [
             "c-39241959",
             "c-nct02260505"
@@ -600,7 +600,7 @@
       "estimate": "Estimated five-year recurrence-free survival 90% and overall survival 95%. Seven had recurrence, one on treatment with PDGFRA D842V and six after stopping.",
       "uncertainty": "95% confidence intervals 80–95% and 86–99%, respectively.",
       "cutoff": "Data collected through 20 December 2016. Median exposure 55.1 months.",
-      "safety": "All 91 reported an adverse event. Grade 3 or 4 events occurred in 17. Adverse events contributed to 15 early stops.",
+      "safety": "All 91 participants reported an adverse event. Grade 3 or 4 events affected 45 of 91, including 17 with events attributed to imatinib. Adverse events accounted for 15 early discontinuations.",
       "limitation": "The survival estimate is distinct from 46 of 91 completing therapy. The study had no three-year comparator. Stopping can select patients with different risks.",
       "refs": [
         "c-30383140",
@@ -614,10 +614,10 @@
       "phase": "3",
       "design": "Randomized, open-label extension at 14 French centers",
       "setting": "After resection",
-      "biomarker": "Localized disease after R0 or R1 surgery. Estimated recurrence risk at least 35% by National Comprehensive Cancer Network criteria.",
+      "biomarker": "Localized disease after R0 or R1 surgery. Entry required a site estimate of at least 35% recurrence risk by National Comprehensive Cancer Network criteria.",
       "regimen": "Continue imatinib for three additional years, six total",
       "comparator": "Stop after the first three years",
-      "population": "136 adults who had already received three years of adjuvant imatinib. 71 continued and 65 stopped.",
+      "population": "After three years of adjuvant imatinib, 71 adults continued and 65 stopped. Recalculated risk fell below 35% in 6 and 7 patients, respectively. All 136 remained in the randomized comparison.",
       "assessment": "Disease-free interval from randomization at year three until first documented relapse or death, by assigned arm.",
       "endpoint": "Disease-free survival",
       "positive": null,
@@ -748,7 +748,7 @@
       "biomarker": "KIT exon 11 versus exon 9 mutation among genotyped tumors.",
       "regimen": "Imatinib at either randomized dose, KIT exon 11",
       "comparator": "Imatinib at either randomized dose, KIT exon 9",
-      "population": "428 patients in the genotype report. Selected subgroups included 283 with exon 11 and 32 with exon 9 mutations.",
+      "population": "Of 447 who consented, 428 had a successful genotype. The outcome analysis included 397 eligible patients after pathology exclusions. It included 283 with KIT exon 11 mutations and 32 with exon 9 mutations.",
       "assessment": "Time to tumor progression by observed genotype, combining dose levels.",
       "endpoint": "Time to progression in the molecular analysis",
       "positive": null,
@@ -1903,8 +1903,8 @@
       "year": "2018",
       "title": "Efficacy and Tolerability of 5-Year Adjuvant Imatinib Treatment for Patients With Resected Intermediate- or High-Risk Primary Gastrointestinal Stromal Tumor: The PERSIST-5 Clinical Trial",
       "kind": "Phase 2 trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/30383140/",
-      "locator": "PERSIST-5 abstract, Design, Main outcomes and Results. Dates, completion, adverse events and genotype of recurrence during therapy."
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6440723/",
+      "locator": "PERSIST-5. Figure 3 gives reasons for discontinuation. Results and Supplement 2, eTables 4 and 5, separate treatment-related events from events of any cause."
     },
     {
       "id": "c-39241959",
@@ -1913,7 +1913,7 @@
       "title": "A randomized study of 6 versus 3 years of adjuvant imatinib in patients with localized GIST at high risk of relapse",
       "kind": "Phase 3 trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39241959/",
-      "locator": "IMADGIST, Patients and methods, Results text at Figure 2A for the primary analysis and Table 2 for adverse events. The abstract and Discussion print different intervals. The registry defines the time origin."
+      "locator": "IMADGIST, Patients and methods for eligibility, Results for risk recalculation, Figure 2A for disease-free survival and Table 2 for adverse events. The abstract and Discussion print different intervals. The registry defines the time origin."
     },
     {
       "id": "c-nct00041197",
@@ -2011,8 +2011,8 @@
       "year": "2008",
       "title": "Correlation of kinase genotype and clinical outcome in the North American Intergroup Phase III Trial of imatinib mesylate for treatment of advanced gastrointestinal stromal tumor: CALGB 150105 Study by Cancer and Leukemia Group B and Southwest Oncology Group",
       "kind": "Molecular analysis in a randomized trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/18955451/",
-      "locator": "S0033 abstract, Patients and methods and Results. Genotyped subset, time to progression by KIT exon and response at the two doses."
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2651078/",
+      "locator": "S0033. Patient selection and Figure 1 give the genotyping and outcome sets. Results compare time to progression by exon and response by dose."
     },
     {
       "id": "c-28196207",

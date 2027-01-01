@@ -46,14 +46,13 @@ function labPage(id){
   state=specDefaults(id);
   const l=D.labs[id-1];
   const extra=id===5?`<div class="row"><button class="secondary" data-preset="reflect">Reflect</button><button class="secondary" data-preset="collapse">Collapse</button></div>`:'';
-  return `${crumb('All analyses','labs')}${lead(D.lessons[Math.floor((id-1)/2)].title,l.title,l.task)}
+  return `${crumb('All analyses','labs')}${lead(D.lessons[Math.floor((id-1)/2)].title,l.title,l.task)}${methodRefs(lessons[l.lesson-1].refs)}
     <div class="lab-layout"><div class="lab-controls">
     <fieldset><legend>Change the inputs</legend>${specs[id].map(control).join('')}${extra}</fieldset>
     <button class="secondary" data-reset-lab>Reset inputs</button>
     ${id===5?'<p class="caption">Drag either handle on the diagram or focus a slider and use the arrow keys.</p>':''}</div>
     <section class="live"><h2>Calculated results</h2><p role="status" aria-atomic="true" id="lab-status"></p><div id="lab-result"></div></section></div>
     <div class="row">${jump('lesson',l.lesson,lessons[l.lesson-1].title)}${jump('exercise',Math.ceil(id/2),'Python and R example')}</div>
-    <div class="refs">${cites(lessons[l.lesson-1].refs)}</div>
     <nav class="pager" aria-label="Related analyses">${id>1?jump('lab',id-1,'← '+D.labs[id-2].title):go('labs','← All analyses')}${id<D.labs.length?jump('lab',id+1,D.labs[id].title+' →'):go('cases','Cases →')}</nav>`;
 }
 function updateLab(){

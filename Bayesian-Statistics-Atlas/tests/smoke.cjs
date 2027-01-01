@@ -34,8 +34,19 @@ async function file(page,selector,name) {
 async function smoke(page){
   const $=q=>page.locator(q);
   await go(page,'home');
+  assert.match(await page.title(),/Bayesian statistics.*Benjamin Lewis/);
+  assert.match(await $('.decision .lead').innerText(),/5\.7659%.*8\.8888%/s);
+  assert.match(await $('.conditional').innerText(),/0\.967285/);
+  assert.equal(await $('.imprint a').last().getAttribute('href'),'https://gitbenlewis.github.io/reviews/#methodology');
+  await $('.decision .btn').click();
+  await $('.audit-detail').waitFor();
+  assert.match(await $('.audit-detail').innerText(),/57,344.*35,862.*93,206/s);
+  await $('.decision .btn').click();
+  await $('.experiment').waitFor();
+  assert.match(await $('.experiment').innerText(),/exceeds.*5% false-alarm budget/s);
+  await go(page,'home');
   await $('[data-flip="0"]').press('Enter');
-  assert.match(await $('main h1').innerText(),/Two out of five/);
+  assert.match(await $('.hero h2').first().innerText(),/Two out of five/);
   await $('.hero .btn').click();
   await $('#range-n').waitFor();
   await $(action('reset')).click();
@@ -115,6 +126,9 @@ async function checks(page){
   await openDetails('Model and calculation');
   const payload=JSON.parse(await file(page,action('numbers'),'Bayesian-lab-01.json'));
   assert.equal(payload.values.tail,163/256);
+  assert.equal(payload.provenance.author,'Benjamin Lewis');
+  assert.equal(payload.provenance.origin,'Fictional example');
+  assert.ok(payload.provenance.sourceFamilies.includes('S01'));
   await go(page,'lab/2');
   assert.match(await results(),/15\.38%/);
   await set('reports','duplicate');
@@ -207,6 +221,7 @@ async function checks(page){
   const report=(await file(page,action('audit'),'Bayesian-audit.md')).toString();
   assert.match(report,/8\.8888%/);assert.match(report,/This note stays in the tab/);
   assert.match(report,/LUMEN-301/);
+  assert.match(report,/Benjamin Lewis.*#methodology/s);
   assert.ok(!report.includes('/Users/'));
   await go(page,'glossary');
   await $('#filter').fill('posterior predictive');

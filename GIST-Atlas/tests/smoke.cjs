@@ -35,6 +35,7 @@ for (const row of data.sources) {
 
 // A stale hash may quietly display the first item. Check destinations against the input files.
 const links = new Set(['#view', '#chapters', '#downloads', '#labs', '#labs/structures', '#labs/cohorts',
+  'https://gitbenlewis.github.io/reviews/', 'https://gitbenlewis.github.io/reviews/#methodology',
   'https://github.com/cBioPortal/datahub', 'https://opendatacommons.org/licenses/odbl/1-0/', ...byURL.keys()]);
 for (const page of ['home', 'sites', 'specimens', 'variants', 'pathways', 'cases', ...directories]) {
   links.add('#' + page);
@@ -105,6 +106,10 @@ async function checkRefs(node, record) {
 
 // Catalog integration exercises a short connected path on an already open page.
 async function smoke(page) {
+  const specimens = page.locator('.stain-pair section');
+  assert.match(await specimens.first().innerText(), /admixed mast cells and Cajal cells/);
+  assert.match(await specimens.last().innerText(), /Diffuse CD117 and DOG1/);
+  assert.deepEqual(await attrList(specimens.locator('a'), 'href'), ['#specimens/b-specimen-muscle', '#specimens/b-specimen-coverage']);
   await page.locator('[data-site="b-duodenum"]').click();
   await page.locator('#site-result a[href="#sites/b-duodenum"]').click();
   await contains(page.locator('.site-notes'), record('sites', 'b-duodenum').clue);

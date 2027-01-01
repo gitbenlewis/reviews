@@ -1,5 +1,7 @@
 # Six ways to audit a CAR-T result
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Extract the archive. From this folder run `python3 -B analysis.py` or `Rscript --vanilla analysis.R`. Both use only their standard libraries. Each writes the same tab-separated text as `expected.tsv`. To inspect a change, pass a folder containing copies of all six CSV files as the first argument. Empty cells mark missing values. An undefined answer prints as NA. The examples do not estimate treatment effects.
 
 1. **Read a remission fraction.** The first ELIANA paper (C1) describes 61 responses within three months, among 75 treated and 92 enrolled. The US Kymriah label (R33) describes a different analysis, with 52 responses among 63 evaluable participants. Do not combine the analyses.

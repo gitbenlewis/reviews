@@ -111,6 +111,23 @@ async function checkSampling(page, mobile) {
   assert.deepEqual(await calls('Simulated truth in all three regions').allTextContents(),
     ['Absent in simulation', 'Present in simulation', 'Present in simulation']);
   assert.deepEqual(await measured.allTextContents(), expected);
+  const configured = JSON.parse(fs.readFileSync(path.join(root, 'data', 'teaching.json'))).sampling;
+  await page.locator('#lr-view-matrix').click();
+  for (const selected of ['AB','A','AC','C','BC','B','ABC','']) {
+    for (const name of 'ABC') {
+      const core = page.locator('#lr-core-' + name);
+      if ((await core.getAttribute('aria-pressed') === 'true') !== selected.includes(name)) await core.click();
+    }
+    assert.deepEqual(await measured.allTextContents(), [...selected].map(k => expected['ABC'.indexOf(k)]));
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#lr-export-calls').click()]);
+    const csv = fs.readFileSync(await download.path(), 'utf8').trim().split(/\r?\n/);
+    assert.equal(csv.shift(), 'example,region,feature,event,call,status');
+    assert.deepEqual(csv, configured.map(r => ['Fictional RCC',r.region,r.feature,r.event,
+      selected.includes(r.region) ? r.call ?? '' : '',selected.includes(r.region) ? r.status : 'Untested'].join(',')));
+    await download.delete();
+  }
+  await page.locator('#lr-restart-1').click();
+  assert.deepEqual(await measured.allTextContents(), ['Assessed absent']);
   await checkLayout(page);
 }
 

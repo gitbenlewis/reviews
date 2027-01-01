@@ -4,8 +4,9 @@ function sourceDetail(n) {
  const related=[...D.lessons.filter(l=>l.refs.includes(n)).map(l=>['lesson/'+l.id,l.title]),
                 ...D.methods.filter(m=>m.refs.includes(n)).map(m=>['tool/'+m.id,m.name])];
  return `<div class="between"><h2 id="dialog-title">Source ${n}</h2><button data-action="close" class="chip">Close ×</button></div>
-  ${tag(r.kind+'  /  '+r.year)}<h3 id="source-${n}">${html(r.title)}</h3><p>${html(r.author)} · <em>${html(r.venue)}</em></p>
-  <p class="small">${html(r.locator)}</p><p class="mt">${html(r.note)}</p>
+  ${document.querySelector('.review-credit').outerHTML}
+  ${tag(r.kind+'  /  '+r.year)}<h3>${html(r.title)}</h3><p>${html(r.author)} · <em>${html(r.venue)}</em></p>
+  <p class="small">${html(r.locator)}</p>${n===13?'<p><a class="evidence-link" href="https://doi.org/10.1038/s41587-020-0715-9">Kang et al. · 2020 methods correction</a></p>':''}<p class="mt">${html(r.note)}</p>
   ${r.doi?`<p class="mt small">DOI ${html(r.doi)}</p>`:''}
   <div class="tools"><a href="${html(r.url)}" target="_blank" rel="noopener noreferrer" class="button">Open original ↗</a><button class="link" data-action="close">Return to reading</button></div>
   ${data.length?details('Linked measurements and denominators',data.map(e=>`<section class="entry">${tag(e.locator)}<h3>${html(e.measure)}</h3>

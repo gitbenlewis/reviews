@@ -1,5 +1,7 @@
 # Autoimmune Disease Atlas
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 [Open the atlas](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/) · [Illustrated PDF](output/pdf/Autoimmune-reference-guide.pdf) · [Evidence tables](output/data/Autoimmune-evidence.zip) · [Python, R, Rust and Python + Rust exercises](output/data/Autoimmune-examples.zip)
 
 An antibody can stimulate the thyroid, weaken a muscle or appear in someone without the suspected disease. The review links these different effects to their molecular targets and the evidence behind each measurement.

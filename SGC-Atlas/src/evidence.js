@@ -11,7 +11,9 @@ function studyList(id='ar',other){
   const b=get('studies',other&&other!==id?other:pair[id]);
   if(!a||!b)return missing();
   const ids=new Set([a,b].flatMap(r=>r.registry.split(' ')));
-  const boundary=ids.has('NCT02383927') && a.registry===b.registry?
+  const boundary=ids.has('UMIN000009437') && a.registry===b.registry?
+    'Both reports share UMIN000009437. Selection differed by biomarker. The reported groups cannot be added to count unique patients or compared as randomized arms.':
+    ids.has('NCT02383927') && a.registry===b.registry?
     'These publications share a registry number. The salivary and squamous populations differ. Keep the high-VAF threshold with the squamous study.':
     [a.id,b.id].includes('fit')?
     'The FIT-001 poster covers multiple tumor types. Its selected benefit table cannot supply an overall salivary response rate.':

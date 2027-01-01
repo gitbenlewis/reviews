@@ -83,7 +83,7 @@ def group(records, n):
 class Guide:
     def __init__(self, stream):
         self.c = Canvas(stream, pagesize=A4, invariant=1, pageCompression=1)
-        self.c.setTitle("Bayesian statistics • A field guide to updating, prediction and decisions")
+        self.c.setTitle("Bayesian statistics · Benjamin Lewis")
         self.c.setAuthor("Benjamin Lewis")
         self.c.setSubject("A methods review with worked examples and fictional data")
         self.data, self.results = content(), models()
@@ -207,18 +207,20 @@ class Guide:
         self.line(LEFT,82,RIGHT,82,TEAL)
         self.text(LEFT,157,"Bayesian",48,"Title",INK)
         self.text(LEFT,212,"statistics",48,"Italic",TEAL)
-        self.text(LEFT,254,"Updating, prediction and decisions",18,"Title",INK)
+        self.text(LEFT,254,"One threshold, two false-alarm rates",18,"Title",INK)
         self.y=291
-        self.draw_plot(1,245)
+        self.draw_plot(11,245)
         self.y=590
-        self.para("Three passes, two failures and a forecast",18,24,f="Title",color=INK)
-        self.para("The same observations can support different predictions when the prior changes. The choice of a decision rule introduces another source of variation.",12.3,18,w=450)
+        self.para("An extra look raises the false-alarm rate",18,24,f="Title",color=INK)
+        self.para("At a true rate of 50%, the same 95% posterior rule declares success in 5.7659% of studies with a final look at 20, or 8.8888% with an extra look at ten. Both exceed an illustrative 5% budget.",12.3,18,w=450)
         self.y=709
         self.links([("Methods","lesson1"),("Figures","lab1"),("Case studies","case1"),("Decision rule","audit")])
         self.line(LEFT,748,RIGHT,748,TEAL)
         self.text(LEFT,772,"Benjamin Lewis",11,"Bold",INK)
-        self.text(RIGHT,772,"Methods review · 29 December 2026",9,"Text",MUTED,"right")
-        self.text(LEFT,795,"Fictional data throughout. For learning and independent reproduction.",9,"Text",MUTED)
+        self.text(RIGHT,772,"Methods review · Evidence through 29 December 2026",9,"Text",MUTED,"right")
+        self.text(LEFT,795,"Scientific reviews",9,"Bold",TEAL,target="https://gitbenlewis.github.io/reviews/")
+        self.text(LEFT+111,795,"Methods & sources",9,"Bold",TEAL,target="https://gitbenlewis.github.io/reviews/#methodology")
+        self.text(RIGHT,795,"Fictional data throughout",9,"Text",MUTED,"right")
 
     def draw_plot(self,n,height=182):
         info=self.figures[n-1]
@@ -344,7 +346,7 @@ class Guide:
             i=u["id"]-1
             entries.append((f"lesson{6*i+1}",u["title"],self.data["labs"][2*i]["title"]+"    /    "+self.data["labs"][2*i+1]["title"]))
         entries += [("case1","Four investigations","Inspection, transfer, computation and trial decisions"),
-                    ("audit","The 95% claim","A worked and annotated audit"),
+                    ("audit","One threshold, two schedules","Exact false-alarm probabilities"),
                     ("eq1","Equation index","Each expression links to a worked example"),
                     ("terms1","Glossary",f"{len(self.data['terms'])} definitions linked to examples"),
                     ("refs1","Sources","Claims, locators, access and limitations")]
@@ -418,15 +420,15 @@ class Guide:
             self.para(task,10.3,gap=17)
         self.label("Interpretation",RUST)
         self.para(c["reading"])
-        self.links([("Audit a claim","audit")])
+        self.links([("Compare the schedules","audit")])
 
     def audit(self):
-        self.title("An audit of the 95% claim",25)
+        self.title("A 95% rule under two schedules",24)
         self.y+=10
         for j,(heading,body) in enumerate(self.data["audit"]):
             self.label(heading,RUST if j in [0,3] else TEAL)
-            self.para(body,10.5,14.9,gap=17)
-        self.links([("Derive the rule","lesson31"),("Test the design","lab11"),("Reporting","lesson36"),("S12","S12")])
+            self.para(body,10.5,14.6,gap=12)
+        self.links([("Stopping counts","lesson31"),("Operating characteristics","lab11"),("Reporting","lesson36"),("S12","S12")])
 
     def equations(self,records):
         self.title("Equation index")
@@ -448,7 +450,7 @@ class Guide:
 
     def refs(self,groups):
         self.title("Sources and limits")
-        self.para("Online resources checked 29 December 2026.",9.6)
+        self.para("Selected methods through 29 December 2026.",9.6)
         for source in groups:
             self.c.bookmarkPage(source["id"])
             self.para(source["id"]+"    /    "+source["title"],13,17,f="Title",color=TEAL,gap=2)
@@ -483,7 +485,7 @@ class Guide:
                 ("eq","Equation index",self.equations,group(self.data["lessons"],9)),
                 ("terms","Glossary",self.terms,group(sorted(self.data["terms"], key=lambda x:x["term"].casefold()),10)),
                 ("refs","Sources",self.refs,[[self.data["sources"][j-1] for j in ids]
-                        for ids in [(1,),(2,3),(4,),(5,6),(7,),(8,),(9,10),(11,12),(13,)]])):
+                        for ids in [(1,),(2,3),(4,),(5,6),(7,),(8,),(9,10),(11,),(12,),(13,)]])):
             for i,rows in enumerate(groups):
                 self.put(f"{name}{i+1}",kind,f"{kind}    /    {i+1} of {len(groups)}",func,rows,mark=i==0)
         for key,title,section,render,args,mark in self.pages:

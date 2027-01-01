@@ -105,6 +105,19 @@ async function checkCatalog(page) {
   await search.fill('Rust fundamentals');
   const rust = catalog.find(c => c.folder === 'Rust-Fundamentals');
   assert.equal((await visible())[0], rust.url);
+  for (const [query, expected] of [
+    ['computational biology', ['GRN', 'Chromatin', 'Single-Cell-Communication']],
+    ['bioinformatics', ['Linear-Algebra', 'Single-Cell-Trajectory']],
+    ['scRNA-seq', ['GRN', 'Single-Cell-Communication', 'Single-Cell-Trajectory']],
+    ['leakage', ['Regression', 'Linear-Algebra']],
+  ]) {
+    await search.fill(query);
+    const results = await visible();
+    for (const subject of expected) assert.ok(results.includes(subject + '-Atlas/'), query + ' ' + subject);
+    assert.ok(!results.includes(course) && !results.includes('SGC-Atlas/'), query);
+  }
+  await search.fill('scRNA-seq no-such-cell');
+  assert.deepEqual(await visible(), []);
   await search.fill('ATAC-seq');
   const seq = await visible();
   assert.ok(seq.includes('Chromatin-Atlas/') && seq.includes('GRN-Atlas/'));
@@ -201,6 +214,19 @@ async function checkCatalog(page) {
   await page.locator('#no-files button').click();
   assert.equal(await links.count(), expected.length);
   await page.locator('#nav a[href="#catalog"]').click();
+  for (const [label, text] of [
+    ['Matched cells', 'Exactly the same cells'],
+    ['Held-out airway pair', 'One cell line outside the fit'],
+    ['Forecast leakage', 'Available at opening'],
+    ['Trial entry', 'Randomized control'],
+  ]) {
+    const shortcut = page.locator('.comparisons').getByRole('link', {name: label});
+    const href = await shortcut.getAttribute('href');
+    await shortcut.click();
+    await page.waitForURL(home + href);
+    await page.getByText(text, {exact: true}).first().waitFor();
+    await page.goto(home);
+  }
   assert.equal(page.url(), home);
   assert.deepEqual(await visible(), chapters);
 
@@ -228,6 +254,12 @@ async function checkChapter(page, chapter) {
     await page.locator('.case-study').filter({hasText: '40 / (40 + 120) = 25%'}).waitFor();
     assert.equal(await page.locator('[data-act="answer"]').count(), 0);
   } else if (chapter === mds) {
+    await page.locator('#points button').nth(4).press('Enter');
+    await page.locator('#m1').press('Enter');
+    assert.equal(new URL(page.url()).hash, '#clones/T4/nested');
+    await page.reload();
+    assert.equal(await page.locator('#m1').getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#co').innerText(), /T4.*38%/);
     await page.getByRole('heading', {name: 'Marrow composition'}).waitFor();
     await page.getByRole('button', {name: 'Single cell'}).click();
     const result = page.locator('#rareResults');
@@ -238,6 +270,10 @@ async function checkChapter(page, chapter) {
     await page.locator('#case-studies article').filter({hasText: '0% to 30%'}).locator('.cite').first().waitFor();
   } else if (chapter === p53) {
     await page.getByRole('button', {name: 'Signaling', exact: true}).click();
+    await page.getByLabel('p53 status').selectOption({label: 'R248Q + WT'});
+    assert.equal(new URL(page.url()).hash, '#signaling/damage/r248q');
+    await page.reload();
+    assert.equal(await page.getByLabel('p53 status').inputValue(), 'R248Q + WT');
     await page.getByLabel('p53 status').selectOption({label: 'TP53 null'});
     await page.locator('#result').filter({hasText: 'p53 response absent'}).waitFor();
     await page.locator('[data-action="examples"]').click();

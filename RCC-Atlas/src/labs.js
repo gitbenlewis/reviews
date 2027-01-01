@@ -97,6 +97,18 @@ function render(id,host,{esc,cite,replace}){
             <text y="5" fill="${selected.includes(name)?'white':'#80283e'}">${name}</text></g>`).join('')}
         </g></svg><figcaption>Simulated ancestry. Filled circles mark sampled cores. Lines show descent, with no time scale.</figcaption></figure>`;
     }
+    function exportCalls(){
+      const rows=D.sampling.map(r=>{
+        const observed=selected.includes(r.region);
+        return ['Fictional RCC',r.region,r.feature,r.event,observed?r.call??'':'',observed?r.status:'Untested'].join(',');
+      });
+      const data=['example,region,feature,event,call,status',...rows].join('\r\n')+'\r\n';
+      const a=document.createElement('a');
+      a.download='RCC-fictional-cores-'+(selected.join('')||'none')+'.csv';
+      a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+    }
     function draw(focusId){
       const n=selected.length;
       const sampled=D.sampling.filter(r=>selected.includes(r.region));
@@ -110,9 +122,13 @@ function render(id,host,{esc,cite,replace}){
       const summary=`<p>${n?`${n===1?'This core shows':'All selected cores show'} <b>${esc(new Intl.ListFormat('en').format(shared.map(k=>k==='Chromosome 3p'?'3p loss':'a change in '+k)))}</b>.`:'No samples selected.'}
        ${n===1?'One core cannot distinguish a founding event from a local one.':n?'Different valid calls for '+esc(varied.join(', '))+'.':''}</p>
        ${gaps?'<p>The PBRM1 assay in C failed. Leave it unknown even if another region tested positive.</p>':''}`;
-      const context=note('Regional sampling','A second core can reveal a change absent from the first. Findings shared by sampled cores may still be absent elsewhere in the same tumor.');
+      const omitted=regions.filter(r=>!selected.includes(r));
+      const context=note('Regional sampling',omitted.length?
+        'Untested regions · '+omitted.join(', ')+'. Only valid calls contribute evidence for presence or absence.':
+        'All three regions were sampled. The failed PBRM1 readout in C leaves a B-only event and a shared B–C event compatible with the observations.');
+      const download=`<div class="lr-picks">${btn('export','calls','Download selected calls (CSV)')}</div>`;
       const coreBtns=`<div class="lr-picks" role="group" aria-label="Sampled regions">${regions.map(k=>btn('core',k,'Core '+k,selected.includes(k))).join('')}</div>`;
-      const toolbar=`<div class="lr-tools">${buttons('view','Sampling display',views,view)}${btn('restart',1,'Start over')}</div>`;
+      const toolbar=`<div class="lr-tools">${buttons('view','Sampling display',views,view)}${btn('restart',1,'Reset to A')}</div>`;
       const fig=view==='map'?window.RccKidney.sampleMap(selected):view==='matrix'?matrix():lineage();
       const detail=view==='map'?matrix():view==='matrix'?context:matrix(true);
       show(toolbar+panels(
@@ -120,12 +136,13 @@ function render(id,host,{esc,cite,replace}){
         counts+summary+detail,'lr-core')+
         (view==='map'?context:'')+
         (view==='tree'?`<div class="lr-compare" id="lr-truth">${heading('Simulated ancestry','The missing result matters')}
-          <p>The PBRM1 change arose in the common ancestor of B and C. In the test matrix it can look unique to B. The failed assay in C keeps that claim unresolved.</p>
+          <p>The diagram assigns PBRM1 to an ancestor of B and C. A gain confined to B fits the available calls as well. The simulated branch labels use hidden information and the selected calls alone cannot resolve this split.</p>
           ${matrix()}</div>`:'')+
-        links(['chapter/18','Read the sampling study'],['labs/cohorts/g-tracerx','Explore TRACERx'],['downloads/e-branches','Reproduce the calls']),
+        download+links(['chapter/18','Sampling evidence'],['labs/cohorts/g-tracerx','Explore TRACERx'],['downloads/e-branches','Reproduce the calls']),
         'One tumor. '+word(n,'core')+'. '+word(gaps,'failed test')+'. '+views.find(r=>r[0]===view)[1],focusId);
     }
     onPick=(key,value)=>{
+      if(key==='export')return exportCalls();
       if(key==='core')selected=regions.filter(r=>selected.includes(r)!==(r===value));
       if(key==='view')view=value;
       if(key==='restart'){selected=['A'];view='map';}

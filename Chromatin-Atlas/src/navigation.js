@@ -110,7 +110,7 @@ function render() {
     default:
       if (sourceRoute&&D.sources[Number(route.slice(7))-1]) {
         const item=D.sources[Number(route.slice(7))-1];
-        view=heading('Reference '+item.number,'Source record')+sourceCard(item)+lineList([['sources','All references'],['methods','Methods and scope']]);
+        view=heading('Reference '+item.number,'Source record')+sourceCard(item).replace('id="source-','id="record-')+lineList([['sources','All references'],['methods','Methods and scope']]);
         active='sources';
       } else view=missing();
   }
@@ -123,7 +123,7 @@ function render() {
   main.innerHTML=route==='home'?view:`<div class="wrap body">${view}</div>`;
   if (bind) bind();
   main.dataset.route=hash;
-  document.title=(route==='home'?'Chromatin and epigenomics':$('h1',main)?.textContent||'Field guide')+' · Chromatin Atlas';
+  document.title=(route==='home'?'':((sourceRoute?D.sources[Number(route.slice(7))-1]?.title:main.querySelector('h1')?.textContent)||'Reference')+' · ')+'Chromatin and epigenomics · Benjamin Lewis';
   main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 

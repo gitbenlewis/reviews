@@ -44,14 +44,14 @@ function home(){
   return `<section class="hero">
     <div class="intro"><div class="kicker"><i></i>Thoracic oncology <span> / </span> Interactive atlas</div>
     <h1>Non-small cell<br>lung cancer</h1>
-    <p class="lead">Follow a lung biopsy from tissue to sequence. See how the sample, the assay and the people in a trial shape what a result means.</p>
-    <div class="row">${button('cases/specimen','Trace a biopsy  →',true)}${button('chapters','Browse 32 chapters')}</div>
-    <p class="fine">Reviewed 28 December 2026</p></div>
+    <p class="lead">In lung adenocarcinomas without a driver on DNA profiling, RNA sequencing found 36 additional alterations in 254 attempts (14.2%). Restricting the denominator to 232 interpretable tests raises the yield to 15.5%. ${ref('rna')}</p>
+    <div class="row">${button('labs/rna/attempted','Compare assay yields',true)}${button('chapters','Browse 32 chapters')}</div>
+    <p class="fine">${external(get(D.sources,'rna').url,'Benayed et al. · Figures 2 and 3A')}</p></div>
     <a class="plate" href="#labs/anatomy" aria-label="Explore the anatomy of the lung">${D.lung}<span class="plateLink">Explore anatomy <b>↗</b></span></a>
   </section>
   <section class="feature">
-    <div><div class="kicker"><i></i>Featured lab &nbsp; / &nbsp; RNA testing</div>
-    <h2>RNA yield per attempt and per successful test</h2><p>Of the attempted tests, 22 failed the coverage check. The same 36 findings yield different proportions depending on whether those attempts are counted. ${ref('rna')}</p>
+    <div><div class="kicker"><i></i>Selection after DNA profiling</div>
+    <h2>Where the 22 failed tests belong</h2><p>Coverage failures count against yield per attempt. Their driver status remains unknown. Of the 36 findings, the investigators considered 33 actionable at the time of the study. Neither yield measures sensitivity. ${ref('rna')}</p>
     ${link('labs/rna','Follow the sample flow  →','textLink')}</div>
     <div class="preview"><div aria-live="polite" id="preview"></div><div class="row">
     <button data-preview="attempted" aria-pressed="true">All attempts</button><button data-preview="successful" aria-pressed="false">Successful tests</button></div></div>

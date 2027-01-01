@@ -12,6 +12,9 @@ async function visit(page,hash) {
   await page.waitForFunction(h=>document.querySelector('main').dataset.route===h,hash);
 }
 async function smoke(page) {
+  assert.match(await page.locator('.credit').innerText(),/Benjamin Lewis/);
+  assert.match(await page.locator('.intro .lead').innerText(),/36 additional alterations in 254 attempts/);
+  assert.match(await page.locator('.intro a[href^="https:"]').getAttribute('href'),/PMC6679790/);
   await page.locator('[data-preview=successful]').press('Enter');
   assert.match(await page.locator('#preview').innerText(),/15.5%/);
   await page.locator('.feature .textLink').click();

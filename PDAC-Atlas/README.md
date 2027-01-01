@@ -39,7 +39,7 @@ Start with the [cohort explorer](https://gitbenlewis.github.io/reviews/PDAC-Atla
 2. [Inspect KRAS and TP53 together](https://gitbenlewis.github.io/reviews/PDAC-Atlas/#labs/cohorts/g-msk-all/KRAS/paired). Keep the numerator fixed and change the denominator. Then switch to ZNRF3 to see the difference between a measured zero and an undefined fraction.
 3. [Check KRAS dosage](https://gitbenlewis.github.io/reviews/PDAC-Atlas/#labs/cohorts/g-msk-all/wgd/dosage). Count usable dosage labels. Start again from the full group before comparing the gain measure with the published analysis.
 
-The MSK aggregates adapt the [fixed cBioPortal Datahub release](https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/public/pdac_msk_2024) under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit [Varghese and colleagues](https://pubmed.ncbi.nlm.nih.gov/39753968/) and cBioPortal. Only aggregate values are distributed. The other three studies contribute published results.
+The MSK aggregates adapt the [fixed cBioPortal Datahub release](https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/public/pdac_msk_2024) under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit [Varghese and colleagues](https://pubmed.ncbi.nlm.nih.gov/39753968/) and cBioPortal. Only aggregate values are distributed. The [current portal](https://www.cbioportal.org/study/summary?id=pdac_msk_2024) differs from this snapshot for KMT2D and some copy codes. The [version comparison](VALIDATION_REPORT.md#msk-snapshot-and-scope-of-reuse) gives the counts. The other three studies contribute published results.
 
 ## Read and reproduce offline
 

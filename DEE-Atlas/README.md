@@ -1,5 +1,7 @@
 # Developmental and epileptic encephalopathies
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 **[Open the DEE Atlas](https://gitbenlewis.github.io/reviews/DEE-Atlas/) · [Start with KCNT1](https://gitbenlewis.github.io/reviews/DEE-Atlas/#kcnt1) · [Read the 96-page guide](output/pdf/DEE-reference-guide.pdf)**
 
 In the International Collaborative Infantile Spasms Study (ICISS), the [first report](https://pubmed.ncbi.nlm.nih.gov/27838190/) followed witnessed spasms during a defined period. The [follow-up](https://pubmed.ncbi.nlm.nih.gov/30236380/) measured adaptive skills at 18 months of age. [Switch between outcomes](index.html#iciss/early) and see which children contributed to each comparison.

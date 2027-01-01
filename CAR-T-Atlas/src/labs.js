@@ -63,7 +63,7 @@ function queueLab(q){
 }
 function remission(value,compact){
   const groups=[['infused','Infused'],['enrolled','Enrolled']];
-  if(!compact)groups.push(['label','Label efficacy set']);
+  groups.push(['label','US label']);
   const [mode,title]=pick(value,groups);
   const rec=A.lessonData.remission.find(r=>r.population===mode);
   const published=studies.get('eliana').outcomes.find(o=>o.ref===rec.source&&o.type==='benefit'&&o.n===+rec.n&&o.N===+rec.N);
@@ -71,12 +71,13 @@ function remission(value,compact){
   const bunch=Array.from({length:max},(_,i)=>`<i class="${i<n?'response':i<treated?'other':i<N?'miss':'out'}"></i>`).join('');
   const key=[['response',n+' remissions'],['other',treated-n+' other responses or no remission']];
   if(!label)key.push([N===75?'out':'miss','17 not infused · '+(N===75?'outside':'inside')+' denominator']);
-  const words=label?'The US label reports 52 remissions among 63 evaluable recipients. The label and paper have overlapping participants and different selection steps.':mode==='enrolled'?
+  const words=label?'The US label’s efficacy analysis follows 88 enrollees, 68 treated and 63 evaluable. The groups overlap with the paper, but the response count and the denominator both change.':mode==='enrolled'?
     'The 17 people who did not receive cells now enter the denominator. None add to the count of remissions after treatment.':'Only people who received cells enter this calculation. Seventeen other enrolled participants did not reach infusion.';
   return `<div class="pair"><div class="vcenter">${choices('group','Choose denominator',groups,mode)}
     ${big(`${title} · within three months`,percent(n,N),`${n} of ${N} people. ${words}`)}
     <p class="small">Published estimate <strong>${esc(published.result)}</strong> · ${esc(published.interval)}. The confidence interval describes uncertainty around the estimate.</p>
-    ${refs([rec.source],label?'US label, Table 11':'Original ELIANA report')}</div>
+    <p class="small">${label?reportLink('R33','US prescribing information · section 14.1, Table 11'):reportLink('C1','Figure 1 and Efficacy')} ${sourceLink(rec.source)}</p>
+    ${mode==='enrolled'?'<p class="small">The main text reports 66% with a 95% CI of 56–76%. Supplementary Table S3 could not be checked separately.</p>':''}</div>
     <figure class="wash"><div class="dots" aria-hidden="true">${bunch}</div><div class="dotsKey">${key.map(([k,v])=>`<span><i class="${k}"></i>${v}</span>`).join('')}</div>
     ${caption('Each dot represents one person.',label?'The label uses a separate analysis.':'Complete remission includes incomplete blood count recovery.')}</figure></div>`+
     (compact?'':`<p class="long">In the original paper, 45 complete remissions plus 16 with incomplete blood count recovery give 61. A remission at any point in the window does not establish how long it lasted. The displayed percentages use fractions rounded to one decimal place.</p>
@@ -84,7 +85,10 @@ function remission(value,compact){
      [[sourceLink('C1'),'107','92','75','75 infused or 92 enrolled','61'],[sourceLink('R33'),'107','88','68','63 evaluable','52']],true)}
     ${table('Original publication · primary reason for each noninfusion',['Reason','People','Source'],[['Product-related issue',7,sourceLink('C1')],['Death while waiting',7,sourceLink('C1')],['Adverse event preventing infusion',3,sourceLink('C1')],['All noninfusions',17,'92 − 75']])}
     <p class="small">The efficacy section of ${sourceLink('C1')} reports the enrollment analysis and cites Table S3 in the ${external('https://pmc.ncbi.nlm.nih.gov/articles/instance/5996391/bin/NIHMS966186-supplement-appendix.pdf','supplementary appendix')}. We verified the main text. The appendix could not be checked independently.</p>
-    <p>${link('study/eliana','See the ELIANA observations and later follow-up →')}</p>`);
+    <h3>Longer follow-up in the same trial</h3>
+    <p>The expanded cohort included 97 enrollees and 79 recipients. Of these recipients, 65 had a remission within three months. A five-year analysis followed these 65 early responders separately from all 70 eventual responders. These reports extend the original observation and cannot count as independent replications.</p>
+    <p class="small">${reportLink('C2','Patient characteristics and remission')} · ${reportLink('C3','Figure 1A–B')}</p>
+    <p>${link('study/eliana','ELIANA outcomes and follow-up →')}</p>`);
 }
 function receptorLab(q){
   const items=[['0','Binding region','An antibody fragment recognizes CD19 on the outside of a target cell. CD19 can also occur on healthy B cells.','The diagram cannot tell how many molecules are needed for a particular cell to respond.'],

@@ -31,6 +31,16 @@ button.text-button{border:none;background:none;padding:.35em 0;text-decoration:u
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,pre:focus-visible,.scroll:focus-visible,[tabindex="-1"]:focus-visible:not(main,h1){outline:3px solid #b44511;outline-offset:3px}
 .skip{position:absolute;left:1rem;top:-10rem;z-index:3;background:white;padding:.8rem}
 .skip:focus{top:1rem}
+.imprint{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap;padding-block:10px;font-size:.83rem;color:var(--muted)}
+.imprint a,.imprint time{white-space:nowrap}
+.provenance{font-size:.88rem;line-height:1.65;color:var(--muted);margin-block:1em}
+.provenance a{display:inline-block;margin-right:.5em}
+.case .projection-controls{display:flex;gap:.7em 2em;align-items:end;flex-wrap:wrap;margin-bottom:1rem}
+.case .projection-controls label{display:block}
+.case .projection-controls .box{display:flex;min-height:44px;align-items:center}
+.case #map{border-top:1px solid var(--rule)}
+.case .map-summary{background:var(--mist);border-left:3px solid var(--teal);padding:1em 1.1em}
+@media(max-width:600px){.imprint{font-size:.78rem}.imprint span{width:100%}.hero .intro h1{font-size:2.7rem}.intro .row{margin-bottom:0}}
 header{background:#fffefa;border-bottom:1px solid var(--rule)}
 .mast,.brand,.tools,header nav,footer .wrap,.row,.underhero,.chips,.pager,.switch-row,.trace{display:flex;align-items:center}
 .mast{min-height:82px;justify-content:space-between;gap:20px}

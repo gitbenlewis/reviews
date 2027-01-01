@@ -103,7 +103,7 @@ class Guide:
         self.pdf = Canvas(stream, pagesize=letter, invariant=1, pageCompression=1, initialFontName=BODY, lang="en-US")
         self.pdf.setTitle("GIST Atlas | Gastrointestinal stromal tumors")
         self.pdf.setCreator("GIST Atlas")
-        self.pdf.setAuthor("GIST Atlas")
+        self.pdf.setAuthor("Benjamin Lewis")
         self.pdf.setSubject("Educational review of evidence through " + DATE)
         self.pdf.setDateFormatter(lambda *_: "D:20261222120000Z")
         self.data = data
@@ -361,7 +361,8 @@ class Guide:
         self.pdf.setLineCap(1)
         self.box(0, 0, W, H, PAPER)
         self.text(L, 52, "GIST ATLAS    /    PRINT COMPANION", 11, BOLD, PLUM)
-        self.text(R, 52, "2026 EDITION", 10, BOLD, MUTED, "right")
+        self.text(R, 52, "Benjamin Lewis   ·   Scientific reviews", 10, BOLD, MUTED, "right")
+        self.link("https://gitbenlewis.github.io/reviews/", R - 197, 38, 198, 20)
         self.line(L, 65, R, 65, PLUM, 1.1)
         self.text(L, 124, "Gastrointestinal", 48, SERIF)
         self.text(L, 179, "stromal tumors", 48, SERIF, PLUM)
@@ -369,7 +370,7 @@ class Guide:
         self.line(L, 555, R, 555)
         self.text(L, 578, "A gastric tumor and one cell pattern it can show", 11, BOLD, MUTED)
         self.cite("b-p37655207 b-p15613856", R, 578)
-        self.para(L, 607, "Follow a mass in the gut wall from the first tissue sample to its molecular drivers, treatment evidence and evolution across lesions.", WIDTH, 16.5, 22, INK, SERIF)
+        self.para(L, 607, "In a spindle cell mass, the distinction between scattered and diffuse KIT staining depends on which cells form the lesion. A sequence result addresses a separate question.", WIDTH, 16.5, 22, INK, SERIF)
         self.text(L, 698, "Evidence reviewed through " + DATE, 11.3, BOLD, TEAL)
         self.text(L, 720, "For education only. This guide provides no personal medical advice.", 10.6, BODY, MUTED)
         self.box(R-109, 680, 109, 31, PLUM, 4)
@@ -449,7 +450,7 @@ class Guide:
             self.text(x, top+133, f"{name}   {pct}%", 11.4, BOLD, PLUM, "center")
         y = self.table(y, ["Alternative", "Clue", "What could mislead", "Ref."], [
             ("Gastric schwannoma", "S100 staining with a rim of immune cells in a nerve sheath tumor.", "A central core can miss the rim. Some GISTs also stain for S100.", "b-p22137423 b-p37655207"),
-            ("Esophageal leiomyoma", "A benign smooth muscle lesion can contain KIT-positive mast cells and Cajal cells.", "A few stained cells may be bystanders rather than the cells forming the mass.", "b-p10680889 b-p25487836"),
+            ("Esophageal leiomyoma", "CD117-positive cells occurred in 44/44 tumors. Tryptase marked mast cells in 41/44.", "Mast cells and Cajal cells can both stain within a smooth muscle tumor.", "b-p10680889 b-p25487836"),
             ("Inflammatory fibroid polyp", "33 of 60 benign small intestinal polyps carried PDGFRA variants.", "Even D842V can occur here. The tissue pattern still matters.", "b-p19448595 b-p15928335"),
         ], [104, 191, 172, 59])
         y = self.section(y, "A mitotic count needs an area",

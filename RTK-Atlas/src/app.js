@@ -123,7 +123,7 @@ function chapter(number,anchor) {
   const index=D.chapters.indexOf(c),prev=D.chapters[index-1],next=D.chapters[index+1];
   const tools=toolsFor(c.number);
   const path='chapter/'+c.number;
-  document.title=c.title+' · RTK Atlas';
+  document.title=c.title+' · RTK Atlas · Benjamin Lewis';
   view.innerHTML=`<div class="subnav"><nav aria-label="Reading guide">${href('chapters','All chapters')}</nav>${select('chapter-select','Go to',opts(D.chapters,r=>r.number,r=>r.number+' · '+r.title,c.number))}</div>
     <div class="reader">
       <aside><div><h2>In this chapter</h2><nav aria-label="Sections">${c.sections.map((s,i)=>href(path+'/'+(i+1),s.title)).join('')}</nav>
@@ -210,7 +210,7 @@ function browse({route,id,title,intro,filters=[],initial,article,setup,after=''}
       body.innerHTML='<p class="empty">No matching records. Try fewer filters or a different term.</p>';
       return;
     }
-    document.title=label(r)+' · RTK Atlas';
+    document.title=label(r)+' · RTK Atlas · Benjamin Lewis';
     body.innerHTML=article(r);
     if(setup)setup(r,update);
   }
@@ -806,7 +806,7 @@ function structures(id,requested){
     const opening=c.pdb==='1S78'?m.contacts.findIndex(t=>m.atoms[t.b].number==='99B'):0;
     const chosen=positions[opening][0]||m.residues[m.chain][0][2];
     $('#model-info').textContent=`${m.species} · ${m.method} · ${m.resolution} Å · ${c.state}`;
-    document.title=c.pdb+' · '+c.label+' · RTK Atlas';
+    document.title=c.pdb+' · '+c.label+' · RTK Atlas · Benjamin Lewis';
     $('#model').dataset.record=c.id;
     $('#model').innerHTML=`<div class="model-layout"><section>
       <div class="stage"><div><b>${c.pdb}</b> ${kitAssembly?`<span style="color:${layerColor.receptorTrace}">KIT A</span> / <span style="color:${layerColor.partnerTrace}">KIT partner B</span> / <span style="color:${layerColor.scfTrace}">Stem cell factor (SCF) C and D</span>`:esc(chainLabels.join(' / '))}</div>
@@ -1077,7 +1077,7 @@ function render(move=true){
   const [key,...params]=location.hash.slice(1).split('/');
   const page=Object.hasOwn(routes,key)?key:'home';
   resizeView=null;
-  document.title=(titles[page]||'Receptor tyrosine kinases')+' · RTK Atlas';
+  document.title=(titles[page]||'Receptor tyrosine kinases')+' · RTK Atlas · Benjamin Lewis';
   $('#primary').innerHTML=mainLinks.map(k=>href(k,titles[k])).join('');
   const active=$('#primary a[href="#'+(page==='chapter'?'chapters':page==='lab'?'paths':page)+'"]');
   if(active)active.setAttribute('aria-current','page');

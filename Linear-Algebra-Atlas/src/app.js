@@ -53,7 +53,7 @@ function route(){
     if(a.hash==='#'+key&&!a.classList.contains('brand'))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  document.title=(hash==='start'?D.title:$('h1').innerText+' · Linear Algebra');
+  document.title=(hash==='start'?D.title:$('h1').innerText+' · Linear Algebra')+' · Benjamin Lewis';
   const target=hash==='search'?$('#query'):$('h1');
   target.tabIndex=hash==='search'?0:-1;
   target.focus({preventScroll:true});
@@ -88,7 +88,7 @@ document.addEventListener('change',event=>{
   if(t.hasAttribute('data-key')&&t.type!=='range')changeControl(t);
   if(t.id==='wine-rank')$('#validation-result').innerHTML=validationSummary(Number(t.value));
   if(t.id==='gene')$('#pairs').innerHTML=pairView(Number(t.value));
-  if(t.id==='fit-set')$('#map').innerHTML=airwayScores(t.value);
+  if(t.id==='fit-set'||t.id==='mirror-axis')$('#map').innerHTML=airwayScores($('#fit-set').value,$('#mirror-axis').checked);
   if(t.id==='wine-id')$('#wine-row').innerHTML=wineRow(Number(t.value));
 });
 document.addEventListener('click',event=>{

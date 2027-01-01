@@ -11,3 +11,8 @@ h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;
 @media(max-width:365px){.brand{font-size:19px;gap:4px;letter-spacing:-.8px}.brand svg{width:25px}.utilities .icon{width:32px}.hero .go{padding:13px 11px}.hero .actions{gap:6px 9px}.pagehead h1{font-size:35px}.casebar a{font-size:12px;overflow-wrap:anywhere}.box{padding:15px}.hero h1{font-size:49px}.hero .figfoot{padding:10px}.tabs button{font-size:12px}.statline{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.mast,.utilities,.casebar,.controls,.skip,.go,.link,footer,.tabs{display:none!important}.wrap{width:100%}.hero,.split,.split.balanced,.cardgrid,.toolgrid{display:block}.box,.qcard,.casecard,.toolcard,figure{break-inside:avoid;margin-bottom:16px}body{background:white}.tablebox{overflow:visible}.tablebox.limited{max-height:none}*{box-shadow:none!important}}
+.review-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-block:10px;color:var(--muted);font-size:13px;line-height:1.45}
+.review-credit strong{color:var(--ink);font-weight:650}
+.review-credit a,.evidence-link{font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+.review-credit time{white-space:nowrap}
+@media(max-width:760px){.review-credit{justify-content:space-between;font-size:12px;column-gap:8px}.review-credit span:nth-child(2){order:1;width:100%}}

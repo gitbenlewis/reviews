@@ -47,6 +47,34 @@ async function smoke(page) {
 }
 module.exports = smoke;
 
+async function evidenceChecks(page, url) {
+  await page.goto(url+'#lab/1');
+  const credit=page.locator('.imprint');
+  assert.match(await credit.innerText(), /Benjamin Lewis/);
+  assert.match(await credit.innerText(), /Selected methods review.*29 Dec 2026/);
+  assert.deepEqual(await credit.locator('a').evaluateAll(a=>a.map(e=>e.href)),
+    ['https://gitbenlewis.github.io/reviews/','https://gitbenlewis.github.io/reviews/#methodology']);
+  assert.match(await page.title(), /Regression Atlas · Benjamin Lewis/);
+  assert.match(await page.locator('.evidence-at a').first().getAttribute('href'), /uci\.edu\/dataset\/275/);
+  for(const route of ['lab/1','home']){
+    await go(page,route);
+    const panel=page.locator('.forecast-panel');
+    assert.match(await panel.innerText(), /After closing · ineligible/);
+    for(const value of ['1,129.79','879.34','250.45','70.10','483.69'])assert.ok((await panel.innerText()).includes(value), value);
+  }
+  await go(page,'lab/2');
+  await page.locator('[data-set="param"][data-to="100"]').click();
+  assert.match(await page.locator('.results').innerText(),/Exploratory change/);
+  await page.reload();
+  assert.match(await page.locator('.results').innerText(),/Exploratory change/);
+  await go(page,'lab/16?panel=observed');
+  assert.match(await page.locator('.lead').innerText(), /228 records with 165 deaths/);
+  assert.match(await page.locator('.evidence-at').innerText(), /clinical time origin/);
+  await go(page,'lesson/37');
+  assert.match(await page.locator('.evidence-at a').first().getAttribute('href'), /34\/2\/187\/7027194/);
+  await go(page,'home');
+}
+
 async function checks(page) {
   const $ = s => page.locator(s);
   const click = (k,v) => $('[data-set="' + k + '"][data-to="' + v + '"]').click();
@@ -220,7 +248,7 @@ async function run() {
     await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
     const host = 'http://127.0.0.1:' + server.address().port + base;
     const web = observe(await browser.newPage({viewport:{width:1280,height:900}}));
-    await web.goto(host);
+    await evidenceChecks(web,host);
     await smoke(web);
     for (const file of Object.values(chapter.resources)) {
       const result = await web.request.get(host+file);
@@ -232,7 +260,7 @@ async function run() {
     const url = pathToFileURL(standalone).href;
     const page = observe(await browser.newPage({offline:true,reducedMotion:'reduce',viewport:{width:1280,height:900}}));
     page.on('request', req=>{if(req.url().startsWith('http'))errors.push(req.url());});
-    await page.goto(url);
+    await evidenceChecks(page,url);
     await checks(page);
     console.log('Passed offline interactions, language views, direct source comparisons, ZIPs and report');
     const routes = await page.evaluate(() => {
@@ -241,7 +269,7 @@ async function run() {
         ...['records','remission','survival','visits','validation','code'].map(t=>'aml/'+t),
         ...d.lessons.map(l=>'lesson/'+l.id),...d.labs.map(l=>'lab/'+l.id)];
     });
-    for (const width of [320,390,768,931,1280]) {
+    for (const width of [320,390,768,931,1280,1440,1536,1920]) {
       const mobile = width<700;
       const p = observe(await browser.newPage({offline:true,hasTouch:mobile,isMobile:mobile,
         viewport:{width,height:850},reducedMotion:'reduce'}));

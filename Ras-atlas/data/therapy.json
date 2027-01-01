@@ -1559,12 +1559,13 @@
       "sections": [
         {
           "title": "Two GDP-bound complexes",
-          "text": "Select 6OIM and 6UT0 in the structure viewer. Sotorasib and adagrasib each occupy the switch II pocket of GDP-loaded KRAS G12C. Trace the link to the sulfur of residue 12. The scaffolds follow different paths across the protein surface. In developing sotorasib, the chemists even had to address restricted rotation about a bond joining two aromatic rings. A common point of attachment leaves room for different pocket contacts and different drug properties.",
+          "text": "Sotorasib in 6OIM and adagrasib in 6UT0 both occupy the switch II pocket of GDP-bound KRAS G12C. In 6OIM chain A, the sulfur of Cys12 (SG) lies 1.805 Å from sotorasib atom C25 (MOV 303). The three decimals reproduce the coordinate calculation. They exceed the precision with which an experiment at 1.65 Å resolution can localize the atoms. The scaffolds take different paths beyond this shared attachment point. Engineered H95 substitutions illustrate how sensitivity can diverge.",
           "refs": [
             "pdb6OIM",
             "pdb6UT0",
             "p31820981",
-            "p32250617"
+            "p32250617",
+            "p34161704"
           ]
         },
         {
@@ -1876,9 +1877,10 @@
         },
         {
           "title": "An active control answers a different question",
-          "text": "CodeBreaK 300 compared two sotorasib–panitumumab regimens with investigator-selected trifluridine–tipiracil or regorafenib in refractory metastatic colorectal cancer. The primary progression endpoint favored the combination. The later overall survival analysis did not demonstrate a statistically significant difference. Crossover was allowed after the primary analysis. There was no randomized sotorasib-only group, so the trial cannot quantify how much panitumumab added to the same dose of sotorasib. The US combination indication specifies prior chemotherapy.",
+          "text": "CodeBreaK 300 compared two sotorasib–panitumumab regimens with investigator-selected trifluridine–tipiracil or regorafenib in refractory metastatic colorectal cancer. Only the 960 mg combination met the prespecified progression-free survival test. The corrected 240 mg comparison gave P = 0.036, above its 0.03125 boundary. The later overall survival analysis did not demonstrate a statistically significant difference. Crossover was allowed after the primary analysis. There was no randomized sotorasib-only group, so the trial cannot quantify how much panitumumab added to the same dose of sotorasib. The US combination indication specifies prior chemotherapy.",
           "refs": [
             "p37870968",
+            "c-cb300-correction",
             "p40215429",
             "c-fda-sotorasib-crc"
           ]
@@ -3520,11 +3522,12 @@
       "rationale": "Block mutant KRAS and limit compensatory signaling from EGFR.",
       "model": "Randomized phase 3 · previously treated metastatic KRAS G12C colorectal cancer",
       "design": "CodeBreaK 300 randomized 53, 53 and 54 participants to two combination regimens or investigator-selected trifluridine–tipiracil or regorafenib. Progression was assessed centrally.",
-      "result": "The primary analysis favored the combination on progression-free survival. Subsequent overall survival comparisons did not reach statistical significance.",
+      "result": "Only the 960 mg combination met the progression-free survival criterion against control. The overall survival comparisons were inconclusive.",
       "limitation": "The control was active standard care. The trial had no sotorasib-only arm and later allowed crossover.",
       "refs": [
         "p32430388",
         "p37870968",
+        "c-cb300-correction",
         "p40215429",
         "c-fda-sotorasib-crc"
       ]

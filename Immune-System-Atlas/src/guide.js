@@ -16,16 +16,18 @@ function makeGuide() {
   const picture=(f)=>`<figure class="threePanel"><h3>${esc(f.title)}</h3><div class="steps">${f.steps.map(t=>`<section>${icon(t.icon)}<div><b>${esc(t.label)}</b>${esc(t.detail)}</div></section>`).join('')}</div><figcaption>${esc(f.caption)}</figcaption></figure>`;
   add('cover','Human immunology',`<div class="coverTop">${tag('Benjamin Lewis    /    Illustrated field guide')}<h1>The immune system</h1><p>Innate and adaptive immunity</p></div>
     <img src="${D.cover}" width="533" height="533" alt="A branching dendritic cell meets a T cell.">
-    <div class="coverEnd"><span>48 chapters · 12 cases · 12 labs</span><span>28 December 2026</span></div>`,'front');
-  const sections=[['intro','Three encounters, one airway'],['parts-1','Chapter directory'],['ch-1','Illustrated review'],['case-1','Twelve case discussions'],['cells-1','Meet the cells'],['reference-1','Antibodies and complement'],['lab-1','Lab companion'],['study-tissue','The people behind the data'],['work-1','Six worked analyses'],['glossary-1','Glossary'],['ref-1','Evidence index']];
+    <div class="coverEnd"><span><a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a></span><span>Narrative review · 28 Dec 2026</span></div>`,'front');
+  const sections=[['intro','Three encounters, one airway'],['observations','Tissue, blood and lymph nodes'],['parts-1','Chapter directory'],['ch-1','Illustrated review'],['case-1','Twelve case discussions'],['cells-1','Meet the cells'],['reference-1','Antibodies and complement'],['lab-1','Lab companion'],['study-tissue','The people behind the data'],['work-1','Six worked analyses'],['glossary-1','Glossary'],['ref-1','Evidence index']];
   add('contents','Navigation',`<h1>Contents</h1>
    <div class="contents">${sections.map(([id,t])=>`<div>${cross(id,t)}${numberLink(id)}</div>`).join('')}</div>
    <div class="double"><div><h3>Scope</h3><p>This selective review covers human immunology through 28 December 2026. It draws on reviews, human studies and experimental models. Each chapter includes further reading. The companion reader adds interactive diagrams and molecular views.</p></div>
    <div><h3>Cases, simulations and study data</h3><p>Fictional cases and simulated calculations are marked separately from study findings. Figures are schematic. The cover is an AI-generated illustration. This guide is for learning and cannot give personal advice about diagnosis or care.</p></div></div>`,'indexPage');
   add('intro','Airway responses',title('A fictional comparison','Three encounters, one airway')+
-    `<p class="stand">The same airway meets a virus twice and then pollen. Its defenses change between encounters.</p>`+
+    `<p class="stand">At first contact, local sensing can precede days of cell expansion. Months later, antibody may already be present. These phases are schematic.</p>`+
     D.cases.slice(0,3).map(c=>`<div class="air"><div>${airwayScene(c.id)}</div><div>${tag('Encounter '+c.id)}<h2>${esc(c.title)}</h2><p>${esc(c.setup)}</p><p>${esc(c.observe)} ${cite(c.refs)}</p>${cross('case-'+c.id,'Read the case →')}</div></div>`).join('')+
     card('', 'Tissue damage alone can also trigger inflammation, as in the example of a paper cut.'),'airways');
+  add('observations','Human and animal studies',title('Published observations','Tissue, blood and lymph nodes')+
+    `<p class="lead">These studies measure different aspects of immune memory. Their sampling times do not define the timeline of the fictional case.</p>${observationCards(cite)}`,'observations');
   split(D.parts,4).forEach((parts,n)=>add('parts-'+(n+1),'Chapter directory',title('Illustrated review','Parts '+(4*n+1)+'–'+(4*n+4))+
     parts.map(p=>`<div class="directory"><h2>${pad(p.id)}  ·  ${esc(p.name)}</h2>${D.chapters.filter(c=>partOf(c.id)===p).map(c=>`<div><b>${pad(c.id)}</b>${cross(chAnchor(c.id),c.title)}${numberLink(chAnchor(c.id))}</div>`).join('')}</div>`).join(''),'directoryPage'));
   for(const c of D.chapters) {

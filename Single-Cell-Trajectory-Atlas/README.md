@@ -1,15 +1,18 @@
 # Single-cell trajectory analysis
 
+**Benjamin Lewis** · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods and sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 [Open the interactive atlas](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/) · [Read the illustrated guide](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/pdf/Trajectory-reference-guide.pdf) · [Download the tables](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/data/Trajectory-evidence.zip) · [Try Python, R, Rust or Python + Rust](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/output/data/Trajectory-examples.zip)
 
-A single pancreatic progenitor from a public mouse embryo study illustrates three ways of modeling development. The choice of starting point changes its pseudotime. RNA measurements constrain its local direction. A model of movement between cells assigns probabilities to possible endpoints.
+[Cell 1154](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/pancreas?cell=1154) is an Ngn3-high progenitor in a graph of 2,531 pancreatic cells from mouse embryos at day 15.5. Its diffusion pseudotime changes from **0.515** relative to Ngn3-low cell 1701 to **0** when it serves as its own origin. Both values describe relative position, with no elapsed hours attached.
 
-## Follow cell 1154
+The [original study](https://pubmed.ncbi.nlm.nih.gov/31160421/) supplied the biological setting. The local comparison uses [processed releases](analysis/inputs.csv) matched by barcode and gene. Including 3,696 cells in a new graph changes the result again, even with the original Ngn3-low reference.
 
-1. [Change the starting cell](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/pancreas?cell=1154). With an Ngn3-low origin the selected cell has diffusion pseudotime 0.515. Set the Ngn3-high cell itself as the origin. Its value becomes zero on the same graph. Neither number measures hours.
-2. [Inspect Cpe](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/velocity?cell=1154&gene=Cpe). The raw counts for this cell are both zero. Compare the neighborhood averages with the fitted derivative. Decide which evidence comes from the cell itself.
-3. [Change the transition model](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/fates?cell=1154). Keep four endpoints. The estimated chance of reaching Beta first changes from 75.1% under the supplied velocity model to 34.9% under the local pseudotime model. Now remove Delta and inspect a former Delta stopping cell. Each setting solves a separate first-arrival problem.
-4. [Test a forecast against observed relatives](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/clones). In a different experiment, use day-2 RNA to predict the composition of day-6 relatives in held-out families. Compare against two simple baselines and inspect which families were recovered.
+## What this cell reveals
+
+Both raw [Cpe counts](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/velocity?cell=1154&gene=Cpe) are zero. Neighboring cells contribute information to its positive fitted derivative. In the [four-endpoint models](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/fates?cell=1154), the predicted probability of reaching Beta first is 75.1% with the supplied velocity kernel and 34.9% with the local pseudotime kernel. Both the graph and the directional rule differ. Dropping Delta changes which cells stop a trajectory.
+
+The pancreas study did not follow this cell’s descendants. In a [separate experiment](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#case/clones), observed relatives in held-out families allow a comparison between a forecast from day-2 RNA and day-6 cell composition.
 
 ## Studies and comparisons
 
@@ -24,10 +27,10 @@ The [method chooser](https://gitbenlewis.github.io/reviews/Single-Cell-Trajector
 
 ## Use offline or rebuild
 
-5. Open [Downloads](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#downloads) and save the offline reader. It includes the entire guide and both archives. In a checkout, open `index.html` directly.
-6. For a light numerical check, extract the [examples ZIP](output/data/Trajectory-examples.zip) and run `python3 check.py` or `Rscript --vanilla check.R` inside it. Compare the output with `expected.txt`.
-7. To rebuild from the included tables, use Python 3.10 or later in this folder. `python3 -B build.py` writes the standalone page, reference list and ZIP files. It embeds the existing PDF. If topic text or evidence changes, regenerate the guide first with `python3 -B build_guide.py` using ReportLab and the fonts listed in the [analysis notes](analysis/README.md).
-8. Run the checks below. The PDF test uses pypdf. The R test uses base R. The browser test uses Playwright and Chrome. See the [validation report](VALIDATION_REPORT.md) for scope and limitations.
+1. Open [Downloads](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/#downloads) and save the offline reader. It includes the entire guide and both archives. In a checkout, open `index.html` directly.
+2. For a light numerical check, extract the [examples ZIP](output/data/Trajectory-examples.zip) and run `python3 check.py` or `Rscript --vanilla check.R` inside it. Compare the output with `expected.txt`.
+3. To rebuild from the included tables, use Python 3.10 or later in this folder. `python3 -B build.py` writes the standalone page, reference list and ZIP files. It embeds the existing PDF. If topic text or evidence changes, regenerate the guide first with `python3 -B build_guide.py` using ReportLab and the fonts listed in the [analysis notes](analysis/README.md).
+4. Run the checks below. The PDF test uses pypdf. The R test uses base R. The browser test uses Playwright and Chrome. See the [validation report](VALIDATION_REPORT.md) for scope and limitations.
 
 ```sh
 python3 -B build.py --check

@@ -1,6 +1,10 @@
 # Regression and statistical learning
 
-A bike rental forecast appears to be perfect. Its inputs include two counts that add up to the answer, and neither count is known when staffing decisions are made. A separate comparison uses only information available at opening time.
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Selected methods review · Evidence through 29 December 2026
+
+Adding two same-day counts recovers every Capital Bikeshare rental total after closing. For 184 forecasts issued before opening, ridge regression missed by 879.34 rentals per day on average. The previous week’s count missed by 1,129.79 and least squares by 880.10. This original analysis assumes earlier counts were available each morning. The [UCI file](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) gives daily totals without reporting timestamps.
 
 [Open the live reader](https://gitbenlewis.github.io/reviews/Regression-Atlas/) · [Printable field guide](output/pdf/Regression-reference-guide.pdf) · [Worked examples](output/data/Regression-examples.zip) · [Evidence and analysis](output/data/Regression-evidence.zip)
 

@@ -62,13 +62,17 @@ function render(keep=false){
  if(source&&D.sources[Number(source[1])-1]){
    if(!main.querySelector('h1')) main.innerHTML='<div class="wrap page">'+sourcesPage()+'</div>';
    sourceBase=history.state?.base||'sources';
+   document.title=D.sources[Number(source[1])-1].title+' · Gene regulatory networks · Benjamin Lewis';
    showDialog(sourceDetail(Number(source[1])));
    return;
  }
  const restored=sourceBase===rawHash&&drawer.open;
  sourceBase=null;
  closeDialog(restored);
- if(restored)return;
+ if(restored){
+   document.title=(rawHash==='home'?'':main.querySelector('h1').textContent+' · ')+'Gene regulatory networks · Benjamin Lewis';
+   return;
+ }
  if(rawHash==='reading'){main.focus();return;}
  closeMenu();
  const [name,id,part]=rawHash.split('/');
@@ -80,7 +84,7 @@ function render(keep=false){
  const saved=keep?[...main.querySelectorAll('details')].map(x=>x.open):[];
  const body=pageContent(name,id,part);
  main.innerHTML=name==='home'?body:`<div class="wrap page">${body}</div>`;
- document.title=(main.querySelector('h1')?.innerText||'Gene regulatory networks').replace(/\n/g,' ')+' · GRN Atlas';
+ document.title=(name==='home'?'':((main.querySelector('h1')?.textContent)||'Reference')+' · ')+'Gene regulatory networks · Benjamin Lewis';
  if(keep){
    main.querySelectorAll('details').forEach((x,i)=>{if(i<saved.length)x.open=saved[i];});
    window.scrollTo(0,y);

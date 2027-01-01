@@ -40,6 +40,14 @@ const cites = refs => refs.map(r=>{
   const src = D.sources.find(s=>s.id===id);
   return `<a class="cite" href="#source-${id}" title="${safe(src.author+' · '+src.title)}">[${id}]${loc ? ' '+safe(loc):''}</a>`;
 }).join(' ');
+function sourceLink(id,label){
+  const s=D.sources.find(v=>v.id===id);
+  return `<a href="${safe(s.url)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+}
+function methodRefs(refs){
+  const id=refs[0][0];
+  return `<div class="provenance">${cites(refs)} · ${sourceLink(id,'Source '+id)}</div>`;
+}
 const go = (hash,label,cls='link') => `<a href="#${hash}" class="${cls}">${safe(label)}</a>`;
 const jump = (kind,id,label,cls) => go(`${kind}/${num(id)}`, label, cls);
 const mark = (text, cls='eyebrow') => `<p class="${cls}">${safe(text)}</p>`;

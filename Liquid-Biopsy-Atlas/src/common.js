@@ -52,3 +52,45 @@ function infoSource(s){
   const n=D.sources.indexOf(s)+1;
   return `<article class="citation" id="source-${E(s.id)}"><div class="cite-id">[${n}]</div><div><h3>${E(s.title)}</h3><p>${E(s.authors)} · ${E(s.venue)} · ${E(s.year)}</p><p>${E(s.locator)}</p><p><b>${E(s.access)}.</b> ${E(s.note)}</p><div class="out-links"><a href="${E(s.url)}" target="_blank" rel="noopener noreferrer">Original source ↗</a>${s.doi?`<a href="https://doi.org/${E(s.doi)}" rel="noopener noreferrer" target="_blank">DOI ${E(s.doi)}</a>`:''}</div></div></article>`;
 }
+
+function paper(id,caption){
+  const record=source(id);
+  return `<a class="paper-link" href="${E(record.url)}" target="_blank" rel="noopener noreferrer">${E(caption||record.title)} ↗</a>`;
+}
+function evidencePoint(id){
+  const s=source(id);
+  return `<p class="evidence-point">${paper(id)} · ${E(s.locator)}</p>`;
+}
+function contrast(guide=false){
+  const d=study('dynamic2'),m=study('imvigor011');
+  const endpoint=id=>D.results.find(r=>r.result_id===id);
+  const a=endpoint('dynamic2-rfs'),b=endpoint('imvigor011-dfs');
+  const action=s=>guide?`<a href="#study-${s.study_id}">Study population →</a>`:weakLink('lab/8?study='+s.study_id+'&group=random','Assignment and outcomes');
+  return `<div class="studies-contrast">
+    <section><h2>DYNAMIC · Stage II colon cancer</h2>
+      <p><strong>${fmt(d.screened)} enrolled</strong> · ${fmt(d.randomized)} assigned before test results · ${fmt(d.analysis_n)} in the analysis</p>
+      <p>At two years, recurrence-free survival was ${E(a.value)} with guidance and ${E(a.comparator_value)} with standard care. The 95% interval for guided minus standard (−4.1 to +6.2 percentage points) cleared the −8.5-point margin.</p>
+      <p class="evidence-point">${paper('dynamic2-2022','Tie et al. · Results and Fig. 2')} · ${action(d)}</p></section>
+    <section><h2>IMvigor011 · Bladder cancer</h2>
+      <p><strong>${fmt(m.screened)} in surveillance</strong> · 379 positive · ${fmt(m.randomized)} eligible and assigned after detection</p>
+      <p>Median disease-free survival was ${E(b.value)} with atezolizumab and ${E(b.comparator_value)} with placebo. The hazard ratio was 0.64 (95% interval 0.47 to 0.87). Both arms tested positive.</p>
+      <p class="evidence-point">${paper('imvigor-reg','Registry · Participant flow')} · ${paper('imvigor-fda','FDA · Table 32')} · ${action(m)}</p></section>
+    </div>`;
+}
+function endpointSource(r){
+  if(r.result_id==='imvigor011-safety')return 'imvigor-reg';
+  if(r.result_id.startsWith('imvigor011-neg'))return 'imvigor-observation';
+  if(r.study_id==='imvigor011')return 'imvigor-fda';
+  if(r.result_id==='dynamic3-exposure')return 'dynamic3-tab2';
+  if(r.result_id==='dynamic3-toxicity')return 'dynamic3-tab3';
+  if(r.study_id==='dynamic3')return 'dynamic3-fig2';
+  return r.report_id;
+}
+function studySources(s){
+  const ids={dynamic2:['dynamic2-2022'],dynamic3:['dynamic3-fig1','dynamic3-fig2'],
+    altair:['altair-2026'],imvigor011:['imvigor-reg','imvigor-fda'],tie2016:['tie-2016']};
+  return ids[s.study_id].map(evidencePoint).join('');
+}
+function endpointBasis(){
+  return `<p class="evidence-point">${paper('dynamic3-fig1','Figure 1')} separates the 968 tested participants from the 961 in the survival analyses. The ${paper('dynamic3-reporting','reporting summary, p. 3')} counts recurrence or death from any cause after assignment and censors at last follow-up. The ${paper('dynamic3-sap','analysis plan, pp. 62–63')} agrees. The earlier protocol on p. 47 would have censored deaths from other causes.</p>`;
+}

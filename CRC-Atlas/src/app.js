@@ -164,7 +164,7 @@ function chapter(number,anchor){
   const part=parts.find(([lo,hi])=>c.number>=lo&&c.number<=hi);
   const reviews=$$('.other-atlases [data-chapters~="'+c.number+'"]').map(a=>a.outerHTML).join('');
   const outline=c.sections.map((s,i)=>go(path+'/'+(i+1),s.title)).join('');
-  document.title=c.title+' · CRC Atlas';
+  document.title=c.title+' · CRC Atlas · Benjamin Lewis';
   view.innerHTML=`<div class="reader-nav">
     ${go('chapters','← All chapters')}
     ${picker('chapter-select','Go to chapter',options(D.chapters,r=>r.number,r=>pad(r.number)+' · '+r.title,c.number))}
@@ -225,7 +225,7 @@ function browse({route,id,title,intro,filters=[],article,hint}){
       body.innerHTML='<p class="empty" id="record-title">No matching records. Try fewer filters or a different term.</p>';
       return;
     }
-    document.title=label(r)+' · CRC Atlas';
+    document.title=label(r)+' · CRC Atlas · Benjamin Lewis';
     body.innerHTML=article(r);
     $('h2',body).id='record-title';
   }
@@ -389,7 +389,7 @@ function labPage(id){
         ${links(chapterKeys['labs/'+lab.id].map(n=>['chapter/'+n,'Ch. '+n]))}</section>`).join('')}</div>`;
     return;
   }
-  document.title=item.name+' · CRC Atlas';
+  document.title=item.name+' · CRC Atlas · Benjamin Lewis';
   view.innerHTML=sectionNav('labs',item.id)+heading('Interactive lab',item.name,item.summary)+'<div id="lab"></div>';
   $('#lab-select').onchange=e=>{location.hash='labs/'+e.target.value;};
   window.CrcLabs.render(item.id,$('#lab'),{esc,cite,replace});
@@ -417,7 +417,7 @@ function cases(id,step){
         <h2>${esc(r.name)} <span aria-hidden="true">→</span></h2><p>${esc(r.question)}</p></a>`).join('')}</div>`;
     return;
   }
-  document.title=row.name+' · CRC Atlas';
+  document.title=row.name+' · CRC Atlas · Benjamin Lewis';
   const n=D.cases.indexOf(row)+1,stages=row.stages,path='cases/'+row.id;
   const start=Number.isInteger(+step)&&+step>=1&&+step<=stages.length?+step-1:0;
   view.innerHTML=sectionNav('cases')+
@@ -537,7 +537,7 @@ function render(move=true){
   if(overlay.open)overlay.close();
   const [key,...args]=location.hash.slice(1).split('/');
   const page=Object.hasOwn(routes,key)?key:'home';
-  document.title=page==='home'?'CRC Atlas · Colorectal cancer':(titles[page]||'Chapters')+' · CRC Atlas';
+  document.title=(page==='home'?'CRC Atlas · Colorectal cancer':(titles[page]||'Chapters')+' · CRC Atlas')+' · Benjamin Lewis';
   $('#primary').innerHTML=main.map(k=>go(k,titles[k])).join('');
   const active=$('#primary a[href="#'+(page==='chapter'?'chapters':page)+'"]');
   if(active)active.setAttribute('aria-current','page');

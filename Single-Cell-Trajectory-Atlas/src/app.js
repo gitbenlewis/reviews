@@ -16,7 +16,7 @@ function render(update=false){
  else{content=home();active=route='home';}
  main.innerHTML=content;
  $$('#nav a,.utilities a').forEach(el=>{if(el.hash==='#'+active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
- document.title=(route==='home'?'Single-cell trajectory analysis':$('h1').textContent)+' · Trajectory Atlas';
+ document.title=(route==='home'?'':((main.querySelector('h1')?.textContent)||'Reference')+' · ')+'Single-cell trajectory analysis · Benjamin Lewis';
  for(const el of $$('main details'))if(wasOpen.includes(el.querySelector('summary').textContent))el.open=true;
  drawAll();
  if(update){

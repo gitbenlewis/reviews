@@ -1,5 +1,9 @@
 # Six calculations for the Liquid Biopsy and MRD Atlas
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Targeted clinical review · Evidence through 29 December 2026
+
 Every record and probability in these exercises is fictional. The examples illustrate how definitions change an analysis. They cannot establish assay performance, predict an individual's outcome or guide care.
 
 ## Run the examples

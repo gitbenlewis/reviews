@@ -99,7 +99,7 @@
     {
       "number": 18,
       "title": "Regional variation within a tumor",
-      "takeaway": "A finding in one biopsy can appear universal. Comparisons across regions depend on which assays succeeded in each sample from the same tumor.",
+      "takeaway": "A and B disagree on a PBRM1 call. Adding core C reveals a private SETD2 finding, while its failed PBRM1 assay leaves two evolutionary histories compatible with the observations.",
       "sections": [
         {
           "title": "Sampling at multiple levels",
@@ -109,9 +109,10 @@
           ]
         },
         {
-          "title": "A proposed tumor lineage",
-          "text": "A clone is a population of cells with a shared ancestor. A phylogeny is a hypothesis about how such populations are related. A trunk event precedes the divergence of the represented branches. A later event may be widespread in one branch and absent elsewhere. In a clear cell cancer, broad 3p loss may have occurred early. A separate whole-genome study used mutation counts to estimate that timing. The inferred dates come from a model. Nobody had obtained serial childhood biopsies of these adult tumors.",
+          "title": "Mutation sharing depends on the specimen set",
+          "text": "In one Gerlinger case, 34% of mutations found in the nephrectomy specimen were detected in every evaluable region. The fraction was 31% when pretreatment and metastasectomy specimens entered the analysis. This describes one sampled cancer. A variant shared by the available regions is a candidate early event. A truncal assignment also depends on detection sensitivity, copy state, sampling density and assumptions about subsequent loss or independent acquisition.",
           "refs": [
+            "b-p22397650",
             "g-primary",
             "b-p29656891",
             "b-p25837535"
@@ -119,7 +120,7 @@
         },
         {
           "title": "Missing entries in the matrix",
-          "text": "In the fictional lab, A and B share 3p loss and a VHL alteration. A valid test for a particular PBRM1 change is negative in A and positive in B. C has no usable result at that site. There is evidence of regional variation already. Calling the change exclusive to B goes a step too far. C could carry it too. A negative observation in A also depends on detection sensitivity, the amount of tumor in the core and whether the relevant clone was sampled.",
+          "text": "In the fictional lab, A and B share 3p loss and a VHL alteration. A valid test for a particular PBRM1 change is negative in A and positive in B. C has no usable result at that site. There is evidence of regional variation already. Calling the change exclusive to B goes a step too far. C could carry it too. A negative observation in A also depends on detection sensitivity, the amount of tumor in the core and whether the relevant clone was sampled. A change confined to B and one inherited by B and C both fit the calls. The illustrated tree shows one simulated history.",
           "refs": [
             "g-primary",
             "b-p25837535"

@@ -20,15 +20,15 @@ Start with [six fictional observations](https://gitbenlewis.github.io/reviews/NS
 
 ### [Acute myeloid leukemia](https://gitbenlewis.github.io/reviews/AML-Atlas/)
 
-Trace AML from disrupted blood cell development to molecular drivers, targeted therapies and trial results.
+AUGMENT-101 reported responses in distinct KMT2A-rearranged and NPM1-mutated cohorts. Response denominators differ between the published analyses and the US label.
 
 ### [Myelodysplastic syndromes](https://gitbenlewis.github.io/reviews/MDS-Atlas/)
 
-Explore how mutant clones expand in MDS and compare single-cell data, diagnostic criteria and risk models.
+Identical allele frequencies can hide different clonal histories. Paired samples, single-cell genotypes and IPSS-M clarify the limits of bulk sequencing.
 
 ### [p53 in cancer](https://gitbenlewis.github.io/reviews/p53-atlas/)
 
-Follow p53 signaling from DNA damage to cell fate and see how TP53 mutations help tumors escape control.
+In MOLM13 leukemia cells, deleting one TP53 allele preserved p21 induction after daunorubicin. Replacing that allele with R248Q abolished the response.
 
 ### [Clinical trial data](https://gitbenlewis.github.io/reviews/clinical_trial_data/CDISC_Interactive_Masterclass.html)
 
@@ -36,91 +36,91 @@ Follow a fictional acute myeloid leukemia trial from source records to CDISC dat
 
 ### [RAS signaling in cancer](https://gitbenlewis.github.io/reviews/Ras-atlas/)
 
-Trace the RAS switch, compare KRAS, NRAS and HRAS, and examine how tumor type and study design shape the evidence.
+Sotorasib and adagrasib both bind KRAS G12C. In cell models, some substitutions at His95 impaired only adagrasib activity.
 
 ### [Farnesyltransferase inhibitors](https://gitbenlewis.github.io/reviews/FTI-Atlas/)
 
-Trace how blocking a lipid modification affects proteins, compare inhibitor structures and weigh clinical evidence in cancer and progeria.
+K-Ras can retain a lipid anchor when farnesylation is blocked. RHEB rescue experiments and progerin processing reveal other effects of inhibition.
 
 ### [Receptor tyrosine kinases](https://gitbenlewis.github.io/reviews/RTK-Atlas/)
 
-Follow KIT from stem cell factor binding to clinical studies, compare HER2 tests and explore 20 human receptor families.
+A positive KIT stain identifies protein expression. Phosphorylation assays measure activation. In GIST, genotype helps explain the response to imatinib.
 
 ### [Gastrointestinal stromal tumors](https://gitbenlewis.github.io/reviews/GIST-Atlas/)
 
-Trace a gastrointestinal stromal tumor from its site of origin to a molecular diagnosis, a clinical trial and resistance across lesions.
+A spindle cell mass can contain KIT-positive cells even when its tumor cells lack KIT. Stain distribution and sequencing narrow the diagnosis.
 
 ### [Pancreatic ductal adenocarcinoma](https://gitbenlewis.github.io/reviews/PDAC-Atlas/)
 
-Follow a pancreatic tumor from a duct lesion to a biopsy, a genomic result and a clinical trial. Explore how the cells in a sample shape what we can measure.
+In 292 resected tumors, proximity of M2-like macrophages to tumor cells was associated with shorter disease-free survival. Density gave a different estimate.
 
 ### [Non-small cell lung cancer](https://gitbenlewis.github.io/reviews/NSCLC-Atlas/)
 
-Follow a lung biopsy from the airway to the sequencing lab, then compare trial populations and trace resistance across sites.
+After DNA testing found no driver, RNA sequencing uncovered 36 alterations. The yield was 15.5% among successful tests and 14.2% across all attempts.
 
 ### [Renal cell carcinoma](https://gitbenlewis.github.io/reviews/RCC-Atlas/)
 
-Sample three regions of a kidney tumor, trace how the cells evolved and explore why tumor type and prior treatment matter when reading a clinical trial.
+In a simulated tumor, two cores disagree on PBRM1. A failed third test leaves two histories possible. Multiregion studies put those limits in context.
 
 ### [Salivary gland cancer](https://gitbenlewis.github.io/reviews/SGC-Atlas/)
 
-Explore how salivary gland anatomy, tumor type and molecular tests shape the evidence, with a close look at HRAS-mutant disease.
+Mucoepidermoid carcinoma accounted for 8.9% of all tumors and 25.6% of malignancies in a 15-center series. Fusion-selected trials use another population.
 
 ### [Colorectal cancer](https://gitbenlewis.github.io/reviews/CRC-Atlas/)
 
-Compare two tumors with the same DNA repair defect, trace their origins in the bowel and explore how site, timing and follow-up change the meaning of a response.
+ATOMIC measured disease-free survival after colon surgery. AZUR-1 assessed sustained clinical complete response in rectal cancer. The time origins differ.
 
 ### [Stem cell therapies for Parkinson’s disease](https://gitbenlewis.github.io/reviews/Parkinson-Cell-Therapy-Atlas/)
 
-Follow a graft from its cell source to a motor exam, a home diary and the evidence behind Japan’s conditional approval.
+Seven people received grafts in Kyoto. Six entered the efficacy analysis. Motor scores, daily diaries and dopamine imaging capture different effects.
 
 ### [Developmental and epileptic encephalopathies](https://gitbenlewis.github.io/reviews/DEE-Atlas/)
 
-Follow seizures, EEG findings and development over time, then explore KCNT1-related epilepsy from channel biology to clinical trials.
+The share of EIMFS cases linked to KCNT1 differs from the share of KCNT1 cases with EIMFS. The entry criteria determine which estimate applies.
 
 ### [The immune system](https://gitbenlewis.github.io/reviews/Immune-System-Atlas/)
 
-Follow a virus, a second encounter and a breath of pollen to see how innate and adaptive immunity work together in health and disease.
+A second airway exposure encounters resident memory cells and antibodies alongside innate defenses. The response to pollen illustrates a different form of recall.
 
 ### [Gene regulatory networks](https://gitbenlewis.github.io/reviews/GRN-Atlas/)
 
-Explore CellOracle through blood cell development, then test what bulk RNA, single-cell RNA and chromatin can tell you about gene regulation.
+ISG15 rose in CD14+ monocytes across paired donors after interferon exposure. Pooling cells and averaging donor responses give different estimates.
 
 ### [Chromatin and epigenomics](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/)
 
-Explore a human genomic region through ATAC-seq, histone marks, DNA methylation and Hi-C, then trace each result back to the public data.
+Two K562 accessibility peaks overlap HBG1. Only one summit falls inside the transcript. Peak boundaries, strand and genome build affect the comparison.
 
 ### [Autoimmune diseases](https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/)
 
-Compare how immune responses affect different organs, explore 32 disease profiles and check the evidence behind antibody tests and clinical trials.
+Antibodies binding the TSH receptor can stimulate or block it. Functional assays resolve a distinction a binding result alone can miss.
 
 ### [Single-cell trajectory analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/)
 
-Follow a pancreatic progenitor through pseudotime, RNA velocity and cell fate prediction, then test those ideas against observed relatives in blood.
+Changing the root shifts one pancreatic cell’s pseudotime on an unchanged graph. Lineage tracing provides a separate test of predicted fate.
 
 ### [CAR-T therapy](https://gitbenlewis.github.io/reviews/CAR-T-Atlas/)
 
-Compare CAR-T designs, follow patients from referral to infusion and weigh benefits and harms in an ongoing systematic review.
+In ELIANA, 61 remissions represent 81% of recipients and 66% of enrollees. This interim systematic review separates clinical outcomes from CAR design evidence.
 
 ### [Linear Algebra for Machine Learning and Bioinformatics](https://gitbenlewis.github.io/reviews/Linear-Algebra-Atlas/)
 
-Reconstruct two mirror-image principal component plots, test a classifier and check whether a study can separate treatment from batch effects.
+Reversing a principal axis preserves the fit. Including a held-out airway pair in the fit changes it. The same geometry underlies regression and classification.
 
 ### [Regression and statistical learning](https://gitbenlewis.github.io/reviews/Regression-Atlas/)
 
-Find the hidden answer in a bike forecast, refit a regression line and test how well models travel to new people and future dates.
+Same-day counts reconstruct bike rentals after closing. A forecast made before opening exposes leakage and changes how regression models compare.
 
 ### [Single-cell communication analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/)
 
-Trace a fibroblast signal from a ligand to a tumor cell’s response. Compare CellChat and NicheNet, check paired samples and explore spatial evidence.
+TGFB2 ranks first for a tumor expression program, yet CellChat retains no TGFB2 complex under its trimean rule. The same cells support different comparisons.
 
 ### [Bayesian statistics](https://gitbenlewis.github.io/reviews/Bayesian-Statistics-Atlas/)
 
-Change a prior, predict the next ten outcomes, spot a misleading simulation and test how often a trial rule gives a false alarm.
+In a hypothetical trial, adding a look at 10 of 20 outcomes raises the exact false-positive rate from 5.77% to 8.89% under the same posterior rule.
 
 ### [Liquid biopsy and measurable residual disease](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/)
 
-Follow a blood test from circulating DNA to a scan, rebuild a study population and ask when acting on molecular evidence changes outcomes.
+DYNAMIC randomized a testing strategy. IMvigor011 randomized treatment after a positive ctDNA result. Trial entry changes what each study can establish.
 
 ### [Rust fundamentals](https://gitbenlewis.github.io/reviews/Rust-Fundamentals/)
 

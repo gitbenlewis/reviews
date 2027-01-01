@@ -76,7 +76,7 @@ function resultsTable(rows) {
     <thead><tr><th>Measure and role</th><th>When</th><th>Population</th><th>Result</th><th>Source</th></tr></thead>
     <tbody>${rows.map(m=>`<tr data-measure="${m.category}"><th scope="row">${m.metric}<small>${m.state} · ${m.role}</small></th>
     <td data-label="When">${m.visit}</td><td data-label="Population">${m.population}<small>${m.denominator===null?'Visit n unresolved':'n = '+m.denominator}</small></td>
-    <td data-label="Result"><b>${number(m)}</b><small>${m.stat} · ${m.rangeLow===null?'SD '+(m.sd??'—'):'Range '+m.rangeLow+' to '+m.rangeHigh}</small></td><td data-label="Source">${m.locator} ${cite(m.refs)}</td></tr>`).join('')}</tbody></table>`;
+    <td data-label="Result"><b>${number(m)}</b><small>${m.stat} · ${m.rangeLow===null?'SD '+(m.sd??'—'):'Range '+m.rangeLow+' to '+m.rangeHigh}</small></td><td data-label="Source">${measureSource(m)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function trials(s) {

@@ -900,12 +900,14 @@
       "positive": null,
       "total": null,
       "estimate": "125 versus 133 events among those with RCC.",
-      "uncertainty": "HR 0.94 (95% CI 0.74–1.21), one-sided P = 0.32.",
+      "uncertainty": "The indexed report gives HR 0.94 (95% CI 0.74–1.21), one-sided P = 0.32. The deposited manuscript gives HR 0.95 (0.74–1.22), P = 0.34 for the same event counts.",
       "cutoff": "24 May 2023. Median follow-up 30.4 versus 30.1 months. Trial stopped for futility in March 2022.",
       "safety": "366 versus 387 began protocol treatment. Treatment-related grade 3–4 lipase elevations in 17 versus none.",
-      "limitation": "Preoperative allocation included people ultimately found to have other pathology. The trial could not isolate the effect of the postoperative doses.",
+      "limitation": "Both versions found no significant benefit. The effect of the 2025 correction on these estimates is unclear. Randomization preceded confirmation of pathology. The comparison cannot isolate postoperative treatment.",
       "refs": [
-        "c-38942046"
+        "c-38942046",
+        "c-prosper-manuscript",
+        "c-prosper-notice"
       ]
     },
     {
@@ -2224,7 +2226,7 @@
       "regimen": "Nivolumab plus cabozantinib",
       "comparator": "Sunitinib",
       "population": "651 randomized, 323 versus 328 with untreated advanced disease across IMDC risk groups.",
-      "assessment": "Patient-completed FKSI-19 questionnaire in the intention-to-treat population",
+      "assessment": "Patient-reported FKSI-19 total score by randomized group. Worsening counted if it persisted at the next visit scheduled for both arms at least six weeks later or if the participant dropped out after worsening.",
       "endpoint": "Time to confirmed clinically meaningful worsening in the total score",
       "positive": null,
       "total": null,
@@ -2273,7 +2275,7 @@
       "biomarker": "Clear cell component",
       "regimen": "Lenvatinib plus everolimus",
       "comparator": "Sunitinib",
-      "population": "357 versus 357 of the 1,069 randomized in CLEAR. The other 355 received lenvatinib plus pembrolizumab.",
+      "population": "357 versus 357 of the 1,069 randomized in CLEAR. The other 355 were assigned to lenvatinib plus pembrolizumab. Of these, 352 started treatment.",
       "assessment": "Independent radiology review using RECIST 1.1",
       "endpoint": "Progression-free survival",
       "positive": null,
@@ -2356,7 +2358,7 @@
       "estimate": "Estimated 12-month rates were 57% versus 49%.",
       "uncertainty": "HR 0.73 (95% CI 0.57–0.94), P = 0.01.",
       "cutoff": "Initial report in 2023. Median follow-up 14.9 months in the primary progression population.",
-      "safety": "In the broader treated population of 426 versus 423, grade 3–4 adverse events occurred in 79% versus 56%.",
+      "safety": "In the initial safety analysis, grade 3–4 events of any cause affected 337/426 (79%) versus 236/424 (56%).",
       "limitation": "The first 550 randomized participants supplied the primary progression analysis. Overall survival used the full randomized set.",
       "refs": [
         "c-37163623",
@@ -5123,8 +5125,8 @@
       "year": "2023",
       "title": "Cabozantinib plus Nivolumab and Ipilimumab in Renal-Cell Carcinoma",
       "kind": "Randomized trial",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/37163623/",
-      "locator": "Abstract, Methods and Results. Initial 550-person primary set and total randomized population."
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10257898/",
+      "locator": "COSMIC-313. The primary progression analysis used the first 550 randomized. Exposure and Safety and Table 3 give the initial treated sets and grade 3–4 events of any cause."
     },
     {
       "id": "c-41720427",
@@ -5195,8 +5197,8 @@
       "year": "2022",
       "title": "Patient-reported outcomes with first-line nivolumab plus cabozantinib versus sunitinib in patients with advanced renal cell carcinoma treated in CheckMate 9ER: an open-label, randomised, phase 3 trial",
       "kind": "Randomized trial, patient-reported outcomes",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/35032437/",
-      "locator": "Abstract, Methods and Findings. Repeated assessments and confirmed symptom deterioration."
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9479564/",
+      "locator": "CheckMate 9ER. Methods, time to confirmed deterioration, including dropout and the interval between shared assessments. Results for FKSI-19 total score."
     },
     {
       "id": "c-30658932",
@@ -5799,7 +5801,7 @@
       "title": "Sunitinib Alone or after Nephrectomy in Metastatic Renal-Cell Carcinoma",
       "kind": "Randomized trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29860937/",
-      "locator": "Abstract, Methods and Results. Full report, Figure 1 and Table 2. Assignment, survival margin and sunitinib safety set."
+      "locator": "CARMENA. Figure 1 shows assignment. Table 2 reports efficacy. Table 3 reports sunitinib safety among treated participants."
     },
     {
       "id": "c-34187771",
@@ -6232,6 +6234,24 @@
       "kind": "Trial registry",
       "url": "https://clinicaltrials.gov/study/NCT06302569",
       "locator": "Study design, eligibility and outcome measures, update 15 December 2026. The projected size is distinct from stage-one accrual."
+    },
+    {
+      "id": "c-prosper-manuscript",
+      "author": "Allaf ME et al.",
+      "year": "2024",
+      "title": "PROSPER ECOG-ACRIN EA8143 · deposited author manuscript",
+      "kind": "Manuscript of the same trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11323681/",
+      "locator": "Results, 24 May 2023 recurrence-free survival analysis with 125 and 133 events. The final indexed abstract gives a slightly different estimate."
+    },
+    {
+      "id": "c-prosper-notice",
+      "author": "The Lancet Oncology",
+      "year": "2025",
+      "title": "Correction to Lancet Oncol 2024, volume 25, pages 1038–52",
+      "kind": "Correction notice",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41308686/",
+      "locator": "Bibliographic link to PROSPER. The indexed notice does not specify which results were affected."
     }
   ]
 }

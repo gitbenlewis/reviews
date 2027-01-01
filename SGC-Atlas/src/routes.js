@@ -42,7 +42,7 @@ function render(){
   if(restoreFilter&&document.getElementById('filter')){
     document.getElementById('filter').value=restoreFilter;filterRecords();
   }
-  document.title=view.querySelector('h1').innerText.replace(/\s+/g,' ')+' · SGC Atlas';
+  document.title=view.querySelector('h1').innerText.replace(/\s+/g,' ')+' · SGC Atlas · Benjamin Lewis';
   document.querySelectorAll('nav a').forEach(a=>{
     const section=name==='chapter'?(id?.startsWith('H')?'hras':'chapters'):name;
     if(a.hash==='#'+section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -51,6 +51,11 @@ function render(){
     scrollTo(0,y);
     if(focusID)view.querySelector("#"+CSS.escape(focusID))?.focus({preventScroll:true});
     if(clicked==='#'+path)view.querySelector('a[href="'+CSS.escape(clicked)+'"]')?.focus({preventScroll:true});
+  }else if(name==='home'&&(id==='all'||id==='malignant')){
+    const counts=document.getElementById('counts');
+    counts.tabIndex=-1;
+    counts.focus({preventScroll:true});
+    counts.scrollIntoView();
   }else{
     scrollTo(0,0);
     if(oldView)view.focus({preventScroll:true});

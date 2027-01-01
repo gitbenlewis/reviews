@@ -28,7 +28,7 @@ function rna(selected='attempted') {
   const passed=selected==='successful', d=row(passed?'successful':'attempted').count;
   return `${crumb(link('labs','Labs'),'01 · Assay yield')}
     <h1>RNA sequencing yield</h1>
-    <p class="lead">Benayed and colleagues studied lung adenocarcinomas with no driver detected by a DNA panel. RNA sequencing identified 36 additional findings. Of the 33 classified as actionable, 27 were in-frame fusions and six were MET exon 14 skipping events. ${ref('rna')}</p>
+    <p class="lead">Benayed and colleagues studied lung adenocarcinomas with no driver detected by a DNA panel. RNA sequencing identified 36 additional alterations in 232 successful tests. The 22 failed attempts had insufficient coverage. Of the 33 classified as actionable, 27 were in-frame fusions and six were MET exon 14 skipping events. ${ref('rna')}</p>
     <section class="pair">
       <div class="panel"><p class="eyebrow">Choose a denominator</p>
         <div class="row" role="group" aria-label="Denominator">${['attempted','successful'].map((k,i)=>`<button data-rna="${k}" aria-pressed="${selected===k}">${['All attempts','Successful tests'][i]}</button>`).join('')}</div>
@@ -39,7 +39,7 @@ function rna(selected='attempted') {
       </div>
       <div class="panel"><p class="eyebrow">Specimens · relative to initial series</p>
         ${D.flow.map(r=>`<div class="barline ${r.id===selected?'selected':''}"><span>${r.label}</span><b>${num(r.count)}</b><span class="rail"><i style="width:${r.count*100/D.flow[0].count}%"></i></span><small>${r.meaning}</small></div>`).join('')}
-        <small>Reported counts · Figures 2 and 3A ${ref('rna')}</small></div></section>`;
+        <small>${external(get(D.sources,'rna').url,'Benayed et al. · Figures 2 and 3A')} ${ref('rna')}</small></div></section>`;
 }
 main.addEventListener('click',e=>{
   if(!e.target.dataset.rna)return;

@@ -1,5 +1,7 @@
 # Public evidence tables
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 **Parkinson’s Cell Therapy Atlas · 28 December 2026**
 
 These UTF-8 files describe studies, assays and published aggregate results. They contain no participant identifiers or invented observations. External sites may have changed since the review. Read `REFERENCES.md` for locators and qualifications.

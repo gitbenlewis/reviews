@@ -6,7 +6,7 @@
     "lessons": [
       {
         "id": 1,
-        "title": "Scalars, vectors and matrices",
+        "title": "Sample profiles and feature columns",
         "lab": 2,
         "shape": "X has 4 samples × 3 genes. Entries use invented expression units.",
         "idea": "A scalar is one amount. A vector keeps an ordered list. A matrix adds a second index, so both a sample and a feature identify a measurement.",
@@ -26,7 +26,7 @@
             "§1.1 and Ch 6"
           ]
         ],
-        "summary": "One entry belongs to both a sample profile and a feature measured across samples.",
+        "summary": "S1 supplies three measurements. The entry 12 identifies feature A in that profile, while the column for A spans four samples.",
         "comparison": "In the illustrative common units, S1 sums to 12 + 8 + 5 = 25. A comparison of feature A across samples instead uses the four entries in its column."
       },
       {
@@ -55,7 +55,7 @@
             "Lecture 5"
           ]
         ],
-        "summary": "A matrix can be numerically correct while the condition labels describe the wrong samples.",
+        "summary": "The second metadata row belongs to S1. Matching on position would assign S1 the condition of S3.",
         "comparison": "S3 comes first in the shuffled metadata. A positional copy assigns its code 1 to S1, whose code is 0. Duplicate IDs leave the mapping ambiguous."
       },
       {
@@ -84,7 +84,7 @@
             "Lecture 5"
           ]
         ],
-        "summary": "Transposition exchanges rows and columns while preserving each observation’s value.",
+        "summary": "A transpose moves the value 3 from row 2, column 3 to row 3, column 2. The sample and gene retain their identities.",
         "comparison": "The product XXᵀ pairs a 4 × 3 matrix with a 3 × 4 matrix. Its 16 entries compare samples with samples."
       },
       {
@@ -113,7 +113,7 @@
             "§6.3"
           ]
         ],
-        "summary": "One vector of feature means can center every sample by matching the feature axis.",
+        "summary": "Subtracting one three-entry mean vector centers four profiles. The first two centered rows differ only in feature C.",
         "comparison": "For S3, (8, 12, 5) − (10, 10, 4) = (−2, 2, 1). The centered column sums vanish, even though no individual entry has to be zero."
       },
       {
@@ -142,7 +142,7 @@
             "Lecture 3"
           ]
         ],
-        "summary": "A matrix product decomposes a score into signed contributions from the features.",
+        "summary": "The first score is 14. Feature B contributes −8 even though the measurement itself is positive.",
         "comparison": "For S4 the first score is 8 − 12 + 2 × 3 = 2. Omitting C changes its sign. Misordered feature labels can change the result just as silently."
       }
     ]
@@ -178,7 +178,7 @@
             "§3.3"
           ]
         ],
-        "summary": "Two changes can have large magnitudes and still cancel exactly.",
+        "summary": "Perpendicular changes of lengths 2 and 3 combine to length √13. Collinear changes can reinforce or cancel each other.",
         "comparison": "The vector (−3, 4) has Euclidean length √(9 + 16) = 5. Its absolute coordinates sum to 7. Two vectors cancel only when each coordinate cancels."
       },
       {
@@ -207,7 +207,7 @@
             "Cosine similarity"
           ]
         ],
-        "summary": "A component perpendicular to a direction contributes zero to the dot product with that direction.",
+        "summary": "Both vectors have length 2, but their 60° angle cuts the dot product from 4 to 2.",
         "comparison": "With two lengths of 2 and an angle of 120°, the dot product is 4 × (−1/2) = −2. Doubling one length doubles the product and leaves the cosine fixed."
       },
       {
@@ -236,7 +236,7 @@
             "§§3.1, 3.3"
           ]
         ],
-        "summary": "Summing absolute changes and measuring straight-line distance can give different neighbors.",
+        "summary": "For changes (3, 0, 0) and (2, 2, 0), Euclidean distance favors the second. Manhattan distance favors the first.",
         "comparison": "Q = (1, 2, 3) and U = (2, 2, 3) differ in one coordinate and have distance 1. Across several coordinates a change of metric can reverse the ranking."
       },
       {
@@ -258,14 +258,14 @@
         "refs": [
           [
             1,
-            "Ch 3, angle and statistics"
+            "§§3.3–3.4"
           ],
           [
             24,
             "Cosine similarity"
           ]
         ],
-        "summary": "A common offset changes raw angles while leaving centered correlation unchanged for nonconstant profiles.",
+        "summary": "Adding one to every entry produces perfect correlation while the cosine remains slightly below one.",
         "comparison": "Centering (4, 4, 4) gives (0, 0, 0), so the denominator vanishes. A sign reversal of a nonconstant centered vector reverses the sign of its correlation."
       },
       {
@@ -287,7 +287,7 @@
         "refs": [
           [
             1,
-            "Ch 3, statistics"
+            "§3.3"
           ],
           [
             8,
@@ -298,7 +298,7 @@
             "Data leakage"
           ]
         ],
-        "summary": "A change of units can reverse a neighbor comparison by changing the contribution of one feature.",
+        "summary": "Tripling the first feature reverses the nearest neighbor. The samples themselves have not changed.",
         "comparison": "Centered A has squared length 16 and sample standard deviation 4/√3. Estimating this scale with validation rows would change the training transformation."
       }
     ]
@@ -334,7 +334,7 @@
             "§§2.4–2.6"
           ]
         ],
-        "summary": "The directions of two arrows determine which points their linear combinations can reach.",
+        "summary": "Two independent arrows reach (4, 3). Replacing one by a multiple of the other confines the output to a line.",
         "comparison": "For the original basis, −b₁ + 3b₂ = (−2, 2). With both arrows on y = x/2, (6, 3) remains reachable and (4, 3) does not."
       },
       {
@@ -363,7 +363,7 @@
             "Full-rank solve"
           ]
         ],
-        "summary": "A point has a unique coordinate vector in a given basis. Its coordinates depend on the axes.",
+        "summary": "The point (4, 3) has coordinates (2, 1) in this basis. The basis determines how the coefficients reconstruct the point.",
         "comparison": "In the identity basis, the same point has coordinates (4, 3). Adding a redundant direction permits different weights to represent one point."
       },
       {
@@ -392,7 +392,7 @@
             "§2.8"
           ]
         ],
-        "summary": "Subtracting a fixed nonzero mean translates the origin, making the map affine.",
+        "summary": "Centering by a nonzero mean moves zero to a new point. This translation makes the operation affine.",
         "comparison": "Subtracting (1, 2) sends (1, 2) to the origin. In contrast, a rotation about the origin always fixes zero."
       },
       {
@@ -418,10 +418,10 @@
           ],
           [
             2,
-            "Ch 3, rotations"
+            "§3.9"
           ]
         ],
-        "summary": "A shear and a rotation can carry the same input to different locations when the order changes.",
+        "summary": "Rotating after a shear sends (2, 1) to (−1, 3). Shearing after the same rotation gives (1, 2).",
         "comparison": "For a column vector, RS applies the shear S first, moving (2, 1) to (3, 1). With zero shear, S becomes the identity and the orders agree."
       },
       {
@@ -454,7 +454,7 @@
             "Sensitivity"
           ]
         ],
-        "summary": "The determinant records both orientation and the factor by which area changes.",
+        "summary": "Swapping two basis vectors reverses orientation and leaves the doubled area intact.",
         "comparison": "The diagonal map with entries −3 and 2 has determinant −6. It multiplies area by six and reverses orientation. A zero determinant would collapse a direction."
       }
     ]
@@ -490,7 +490,7 @@
             "Solve"
           ]
         ],
-        "summary": "Independent equations constrain different directions in the space of possible solutions.",
+        "summary": "Adding the two equations eliminates y. The remaining constraint fixes x at 2.",
         "comparison": "The candidate x = 2, y = 3 satisfies x + y = 5. The second equation supplies a distinct check. Reordering equations can expose a usable pivot without changing the solution."
       },
       {
@@ -519,7 +519,7 @@
             "Model matrix not full rank"
           ]
         ],
-        "summary": "Identical condition and batch columns identify their combined effect while leaving the separate slopes undetermined.",
+        "summary": "Identical batch and condition columns identify a combined shift of −4. Infinitely many slope pairs give that fit.",
         "comparison": "A condition coefficient of +1 requires a batch coefficient of −5. Moving three units from one slope to the other leaves the sum −4 and every fitted value fixed."
       },
       {
@@ -548,7 +548,7 @@
             "Lectures 14–16"
           ]
         ],
-        "summary": "Projection gives the point on a line closest to an observed response.",
+        "summary": "The closest point on the diagonal to (3, 1) is (2, 2). The remaining difference is perpendicular to the line.",
         "comparison": "The residual (1, −1) has squared length 2. Doubling the fitted direction halves its coefficient, leaving the projected point unchanged."
       },
       {
@@ -581,7 +581,7 @@
             "Driver choice"
           ]
         ],
-        "summary": "A fitted value can be unique even when several sets of coefficients describe it.",
+        "summary": "A single constant column fits both observations at 2. Factoring the column exposes the projection and the scale separately.",
         "comparison": "For a constant fit to (1, 5, 6), the mean is 4 and the residuals sum to zero. Redundant columns can change coefficient uniqueness without moving the closest point."
       },
       {
@@ -614,7 +614,7 @@
             "Tolerance"
           ]
         ],
-        "summary": "A small residual can coexist with extreme sensitivity to tiny changes in the data.",
+        "summary": "Almost coincident predictors can carry slopes near ±10 million and still reproduce a modest fitted response.",
         "comparison": "At δ = 0.01, a slope of 100 supplies one unit along z. Reducing δ increases the coefficient needed for the same fitted contribution."
       }
     ]
@@ -650,7 +650,7 @@
             "Lecture 21"
           ]
         ],
-        "summary": "An eigenvector defines a line preserved by a linear transformation.",
+        "summary": "The direction (1, 1) triples in length while its perpendicular direction retains its scale.",
         "comparison": "The eigenvalue 3 maps (2, 2)ᵀ to (6, 6)ᵀ. A zero eigenvalue instead maps a nonzero vector to the origin."
       },
       {
@@ -675,7 +675,7 @@
             "§§3.5, 4.4"
           ]
         ],
-        "summary": "Symmetry allows perpendicular axes even when several directions share an eigenvalue.",
+        "summary": "Two perpendicular directions reconstruct the same symmetric matrix from independent contributions.",
         "comparison": "The orthonormal columns give QᵀQ = I. Equal variances and zero covariance give a circular contour, so rotations of the whole tied plane are equivalent."
       },
       {
@@ -704,7 +704,7 @@
             "Roundoff scale"
           ]
         ],
-        "summary": "A valid covariance gives nonnegative variance for every weighted combination of features.",
+        "summary": "A putative covariance matrix assigns variance −2 to one contrast. It fails even though both diagonal entries are positive.",
         "comparison": "With both variances equal to 2, the covariance can rise to 2 before one direction has zero variance. A value of 3 would imply a negative variance."
       },
       {
@@ -733,7 +733,7 @@
             "explained_variance_"
           ]
         ],
-        "summary": "The feature Gram matrix compares columns. The sample Gram matrix compares rows.",
+        "summary": "The centered profiles S1 and S2 have dot product 7. Comparing features A and B gives a sample covariance of −16/3.",
         "comparison": "The four deviations in C have squared sum 4, so its sample variance is 4/3. The sample Gram matrix has rank two and two zero eigenvalues."
       },
       {
@@ -762,7 +762,7 @@
             "Components and variance"
           ]
         ],
-        "summary": "A point on a principal component plot records projections of a centered sample onto feature directions.",
+        "summary": "The A–B contrast accounts for eight ninths of the centered variation. Its sign depends on the chosen direction.",
         "comparison": "The centered S3 row (−2, 2, 1) gives a first score of −2√2. Reflecting both the loading and the score leaves the reconstruction and sample distances fixed."
       }
     ]
@@ -798,7 +798,7 @@
             "§4.5"
           ]
         ],
-        "summary": "A rectangular matrix connects directions in sample space to directions in feature space.",
+        "summary": "The four centered profiles occupy two directions. Only two singular values carry variation.",
         "comparison": "Four first scores of magnitude 2√2 have squared length 32. Their length 4√2 is the first singular value."
       },
       {
@@ -823,7 +823,7 @@
             "§§4.6, 10.3–10.4"
           ]
         ],
-        "summary": "Discarding a component removes its contribution to every reconstructed row.",
+        "summary": "Rank one reconstructs A and B exactly. All four units of squared error come from feature C.",
         "comparison": "The mean alone leaves squared error 36. If the two leading energies instead tie at 32 each, any optimal rank-one choice leaves error 32."
       },
       {
@@ -852,7 +852,7 @@
             "Minimum-norm solution"
           ]
         ],
-        "summary": "The pseudoinverse selects the shortest coefficient vector in the chosen units.",
+        "summary": "One fit admits many coefficient vectors. The minimum-length solution divides the combined slope equally.",
         "comparison": "The minimum squared coefficient length is 152, compared with 160 at t = 0. Rescaling a feature changes the cost of a unit of its coefficient."
       },
       {
@@ -881,7 +881,7 @@
             "§4.6"
           ]
         ],
-        "summary": "An approximate decomposition can trade accuracy for lower computational cost.",
+        "summary": "A single probe leaves 9.6 units of squared error. The best rank-one approximation leaves 4.",
         "comparison": "A probe with squared error 9.6 exceeds the optimal rank-one error of 4 by 5.6. Changing the rank, norm or input scale changes the benchmark."
       },
       {
@@ -910,7 +910,7 @@
             "§10.1"
           ]
         ],
-        "summary": "Nonnegative factors can describe the same fitted matrix at different scales and in different orders.",
+        "summary": "Doubling one factor column and halving the matching row leaves every reconstructed entry unchanged.",
         "comparison": "Entry (2, 3) is (3, 1) · (0, 2) = 2. Matching permutations preserve the product. Doubling both factors multiplies it by four."
       }
     ]
@@ -943,14 +943,14 @@
           ],
           [
             1,
-            "Ch 15"
+            "§15.4"
           ],
           [
             14,
             "Training and validation"
           ]
         ],
-        "summary": "A penalty can stabilize slopes in nearly dependent directions while leaving the intercept free.",
+        "summary": "With a centered predictor of squared length 4, a ridge penalty of 4 halves the fitted slope.",
         "comparison": "For one feature and λ = 12, the slope is 8/(4 + 12) = 0.5 under the unnormalized sum of squares. Shrinking the intercept would also move the baseline."
       },
       {
@@ -975,7 +975,7 @@
             "§§5.1–5.5, 7.1"
           ]
         ],
-        "summary": "The gradient collects the sensitivity of a loss to each model weight.",
+        "summary": "The loss is 2.5 at weight 1. A gradient of −5 means that a small increase in weight lowers the loss.",
         "comparison": "At w = 1.5, the residual (−0.5, −1) gives half squared loss (0.25 + 1)/2 = 0.625. Each input column contributes its own dot product with the residual."
       },
       {
@@ -1000,7 +1000,7 @@
             "§§5.4–5.6"
           ]
         ],
-        "summary": "Backpropagation carries sensitivity from an output through the intermediate activations to earlier weights.",
+        "summary": "The first hidden unit produces 0.4621 against a target of 0.3. The return path through tanh scales its contribution to the gradient.",
         "comparison": "The second pre-activation is 1 × 0.2 + (−2) × 0.1 = 0. A central difference checks a local derivative only when both evaluations perturb the same parameter."
       },
       {
@@ -1029,7 +1029,7 @@
             "§3.2"
           ]
         ],
-        "summary": "A matrix of pairwise dot products summarizes similarities without fixing a unique orientation.",
+        "summary": "The larger dot product and the closer angle select different matches for the same query.",
         "comparison": "For u = (2, 0), the diagonal kernel entry is 4. A common orthogonal rotation preserves EEᵀ because EQQᵀEᵀ = EEᵀ."
       },
       {
@@ -1058,7 +1058,7 @@
             "Interpretation"
           ]
         ],
-        "summary": "Attention converts similarities between queries and keys into weights on values.",
+        "summary": "Keys one and three receive equal attention. Their values contribute in a four-to-one ratio to the output.",
         "comparison": "With only the first and last keys allowed, equal logits give (2 + 8)/2 = 5. Masking every key leaves no support for the distribution."
       }
     ]
@@ -1098,7 +1098,7 @@
             "Count matrix input"
           ]
         ],
-        "summary": "A transformed count depends on the observed abundance and the total used to scale it.",
+        "summary": "For SRR1039508, 679 fragments correspond to 32.90 per million assigned. The denominator includes all 63,677 genes.",
         "comparison": "With positive depth a measured zero maps to log₂(1) = 0. A missing measurement still needs its own flag. The full total avoids renormalizing a small selected panel."
       },
       {
@@ -1131,7 +1131,7 @@
             "Paired samples"
           ]
         ],
-        "summary": "Paired observations separate a common treatment contrast from differences between cell lines.",
+        "summary": "All four lines have lower transformed counts for the first gene after dexamethasone. Their mean paired shift is −0.4489 log₂(1 + CPM) units.",
         "comparison": "Three indicators and an intercept represent four line baselines. With one observation per treatment in every pair and equal weights, each within-line difference contributes equally."
       },
       {
@@ -1164,7 +1164,7 @@
             "Model matrix not full rank"
           ]
         ],
-        "summary": "An effect can be estimated only if the design distinguishes it from nuisance effects.",
+        "summary": "When treatment duplicates batch, removing the batch direction also removes every treatment contrast in that column.",
         "comparison": "The contrast (0, 1, 1) is orthogonal to (0, 1, −1). Adding a crossed row can resolve the duplicated design, but actual effects require observed responses."
       },
       {
@@ -1197,7 +1197,7 @@
             "Assay orientation"
           ]
         ],
-        "summary": "With many features and few samples, centering limits the number of independent directions.",
+        "summary": "Thirty-two measured genes span at most five centered directions across six training runs.",
         "comparison": "Six centered samples support at most five nonzero singular values because every feature column is perpendicular to the vector of six ones."
       },
       {
@@ -1230,7 +1230,7 @@
             "Cell lines"
           ]
         ],
-        "summary": "A held-out sample needs the same centering and axes as the training samples.",
+        "summary": "Including S4 changes the mean of feature A from 32/3 to 10. The held-out row would help choose its own origin.",
         "comparison": "For S1–S3 the training mean of C is (5 + 3 + 5)/3 = 13/3. Using 4 instead would allow S4 to influence its own transformation."
       }
     ]
@@ -1266,7 +1266,7 @@
             "§6.4"
           ]
         ],
-        "summary": "Subtracting column means can turn implicit zeros into nonzero values, even when the original matrix is sparse.",
+        "summary": "The centered matrix can become dense. The same product is available by subtracting one scalar from each original row product.",
         "comparison": "Three rows with one stored value each have zero-based row pointers (0, 1, 2, 3). Subtracting a nonzero mean changes every implicit zero in that column."
       },
       {
@@ -1295,7 +1295,7 @@
             "Connectivity"
           ]
         ],
-        "summary": "A neighbor rule and a convention for combining directed edges define the graph.",
+        "summary": "With one selected neighbor per node, B still has two incident edges after combining the directed choices.",
         "comparison": "At k = 1 the tie for E goes to D by alphabetical order. Union symmetrization keeps the C–B edge even though B chose A."
       },
       {
@@ -1324,7 +1324,7 @@
             "Lecture 12"
           ]
         ],
-        "summary": "A signal constant within each connected component lies in the null space of the graph Laplacian.",
+        "summary": "At node B, the Laplacian gives 5, the sum of the two differences from its neighbors.",
         "comparison": "Each component has its own indicator vector, including an isolated node. The edge-square identity rules out a substantially negative quadratic form."
       },
       {
@@ -1353,7 +1353,7 @@
             "§10.3"
           ]
         ],
-        "summary": "A random walk redistributes mass along edges according to the transition probabilities.",
+        "summary": "One step divides the mass at C among three neighbors. The isolated node keeps its quarter of the total.",
         "comparison": "Removing the bridge prevents a one-step move from C to D. A self-loop keeps mass at an isolated node where a zero transition row would lose it."
       },
       {
@@ -1382,7 +1382,7 @@
             "§10.3"
           ]
         ],
-        "summary": "A bridge between simulated groups depends on graph construction and carries no evidence of temporal direction.",
+        "summary": "Adding the C–D edge joins two groups. The shorter path supplies no evidence about a direction of biological change.",
         "comparison": "Connecting the two active groups leaves the isolated node I separate. The resulting components establish connectivity only for that neighborhood rule."
       }
     ]
@@ -1418,7 +1418,7 @@
             "eps"
           ]
         ],
-        "summary": "Numerical rank depends on scale, precision and the chosen tolerance.",
+        "summary": "A singular value of 10⁻¹⁶ falls below the opening matrix’s binary64 tolerance of about 5 × 10⁻¹⁵.",
         "comparison": "A singular value of 10⁻¹² exceeds the illustrated numerical threshold. Its scientific relevance still depends on measurement error and the application."
       },
       {
@@ -1451,7 +1451,7 @@
             "§1.5"
           ]
         ],
-        "summary": "The input matrix, intermediate arrays and workspaces all contribute to memory use.",
+        "summary": "The dense array needs 16 GB. With one percent stored and 32-bit indices, the sparse arrays need about 240 MB before workspace.",
         "comparison": "A row pointer array needs one starting offset per row and one final end offset. The displayed estimate excludes library workspaces and object overhead."
       },
       {
@@ -1480,7 +1480,7 @@
             "Evaluation on unseen data"
           ]
         ],
-        "summary": "The direction with the largest variance can omit the entire predictive signal.",
+        "summary": "The leading direction keeps 99.01% of training variation and misses the entire simulated predictive signal.",
         "comparison": "Omitting z loses four entries of magnitude one. Held-out mean squared error uses a separate sample and denominator, so a reconstruction gain need not improve predictions."
       },
       {
@@ -1517,7 +1517,7 @@
             "Mean recall"
           ]
         ],
-        "summary": "A fixed holdout measures how a rank selected on training data compares with the full feature set.",
+        "summary": "Rank three and the full Wine classifier make the same two errors among 36 test wines. This split cannot establish equal performance elsewhere.",
         "comparison": "Recalls of 1, 0.8 and 0.9 give balanced accuracy 0.9. The 36 final test rows enter only after the rank rule and pipeline are fixed."
       },
       {
@@ -1556,9 +1556,17 @@
           [
             22,
             "Paired design"
+          ],
+          [
+            32,
+            "Run accession"
+          ],
+          [
+            33,
+            "GSM titles"
           ]
         ],
-        "summary": "The airway study separates within-line contrasts from projection of a pair held out by cell line.",
+        "summary": "The mean paired shift uses all four lines. The transfer projection learns its directions from only three.",
         "comparison": "The design has four line baselines and one common treatment coefficient. A mismatch between a run ID and its metadata warrants a label audit even if a score plot looks plausible."
       }
     ]

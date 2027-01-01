@@ -10,9 +10,15 @@ const root = path.join(__dirname, '..');
 const entry = path.join(root, 'index.html');
 
 async function smoke(page) {
+  assert.match(await page.title(), /Parkinson.*Benjamin Lewis/);
+  assert.match(await page.locator('.review-credit').innerText(), /Narrative review.*28 Dec 2026/s);
+  assert.match(await page.locator('.kyoto-flow').innerText(), /7.*6.*4.*more than 12 hours/s);
+  assert.match(await page.locator('.hero .intro').innerText(), /no control group/);
+  assert.equal(await page.locator('.kyoto-flow a[href$="PMC12095070/#Fig1"]').count(),1);
   await page.getByRole('link', {name: /Explore the Kyoto study/}).press('Enter');
   const status = page.locator('#count-display');
   await status.waitFor();
+  assert.match(await page.title(), /Kyoto.*Parkinson.*Benjamin Lewis/);
   assert.match(await status.innerText(), /66\.7%/);
   await page.locator('[data-count="ky_graft"]').press('Enter');
   assert.match(await status.innerText(), /safety population/);

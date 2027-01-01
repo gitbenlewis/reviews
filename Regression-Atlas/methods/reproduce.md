@@ -1,5 +1,9 @@
 # Reproduce the worked analyses
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Selected methods review · Evidence through 29 December 2026
+
 Use a clean copy of the evidence download, from the directory that contains analysis/ and data/. The reader, printable guide and exercises are separate. The supplied results run offline. A complete model refit needs the statistical runtimes below and internet access to acquire the public voice file. The bike table is included. Read [the evaluation choices](tasks.md) and [the dictionary](../data/dictionary.md) before refitting.
 
 ## Checked runtimes

@@ -37,7 +37,7 @@ class Book:
         self.out = BytesIO()
         self.c = Canvas(self.out, pagesize=(W, H), invariant=1, pageCompression=1)
         self.c.setTitle("Developmental and epileptic encephalopathies | DEE Atlas")
-        self.c.setAuthor("DEE Atlas")
+        self.c.setAuthor("Benjamin Lewis")
         self.c.setSubject("Clinical evidence, KCNT1, public studies and worked calculations")
         self.ref = {s["id"]: i for i, s in enumerate(data["sources"], 1)}
         self.n = 0
@@ -160,8 +160,12 @@ class Book:
         self.flow("Neuron schematic. Branching dendrites receive signals and the axon carries signals away.",
                   10, SANS, MUTED, 5)
         self.cite("neuron")
-        self.flow("Clinical review   /   8 evidence cases   /   12 worked analyses", 14, BOLD, INK, 9)
-        self.flow("For education. Use a clinician for individual advice. This guide contains no personal assessments. The numbered links lead to public sources.", 11.5)
+        self.put("Benjamin Lewis", X, self.y, 11, BOLD, INK)
+        self.put("Scientific reviews", X+112, self.y, 10, BOLD, TEAL, "https://gitbenlewis.github.io/reviews/")
+        self.put("Methods & sources", X+242, self.y, 10, BOLD, TEAL, "https://gitbenlewis.github.io/reviews/#methodology")
+        self.y += 24
+        self.flow("Clinical narrative review   /   28 December 2026", 13, BOLD, INK, 8)
+        self.flow("For education. Personal decisions require an individual clinical assessment.", 11.5)
         self.next_link("Start with the contents", "contents")
 
         self.page("contents", "Reader map", "Clinical features and development", True)
@@ -222,14 +226,16 @@ class Book:
             if key == "K01":
                 values = {item["id"]: item["value"] for item in self.data["facts"]}
                 self.mark("Study populations")
+                entries = {s["id"]: s["url"] for s in self.data["sources"]}
                 for label, case, population in [
                         ("KCNT1 among all EIMFS cases", "ek", "eim"),
                         ("KCNT1 among genetically explained EIMFS", "ek", "solved"),
                         ("EIMFS among KCNT1-related disorders", "ke", "kAll")]:
                     n, total = values[case], values[population]
-                    self.put(label, X, self.y, 11)
+                    self.put(label, X, self.y, 11, SANS, TEAL, entries["bonardi" if case == "ke" else "burgess"])
                     self.put(f"{n}/{total}    {100*n/total:.1f}%", X+WIDTH-112, self.y, 11, BOLD, TEAL)
                     self.y += 21
+                self.flow("Burgess, PMID 31618474 · KCNT1 subgroup. Bonardi, PMID 34114611 · Figure 1.", 9, SANS, MUTED, gap=6)
                 self.next_link("Full results and calculations", "X08")
             self.mark("Related evidence", AMBER)
             self.next_link(names[l["next"]], l["next"])

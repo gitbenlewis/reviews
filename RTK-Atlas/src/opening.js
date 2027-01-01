@@ -100,12 +100,17 @@ function renderOpening(element, cite, state, paths) {
     <div class="rtk-intro">
       <div class="rtk-label"><i></i>Biology to pharmacology</div>
       <h1 id="rtk-title">Receptor<br><em>tyrosine kinases</em></h1>
-      <p>KIT staining shows that the protein is present. A tumor’s dependence on KIT requires separate evidence from molecular and clinical studies. Follow the evidence from a normal tissue to a kinase, a tumor and a clinical study.</p>
-      <div class="rtk-actions">${link('paths','Start with the KIT stain','rtk-solid')}${link('kit','Inspect the receptor')}</div>
-      <small>Review through 22 December 2026 · Focused update 29 December 2026</small>
+      <p>A CD117 stain localizes KIT protein. In five gastrointestinal stromal tumors, sequencing identified changes whose activity without ligand required a separate functional assay. ${cite(['p9438854'])}</p>
+      <dl class="kit-readouts">
+        <div><dt>Structure</dt><dd>Stem cell factor pairs two KIT ectodomains. The crystal resolves receptor contacts outside the cell. ${cite(['p17662946','pdb2E9W'])}</dd></div>
+        <div><dt>Activation</dt><dd>In fibroblasts, the R381A/F506A double substitution eliminated detectable ligand-induced phosphorylation at Tyr703. ${cite(['p36943885'])}</dd></div>
+        <div><dt>Clinical study</dt><dd>In S0033, median time to progression on imatinib was 24.7 months for KIT exon 11 versus 16.7 for exon 9. The trial randomized dose, while genotype was observed. ${cite(['p18955451'])}</dd></div>
+      </dl>
+      <div class="rtk-actions">${link('kit','KIT domains','rtk-solid')}${link('trials/c-s0033','Genotype analysis')}${link('paths','Evidence by topic')}</div>
     </div>
     <figure class="rtk-plate">
       <div class="rtk-head"><span>Fig. 01</span><strong>HER2 · One receptor, three tests</strong></div>
+      <p class="rtk-parallel">HER2 illustrates the same measurement problem in lung adenocarcinoma. Protein, amplification and sequence were assessed in different subsets. Each count uses the specimens available for that assay. ${cite(['p26723242'])}</p>
       <div class="rtk-options" role="group" aria-label="Choose a HER2 test">${Object.entries(modes).map(([key,mode])=>`<button type="button" data-test-mode="${key}">${mode.label}</button>`).join('')}</div>
       <div class="rtk-scene">
         <div class="rtk-artwork" id="rtk-figure" role="img"></div>
@@ -125,7 +130,7 @@ function renderOpening(element, cite, state, paths) {
   </section>
   ${paths}
   <section class="rtk-routes" aria-label="Study HER2">
-    <div><h2>Follow HER2</h2><p>From the protein to the population</p></div>
+    <div><h2>HER2 by assay</h2><p>Structure, binding and alterations in tumors</p></div>
     ${route.map(([to,name,desc],i)=>`<div><span>0${i+1}</span>${link(to,name)}<p>${desc}</p></div>`).join('')}
   </section>`;
   const buttons = element.querySelectorAll('[data-test-mode]');

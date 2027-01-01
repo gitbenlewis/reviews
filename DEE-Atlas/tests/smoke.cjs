@@ -27,6 +27,13 @@ async function fits(page) {
 async function smoke(page) {
   await ready(page, 'home');
   await fits(page);
+  assert.match(await page.title(), /encephalopathies.*Benjamin Lewis/i);
+  assert.match(await page.locator('.review-credit').innerText(), /narrative review.*28 Dec 2026/s);
+  const header=page.locator('.ascertainment thead th');
+  assert.deepEqual(await header.allTextContents(), ['Entry group','Finding','Seen in']);
+  assert.ok(await header.evaluateAll(cells => cells.every(cell => cell.scrollWidth <= cell.clientWidth + 1)));
+  assert.deepEqual(await page.locator('.ascertainment tbody td:last-child').allInnerTexts(), ['36/135\n26.7%', '36/93\n38.7%', '152/248\n61.3%']);
+  assert.deepEqual(await page.locator('.ascertainment tbody th>a').evaluateAll(as=>as.map(a=>a.href.split('/').at(-2))), ['31618474','31618474','34114611']);
   const panel = page.locator('.experimentbody');
   assert.match(await panel.innerText(), /133\/186 · 71\.5%[\s\S]+108\/191 · 56\.5%/);
   await follow(page, 'home/development');

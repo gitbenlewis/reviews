@@ -1,5 +1,7 @@
 # DEE Atlas · Data dictionary
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Selected public records checked through 28 December 2026. Each CSV is one flat table encoded in UTF-8, with a header. The curated JSON inputs are in the chapter’s data directory. Commas inside cells are quoted by the writer. Descriptions and summaries are editorial interpretations. No participant-level records, private observations, synthetic cases or model-generated study values are included.
 
 ## How the records connect

@@ -91,7 +91,9 @@ def reader(data, downloads):
 
 def references(data):
     lines = ["# Bayesian statistics sources", "",
-             "Selected methods review checked 29 December 2026. The numerical examples are original. "
+             "Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · "
+             "[Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)", "",
+             "Methods review · Evidence through 29 December 2026. The numerical examples are original. "
              "See the [search record](methods/search.md) for scope and access limits.", ""]
     for s in data["sources"]:
         lines += [f'## {s["id"]} · {s["title"]}', "", f'{s["limit"]} [Related methods](index.html#source-{int(s["id"][1:])})', ""]

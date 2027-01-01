@@ -14,19 +14,14 @@ function home() {
   return `<section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dash"></span> Sequencing field guide</div>
+        <div class="eyebrow"><span class="dash"></span> K562 · Human β-globin region</div>
         <h1>Chromatin &amp;<br><em>epigenomics</em></h1>
-        <p>At the human β-globin locus, accessibility, histone marks, DNA methylation and 3D contacts each reveal a different aspect of gene regulation.</p>
-        <div class="actions">${cta('locus','Explore the locus','mint')}${cta('choose','Choose an assay','bare')}</div>
+        <p>Two ATAC-seq intervals overlap the HBG1 transcript. Only one peak summit falls inside it. The other lies 102 bases upstream, even though its interval crosses the start of the gene.</p>
+        <div class="actions">${cta('locus/HBG1','Inspect HBG1','mint')}${cta('choose','Choose an assay','bare')}</div>
       </div>
-      <figure class="specimen">
-        <div class="rings" aria-hidden="true"></div>
-        <img src="data:image/webp;base64,${assets.molecule.content}" alt="Space-filling model of DNA, in warm colors, wrapped around a histone core in teal and blue. Colors are illustrative.">
-        <svg class="leaders" viewBox="0 0 520 390" aria-hidden="true">
-          <path d="M201 176 110 86H35"/><circle cx="201" cy="176" r="3.8"/><text x="35" y="76">DNA</text>
-          <path d="m307 221 71 83h110"/><circle cx="307" cy="221" r="3.8"/><text x="413" y="294">Histones</text>
-        </svg>
-        <figcaption>Nucleosome · PDB 1KX5 ${cite('pdb')}</figcaption>
+      <figure class="hbg-example">
+        ${boundaryPlot()}
+        <figcaption>GRCh38 · chr11 · one-based coordinates. The orange marks show summits. <a href="${q(sourceIndex[atac.id].url)}">${atac.id}</a> ${cite(atac.id,atac.signal,'ens')}</figcaption>
       </figure>
     </div>
   </section>
@@ -41,6 +36,21 @@ function home() {
       ${miniTracks()}
       <p class="caption">Fold change over control · 100 bp means · independent scales. Each row is a separate public file. ${refs(D.locus.tracks.map(t=>t.signal))}</p>
       </div>
+    </section>
+    <section class="packaging">
+      <div><h2>DNA around a histone core</h2>
+        <p>DNA winds around histones in a nucleosome. The ATAC-seq profile above shows the average accessibility signal in each 100 bp bin. It cannot place individual nucleosomes. These peak files lack fragment lengths and insertion coordinates.</p>
+        <p>${link('accessibility/atac','ATAC-seq evidence')} · ${link('histones','Histone residues')} ${cite('pdb','eAT')}</p>
+      </div>
+      <figure class="specimen">
+        <div class="rings" aria-hidden="true"></div>
+        <img src="data:image/webp;base64,${assets.molecule.content}" alt="Space-filling model of DNA, in warm colors, wrapped around a histone core in teal and blue. Colors are illustrative.">
+        <svg class="leaders" viewBox="0 0 520 390" aria-hidden="true">
+          <path d="M201 176 110 86H35"/><circle cx="201" cy="176" r="3.8"/><text x="35" y="76">DNA</text>
+          <path d="m307 221 71 83h110"/><circle cx="307" cy="221" r="3.8"/><text x="413" y="294">Histones</text>
+        </svg>
+        <figcaption>Nucleosome · PDB 1KX5 ${cite('pdb')}</figcaption>
+      </figure>
     </section>
     <section class="startpaths"><div class="section-head"><h2>Methods and evidence</h2></div>
       <div class="grid3">

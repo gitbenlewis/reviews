@@ -39,6 +39,7 @@ for (const row of data.sources) {
 
 // A stale hash may quietly display the first item. Check destinations against the input files.
 const links = new Set(['#view', '#chapters', '#downloads', '#labs',
+  'https://gitbenlewis.github.io/reviews/', 'https://gitbenlewis.github.io/reviews/#methodology',
   'https://github.com/cBioPortal/datahub', 'https://opendatacommons.org/licenses/odbl/1-0/', ...byURL.keys()]);
 for (const page of ['home', 'sites', 'specimens', 'variants', 'pathways', 'cases', ...directories]) {
   links.add('#' + page);
@@ -130,6 +131,8 @@ async function checkRefs(node, record) {
 
 // Catalog integration exercises a short connected path on an already open page.
 async function smoke(page) {
+  await contains(page.locator('.spatial-estimate'), '1.72', '1.14–2.60', '292 patients');
+  assert.match(await page.locator('.field-example').innerText(), /constructed field[\s\S]*no patient coordinates/i);
   await page.locator('[data-site="b-uncinate"]').click();
   await page.locator('#site-result a[href="#sites/b-uncinate"]').click();
   await contains(page.locator('.site-notes'), record('sites', 'b-uncinate').clue);
@@ -561,6 +564,8 @@ async function checkCohorts(page, include) {
       assert.deepEqual(await attrList(feature.locator('option'), 'value'), rows.map(r => r.gene));
       for (const r of rows) {
         await feature.selectOption(r.gene);
+        const version = results.getByText('KMT2D counts depend on the release.', {exact: false});
+        assert.equal(await version.count(), r.gene === 'KMT2D' && key !== 'copy' ? 1 : 0);
         if (key === 'sequence') {
           assert.deepEqual(await rates.allTextContents(), [rate(r.detected, r.tested), rate(sub.krasGroup, n),
             rate(sub.otherMapk, n), rate(sub.mapkWt, n)], r.id);

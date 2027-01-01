@@ -66,7 +66,9 @@ class ReviewData(unittest.TestCase):
             self.assertEqual(d["name"],path.name)
             self.assertEqual(d["size"],path.stat().st_size)
             self.assertTrue(base64.b64decode(d["data"],validate=True)==path.read_bytes())
-        self.assertNotRegex(content,r'(?i)<(?:link|script|img)\b[^>]+(?:src|href)=["\x27]https?://')
+        canonical = '<link rel="canonical" href="https://gitbenlewis.github.io/reviews/Bayesian-Statistics-Atlas/">'
+        self.assertEqual(content.count(canonical), 1)
+        self.assertNotRegex(content.replace(canonical, ''),r'(?i)<(?:link|script|img)\b[^>]+(?:src|href)=["\x27]https?://')
         self.assertNotRegex(content,"agent_files/|/Users/|\\.PLAN\\.md|127\\.0\\.0\\.1")
 
     def test_zip_allowlists(self):

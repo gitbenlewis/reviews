@@ -1,5 +1,9 @@
 # Twelve Bayesian calculations in four languages
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Methods review · Evidence through 29 December 2026
+
 The same five observations support two different forecasts under two priors. The batch example turns a forecast into a capacity decision. A separate simulation shows why agreement across chains matters even when the pooled mean looks plausible.
 
 ## Run a calculation

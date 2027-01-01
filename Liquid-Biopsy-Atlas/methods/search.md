@@ -1,6 +1,10 @@
 # How the evidence was selected
 
-**Search and educational review through 29 December 2026 UTC.** This structured, purposive teaching review follows three questions. Can the test observe a signal? Does a measurement predict a later event? Does acting on the result change outcomes? It does not claim exhaustive screening or a pooled estimate.
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Targeted clinical review · Evidence through 29 December 2026
+
+This targeted review separates analytical detection, prognosis and the clinical value of acting on a result. It has no exhaustive screening count or pooled estimate.
 
 ## Search record
 
@@ -25,4 +29,8 @@ Include reproducible primary reports or official evidence for measurements, name
 
 Exclude promotional performance claims, individual risk predictions, speculative management advice, pooled estimates that combine incompatible settings and numerical claims for which the underlying source could not be verified. An abstract or bibliographic index alone cannot establish treatment benefit. Registry safety populations and regulatory scope have their own definitions. Separate the US decision of May 2026 from the 2024 drug-development guidance. The 2025 ELN–DAVID update appeared in a March 2026 issue. The institutional manuscript and final journal article number some tables differently.
 
-No original trial dataset was analyzed. The fictional CSVs and probability calculations are isolated from the clinical results. The discussion of background, selection, missing reference outcomes, competing risks and treatment changes is an appraisal organized by question. There was no duplicate systematic screen, formal certainty grading or meta-analysis. Evidence reviewed before this cutoff can be superseded. Recheck primary sources, corrections and the governing jurisdiction before any release.
+A targeted check used the published ALTAIR data files to compare selected counts and survival estimates with the article. Those files are separate from the fictional examples and are not redistributed. The fictional CSVs and probability calculations are isolated from the clinical results. The discussion of background, selection, missing reference outcomes, competing risks and treatment changes is an appraisal organized by question. There was no duplicate systematic screen, formal certainty grading or meta-analysis. Evidence reviewed before this cutoff can be superseded. Recheck primary sources, corrections and the governing jurisdiction before any release.
+
+## Update check on 31 December 2026
+
+The supplemental Europe PMC query `("DYNAMIC-III" OR "DYNAMIC trial" OR "IMvigor011" OR "ALTAIR") AND (ctDNA OR "circulating tumor DNA") AND FIRST_PDATE:[2026-12-30 TO 2026-12-31] AND SRC:MED` returned one review about prognosis in urothelial cancer. It supplied no additional primary trial comparison. The evidence horizon stays 29 December. The DYNAMIC-III protocol, analysis plan and reporting summary now clarify the definition used for recurrence-free survival. The [trial notes](trials.md) identify the conflicting versions and reconcile the abstract with Figures 1–2 and Tables 1–3. The counts in Figure 1 distinguish 968 tested participants from 961 analyzed.

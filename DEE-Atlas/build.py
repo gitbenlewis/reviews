@@ -135,6 +135,7 @@ def archive(files):
 def references(data):
     numbers = {s["id"]: n for n, s in enumerate(data["sources"], 1)}
     lines = ["# DEE Atlas · Public references", "",
+             "Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)", "",
              "Reviewed through 28 December 2026. Numbers correspond to the reader and printable guide. "
              "Study populations and analysis windows "
              "are described in the accompanying evidence tables.", ""]

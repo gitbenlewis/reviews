@@ -22,6 +22,11 @@ async function checkLayout(page) {
 
 // The catalog opens the home page and calls just this path.
 async function smoke(page) {
+  const pair = page.locator('.opening-title .outcome-pair section');
+  assert.match(await pair.first().innerText(), /ATOMIC[\s\S]*86\.3% vs 76\.2%[\s\S]*randomization/);
+  assert.match(await pair.last().innerText(), /AZUR-1[\s\S]*54 of 116[\s\S]*12 months/);
+  const tissue = page.locator('.specimen-comparison');
+  assert.match(await tissue.innerText(), /75 of 111[\s\S]*49 rectal[\s\S]*37 had sustained/);
   await page.locator('[data-marker="b-rectum"]').press('Enter');
   assert.match(await page.locator('#opening-copy h2').innerText(), /Rectal tumor in place/);
   await page.locator('[data-opening="endpoint"]').press('Enter');

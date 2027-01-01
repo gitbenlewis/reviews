@@ -15,11 +15,12 @@ function makeBook(){
   };
   const initial=pca();
   page('cover','Reference guide',D.title,
-    `${mark('A worked atlas')} ${prompt('One projection, two orientations')}
+    `<div class="cover-credit"><strong>Benjamin Lewis</strong> · <a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a><br>Methods review · Evidence through 29 December 2026</div>
+    ${prompt('One projection, two orientations')}
     ${bothPlots(initial,0)}<p>Paired sign changes in scores and loadings preserve both distances and fitted values. The same four samples can support both plots.</p>
-    <div class="panel"><strong>From matrix geometry to statistical models</strong>
-    <p>Worked calculations, annotated figures and code in Python and R accompany two case studies using public data.</p></div>
-    <p class="caption">29 December 2026 · The four opening profiles are invented. The Wine and airway chapters separately label their public observations.</p>`,true);
+    <div class="panel"><strong>A held-out pair of airway samples</strong>
+    <p>${link('airway-03','Six training runs')} put 79.21% of their variation on the first axis. ${link('airway-04','Refitting with N061011')} changes the share to 72.57% of the variation in all eight runs.</p></div>
+    <p class="caption">The four profiles above are invented. The Wine and airway studies use public observations.</p>`,true);
   page('contents','Navigation','Contents','');
   page('directory','Navigation','Analyses and code','');
   page('start','Principal components','The four sample profiles',
@@ -53,7 +54,8 @@ function makeBook(){
     for(const l of p.lessons){
       page('lesson-'+num(l.id),p.title,l.title,
         `${prompt(l.summary)}<div class="shape">${safe(l.shape)}</div>
-        <p>${safe(l.idea)}</p>${formula(l.work)}<p>${safe(l.read)}</p>
+        ${l.id===1?'':`<p>${safe(l.idea)}</p>`}${formula(l.work)}<p>${safe(l.read)}</p>
+        ${l.id===1?`<div class="small"><strong>Notation</strong> ${safe(l.idea)}</div>`:''}
         <div class="small"><strong>Derivation</strong> &nbsp;${safe(l.derive)}</div>
         <div class="warning"><p>${safe(l.trap)}</p></div>
         <p>${safe(l.comparison)}</p><div>${cites(l.refs)}</div>
@@ -104,7 +106,7 @@ function makeBook(){
     ${note('Numerical comparison','Use double precision. Keep σ above max(n,p) ε σ₁. Compare outputs with absolute and relative tolerances 10⁻⁸. For the sensitive QR example E04, use absolute 5×10⁻⁷ and relative 2×10⁻⁷. Compare projections and reconstruction before individual signs.')}
     <p>Ordinary tables round to four decimal places, percentages to two. Exercise summaries include extra precision. The reference file keeps ten significant digits. This teaching atlas has no systematic literature cutoff. Sources were checked 29 December 2026.</p>
     <h2>Rights and transformations</h2>${attribution()}`,true);
-  [D.sources.slice(0,6),...split(D.sources.slice(6),5)].forEach((group,i)=>page('sources-'+num(i+1),'References','Sources '+group[0].id+'–'+group.at(-1).id,
+  [D.sources.slice(0,6),D.sources.slice(6,12),D.sources.slice(12,18),...split(D.sources.slice(18),5)].forEach((group,i)=>page('sources-'+num(i+1),'References','Sources '+group[0].id+'–'+group.at(-1).id,
     group.map(s=>sourceEntry(s).replace('</article>',`<p class="caption">${safe(s.url)}</p></article>`)).join(''),i===0));
   sheets[1].body=`${prompt('Matrices, models and their applications')}
     <p>The same matrix operations underlie prediction from chemical measurements and paired comparisons in expression data. Each topic links to a figure and a reproducible calculation.</p>
@@ -121,9 +123,9 @@ function makeBook(){
 
 function caseSheets(page,prompt,bar,toEx,toLab){
   const w=wcase;
-  page('wine-01','Case study / Wine','The Wine measurements',
+  page('wine-01','Case study / Wine','Three components preserve the same two errors',
     `${prompt('Cultivar classification uses 13 chemical measurements.')}
-    <p>Wine, by S. Aeberhard and M. Forina, contains 178 observations from three cultivars. Exclude the class label, row ID and fold. Retain all 13 measurements in source order. ${cites([15])}</p>
+    <p>Both classifiers miss W062 and W119 among 36 test wines. S. Aeberhard and M. Forina measured 178 wines from three cultivars. Exclude the class label, row ID and fold. Retain all 13 measurements in source order. ${cites([15])}</p>
     ${table('Saved stratification · shuffle each class with seed 1701',['Cultivar','Training','Test'],[1,2,3].map((j,i)=>[j,[47,57,38][i],w.truth.filter(t=>t===j).length]))}
     <p>Within each class, set aside roughly one fifth for testing. Assign the remaining rows to five validation folds in rotation. Fit feature means, sample standard deviations, PCA and class centroids inside each fold. Keep the test set separate throughout selection. ${cites([8,14,16])}</p>
     ${table('Check one training feature · alcohol',['Fold','Fit n','Validation n','Mean','Sample SD'],w.validation.map(f=>[f.fold,f.fit,f.held,fmt(f.mean[0]),fmt(f.sd[0])]))}
@@ -137,7 +139,7 @@ function caseSheets(page,prompt,bar,toEx,toLab){
     `${confusion('pca')}${confusion('full')}${confusion('majority')}${wineAudit()}
     ${note('Majority baseline','Always predicting cultivar 2 produces recalls 0, 1 and 0. Their mean is one third. Neither the class counts nor the fitted centroids may be chosen from the test rows.')}`);
   page('airway-01','Case study / Airway','Paired airway expression',
-    `${prompt('Run accessions align assay columns with sample records.')}<p>Use Bioconductor airway 1.34.0, the original gene-level count object from GSE52778. Match assay columns by run to the SRA and GEO sample records. Retain one untreated and one dexamethasone observation per primary cell line. Exclude albuterol, the alternate gse object and the Salmon examples. ${cites([18,19,20,21])}</p>
+    `${prompt('PC1 explains 79.21% of training variation in six runs. Refitting on all eight gives 72.57% of a different total.')}<p>Use Bioconductor airway 1.34.0, the original gene-level count object from GSE52778. Match assay columns by run to the SRA and GEO sample records. Retain one untreated and one dexamethasone observation per primary cell line. Exclude albuterol, the alternate gse object and the Salmon examples. ${cites([18,19,20,21,32,33])}</p>
     ${airwayTable()}
     <p>Select the first 32 genes in package order without inspecting response or variability. Retain observed zeros. For each run, divide by its assigned total across all 63,677 genes, multiply by one million and add one before taking log₂.</p>
     ${formula(['ENSG00000000003 in SRR1039508','log₂(1 + 10⁶ × 679 / 20637971) ≈ 5.0832'])}
@@ -153,9 +155,9 @@ function caseSheets(page,prompt,bar,toEx,toLab){
     t.innerHTML=airwayScores(set);
     $('details',t.content).remove();
     $('h3',t.content).remove();
-    page('airway-0'+(3+i),'Case study / Airway',i?'The exploratory projection':'Projection of the held-out pair',
+    page('airway-0'+(3+i),'Case study / Airway',i?'Refitting includes N061011':'Projection of the held-out pair',
       `${t.innerHTML}${i?note('Evidence boundary','The fixed panel and its transformation support an exploratory summary. No differential-expression test was run. This comparison cannot estimate patient benefit.','warning'):
-        note('Check the projection','Center each row on the six training rows’ means. Multiply by the same two loading columns. For SRR1039521, the Euclidean radius is about 1.587932 regardless of a paired sign flip.')}
+        note('A sign change','Reversing PC1 and its loading changes −0.9315 to +0.9315 for SRR1039521. The fitted profile and radius of 1.587932 stay fixed.')}
       <p>${cites([6,8,14,19])}</p>`);
   }
 }

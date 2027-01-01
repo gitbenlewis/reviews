@@ -1,10 +1,12 @@
 # Parkinson’s cell therapy atlas | Public sources
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Reviewed 28 December 2026. Numbers match the reader and guide. Some titles are shortened. Registry dates refer to the version shown.
 
-1. [Japan approves its first stem cell therapy for Parkinson’s disease](https://www.apdaparkinson.org/article/japan-approves-first-stem-cell-therapy-for-parkinsons-disease/) · American Parkinson Disease Association · 2026-03-17 · Public education. Opening summary and US questions. The headline motivates the case. See the original paper for the denominator.
+1. [Japan approves its first stem cell therapy for Parkinson’s disease](https://www.apdaparkinson.org/article/japan-approves-first-stem-cell-therapy-for-parkinsons-disease/) · American Parkinson Disease Association · 2026-03-17 · Public education. Opening summary and US questions. Public account of treated and improved counts. Figure 1 of the clinical paper defines each analysis group.
 
-2. [Phase I/II trial of iPS-cell-derived dopaminergic cells for Parkinson’s disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095070/) · Sawamoto N et al. · Nature · 2025-04-16 · Clinical paper. Figures 1–3, Extended Data Figure 5 and Table 2. Single-center, open-label study. Safety and exploratory efficacy use different populations.
+2. [Phase I/II trial of iPS-cell-derived dopaminergic cells for Parkinson’s disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095070/) · Sawamoto N et al. · Nature · 2025-04-16 · Clinical paper. Figures 1–3 and source data, Extended Data Fig. 5 and Table 2, Supplementary Table 2. Single-center, open-label study. Safety and efficacy groups differ. Authors disclosed Sumitomo Pharma research grants and employment.
 
 3. [AMCHEPRY review report and conditions](https://www.pmda.go.jp/files/000281617.pdf) · Pharmaceuticals and Medical Devices Agency · Japan · 2026-02-19 · Regulatory review. Opening decision, approval conditions, Table 12 and page 31 footnote 14. English reference translation of the Japanese review. The decision date is a separate field.
 
@@ -42,7 +44,7 @@ Reviewed 28 December 2026. Numbers match the reader and guide. Some titles are s
 
 20. [Investigational cell therapy programs](https://www.bluerocktx.com/) · BlueRock Therapeutics · 2026-12-28 snapshot · Program website. Parkinson’s disease program. Developer perspective. Use the study registry for design.
 
-21. [Phase I trial of hES cell-derived dopaminergic neurons for Parkinson’s disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095069/) · Tabar V et al. · Nature · 2025-04-16 · Clinical paper. Table 1, Figures 1–3 and clinical outcomes through month 18. Open-label, sequential cohorts. Check the exception in the Figure 2 caption for the OFF exam.
+21. [Phase I trial of hES cell-derived dopaminergic neurons for Parkinson’s disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095069/) · Tabar V et al. · Nature · 2025-04-16 · Clinical paper. Table 1, Figures 1–3 and clinical outcomes through month 18. Open-label, sequential cohorts. Figure 2 reports six OFF exams at 18 months in the high-dose group. The lead author disclosed an advisory role and research support from BlueRock.
 
 22. [Four years of observation after bemdaneprocel](https://medaffairs.bluerocktx.com/wp-content/uploads/2026/11/IAPRD-2026_Poster-0238_exPDite_CES_4yrData_Submitted_261105.pdf) · Fasano A et al. · IAPRD · 2026 · Conference poster. Figure 1, results and figure footnotes. Includes BlueRock authors. The same participants continued and denominators can vary by visit.
 
@@ -56,7 +58,7 @@ Reviewed 28 December 2026. Numbers match the reader and guide. Some titles are s
 
 27. [STEM-PD multicenter first-in-human trial protocol](https://pubmed.ncbi.nlm.nih.gov/41469040/) · Paul G et al. · BMJ Open · 2025-12-30 · Trial protocol. Design, objectives, monitoring and follow-up. Planned evaluations. Check the primary report for observed participation.
 
-28. [Human embryonic stem cell-derived dopaminergic cells in Parkinson’s disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC13577911/) · Paul G et al. · Nature Medicine · 2026-07-09 · Clinical paper. PMID 42426223. Figures 1 and 3, Table 2 including causality footnote, 12-month analysis. Open-label phase 1/2 report. Includes observations before a participant died.
+28. [Human embryonic stem cell-derived dopaminergic cells in Parkinson’s disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC13577911/) · Paul G et al. · Nature Medicine · 2026-07-09 · Clinical paper. PMID 42426223. Figures 1 and 3, Table 2 including causality footnote, 12-month analysis. Open-label phase 1/2 report with data before one death. Novo Nordisk provided funding. Skåne University Hospital controlled trial decisions and analysis.
 
 29. [Development program for CT1-DAP001 and DSP-1083](https://www.sumitomo-pharma.com/rd/pipeline_new-medicine/pipeline_profile.html) · Sumitomo Pharma · 2026-12-28 snapshot · Company profile. Allogeneic iPS cell-derived dopaminergic neural progenitor cells. Developer links the product codes. Each trial has its own population and design.
 

@@ -8,27 +8,31 @@ function kyotoCase(tab) {
   let view='', tail='';
   if(active[0]==='group') {
     view=`<div class="pair case-body"><article><h2>Seven graft recipients</h2>
-      <p>The public summary describes seven people treated and four with improved symptoms. ${cite(['apda'])} The clinical paper separates safety follow-up from the group used to assess movement.</p>
-      <ol class="sequence"><li><b>Before surgery</b>One registered participant withdrew before treatment and another entered.</li>
+      <p><a href="${sources.kyoto.url}#Fig1">Sawamoto et al., Figure 1</a> separates everyone who received cells from the six people assessed for a change in movement. The <a href="${sources.apda.url}">public summary</a> gives the total treated alongside the improvement count. ${cite(['kyoto','apda'])}</p>
+      <ol class="sequence"><li><b>Before surgery</b>One registered participant was excluded after a COVID-19 infection. Another enrolled.</li>
       <li><b>Seven received grafts</b>Everyone treated contributed to safety. The first person had procedures eight months apart.</li>
       <li><b>Six entered the efficacy analysis</b>These six had both sides treated at the same time. ${cite(['kyoto','jstudy'])}</li></ol>
       </article><div class="instrument">
       ${eyebrow('Kyoto · Motor exam · Month 24')}<h2>Motor examination groups</h2>
-      <p>Four people improved on the OFF exam, when medication benefit was reduced. The safety and efficacy populations differ by one participant.</p>
+      <p>Four of six had lower motor scores after more than 12 hours off medication. The study was open label and had no comparison group. <a href="${sources.kyoto.url}#Fig2">Figure 2c–d</a></p>
       <div class="segments"><button data-count="ky_graft" aria-pressed="false">All treated</button><button data-count="ky_eval" aria-pressed="true">Efficacy group</button></div>
       <div id="count-display" aria-live="polite">${denominator('ky_eval')}</div>${cite(['kyoto','pmda'])}</div></div>
       ${note('One group, two examinations','Five of the same six improved on the ON exam, when medication was helping. The two counts overlap. Adding them would count some people twice. '+cite(['kyoto']))}`;
     tail=link('case/kyoto/measures','Clinical and imaging outcomes','btn');
   } else if (active[0]==='measures') {
     view=`<div class="case-body"><h2>Two exams and a scan</h2>
-      <p>Six people contributed to the movement analysis at month 24. A lower Part III score means the clinician saw fewer signs of movement difficulty. The PET scan measures a biological signal. ${cite(['kyoto','scale'])}</p>
+      <p>After 24 months, four of six people improved OFF medication and five of the same six improved ON medication. Lower MDS-UPDRS Part III scores indicate fewer motor signs. A PET scan measures how the brain handles a tracer. With no concurrent control, these changes cannot establish treatment benefit. ${cite(['kyoto','scale'])}</p>
       <div class="tiles">${['ky_off_pts','ky_on_pts','ky_pet'].map(id=>{
         const m=measures[id];
-        return `<div><small>${m.metric} · ${m.state}</small><strong>${number(m)}</strong><p>${m.stat} · ${m.locator} ${cite(m.refs)}</p></div>`;
+        return `<div><small>${m.metric} · ${m.state}</small><strong>${number(m)}</strong><p>${m.stat} · ${measureSource(m)}</p></div>`;
       }).join('')}</div>
-      <div class="pair"><article><h3>Daily function</h3><p>At 24 months the authors saw no apparent average improvement in diary ON/OFF time or PDQ-39 quality of life. Individual results varied. Medication changes were limited unless clinically necessary. ${cite(['kyoto','pdq'])}</p></article>
-      <article><h3>Biological activity</h3><p>The fluorodopa PET result describes the putamen, averaging the two sides for each person. It cannot tell us a percentage improvement in movement or how many cells survived. ${cite(['kyoto'])}</p>${link('lab/E06','Two estimates of PET change')}</article></div>
-      ${note('Safety window','All seven recipients contributed to the safety record. The report describes 73 events, 72 mild and one moderate, with no serious events in the reported period. A small study cannot rule out rare harms. '+cite(['kyoto']))}
+      <h3>How the mean can conceal a worse score</h3>
+      <p>From the preoperative assessment at second registration to month 24, individual OFF scores changed by −11, −5, −32, +5, +3 and −17 points. The mean fell by 9.5 points while two people scored worse. ON medication, the changes were −3, −9, −11, −2, +7 and −8 points, averaging −4.3. These are changes within people. <a href="${sources.kyoto.url}#Fig2">Figure 2c–f</a> · <a href="${sources.pmda.url}#page=31">PMDA Table 19</a> · <a href="${sources.pmda.url}#page=35">Table 21</a> ${cite(['pmda'])}</p>
+      <div class="pair"><article><h3>Daily function</h3><p>At 24 months the authors saw no apparent average improvement in diary ON/OFF time or PDQ-39 quality of life. Individual results varied. The trial generally kept medication doses stable unless a change was clinically necessary. <a href="${sources.kyoto.url}#Fig8">Extended Data Figure 5</a> ${cite(['kyoto','pdq'])}</p></article>
+      <article><h3>Biological activity</h3><p>The first person plotted in <a href="${sources.kyoto.url}#Fig3">Figure 3a–b</a> had a small fall in fluorodopa uptake yet improved by 11 points OFF. Uptake measures tracer handling in the putamen. It cannot count surviving graft cells or predict an individual’s movement. ${cite(['kyoto'])}</p>${link('lab/E06','Two estimates of PET change')}</article></div>
+      <h3>Two ways to summarize the same scans</h3>
+      <p>Using the <a href="${sources.kyoto.url}#Fig3">Figure 3a source data</a>, average the left and right sides for each participant. The six individual percentage changes average +44.7%. Comparing the unrounded group means (0.003178 to 0.0043295) gives +36.2% because higher starting values carry more weight. The rounded means in the article give +34.4%. None of these percentages describes symptom improvement. ${cite(['kyoto'])}</p>
+      ${note('Involuntary movements and adverse events',`All seven recipients experienced adverse events. Investigators recorded 72 mild events and one moderate episode of dyskinesia, which they judged unlikely to be related to cell transplantation or tacrolimus. No serious events were reported. Separately, dyskinesia scores rose in six of seven recipients. Event reports and a repeated symptom scale measure different aspects of safety. Rare harms remain uncertain. <a href="${sources.kyoto.url}#Sec6">Safety results</a> · Supplementary Table 2 and Extended Data Table 2. ${cite(['kyoto'])}`)}
       ${link('trials/kyotopilot','See the study record')}</div>`;
     tail=link('case/kyoto/decision','Japan’s decision','btn');
   } else {
@@ -37,7 +41,7 @@ function kyotoCase(tab) {
       ${link('trials/japanpm','Open the postmarketing study')}</div>`;
     tail=link('lab/E08','Authorization and trial windows','btn');
   }
-  return bar('Kyoto University','Movement after grafting in Kyoto','The analysis of movement included six of the seven people who received grafts.')+
+  return bar('Kyoto University','Movement after grafting in Kyoto','The Kyoto study tracked safety in seven people. Six had both sides treated in one operation and entered the motor analysis.')+
     `<div class="wrap">${tabs(items.map(([k,v])=>['case/kyoto/'+k,v]),'case/kyoto/'+active[0],'Kyoto study')}${view}<div class="stepper">${back('program/kyoto','Kyoto profile')}${tail}</div></div>`;
 }
 

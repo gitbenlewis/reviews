@@ -123,14 +123,20 @@ function participantFlow(s,group){
 function flowLab({study:id,group}){
   const s=study(id);
   const [,n,desc]=groups(s).find(row=>row[0]===group);
+  const first=D.results.find(r=>r.study_id===id);
   const summary=`${groupLabels[group]} · ${fmt(n)} people. ${desc}`;
   return {summary,view:`${eyeline(design[s.design])}<h2>${E(s.setting)}</h2>
     <p>${E(s.sampling)}</p>
     ${participantFlow(s,group)}
-    <p class="caption">Each number counts people. The rows follow this study’s design. Some groups overlap or cover only one arm. Read each definition before subtracting.</p>
+    <section class="fixed-result"><h3>${E(first.endpoint)} · ${E(first.horizon)}</h3>
+      <p>${E(first.population)}. ${E(first.arm)} (n = ${fmt(first.denominator)}), ${E(first.value)}. ${E(first.comparator)} (n = ${fmt(first.comparator_denominator)}), ${E(first.comparator_value)}.</p>
+      <p>${E(first.estimate)}. ${E(first.interval)}. ${E(first.interpretation)}</p>
+      <p class="evidence-point">${paper(endpointSource(first),first.locator)} · ${weakLink(resultURL(first),'Outcome details')}</p>
+    </section>
+    <p class="caption">Highlighting a count leaves the outcome comparison unchanged. Some counts overlap or refer to one arm only.</p>
     ${group==='random'&&s.design!=='cohort'?dl([['Assigned strategy or treatment',s.arm],['Randomized control',s.comparator]]):''}
-    ${observation('Limits of the comparison',s.limitation)}${refline(s.source_ids)}
-    ${weakLink('lab/9?study='+id,'Check this study’s endpoints')}`};
+    ${observation('Limits of the comparison',s.limitation)}${studySources(s)}${refline(s.source_ids)}
+    ${weakLink('lab/9?study='+id,'Other endpoints and analysis populations')}`};
 }
 function resultRows(r){
   const row=(key,n,d,v)=>[key,n?fmt(n):'—',d?fmt(d):'—',v];
@@ -150,7 +156,9 @@ function resultBody(r){
   <p class="caption">A dash means the count is unavailable or does not apply. Estimated survival and medians cannot supply event counts.</p>
   ${dl([['Estimate',r.estimate],['Uncertainty',r.interval],['Noninferiority margin',r.margin||'None applied to this result']])}
   ${observation('Interpretation',r.interpretation)}<p>${E(r.limitation)}</p>
-  <p class="caption">${E(r.locator)} · Record ${E(r.result_id)}</p>${refline(r.source_ids)}`;
+  <p class="caption">${paper(endpointSource(r),r.locator)} · Record ${E(r.result_id)}</p>
+  ${r.source_ids.includes('dynamic3-sap')?endpointBasis():''}
+  ${r.population_id==='imvigor011-negative'?'<p class="caption">The host slide heading is incorrect. The embedded figure and its eligibility footnote describe the 357 participants who remained negative.</p>':''}${refline(r.source_ids)}`;
 }
 function endpointLab({result}){
   const r=D.results.find(x=>x.result_id===result);
@@ -184,7 +192,7 @@ function labModel(id,params={}){
   if(id===7)choose('assay','Study setting',D.assays.map(a=>[a.id,a.setting]),null,true);
   if(id===8||id===9){
     const key=choose('study','Study',D.studies.map(s=>[s.study_id,s.name]),null,true);
-    if(id===8)choose('group','Focus on a group',groups(study(key)).map(([k])=>[k,groupLabels[k]]));
+    if(id===8)choose('group','Highlight a population',groups(study(key)).map(([k])=>[k,groupLabels[k]]),study(key).design==='cohort'?'analysis':'random');
     if(id===9){
       const list=D.results.filter(r=>r.study_id===key);
       const uniquePairs=(data,field,label)=>[...new Map(data.map(r=>[r[field],r[label]]))];

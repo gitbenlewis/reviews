@@ -12,7 +12,7 @@
       "fda-guidance"
     ],
     "fictional": true,
-    "lead": "Screening, molecular profiling and surveillance can use similar blood draws for very different decisions."
+    "lead": "A blood draw used to investigate suspected relapse answers a different question from a screening test in people without a diagnosis."
   },
   {
     "id": 2,
@@ -26,7 +26,7 @@
       "origin"
     ],
     "fictional": true,
-    "lead": "The fraction of DNA derived from a tumor can fall even when its absolute contribution stays constant."
+    "lead": "Adding 100 background fragments halves the tumor fraction from 2% to 1% in this example. The two tumor fragments remain."
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
       "origin",
       "cosmos"
     ],
-    "lead": "A low plasma signal can reflect limited shedding. A detectable signal can also have more than one possible source."
+    "lead": "An apparent plasma signal can originate in white blood cells. Limited tumor shedding can also leave little signal to detect."
   },
   {
     "id": 4,
@@ -53,7 +53,7 @@
       "dynamic2-2022",
       "eln"
     ],
-    "lead": "The interval between treatment and collection determines where a measurement belongs on a patient’s timeline."
+    "lead": "DYNAMIC sampled plasma at weeks four and seven after surgery. A draw after chemotherapy would describe a different state."
   },
   {
     "id": 5,
@@ -67,7 +67,7 @@
       "cosmos",
       "imvigor-fda"
     ],
-    "lead": "A tissue requirement affects which patients can enter a molecular analysis, even before a blood draw."
+    "lead": "DYNAMIC required tumor tissue to select markers. COSMOS studied a plasma classifier that could work without that tissue."
   },
   {
     "id": 6,
@@ -80,7 +80,7 @@
       "cosmos",
       "fda-guidance"
     ],
-    "lead": "A classifier can rank samples accurately while its scores give poor estimates of absolute risk."
+    "lead": "An epigenomic classifier can separate groups without giving a calibrated probability of recurrence for an individual."
   },
   {
     "id": 7,
@@ -94,7 +94,7 @@
       "imvigor-fda"
     ],
     "fictional": true,
-    "lead": "Additional observations of one fragment cannot replace an independent opportunity to sample a rare target."
+    "lead": "At a target probability of one in a thousand, a sample of a thousand independent templates still misses every target about 37% of the time."
   },
   {
     "id": 8,
@@ -107,7 +107,7 @@
       "limits",
       "imvigor-fda"
     ],
-    "lead": "An assay may detect a signal at a level too low for reliable quantification."
+    "lead": "A signal can be distinguishable from a blank before it can be quantified with acceptable precision."
   },
   {
     "id": 9,
@@ -121,7 +121,7 @@
       "cosmos"
     ],
     "fictional": true,
-    "lead": "P01, P04 and P02 illustrate three distinct reasons why a result column might contain no quantity."
+    "lead": "P01 missed the day 90 draw. At day 30, P04 had a failed assay and P02 had a valid undetected result."
   },
   {
     "id": 10,
@@ -136,7 +136,7 @@
       "competing"
     ],
     "fictional": true,
-    "lead": "A claim about detecting a target in plasma and a claim about future recurrence require different reference outcomes."
+    "lead": "In a fictional cohort, 80 of 100 people who later recur had a positive result. The denominator is defined by clinical follow-up."
   },
   {
     "id": 11,
@@ -150,12 +150,12 @@
       "censor"
     ],
     "fictional": true,
-    "lead": "Even with identical sensitivity and specificity, the balance of true and false positive results changes with baseline risk."
+    "lead": "With the same test characteristics, a positive result predicts recurrence less often in the lower-risk population."
   },
   {
     "id": 12,
     "unit": 3,
-    "title": "When follow-up is incomplete",
+    "title": "Incomplete outcome ascertainment",
     "idea": "A reliable reference requires a stated definition and enough follow-up. More frequent imaging after a positive test can change which events are observed. Enrolling mostly people with advanced disease can also change performance when the intended population has low disease burden. These are different problems.",
     "example": "Suppose 25 of the 875 negative tests now have unknown one-year outcomes. There are 830 known event-free outcomes and 20 known recurrences. The NPV among everyone with a negative result could lie between 830/875 and 855/875. The unobserved outcomes prevent a single fully ascertained value.",
     "method": "The two extremes put every unresolved negative first in the event group, then in the event-free group. These bounds describe possible binary outcomes. They give no sampling confidence level. A complete-case value answers a narrower question. More formal time-dependent estimates require explicit assumptions about censoring.",
@@ -164,7 +164,7 @@
       "competing"
     ],
     "fictional": true,
-    "lead": "When a study loses participants before the reference date, the observed outcomes can support a range of estimates."
+    "lead": "The 25 negative tests with incomplete outcomes can change the estimated negative predictive value even if every test result stays fixed."
   },
   {
     "id": 13,
@@ -178,7 +178,7 @@
       "censor"
     ],
     "fictional": true,
-    "lead": "Eligibility at day 150 depends on events since surgery. Assigning a final surveillance history at baseline would use future information."
+    "lead": "All eight fictional participants are event-free and under observation at day 30. That population cannot be carried unchanged to day 150."
   },
   {
     "id": 14,
@@ -193,7 +193,7 @@
       "guarantee"
     ],
     "fictional": true,
-    "lead": "Serial tests place bounds on the observation of a signal. Gaps leave the date of biological onset uncertain."
+    "lead": "Two undetected draws follow the positive result for P08. For P01 a missing draw leaves the date of first detection unresolved."
   },
   {
     "id": 15,
@@ -207,7 +207,7 @@
       "cosmos"
     ],
     "fictional": true,
-    "lead": "A longer interval between molecular detection and imaging can arise entirely from the visit schedule."
+    "lead": "A single change to the fictional visit record doubles the lead time from 60 to 120 days without changing the scan date."
   },
   {
     "id": 16,
@@ -221,12 +221,12 @@
       "censor"
     ],
     "fictional": true,
-    "lead": "The same death can represent an endpoint event or a competing event, depending on the outcome under study."
+    "lead": "A death before recurrence removes a participant from the recurrence risk set. Whether it also counts as an event depends on the endpoint."
   },
   {
     "id": 17,
     "unit": 5,
-    "title": "DYNAMIC after colon cancer surgery",
+    "title": "Chemotherapy use in stage II DYNAMIC",
     "idea": "In stage II DYNAMIC the comparison was between two ways of making an adjuvant treatment decision. The guided group used postoperative ctDNA. The control strategy relied on conventional risk information. A participant’s biomarker status was observed, never assigned.",
     "example": "The original report describes 455 randomized participants and 441 in the main analysis. Of those analyzed, 294 were in the guided arm and 147 in standard management. The later report follows this same randomized experiment. A longer follow-up does not double the sample size.",
     "method": "Check the differences between randomization, analysis and having a usable measurement. In the guided group, 291 of 294 had successful postoperative testing. When comparing strategies, preserve the analysis population of the stated endpoint rather than requiring a measured value in both arms.",
@@ -234,7 +234,7 @@
       "dynamic2-2022",
       "dynamic2-2025"
     ],
-    "lead": "DYNAMIC compared ways to make an adjuvant treatment decision after surgery for stage II colon cancer."
+    "lead": "In stage II DYNAMIC, guidance reduced chemotherapy use and met the prespecified two-year recurrence-free survival criterion."
   },
   {
     "id": 18,
@@ -246,7 +246,7 @@
     "refs": [
       "altair-2026"
     ],
-    "lead": "ALTAIR tested early treatment in people with molecular evidence of recurrence before visible disease."
+    "lead": "ALTAIR did not establish longer disease-free survival on the primary comparison. A later central imaging review gave a different estimate."
   },
   {
     "id": 19,
@@ -258,9 +258,12 @@
     "refs": [
       "imvigor011-2025",
       "fda-label",
-      "fda-action"
+      "fda-action",
+      "imvigor-fda",
+      "imvigor-reg",
+      "imvigor-observation"
     ],
-    "lead": "In IMvigor011, the randomized control group and the persistently negative surveillance group came from different selection processes."
+    "lead": "In IMvigor011, placebo recipients met the same positive-test requirement as those assigned atezolizumab. Negative surveillance participants were never controls."
   },
   {
     "id": 20,
@@ -274,7 +277,7 @@
       "flow",
       "eln"
     ],
-    "lead": "An abnormal-cell fraction and a transcript ratio have different denominators and different analytical meanings."
+    "lead": "The blood transcript and marrow flow analyses use different units and may include some of the same AML17 participants."
   },
   {
     "id": 21,
@@ -287,7 +290,7 @@
       "tie-2016",
       "predictive"
     ],
-    "lead": "Risk differences between marker groups can arise even when no participant receives the intervention under study."
+    "lead": "Among 178 people who received no adjuvant chemotherapy, postoperative detection identified a higher recurrence rate. These data cannot estimate treatment benefit."
   },
   {
     "id": 22,
@@ -301,22 +304,24 @@
       "imvigor011-2025"
     ],
     "fictional": true,
-    "lead": "The timing of allocation determines whose outcomes contribute to an estimate of treatment effect."
+    "lead": "DYNAMIC assigned a strategy before the test result. IMvigor011 assigned treatment only among eligible participants with a positive result."
   },
   {
     "id": 23,
     "unit": 6,
     "title": "Noninferiority margins",
     "idea": "Superiority asks whether evidence supports improvement. Noninferiority asks whether a prespecified loss can be excluded. Identify the effect scale, subtraction order, confidence level and margin before using a figure. A nonsignificant test of equality cannot settle a noninferiority question.",
-    "example": "In stage II DYNAMIC, two-year recurrence-free survival differed by +1.1 percentage points for guided minus standard management. The 95% confidence interval ran from −4.1 to +6.2 points. Its lower bound exceeded the specified −8.5-point margin. The stage III DYNAMIC-III de-escalation analysis did not meet its own criterion.",
-    "method": "A comparison with higher values favoring the new strategy uses the relevant lower confidence bound. Endpoints in which lower is better need different direction conventions. Never carry a margin across trials, move it to a later follow-up or replace a percentage-point difference with a hazard ratio.",
+    "example": "In stage II DYNAMIC, two-year recurrence-free survival differed by +1.1 percentage points for guided minus standard management. The 95% confidence interval ran from −4.1 to +6.2 points. Its lower bound exceeded the specified −8.5-point margin. The DYNAMIC-III de-escalation estimate was −2.8 points at three years (95% interval −8.0 to +2.3). Its lower bound fell below −7.5.",
+    "method": "A comparison with higher values favoring the new strategy uses the relevant lower confidence bound. Endpoints in which lower is better need different direction conventions. Never carry a margin across trials, move it to a later follow-up or replace a percentage-point difference with a hazard ratio. In DYNAMIC-III the published reporting summary counts recurrence or death from any cause. The earlier protocol would have censored deaths unrelated to colon cancer.",
     "refs": [
       "dynamic2-2022",
       "dynamic3-2025",
       "dynamic3-esmo",
-      "dynamic3-group"
+      "dynamic3-group",
+      "dynamic3-sap",
+      "dynamic3-reporting"
     ],
-    "lead": "A noninferiority analysis evaluates the precision of an estimate against an explicit limit on acceptable loss."
+    "lead": "The lower confidence bound cleared the stage II margin. For stage III de-escalation it fell half a percentage point below the required margin."
   },
   {
     "id": 24,
@@ -331,7 +336,7 @@
       "safety",
       "imvigor-reg"
     ],
-    "lead": "Treatment exposure can differ from assignment. The population used to describe adverse events must be identified separately."
+    "lead": "IMvigor011 assigned 167 people to atezolizumab and included 165 in the safety analysis. The two denominators support different estimates."
   },
   {
     "id": 25,
@@ -344,7 +349,7 @@
       "cosmos",
       "fda-guidance"
     ],
-    "lead": "A single negative assessment defines a different population from a series of consecutive negative visits."
+    "lead": "A sample eligible for assay analysis need not have enough follow-up for a recurrence comparison."
   },
   {
     "id": 26,
@@ -358,7 +363,7 @@
       "censor"
     ],
     "fictional": true,
-    "lead": "A death before recurrence removes the possibility of a later observed recurrence in that person."
+    "lead": "P03 has a recurrence. P07 dies before recurrence. Those events contribute differently to a recurrence-only analysis."
   },
   {
     "id": 27,
@@ -372,7 +377,7 @@
       "dynamic2-2025",
       "dynamic3-2025"
     ],
-    "lead": "A follow-up publication can extend observation while describing many of the same participants."
+    "lead": "The two-year and five-year DYNAMIC reports follow the same trial participants. Counting them as independent trials would repeat the cohort."
   },
   {
     "id": 28,
@@ -387,6 +392,6 @@
       "fda-label",
       "altair-2026"
     ],
-    "lead": "An indication links a specific testing context, disease, population and action. Its boundaries matter for interpreting a positive result."
+    "lead": "The FDA’s 2026 decision applies after cystectomy in a defined bladder cancer population. It cannot be extended to other cancers on the strength of a positive blood test."
   }
 ]

@@ -1,11 +1,13 @@
 # DEE Atlas · Public references
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Reviewed through 28 December 2026. Numbers correspond to the reader and printable guide. Study populations and analysis windows are described in the accompanying evidence tables.
 
 1. O'Callaghan FJ et al. (2017). [Safety and effectiveness of hormonal treatment versus hormonal treatment with vigabatrin for infantile spasms (ICISS): a randomised, multicentre, open-label trial](https://pubmed.ncbi.nlm.nih.gov/27838190/). The Lancet. Neurology. Randomized trial. Methods and Findings, days 14–42 and serious reactions.
 2. O'Callaghan FJK et al. (2018). [Vigabatrin with hormonal treatment versus hormonal treatment alone (ICISS) for infantile spasms: 18-month outcomes of an open-label, randomised controlled trial](https://pubmed.ncbi.nlm.nih.gov/30236380/). The Lancet. Child & adolescent health. Trial follow-up. Methods and Findings, 18-month assessment and response analysis.
-3. Burgess R et al. (2019). [The Genetic Landscape of Epilepsy of Infancy with Migrating Focal Seizures](https://pubmed.ncbi.nlm.nih.gov/31618474/). Annals of neurology. Cohort. Abstract and Results, genetic landscape and KCNT1 subgroup. Correction [52].
-4. Bonardi CM et al. (2021). [KCNT1-related epilepsies and epileptic encephalopathies: phenotypic and mutational spectrum](https://pubmed.ncbi.nlm.nih.gov/34114611/). Brain. Combined case series. Abstract, four phenotypes and previously unpublished cases.
+3. Burgess R et al. (2019). [The Genetic Landscape of Epilepsy of Infancy with Migrating Focal Seizures](https://pubmed.ncbi.nlm.nih.gov/31618474/). Annals of neurology. Cohort. Methods, Genetic etiologies of EIMFS and KCNT1 subgroup. Correction [52].
+4. Bonardi CM et al. (2021). [KCNT1-related epilepsies and epileptic encephalopathies: phenotypic and mutational spectrum](https://pubmed.ncbi.nlm.nih.gov/34114611/). Brain. Combined case series. Materials and methods, Figure 1A–C and EIMFS follow-up.
 5. Scheffer IE et al. (2017). [ILAE classification of the epilepsies: Position paper of the ILAE Commission for Classification and Terminology](https://pubmed.ncbi.nlm.nih.gov/28276062/). Epilepsia. Classification. Levels of diagnosis, etiology and developmental and epileptic encephalopathy.
 6. Zuberi SM et al. (2022). [ILAE classification and definition of epilepsy syndromes with onset in neonates and infants: Position statement by the ILAE Task Force on Nosology and Definitions](https://pubmed.ncbi.nlm.nih.gov/35503712/). Epilepsia. Classification. Neonatal and infantile syndromes, DEE definitions and diagnostic tables.
 7. Specchio N et al. (2022). [International League Against Epilepsy classification and definition of epilepsy syndromes with onset in childhood: Position paper by the ILAE Task Force on Nosology and Definitions](https://pubmed.ncbi.nlm.nih.gov/35503717/). Epilepsia. Classification. Childhood syndromes, LGS, EMAtS and D/EE-SWAS.

@@ -1,5 +1,7 @@
 # Human studies behind labs 10–12
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Reviewed **28 December 2026**. [studies.json](studies.json) contains selected aggregate observations and original explanations. The atlas keeps its fictional practice tables separately. The fictional people, measured zeros, missed visits and technical exclusions do not describe any participant in these studies.
 
 ## Read a record

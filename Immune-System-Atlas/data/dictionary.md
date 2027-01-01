@@ -1,5 +1,7 @@
 # Immune System Atlas · Evidence tables
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Reviewed 28 December 2026. Start with [the study methods](studies/README.md) for the human data, reuse conditions, linked articles and reporting discrepancies. These tables describe selected published observations and original teaching material. No participant records are included. The separate exercise archive contains simulated measurements.
 
 ## Read the tables
@@ -9,6 +11,7 @@ All CSV files use UTF-8, commas and a header. A vertical bar separates list elem
 | File | Row and key | How to use it |
 | --- | --- | --- |
 | sources.csv | One citation record per id | Join ref or refs to id. Number is the display number in this edition. Consult locator before using a result. Multiple records can point to different passages of one source. |
+| observations.csv | One published comparison per title | Follow the locator and refs to the original figure. Each limit describes what the observation cannot establish. These measurements are separate from the fictional airway stories. |
 | studies.csv | One study or resource per id | Read the population summary, sources, limitations, uncertainty and reuse notes together. Lab is the interactive activity number. |
 | study-*.csv | One selected fact per id | Join study to studies.csv. Interpret value with unit, denominator, locator and ref. Reported percentages can be approximate. The studies overlap and should not be totaled. |
 | chapters.csv | One chapter per id | Part, lead paragraph, summary, related lab and source keys orient further reading. |

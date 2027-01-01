@@ -1,5 +1,7 @@
 # Reading the Autoimmune Disease Atlas tables
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 Public evidence reviewed through 29 December 2026. This is a selective educational collection. No participant-level data, medical images, individual test values, source figures or protected questionnaires are distributed. All diagrams are original schematics. The only plot derived from single-cell measurements uses pooled bin counts.
 
 ## Conventions

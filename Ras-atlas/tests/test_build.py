@@ -32,6 +32,24 @@ class Review(unittest.TestCase):
         shutil.copytree(ROOT / "data", self.root / "data")
         shutil.copytree(ROOT / "examples", self.root / "examples")
 
+    def test_relapse_mutations_count_each_child_once(self):
+        data = build.read_data(self.root)
+        row = next(trial for trial in data["trials"] if trial["id"] == "c-all")
+        # One child carried mutations in both KRAS and FLT3 (Irving et al., Table 1).
+        self.assertEqual((row["positive"], row["total"]), (30 + 30 + 10 + 9 - 1, 206))
+        self.assertIn("78/206", row["estimate"])
+        self.assertIn("abstract gives 76", row["estimate"])
+
+    def test_codebreak_300_corrected_dose_comparisons(self):
+        data = build.read_data(self.root)
+        row = next(trial for trial in data["trials"] if trial["id"] == "c-cb300")
+        self.assertEqual(row["registry"], "NCT05198934")
+        self.assertIn("c-cb300-correction", row["refs"])
+        self.assertIn("2.0 months with standard care", row["estimate"])
+        self.assertIn("0.48 (95% CI 0.30–0.78)", row["uncertainty"])
+        self.assertIn("0.59 (0.37–0.95)", row["uncertainty"])
+        self.assertIn("0.03125", row["uncertainty"])
+
     def test_data_and_links(self):
         data = build.read_data(self.root)
         self.assertEqual([s["id"] for s in data["sources"][:12]], [

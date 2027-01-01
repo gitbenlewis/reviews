@@ -44,7 +44,8 @@ def load():
                 cases=cases["cases"], encounters=read(DATA / "encounters.json"),
                 cells=read(DATA / "cells.json"), labs=read(DATA / "labs.json"),
                 terms=sorted(core["terms"] + clinical["terms"], key=lambda t: t["term"].casefold()),
-                sources=sources, studies=studies["studies"], structures=read(DATA / "structures.json"),
+                sources=sources, studies=studies["studies"], observations=studies["observations"],
+                structures=read(DATA / "structures.json"),
                 exercises=read(ROOT / "examples" / "exercises.json"), inputs=inputs)
 
 
@@ -72,7 +73,7 @@ def validate(book):
                 raise ValueError(step)
         if ch["lab"] not in labs:
             raise ValueError(ch["lab"])
-    for obj in [*book["cells"], *book["cases"], *book["labs"], *book["studies"], *book["encounters"], *book["reference"]]:
+    for obj in [*book["cells"], *book["cases"], *book["labs"], *book["studies"], *book["observations"], *book["encounters"], *book["reference"]]:
         used.update(obj["refs"])
         if not set(obj.get("chapters", [])).issubset(chapters):
             raise ValueError(obj["title"])
@@ -118,6 +119,7 @@ def tables(book):
         for c in book["chapters"] for i, step in enumerate(c["figure"]["steps"], 1)])
     result["fictional-cases.csv"] = csv_data([
         {**c, "origin": "fictional"} for c in book["cases"]])
+    result["observations.csv"] = csv_data(book["observations"])
     result["airway-stories.csv"] = csv_data([
         dict(case=e["id"], step=i, stage=row[0], timing=row[1], title=row[2],
              story=row[3], focus=row[4], refs=e["refs"])
@@ -157,6 +159,7 @@ def make_archives(book):
 
 def bibliography(book):
     lines = ["# Immune System Atlas references", "",
+             "Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)", "",
              "Review date 28 December 2026. Numbers match the reader and guide. Entries identify the "
              "location used for a claim. A paper may appear more than once for different passages. "
              "Fictional cases and simulated examples are marked separately.", ""]

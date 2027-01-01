@@ -7,9 +7,14 @@ const {pathToFileURL} = require('node:url');
 const root = path.resolve(__dirname, '..');
 
 async function smoke(page){
+  assert.match(await page.title(), /Autoimmune Disease Atlas · Benjamin Lewis/);
+  assert.match(await page.locator('.review-credit').innerText(), /Narrative review.*29 Dec 2026/s);
+  assert.match(await page.locator('.hero-measure').innerText(), /K1-18.*cyclic AMP.*K1-70.*20550534/);
   const start = page.locator('main a[href="#case/antibody/thyroid"]');
   await start.press('Enter');
-  await page.locator('.interpretation').filter({hasText:'thyroid receptor'}).waitFor();
+  await page.locator('.interpretation').filter({hasText:'TSH receptor'}).waitFor();
+  assert.match(await page.title(), /Antibody binding.*Benjamin Lewis/);
+  assert.match(await page.locator('.measurement').first().innerText(), /hypothyroidism.*hamster cells.*K1-70/);
   await page.locator('main .note').filter({hasText:'hormone output'}).waitFor();
   const citation = page.locator('main .refs a').first();
   await citation.press('Enter');
@@ -78,8 +83,10 @@ async function tour(page,base){
   await navigate(page,base,'case/antibody/nerve','a[href="#case/antibody/musk"]');
   await page.locator('a[href="#case/antibody/musk"]').press('Enter');
   await page.locator('svg[aria-label*="MuSK"]').waitFor();
+  assert.match(await page.locator('.measurement').innerText(), /mouse muscle.*two people.*receptor clusters/);
   await page.locator('.pills a[href="#case/antibody/ana"]').click();
   await page.locator('tbody').getByText('14.1%').waitFor();
+  assert.match(await page.locator('.measurement').first().innerText(), /HEp-2.*31.7%.*13.3%.*5.0%.*3.3%/);
   assert.match(await page.locator('tbody').innerText(),/13\.8%/);
   await navigate(page,base,'organ/kidney','a[href="#case/kidney/sparse"]');
   await page.locator('a[href="#case/kidney/sparse"]').click();
@@ -219,6 +226,22 @@ async function run(){
       }
       await view.close();
     }
+    const cover=await browser.newPage({offline:true});
+    monitor(cover);
+    await cover.goto(base);
+    for(const width of [320,390,768,960,1440,1536,1920]){
+      await cover.setViewportSize({width,height:960});
+      for(const font of ['','Arial, sans-serif','serif']){
+        const fits=await cover.locator('.hero h1 span').evaluate((word,family)=>{
+          word.parentElement.style.fontFamily=family;
+          const range=document.createRange();
+          range.selectNodeContents(word);
+          return range.getClientRects().length===1&&range.getBoundingClientRect().right<=word.getBoundingClientRect().right+1&&document.documentElement.scrollWidth<=innerWidth+1;
+        },font);
+        assert.ok(fits,`Autoimmune heading at ${width}px, ${font||'default'}`);
+      }
+    }
+    await cover.close();
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
 }

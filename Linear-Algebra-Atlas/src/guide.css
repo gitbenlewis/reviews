@@ -5,6 +5,7 @@ body{margin:0;color:var(--ink);font:16px/1.41 Arial,sans-serif;print-color-adjus
 .sheet{position:relative;width:210mm;height:296.7mm;break-after:page;padding:11mm 16mm}
 .sheet:last-child{break-after:auto}
 .paper{display:flow-root;height:249mm;padding-top:6mm;font-size:18px;overflow-wrap:anywhere}
+.cover-credit{font-size:.88em;line-height:1.6;color:var(--muted);margin-block:.8em}
 .running,.folio,.contents,.jumpbar,.duo,.plots,.flow{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .running,.folio{height:10mm;font-size:13px;color:var(--muted)}
 .running{border-bottom:2px solid var(--teal)}

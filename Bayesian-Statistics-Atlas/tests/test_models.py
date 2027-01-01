@@ -29,6 +29,29 @@ def match(x, y, tol=1e-10):
 
 
 class NumericalTests(unittest.TestCase):
+    def test_first_crossing_audit(self):
+        # Under p=1/2, every complete ordered 20-bit sequence has the same mass.
+        audit = " ".join(t for _, t in json.loads((ROOT / "data/audit.json").read_text()))
+        for shape in (1, 5):
+            def boundary(n):
+                return next(k for k in range(n+1) if beta.sf(.5, shape+k, shape+n-k) >= .95)
+
+            early, final = boundary(10), boundary(20)
+            first = sum(comb(10, j) for j in range(early, 11))*2**10
+            later = sum(comb(10, j)*comb(10, k) for j in range(early)
+                        for k in range(11) if j+k >= final)
+            fixed = sum(comb(20, j) for j in range(final, 21))
+            self.assertIn(f"{beta.sf(.5, shape+8, shape+2):.6f}", audit)
+            for raw in (fixed, first+later):
+                self.assertIn(f"{raw/2**20:.4%}", audit)
+            if shape == 1:
+                for raw in (fixed, first, later, first+later):
+                    self.assertIn(f"{raw:,}", audit)
+                self.assertIn(f"{20-10*first/2**20:.6f}", audit)
+        r, = reader("emit(B.trial({truth:.5}))")
+        self.assertIn(f"{r['mc']:.2%}", audit)
+        self.assertIn(f"{r['se']*100:.2f} percentage points", audit)
+
     def test_prefixes_and_permutations(self):
         data = reader("""
         for(let bits=0;bits<32;bits++)for(const concentration of [2,4,10,40])for(let n=0;n<=5;n++) {

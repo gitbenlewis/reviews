@@ -2,16 +2,17 @@ function home(view) {
   return `<section class="feature hero"><div>
     <p class="kicker edition"><span></span>Neurology &nbsp; / &nbsp; Epilepsy atlas</p>
     <h1>Developmental and <em>epileptic</em> encephalopathies</h1>
-    <p class="lead">Trace seizures, brain activity and development over time. Explore the wider spectrum of DEE or study <i>KCNT1</i>-related epilepsy.</p>
+    <p class="lead">Among 135 people with epilepsy of infancy with migrating focal seizures (EIMFS), 36 had a <i>KCNT1</i> finding. Starting with the gene instead reveals several seizure syndromes.</p>
     <div class="actions">${go('chapters','Explore DEE')}${go('kcnt1','KCNT1 epilepsy','outline')}</div>
-    </div>${neuronArt()}</section>
+    </div><div class="entry-groups">${cohortTable()}
+    <p class="caption">The first two rows count the same 36 people. The third starts with a separate series that may include some of those people.</p>${link('kcnt1/cohorts/all','Compare study populations')}</div></section>
     <nav class="ribbon" aria-label="Quick access">
     ${[['chapters',D.lessons.length,'Topics'],['practice',String(D.cases.length).padStart(2,'0'),'Evidence cases'],['practice/labs',D.labs.length,'Calculations'],['sources',D.sources.length,'Public sources']].map(([route,n,label])=>`<a href="#${route}"><strong>${n}</strong><span>${label}</span><span aria-hidden="true">↗</span></a>`).join('')}</nav>
     ${iciss(view,'home')}${strip(link('patterns','Compare syndromes'),link('kcnt1/cohorts','Explore KCNT1 cohorts'),link('library','Download the guide'))}`;
 }
 function chapterIndex() {
-  return titleBlock('Clinical review','Developmental and epileptic encephalopathies','The clinical features of DEE can evolve from the newborn period into adult life. Syndrome, etiology and developmental trajectory describe different aspects of the condition.')+
-  `<div class="actions">${go('chapter/G01','Definitions and classification')}${go('patterns','Compare syndromes','outline')}${link('iciss/early','Track a study over time')}</div>`+
+  return `<section class="feature topic-art"><div>${titleBlock('Clinical review','Developmental and epileptic encephalopathies','The clinical features of DEE can evolve from the newborn period into adult life. Syndrome, etiology and developmental trajectory describe different aspects of the condition.')}
+  <div class="actions">${go('chapter/G01','Definitions and classification')}${go('patterns','Compare syndromes','outline')}${link('iciss/early','Track a study over time')}</div></div>${neuronArt()}</section>`+
   section('Clinical features','Syndromes, causes and development')+courseList(false)+
   section('Gene focus','KCNT1-related epilepsy',link('kcnt1','Open the gene section'))+courseList(true);
 }
@@ -66,7 +67,7 @@ function render() {
     if(el.hash==='#'+scope)el.setAttribute('aria-current','page');
     else el.removeAttribute('aria-current');
   }
-  document.title=($('#main h1')?.textContent||$('#main h3')?.textContent||'Clinical reader')+' · DEE Atlas';
+  document.title=($('#main h1')?.textContent||$('#main h3')?.textContent||'Clinical reader')+' · DEE Atlas · Benjamin Lewis';
   const next = toggle && (active.id==='compare'?$('#compare'):[...main.querySelectorAll('.switch a')].find(e=>e.hash==='#'+route));
   if (next) {
     next.focus({preventScroll:true});
@@ -75,7 +76,7 @@ function render() {
     window.scrollTo(0,0);
     if(lastRoute)main.focus({preventScroll:true});
   }
-  if (part==='cases' && Number(sub)>1) {
+  if (lastRoute && part==='cases' && Number(sub)>1) {
     const finding=main.querySelectorAll('[data-finding]')[Number(sub)-1];
     if (finding) finding.scrollIntoView();
   }

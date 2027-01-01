@@ -1,5 +1,7 @@
 # Analyses of published results
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 These examples use aggregate evidence from the Parkinson’s Cell Therapy Atlas dated 28 December 2026. Both scripts read the files next to them. They run offline using the Python standard library or base R.
 
 1. Extract the entire archive and open a terminal in that folder.

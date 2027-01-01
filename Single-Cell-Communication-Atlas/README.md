@@ -1,8 +1,12 @@
 # Single-cell communication analysis
 
+**Benjamin Lewis** · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods and sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 [Open the interactive atlas](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/) · [Illustrated guide](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/output/pdf/Communication-reference-guide.pdf) · [Evidence tables](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/output/data/Communication-evidence.zip) · [Python and R examples](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/output/data/Communication-examples.zip)
 
-The atlas follows **TGFB2** from RNA detection in fibroblasts to a candidate receptor assembly and a predicted response in tumor cells. CellChat and NicheNet describe different aspects of the same cells. A separate experiment tested TGF-β3 in the SCC9 cell line.
+In the [matched analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/#case/compare), **TGFB2** ranks first among 212 ligands for a malignant cell program. CellChat retains none of its four candidate receptor assemblies with the trimean. With a 10% trimmed mean only ACVR1 + TGFBR1 + TGFBR2 passes the unadjusted cutoff. None of 100 shuffled scores exceeded this score. The finite comparison leaves uncertainty.
+
+The analysis uses 404 cancer-associated fibroblasts and 1,388 malignant cells across ten shared tumor labels from [GSE103322](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103322) and a [matched matrix](https://zenodo.org/records/3260758). [Puram et al., Figure 4G–I](https://pmc.ncbi.nlm.nih.gov/articles/PMC5878932/#F4) report a response to TGF-β3 in the SCC9 cell line. The role of TGF-β2 in these tumors remains unresolved.
 
 The atlas uses only public data. It separates reported experiments, author-supplied model objects, local analyses and illustrative arithmetic. No cell-level RNA matrices or serialized package objects are bundled.
 

@@ -11,8 +11,8 @@ This report covers the [standalone reader](index.html), [field guide](output/pdf
 | Reader | 32 chapters with worked examples, five cases with 16 findings, 13 interactive labs |
 | Molecular evidence | 28 target entries, 16 drug or regimen entries, three experimental EGFR structures |
 | Clinical evidence | 22 report populations or endpoints across 17 study or pooled-series names, 19 registry records, five additional burden outcomes and five dated US decisions |
-| References | 80 numbered records, plus the registry crosswalk in [REFERENCES.md](REFERENCES.md) |
-| Files | 18 evidence CSVs and two archives, an illustrated 83-page guide and a single-file reader containing all 20 downloads |
+| References | 83 numbered records, plus the registry crosswalk in [REFERENCES.md](REFERENCES.md) |
+| Files | 17 evidence CSVs and two archives, an illustrated 83-page guide and a single-file reader containing all 20 downloads |
 
 ## Evidence search and selection
 
@@ -35,8 +35,8 @@ This report covers the [standalone reader](index.html), [field guide](output/pdf
 
 ## Source checks and limitations
 
-1. Matched all 38 PubMed-linked titles to Europe PMC records after normalizing markup and punctuation. Checked the 19 registry identifiers, phases, lead sponsors and posted dates against ClinicalTrials.gov protocol records. Registry update dates may be later than the analyses.
-2. Of 42 other source links, 41 returned HTTP 200. The [CheckMate 816 conference DOI](https://doi.org/10.1200/JCO.2025.43.17_suppl.LBA8000) redirected to a publisher page that returned HTTP 403 to the automated request. Verified the January 2025 database lock in the results of the [Crossref abstract record](https://api.crossref.org/works/10.1200/JCO.2025.43.17_suppl.LBA8000). The [final journal report](https://pubmed.ncbi.nlm.nih.gov/40454642/) supplies the survival estimates and median follow-up. Publisher access may still vary.
+1. In the original edition, matched 38 PubMed-linked titles to Europe PMC records after normalizing markup and punctuation. Checked the 19 registry identifiers, phases, lead sponsors and posted dates against ClinicalTrials.gov protocol records. Registry update dates may be later than the analyses.
+2. During that check, 41 of 42 other source links returned HTTP 200. The [CheckMate 816 conference DOI](https://doi.org/10.1200/JCO.2025.43.17_suppl.LBA8000) redirected to a publisher page that returned HTTP 403 to the automated request. Verified the January 2025 database lock in the results of the [Crossref abstract record](https://api.crossref.org/works/10.1200/JCO.2025.43.17_suppl.LBA8000). The [final journal report](https://pubmed.ncbi.nlm.nih.gov/40454642/) supplies the survival estimates and median follow-up. Publisher access may still vary.
 3. Verified the FLAURA2 final analysis date and censored follow-up in the [full journal article](https://www.icm.unicancer.fr/sites/default/files/resources/Docs%20%C3%A0%20t%C3%A9l%C3%A9charger/Publication%202026%20FLAURA2.pdf), PDF pages 3 and 5. Replaced a sponsor link that rejected automatic retrieval with the journal citation.
 4. Reviewed the [PACIFIC correction](https://doi.org/10.1200/JCO.22.01023), DESTINY-Lung02 corrections on [ventricular dysfunction](https://doi.org/10.1200/JCO.23.02574) and [a demographic table](https://doi.org/10.1200/JCO-24-01883), and the [STK11 and KEAP1 study correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC7269544/). The affected sentence, rows and figure panels are outside the extracts. The source links and linked labels are live and can change.
 
@@ -47,12 +47,12 @@ The local build used macOS 26.7.3, Python 3.12.16, ReportLab 4.4.10, pypdf 6.21.
 | Check | Local result |
 | --- | --- |
 | `python3 -B build.py --check` | Passed. Compared 26 generated outputs in memory. A separate clean build with no previously generated tables reproduced the same bytes. Deliberately stale or missing outputs were detected without a rewrite. |
-| `python3 -B -m unittest discover -s tests -v` | 19 tests passed. Checked references, row keys, published precision, missing calls, cohort overlap, structural geometry, PDF destinations, archives and embedded bytes. |
+| `python3 -B -m unittest discover -s tests -v` | 20 tests passed. Checked references, row keys, published precision, missing calls, cohort overlap, structural geometry, PDF destinations, archives and embedded bytes. |
 | Extracted exercise archive | Python and R reproduced all 32 expected rows to six decimal places. An altered example returned zero for a measured zero and `NA` for an empty eligible population. |
-| `node tests/smoke.cjs` | Chrome passed offline at 320, 390, 768 and 1360 CSS pixels and via loopback at 1280. Traversed 337 distinct routes per tested layout. Verified the chapter interpretations, 80 source views and all 63 selected residues. No page or console errors in the passing run. |
+| `node tests/smoke.cjs` | Chrome passed offline at 320, 390, 768 and 1360 CSS pixels and via loopback at 1280. Traversed 340 distinct routes per tested layout. Verified the chapter interpretations, 83 source views and all 63 selected residues. No page or console errors in the passing run. |
 | Interaction checks | Tested keyboard entry, touch emulation, source return links, browser Back, reload, focus, empty filters, reset and a twofold CSS zoom on representative routes. Compared all 20 downloaded files with their disk bytes. Checked all 15 local routes in the README and the five related review destinations in the checkout. |
 | Earlier WebKit review | The earlier edition passed the shared [view checks](tests/views.js) in a nonpersistent macOS WKWebView with external requests blocked at 320, 390, 768 and 1360 CSS pixels. The 337 routes passed with no reported errors or network resource loads. Physical iPhone Safari, native mobile download behavior and a full screen-reader audit remain untested. |
-| Print preview | Checked the text bounds, 424 internal links and 104 external links in the 83-page guide. The external destinations include 80 sources and 24 registry links. |
+| Print preview | The 83-page guide has 425 internal links and 108 external links. The latter include 83 source entries, 24 trial registration links and the library. Some studies share a registration. |
 | Packaging | Rebuilt the evidence and examples ZIPs from explicit file lists. Verified their membership, CRCs, content, and the embedded payloads. Checked for local path strings and private working files. The example and evidence archives have different input lists. |
 | Repository | The catalog check, catalog test and site browser suite passed with the NSCLC Atlas included. The standalone reader also passed its own file and loopback checks. |
 
@@ -76,7 +76,7 @@ These SHA-256 values identify this build for comparison. Regenerating the editio
 
 | File | SHA-256 |
 | --- | --- |
-| `index.html` | `f3ccdf7412f5a784b8147d6e1e558c511b473610cfda2faeab4f6a0ff90d7479` |
-| `output/pdf/NSCLC-reference-guide.pdf` | `ef5d8502fe972cc051b255ffec3d8753782c7ea891a79ed67085294147cd4bbc` |
-| `output/data/NSCLC-evidence.zip` | `0c09d514b9437db545ca9c544fccbfbc460076c2f1bf22997cb42b694bbe68f1` |
-| `output/data/NSCLC-examples.zip` | `5c938b5c129f0c603f044a6262b75c621bcb4fe0b564083be4d9ef24782fccc4` |
+| `index.html` | `7974d7a987212a31b99a71be3fad842301c6e365a5e03a3813cafe77d4a43b5f` |
+| `output/pdf/NSCLC-reference-guide.pdf` | `754c51fa797d3145ec7cc6b049f2fe5c319aeb5b3f5f069f463c0b6ead1aaa13` |
+| `output/data/NSCLC-evidence.zip` | `ebab3a858ebfa786f7a9d63c5f43a988fdb99b1cb2bed7ad4c82cf4ebf7d582e` |
+| `output/data/NSCLC-examples.zip` | `5577d3c5fddc99b4aad12470d1ba350042e89208cca8e3a98f125037f8c1cf32` |

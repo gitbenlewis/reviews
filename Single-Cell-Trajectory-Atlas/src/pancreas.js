@@ -1,4 +1,4 @@
-const orderNames=['Ngn3 low · reference','Ngn3 high · later start','Beta · late challenge','Full cohort · matched root','Full cohort · ductal root','Supplied Palantir order'];
+const orderNames=['Ngn3 low · reference','Ngn3 high · second origin','Beta · late challenge','Full cohort · matched root','Full cohort · ductal root','Supplied Palantir order'];
 const kernelNames=[['velocity','Velocity'],['order','DPT'],['mixed','Equal mix']];
 function cellControls(i,extra=''){
  const jumps=['Ngn3-low root','Ngn3-high example','Beta challenge','Delta representative','First matrix row'];
@@ -46,20 +46,21 @@ function pancreas(){
  const total=A.xy.length;
  const totals=audit.totals;
  const rows=orderNames.map((name,j)=>[name,num(t[j],4),num(audit.correlations[j],3),num(rankCor(cells.map(v=>ref[v]),cells.map(v=>A.times[v][j])),3)]);
- return frame(caseBy('pancreas'),`${cellControls(i,choose('root','Order and starting point',orderNames,root))}
+ const comparison=`${cellName(i)} has diffusion pseudotime ${num(t[0],3)} from Ngn3-low cell ${audit.roots[0]+1} and ${num(t[1],3)} from Ngn3-high cell ${audit.roots[1]+1}. Both origins use the same graph of ${count(total)} cells.`;
+ return frame({...caseBy('pancreas'),intro:comparison},`${cellControls(i,choose('root','Order and starting point',orderNames,root))}
  <div class="split"><section class="box stack tight"><div class="row spread"><h2>Relative position</h2><span class="unit">E15.5 · 2,531 cells</span></div>
  ${caseMap(i,{values,origin})}${ramp('Earlier','Later')}
  <p class="small">The ring follows your cell. ${origin==null?'The chosen origin is outside this display or unspecified.':'The square marks the chosen origin.'} This fixed UMAP is a display of the shared cells.</p></section>
  <section class="box stack">${selectSummary(i)}${stat([[num(t[root],3),root===5?'Palantir pseudotime':'Diffusion pseudotime'],[num(t[root]-t[0],3),'Change from reference']])}
- <p>${desc}</p>
+ <p>${origin==null?'':'Origin · '+cellName(origin)+'. '}${desc}</p>
  ${table(['Within '+cohort,'Position'],[['Lower quartile',num(quant(local,.25),3)],['Median',num(quant(local,.5),3)],['Upper quartile',num(quant(local,.75),3)]],'Current group pseudotime')}
- <p class="small">${count(cells.length)} cells in this group. Distances on this scale have no units of hours.</p>
+ <p class="small">${count(cells.length)} cells in this group. ${origin===i?'The distance from this cell to itself is zero. ':''}Distances on this scale have no units of hours.</p>
  ${link('Inspect this cell’s RNA',contextLink('velocity'),'go')}</section></div>
  <div class="box stack"><h2>Sensitivity to the root</h2>
- <p>Read the same cell across six orderings. The last two columns compare ranks with the Ngn3-low reference across all shared cells and within the selected annotation.</p>
+ <p>The first three rows change only the origin. The next two refit the graph on 3,696 cells. The last comes from a supplied Palantir fit. The correlation columns compare ranks with the Ngn3-low reference across all shared cells and within this group.</p>
  ${table(['Ordering','This cell','All · ρ','Group · ρ'],rows,'Spearman rank agreement by run',root)}
  ${notice('Neighborhood retention',`When we rebuilt the graph on the larger cohort, ${cellName(i).toLowerCase()} retained ${pct(A.keep[i])} of its original neighbors. The mean across ${count(total)} cells was ${pct(mean(A.keep))}. A stable global order can hide local changes.`)}
- ${textRef('Scanpy DPT on 10 diffusion components. The root comparison uses a fixed 20-neighbor graph. A correlated ordering offers limited independent validation.',[16,17])}</div>
+ <p class="small">The <a class="evidence-link" href="https://pubmed.ncbi.nlm.nih.gov/31160421/">pancreas study</a> provides RNA observations. The local <a class="evidence-link" href="https://pubmed.ncbi.nlm.nih.gov/27571553/">diffusion pseudotime</a> calculation uses ten diffusion components and a 20-neighbor graph. Cell barcodes link the two releases even when row numbers differ. ${refHTML([3,4,16,17])}</p></div>
  <div class="split balanced"><section class="box stack"><h2>Cells in each release</h2>
  ${table(['Annotation','Full','Shared','Removed'],audit.cohort.map(([label,f,s])=>[label==='Pre-endocrine'?'Pre-endocrine / Fev+':label,count(f),count(s),count(f-s)]).concat([['Total','3,696','2,531','1,165']]),'Cell-set crosswalk')}
  <p>The 70 Delta annotations go from 1.89% to 2.77% of the sample. The apparent increase comes from the denominator.</p>

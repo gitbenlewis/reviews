@@ -190,12 +190,19 @@ function home(state) {
     gtp:['GTP bound','Exchange enables signaling','The exchange factor SOS helps RAS release GDP. When GTP binds, RAS can recruit RAF and relay a signal through MEK to ERK.',['p9690470','p8332195','p8413257'],'RAF recruitment','6XI7'],
     drug:['G12C + drug','Cys12 provides an anchor','KRAS G12C still visits the GDP state. Sotorasib bonds to cysteine 12 in this state, trapping an inactive form of the protein.',['pdb6OIM','p26841430'],'GDP-state capture','6OIM']
   };
-  if(!Object.hasOwn(modes,state)) state='gtp';
+  if(!Object.hasOwn(modes,state)) state='drug';
+  const complex=D.structures['6OIM'];
+  const bond=complex.contacts.find(pair=>pair.type==='covalent'&&complex.atoms[pair.a].number===12);
+  const sulfur=complex.atoms[bond.a], ligand=complex.atoms[bond.b];
   view.innerHTML = `<section id="switch" data-state="${state}" class="hero">
     <div class="hero-copy">
-      <div class="eyebrow">Molecular oncology <span class="rule"></span> Interactive review</div>
+      <div class="eyebrow">KRAS G12C <span class="rule"></span> GDP-bound complex</div>
       <h1>RAS signaling <br><em>in cancer</em></h1>
-      <p class="standfirst">A single amino acid change can alter the RAS switch. Its consequences depend on the variant, the tissue and the treatment. Follow KRAS, NRAS and HRAS from the molecular switch to patient studies.</p>
+      <p class="standfirst">Sotorasib binds Cys12 in GDP-bound KRAS G12C. The covalent anchor is shared with adagrasib, but the two drugs respond differently to changes in the surrounding pocket. ${cite(['p31820981','p34161704'])}</p>
+      <div class="pocket-note">
+        <p><b>${go('structures/6OIM/12','6OIM · Chain '+sulfur.chain+' · '+bond.distance.toFixed(3)+' Å')}</b> from Cys12 ${sulfur.atom} to ${ligand.residue} ${ligand.number} ${ligand.atom}. The distance comes from deposited coordinates at ${complex.resolution} Å resolution. It describes the modeled bond. Affinity requires a separate measurement. ${cite(['pdb6OIM'])}</p>
+        <p><b>${go('resistance/c-res-pocket','Second-site variation')}</b> · In engineered cells, H95 substitutions reduced sensitivity to adagrasib while retaining sensitivity to sotorasib. ${go('resistance/c-res-bypass','MET amplification')} offers a separate explanation for progression. ${cite(['p34161704'])}</p>
+      </div>
       <div class="tools"><a class="primary" href="#chapters">Browse ${D.chapters.length} chapters <span aria-hidden="true">→</span></a>${go('cases','Explore six cases')}</div>
       <p class="edition">Evidence through 22 December 2026</p>
     </div>
@@ -208,12 +215,12 @@ function home(state) {
         ${go('structures/'+m[5],`Open structure ${m[5]}`)}</div>`).join('')}</figcaption>
     </figure>
   </section>
-  <section class="start"><div class="section-head"><h2>Follow one variant</h2><span class="tag">KRAS G12C</span></div>
+  <section class="start"><div class="section-head"><h2>From variant to response</h2><span class="tag">KRAS G12C</span></div>
     <div class="journey">${[
       ['sequence/b-kras4b/12','Find residue 12','Locate the glycine that becomes cysteine in the phosphate-binding loop.'],
       ['structures/6OIM/12','Inspect the bond','Rotate the crystal structure to find the attachment site for sotorasib.'],
       ['pathways/b-path-egfr','Trace the rebound','Look for a route to renewed signaling in colorectal cancer cells.'],
-      ['evidence','Compare the cohorts','Check who entered each response denominator in CodeBreaK 100.']
+      ['evidence','Compare the cohorts','CodeBreaK 100 used different safety and response populations.']
     ].map(([url,title,text],i)=>`<a href="#${url}"><span>${pad(i+1)} <i aria-hidden="true">↗</i></span><h3>${title}</h3><p>${text}</p></a>`).join('')}</div>
   </section>
   <section class="quick"><h2>Explore the atlas</h2>${Object.values(sections).map(items=>`<div>${items.map(([key,label])=>go(key,label)).join('')}</div>`).join('')}
@@ -1280,7 +1287,7 @@ function render(focus=true) {
   });
   const target=pages[page](id,detail);
   const title=page==='switch'?'RAS signaling in cancer':$('h1',view).innerText;
-  document.title=`RAS Atlas · ${title}`;
+  document.title=`RAS Atlas · ${title} · Benjamin Lewis`;
   if(focus||target)(target||view).focus({preventScroll:true});
   if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }

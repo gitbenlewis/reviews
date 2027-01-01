@@ -41,6 +41,11 @@ async function contains(page, ...values) {
 async function checkSwitch(page) {
   const diagram = page.locator('#switch');
   await diagram.waitFor();
+  const atoms = read('structures/6OIM').atoms;
+  const [sulfur, carbon] = [93, 1373].map(serial => atoms.find(a => a.serial === serial));
+  const separation = Math.hypot(...sulfur.xyz.map((x, i) => x - carbon.xyz[i])).toFixed(3);
+  assert.ok((await diagram.locator('.pocket-note').innerText()).includes(separation + ' Å'));
+  assert.equal(await diagram.locator('.pocket-note a').first().getAttribute('href'), '#structures/6OIM/12');
   await diagram.locator('a[href="#cases"]').focus();
   await page.keyboard.press('Tab');
   assert.ok(await page.locator('button[data-state="gdp"]').evaluate(el => el === document.activeElement));

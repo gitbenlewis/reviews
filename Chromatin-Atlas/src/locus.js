@@ -16,6 +16,33 @@ function areaPath(track,left,right,width,base,height,max) {
   return path+`V${base}H0Z`;
 }
 
+const hbg1=region.genes.find(g=>g.name==='HBG1');
+const atac=region.tracks[0];
+const hbgPeaks=atac.peaks.filter(p=>p[0]<hbg1.end&&p[1]>hbg1.start);
+const edgePeak=hbgPeaks.find(p=>calc.summit(p)>=hbg1.end);
+
+function boundaryPlot() {
+  const start=Math.floor(hbg1.start/100)*100, end=Math.ceil(edgePeak[1]/100)*100;
+  const x=p=>15+390*(p-start)/(end-start);
+  const limit=Math.ceil(Math.max(...atac.values.slice((start-region.start)/100,(end-region.start)/100)));
+  const shape=areaPath(atac,start,end,390,127,71,limit);
+  return svg(420,257,`
+    <text x="15" y="23">ATAC-seq · 100 bp means</text>
+    <text x="405" y="23" text-anchor="end">0–${limit}× control</text>
+    <path fill="#87dfc9" opacity=".75" transform="translate(15 0)" d="${shape}"/>
+    <path d="M15 127H405" stroke="#a0cabe"/>
+    <text x="15" y="155">Peak intervals</text>
+    ${hbgPeaks.map(p=>`<rect x="${x(p[0])}" y="141" width="${x(p[1])-x(p[0])}" height="14" fill="#90e5d2" rx="2"/>
+      <path d="M${x(calc.summit(p))} 135v26" stroke="#ffb587" stroke-width="4"/>`).join('')}
+    <path d="M${x(hbg1.end)} 36V204" stroke="#fff" stroke-dasharray="4 4"/>
+    <path d="M${x(hbg1.start)} 201H${x(hbg1.end)}m${x(hbg1.start)-x(hbg1.end)+12} -8l-12 8 12 8" fill="none" stroke="#f7faf5" stroke-width="3"/>
+    <text x="15" y="188">HBG1 · reverse strand</text>
+    <text x="${x(hbg1.end)-8}" y="188" text-anchor="end">Start</text>
+    <text x="15" y="240">${fmt(start+1)}</text>
+    <text x="405" y="240" text-anchor="end">${fmt(end)} bp</text>`,
+    'HBG1 on chromosome 11. Two ATAC intervals overlap the transcript. One summit lies inside it and the other is 102 bp upstream.');
+}
+
 function miniTracks() {
   return region.tracks.map((t,i)=>{
     const limit=Math.ceil(Math.max(...t.values));
@@ -38,7 +65,7 @@ function summitPlot() {
 
 function locusPage() {
   return heading('Genome browser · K562','The β-globin neighborhood',
-    'Across 80 kb on human chromosome 11, which measurements support the same conclusion? Inspect a call or change the evidence on display.')+
+    'Two K562 ATAC-seq intervals overlap HBG1. Only one summit falls inside its transcript. The change comes from the overlap rule applied to the same peak file.')+
     `<section class="panel locusbox">
       <div class="plotbar"><span class="badge">GRCh38</span><b id="range-label"></b>${action('Reset view','locus-reset')}</div>
       <div class="filters" id="locus-tools">
@@ -53,6 +80,7 @@ function locusPage() {
         `<label><input type="checkbox" value="${i}" checked>${q(t)}</label>`).join('')}
         <label title="Different reference genome"><input type="checkbox" disabled>RRBS · hg19</label>
       </fieldset>
+      <p id="boundary-result" class="caption"></p>
       <p class="caption">Fold change over control · 100 bp means · peaks below signal · thin bars mark summits. Blue bars mark loop anchors. Each arc joins anchor midpoints, with an arrow for a partner outside the view.</p>
       <div class="scroll landscape" role="region" aria-label="Aligned tracks, scroll horizontally for detail" tabindex="0" id="browser"></div>
       <div id="selection"></div>
@@ -86,7 +114,7 @@ function loopTable() {
 
 function bindLocus() {
   const leftPad=128, width=884;
-  let left, right, mode, span, shown, selected=0, selectedBin=null;
+  let left, right, mode, span, shown, selected=0, selectedBin=null, selectedPeak=null;
   const plot=$('#browser');
   function draw() {
     const gene=region.genes.find(g=>g.name===$('#window').value);
@@ -98,6 +126,13 @@ function bindLocus() {
     $('#range-label').textContent='chr11 · '+span(left,right)+' · '+fmt((right-left)/1000)+' kb';
     shown=$$('#layers input:not(:disabled)').map(b=>b.checked);
     const vis=(s,e)=>s<right && e>left;
+    const position=p=>fmt(p+(span===displaySpan?1:0));
+    const showBoundary=shown[0]&&vis(hbg1.start,hbg1.end)&&mode!=='union';
+    $('#boundary-result').hidden=!showBoundary;
+    if(showBoundary) {
+      const n=hbgPeaks.filter(p=>mode!=='summits'||(calc.summit(p)>=hbg1.start&&calc.summit(p)<hbg1.end)).length;
+      $('#boundary-result').innerHTML=`<b>HBG1 · ${n} ${mode==='summits'?'summit inside':'overlapping intervals'}</b> · ${span(hbg1.start,hbg1.end)} · ${hbg1.id}. The reverse-strand transcript starts at ${position(hbg1.end-1)}. ${edgePeak[2]} spans ${span(...edgePeak)}, but its summit at ${position(calc.summit(edgePeak))} lies 102 bp upstream. <a class="evidence-link" href="${q(sourceIndex[atac.id].url)}">${atac.id}</a> · pseudoreplicated peaks ${cite('ens',atac.id)}`;
+    }
     const x=pos=>leftPad+width*(pos-left)/(right-left);
     const clip=pos=>Math.max(leftPad,Math.min(leftPad+width,x(pos)));
     let y=78;
@@ -130,7 +165,7 @@ function bindLocus() {
         if (lane===-1) lane=bottoms.length;
         bottoms[lane]=x2;
         const a=y+49+lane*8;
-        shapes+=`<g class="hit" data-interval="${i}-${j}"><title>${q(t.title)} · ${span(...row)}${summit===null?'':' · summit '+fmt(summit)}</title>
+        shapes+=`<g class="hit" data-interval="${i}-${j}"><title>${q(t.title)} · ${span(...row)}${summit===null?'':' · summit '+position(summit)}</title>
           <rect x="${x1}" y="${a}" width="${Math.max(2,x2-x1)}" height="6" fill="${color}" rx="1"/>
           ${summit!==null&&vis(summit,summit+1)?`<path d="M${x(summit)} ${a-1}v8" stroke="#0a2032" stroke-width="1.6"/>`:''}</g>`;
       });
@@ -196,10 +231,11 @@ function bindLocus() {
       selected=i;
       $('#filepick').value=String(i);
       const rows=callSet[i], p=rows[j], merged=mode==='union';
+      if(!merged) selectedPeak=p||null;
       $('#rowpick').disabled=!rows.length;
       $('#rowpick').innerHTML=rows.length?choices(rows.map((r,k)=>[k,`${k+1} · ${span(...r)}${merged?'':' · '+r[2]}`]),j):option(0,'No calls in view',0);
       const values=p?[[merged?'Visible union':'Original span',span(...p)],['Length',fmt(p[1]-p[0])+' bp']]:[];
-      if (p&&!merged) values.push(['Strand',p[4]==='.'?'Unspecified':p[4]],['Summit · BED',calc.summit(p)===null?'—':fmt(calc.summit(p))],['Offset',p[8]===-1?'—':'+'+p[8]]);
+      if (p&&!merged) values.push(['Strand',p[4]==='.'?'Unspecified':p[4]],[span===displaySpan?'Summit · 1-based':'Summit · BED',calc.summit(p)===null?'—':position(calc.summit(p))],['Offset',p[8]===-1?'—':'+'+p[8]]);
       values.push(['Selected bin',fmt(t.values[(selectedBin-region.start)/100],4)+'×']);
       $('#interval-details').innerHTML=stats(values)+`<p class="caption">${p&&!merged?`${q(p[2])} · score ${p[3]} · signal ${p[5]} · −log10 P ${p[6]===-1?'unavailable':p[6]} · −log10 q ${p[7]===-1?'unavailable':p[7]}. `:''}
         ${q(t.id)} ${cite(t.id)} · signal ${q(t.signal)} ${cite(t.signal)}. The signal bin can be moved independently.</p>`;
@@ -225,15 +261,19 @@ function bindLocus() {
           showSelection(+bar.dataset.profile,0);
         }
       };
-      chooseRow(selected,0);
+      const visible=callSet[selected];
+      const same=visible.indexOf(selectedPeak);
+      const focus=gene===hbg1&&selected===0?visible.indexOf(edgePeak):-1;
+      chooseRow(selected,Math.max(0,same===-1?focus:same));
     }
     const what=mode==='union'?'Overlapping calls are merged and clipped. Individual summit positions are hidden.':mode==='summits'?'The markers show local maxima. A shared start can support different offsets.':'The original rows retain their peak names and summit offsets.';
-    $('#changed').textContent=what+' '+(common?'Signal profiles share one range.':'Each signal uses its own full-window maximum rounded up to the next whole unit.')+' Visible span '+fmt(right-left)+' bp.';
+    $('#changed').textContent=what+' '+(common?'Profiles share a range, but the controls and assays still differ.':'Each signal uses its own full-window maximum rounded up to the next whole unit.')+' Visible span '+fmt(right-left)+' bp.';
   }
   function reset() {
     $$('#locus-tools select').forEach(el=>el.selectedIndex=0);
     $$('#layers input:not(:disabled)').forEach(el=>el.checked=true);
     selected=0;
+    selectedPeak=null;
     draw();
   }
   $('[data-act="locus-reset"]').onclick=reset;

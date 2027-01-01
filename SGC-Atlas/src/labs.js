@@ -10,8 +10,8 @@ function overviewCount(state='all',route='home'){
   const only=state==='malignant', n=count('mec'),d=count(only?'malignant':'all');
   return `<section class="primer" id="counts"><div><div class="tag line">Tumor frequency</div>
    <h2>One series, two reference populations</h2>
-   <p>In an international series, 508 tumors were mucoepidermoid carcinomas. Change the group you count them in. ${cite('series')}</p>
-   ${route!=='chapter/G03'?anchor('chapter/G03','Read the case'):anchor('labs/X01','Data and analysis')}</div>
+   <p>The published table rounds these proportions to 9% and 26%. The estimates here use the reported counts. The series excluded recurrences, duplicates and tumors of the sinonasal region, nose and trachea. ${cite('series')}</p>
+   ${route!=='chapter/G03'?anchor('chapter/G03','Selection criteria'):anchor('labs/X01','Data and analysis')}</div>
    <div class="chooser"><div class="switch" aria-label="Choose a denominator" role="group">
     ${chip(route+'/all','All tumors',!only)}${chip(route+'/malignant','Malignant only',only)}
    </div><div class="ratioRow" role="status">${ring(n,d,only?'malignant tumors':'salivary gland tumors')}</div>

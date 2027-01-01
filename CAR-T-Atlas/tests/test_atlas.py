@@ -191,6 +191,14 @@ class Atlas(unittest.TestCase):
                 self.assertEqual(row['role']=='comparator',link['relationship']=='Comparator')
         self.assertEqual({x['study'] for x in read('arms')},self.studies.keys())
 
+    def test_descar_t_correction_preserves_the_registry_denominator(self):
+        report = keyed(self.a['expanded'], 'report')['MED:39779930']
+        notice = next(row for row in read('independent_checks') if row['pmid'] == '40281205')
+        self.assertIn('3,066', report['finding'])
+        self.assertIn(notice['pmid'], report['locator'])
+        self.assertIn('hg38', report['limitations'])
+        self.assertIn('hg38', notice['findings'])
+
     def test_study_populations_and_access(self):
         pending=keyed(self.a['pending'])
         self.assertFalse(pending.keys() & self.studies.keys())

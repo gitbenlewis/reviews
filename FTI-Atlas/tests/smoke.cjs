@@ -37,7 +37,21 @@ async function smoke(page) {
   const select = (id, value) => page.locator('#' + id).selectOption(value);
   const outcome = page.locator('#outcome');
   await outcome.waitFor();
+  const contrast = page.locator('.substrate-contrast');
+  assert.match(await contrast.innerText(), /engineered RHEB[\s\S]*K-Ras4A[\s\S]*fibroblasts/i);
+  assert.deepEqual(await contrast.locator('a').evaluateAll(links => links.map(a => a.hash)),
+    ['#network/b-protein-rheb/on', '#network/b-protein-kras/on', '#network/b-protein-progerin/on']);
   await fits(page);
+  const target = contrast.locator('a[href="#network/b-protein-kras/on"]');
+  for (let i = 0; i < 2; i++) {
+    await target.press('Enter');
+    await page.waitForFunction(() => document.activeElement.matches('.lab'));
+    assert.equal(await page.locator('#substrate').inputValue(), 'b-protein-kras');
+    assert.ok(await page.locator('#substrate').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+  }
+  await page.reload();
+  await page.waitForFunction(() => document.activeElement.matches('.lab'));
+  assert.equal(await page.locator('#substrate').inputValue(), 'b-protein-kras');
   for (const node of ['mevalonate', 'fpp', 'ggpp', 'ftase', 'ggtase']) {
     const branch = page.locator('[data-node="' + node + '"]');
     await branch.press('Enter');

@@ -135,7 +135,7 @@ function cohorts(host,{cite,esc,replace}){
           <p><b>${joint} of ${group.jointlyTested}</b> have at least one qualifying KIT or PDGFRA sequence call. A finding in both genes leaves their functional roles open. Other mechanisms remain possible in the group with neither call.</p>
         </section>
         ${note('Overlapping collections',`There are ${overlap.specimenKeys} shared tissue specimen keys and ${overlap.patientKeys} shared patient keys between the two tissue collections. Keep their totals separate. ${cite(overlap.refs)}`)}
-        <details><summary>Eligibility and counting rules</summary><p>Each gene counts once per eligible specimen. Include missense, nonsense, nonstop, splice-site, frameshift, in-frame and translation start site calls. Exclude records marked germline. Unspecified origin remains unresolved. An alteration may be a passenger.</p>
+        <details><summary>Eligibility and counting rules</summary><p>Each gene counts once per eligible specimen. Include missense, nonsense, nonstop, splice-site, frameshift, in-frame and translation start site calls. Exclude records marked germline. In MSK 2025, all 107 qualifying tumor mutation records across the 22 selected genes had unspecified origin in the 31 December 2026 portal check. A qualifying call can be a passenger.</p>
         <p>Copy measures require both sequencing panel membership and a copy result. These selected studies have different sampling frames, and their percentages need not represent all people with GIST.</p></details>
         ${nav('labs/exercises','Reproduce the summaries')}
       </div></div>`;
@@ -525,7 +525,7 @@ function structures(host,{cite,esc,replace}){
 const views={structures,cohorts,risk,imaging,evolution,plasma,exercises};
 window.GistLabs={items,render(id,host,api){
   resize?.disconnect();
-  document.title=items.find(item=>item.id===id).name+' · GIST Atlas';
+  document.title=items.find(item=>item.id===id).name+' · GIST Atlas · Benjamin Lewis';
   views[id](host,api);
 }};
 })();

@@ -5,12 +5,12 @@ function tile(path,label,title,subtitle,extra=''){
   return `<a class="tile ${extra}" href="#${E(path)}">${eyeline(label)}<h3>${E(title)}</h3><p>${E(subtitle)}</p>${arrow}</a>`;
 }
 function home(){
-  return `<div class="hero"><div class="opening">
-    ${eyeline('Biomarker studies')}
-    <h1>Liquid biopsy<br><em>&amp; MRD</em></h1>
-    <p class="lede">Blood tests for <strong>measurable residual disease</strong> (MRD) can reveal a molecular signal before imaging. Its clinical meaning depends on the specimen, timing and evidence for acting on the result.</p>
-    <div class="button-row">${linkButton('lessons','Review topics')}${weakLink('studies','Clinical studies')}</div>
-  </div><figure>${plasmaPlate()}<figcaption><b>01</b> Cell-free DNA fragments in blood · Illustration, not to scale</figcaption></figure></div>
+  return `<div class="opening clinical-lead">
+    ${eyeline('Published evidence · Measurable residual disease')}
+    <h1>Randomization <em>before or after detection</em></h1>
+    <p class="lede">DYNAMIC tested a strategy for using circulating tumor DNA (ctDNA). IMvigor011 tested treatment in eligible people with detectable ctDNA. The ${paper('imvigor011-2025','357 who stayed negative')} under surveillance were never the placebo group.</p>
+  </div>${contrast()}
+  <p class="cohort-caption">The trials estimated different effects in different cancers. Their survival estimates cannot rank the two interventions. ${weakLink('studies','All clinical studies')}</p>
   <section class="opening-case"><div>
     ${eyeline('Fictional case  /  P01')}
     <h2>A gap in surveillance</h2>
@@ -25,6 +25,11 @@ function home(){
       <li class="found"><b>150</b><span>Plasma test</span><strong>Detected</strong></li>
       <li class="found"><b>210</b><span>Imaging</span><strong>Positive scan</strong></li></ol>
   </div></section>
+  <div class="hero"><div class="opening">${eyeline('Fictional sampling model')}
+    <h2>One expected target can still mean an empty sample</h2>
+    <p class="lede">With 1,000 independent templates and a target probability of 0.001 per template, the chance of sampling none is 36.77%. This is a probability calculation, separate from clinical assay performance.</p>
+    <div class="button-row">${linkButton('lab/1','Sampling probabilities')}${weakLink('lessons','Review topics')}</div></div>
+    <figure>${plasmaPlate()}<figcaption>Cell-free DNA fragments in blood · Schematic without a measurement scale</figcaption></figure></div>
   ${sepHead('Interactive analyses','From a sample to a decision',weakLink('labs','All analyses'))}
   <div class="grid3">
     ${tile('lab/1','Detection','Independent templates','A small sample can miss a rare target. A sampling model quantifies that chance under explicit assumptions.')}
@@ -42,10 +47,10 @@ function lessonList(){
 function lessonPage(l){
   const u=unitOf(l),labs=D.labs.filter(b=>b.lesson===l.id);
   const relevant=labs.length?labs:[byID(D.labs,u.lab)];
-  return crumb('lessons','Topics',u.title)+intro('Review',l.title,l.lead)+
+  return crumb('lessons','Topics',u.title)+intro(l.fictional?'Worked illustration and evidence':'Review',l.title,l.lead)+
     `<div class="columns"><article class="prose">
       <p>${E(l.idea)}</p>${l.fictional?fictional():''}<p>${E(l.example)}</p>
-      <p>${E(l.method)}</p>${refline(l.refs)}
+      <p>${E(l.method)}</p>${l.id===23?endpointBasis():evidencePoint(l.refs[0])}${refline(l.refs)}
     </article><aside class="rail-links">
       ${relevant.map(b=>nextTo('Interactive analysis',b.prompt,'lab/'+b.id,b.title)).join('')}
       ${weakLink('glossary','Glossary')}
@@ -82,7 +87,7 @@ function labPanel(id,params){
 }
 function labPage(l,params){
   const i=l.id;
-  return crumb('labs','Analyses',l.kind)+intro('Interactive analysis',l.title,l.prompt)+
+  return crumb('labs','Analyses',l.kind)+intro(i<7?'Fictional model':'Published evidence',l.title,l.prompt)+
     `<section class="lab" aria-label="Interactive analysis">${labPanel(i,params)}</section><div id="live-lab" class="sr" role="status"></div>
     <div class="after-lab"><details><summary>${E(l.detail)}</summary><p>${E(l.interpretation)}</p>${refline(l.refs)}</details>
     ${exercise(i)}
@@ -90,7 +95,7 @@ function labPage(l,params){
     pager(i>1?['lab/'+(i-1),D.labs[i-2].title]:['labs','All analyses'],D.labs[i]?['lab/'+(i+1),D.labs[i].title]:['cases','Case studies']);
 }
 function studyList(){
-  return intro('Evidence  /  Study designs','Studies','Start with who entered, then follow the comparison. Reports from the same trial stay together. Open an endpoint to see its population, cutoff, uncertainty and source.')+
+  return intro('Evidence  /  Study designs','Studies','The two strategy trials assigned care before the result. ALTAIR and IMvigor011 randomized selected participants after a positive test. The 2016 cohort followed marker groups without assigning treatment.')+
     `<div class="grid3">${D.studies.map(s=>tile('study/'+s.study_id,design[s.design],s.name,s.question)).join('')}
     ${tile('lab/7','Definitions','From plasma to AML','Compare specimen, units and observation windows across five measurement settings.','tinted')}</div>
     ${sepHead('Report map','Reports by study')}
@@ -109,9 +114,9 @@ function studyPage(s){
   return crumb('studies','Studies',design[s.design])+intro(s.setting,s.name,s.question)+
     `<div class="columns"><div>
     ${dl([['Registry',s.registry||'No registry identified'],['Eligibility',s.eligibility],['Sampling',s.sampling]])}
-    <h2>Study population</h2>${participantFlow(s,'random')}
+    <h2>Study population</h2>${participantFlow(s,s.design==='cohort'?'analysis':'random')}${studySources(s)}
     ${observation('Limit on the claim',s.limitation)}
-    ${refline(s.source_ids)}<h2>Follow a result</h2>${endpointLinks(D.results.filter(r=>r.study_id===s.study_id))}</div>
+    ${refline(s.source_ids)}${s.study_id==='dynamic3'?endpointBasis():''}<h2>Outcomes by population</h2>${endpointLinks(D.results.filter(r=>r.study_id===s.study_id))}</div>
     <aside class="rail-links">${nextTo('Participant groups','Inspect the meaning of each count. Several rows can describe the same people.','lab/8?study='+s.study_id,'Treatment assignment')}
     ${nextTo('Endpoints','Compare the evidence for each outcome under the correct population and time horizon.','lab/9?study='+s.study_id,'Endpoint comparisons')}</aside></div>`;
 }
@@ -149,12 +154,13 @@ function methods(){
     `<div class="columns"><div class="prose">
     <h2>Detection, validity and utility</h2>
     <p>Analytical detection concerns the material in a specimen. Clinical validity asks whether the result identifies a state or predicts a specified outcome in a defined setting. Clinical utility asks whether using it improves outcomes relative to an alternative.</p>
-    <p>The sampling, timing and prediction models use fictional records and probabilities. Definitions, randomization and endpoints draw on named studies. The code example on randomization illustrates two designs with separate invented inputs. No individual patient records were analyzed.</p>
-    <h2>How we selected sources</h2><p>We searched PubMed and Europe PMC, then checked named reports against trial registries, full articles where available, FDA records and professional guidance. We retained prospective cohorts, randomized comparisons, analytical examples and definitions useful for the teaching questions. We kept studies with inconclusive findings and adverse outcomes.</p>
+    <p>The sampling, timing and prediction models use fictional records and probabilities. Definitions, randomization and endpoints draw on named studies. The code example on randomization illustrates two designs with separate invented inputs. We checked published ALTAIR estimates against the public study files. This atlas includes no participant-level clinical data.</p>
+    <h2>How we selected sources</h2><p>We searched PubMed and Europe PMC, then checked named reports against trial registries, full articles where available, FDA records and professional guidance. We retained prospective cohorts, randomized comparisons, analytical examples and definitions needed to interpret these comparisons. We kept studies with inconclusive findings and adverse outcomes.</p>
     <p>This was a targeted review. It has no exhaustive screening count, duplicate systematic review, certainty grade or pooled effect. The evidence archive contains queries, versions, access levels, limitations and the table dictionary.</p>
-    <h2>How to read the comparisons</h2><p>Keep the test version, specimen and observation window with the clinical setting. Separate enrollment, valid measurements, treatment assignment, analysis and adverse-event groups. Dates on a scan describe observations. A later report updates follow-up for the same trial.</p>
-    <p>We could not verify all DYNAMIC-III tables, the final calendar cutoff or all positive-group denominators. The recorded sources describe the study groups and the reported comparison. The mortality hazard ratio’s reference arm in the five-year DYNAMIC report was unclear. Use the labeled survival estimates to read direction.</p>
-    ${refline(['dynamic3-2025','dynamic3-group','dynamic3-review','dynamic2-2025'])}
+    <h2>Eligibility and time</h2><p>Keep the test version, specimen and observation window with the clinical setting. Separate enrollment, valid measurements, treatment assignment, analysis and adverse-event groups. Dates on a scan describe observations. A later report updates follow-up for the same trial.</p>
+    <h2>DYNAMIC-III endpoint definition</h2>${endpointBasis()}
+    <p>The DYNAMIC-III analysis included 702 people with negative tests and 259 with positive tests. The final calendar cutoff remains unverified. The mortality hazard ratio’s reference arm in the five-year DYNAMIC report was unclear. Use the labeled survival estimates to read direction.</p>
+    ${refline(['dynamic3-2025','dynamic3-fig1','dynamic3-fig2','dynamic2-2025'])}
     <h2>Regulation and disease definitions</h2><p>The US guidance on drug development, a specific regulatory decision and the AML consensus answer different questions. The ELN–DAVID 2025 update appeared in a 2026 journal issue. Check the named source, version, date and jurisdiction before applying any definition.</p>
     ${refline(['fda-guidance','fda-action','fda-label','eln'])}
     <p>All schematics and fictional exercises are original teaching material. The linked articles and regulatory records retain their original rights. This atlas offers no patient-specific advice, laboratory instructions or treatment recommendation.</p>
@@ -268,9 +274,12 @@ function changeLab(control,reset=false){
 }
 function saveAudit(){
   const c=D.cases.capstone;
-  const md=['# '+c.title+' · fictional case study','Unsupported claim — '+c.claim,
+  const md=['# '+c.title+' · fictional case study',
+    'Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)',
+    'Targeted clinical review · Evidence through 29 December 2026',
+    'Unsupported claim — '+c.claim,
     ...c.parts.map(p=>`## ${p.label}\n\n${p.finding} ${p.explain}`),
-    '## Revised caption',c.conclusion,'## References',...c.refs.map(k=>source(k).title+' — '+source(k).url)].join('\n\n');
+    '## Revised caption',c.conclusion,'## References',...c.refs.map(k=>source(k).title+' · '+source(k).locator+' — '+source(k).url)].join('\n\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([md+'\n'],{type:'text/markdown'}));
   a.download='MRD-fictional-claim-audit.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);

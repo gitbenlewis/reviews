@@ -49,7 +49,9 @@ class Delivery(unittest.TestCase):
         for name, content in artifacts.items():
             self.assertEqual(self.downloads[name], content)
         html = self.files['index.html'].decode()
-        self.assertNotRegex(html, r'<(?:script|img|iframe)\b[^>]*\bsrc=|<link\b')
+        canonical = '<link rel="canonical" href="https://gitbenlewis.github.io/reviews/SGC-Atlas/">'
+        self.assertEqual(html.count(canonical), 1)
+        self.assertNotRegex(html.replace(canonical, ''), r'<(?:script|img|iframe)\b[^>]*\bsrc=|<link\b')
         self.assertNotRegex(html, r'agent_files|\.PLAN\.md|/Users/|/private/var/')
         self.assertIn('id="view"', html)
 
@@ -131,7 +133,7 @@ class Delivery(unittest.TestCase):
                     target = obj['/Dest'][0].idnum
                     self.assertIn(target, pages)
                     internal.add(target)
-        self.assertEqual(external, {r['url'] for r in self.data['sources']})
+        self.assertEqual(external, {r['url'] for r in self.data['sources']} | {'https://gitbenlewis.github.io/reviews/'})
         for group, key in [('chapters','title'),('chapters','example'),('studies','name'),
                            ('cases','name'),('steps','explain'),('histology','name'),('exercises','expected'),
                            ('sources','title'),('terms','term')]:

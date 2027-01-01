@@ -161,7 +161,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:650;font-size:16px}
 .coursegrid .rowlink{grid-template-columns:minmax(0,1fr) auto}
 .ascertainment{margin-top:20px;table-layout:fixed}
 .ascertainment th,.ascertainment td{font-size:clamp(13px,2vw,16px);padding:10px 4px;overflow-wrap:anywhere}
-.ascertainment th:first-child{width:43%}
+.ascertainment th:first-child{width:44%}
 .narrow [data-finding] p{margin-top:12px}
 .turnpage{margin-top:15px;padding-top:20px;border-top:1px solid var(--line)}
 .card{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:26px;gap:18px}
@@ -353,3 +353,19 @@ dialog .textbtn{margin-top:10px}
   .switch a:not([aria-current]){display:none}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+.review-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem 1.2rem;padding-block:.75rem;color:var(--muted);font:500 .875rem/1.42 var(--sans)}
+.review-credit a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.review-credit span:last-child{margin-inline-start:auto}
+.review-credit time{white-space:nowrap}
+@media(max-width:860px){.review-credit{gap:.22rem .9rem;font-size:.82rem}.review-credit span:last-child{flex-basis:100%}}
+.hero{column-gap:clamp(20px,3vw,60px);padding-top:36px}
+.hero h1,.topic-art h1{font-size:clamp(39px,5vw,68px)}
+.entry-groups .caption{margin:12px 0 0}
+.ascertainment td,.ascertainment thead th{overflow-wrap:normal;word-break:normal}
+.ascertainment th>a{color:var(--teal);text-underline-offset:.18em;font-weight:500}
+.ascertainment td:last-child{font-variant-numeric:tabular-nums}
+.ascertainment .cite{display:inline-flex;padding-inline:0}
+.experiment .ascertainment{max-width:780px}
+@media(max-width:740px){.hero,.topic-art{padding-top:20px}.hero h1,.topic-art h1{font-size:clamp(31px,9vw,55px)}.hero .edition{margin-bottom:12px}}
+@media print{.hero h1,.topic-art h1{font-size:26pt}}

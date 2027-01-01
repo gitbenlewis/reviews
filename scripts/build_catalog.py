@@ -26,28 +26,44 @@ RESOURCES = {
     "offline": ("Offline", "Offline reader", "download", r"[\w.-]+\.(?:html|zip)"),
 }
 PATHS = [
-    ("Cell signaling and targeted therapy",
-     "Start at a cell surface receptor. Follow the signal into the cell, then ask where a drug could act.",
-     [("RTK-Atlas", "Start with KIT and its ligand."),
-      ("Ras-atlas", "Trace the RAS molecular switch."),
-      ("FTI-Atlas", "Compare ways to disrupt protein processing."),
-      ("GIST-Atlas", "Return to KIT in a tumor that develops resistance.")]),
-    ("From chromatin to single cells",
-     "Work from a stretch of DNA to a gene network, then compare what individual blood cells reveal.",
-     [("Chromatin-Atlas", "Read accessibility and histone tracks at one locus."),
-      ("GRN-Atlas", "Test how much evidence supports a regulatory link."),
-      ("Single-Cell-Trajectory-Atlas", "Compare predicted cell fates with observed lineages."),
-      ("MDS-Atlas", "Change the number of sampled cells and watch a clone appear or disappear.")]),
-    ("How to read a clinical trial",
-     "Follow a result back to its study population, source records and analysis.",
-     [("AML-Atlas", "Compare the groups used to report response."),
-      ("clinical_trial_data", "Build an analysis dataset from a fictional trial."),
-      ("CRC-Atlas", "Compare endpoints, timing and follow-up across studies.")]),
-    ("Where a tumor sample comes from",
-     "Explore what changes when a biopsy captures a different cell mixture, tumor region or point in time.",
-     [("PDAC-Atlas", "Examine the mixture of tumor and surrounding cells."),
-      ("RCC-Atlas", "Compare three regions of the same tumor."),
-      ("NSCLC-Atlas", "Trace resistance across sites and time.")]),
+    ("The same cells, different estimates",
+     "Averaging within a donor and pooling cells give different weights to the people in a dataset.",
+     [("Single-Cell-Communication-Atlas", "Compare a TGFB2 target ranking with a receptor-complex filter on matched cells."),
+      ("GRN-Atlas", "Measure the interferon response within each donor before combining donors."),
+      ("Single-Cell-Trajectory-Atlas", "Keep the graph fixed and change the root used to order cells.")]),
+    ("Information available at prediction time",
+     "A fit can inherit information from observations reserved for evaluation. The point of entry matters.",
+     [("Linear-Algebra-Atlas", "Project a held-out pair of airway samples using the training means and axes."),
+      ("Regression-Atlas", "Set a forecast time and identify rental counts that become available too late."),
+      ("Bayesian-Statistics-Atlas", "Compare one planned decision with repeated opportunities to declare success.")]),
+    ("Trial entry and response",
+     "Screening, randomization and treatment can define three distinct populations within one trial.",
+     [("Liquid-Biopsy-Atlas", "Locate the ctDNA test relative to randomization in DYNAMIC and IMvigor011."),
+      ("CAR-T-Atlas", "Count ELIANA remissions among infused patients and among everyone enrolled."),
+      ("AML-Atlas", "Separate molecular cohorts and reporting dates under one registration."),
+      ("clinical_trial_data", "Reconstruct an analysis population from fictional trial records.")]),
+    ("Target expression and drug response",
+     "The location of a stain, the state of a receptor and the genotype of a tumor each constrain a treatment hypothesis.",
+     [("GIST-Atlas", "Distinguish KIT-positive bystanders from tumor cells."),
+      ("RTK-Atlas", "Separate KIT expression, phosphorylation and genotype in imatinib studies."),
+      ("Ras-atlas", "Compare the effects of KRAS substitutions on two covalent inhibitors."),
+      ("FTI-Atlas", "Trace alternative lipid anchors and the RHEB rescue experiment.")]),
+    ("Sampling a tumor",
+     "Cell density, distance, regional variation and assay failure affect what a tissue sample can establish.",
+     [("PDAC-Atlas", "Compare macrophage density and proximity in resected tumors."),
+      ("RCC-Atlas", "Reconstruct two clonal histories compatible with the same three cores."),
+      ("NSCLC-Atlas", "Account for failed RNA tests when estimating additional yield.")]),
+    ("Genotype and phenotype",
+     "Allele state, cell composition and cohort selection can each change the interpretation of a variant.",
+     [("p53-atlas", "Compare loss of one TP53 allele with a dominant-negative substitution."),
+      ("MDS-Atlas", "Distinguish separate subclones from nested mutations with the same allele frequencies."),
+      ("DEE-Atlas", "Reverse the direction of ascertainment in KCNT1 and epilepsy cohorts.")]),
+]
+COMPARISONS = [
+    ("Single-Cell-Communication-Atlas", "case/compare", "Matched cells"),
+    ("Linear-Algebra-Atlas", "airway", "Held-out airway pair"),
+    ("Regression-Atlas", "lab/1", "Forecast leakage"),
+    ("Liquid-Biopsy-Atlas", "lab/8?study=dynamic2&group=random", "Trial entry"),
 ]
 
 
@@ -179,6 +195,16 @@ def download_row(c):
   </div>'''
 
 
+def comparisons(chapters):
+    urls = {c["folder"]: c["url"] for c in chapters}
+    links = [f'  <a href="{urls[folder]}#{escape(route)}">{escape(label)}</a>'
+             for folder, route, label in COMPARISONS if folder in urls]
+    if not links:
+        return ""
+    return (' <div class="comparisons" role="group" aria-label="Worked comparisons">\n'
+            '  <strong>Worked comparisons</strong>\n' + "\n".join(links) + '\n </div>')
+
+
 def reading_paths(chapters):
     published_by_folder = {c["folder"]: c for c in chapters}
     for title, intro, steps in PATHS:
@@ -266,6 +292,7 @@ def main():
         "STATS": stats(chapters),
         "TOPICS": topic_controls(chapters),
         "CHAPTERS": "\n".join(card(c) for c in chapters),
+        "COMPARISONS": comparisons(chapters),
         "PATHS": "\n".join(reading_paths(chapters)),
         "DOWNLOADS": "\n".join(download_row(c) for c in releases),
         "UPDATED": updated,

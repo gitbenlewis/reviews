@@ -1,5 +1,7 @@
 # Stem cell therapies for Parkinson’s disease
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 **[Open the interactive atlas](https://gitbenlewis.github.io/reviews/Parkinson-Cell-Therapy-Atlas/) · Educational review · 28 December 2026**
 
 Seven people received grafts in Kyoto. Four of the six assessed for benefit improved on a movement exam in the OFF state. The [American Parkinson Disease Association article](https://www.apdaparkinson.org/article/japan-approves-first-stem-cell-therapy-for-parkinsons-disease/) and the [Kyoto study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095070/) describe the same participants from different perspectives. [Compare the two populations](index.html#case/kyoto/group), [compare the exam with daily life](index.html#case/kyoto/measures) and then [read the Japanese decision](index.html#case/kyoto/decision).

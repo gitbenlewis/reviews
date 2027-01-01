@@ -26,7 +26,7 @@ Reviewed 28 December 2026. Numbers match the reader, datasets and printable guid
 
 12. [Densely interconnected transcriptional circuits control cell states in human hematopoiesis](https://pubmed.ncbi.nlm.nih.gov/21241896/) · Novershtern N et al. · Cell, 2011. Blood cell populations and study design. A sorted cell population series used for context. Array profiles and independent donors are different units.
 
-13. [Multiplexed droplet single-cell RNA-sequencing using natural genetic variation](https://pubmed.ncbi.nlm.nih.gov/29227470/) · Kang HM et al. · Nat Biotechnol, 2018. Interferon response comparison. Paired contrast in eight people. Treat the larger study and this comparison separately.
+13. [Multiplexed droplet single-cell RNA-sequencing using natural genetic variation](https://pubmed.ncbi.nlm.nih.gov/29227470/) · Kang HM et al. · Nat Biotechnol, 2018. Figure 3 and the six-hour interferon comparison. Eight donors with lupus. The 2020 correction (10.1038/s41587-020-0715-9) concerns demultiplexing equations. The local analysis uses the deposited assignments.
 
 14. [GSE96583 · Blood cells before and after interferon-β](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583) · Kang et al. · NCBI Gene Expression Omnibus, 2018. Batch 2 metadata, feature file and GSM2560248 / GSM2560249 in RAW.tar. Cell identities and singlet flags are from the deposit. Also supplies the public symbol dictionary for the bulk example.
 
@@ -152,7 +152,7 @@ Reviewed 28 December 2026. Numbers match the reader, datasets and printable guid
 
 75. [ExtraTreesRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesRegressor.html) · scikit-learn developers · Documentation, accessed 2026. Feature importances and model parameters. Impurity importance is an unsigned relative contribution.
 
-76. [E-GEUV-1 · Study description file](https://ftp.ebi.ac.uk/pub/databases/arrayexpress/data/experiment/GEUV/E-GEUV-1/E-GEUV-1.idf.txt) · ArrayExpress · EMBL-EBI, accessed 2026. Investigation Title and Experiment Description in E-GEUV-1.idf.txt. The title says 465 lines. The description reports 462 unrelated samples, consistent with the GD462 expression columns and distinct manifest keys.
+76. [E-GEUV-1 · Sample and assay counts](https://www.ebi.ac.uk/biostudies/api/v1/studies/E-GEUV-1) · ArrayExpress · EMBL-EBI, accessed 2026. Title, Samples and Assays and Data in the BioStudies record. The title says 465 lines. The study record lists 462 samples and 462 assays, consistent with the GD462 expression columns and distinct manifest keys.
 
 77. [Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) · scikit-learn developers · Documentation, accessed 2026. Non-interpolated average precision definition. Weight precision by changes in recall at distinct cutoffs.
 

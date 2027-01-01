@@ -77,7 +77,7 @@ class Book:
         self.c.setTitle("Gene regulatory networks | GRN Atlas")
         self.c.setCreator("GRN Atlas")
         self.c.setDateFormatter(lambda *args: "D:20261228000000Z")
-        self.c.setAuthor("GRN Atlas")
+        self.c.setAuthor("Benjamin Lewis")
         self.c.setSubject("Molecular and systems biology, CellOracle and analysis of public data")
         self.n = 0
         self.y = 0
@@ -225,30 +225,35 @@ class Book:
         self.line(LEFT, H-82, RIGHT, H-82)
         self.text(LEFT-2, H-158, "Gene regulatory", 55, SERIF)
         self.text(LEFT-2, H-217, "networks", 57, ITALIC, GREEN)
-        self.y = H-245
-        self.para("Evidence for gene regulation across molecular and cellular scales", 16.5, SERIF, MUTED)
-        g = next(g for g in self.d["oracle"]["groups"] if g["cluster"] == "Ery_4")
-        edges = g["factors"]["Gata1"]["targets"]
-        self.box(LEFT, 525, WIDTH, 331, "#103b39", 12)
-        cx, cy = W/2, 361
-        for i, edge in enumerate(edges):
-            angle = -math.pi/2 + 2*math.pi*i/len(edges)
-            radius = 115 + 17*math.sin(5*angle) + 9*math.cos(2*angle)
-            x, y = cx+math.cos(angle)*radius*1.38, cy+math.sin(angle)*radius
-            color = "#9fd4bc" if edge["weight"] > 0 else "#f6a075"
-            self.line(cx, cy, x, y, "#568e83" if edge["weight"] > 0 else "#cc7653", .4+abs(edge["weight"])*10)
-            self.dot(x, y, 1.9 + 36*abs(edge["weight"]), color)
-        self.dot(cx, cy, 32, "#f4e6c9")
-        self.text(cx, cy-4, "Gata1", 14, SERIF, INK, "center")
-        self.text(LEFT+21, 499, "CELLORACLE     /     ERY_4", 8.6, BOLD, "#c7e7de")
-        self.text(LEFT+21, 212, "47 positive     /     8 negative", 9.5, BOLD, "#e5f1e9")
-        self.text(RIGHT-22, 212, "Mouse blood     [23]", 9.5, FONT, "#e5f1e9", "right")
-        self.link("src23", RIGHT-131, 225, 113, 19)
-        self.y = 172
-        self.para("Each spoke represents a retained Gata1 target in the released model. Green and orange encode the sign of the fitted coefficient. Node positions are for legibility.", 10.5, FONT, MUTED)
+        self.text(LEFT, H-249, "Benjamin Lewis    /    Selected methods review", 12, BOLD, GREEN)
+        row = next(r for r in self.d["interferon"]["results"]
+                   if r["group"] == "CD14+ Monocytes" and r["gene"] == "ISG15")
+        self.box(LEFT, 548, WIDTH, 303, "#103b39", 12)
+        self.text(LEFT+22, 513, "ISG15 in CD14+ monocytes", 22, SERIF, WHITE)
+        self.text(LEFT+22, 488, "Interferon-beta minus control in log2(1 + counts per million)", 10, FONT, "#def1e8")
+        self.line(LEFT+24, 301, RIGHT-24, 301, "#b1d8ca")
+        mean_y = 301 + row["meanChange"]*16
+        self.line(LEFT+24, mean_y, RIGHT-24, mean_y, "#ffbb92", 1.1)
+        for j, value in enumerate(row["differences"]):
+            x = LEFT + 48 + 58*j
+            y = 301 + 16*value
+            self.line(x, 301, x, y, "#9fd4bc", 2.3)
+            self.dot(x, y, 4.8, "#9fd4bc")
+            self.text(x, 460, f"{value:+.2f}", 9.5, BOLD, WHITE, "center")
+        self.text(LEFT+22, 267, "Eight paired changes, sorted from lowest to highest", 9.4, FONT, "#def1e8")
+        self.text(RIGHT-23, 267, f"Mean {row['meanChange']:+.2f}", 10, BOLD, "#ffbb92", "right")
+        self.y = 222
+        self.para("ISG15 RNA increased in all eight donors after six hours of interferon-beta exposure. Pooling all 5,385 cells by condition changes the donor weights and puts the log transform after pooling (+6.59). One library per condition leaves a possible shared technical effect.", 11.5, FONT, INK)
+        self.text(LEFT, 126, "Local analysis of GSE96583, batch 2   [14]", 10, BOLD, GREEN)
+        self.link(self.d["sources"][13]["url"], LEFT, 140, 215, 21)
+        self.text(RIGHT, 126, "Kang et al.   /   Figure 3   [13]", 10, BOLD, GREEN, "right")
+        self.link("https://pmc.ncbi.nlm.nih.gov/articles/PMC5784859/#F3", RIGHT-171, 140, 171, 21)
         self.line(LEFT, 84, RIGHT, 84)
-        self.text(LEFT, 61, "MOLECULES    /    SYSTEMS    /    ANALYSIS", 9.2, BOLD, GREEN)
-        self.text(RIGHT, 61, "28 DEC 2026", 9.2, BOLD, MUTED, "right")
+        self.text(LEFT, 61, "Scientific reviews", 9.5, BOLD, GREEN)
+        self.link("https://gitbenlewis.github.io/reviews/", LEFT, 74, 96, 19)
+        self.text(LEFT+106, 61, "Methods & sources", 9.5, BOLD, GREEN)
+        self.link("https://gitbenlewis.github.io/reviews/#methodology", LEFT+106, 74, 120, 19)
+        self.text(RIGHT, 61, "Evidence through 28 Dec 2026", 9.5, FONT, MUTED, "right")
 
     def contents(self):
         self.page("contents", "", "Contents")
@@ -497,7 +502,7 @@ class Book:
                            [[i+1, f"{a[1]:,} / {a[2]:,}", f"{a[4]:,} / {a[5]:,}", f"{v:+.4f}"]
                             for i, (a, v) in enumerate(zip(row["rawPairs"], row["differences"], strict=True))],
                            [18, 28, 32, 22])
-                self.para("Counts show gene / library. Subtract control log2(1 + CPM) from stimulated log2(1 + CPM). All eight differences are positive. Their mean is +7.2572 and the leave-one-out means range from +7.0207 to +7.5856.")
+                self.para("Each count is gene / library. All eight log2(1 + CPM) changes are positive. The mean is +7.2572. Omitting one donor at a time gives +7.0207 to +7.5856. This range measures sensitivity to individual donors.")
                 self.note("A separate target-based score", "Of 269 eligible STAT1 targets, 249 map uniquely. The mean paired score increases by 0.6481. Compare this descriptive result with the RNA readout above. A target program is an indirect readout of regulation.")
                 self.para("The two conditions are tied to two libraries. Pairing donors does not separate technical effects from a shared stimulation effect.", 10, FONT, MUTED)
                 extra = [13, 14, 44, 45, 59, 90]

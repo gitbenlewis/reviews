@@ -1,6 +1,10 @@
 # Bayesian statistics
 
-After three successes and two failures, two analysts who started at 50% predict about 56% and 51% for the next inspection. The [interactive reader](https://gitbenlewis.github.io/reviews/Bayesian-Statistics-Atlas/) shows how prior concentration accounts for that difference and how a batch forecast incorporates uncertainty about the rate.
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Methods review · Evidence through 29 December 2026
+
+The [interactive review](https://gitbenlewis.github.io/reviews/Bayesian-Statistics-Atlas/) compares a fictional one-arm study with one or two planned looks. At a true success rate of 50%, the same 95% posterior rule produces false alarms in 5.7659% or 8.8888% of studies. Both exceed a 5% budget. The [worked analysis](https://gitbenlewis.github.io/reviews/Bayesian-Statistics-Atlas/#report) counts first crossings and separates repeated decisions from the posterior given eight successes in ten.
 
 [Printable guide](output/pdf/Bayesian-Statistics-reference-guide.pdf) · [Runnable examples](output/data/Bayesian-Statistics-examples.zip) · [Evidence and calculations](output/data/Bayesian-Statistics-evidence.zip) · [Sources](REFERENCES.md) · [Verification](VALIDATION_REPORT.md)
 

@@ -16,6 +16,7 @@ const cite = ids => `<span class="citations">${ids.map(id => {
   const s = sources[id];
   return `<a href="#source-${s.number}" title="${esc(s.title)}">[${s.number}]</a>`;
 }).join(' ')}</span>`;
+const measureSource = m => `<a href="${esc(sources[m.refs[0]].url)}">${esc(m.locator)}</a> ${cite(m.refs)}`;
 const link = (url,text,style='text-link') => `<a class="${style}" href="#${url}">${text} ${arrow}</a>`;
 const back = (url,text) => `<a class="back" href="#${url}"><span aria-hidden="true">←</span> ${text}</a>`;
 const art = id => $('#'+id).innerHTML;
@@ -39,19 +40,22 @@ function programRows() {
 
 function home() {
   return `<section class="hero"><div class="wrap hero-inner">
-    <div class="intro"><div class="eyebrow"><span class="dash"></span> Movement disorders <i></i> Review</div>
+    <div class="intro"><div class="eyebrow"><span class="dash"></span> Movement disorders <i></i> Kyoto</div>
       <h1>Stem cell therapies <br>for <em>Parkinson’s</em> disease</h1>
-      <p>A graft can show signs of dopamine activity on a brain scan. Movement exams and home diaries help establish whether people feel a difference in daily life.</p>
+      <p>Two years after grafting in <a class="kyoto-paper" href="${sources.kyoto.url}#Fig2">Kyoto</a>, four of six people improved on a movement exam off medication. Their diaries showed no clear average gain in time with better movement. The study had no control group.</p>
       <div class="actions">${link('case/kyoto/group','Explore the Kyoto study','btn warm')}${link('programs','Compare programs','light-link')}</div>
     </div>
-    <figure>${art('anatomy')}<figcaption>Fig. 01 <span>·</span> The dopamine pathway &nbsp; ${cite(['ninds','kyoto'])}</figcaption></figure>
+    <figure>${art('anatomy')}<figcaption>The grafts targeted the putamen. ${cite(['ninds','kyoto'])}</figcaption>
+      <div class="kyoto-flow"><a href="${sources.kyoto.url}#Fig1">Sawamoto et al. · Fig. 1</a>
+      <ol aria-label="Kyoto study populations"><li><b>7</b> safety follow-up</li><li><b>6</b> motor exams</li><li><b>4</b> improved OFF</li></ol>
+      <span>OFF means more than 12 hours without medication. <a href="${sources.kyoto.url}#Fig2">Fig. 2c–d</a></span></div></figure>
   </div></section>
   <div class="wrap">
-    <div class="data-strip"><span>Public evidence <span>·</span> 28 December 2026</span><div>
+    <div class="data-strip"><span>In this review</span><div>
     ${[['lessons',D.lessons,'topics'],['programs',D.programs,'programs'],['labs',D.exercises,'analyses'],['sources',D.sources,'sources']].map(([url,group,name])=>`<a href="#${url}"><b>${group.length}</b> ${name}</a>`).join('')}</div></div>
     <section class="block"><h2>Cell replacement in Parkinson’s disease</h2><div class="pair routes">${tracks()}</div></section>
     <section class="block top-rule"><div class="split-head"><div>${eyebrow('Cell sources and studies')}<h2>Four programs</h2></div>${link('programs','Compare side by side')}</div>
-      <p>An iPSC is a reprogrammed cell. An hESC comes from an embryonic stem cell line. The donor relationship is a separate question. ${cite(['nih','review'])}</p>${programRows()}</section>
+      <p>Induced pluripotent stem cells (iPSCs) come from reprogrammed cells. Human embryonic stem cells (hESCs) come from embryos. An iPSC graft can come from the patient or a donor. ${cite(['nih','review'])}</p>${programRows()}</section>
     <section class="block top-rule"><h2>Worked examples</h2>
       <div class="pair"><a href="#case/kyoto/group" class="case-link">${dots(6,4)}<h3>Movement after grafting in Kyoto</h3><p>Four of six participants improved on the OFF motor examination at 24 months.</p><span class="text-link">Open the Kyoto case ${arrow}</span></a>
       <a href="#case/diary/hi" class="case-link"><div class="case-icon" aria-hidden="true">${['br_thi0','br_thi6','br_thi12','br_thi'].map(k=>`<i style="height:${measures[k].value*3}px"></i>`).join('')}</div>
@@ -99,7 +103,7 @@ function lessonData(l, research) {
     const m=measures[id], s=studies[m.study];
     const spread = m.rangeLow!==null?' · range '+m.rangeLow+' to '+m.rangeHigh:m.sd!==null?' · SD '+m.sd:'';
     return `<div><small>${s?`<a href="#trials/${s.id}">${s.name}</a>`:'Preclinical pilot'} · ${m.visit} · ${m.state}</small>
-      <strong>${m.metric} · ${number(m)}</strong><small>${m.stat}${spread} · ${m.population}${m.denominator?' · n = '+m.denominator:''} ${cite(m.refs)}</small></div>`;
+      <strong>${m.metric} · ${number(m)}</strong><small>${m.stat}${spread} · ${m.population}${m.denominator?' · n = '+m.denominator:''} · ${measureSource(m)}</small></div>`;
   }).join('')}</details>`;
 }
 
@@ -120,6 +124,6 @@ function lesson(l, path) {
     <div class="stepper">${index?back(url(ids[index-1]),lessons[ids[index-1]].title):back(parent,'Contents')}${index+1<ids.length?link(url(ids[index+1]),lessons[ids[index+1]].title,'btn'):link(parent,'Contents','btn')}</div>
   </article><aside class="rail"><label for="jump">${p?p.name:'All topics'}</label><select id="jump" data-route>${ids.map(id=>`<option value="${url(id)}" ${id===l.id?'selected':''}>${lessons[id].title}</option>`).join('')}</select>
     ${topics.map(g=>`<details><summary>${g.term}</summary><p>${g.definition} ${cite(g.refs)}</p></details>`).join('')}
-    ${link('glossary','Full glossary')}<h3>Sources</h3>${l.refs.map(k=>`<p>${cite([k])} ${sources[k].title}</p>`).join('')}
+    ${link('glossary','Full glossary')}<h3>Sources</h3>${l.refs.map(k=>`<p>${cite([k])} <a href="${esc(sources[k].url)}">${esc(sources[k].title)}</a></p>`).join('')}
   </aside></div>`;
 }

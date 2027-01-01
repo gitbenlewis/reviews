@@ -304,3 +304,21 @@ dialog::backdrop{background:#041d1ccb}
 .trackStory .hint{margin:0}
 .trackStory .btn{flex-shrink:0}
 @media(max-width:740px){.trackBlock{grid-template-columns:1fr;gap:24px;padding:22px 18px}.trackStory .between{flex-wrap:wrap}.trackBlock figcaption{margin-top:7px}}
+
+.review-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem 1.2rem;padding-block:.75rem;color:var(--muted);font:500 .875rem/1.42 var(--ui)}
+.review-credit a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.review-credit span:last-child{margin-inline-start:auto}
+.review-credit time{white-space:nowrap}
+@media(max-width:860px){.review-credit{gap:.22rem .65rem;font-size:.82rem}.review-credit span:last-child{flex-basis:100%}}
+.hero h1{font-size:clamp(3.5rem,6.4vw,6rem)}
+.hero .exposure{margin:1.45rem 0}
+.hero .exposure p{font-size:clamp(1.12rem,1.48vw,1.3rem);margin:.66rem 0;max-width:48ch}
+.exposure b{font-weight:600;color:var(--deep)}
+.observed{margin-top:2em}
+.observations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(25rem,100%),1fr));gap:2rem;margin-top:1.5rem}
+.observations article{padding-top:1rem;border-top:1px solid var(--rule)}
+.observations h3{font-size:1.6rem;margin:0}
+.observations p{margin:.68rem 0}
+.observations .study-limit,.evidence-note{font:400 1rem/1.53 var(--ui);color:var(--muted)}
+.observations .study-link{font:600 .88rem/1.5 var(--ui)}
+@media(max-width:540px){.hero h1{font-size:clamp(2.8rem,12vw,3.65rem)}.hero .tag{line-height:1.5}}

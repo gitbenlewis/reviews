@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "Information available at opening",
+    "title": "A perfect forecast after closing",
     "action": "The date and selected predictors determine which inputs are available.",
     "read": "Reconstructing the total after closing can be useful for reconciliation. A forecast must use earlier information.",
     "limit": "The first day has no lag history in this file. We start matched forecasts after seven days.",
@@ -15,13 +15,15 @@
       "D1",
       "D5"
     ],
-    "intro": "The two rider counts sum to daily demand. They become available after the staffing decision."
+    "intro": "On 1 January 2011 the two rental counts add to 985. That identity survives every date split because the inputs include the outcome.",
+    "origin": "day.csv · dteday, casual, registered, cnt. The opening cutoff is hypothetical.",
+    "primary": "D1"
   },
   {
     "id": 2,
     "title": "A baseline from the previous week",
     "action": "The development windows allow different lags, penalties and tree depths. The final period uses the archived choices.",
-    "read": "A negative signed error means too few rentals were forecast. Each day uses the true preceding counts available that morning.",
+    "read": "A negative signed error means too few rentals were forecast. Earlier totals enter only under the assumption that reporting was complete before each morning.",
     "limit": "The date cutoff protects this demonstration only if you leave the final scores out of every tuning decision. Reloading cannot undo a look.",
     "source": "Observed · UCI bikes",
     "lessons": [
@@ -35,9 +37,12 @@
       "D1",
       "D5",
       "D8",
-      "D27"
+      "D27",
+      "B56"
     ],
-    "intro": "Capital Bikeshare predictions compete against the count for the same weekday one week earlier."
+    "intro": "Across the development windows, ridge reduced mean absolute error by 262.43 rentals per day against the weekly baseline. The later dates are a separate comparison.",
+    "origin": "day.csv · calendar fields and past counts. Original estimates in analysis/forecast.py and data/predictions/bike.csv.",
+    "primary": "D1"
   },
   {
     "id": 3,
@@ -55,7 +60,9 @@
       "D25",
       "D6"
     ],
-    "intro": "The fitted line minimizes squared vertical errors across three print jobs."
+    "intro": "For the original three jobs, the fitted line leaves 1.5 squared minutes of residual error. Moving the last point changes both the slope and the intercept.",
+    "origin": "Least squares · ISLP §3.1. The three jobs are illustrative.",
+    "primary": "D25"
   },
   {
     "id": 4,
@@ -74,7 +81,9 @@
       "D6",
       "D23"
     ],
-    "intro": "A point far from the other inputs can move the slope even when its own residual is small."
+    "intro": "A distant input can pull a line close enough to hide its influence in a small residual.",
+    "origin": "Influence diagnostics · hat matrix and Cook’s distance. Simulated jobs in analysis/linear.py.",
+    "primary": "D6"
   },
   {
     "id": 5,
@@ -92,7 +101,9 @@
       "D25",
       "D26"
     ],
-    "intro": "An indicator changes meaning with its reference. A product term lets the difference depend on a second predictor."
+    "intro": "Switching the reference changes the sign of the group contrast. Adding an interaction also changes its size along the horizontal axis.",
+    "origin": "Multiple regression · ISLP §3.3, qualitative predictors and interactions. Constructed data.",
+    "primary": "D25"
   },
   {
     "id": 6,
@@ -110,7 +121,9 @@
       "D26",
       "D19"
     ],
-    "intro": "A category absent during training needs a defined encoding when it first appears."
+    "intro": "A new category has no estimated coefficient. Mapping it to the reference assigns that group’s prediction by convention.",
+    "origin": "User guide §7.3 · categorical encodings. The fallback for a new category is illustrative.",
+    "primary": "D26"
   },
   {
     "id": 7,
@@ -128,7 +141,9 @@
       "D7",
       "D21"
     ],
-    "intro": "The same step in a linear predictor can have very different effects on probability."
+    "intro": "At a score of zero, the logit and probit links give a probability of 0.50. The complementary log-log link gives about 0.63.",
+    "origin": "Families and inverse links · GLM technical notes. Curves use specified scores.",
+    "primary": "D7"
   },
   {
     "id": 8,
@@ -146,7 +161,9 @@
       "D7",
       "D27"
     ],
-    "intro": "Doubling the observation period can double the expected count at a constant event rate."
+    "intro": "Twice as much observation time doubles the expected count at a fixed rate. An offset preserves that distinction.",
+    "origin": "Poisson log link · GLM technical notes. Illustrative counts in analysis/glm.py.",
+    "primary": "D7"
   },
   {
     "id": 9,
@@ -166,7 +183,9 @@
       "D24",
       "D25"
     ],
-    "intro": "Fresh samples separate systematic prediction error from sensitivity to the training data."
+    "intro": "A degree-12 curve beats a cubic on the training points but predicts less accurately on fresh data with 20 observations and noise SD 0.8.",
+    "origin": "Bias–variance decomposition. The 320 repeated fits per setting come from experiment in analysis/simulate.py.",
+    "primary": "D24"
   },
   {
     "id": 10,
@@ -185,7 +204,9 @@
       "D9",
       "D25"
     ],
-    "intro": "The penalty controls how much an estimate moves toward zero. Correlation affects which predictors remain."
+    "intro": "Two highly correlated predictors can trade places on a lasso path. A penalty with a squared term can spread weight across both.",
+    "origin": "ElasticNet objective and l1_ratio. Original paths and fold estimates in analysis/features.py.",
+    "primary": "D9"
   },
   {
     "id": 11,
@@ -203,7 +224,9 @@
       "D10",
       "D25"
     ],
-    "intro": "A component can capture most of the feature variance while carrying little information about the outcome."
+    "intro": "Discarding a narrow direction costs most of the predictive signal here. The leading component follows variation in the inputs alone.",
+    "origin": "PCR and PLS on two axes. Original simulated data and test errors in pcr in analysis/features.py.",
+    "primary": "D10"
   },
   {
     "id": 12,
@@ -220,9 +243,12 @@
     "refs": [
       "D11",
       "D19",
-      "D20"
+      "D20",
+      "B55"
     ],
-    "intro": "Using held-out labels to choose genes can make unrelated features look predictive."
+    "intro": "Screening on all labels lowers mean squared error even after permutation. It gives the feature ranking access to the assessment outcomes.",
+    "origin": "Abstract and Conclusions, external validation of gene selection. Original simulated errors in screening in analysis/features.py.",
+    "primary": "D11"
   },
   {
     "id": 13,
@@ -239,7 +265,9 @@
     "refs": [
       "D12"
     ],
-    "intro": "The balance between a group’s own data and a common mean depends on sample size and noise."
+    "intro": "A single observation at 15 barely shifts a group prediction from ten. A longer history at the same level carries more weight.",
+    "origin": "Random intercept and residual variance. Constructed group histories in examples/inputs/visits.csv.",
+    "primary": "D12"
   },
   {
     "id": 14,
@@ -262,7 +290,9 @@
       "D12",
       "D19"
     ],
-    "intro": "A prediction for a returning person can use previous visits. A prediction for a new person has no such history."
+    "intro": "Past visits let a model estimate a personal baseline. Holding out a whole person removes that information and changes the prediction target.",
+    "origin": "Random effects and conditional predictions. The simulated visit histories are independent of the two observed datasets.",
+    "primary": "D12"
   },
   {
     "id": 15,
@@ -277,9 +307,12 @@
     ],
     "refs": [
       "D13",
-      "D16"
+      "D16",
+      "B54"
     ],
-    "intro": "Entry, censoring and events determine who contributes to each comparison."
+    "intro": "At the first tied events, eight people contribute to the risk set. Two deaths reduce estimated survival to 75%.",
+    "origin": "Counting-process records, ties and risk sets. Ten fictional records in the worked example.",
+    "primary": "D13"
   },
   {
     "id": 16,
@@ -300,9 +333,12 @@
       "D15",
       "D16",
       "D17",
-      "D18"
+      "D18",
+      "B54"
     ],
-    "intro": "The same hazard ratio can imply different absolute survival probabilities at a common horizon."
+    "intro": "A common hazard ratio can yield different absolute survival differences as the reference risk changes.",
+    "origin": "Proportional hazard structure in Cox (1972), abstract. The survival conversion assumes that ratio stays constant.",
+    "primary": "B54"
   },
   {
     "id": 17,
@@ -320,7 +356,9 @@
       "D19",
       "D5"
     ],
-    "intro": "A split measures transfer only when it separates the units relevant to the claim."
+    "intro": "Each of ten people contributes three rows. A random row split can reuse the same person on both sides.",
+    "origin": "User guide §3.1 · grouped and time-ordered validation. Synthetic splits in fold_maps in analysis/evaluate.py.",
+    "primary": "D19"
   },
   {
     "id": 18,
@@ -337,9 +375,12 @@
     "refs": [
       "D11",
       "D19",
-      "D20"
+      "D20",
+      "B55"
     ],
-    "intro": "A search over many models can produce an apparently accurate winner even when predictors carry no signal."
+    "intro": "A search over 500 candidates produces a mean winning loss of 0.72 and a mean fresh loss of 2.01 in the simulation.",
+    "origin": "Methods and Results · nested selection bias. The simulation uses tuning in analysis/evaluate.py and screening in analysis/features.py.",
+    "primary": "B55"
   },
   {
     "id": 19,
@@ -357,11 +398,13 @@
       "D21",
       "D27"
     ],
-    "intro": "Changing the scale of log odds can leave ranking intact and still change probability errors and decisions."
+    "intro": "A monotone change in log odds preserves ranking. The probability error can still change for every observation.",
+    "origin": "User guide §1.16 · probability calibration. The 40 outcomes are illustrative.",
+    "primary": "D21"
   },
   {
     "id": 20,
-    "title": "A forecast for daily bike demand",
+    "title": "Forecast errors on the next 184 days",
     "action": "The report includes a one-day comparison and the full evaluation period. The selected grouping determines the error breakdown.",
     "read": "Subgroup errors and their support can change the decision. An attractive mean score can hide a system change, a new setting or an unsupported group.",
     "limit": "The historical final period is public within this file. Any change informed by its results needs new assessment data.",
@@ -378,8 +421,12 @@
       "D20",
       "D22",
       "D23",
-      "D27"
+      "D27",
+      "B55",
+      "B56"
     ],
-    "intro": "A perfect reconstruction of past rentals uses information unavailable at opening. A comparison on future dates tests the actual staffing forecast."
+    "intro": "Over 184 later days, ridge reduced mean absolute error by 250.45 rentals per day against the weekly baseline. Its advantage over least squares was only 0.76.",
+    "origin": "day.csv · daily rental counts. Original analysis in analysis/forecast.py, final rows in data/predictions/bike.csv.",
+    "primary": "D1"
   }
 ]

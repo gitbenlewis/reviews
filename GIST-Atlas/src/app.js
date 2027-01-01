@@ -170,7 +170,7 @@ function chapter(number,anchor){
   const related=tools.map(key=>[key,toolName(key)]);
   const part=parts.find(([lo,hi])=>c.number>=lo&&c.number<=hi);
   const outline=c.sections.map((s,i)=>go(path+'/'+(i+1),s.title)).join('');
-  document.title=c.title+' · GIST Atlas';
+  document.title=c.title+' · GIST Atlas · Benjamin Lewis';
   view.innerHTML=`<div class="reader-nav">
     ${go('chapters','← All chapters')}
     ${picker('chapter-select','Go to chapter',options(D.chapters,r=>r.number,r=>pad(r.number)+' · '+r.title,c.number))}
@@ -230,7 +230,7 @@ function browse({route,id,title,intro,filters=[],initial,article,setup,above='',
       body.innerHTML='<p class="empty">No matching records. Try fewer filters or a different term.</p>';
       return;
     }
-    document.title=label(r)+' · GIST Atlas';
+    document.title=label(r)+' · GIST Atlas · Benjamin Lewis';
     body.innerHTML=article(r);
     if(setup)setup(r,save);
   }
@@ -357,7 +357,7 @@ function labPage(id){
         ${links(chapterKeys['labs/'+lab.id].map(n=>['chapter/'+n,'Chapter '+n]))}</section>`).join('')}</div>`;
     return;
   }
-  document.title=item.name+' · GIST Atlas';
+  document.title=item.name+' · GIST Atlas · Benjamin Lewis';
   view.innerHTML=sectionNav('labs',item.id)+heading('Interactive lab',item.name,item.summary)+'<div id="lab"></div>';
   $('#lab-select').onchange=e=>{location.hash='labs/'+e.target.value;};
   window.GistLabs.render(item.id,$('#lab'),{esc,cite,replace});
@@ -379,7 +379,7 @@ function cases(id,step){
         <h2>${esc(r.name)} <span aria-hidden="true">→</span></h2><p>${esc(r.question)}</p></a>`).join('')}</div>`;
     return;
   }
-  document.title=row.name+' · GIST Atlas';
+  document.title=row.name+' · GIST Atlas · Benjamin Lewis';
   const n=D.cases.indexOf(row)+1,stages=row.stages,path='cases/'+row.id;
   const start=Number.isInteger(+step)&&+step>=1&&+step<=stages.length?+step-1:0;
   view.innerHTML=sectionNav('cases')+
@@ -480,7 +480,7 @@ function render(move=true){
   if(overlay.open)overlay.close();
   const [key,...args]=location.hash.slice(1).split('/');
   const page=Object.hasOwn(routes,key)?key:'home';
-  document.title=page==='home'?'GIST Atlas · Gastrointestinal stromal tumors':(titles[page]||'Chapters')+' · GIST Atlas';
+  document.title=(page==='home'?'GIST Atlas · Gastrointestinal stromal tumors':(titles[page]||'Chapters')+' · GIST Atlas')+' · Benjamin Lewis';
   $('#primary').innerHTML=main.map(k=>go(k,titles[k])).join('');
   const active=$('#primary a[href="#'+(page==='chapter'?'chapters':page)+'"]');
   if(active)active.setAttribute('aria-current','page');

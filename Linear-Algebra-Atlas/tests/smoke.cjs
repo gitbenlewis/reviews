@@ -20,6 +20,9 @@ async function overflow(page) {
 }
 async function smoke(page) {
   assert.match(await page.locator('.intro').innerText(),/Distances and fitted values/);
+  assert.match(await page.title(),/Linear Algebra.*Benjamin Lewis/);
+  assert.equal(await page.locator('.intro a[href="#airway"]').count(),1);
+  assert.equal(await page.locator('.imprint a').last().getAttribute('href'),'https://gitbenlewis.github.io/reviews/#methodology');
   assert.equal(await page.locator('[data-predict],#check-count').count(),0);
   await page.locator('[data-trace="3"]').press('Enter');
   assert.match(await page.locator('.trace').innerText(),/S4.*−2\.828.*2\.828/s);
@@ -232,8 +235,16 @@ async function capstones(page){
   await page.locator('#gene').selectOption({label:'ENSG00000000005'});
   assert.match(await page.locator('#pairs').innerText(),/All values coincide/);
   assert.match(await page.locator('#map').innerText(),/79\.21%/);
+  assert.match(await page.locator('.map-summary').innerText(),/−0\.9315.*1\.286.*1\.5879.*1\.3298/s);
+  await page.locator('#mirror-axis').check();
+  assert.match(await page.locator('.map-summary').innerText(),/\(0\.9315.*1\.286.*1\.5879.*1\.3298/s);
+  const pairs=await page.locator('#pairs').innerText();
   await page.locator('#fit-set').selectOption('exploratory');
   assert.match(await page.locator('#map').innerText(),/72\.57%/);
+  assert.match(await page.locator('.map-summary').innerText(),/0\.753.*1\.1352.*0\.8469.*in-sample/s);
+  assert.equal(await page.locator('#pairs').innerText(),pairs);
+  await page.locator('#fit-set').selectOption('transfer');
+  assert.match(await page.locator('.map-summary').innerText(),/1\.3298/);
   await overflow(page);
   console.log(`PASS frozen Wine comparison, ${outcomes.length} projected decisions, paired contrast and held-out line`);
 }

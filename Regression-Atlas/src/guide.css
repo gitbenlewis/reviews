@@ -52,11 +52,11 @@ figcaption span,.legend,.axis,.caption,.refs,.next,.commands{font-size:.82em;lin
 .cover{background:#f7f5e9}
 .cover .sheet{inset:72px 64px 78px}
 .cover .folio{left:64px;right:64px}
-.cover .eyebrow{margin-bottom:1.5em}
+.cover-credit{font:500 .9em/1.6 var(--sans);margin-bottom:1em;color:var(--faded)}
 .cover h1{font-size:3.92em;line-height:1.02;letter-spacing:-.057em}
 .cover .lead{font-size:1.42em;margin:1em 0}
 .cover-plot{background:#e6f0e7;padding:.6em 1.25em 1.15em;border:1px solid var(--line)}
-.cover-plot>svg{display:block;width:100%;height:17.8em}
+.cover-plot .table-scroll{margin:.6em 0 1em}
 .graph-labels{font:16px var(--sans);fill:var(--faded)}
 .cover .cols{margin:1.75em 0 1.4em}
 .cover .cols h3{font-size:1.32em}

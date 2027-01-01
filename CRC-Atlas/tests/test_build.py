@@ -43,6 +43,46 @@ class Evidence(unittest.TestCase):
         self.assertNotEqual(trials["c-circulate-us"]["registry"], trials["c-circulate"]["registry"])
         self.assertEqual(trials["c-azur-icr"]["registry"], trials["c-azur-inv"]["registry"])
 
+    def test_assigned_and_observed_populations_in_trial_exports(self):
+        trials = self.table("trials")
+        foxtrot = trials["c-foxtrot"]
+        self.assertEqual(foxtrot["registry"], "NCT00647530")
+        self.assertIn("c-foxtrot-reg", foxtrot["refs"])
+        self.assertIn("118/699", foxtrot["estimate"])
+        self.assertIn("76/354", foxtrot["estimate"])
+        self.assertIn(f"{699 - 8} with clinical follow-up, 30", foxtrot["safety"])
+        rapido = trials["c-rapido-local"]
+        self.assertIn("431 versus 426", rapido["population"])
+        self.assertIn(f"26/{426 + 2}", rapido["estimate"])
+        self.assertIn("294 had forms", trials["c-opra-grade"]["population"])
+        self.assertIn("160 participants", trials["c-ipacs"]["population"])
+
+    def test_codebreak_300_corrected_publication_matches_fda_comparison(self):
+        trials = self.table("trials")
+        trial, agency = trials["c-codebreak300"], trials["c-codebreak300-fda"]
+        self.assertEqual(trial["registry"], agency["registry"])
+        self.assertIn("c-cb300-correction", trial["refs"])
+        for row in (trial, agency):
+            self.assertIn("2.0 months", row["estimate"])
+            self.assertIn("0.48 (95% CI 0.30–0.78)", row["uncertainty"])
+        self.assertIn("0.036", trial["uncertainty"])
+        self.assertIn("0.03125", trial["uncertainty"])
+
+    def test_dynamic_iii_results_and_follow_up_populations(self):
+        trials = self.table("trials")
+        for key, initial, analysis, safety in (
+            ("c-dynamic3", 355 + 351, 353 + 349, ("30/353", "46/349")),
+            ("c-dynamic3-pos", 131 + 131, 129 + 130, ("21/129", "18/130")),
+        ):
+            row = trials[key]
+            self.assertIn(f"{initial} were", row["population"])
+            self.assertIn(f"included {analysis}", row["population"])
+            for total in safety:
+                self.assertIn(total, row["safety"])
+            self.assertEqual((row["positive"], row["total"]), ("", ""))
+            for ref in ("c-d3-flow", "c-d3-rfs", "c-d3-ae"):
+                self.assertIn(ref, row["refs"])
+
     def test_regulatory_changes_stay_separate(self):
         actions = self.table("actions")
         self.assertLess(actions["c-fda-bw-accelerated"]["date"], actions["c-fda-bw"]["date"])

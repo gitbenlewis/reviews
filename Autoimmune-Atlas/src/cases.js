@@ -12,12 +12,14 @@ function studyHead(i,title,deck){
 function antibodyCase(key){
   const group=D.antibody.find(x=>x.key===key||x.contrast?.key===key)||D.antibody[0],i=D.antibody.indexOf(group);
   const item=group.contrast&&key===group.contrast.key?group.contrast:group;
-  return studyHead(1,'Antibody binding and tissue function','Antibodies can activate receptors, disrupt a signal or serve as markers of immune recognition.')+
+  const first=item.measurements[0];
+  const lead=item.lead||item.interpretation;
+  return studyHead(1,'Antibody binding and tissue function',`${lead} <a class="primary-link" href="${D.sources[first.source].url}">${first.label}</a>`)+
     choose(D.antibody.map(v=>[v.key,v.label]),group.key,'case/antibody','Antibody setting')+
     (group.contrast?choose([[group.key,i?'AChR antibodies':group.name],[group.contrast.key,group.contrast.label]],item.key,'case/antibody','Compare mechanisms'):'')+
     `<div class="spread"><figure>${plate(item.key)}<figcaption>Figure 1${'abc'[i]}${group.contrast?(item===group?'i':'ii'):''} · Not to scale ${cite(item.refs)}</figcaption></figure>
-    <section><h2>${item.name}</h2><p class="interpretation">${item.interpretation} ${cite(item.refs)}</p>
-    <p class="note">${item.limit} ${cite(item.refs)}</p>${profileLinks(item.profiles)}${group.contrast?go(i?'compare/21/22':'compare/10/11',i?'Compare muscle and nerve targets →':'Compare both thyroid diseases →'):''}</section></div>`+
+    <section><h2>${item.name}</h2>${item.lead?`<p class="interpretation">${item.interpretation} ${cite(item.refs)}</p>`:''}
+    ${observationLinks(item)}<p class="note">${item.limit} ${cite(item.refs)}</p>${profileLinks(item.profiles)}${group.contrast?go(i?'compare/21/22':'compare/10/11',i?'Compare muscle and nerve targets →':'Compare both thyroid diseases →'):''}</section></div>`+
     (i===2?anaStudy():'')+onward(i===2?'organ/kidney':'case/antibody/'+D.antibody[i+1].key,i===2?'Explore the kidney':D.antibody[i+1].name);
 }
 function signed(n){return (n>0?'+':'')+n.toFixed(1)}

@@ -119,7 +119,7 @@
   {
     "id": 7,
     "title": "Six sites and the next site",
-    "intro": "Each fit omits a whole site and scores its count using the other five sites. The full-data estimates retain all six original rows.",
+    "intro": "For site A, the next-item forecast uses both observed outcomes. The transfer forecast excludes the whole site before estimating the population weights. Changing the held-out count changes its score alone.",
     "method": "pooling",
     "defaults": {
       "hold": 0,
@@ -198,7 +198,7 @@
   {
     "id": 11,
     "title": "A rule for repeated trials",
-    "intro": "A fictional one-arm trial declares success when the posterior probability that p exceeds one half reaches a prespecified threshold. The frequency of false alarms depends on the timing of the analyses.",
+    "intro": "A 95% posterior threshold alone leaves the false-alarm probability unspecified. In this fictional one-arm study, the prior, success target, scheduled looks and stop at first success define the rule.",
     "method": "trial",
     "defaults": {
       "threshold": 0.95,
@@ -219,7 +219,7 @@
   {
     "id": 12,
     "title": "Two readings of LUMEN-301",
-    "intro": "The fictional study records broad remission and strict complete remission by day 60 in the same randomized participants. The analysis retains planned assignment under both definitions.",
+    "intro": "Broad day-60 remission and strict complete remission yield different posterior differences in the same 120 fictional participants. Both analyses use the original 60 planned assignments per arm.",
     "method": "contrast",
     "defaults": {
       "endpoint": "RESP",

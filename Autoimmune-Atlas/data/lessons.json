@@ -911,7 +911,7 @@
     ],
     "body": "Time to diagnosis, sustained response, remission and relapse describe different events. A time-to-event analysis uses the observed portion of follow-up when an event is not seen. This is called censoring. A simple fraction loses timing information.",
     "example": "In TN-10, the first clinical diagnosis was the event. In the lupus trials, the outcome was assessed at week 52 and other medication use could change the response classification. Safety surveillance could extend beyond that visit.",
-    "limit": "Read the outcome definition and analysis version before comparing numbers. Retractions also matter. The withdrawn ADVOCATE report is retained only as a record of correction in this library.",
+    "limit": "The FDA questioned the reliability of the ADVOCATE endpoint analysis in its April 2026 proposal to withdraw approval of avacopan. The journal retracted the article on 29 June 2026. This review excludes its efficacy results. A journal retraction and an agency proposal are separate events.",
     "profiles": [
       9,
       1,
@@ -923,6 +923,7 @@
       "tnreg",
       "tr1",
       "tr2",
+      "advocateNotice",
       "withdraw",
       "kdigo"
     ]

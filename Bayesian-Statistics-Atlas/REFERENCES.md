@@ -1,6 +1,8 @@
 # Bayesian statistics sources
 
-Selected methods review checked 29 December 2026. The numerical examples are original. See the [search record](methods/search.md) for scope and access limits.
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Methods review · Evidence through 29 December 2026. The numerical examples are original. See the [search record](methods/search.md) for scope and access limits.
 
 ## S01 · Updating and estimation
 
@@ -51,11 +53,12 @@ A discrepancy selected after looking at data needs a fresh check. No plot alone 
 
 ## S07 · Out-of-sample evaluation
 
-The atlas refits each held-out site exactly. It computes no Pareto diagnostic on the six sites. [Related methods](index.html#source-7)
+The atlas refits each omitted site. The paper’s erratum corrects references and Pareto notation. No Pareto estimate enters these site scores. [Related methods](index.html#source-7)
 
 1. **S07.1** Leave-one-out evaluates predictions for omitted observations. [Vehtari, Gelman & Gabry. Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing 27, 1413–1432](https://arxiv.org/abs/1507.04544) (2017). Abstract, arXiv 1507.04544v5, DOI 10.1007/s11222-016-9696-4. Author abstract.
 2. **S07.2** Evaluate withheld data under a fit that excludes it. [Stan Development Team. Held-out evaluation and cross-validation](https://mc-stan.org/docs/stan-users-guide/cross-validation.html) (2026 snapshot). Evaluating posterior predictive densities and cross-validation. User’s Guide.
 3. **S07.3** Unstable importance ratios can call for a direct refit. [Vehtari et al. Diagnostics for Pareto smoothed importance sampling](https://mc-stan.org/loo/reference/pareto-k-diagnostic.html) (2026 snapshot). Diagnostic thresholds and recommendations. loo documentation.
+4. **S07.4** The correction distinguishes the estimated Pareto shape from its population value. [Vehtari, Gelman & Gabry. Erratum to Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing 27, 1433](https://link.springer.com/article/10.1007/s11222-016-9709-3) (2017). Figure 1 caption and panel c, and panels 5a–11a. DOI 10.1007/s11222-016-9709-3. Publisher correction.
 
 ## S08 · Monte Carlo diagnostics
 
@@ -87,16 +90,18 @@ Calibration targets a joint simulation and analysis pipeline. It cannot validate
 
 The fixed discount and the equal-weight robust prior are original toy examples. No historical trial or full meta-analysis is reproduced. [Related methods](index.html#source-11)
 
-1. **S11.1** Power priors incorporate historical information through a likelihood exponent. [Ibrahim & Chen. Power prior distributions for regression models. Statistical Science 15, 46–60](https://doi.org/10.1214/ss/1009212673) (2000). DOI 10.1214/ss/1009212673, abstract and bibliographic record. Journal record.
-2. **S11.2** With a fixed discount, combine the powered likelihood and an initial prior before adding current data. [Ibrahim et al. The Power Prior: Theory and Applications. Statistics in Medicine 34, 3724–3749](https://pmc.ncbi.nlm.nih.gov/articles/PMC4626399/) (2015). section 2, equations 2.1–2.2, indexed extract. Indexed excerpt.
-3. **S11.3** A weakly informative mixture component allows less reliance on history under conflict. [Schmidli et al. Robust meta-analytic-predictive priors in clinical trials with historical control information. Biometrics 70, 1023–1032](https://onlinelibrary.wiley.com/doi/full/10.1111/biom.12242) (2014). Abstract, DOI 10.1111/biom.12242. Publisher abstract.
+1. **S11.1** Ibrahim and Chen describe power priors for regression. The fixed discount construction below is documented in the later methods paper. [Ibrahim & Chen. Power prior distributions for regression models. Statistical Science 15, 46–60](https://doi.org/10.1214/ss/1009212673) (2000). DOI 10.1214/ss/1009212673. Crossref title and year. Bibliographic record.
+2. **S11.2** With a fixed discount, combine the powered likelihood and an initial prior before adding current data. [Ibrahim et al. The Power Prior: Theory and Applications. Statistics in Medicine 34, 3724–3749](https://pmc.ncbi.nlm.nih.gov/articles/PMC4626399/) (2015). Section 2, equations 2.1–2.2. DOI 10.1002/sim.6728. Full manuscript via PMC.
+3. **S11.3** A weakly informative mixture component allows less reliance on history under conflict. [Schmidli et al. Robust meta-analytic-predictive priors in clinical trials with historical control information. Biometrics 70, 1023–1032](https://pubmed.ncbi.nlm.nih.gov/25355546/) (2014). Abstract, DOI 10.1111/biom.12242. Indexed abstract.
 
 ## S12 · Trial design and reporting
 
-US draft guidance, nonbinding and subject to change. The numerical thresholds and schedules in this atlas are invented, with no regulatory endorsement. [Related methods](index.html#source-12)
+The US guidance is a nonbinding draft. The methods papers discuss design principles. The thresholds, counts and probabilities here are original fictional examples. [Related methods](index.html#source-12)
 
 1. **S12.1** The FDA identifies this document as draft guidance for drug and biological products. [US Food and Drug Administration. Use of Bayesian Methodology in Clinical Trials of Drug and Biological Products](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-bayesian-methodology-clinical-trials-drug-and-biological-products) (January 2026). Status page, docket FDA-2025-D-3217. Official status.
-2. **S12.2** Review the success criterion together with repeated-study properties, prior justification, estimands, missing data, computation and reporting. [US Food and Drug Administration. Draft guidance for industry](https://www.fda.gov/media/190505/download) (January 2026). sections IV–VIII, pp. 5–21, draft for comment. Official PDF.
+2. **S12.2** Review the success criterion together with repeated-study properties, prior justification, estimands, missing data, computation and reporting. [US Food and Drug Administration. Draft guidance for industry](https://www.fda.gov/media/190505/download) (January 2026). Section IV.B, pp. 8–10, operating characteristics. Sections V–VIII, prior, estimand, computation and reporting. Draft for comment. Official PDF.
+3. **S12.3** An interim opportunity for early success can change the probability of a false declaration at a fixed true rate. [Ryan, Brock, Gates & Slade. Do we need to adjust for interim analyses in a Bayesian adaptive trial design? BMC Medical Research Methodology 20, 150](https://link.springer.com/article/10.1186/s12874-020-01042-7) (2020). Methods and Results, case study 2, binary outcome and Fig. 3. DOI 10.1186/s12874-020-01042-7. Full text.
+4. **S12.4** A design can be chosen under explicit constraints on its repeated-study behavior. [Ventz & Trippa. Bayesian designs and the control of frequentist characteristics. Biometrics](https://pubmed.ncbi.nlm.nih.gov/25196832/) (2015). Abstract, design constraints. PMID 25196832. DOI 10.1111/biom.12226. Indexed abstract.
 
 ## S13 · Fictional LUMEN-301 study
 

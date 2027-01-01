@@ -47,12 +47,16 @@ function home(){
  const estimates=['Position along a trajectory','Local change in expression','Predicted endpoint'];
  const captions=[`<strong>${num(A.times[i][0],3)}</strong> on the DPT scale from an Ngn3-low origin.`,`Cpe has a ${val>0?'positive':val<0?'negative':'zero'} fitted derivative of <strong>${val>0?'+':''}${num(val,3)}</strong> in model units.`,`<strong>${A.ends[m]} · ${pct(fates[i][m])}</strong> has the most mass among four modeled endpoints.`];
  return `<section class="hero"><div>${eyebrow('Single-cell RNA sequencing')}<h1>Single-cell <i>trajectories</i></h1>
- <p class="lead">Pseudotime orders cells, RNA velocity estimates local change and a fate model predicts possible outcomes. The same pancreatic progenitor illustrates all three.</p>
- <div class="actions">${link('Follow one cell',pcase('pancreas',i),'go')}${link('Choose a method','tools')}</div></div>
+ <p class="lead">${cellName(i)} has diffusion pseudotime <b>${num(A.times[i][0],3)}</b> from Ngn3-low cell ${A.audit.roots[0]+1} and <b>${num(A.times[i][1],3)}</b> from Ngn3-high cell ${A.audit.roots[1]+1}. Only the starting cell changes. Both estimates use the same graph of ${count(A.xy.length)} pancreatic cells.</p>
+ <div class="actions">${link('Compare starting cells',pcase('pancreas',i),'go')}${link('Choose a method','tools')}</div></div>
  <figure class="field"><div class="fighead"><div class="figtitle">Mouse pancreas <span class="unit">· E15.5</span></div>${tabs('view','Map layer',modes,mode,true)}</div>
  ${chart('hero','UMAP of 2,531 endocrine cells. Select a point to follow it across the three estimates.',opts,'map')}
  <figcaption class="figfoot"><span class="row">${dot(colors[A.group[i]])}<b>${cellName(i)} · ${selected}</b><span class="figureHidden">${mode?explanation:'2,531 cells'}</span></span><a href="#${pcase(D.cases[mode===3?2:mode===2?1:0].id,i)}" class="link">Inspect ${arr}</a></figcaption></figure></section>
- <section class="section"><div class="sectionhead"><h2>Three estimates for one cell</h2><span class="unit">${cellName(i)} / ${selected}</span></div>
+ <section class="section">
+ <h2>One time point, two origins</h2>
+ <p>The <a class="evidence-link" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132188">mouse pancreas study</a> sampled cells at several ages. This graph uses only embryonic day 15.5 from the <a class="evidence-link" href="https://cellrank.readthedocs.io/en/stable/api/_autosummary/datasets/cellrank.datasets.pancreas.html">processed CellRank release</a>. An origin has a distance of zero from itself. A value halfway along the scale need not mark the midpoint of development. ${refHTML([1,2,4,16])}</p>
+ <p>RNA velocity estimates local change. A model that accumulates transitions predicts which endpoint a cell may reach first. The experiment did not follow this cell’s descendants.</p>
+ <div class="sectionhead"><h2>Three estimates for one cell</h2><span class="unit">${cellName(i)} / ${selected}</span></div>
  <div class="qgrid">${estimates.map((q,j)=>`<a class="qcard" href="#${pcase(D.cases[j].id)}" style="--tone:${tones[j]}"><div class="row"><span class="tag">${D.cases[j].tag}</span><span class="arrow">${arr}</span></div><h3>${q}</h3><figure>${estimatePlot(j,i)}</figure><p class="small">${captions[j]}</p></a>`).join('')}</div>
  ${sourceLabel([1,4,6,50,51],['Select any mapped cell to update all three estimates.','Light to dark shows increasing diffusion pseudotime.','Arrows average projected displacements in local display bins.','Color shows the largest modeled fate. The cards give its probability.'][mode])}</section>
  <section class="section"><div class="sectionhead"><h2>Investigations</h2>${link('Browse all eight','cases')}</div>${cards()}</section>

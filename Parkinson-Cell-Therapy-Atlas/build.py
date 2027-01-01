@@ -94,6 +94,7 @@ def archive(entries: dict[str, bytes]) -> bytes:
 
 def references(sources: list) -> bytes:
     lines = ["# Parkinson’s cell therapy atlas | Public sources", "",
+             "Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)", "",
              "Reviewed 28 December 2026. Numbers match the reader and guide. Some titles are shortened. Registry dates refer to the version shown.", ""]
     for s in sources:
         lines.extend([f"{s['number']}. [{s['title']}]({s['url']}) · {s['by']} · {s['date']} · {s['kind']}. "

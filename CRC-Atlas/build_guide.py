@@ -159,7 +159,7 @@ class Guide:
         self.pdf = Canvas(stream, pagesize=letter, pageCompression=1, invariant=1,
                           initialFontName=BODY, lang="en-US")
         self.pdf.setTitle("Colorectal cancer | CRC Atlas reference guide")
-        self.pdf.setAuthor("CRC Atlas")
+        self.pdf.setAuthor("Benjamin Lewis")
         self.pdf.setSubject(f"Adult colorectal adenocarcinoma · Evidence through {DATE}")
         self.pdf.setCreator("CRC Atlas")
         self.pdf.setDateFormatter(lambda *_: "D:20261228120000Z")
@@ -586,11 +586,11 @@ class Guide:
         self.rect(0, 0, W, H, PAPER)
         self.line(L, 50, R, 50, BLUE, 1)
         self.text(L, 28, "CRC   /   ATLAS", 11.3, BOLD, BLUE)
-        self.text(R, 29, "ILLUSTRATED REFERENCE GUIDE", 9.6, BOLD, MUTED, "right")
+        self.text(R, 29, "Benjamin Lewis   ·   Scientific reviews", 9.6, BOLD, MUTED, "right", link="https://gitbenlewis.github.io/reviews/")
         end = self.text(L - 1, 78, "Colorectal", 58, SERIF, NAVY)
         self.text(end + 13, 78, "cancer", 58, ITALIC, RUST)
-        self.text(L, 157, "Two tumors have the same repair defect.", 16.2, SERIF, NAVY)
-        self.text(L, 180, "Recurrence and sustained response", 17, ITALIC, TEAL)
+        self.text(L, 157, "Deficient mismatch repair in two stage III tumors", 16.2, SERIF, NAVY)
+        self.text(L, 180, "Recurrence after surgery and response in situ", 17, ITALIC, TEAL)
         self.bowel(64, 191, .75)
         self.line(L, 348, 150, 348, BLUE, 1.1)
         self.line(150, 348, 181, 361, BLUE, 1.1)
@@ -607,7 +607,7 @@ class Guide:
         self.text(L, 583, "Front view   /   Two fictional cases", 9.3, BOLD, MUTED)
         self.citations(R, 584, ["b-anatomy"], align="right")
         self.line(L, 607, R, 607)
-        self.figure_link("opening", L, 624, "Begin with cases A and B")
+        self.figure_link("opening", L, 624, "Cases A and B")
         self.figure_link("contents", 246, 624, "Chapters")
         self.figure_link("index", 370, 624, "Figures, cases and sources")
         self.line(L, 652, R, 652)
@@ -625,12 +625,12 @@ class Guide:
              [("Surgery", "The ascending colon primary is removed."),
               ("Randomization", "Start measuring disease-free survival."),
               ("Follow-up", "Record recurrence or death, or censor at the last eligible assessment.")],
-             "There is no intact primary left to shrink. The comparison concerns time to an event in randomized groups."),
+             "Three-year disease-free survival among 712 randomized patients was 86.3% with atezolizumab plus chemotherapy and 76.2% with chemotherapy alone."),
             (393, ROSE, RUST, "e-rectum", "B   /   A rectal tumor remains", "AZUR-1",
              [("Last dose", "The rectal primary was initially in place."),
               ("First qualifying exam", "Start at the first assessment after the last dose that shows a complete clinical response."),
               ("12 months later", "Determine whether the clinical response has persisted for a year.")],
-             "A sustained clinical response is a follow-up finding. It cannot establish pathological clearance without a resection specimen."),
+             "Independent central review confirmed sustained clinical response in 54 of 116 after dostarlimab (47%, 95% CI 37–56% in the label)."),
         ):
             row = record(self.d["cases"], case)
             self.rect(L, y, WIDTH, 37, chart)
@@ -649,7 +649,7 @@ class Guide:
             self.paragraph(L + 12, y + 182, 359, note, 10.3, 13.4, BODY, MUTED)
             self.citations(R - 12, y + 185, row["refs"], align="right")
         self.band(641, "Time origin, outcome and follow-up",
-                  "The two schematic timelines differ in their starting points, event definitions and required follow-up. Comparing their percentages would not compare treatments.", height=86)
+                  "The percentages describe different studies and outcomes. An intact rectum permits repeated clinical assessments. A pathological complete response requires examination of a resection specimen.", height=86)
 
 
     def layers(self):

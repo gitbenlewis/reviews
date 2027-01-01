@@ -251,14 +251,27 @@ function siteView(id,home=false,requestedLayer){
   view.innerHTML=(home?'':sectionNav('sites'))+
     `<section class="atlas-front ${home?'start':'site-detail'}">
       <div class="cover-text">
-        ${home?`<div class="eyebrow">An illustrated review</div>
+        ${home?`<div class="eyebrow">Spatial pathology</div>
           <h1>Pancreatic ductal <br><em>adenocarcinoma</em></h1>
-          <p class="intro">The cells captured in a pancreatic biopsy influence which tumor variants a DNA test can detect. </p>
-          <div class="start-links">${go('chapter/1','Start reading','primary-button')}${arrow('chapters','All '+D.chapters.length+' chapters')}</div>
-          <div class="review-date">Evidence through 22 December 2026</div>
+          <p class="intro">The estimated probability of finding an M2-like macrophage within 20 µm of a tumor cell varied across resections. Higher proximity was associated with shorter disease-free survival. ${cite(['b-p33262135'])}</p>
+          <div class="spatial-estimate">
+            <strong>Adjusted HR 1.72 <span>95% CI 1.14–2.60</span></strong>
+            Highest versus lowest quartile of proximity within each center. Each quartile contained 73 patients. The 292 patients in this analysis came from a cohort of 305 upfront resections.
+          </div>
+          <div class="start-links">${go('labs/spatial','Tissue neighborhoods','primary-button')}${arrow('chapters','All chapters')}</div>
           ${go('downloads','Guide and downloads','mobile-guide')}`:
         heading('Anatomy','Inside the pancreas','Choose a region or switch to the ducts and vessels. The plate shows selected landmarks from the front with the stomach removed from view.')}
       </div>
+      ${home?`<figure class="field-example">
+        <div class="eyebrow">Constructed field · No distance scale</div>
+        ${window.PdacLabs.neighborhood(D.spatial[0],'all')}
+        <figcaption>Orange epithelial cells, green fibroblasts and purple immune cells illustrate a community inferred from expression data. The icons have no patient coordinates or M2 assignments. The hazard ratio comes from a separate imaging study. ${cite(['b-p35902743','b-p33262135'])}</figcaption>
+      </figure>
+    </section>
+    <section class="atlas-front site-detail">
+      <div class="cover-text"><div class="eyebrow">Anatomical context</div><h2>Biopsy site and tissue composition</h2>
+      <p class="intro">A needle can sample an epithelial focus or the surrounding stroma. The resulting tumor fraction affects the variants detectable in mixed DNA. ${cite(['b-p28810144','e-absolute'])}</p>
+      ${arrow('labs/purity','Tumor fraction and detection')}</div>`:''}
       ${organPlate()}
       <div id="site-result" aria-live="polite"></div>
     </section>
@@ -297,7 +310,7 @@ function siteView(id,home=false,requestedLayer){
     ${home||parent?'':`<div class="site-notes">${fields(site,{clue:'Finding',comparison:'Comparison'})}${limit(site)}
       ${links([['chapter/1','Read about anatomy'],['chapter/15','Imaging and staging'],['specimens','Examine a biopsy']])}</div>`}`;
     if(save)replace(page+'/'+site.id+(site.id==='b-duct'&&layer.id==='ducts'?'/ducts':''));
-    if(!home)document.title=site.name+' · PDAC Atlas';
+    if(!home)document.title=site.name+' · PDAC Atlas · Benjamin Lewis';
   }
   $('[data-layer="regions"]').parentElement.onclick=e=>{
     const b=e.target.closest('[data-layer]');
@@ -411,7 +424,7 @@ function variants(id){
       ['chapter/5','Read about KRAS']
     ]:[['labs/cohorts','Inspect cohort data'],['assays/b-dna','Read the test conditions']];
     menu.value=row.id;
-    document.title=row.gene+' '+row.alteration+' · PDAC Atlas';
+    document.title=row.gene+' '+row.alteration+' · PDAC Atlas · Benjamin Lewis';
     article.dataset.record=row.id;
     article.innerHTML=`<div class="smallcap">${esc(row.role)}</div>
       <h2>${esc(row.gene)} ${esc(row.alteration)}</h2>
@@ -487,7 +500,7 @@ function pathways(id){
     const key=r.id.slice(7),icons=pathwayIcons(key),n=reading[key];
     menu.value=r.id;
     $$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===r.id)));
-    document.title=r.name+' · PDAC Atlas';
+    document.title=r.name+' · PDAC Atlas · Benjamin Lewis';
     article.dataset.record=r.id;
     article.innerHTML=`<h2>${esc(r.name)}</h2><p>${esc(r.stimulus)}</p>
       <figure><ol class="path-strip">${r.steps.map((s,i)=>`<li>

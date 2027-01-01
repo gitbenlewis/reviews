@@ -51,7 +51,7 @@ class Book:
         self.buffer = BytesIO()
         self.c = Canvas(self.buffer, pagesize=(W, H), invariant=1, pageCompression=1)
         self.c.setTitle("Chromatin and epigenomics | Chromatin Atlas")
-        self.c.setAuthor("Chromatin Atlas")
+        self.c.setAuthor("Benjamin Lewis")
         self.c.setSubject("Public NGS measurements, quality control and interpretation")
         self.n = 0
         self.y = 0
@@ -141,7 +141,10 @@ class Book:
         self.text("Chromatin &", M, 166, 60, SERIF, "#faf8ef")
         self.text("epigenomics", M, 230, 60, ITALIC, MINT)
         self.y = 274
-        self.para("A field guide to interpreting public sequencing data", 16, color="#e3edef")
+        self.para("Benjamin Lewis    /    Selected methods review", 11.5, color=MINT, font=BOLD)
+        self.y = 316
+        self.para("In the K562 β-globin region, two ATAC-seq intervals overlap the HBG1 transcript. Only one summit falls inside it.", 14, width=440, step=19, color="#e3edef")
+        self.text("The boundary at HBG1    >", M, 368, 11.5, BOLD, MINT, "locus")
         self.c.drawImage(ImageReader(BytesIO(art)), 227, 119, 338, 338, mask="auto")
         for i, (title, target) in enumerate([("Chromatin accessibility", "A01"), ("Histone modifications", "H01"),
                                             ("DNA methylation", "M01"), ("3D genome structure", "D01")]):
@@ -149,7 +152,9 @@ class Book:
             self.text(title, M+26, 401+i*43, 13.2, SANS, "#ffffff", target)
         self.text("PDB 1KX5  /  Illustrative colors", 357, 690, 9, SANS, MINT, f'src-{self.refs["pdb"]}')
         self.box(M, 714, WIDTH, 1, "#385567")
-        self.text("REVIEWED    /    28 DECEMBER 2026", M, 750, 9, BOLD, "#c8dcdc")
+        self.text("Evidence through 28 Dec 2026", M, 750, 9, BOLD, "#c8dcdc")
+        self.text("Scientific reviews", 226, 750, 9, BOLD, MINT, url="https://gitbenlewis.github.io/reviews/")
+        self.text("Methods & sources", 337, 750, 9, BOLD, MINT, url="https://gitbenlewis.github.io/reviews/#methodology")
         self.text("Open contents   >", 475, 750, 10, BOLD, MINT, "contents")
         self.y = 0
 
@@ -180,7 +185,7 @@ class Book:
     def dashboards(self):
         self.page("locus", "Five signals in the β-globin region", "K562    /    Locus", outline=True)
         locus = self.d["locus"]
-        self.para("GRCh38, chr11:5,230,001–5,310,000. A shared cell-line label allows a coordinate comparison. Separate experiments can differ in cell composition and handling.")
+        self.para("GRCh38, chr11:5,230,001–5,310,000. The BED interval [5,230,000, 5,310,000) covers the same 80 kb. Cell composition and handling can differ across K562 experiments.")
         self.y += 12
         self.label("Fold change over control  /  100 bp means, separate scales")
         palette = [TEAL, ORANGE, BLUE, PURPLE, "#55742b"]
@@ -205,11 +210,14 @@ class Book:
         self.para(f"ATAC and H3K27ac share {x[1]:,} of {x[0]:,} ATAC-covered bases ({x[2]:.2f}%). "
                   f"Adding H3K4me3 leaves {x[3]:,} bases. This establishes overlap of the chosen maps. "
                   "Cell-level co-occurrence and regulatory effects need additional evidence.")
-        self.y += 14
-        self.para("The H3K27me3 signal file has measurements here even though the selected peak file "
-                  "has no overlapping intervals. Compare the axis ranges before inferring signal strength.")
-        self.text("Reproduce the intersection   >   X20", M, 685, 10.5, BOLD, TEAL, "X20")
-        self.refs_line([k for t in locus["tracks"] for k in (t["id"], t["signal"])])
+        self.y += 8
+        self.para("H3K27me3 has measurable signal here despite the absence of overlapping peak calls.", size=10.6)
+        self.y += 6
+        self.label("Two intervals, one summit inside HBG1")
+        self.para("The reverse-strand transcript ENST00000330597.5 spans [5,248,268, 5,249,857) in BED coordinates. Peak_9228 starts at 5,249,508 and spans the transcription start. Its summit at 5,249,958 lies 102 bp upstream. The other summit at 5,249,272 lies inside the transcript.", size=10.3, step=14)
+        self.text("ENCFF333TAT   /   K562 ATAC-seq", M, 701, 10, BOLD, TEAL, url="https://www.encodeproject.org/files/ENCFF333TAT/")
+        self.text("Reproduce the intersection   >   X20", M+266, 701, 10, BOLD, TEAL, "X20")
+        self.refs_line(["ens"]+[k for t in locus["tracks"] for k in (t["id"], t["signal"])], y=727)
 
         self.page("atac", "Quality across ATAC-seq libraries", "K562    /    ATAC-seq")
         self.para("These three biological replicate alignments share a pooled pseudoreplicated peak file. "

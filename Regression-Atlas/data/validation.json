@@ -350,7 +350,7 @@
       "author": "Iba K, Shinozaki T, Maruo K and Noma H",
       "year": "2020",
       "url": "https://arxiv.org/pdf/2003.03004",
-      "locator": "arXiv 2003.03004, pp. 10–11, Harrell’s bias correction. The article uses a higher-is-better score. The lesson uses loss."
+      "locator": "arXiv 2003.03004, pp. 10–11, Harrell’s bias correction. The article uses a higher-is-better score. The example uses loss."
     },
     {
       "id": "B45",
@@ -423,13 +423,37 @@
       "year": "2024",
       "url": "https://www.tripod-statement.org/wp-content/uploads/2024/04/TRIPODAI-Supplement.pdf",
       "locator": "Expanded checklist dated 7 February 2024, items 11–12 and 20–26. Data partitions, reproducibility, subgroup performance and limitations."
+    },
+    {
+      "id": "B54",
+      "title": "Regression Models and Life-Tables",
+      "author": "David R. Cox",
+      "year": "1972",
+      "url": "https://academic.oup.com/jrsssb/article/34/2/187/7027194",
+      "locator": "JRSS B 34, 187–202. Abstract, multiplicative hazard and conditional likelihood. DOI 10.1111/j.2517-6161.1972.tb00899.x. For Efron ties see the coxph manual."
+    },
+    {
+      "id": "B55",
+      "title": "Bias in error estimation when using cross-validation for model selection",
+      "author": "Sudhir Varma and Richard Simon",
+      "year": "2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1397873/",
+      "locator": "BMC Bioinformatics 7, 91. Methods and Results, nested cross-validation and simulations under the null and alternative. The atlas uses its own simulations."
+    },
+    {
+      "id": "B56",
+      "title": "Bootstrapping of Time Series",
+      "author": "R boot package",
+      "year": "R manual",
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/boot/html/tsboot.html",
+      "locator": "tsboot, Arguments, l, sim and endcorr. For the noncircular seven-day resampling in this analysis see block_interval in analysis/forecast.py."
     }
   ],
   "lessons": [
     {
       "id": 26,
       "title": "Interpolation and overfitting",
-      "lead": "A flexible curve can learn the shape of the rush and the one-off error in the same pass.",
+      "lead": "The interpolating curve fits day one exactly and misses noon on day two by two arrivals. A quadratic misses by about one.",
       "explain": [
         "Imagine five hourly arrival counts centered on noon. The first day reads 4, 7, 10, 7, 4. A second day reads 4, 7, 8, 7, 4. Fit only the first day. A constant misses both the peak and the quiet hours. This persistent error illustrates underfitting.",
         "A fourth-degree polynomial has enough freedom to pass through every training point. It repeats the entire noon spike on day two. This is overfitting in miniature. A quadratic has room for a peak while forcing the five predictions to share a shape."
@@ -470,12 +494,14 @@
       "refs": [
         "B1"
       ],
-      "lab": 9
+      "lab": 9,
+      "primary": "B1",
+      "origin": "Worked illustration"
     },
     {
       "id": 27,
       "title": "Smoothing and local information",
-      "lead": "The width of a neighborhood controls which observations can pull a smooth curve up or down.",
+      "lead": "Three nearby observations give a local estimate of nine. The weights control which neighboring hours shape that estimate.",
       "explain": [
         "Consider an illustrative count of 6 arrivals at 11 am, 8 at noon and 14 at 1 pm. To estimate a typical noon, fit a small line centered there. Give close observations more weight. Repeat at each target time. LOESS fits such local polynomials, using a span to set the neighborhood.",
         "A spline joins polynomial pieces at points called knots. A cubic smoothing spline trades squared error against the integrated square of its second derivative. That penalty charges for bending. A generalized additive model (GAM) can combine a smooth hour effect with a smooth seasonal effect and a weekday indicator.",
@@ -519,12 +545,14 @@
         "B3",
         "B4"
       ],
-      "lab": 9
+      "lab": 9,
+      "primary": "B2",
+      "origin": "Worked illustration"
     },
     {
       "id": 28,
       "title": "Bagging, forests and boosting",
-      "lead": "Bagging averages predictions from parallel fits. Boosting adds corrections in sequence.",
+      "lead": "One split cuts the squared error sum from 40 to four. Forests average many trees, while boosting fits successive corrections.",
       "explain": [
         "Suppose four counters report 2, 4, 8 and 10 rentals at increasing distances along a route. A regression tree can split the route after counter two. Each terminal region, called a leaf, predicts its own training mean under squared loss. A later split can depend on the earlier branch, capturing an interaction.",
         "A single tree can move a split when one point changes. Bagging fits many trees to samples drawn with replacement and averages their predictions. A random forest can also restrict each split to a random subset of predictors. Less correlated trees can cancel more of one another’s errors."
@@ -578,12 +606,14 @@
         "B5",
         "B6"
       ],
-      "lab": 2
+      "lab": 2,
+      "primary": "B6",
+      "origin": "Worked illustration"
     },
     {
       "id": 29,
       "title": "Quantiles under asymmetric costs",
-      "lead": "The loss function determines whether a useful prediction is a mean, a median or a more cautious percentile.",
+      "lead": "A costly late delivery shifts the preferred prediction toward an upper quantile of travel time.",
       "explain": [
         "Consider five illustrative delivery delays of 2, 3, 4, 5 and 36 minutes. The mean is 10 and the median is 4. Squared error favors the mean. Absolute error favors the median. Huber loss is quadratic near zero and grows linearly beyond a chosen cutoff, limiting the pull of a large residual.",
         "Now suppose an unused minute costs one unit while each minute beyond the allowance costs nine. Predicting the middle would leave expensive shortages. Quantile regression estimates a conditional percentile and can let that percentile change with distance, route or traffic."
@@ -616,12 +646,14 @@
       "refs": [
         "B7"
       ],
-      "lab": 4
+      "lab": 4,
+      "primary": "B7",
+      "origin": "Worked illustration"
     },
     {
       "id": 30,
       "title": "Coverage across delivery routes",
-      "lead": "An interval can cover enough observations overall while failing most customers on one route.",
+      "lead": "An interval can reach its overall coverage target and still miss most deliveries on one route.",
       "explain": [
         "Start with a fixed delay predictor. Reserve separate calibration deliveries and compute the absolute miss on each. Split conformal prediction uses an upper rank of these misses to choose a margin around the next prediction. The interval concerns one new delivery. A confidence interval for the mean answers a different question.",
         "Assume the calibration and next delivery are exchangeable, meaning their joint distribution is unchanged by relabeling them. Without ties, the new miss has equal chance to occupy each rank among n + 1 misses. This gives a marginal guarantee over calibration and future cases. Ties can make coverage conservative."
@@ -662,12 +694,14 @@
       "refs": [
         "B8"
       ],
-      "lab": 9
+      "lab": 9,
+      "primary": "B8",
+      "origin": "Worked illustration"
     },
     {
       "id": 31,
       "title": "Repeated visits and dependence",
-      "lead": "Repeated measurements sharpen a person’s average while leaving the number of independent people unchanged.",
+      "lead": "For six people with four visits each, correlation of 0.2 gives the mean the precision of just 15 independent observations.",
       "explain": [
         "Imagine six independently sampled people using the same instrument. One tends to score high on every visit. A second tends to score low. A persistent personal offset creates positive correlation even when each visit has fresh measurement noise. Counting every row as independent understates uncertainty about the population mean.",
         "To isolate that effect, assume equal visit counts, a common variance and correlation ρ for every pair of visits from one person. Compare the precision of the grand mean with that of a mean from independent observations of the same variance. This comparison gives an effective sample size."
@@ -715,12 +749,14 @@
         "B9",
         "B10"
       ],
-      "lab": 14
+      "lab": 14,
+      "primary": "B9",
+      "origin": "Worked illustration"
     },
     {
       "id": 32,
       "title": "Partial pooling and sample size",
-      "lead": "Partial pooling lets a longer history carry more weight when separating a personal baseline from measurement noise.",
+      "lead": "One measurement at 15 moves the pooled estimate from ten to eleven. Sixteen measurements averaging 15 move it to fourteen.",
       "explain": [
         "Treat 10 as the known population mean in an illustrative score model. Complete pooling predicts 10 for everyone. Separate estimates predict each person’s own average, here 15. A random intercept adds a persistent personal deviation to the common mean. It gives a middle course when individuals plausibly come from the same population.",
         "Suppose personal deviations are Gaussian with variance 1 and visit errors are independent Gaussian draws with variance 4, independent of those deviations. Two visits from a person share only the personal deviation. Their covariance is 1 and each variance is 5. The intraclass correlation is 1/5 = 0.2."
@@ -770,12 +806,14 @@
         "B10",
         "B11"
       ],
-      "lab": 13
+      "lab": 13,
+      "primary": "B11",
+      "origin": "Worked illustration"
     },
     {
       "id": 33,
       "title": "Random slopes and crossing trajectories",
-      "lead": "A random slope lets a person’s rate of change differ from the population trend.",
+      "lead": "One person starts higher and gains less each week. A random slope lets the two fitted trajectories cross.",
       "explain": [
         "A random intercept moves a straight trajectory up or down. Every line still has the same slope. Add a random slope and people can diverge or cross. The covariance between intercept and slope asks whether those starting higher tend to change faster or slower. Its value depends on where time zero falls.",
         "Draw the grouping structure before fitting. Visits belong to people. People can be nested in sites if each attends one site. Raters who score several people, with each person seen by several raters, are crossed with people. A crossed model can assign a separate shift to each rater."
@@ -834,12 +872,14 @@
         "B12",
         "B13"
       ],
-      "lab": 14
+      "lab": 14,
+      "primary": "B13",
+      "origin": "Worked illustration"
     },
     {
       "id": 34,
       "title": "Convergence and singular fits",
-      "lead": "Convergence describes a numerical search. A singular fit describes the estimated covariance structure.",
+      "lead": "A numerical optimizer can converge with a variance estimate on the boundary. A singular covariance fit needs a separate check.",
       "explain": [
         "Maximum likelihood (ML) fits the data under a probability model, integrating over random effects. Restricted maximum likelihood (REML) estimates variance components from information left after accounting for the fixed effects. Compare a linear and curved fixed trend by ML on identical observations with the same random structure. Changing the trend changes what REML removes.",
         "A model can converge at a boundary. A zero random slope variance or perfect intercept–slope correlation can leave fewer independent directions of variation than requested. Inspect the covariance matrix, number of independent subjects and spread of visit times. A small study may have little information about individual slopes.",
@@ -884,12 +924,14 @@
         "B15",
         "B16"
       ],
-      "lab": 14
+      "lab": 14,
+      "primary": "B15",
+      "origin": "Worked illustration"
     },
     {
       "id": 35,
       "title": "Predictions for new and returning people",
-      "lead": "For a new person, predictions average over possible personal effects. For a returning person, previous observations update their weights.",
+      "lead": "A first success shifts the weight on the higher-probability group to five sixths. A new person has no such history.",
       "explain": [
         "A generalized linear mixed model (GLMM) puts random effects inside the link equation. A logistic GLMM describes odds conditional on the personal effect. A new person’s probability mixes those conditional probabilities. The inverse logit bends, so inserting a zero random effect generally gives a different answer.",
         "Generalized estimating equations (GEE) can model the population-average probability directly. A working correlation describes dependence among visits. With a correct marginal mean and enough independent groups, robust sandwich standard errors allow some misspecification of that correlation. This approach does not supply a fitted random intercept for each returning person."
@@ -924,12 +966,14 @@
         "B18",
         "B19"
       ],
-      "lab": 14
+      "lab": 14,
+      "primary": "B17",
+      "origin": "Worked illustration"
     },
     {
       "id": 36,
       "title": "Entry, censoring and time at risk",
-      "lead": "The risk set at an event time depends on entry, last observation and event status.",
+      "lead": "Eight people are at risk on day three. After three exits and one new entry, six contribute to the day-five comparison.",
       "explain": [
         "Start the clock at a common milestone, such as enrollment. Right censoring says follow-up ended while the event time remained unknown. Delayed entry means observation began after the clock started. Someone who enters on day four had to remain event-free until then. Counting those first four days as observed can distort survival.",
         "The survival example follows ten fictional people from a common origin. A through H enter on day zero. I enters on day four and J on day six. A and B have events on day three, D on five, F on seven, I on eight and G on nine. C is censored on three, E on six, H and J on ten."
@@ -979,12 +1023,14 @@
         "B23",
         "B33"
       ],
-      "lab": 15
+      "lab": 15,
+      "primary": "B20",
+      "origin": "Worked illustration"
     },
     {
       "id": 37,
       "title": "Kaplan–Meier and Cox risk sets",
-      "lead": "Kaplan–Meier multiplies conditional survival fractions. Cox regression uses the covariates of those who had events relative to those at risk.",
+      "lead": "Two deaths among eight people lower survival to 75%. The Efron calculation also adjusts the Cox denominator for that tie.",
       "explain": [
         "At each distinct event time, let n count those at risk and d count events. The fraction making it through that step is 1 − d/n. Multiply by survival just before the step to obtain the Kaplan–Meier estimate. A censoring alone leaves the curve level and changes later denominators.",
         "The Cox model writes the instantaneous event rate as h₀(t) exp(xβ). Its baseline h₀(t) can change freely. With one event, conditioning on an event in the risk set cancels the common baseline. The resulting partial likelihood compares the observed person’s relative hazard with the sum across the risk set."
@@ -1021,14 +1067,17 @@
       "refs": [
         "B22",
         "B24",
-        "B25"
+        "B25",
+        "B54"
       ],
-      "lab": 15
+      "lab": 15,
+      "primary": "B54",
+      "origin": "Worked illustration"
     },
     {
       "id": 38,
       "title": "Hazard ratios and absolute survival",
-      "lead": "Absolute survival requires the reference survival at the same horizon as well as the hazard ratio.",
+      "lead": "The same hazard ratio implies different changes in survival when the reference survival changes.",
       "explain": [
         "A hazard is an instantaneous event rate among people still at risk. Under proportional hazards, comparing two fixed profiles within one stratum cancels their shared baseline hazard. The hazard ratio (HR) remains constant over time. It describes an association here. It cannot establish a treatment benefit or a doubling of survival time.",
         "Specify the contrast. A log hazard coefficient per year must be multiplied by ten before exponentiating for a decade. Reversing a comparison takes the reciprocal. For a log contrast with standard error s, exponentiate both ends of the approximate 95% interval formed by adding and subtracting 1.96s."
@@ -1066,14 +1115,17 @@
       "refs": [
         "B24",
         "B25",
-        "B26"
+        "B26",
+        "B54"
       ],
-      "lab": 16
+      "lab": 16,
+      "primary": "B54",
+      "origin": "Worked illustration"
     },
     {
       "id": 39,
       "title": "Time-varying hazard ratios",
-      "lead": "A changing hazard ratio can reverse an early survival advantage. The curves meet when accumulated hazards catch up.",
+      "lead": "The hazards change order on day 30 in this example. The cumulative hazards meet 15 days later.",
       "explain": [
         "Start with two hypothetical groups. The reference hazard stays at 0.02 per day. The other hazard is 0.01 per day through day 30 and 0.04 thereafter. Group membership stays fixed while its coefficient changes. A time-varying covariate is different. For instance, a person can start a program during follow-up.",
         "At each event, a Schoenfeld residual compares the event covariate with its risk-weighted expectation. Plot scaled residuals against transformed time and examine a smooth trend alongside the proportional hazards test. A systematic slope challenges a constant effect. Check covariate shape with martingale residuals and influential observations with estimated changes in coefficients upon deletion.",
@@ -1123,14 +1175,17 @@
         "B25",
         "B27",
         "B28",
-        "B29"
+        "B29",
+        "B54"
       ],
-      "lab": 16
+      "lab": 16,
+      "primary": "B27",
+      "origin": "Worked illustration"
     },
     {
       "id": 40,
       "title": "Competing events and cumulative incidence",
-      "lead": "A competing event removes the chance of a later first failure. Absolute probability must account for both exits.",
+      "lead": "By year two, 17% have failed. Treating retirements as censoring gives 19% for a different quantity.",
       "explain": [
         "A cause-specific hazard describes failure among machines still operating. Cumulative incidence gives the probability of failure first by a chosen time. At each event time the Aalen–Johansen estimator adds the failure fraction multiplied by the probability of still operating just beforehand.",
         "For time to either exit, the time scale itself may matter. An accelerated failure time model shifts log event time. With a common error distribution, a coefficient of ln(1.2) multiplies time quantiles by 1.2. Restricted mean survival time integrates survival through a chosen horizon, giving expected time free of the defined event up to that point."
@@ -1182,12 +1237,14 @@
         "B31",
         "B32"
       ],
-      "lab": 16
+      "lab": 16,
+      "primary": "B30",
+      "origin": "Worked illustration"
     },
     {
       "id": 41,
       "title": "Fold size and repeated validation",
-      "lead": "More folds let each fit use more data. Repeating a split reveals how the partition affects the result.",
+      "lead": "Repeating five-fold validation three times gives 60 predictions for 20 people. Each person contributes three correlated errors.",
       "explain": [
         "Assume twenty people, one row each, sampled independently from the intended population. Set four aside and fit on sixteen. This holdout is cheap. A single unusual person in the four could dominate the score. With five-fold cross-validation, make five groups of four and rotate which group stays out.",
         "Ten folds leave two people out each time. Leave-one-out uses nineteen for fitting and one for assessment. Its training size nearly matches the eventual full-data fit. Its training sets overlap heavily, and an individual assessment cannot support a metric that needs both outcome classes.",
@@ -1234,12 +1291,14 @@
         "B35",
         "B49"
       ],
-      "lab": 17
+      "lab": 17,
+      "primary": "B35",
+      "origin": "Worked illustration"
     },
     {
       "id": 42,
       "title": "Validation on unseen speakers",
-      "lead": "Holding out every recording from a speaker measures transfer to people absent from training.",
+      "lead": "Mean absolute error rises from 6.57 to 7.03 motor-score points when assessment excludes each speaker from training.",
       "explain": [
         "The UCI Parkinsons Telemonitoring file contains 5,875 recordings from 42 participants. The outcome here is an interpolated motor score on the Unified Parkinson’s Disease Rating Scale. A recording need not coincide with a clinical examination. The task estimates the supplied score from 16 acoustic measures. It cannot establish future clinical accuracy.",
         "In every shuffled row fold, all 42 people appear in both training and assessment. Six grouped folds keep each participant intact. To assess a new site, withhold an entire site at a time and inspect variation across sites. Respect the same grouping rule in any tuning loop.",
@@ -1279,12 +1338,14 @@
         "B34",
         "B36"
       ],
-      "lab": 17
+      "lab": 17,
+      "primary": "B36",
+      "origin": "UCI voice recordings · Original analysis"
     },
     {
       "id": 43,
       "title": "Rolling and expanding windows",
-      "lead": "A known past outcome can inform a new one-day forecast when the update schedule and reporting delay allow it.",
+      "lead": "The first 270 eligible dates end on 4 October 2011. Each subsequent forecast uses only earlier observations for fitting.",
       "explain": [
         "Each forecast uses information available at the start of that day. In the bike example, yesterday’s total is assumed final by then. The calendar and earlier totals are available. Today’s realized weather and end-of-day counts are unavailable. The forecast advances one day at a time as each total arrives. Model parameters stay fixed within each assessment window.",
         "An expanding window retains all eligible history. A rolling window keeps a fixed recent span, trading older evidence for faster adaptation to change. A blocked split holds out contiguous dates. Check the direction too. Training on both sides of a block uses future outcomes when predicting that block."
@@ -1330,12 +1391,14 @@
         "B38",
         "B39"
       ],
-      "lab": 17
+      "lab": 17,
+      "primary": "B37",
+      "origin": "Capital Bikeshare · Original analysis"
     },
     {
       "id": 44,
       "title": "Feature selection inside the fold",
-      "lead": "Screening features with all the labels lets held-out outcomes influence every fitted model.",
+      "lead": "On shuffled outcomes, screening ten genes before splitting gives an error of 2.61. Training-only screening raises it to 4.00 on the same squared-error scale.",
       "explain": [
         "Consider the atlas simulation with 120 independent rows and 500 correlated features standing in for genes. Randomly permute the outcome across rows to break the original pairing. Among so many features, some will align with the shuffled outcome by chance. Selecting the ten best on all rows carries that alignment into every fold.",
         "Use five outer folds. In one pass, isolate 24 assessment rows. Split the remaining 96 into four inner folds. In each inner fit, use only its 72 training rows to rank features, standardize selected columns and fit ridge. Score 3, 10, 40 and 100 retained features on identical inner validation rows."
@@ -1377,14 +1440,17 @@
         "B40",
         "B41",
         "B42",
-        "B43"
+        "B43",
+        "B55"
       ],
-      "lab": 12
+      "lab": 12,
+      "primary": "B42",
+      "origin": "Simulation"
     },
     {
       "id": 45,
       "title": "Selection bias in a model search",
-      "lead": "Searching more candidates creates more opportunities to select a lucky error on the same validation data.",
+      "lead": "Among 500 candidates, mean winning validation loss falls to 0.72 while fresh loss averages 2.01 in the simulation.",
       "explain": [
         "In each draw of this atlas simulation, generate 100 independent standard normal outcomes and 500 independent sets of standard normal guesses. Pick the candidate with smallest mean squared error on the first 20 cases. Score that candidate on the other 80. Repeat the experiment 320 times.",
         "The minimum over a growing list can only fall or stay fixed. Each new case remains independent of the choice. A learning curve asks another question by changing the training sample size for a specified procedure. Plot training and validation errors together. A persistent gap may narrow with more data or a stronger penalty."
@@ -1431,14 +1497,17 @@
       "refs": [
         "B1",
         "B43",
-        "B44"
+        "B44",
+        "B55"
       ],
-      "lab": 18
+      "lab": 18,
+      "primary": "B55",
+      "origin": "Simulation"
     },
     {
       "id": 46,
       "title": "Errors on the decision scale",
-      "lead": "The scale of a prediction error determines its practical meaning. For counts, interpretation also depends on exposure.",
+      "lead": "Three errors average −0.67 arrivals. Taking absolute values first reveals a typical miss of 1.33 arrivals.",
       "explain": [
         "Three illustrative counters run for 1, 2 and 4 hours. Forecast one arrival per hour, giving expected counts of 1, 2 and 4. Observe 0, 2 and 7. For staffing, the four-hour prediction falls short by three arrivals. For rate calibration, that same miss is 0.75 arrival per hour.",
         "Take prediction minus observation to keep direction. Mean absolute error (MAE) measures the typical size of a miss. Root mean squared error (RMSE) gives extra influence to large misses. The signed mean can hide offsetting errors. Check each over time and across exposure levels."
@@ -1479,12 +1548,14 @@
       "refs": [
         "B45"
       ],
-      "lab": 8
+      "lab": 8,
+      "primary": "B45",
+      "origin": "Worked illustration"
     },
     {
       "id": 47,
       "title": "Ranking and calibration",
-      "lead": "Ranking, probability accuracy and threshold decisions require separate checks.",
+      "lead": "Two rules flag the same 16 events and four non-events. Their probability estimates can still differ in calibration.",
       "explain": [
         "The calibration example assigns ten fictional observations to each forecast of 10%, 30%, 70% and 90%. The groups have 1, 3, 7 and 9 events respectively. A calibration plot places the observed fraction against the stated probability. Here each group lands on the diagonal.",
         "Double each log-odds value, which squares the odds. The 30% forecast falls to 15.5% and 70% rises to 84.5%. Ranks and ties stay fixed. The area under the receiver operating characteristic curve (ROC AUC) stays 0.85. This is the fraction of positive–negative pairs correctly ordered, with ties counting half.",
@@ -1532,12 +1603,14 @@
         "B47",
         "B48"
       ],
-      "lab": 19
+      "lab": 19,
+      "primary": "B46",
+      "origin": "Worked illustration"
     },
     {
       "id": 48,
       "title": "Uncertainty in paired errors",
-      "lead": "Pairing errors on each visit preserves the comparison. Resampling whole people also preserves dependence among their visits.",
+      "lead": "The average error falls by 1.798 units across twelve people. One person’s error rises by 0.38.",
       "explain": [
         "An out-of-fold prediction comes from a fit that excluded the assessed unit. Keep its person, visit, fold, repeat, observed value and both predictions together. Check for missing or duplicate keys. If tuning occurred, the assessment person must also have stayed outside the inner selection process.",
         "The nested validation example has twelve simulated people with three visits each. In each of four outer folds, three people stay out. The other nine supply training data and inner penalty selection. Compare the selected ridge model with the training mean on exactly the same visits.",
@@ -1587,12 +1660,14 @@
         "B51",
         "B52"
       ],
-      "lab": 18
+      "lab": 18,
+      "primary": "B51",
+      "origin": "Worked illustration"
     },
     {
       "id": 49,
       "title": "Site mix and average performance",
-      "lead": "A change in who uses the model can change the average score even when each site’s performance stays fixed.",
+      "lead": "The Brier score rises from 0.15 to 0.19 when the share from the higher-error site increases from one half to three quarters.",
       "explain": [
         "The calibration example includes forty fictional observations. East and West each supply five observations per forecast level. Among five East observations given 30%, three events occur. Among five West observations given 30%, none occur. Pooling them produces exactly 3/10, concealing disagreement within both sites.",
         "Check sample size, event counts, calibration and loss within prespecified groups. A worse score can reflect a different mix of outcomes, measurement quality or a different predictor–outcome relationship. Small groups can also look extreme by chance. Inspect uncertainty before attributing the difference to a model defect."
@@ -1634,21 +1709,23 @@
         "B48",
         "B53"
       ],
-      "lab": 20
+      "lab": 20,
+      "primary": "B48",
+      "origin": "Worked illustration"
     },
     {
       "id": 50,
-      "title": "Evidence for a demand forecast",
-      "lead": "A credible report lets a reader reconstruct a forecast, challenge the comparison and identify where the evidence ends.",
+      "title": "Daily rental errors on future dates",
+      "lead": "Over 184 later days, ridge missed by 879.34 rentals per day on average. The weekly baseline missed by 1,129.79 and least squares by 880.10.",
       "explain": [
-        "Audit this fictional memo. It adds same-day casual and registered counts, duplicates each day across depots, shuffles the rows and chooses the best score on its test set. It reports only whether demand was positive. Flag four failures. The inputs arrive late, dates overlap, the test guided choices and the metric ignores staffing-sized misses.",
+        "A fictional memo adds same-day casual and registered counts, duplicates each day across depots, shuffles the rows and selects the best test score. Reporting only whether any rental occurred conceals four problems. Inputs arrive late, dates overlap, the test guides tuning and the score ignores the size of each error.",
         "Rebuild the UCI comparison for one city at the start of each day. Use calendar terms and finalized one-day and seven-day lags. Fit scaling on earlier data. Compare against seven days ago on identical dates. Keep the three forward development windows separate from the final period.",
         "Changing a predictor after observing the reserved scores makes those outcomes part of model development. The revised comparison is exploratory until new dates become available."
       ],
       "formula": "daily change = |ridge − actual| − |baseline − actual|",
       "math": "A negative change favors ridge. On 5 October 2011 the seasonal baseline gives 3,907 and ridge gives 3,828.60. The observed total is 4,826. The absolute errors are 919 and 997.40 rentals. Ridge loses by 78.40 on this date.",
       "worked": "Across 270 development dates, MAE is 1,038.98 for the baseline, 971.50 for boosting, 778.10 for OLS and 776.55 for scikit-learn Ridge with alpha 1. Ridge reduces MAE by 262.43 rentals versus baseline. The 1.55 difference from OLS alone gives little reason to expect a lasting advantage.",
-      "caution": "Advance the locked choice to the reserved period. Report paired uncertainty, unusually bad days, training cutoffs, data versions and the lag update rule. Test other cities separately. If the reserved outcomes inform a change, label that analysis exploratory and seek new evidence.",
+      "caution": "For ridge minus the weekly baseline, the paired error change is −250.45 rentals per day (descriptive 95% interval −483.69 to −70.10). The 2,000 seven-day block resamples condition on the fitted models and this period. They say little about other cities or tiny differences from least squares.",
       "figure": {
         "title": "Errors over time",
         "labels": [
@@ -1690,9 +1767,12 @@
         "B37",
         "B39",
         "B43",
-        "B53"
+        "B53",
+        "B56"
       ],
-      "lab": 20
+      "lab": 20,
+      "primary": "B37",
+      "origin": "Capital Bikeshare · Original analysis"
     }
   ],
   "terms": [

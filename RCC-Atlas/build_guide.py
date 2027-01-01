@@ -158,7 +158,7 @@ class Guide:
         self.pdf = Canvas(stream, pagesize=letter, pageCompression=1, invariant=1,
                           initialFontName=BODY, lang="en-US")
         self.pdf.setTitle("Renal cell carcinoma | RCC Atlas reference guide")
-        self.pdf.setAuthor("RCC Atlas")
+        self.pdf.setAuthor("Benjamin Lewis")
         self.pdf.setSubject(f"Adult renal cell carcinoma · Evidence through {DATE}")
         self.pdf.setCreator("RCC Atlas")
         self.pdf.setDateFormatter(lambda *_: "D:20261228120000Z")
@@ -399,7 +399,7 @@ class Guide:
         self.page("cover", cover=True)
         self.rect(L, 37, 29, 4, PLUM)
         self.text(L + 41, 32, "RCC   /   ATLAS", 11.5, BOLD, PLUM)
-        self.text(R, 32, "ILLUSTRATED REFERENCE GUIDE", 10, BOLD, TEAL, "right")
+        self.text(R, 32, "Benjamin Lewis   ·   Scientific reviews", 10, BOLD, TEAL, "right", link="https://gitbenlewis.github.io/reviews/")
         self.line(L, 58, R, 58)
         self.text(L - 3, 81, "Renal cell", 53, SERIF, MAROON)
         self.text(L - 3, 141, "carcinoma", 53, ITALIC, PLUM)
@@ -407,15 +407,15 @@ class Guide:
         self.kidney(202, 190, 0.77)
         self.text(L, 286, "ONE MASS", 10, BOLD, TEAL)
         self.text(L, 302, "THREE SITES", 10, BOLD, TEAL)
-        self.paragraph(L, 335, 147, "The limits of a single kidney biopsy",
+        self.paragraph(L, 335, 147, "PBRM1 in three regional biopsies",
                        17, 22, SERIF, INK)
         self.line(L, 476, L + 119, 476, PLUM, 1.3)
-        self.paragraph(L, 492, 135, "A, B and C mark samples from one fictional tumor.", 10.5, 14, BODY, MUTED)
+        self.paragraph(L, 492, 135, "Fictional mass. A tests negative, B positive and the assay fails in C.", 10.5, 14, BODY, MUTED)
         self.citations(L, 550, ["b-anatomy", "b-p29656894", "b-p25837535"])
         self.rect(0, 606, W, 186, MAROON)
-        self.text(L, 632, "Start with the specimen", 21, SERIF, WHITE, link="anatomy")
-        self.paragraph(L, 668, WIDTH, "Follow a renal mass from imaging to pathology, trace a molecular mechanism "
-                       "or examine the comparison behind a clinical trial.", 12, 16.4, BODY, WHITE)
+        self.text(L, 632, "Two compatible histories", 21, SERIF, WHITE, link="anatomy")
+        self.paragraph(L, 668, WIDTH, "C adds a SETD2 finding. Its failed PBRM1 assay leaves a change confined to B "
+                       "and one shared by B and C equally compatible with the observed calls.", 12, 16.4, BODY, WHITE)
         self.text(L, 721, "Contents    /    02", 11, BOLD, GOLD, link="contents")
         self.text(L + 145, 721, "Cases & sources    /    03", 11, BOLD, GOLD, link="index")
         self.text(L, 757, f"Evidence through {DATE}", 9.8, BODY, WHITE)

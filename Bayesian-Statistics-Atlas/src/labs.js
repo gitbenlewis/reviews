@@ -224,6 +224,7 @@ function trialView(r,s) {
   const names={fixed:'Only 20',both:'10 and 20'};
   const key=two?'Early and final':'Final only';
   return pre+(s.locked?action('unlock','Edit rule','outline'):action('lock','Save rule for comparison','outline'))
+    +paragraph(`At a true rate of 50%, this rule ${r.nullCase[s.schedule]>.05?'exceeds':'meets'} the illustrative 5% false-alarm budget. Account for both schedules’ error rates before comparing power.`)
     +metrics([key,two?`${r.early}/10 or ${r.final}/20`:`${r.final}/20`,'Smallest success counts'],['False alarm',pct(r.nullCase[s.schedule],3),'At true p = 0.5'],[s.truth>.5?'Power':'Success probability',pct(r.pr,3),'At true p = '+s.truth],['Expected sample',fmt(r.expected,3),'At selected rate'])
     +columns(figure('Probability of declaring success',graph('Decision probability versus true rate',schedules.map(k=>r.curve.map(o=>[o.p,o[k]])),{ymax:1,mark:s.truth,points:[[s.truth,r.pr]],xlabel:v=>pct(v,0),ylabel:v=>pct(v,0)}),
         'Horizontal axis is the true success rate. The dot marks the selected design and rate. The vertical axis counts studies crossing the boundary.',schedules.map(k=>names[k])),
@@ -231,7 +232,7 @@ function trialView(r,s) {
       +paragraph(two?`At p = ${s.truth}, ${pct(r.chosen.first,3)} stop early and another ${pct(r.chosen.later,3)} first succeed at the final look. Expected sample size is 20 minus ten times the early probability.`:'Every trial reaches 20 observations. Sum the binomial probabilities from the final boundary through 20.')
       +paragraph(`20,000 trials · seed 48111. ${deltaText(r.mc,r.pr,r.se)} Simulated mean sample size ${fmt(r.meanN,3)}.`))
     +heading('Compare the two schedules')
-    +(compare?paragraph('The two schedules can have different false-alarm rates. A fair power comparison may require calibrating thresholds to a common false-alarm target.')
+    +(compare?paragraph('The two schedules can have different false-alarm rates. A comparison at a fixed 5% budget requires both schedules to satisfy the limit. Discrete boundaries can leave different amounts of the budget unused.')
       +table('Exact comparison',['Schedule','False alarm at 0.5','Declare at '+s.truth,'Mean n at '+s.truth],schedules.map(k=>[names[k],prob(r.nullCase[k]),prob(r.chosen[k]),fmt(k==='fixed'?20:r.chosen.expected,5)])):
       action('compare','Show both schedules','outline'))
     +details('Table · repeated-study probabilities',table('Evaluation grid, step 0.01',['True p',...schedules.map(k=>names[k]),'Expected n, selected'],r.curve.map(o=>[fmt(o.p,2),...schedules.map(k=>prob(o[k])),fmt(two?o.expected:20,4)])));
@@ -289,7 +290,7 @@ function labView(lab) {
   else delete snapshots[id];
   const first=`<div class="row tools">${link('labs','← Interactive analyses')}<div>${action('copy','Copy settings link','subtle')}${action('reset','Reset','subtle')}</div></div>`
     +tag(units[Math.floor((id-1)/2)].title)
-    +`<h1>${esc(lab.heading)}</h1><p class="lead">${esc(lab.intro)} ${citation(lab.refs)}</p>`;
+    +`<h1>${esc(lab.heading)}</h1><p class="lead">${esc(lab.intro)} ${citation(lab.refs)}</p><div class="method-source">${primarySource(...methodSources[id-1])}</div>`;
   const backstage=details('Model and calculation',formula(lab.equation)+paragraph(esc(lab.derive))+
     paragraph('Values on screen are rounded to the digits shown. Boundaries use unrounded values. The JSON file retains full calculator precision.')+
     (ready && !(id===3&&!s.reveal)?action('numbers','Save values as JSON','outline'):''))

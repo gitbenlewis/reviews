@@ -3,12 +3,14 @@
     "key": "thyroid",
     "label": "Thyroid",
     "name": "Graves’ disease",
-    "limit": "A binding test, a test of stimulation and a measurement of hormone output answer different questions.",
+    "limit": "Binding alone leaves the direction of signaling unresolved. One donor’s antibodies cannot establish how often the two activities coexist or predict net hormone output.",
     "profiles": [
       10,
       11
     ],
     "refs": [
+      "evans",
+      "diana",
       "graves",
       "hashi"
     ],
@@ -22,12 +24,33 @@
         10
       ],
       "refs": [
+        "roos",
         "hashi",
         "graves"
       ],
-      "interpretation": "An anti-TPO test can reveal thyroid autoimmunity even while the gland still works. As immune cells damage follicles in Hashimoto’s thyroiditis, the gland may lose its ability to supply enough hormone."
+      "interpretation": "An anti-TPO test can reveal thyroid autoimmunity even while the gland still works. As immune cells damage follicles in Hashimoto’s thyroiditis, the gland may lose its ability to supply enough hormone.",
+      "measurements": [
+        {
+          "source": "roos",
+          "label": "Roos et al. · PREVEND · PMID 21111944",
+          "text": "In a PREVEND analysis, 8.4% of participants with normal thyroid function tested positive for antibodies to thyroid peroxidase (TPO) at the study threshold. The later outcome used initiation of thyroid hormone treatment under the study definition. A positive marker at baseline did not establish current hormone deficiency."
+        }
+      ]
     },
-    "interpretation": "A stimulating antibody can keep the thyroid receptor active. Hormone output can rise even as the pituitary sends less of its own signal."
+    "interpretation": "In Graves’ disease, an antibody can activate the TSH receptor on thyroid cells. The gland can produce more hormone even as the pituitary releases less TSH.",
+    "lead": "Two antibodies from one blood sample both bound the receptor for thyroid-stimulating hormone (TSH). One switched the receptor on. The other blocked stimulation.",
+    "measurements": [
+      {
+        "source": "evans",
+        "label": "Evans et al. · PMID 20550534",
+        "text": "The donor had hypothyroidism. The researchers isolated two antibodies and tested them in hamster cells expressing the TSH receptor. K1-18 increased cyclic AMP, a signal inside the cell. K1-70 blocked stimulation by TSH or K1-18. The same receptor can transmit opposite effects despite positive binding in both tests."
+      },
+      {
+        "source": "diana",
+        "label": "Diana et al. · PMID 32257955",
+        "text": "A second study compared cyclic AMP with a light-producing reporter of receptor activity. The signals tracked together in binding-positive samples from people with Graves’ disease. Both assays measured stimulation. Neither directly measured hormone release from a human thyroid."
+      }
+    ]
   },
   {
     "key": "nerve",
@@ -39,6 +62,7 @@
       22
     ],
     "refs": [
+      "fambrough",
       "mg",
       "mg2"
     ],
@@ -52,12 +76,28 @@
         22
       ],
       "refs": [
+        "koneczny",
         "mg2",
         "mg"
       ],
-      "interpretation": "Muscle-specific kinase (MuSK) helps organize receptor clusters on the muscle. Antibodies that disturb this process can impair transmission even though their target differs from the acetylcholine receptor (AChR)."
+      "interpretation": "Muscle-specific kinase (MuSK) helps organize receptor clusters on the muscle. Antibodies that disturb this process can impair transmission even though their target differs from the acetylcholine receptor (AChR).",
+      "measurements": [
+        {
+          "source": "koneczny",
+          "label": "Koneczny et al. · Figure 3 · PMID 24244707",
+          "text": "In cultured mouse muscle cells, antibody fractions from two people with MuSK myasthenia reduced the formation of acetylcholine receptor clusters compared with a control. The researchers counted clusters under a microscope. The assay cannot predict the severity of weakness in a person."
+        }
+      ]
     },
-    "interpretation": "Acetylcholine is the nerve’s chemical messenger. It binds to the acetylcholine receptor (AChR) on muscle. Loss of working receptors leaves less margin for triggering a response, so repeated activity can expose weakness."
+    "interpretation": "Acetylcholine is the nerve’s chemical messenger. It binds to the acetylcholine receptor (AChR) on muscle. Loss of working receptors leaves less margin for triggering a response, so repeated activity can expose weakness.",
+    "lead": "Muscle from eight people with myasthenia gravis had fewer acetylcholine receptors at nerve endings than muscle from five controls. The tissue measurement could not identify each person’s antibody target.",
+    "measurements": [
+      {
+        "source": "fambrough",
+        "label": "Fambrough et al. · PMID 4742736",
+        "text": "A labeled probe bound to fewer acetylcholine receptors at neuromuscular junctions in muscle from eight people with myasthenia gravis than in five controls. This was a tissue comparison. It did not measure circulating antibody levels or identify the mechanism of receptor loss in each person."
+      }
+    ]
   },
   {
     "key": "ana",
@@ -69,10 +109,24 @@
       2
     ],
     "refs": [
-      "ana",
+      "tan",
       "satoh",
-      "criteria"
+      "criteria",
+      "ana"
     ],
-    "interpretation": "The staining shows binding on a test slide. People without lupus can also have a positive ANA. In one classification system ANA is an entry condition for research, followed by additional criteria."
+    "interpretation": "An antinuclear antibody (ANA) test can detect binding to cell components on a slide. In the 2019 EULAR/ACR lupus classification criteria, a qualifying ANA result allows assessment against additional criteria. A positive test by itself cannot diagnose lupus or establish a need for treatment.",
+    "lead": "A positive antinuclear antibody (ANA) test depends on how much the serum is diluted. In one healthy reference group, 31.7% tested positive at 1 in 40 and 5.0% at 1 in 160.",
+    "measurements": [
+      {
+        "source": "tan",
+        "label": "Tan et al. · PMID 9324014",
+        "text": "Fifteen laboratories tested coded sera by indirect immunofluorescence using HEp-2 cells. Other laboratory methods varied. Among healthy adults aged 20–60, positivity fell from 31.7% at 1 in 40 to 13.3% at 1 in 80, 5.0% at 1 in 160 and 3.3% at 1 in 320. A more dilute sample can fall below the detection threshold."
+      },
+      {
+        "source": "satoh",
+        "label": "Satoh et al. · Table 1 · PMC3330150",
+        "text": "The US NHANES survey also used HEp-2 cells at 1 in 80. Its weighted estimate of 13.8% describes the population aged 12 and older. The resemblance to 13.3% in the healthy reference group does not make these populations interchangeable."
+      }
+    ]
   }
 ]

@@ -23,11 +23,19 @@ a{color:var(--green);text-decoration:none}
 .fine,.illustration{color:#385451}
 .deck{font-size:1.43em;letter-spacing:-.014em;line-height:1.31;margin-bottom:.8em;color:#194844}
 .cover{background:#fbf9f3}
-.byline{font-size:1.5em;line-height:1;padding-top:.35em;margin-bottom:1em}
+.cover-credit{font-size:.92em;line-height:1.45;margin-bottom:1.25em}
+.cover-credit a,.paper-link,.cover a{text-decoration:underline;text-underline-offset:.18em}
+.studies-contrast section{border-top:2px solid var(--green);margin-top:1.15em}
+.studies-contrast section+section{border-color:var(--red)}
+.evidence-point{font-size:.88em;color:#385451}
+.studies-contrast section h2{margin:.55em 0 .25em}
 .cover h1{font-size:3.69em;letter-spacing:-.06em}
 .cover .deck{color:var(--green);font-size:1.53em;margin:.33em 0 1em}
 .cover h1 em{color:var(--red)}
 .cover h2{font-size:1.8em;margin-top:1em}
+.molecules{float:right;width:10em;margin:.3em 0 .5em 1.4em}
+.molecules figcaption{font-size:.73em;color:#385451;margin:.3em 0;text-align:center}
+.studies-contrast{clear:both}
 .plate{display:block;width:100%;border-radius:230px 230px 3px 3px;overflow:hidden}
 .illustration{font-size:13.5px}
 .cover-end{font-size:.85em;margin-top:1.25em}

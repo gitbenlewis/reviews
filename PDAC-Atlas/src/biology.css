@@ -2,6 +2,14 @@
 .start h1 {font-size:clamp(42px,4.97vw,74px);line-height:1.05;letter-spacing:-.055em}
 .start h1 em {font-weight:400;color:var(--plum)}
 .cover-text .eyebrow {margin-bottom:19px;color:var(--rust)}
+.spatial-estimate {padding:13px 0 0;margin:16px 0;border-top:1px solid var(--line);line-height:1.47}
+.spatial-estimate strong {display:block;margin-bottom:5px;font:normal clamp(23px,2.28vw,34px)/1.2 var(--serif);color:var(--plum)}
+.spatial-estimate strong span {display:inline-block;font-size:.75em;white-space:nowrap}
+.field-example {padding:18px;border:1px solid var(--line);border-radius:8px;margin:0}
+.field-example svg {display:block;width:100%;margin:12px 0}
+.field-example figcaption {line-height:1.52;color:var(--muted)}
+.start+.site-detail {margin-top:25px;border-top:1px solid var(--line)}
+.start+.site-detail .intro {margin-bottom:14px}
 .intro {margin-top:22px;max-width:39ch;font-size:clamp(17px,1.41vw,21px);line-height:1.53;color:#354e5a}
 .start-links {display:flex;align-items:center;gap:22px 26px;margin:26px 0 14px;flex-wrap:wrap}
 .start-links .primary-button {min-height:48px;font-size:16px;padding:10px 19px}

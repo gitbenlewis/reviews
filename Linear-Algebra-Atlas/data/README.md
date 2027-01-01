@@ -1,5 +1,9 @@
 # Data sources and licenses
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Methods review · Evidence through 29 December 2026
+
 1. See [the manifest](manifest.json) for versions, source archives, download dates, checksums and changes. [Numbered sources](sources.json) give the locators used in the review. All charts and exercises here are original. The mathematical examples are educational calculations.
 2. **Wine** by S. Aeberhard and M. Forina, 1992, [UCI](https://doi.org/10.24432/C5PC7J), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In `wine.csv` each W-prefixed ID is the one-based row number of wine.data. After ID, class and fold come 13 measurements in source order. The cultivar class is the target. Original measurement units vary and the source supplies no common physical unit. The training standard deviations use n − 1. The fold column contains an inner fold or the locked test designation. Labels, IDs and folds never enter PCA. The atlas adds headers, IDs and split information to the unaltered values.
 3. **Airway** by Michael Love, [Bioconductor](https://doi.org/10.18129/B9.bioc.airway), data from [Himes et al.](https://doi.org/10.1371/journal.pone.0099625). The package declares LGPL. The two modified tables and extraction code are supplied as editable source under [GNU LGPL 2.1](LGPL-2.1.txt), without warranty. Modifications dated 29 December 2026 are identified in the manifest. The rest of the atlas is a separate work.

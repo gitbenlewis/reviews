@@ -403,9 +403,16 @@ function home(site,section){
       <div class="opening-title">
         <div class="eyebrow review-date">Evidence through 28 December 2026</div>
         <h1>Colorectal <em>cancer</em></h1>
-        <p>Two tumors have the same repair defect. <em>The studies measure different outcomes.</em></p>
+        <p>Mismatch repair deficiency links the tumors. Surgery changes the endpoint.</p>
+        <div class="outcome-pair" role="group" aria-label="Trial endpoints">
+          <section><h2>Colon · ATOMIC</h2>
+            After resection, three-year disease-free survival was <strong>86.3% vs 76.2%</strong> with and without atezolizumab added to chemotherapy. Follow-up began at randomization (712 participants). ${cite(['c-41880612'])}</section>
+          <section><h2>Rectum · AZUR-1</h2>
+            With the primary in place, <strong>54 of 116</strong> met the central review endpoint after dostarlimab. Clinical complete response had to persist for 12 months from the first qualifying post-dose exam. ${cite(['c-azur-label','c-azur-notice'])}</section>
+        </div>
       </div>
       <section class="opening-stage" aria-label="Two fictional cases">
+        <div class="smallcap">Two fictional stage III cases</div>
         <div class="opening-controls">
           <div class="case-pair" role="group" aria-label="Fictional cases">
             ${openings.map(o=>`<button type="button" data-case="${o.id}" aria-controls="opening-copy"><span>${o.letter}</span>${o.name}</button>`).join('')}
@@ -421,13 +428,21 @@ function home(site,section){
         <figcaption id="plate-caption"></figcaption>
       </figure>
       <section id="opening-copy" aria-live="polite"></section>
-    </div>${paths()}`;
+    </div>
+    <section class="specimen-comparison">
+      <h2>Complete response with and without a specimen</h2>
+      <div class="outcome-pair">
+        <section><h3>NICHE-2 · Colon resection</h3>After nivolumab and ipilimumab, 75 of 111 evaluable patients had no viable tumor. The 105 major pathological responses include these 75 and another 30 with residual viable tumor of at most 10%. ${cite(['c-38838311'])}</section>
+        <section><h3>MSK · Rectal surveillance</h3>All 49 rectal treatment completers had a clinical complete response to dostarlimab. At the 2025 report, 37 had sustained it for 12 months. Surveillance left no resection specimen to score. ${cite(['c-35660797','c-40293177'])}</section>
+      </div>
+      ${arrow('labs/trials/c-niche2/c-msk-rectal','Compare populations and follow-up')}
+    </section>${paths()}`;
   const canvas=$('#plate-canvas'),caption=$('#plate-caption'),panel=$('#opening-copy');
   let showing,selected;
   function select(o,step,save){
     const row=byId(D.cases,'e-'+o.id),trial=byId(D.trials,o.trial);
     selected=o;
-    document.title='CRC Atlas · Colorectal cancer';
+    document.title='CRC Atlas · Colorectal cancer · Benjamin Lewis';
     $$('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===o.id)));
     $$('[data-opening]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opening===step)));
     if(showing!==step){
@@ -500,7 +515,7 @@ function sites(id,plane){
     summary.innerHTML=`<header><h2>${esc(site.name)}</h2><p>${esc(site.pattern)} ${cite(site.refs)}</p></header>
       ${fields(site,{clue:'Finding',comparison:'Comparison'})}${limit(site)}
       ${links([['chapter/1','Read about anatomy'],...related])}`;
-    document.title=site.name+' · CRC Atlas';
+    document.title=site.name+' · CRC Atlas · Benjamin Lewis';
     if(save)replace('sites/'+site.id+(layer===valid[0]?'':'/'+layer.id));
   }
   $('.plate-tools').onclick=e=>{
@@ -578,7 +593,7 @@ function variants(id){
     }
     $$('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===row.id)));
     menu.value=row.id;
-    document.title=row.gene+' '+row.alteration+' · CRC Atlas';
+    document.title=row.gene+' '+row.alteration+' · CRC Atlas · Benjamin Lewis';
     article.dataset.record=row.id;
     const related={
       APC:[['pathways/b-path-wnt','Explore WNT signaling'],['chapter/7','Read about APC']],
@@ -629,7 +644,7 @@ function pathways(id){
     }[r.id]||[];
     menu.value=r.id;
     $$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===r.id)));
-    document.title=r.name+' · CRC Atlas';
+    document.title=r.name+' · CRC Atlas · Benjamin Lewis';
     article.dataset.record=r.id;
     article.innerHTML=`<h2>${esc(r.name)}</h2><p>${esc(r.stimulus)}</p>
       <figure><ol class="path-strip">${r.steps.map((s,i)=>`<li>

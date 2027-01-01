@@ -277,9 +277,9 @@
     {
       "id": 1,
       "title": "Leakage in a perfect bike forecast",
-      "lead": "A forecast can appear perfect when its predictors already contain the outcome. A useful comparison depends on when the decision is made.",
+      "lead": "On every recorded day, two counts recover total rentals exactly. Both arrive too late for a forecast at opening.",
       "explain": [
-        "On 1 January 2011 the Capital Bikeshare dispatcher needed a forecast before the first ride. The weekday was known then. Casual and registered rental counts accumulated throughout the day.",
+        "Suppose a shift planner had to estimate rentals before the first ride on 1 January 2011. The weekday was known then. Casual and registered counts accumulated throughout the day. The file records rentals, so it cannot reveal unmet demand.",
         "At closing time, you can describe the mix of rentals. At opening time, you can predict the coming total using earlier information. To ask how many extra rentals a discount would generate, you need a comparison between two possible fare policies."
       ],
       "formula": "Total rentals = casual rentals + registered rentals",
@@ -312,12 +312,14 @@
         "A2",
         "A3"
       ],
-      "lab": 1
+      "lab": 1,
+      "primary": "A1",
+      "origin": "Capital Bikeshare · Original analysis"
     },
     {
       "id": 2,
       "title": "The unit of prediction",
-      "lead": "Daily forecasts from a single bike system measure performance on dates. Transfer to another system requires observations from that setting.",
+      "lead": "The first week contributes 9,413 rentals but only seven daily predictions to a date-level comparison in one system.",
       "explain": [
         "One row in the daily file represents one date across a whole bike system. A person can rent several times. A busy station can run out of bikes even on a quiet day elsewhere. The system total alone cannot identify unique riders, station shortages or trips that customers abandoned.",
         "For this exercise, predict the day’s completed rentals at the start of each calendar day. The intended population is future operating days of the same system. Changing the question to next week’s total moves the deadline for every input and changes the outcome."
@@ -360,12 +362,14 @@
         "A4",
         "A9"
       ],
-      "lab": 1
+      "lab": 1,
+      "primary": "A1",
+      "origin": "Capital Bikeshare · Original analysis"
     },
     {
       "id": 3,
       "title": "Predictors available at forecast time",
-      "lead": "A forecast can use only the version of each predictor available when it was issued.",
+      "lead": "The previous Saturday’s count overshoots 8 January by 26 rentals. A trailing average that included 8 January would leak part of the target.",
       "explain": [
         "Assume the system finalizes yesterday’s total before today begins. At the start of Saturday 8 January 2011, the previous Saturday’s count and the totals for 1–7 January are available. A weather forecast issued before opening could qualify. The file contains the weather that actually occurred.",
         "Target leakage can hide in a familiar calculation. A trailing average stored on the row for 8 January may include 8 January itself. Shift the series back one day before taking seven consecutive values. Check both the dates in the window and the reporting delay.",
@@ -410,12 +414,14 @@
         "A5",
         "A9"
       ],
-      "lab": 1
+      "lab": 1,
+      "primary": "A1",
+      "origin": "Capital Bikeshare · Original analysis"
     },
     {
       "id": 4,
       "title": "The cost of a shortage",
-      "lead": "The best forecast changes with the cost of a shortage relative to the cost of unused capacity.",
+      "lead": "When a shortage costs three times as much as unused capacity, the median can be the more expensive choice.",
       "explain": [
         "A loss turns a miss into a number. Mean absolute error, or MAE, charges equally for being one rental high or low. The weekly baseline’s first three absolute errors are 26, 21 and 28. Their MAE is 25 rentals. This is a short arithmetic check, far too little evidence to choose a winner.",
         "Now consider an illustrative capacity decision. Demand is equally likely to be 80, 90 or 130. Each unused slot costs one unit. Each missing slot costs three. A slot that sits unused costs less than a customer turned away."
@@ -458,15 +464,17 @@
         "A4",
         "A15"
       ],
-      "lab": 2
+      "lab": 2,
+      "primary": "A15",
+      "origin": "Worked illustration"
     },
     {
       "id": 5,
       "title": "A reserved period for assessment",
-      "lead": "The final six months measure performance over time when model selection uses earlier dates and predictions follow the original reporting schedule.",
+      "lead": "A search over 22 settings gave ridge a 1.55-rental advantage over least squares in development. The next 184 days test that choice.",
       "explain": [
         "After seven days of history, 540 eligible dates remain through 30 June 2012. Start with 270 days for training. Predict the next 90, expand the training set by those 90 and repeat until you have three validation windows. Each prediction faces a day later than the model’s training dates.",
-        "Compare the weekly baseline, ordinary least squares, ridge and gradient boosting on matching dates. Use validation to choose calendar and lag inputs, the ridge penalty or tree depth. Rank candidates by pooled MAE. Break ties with fewer predictors, then simpler models and stronger regularization.",
+        "Compare the weekly baseline, ordinary least squares, ridge and gradient boosting on matching dates. Use validation to choose calendar and lag inputs, the ridge penalty or tree depth. Rank candidates by pooled mean absolute error (MAE). Break ties with fewer predictors, then simpler models and stronger regularization.",
         "The first validation window can enter a later fit once those observations are final. Adding a feature after inspecting August errors turns the revised July–December score into an exploratory result."
       ],
       "formula": "Validation MAE = (S₁ + S₂ + S₃) ÷ 270",
@@ -509,14 +517,17 @@
         "A1",
         "A4",
         "A5",
-        "A6"
+        "A6",
+        "B55"
       ],
-      "lab": 2
+      "lab": 2,
+      "primary": "A4",
+      "origin": "Capital Bikeshare · Original analysis"
     },
     {
       "id": 6,
       "title": "The least squares line",
-      "lead": "Ordinary least squares chooses the intercept and slope that minimize the sum of squared vertical errors.",
+      "lead": "For three print jobs, a slope of 1.5 minutes per hundred pages leaves the smallest possible sum of squared errors.",
       "explain": [
         "For an illustrative print shop, measure x in hundreds of pages and y in minutes. The three jobs give (1, 2), (2, 2) and (3, 5). Start with a constant prediction of 3 minutes, the mean. The errors are −1, −1 and 2, so their squared sum is 6.",
         "Tilt the line upward. The large error on the longest job shrinks. A residual is the observed time minus the fitted time. Squaring makes both directions count and makes a miss of two minutes cost four times as much as a miss of one."
@@ -566,12 +577,14 @@
         "A7",
         "A8"
       ],
-      "lab": 3
+      "lab": 3,
+      "primary": "A7",
+      "origin": "Worked illustration"
     },
     {
       "id": 7,
       "title": "Slope units and the intercept",
-      "lead": "A slope has units of response per unit of input. Centering the input moves the intercept to a meaningful job size.",
+      "lead": "The same fitted job takes 3.75 minutes or 225 seconds. Centering the page count at 200 gives the intercept a concrete interpretation.",
       "explain": [
         "The illustrated printer takes an estimated 1.5 extra minutes for each additional hundred pages. A colleague quotes 0.9 extra seconds per page. Convert the output from minutes to seconds and the input from hundreds to pages before deciding whether the two estimates disagree.",
         "The intercept is the fitted value at input zero. The shop observed jobs of 100–300 pages, so a zero-page job lies outside the data. Put zero at 200 pages instead. The new intercept answers a practical question about an ordinary job."
@@ -609,12 +622,14 @@
         "A7",
         "A9"
       ],
-      "lab": 3
+      "lab": 3,
+      "primary": "A7",
+      "origin": "Worked illustration"
     },
     {
       "id": 8,
       "title": "Rank and redundant predictors",
-      "lead": "Least squares can determine the fitted values uniquely even when individual coefficients have no unique solution.",
+      "lead": "Two distinct coefficient pairs fit every observed job identically. They disagree as soon as the redundant inputs move apart.",
       "explain": [
         "Suppose two print counters record exactly the same page totals in hundreds. Put a column of ones, counter x and counter z into a design matrix X. Each row represents one job. The three columns span only two independent directions. This is rank deficiency.",
         "Picture all possible fitted vectors as a plane in a space with one axis per job. Least squares projects the observed times onto that plane. Duplicating a column leaves the plane unchanged. Different combinations of coefficients can now reach the very same point.",
@@ -658,12 +673,14 @@
         "A9",
         "A15"
       ],
-      "lab": 3
+      "lab": 3,
+      "primary": "A8",
+      "origin": "Worked illustration"
     },
     {
       "id": 9,
       "title": "Adjusted differences between printers",
-      "lead": "Multiple regression compares fitted means at common covariate values. The raw averages also reflect the mix of jobs.",
+      "lead": "Printer A looks faster in the raw averages. Weighting the two job sizes equally reverses the comparison.",
       "explain": [
         "In an illustrative shop, A handles eight small and two large jobs. B handles two small and eight large jobs. The mean times on A are 4 and 10 minutes. On B they are 3 and 9 minutes. The large jobs weigh much more heavily in B’s overall average.",
         "Size influences both assignment and duration in this example, so it can confound a comparison of printers. Include size in the model and compare the machines at the same size. Alternatively, average both sets of predictions over the same mix of sizes."
@@ -710,12 +727,14 @@
         "A5",
         "A9"
       ],
-      "lab": 5
+      "lab": 5,
+      "primary": "A9",
+      "origin": "Worked illustration"
     },
     {
       "id": 10,
       "title": "Mean and prediction intervals",
-      "lead": "A prediction interval for one new job includes fresh variation around the mean as well as uncertainty in the fitted line.",
+      "lead": "For the middle job size, an interval for one future duration is twice as wide as the interval for the fitted mean.",
       "explain": [
         "Return to the three illustrated jobs. Their fitted line predicts 3 minutes at 200 pages. A confidence interval targets the unknown mean at this size. An individual prediction interval targets the duration of one independent future job at the same size.",
         "For the usual exact 95% intervals, assume a correct linear mean with independent normal errors of equal variance. Under repeated sampling at this design, each interval procedure covers its own target 95% of the time. Three jobs leave just one residual degree of freedom.",
@@ -760,12 +779,14 @@
         "A10",
         "A11"
       ],
-      "lab": 4
+      "lab": 4,
+      "primary": "A11",
+      "origin": "Worked illustration"
     },
     {
       "id": 11,
       "title": "Patterns in residuals",
-      "lead": "The center, spread and dependence of residuals reveal different weaknesses in a fitted model.",
+      "lead": "The estimated slope stays at ten minutes per size step while the standard error rises from 1.62 to 2.50 under HC3.",
       "explain": [
         "In an illustrative timing test, two jobs at each size take 9 and 11, 18 and 22, then 26 and 34 minutes. The fitted times are 10, 20 and 30. Each pair straddles its mean. The widening fan suggests unequal conditional variance, also called heteroscedasticity.",
         "A bend in the center suggests missing curvature. A run of positive errors in time order suggests dependence or a shift. A normal quantile plot compares ordered residuals with expected normal quantiles. Inspect its tails for extremes, but use a time plot to assess dependence."
@@ -810,12 +831,14 @@
         "A14",
         "A34"
       ],
-      "lab": 4
+      "lab": 4,
+      "primary": "A13",
+      "origin": "Worked illustration"
     },
     {
       "id": 12,
       "title": "Leverage and influence",
-      "lead": "Leverage describes an unusual input. Influence describes how much an observation changes the fitted model.",
+      "lead": "The most influential job has a residual of only 0.4 minutes. Its unusual input pulls the fitted line toward it.",
       "explain": [
         "Five illustrative jobs contain 1, 2, 3, 4 and 10 bundles. The times are 1, 2, 3, 4 and 15 minutes. The first four lie on a line with slope 1. Adding the last job tilts the fit to a slope of 1.6 and an intercept of −1.4.",
         "The 10-bundle job sits far from the other inputs. It draws the line toward itself, leaving a small residual. Cook’s distance asks how far the fitted values across all five inputs move when you refit without one observation.",
@@ -856,12 +879,14 @@
         "A14",
         "A15"
       ],
-      "lab": 4
+      "lab": 4,
+      "primary": "A14",
+      "origin": "Worked illustration"
     },
     {
       "id": 13,
       "title": "Reference levels and contrasts",
-      "lead": "An indicator coefficient compares a category with a chosen reference. Reversing that comparison reverses its sign.",
+      "lead": "Changing the reference category rewrites the equation. Both encodings still give seven minutes for a photo job.",
       "explain": [
         "At a fixed job size, suppose three illustrative modes average 2 minutes for mono, 4 for color and 7 for photo. Use mono as the reference. A color indicator C equals 1 for color jobs and 0 otherwise. A photo indicator P works the same way. A mono job sets both to zero.",
         "With an intercept, three exhaustive categories need two indicators for a full-rank fit. All three indicators would add up to the constant column. Changing the reference changes the meaning of zero while preserving every fitted time in this unpenalized model."
@@ -905,12 +930,14 @@
         "A9",
         "A16"
       ],
-      "lab": 6
+      "lab": 6,
+      "primary": "A16",
+      "origin": "Worked illustration"
     },
     {
       "id": 14,
       "title": "Imputation within training splits",
-      "lead": "Imputation and scaling depend on the observed data. Estimating them inside each training split protects the held-out comparison.",
+      "lead": "Using training values alone puts the held-out reading 11.31 standard deviations above the mean. Including it in scaling would conceal that distance.",
       "explain": [
         "An illustrative sensor reports 10, 20, 30 and one missing reading during training. The observed median is 20. A technician proposes filling the blank with that median and adding a column that marks the replacement. The new column lets a model distinguish an imputed 20 from a recorded 20.",
         "Now imagine combining the training data with a held-out reading of 100 before finding the median. The two middle readings become 20 and 30, so the replacement rises to 25. The held-out input has changed a training row even though its outcome stayed hidden."
@@ -956,12 +983,14 @@
         "A16",
         "A17"
       ],
-      "lab": 6
+      "lab": 6,
+      "primary": "A17",
+      "origin": "Worked illustration"
     },
     {
       "id": 15,
       "title": "Interactions and changes in slope",
-      "lead": "A product term lets a contrast change with another input. A bend in both groups calls for a separate shape term.",
+      "lead": "The color premium rises from three minutes for one extra bundle to five for three. A product term captures the change in slope.",
       "explain": [
         "In an illustrative shop, x counts additional bundles beyond the minimum order. A mono job starts at 2 minutes and adds 3 per bundle. Color starts at 4 and adds 4 per bundle. A model with only a color indicator and bundle count would force parallel lines.",
         "Multiply x by the color indicator C. This product is zero for mono and equals x for color. Retain both main terms so that the model can estimate separate starting times as well as separate slopes. The equation remains linear in its coefficients because the product involves only the inputs.",
@@ -1009,12 +1038,14 @@
         "A15",
         "A16"
       ],
-      "lab": 5
+      "lab": 5,
+      "primary": "A9",
+      "origin": "Worked illustration"
     },
     {
       "id": 16,
       "title": "Outcome families and link functions",
-      "lead": "The family describes how outcomes vary around their mean. The link puts that mean on a scale for adding predictors.",
+      "lead": "A mean of two calls can grow by addition or multiplication. The link sets that scale, while the response family describes variation around the mean.",
       "explain": [
         "At a repair shop, the recorded outcome might be a duration, a yes-or-no return visit or a count of calls. A generalized linear model, or GLM, starts with a distribution suited to the recording process. A Gaussian model allows real values, a Bernoulli model allows zero or one, and a Poisson model allows nonnegative integer counts.",
         "The linear predictor η adds an intercept and weighted inputs. The inverse link turns η into a conditional mean μ. Identity leaves η unchanged, the logistic curve maps it into probabilities and the exponential maps it into positive means. An expected count may be fractional."
@@ -1057,12 +1088,14 @@
         "A19",
         "A20"
       ],
-      "lab": 7
+      "lab": 7,
+      "primary": "A19",
+      "origin": "Worked illustration"
     },
     {
       "id": 17,
       "title": "An odds ratio on the probability scale",
-      "lead": "The probability change for a fixed odds ratio depends on the starting probability.",
+      "lead": "Doubling the odds adds 8.18 percentage points at a 10% starting probability and 16.67 points at 50%.",
       "explain": [
         "Define the event as at least one return within seven days of a repair. A probability of 10% means one expected return case per ten comparable repairs. The odds compare returns with nonreturns, giving 1 to 9. Logistic regression fits a line to the natural logarithm of those odds.",
         "For a binary predictor with no interaction, raising it from zero to one adds its coefficient β to the log odds at fixed other inputs. Exponentiating gives an odds ratio. If β = ln 2, the odds double wherever the comparison starts."
@@ -1112,12 +1145,14 @@
         "A21",
         "A22"
       ],
-      "lab": 7
+      "lab": 7,
+      "primary": "A21",
+      "origin": "Worked illustration"
     },
     {
       "id": 18,
       "title": "Logit, probit and complementary log-log",
-      "lead": "The inverse link determines the shape of a probability curve. Fitted probabilities at common inputs allow comparison across links.",
+      "lead": "At a linear predictor of zero, logit and probit give 50%. The complementary log-log link gives 63.21%.",
       "explain": [
         "A logit model converts a linear predictor η to a probability with a logistic curve. A probit model uses Φ, the cumulative distribution function of a standard normal variable. Both give 0.5 at zero and are symmetric around that point. Probit approaches the extremes faster at the same large absolute η.",
         "The complementary log-log link, often abbreviated cloglog, is asymmetric. One motivation is an event that occurs when at least one arrival is recorded during a fixed window. The binary outcome records whether any arrival occurred, even when the underlying process can produce several."
@@ -1177,12 +1212,14 @@
         "A23",
         "A32"
       ],
-      "lab": 7
+      "lab": 7,
+      "primary": "A23",
+      "origin": "Worked illustration"
     },
     {
       "id": 19,
       "title": "Exposure offsets for event counts",
-      "lead": "An exposure offset separates the number of opportunities for an event from the event rate.",
+      "lead": "Both groups contribute 30 weeks. Their 15 and 30 calls imply fitted rates of 0.5 and 1 per week with exposure in the offset.",
       "explain": [
         "Count service calls during nonoverlapping observation windows. For a team with a constant rate, twice as many weeks should give twice the expected number of calls. A Poisson model represents a random count. Exposure records how much time that count had to accumulate.",
         "Use a log link and add the natural log of weeks as an offset. Its coefficient stays at one. The model estimates how team membership relates to calls per week. An ordinary fitted coefficient on log weeks would allow a different exposure relationship."
@@ -1230,12 +1267,14 @@
         "A24",
         "A32"
       ],
-      "lab": 8
+      "lab": 8,
+      "primary": "A24",
+      "origin": "Worked illustration"
     },
     {
       "id": 20,
       "title": "Overdispersion and positive durations",
-      "lead": "Extra variation in integer counts and right-skewed continuous durations call for different models.",
+      "lead": "A log link can specify a mean of ten minutes. A mean log duration of ln 10 instead gives a median of ten under a lognormal model.",
       "explain": [
         "For comparable count observations, Poisson variance equals the mean. Extra variation after accounting for predictors and exposure is overdispersion. First check missing predictors, repeated observations and periods when calls were impossible. An idle team can also record zero just by chance.",
         "A quasi-Poisson model scales variance by a constant and can adjust standard errors without specifying a full probability law. Negative binomial regression supplies a count distribution whose variance can rise faster. For strictly positive repair times, a Gamma model with a log link can instead describe a skewed continuous outcome.",
@@ -1291,12 +1330,14 @@
         "A19",
         "A25"
       ],
-      "lab": 8
+      "lab": 8,
+      "primary": "A25",
+      "origin": "Worked illustration"
     },
     {
       "id": 21,
       "title": "Bias and variance across samples",
-      "lead": "For squared error, a small systematic miss can be worth accepting if predictions vary much less across training samples.",
+      "lead": "A rule that misses the mean by one unit can have smaller expected squared error if it varies less across training samples.",
       "explain": [
         "Hold the input fixed. In this constructed example, a fresh outcome is equally likely to be 8 or 12. Its mean is 10 and its variance is 4. That variation remains even if you know the true mean. Each prediction rule faces four equally likely training outcomes, independent of the new response.",
         "The first rule always predicts 8. The second predicts 8, 8, 10 and 10. A third gives 6, 14, 6 and 14. The third rule is right on average, yet a single fit can land far from the mean."
@@ -1345,12 +1386,14 @@
       "refs": [
         "A26"
       ],
-      "lab": 9
+      "lab": 9,
+      "primary": "A26",
+      "origin": "Worked illustration"
     },
     {
       "id": 22,
       "title": "Ridge regression and shrinkage",
-      "lead": "Ridge charges for squared coefficient size. It can stabilize poorly determined slopes while introducing bias.",
+      "lead": "With one standardized predictor, the ridge penalty can halve the slope while leaving the fitted mean at ten.",
       "explain": [
         "Return to the two counters that report the same number. A total slope of 2 can be split as 2 and 0, or as 1 and 1. The predictions match. The squared coefficients sum to 4 in the first case and 2 in the second. Ridge prefers the even split for any fixed total.",
         "Center and scale each predictor using training rows. Otherwise, measuring the same distance in meters or kilometers changes the cost of its coefficient. Leave the intercept unpenalized so the fitted level can track the outcome mean."
@@ -1392,12 +1435,14 @@
         "A27",
         "A33"
       ],
-      "lab": 10
+      "lab": 10,
+      "primary": "A27",
+      "origin": "Worked illustration"
     },
     {
       "id": 23,
       "title": "Lasso and zero coefficients",
-      "lead": "Lasso can produce a short predictor list. Correlated inputs can make the membership of that list unstable.",
+      "lead": "Lasso sets the example slope to zero at λ = 3. Among correlated predictors, a different sample can change which slope survives.",
       "explain": [
         "Keep the four observations from the ridge example. Replace the cost of a squared slope with a cost proportional to its absolute size. A small movement away from zero now incurs an immediate linear cost. A weak improvement in fit may never justify that first step.",
         "Suppose two columns are identical. Splitting a positive total slope of 2 into 2 and 0 or into 1 and 1 gives the same absolute penalty of 2. The fit cannot distinguish those allocations. With nearly duplicated measurements, small training changes can alter which column survives."
@@ -1448,12 +1493,14 @@
         "A28",
         "A31"
       ],
-      "lab": 12
+      "lab": 12,
+      "primary": "A27",
+      "origin": "Simulation"
     },
     {
       "id": 24,
       "title": "Elastic net and penalty selection",
-      "lead": "Elastic net balances selection and shrinkage. A prespecified tuning rule turns a curve of validation errors into one choice.",
+      "lead": "Minimum error selects λ = 0.04 in this simulation. The one-standard-error rule accepts stronger shrinkage at λ = 0.12.",
       "explain": [
         "Let α set the mixture and λ set the total strength. At α = 0 the penalty is ridge. At α = 1 it is lasso. Between them the squared term favors sharing weight between similar inputs while the absolute term can still set slopes to zero.",
         "Follow each coefficient across increasing λ to see its penalty path. A model can become less responsive to individual outcomes even before a slope reaches zero. Compare mixtures on identical training and validation splits. Relearn the predictor scales inside each split."
@@ -1513,12 +1560,14 @@
         "A27",
         "A29"
       ],
-      "lab": 10
+      "lab": 10,
+      "primary": "A29",
+      "origin": "Simulation"
     },
     {
       "id": 25,
       "title": "Principal components and prediction",
-      "lead": "The predictor direction with the largest variance may carry little information about the outcome.",
+      "lead": "Keeping the second component cuts simulated test error from 2.019 to 0.252 on the root mean square scale.",
       "explain": [
         "Principal component analysis, or PCA, finds perpendicular directions of decreasing variation in centered predictors. Principal component regression, or PCR, regresses the outcome on selected component scores. Partial least squares, or PLS, also uses the training outcomes to find directions that covary with the response.",
         "A feature screen keeps original columns, which can ease interpretation. Ridge shrinks each data-supported direction by an amount that depends on its variance. A supervised direction can help when the signal is subtle, yet noisy sample correlations and input scales can still steer it away from the signal."
@@ -1561,7 +1610,9 @@
         "A30",
         "A31"
       ],
-      "lab": 11
+      "lab": 11,
+      "primary": "A30",
+      "origin": "Simulation"
     }
   ],
   "terms": [

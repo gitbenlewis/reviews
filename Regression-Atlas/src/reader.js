@@ -78,16 +78,51 @@ function heroChart(){
     ${grid(['x','Observed y'],t.x.map((x,i)=>[x,t.y[i]]),'First training sample')}
     ${grid(['x','Mean',...seq(9).map(i=>'Fit '+(i+1))],D.simulation.grid.map((x,i)=>[x,D.simulation.truth[i],...t.curves.map(c=>c[i])]),'Fitted curves')}</details>`;
 }
+function primaryLink(id,caption){
+  const {url,title}=sourceById[id];
+  return `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(caption||title)} ↗</a>`;
+}
+function evidenceAt(id,location=''){
+  const record=D.sources.find(s=>s.id===id);
+  return `<div class="evidence-at">${primaryLink(id)} · ${e(location||record.locator)} ${referenceRow([id])}</div>`;
+}
+function forecastPanel(){
+  markAssessment();
+  const {scores:{final},intervals:{ridge}}=D.forecast;
+  const days=D.bike.filter(r=>r.split==='final').length;
+  const bar=(method,mae)=>`<div class="error-bar"><span>${method}</span><strong>${num(mae)}</strong>
+    <span aria-hidden="true"><i style="width:${100*mae/final.seasonal.mae}%"></i></span></div>`;
+  return `<figure class="forecast-panel">
+    <figcaption><span class="eyebrow">Capital Bikeshare · Original analysis</span>
+    <h2>Mean absolute error</h2><p>Rentals per day · lower is better</p></figcaption>
+    <div class="invalid-score"><span>Same-day sum <small>After closing · ineligible</small></span><strong>0</strong></div>
+    <p><b>Before opening</b> · ${days} one-day forecasts<br>1 July to 31 December 2012</p>
+    ${bar('Same weekday last week',final.seasonal.mae)}
+    ${bar('Ridge regression',final.ridge.mae)}
+    <p>Ridge reduced the error by <strong>${num(-ridge.change)}</strong> rentals per day. For these fitted models and dates, the paired 95% bootstrap interval for the reduction was ${num(-ridge.bounds[1])} to ${num(-ridge.bounds[0])}.</p>
+    <details><summary>Selection, uncertainty and saved predictions</summary>
+    <p>Three earlier 90-day windows selected ridge with penalty 1 from 22 settings. We froze the fitted models on 30 June and updated the one-day and seven-day lags each morning. This assumes yesterday’s count was already available.</p>
+    <p>Each of 2,000 resamples draws seven-day blocks of paired daily errors. The interval describes this period with fixed fits. Ordinary least squares averaged ${num(final.ols.mae)}, just ${num(final.ols.mae-final.ridge.mae)} above ridge. The interval compares ridge with the weekly baseline only.</p>
+    <p>Revisions informed by these dates are exploratory. A new city or season requires a new evaluation.</p>
+    <p><code>analysis/forecast.py</code> · select, assess and block_interval. ${link('lab/20','Paired errors and subgroups →')}</p>
+    ${download('evidence','Predictions and code · ZIP')}</details></figure>`;
+}
 function home(){
   return `<section class="hero">
-  <div class="hero-text"><p class="eyebrow"><span class="ruler"></span>An interactive field guide</p>
-  <h1>Regression and <em>statistical learning</em></h1>
-  <p class="lead">A flexible curve can fit noise along with the signal. Across repeated samples, training error and prediction error can move in opposite directions.</p>
-  <div class="actions">${link('lab/1','Investigate the forecast →','primary')}${link('lessons','Browse methods','under')}</div>
-  </div><div class="hero-demo">${heroChart()}</div></section>
-  <section class="route-map"><div class="strip-heading"><h2>Prediction in practice</h2></div>
-  <div class="route-links">${[[1,'Information leakage','Same-day counts reconstruct a total after closing.'],[9,'Overfitting','Repeated fits separate bias, variance and noise.'],[20,'Forecast evaluation','A comparison on future dates tests a staffing forecast.']].map(([id,title,text])=>
+  <div class="hero-text"><p class="eyebrow"><span class="ruler"></span>Regression and statistical learning</p>
+  <h1>A perfect forecast <em>after closing</em></h1>
+  <p class="lead">Two same-day counts recover all ${D.overview.days} rental totals. Before opening, the best model from development missed by 879 rentals per day on later dates.</p>
+  ${evidenceAt('D1','H. Fanaee-T · UCI · day.csv · casual + registered = cnt')}
+  <div class="actions">${link('lab/1','Inspect input timing →','primary')}${link('lab/2?held=1&family=ridge','Daily errors →','under')}</div>
+  </div>${forecastPanel()}</section>
+  <section class="route-map"><div class="strip-heading"><h2>Prediction in practice</h2>${link('lessons','Browse methods →')}</div>
+  <div class="route-links">${[['14?sample=voice','A new speaker','Holding out whole people changes the error for repeated voice recordings.'],['16?panel=observed','Survival analysis','A hazard ratio and a survival probability describe different contrasts.'],[20,'Forecast evaluation','The same fitted models face 184 later dates in one rental system.']].map(([id,title,text])=>
     `<a class="route-step" href="#lab/${id}"><span><strong>${e(title)} <i>↗</i></strong><small>${e(text)}</small></span></a>`).join('')}</div></section>
+  <section class="hero"><div class="hero-text"><p class="eyebrow">Simulation · Polynomial regression</p>
+  <h2>Training error falls as prediction error rises</h2>
+  <p class="lead">The degree-12 curve can follow chance fluctuations in 20 noisy observations. A cubic fit leaves more error on the training points and predicts fresh observations more accurately on average.</p>
+  ${link('lab/9','Bias, variance and noise →','under')}</div>
+  <div class="hero-demo">${heroChart()}</div></section>
   ${amlBanner()}
   <section class="browse"><div class="strip-heading"><h2>Inside the atlas</h2>${link('lessons','All methods →')}</div>
   <div class="parts">${parts.map(([title,desc],i)=>`<a href="#lessons/${i+1}"><div><strong>${e(title)}</strong><small>${e(desc)}</small></div><i>→</i></a>`).join('')}</div></section>`;
@@ -103,7 +138,7 @@ function lessonIndex(k) {
 function lesson(l){
   const p=Math.floor((l.id-1)/5);
   return `<nav class="crumb">${link('lessons','Methods')} <span>/</span> ${link('lessons/'+(p+1),parts[p][0])}</nav>
-    <article><div class="lesson-heading">${section('Regression and statistical learning',l.title,l.lead)}</div>
+    <article><div class="lesson-heading">${section(l.origin,l.title,l.lead)}${evidenceAt(l.primary)}</div>
     <div class="lesson-spread"><div class="prose">${l.explain.map(v=>'<p>'+e(v)+'</p>').join('')}
     <div class="formula">${formulaMarkup(l.formula)}</div>
     <details><summary>How the equation works</summary><p>${e(l.math)}</p></details></div>
@@ -227,6 +262,7 @@ function render(){
   chartIndex=0;
   const k=Number(item);
   if(route==='home'&&!item)return home();
+  if(route==='lesson'&&k===50)markAssessment();
   if(route==='lessons'&&(!item||Number.isInteger(k)&&k>=1&&k<=parts.length))return lessonIndex(k);
   if(route==='lesson'&&Number.isInteger(k)&&D.lessons[k-1])return lesson(D.lessons[k-1]);
   if(route==='labs')return labIndex();
@@ -235,6 +271,10 @@ function render(){
   if(route==='aml')return amlCase(item);
   if(route==='library')return library(item);
   return section('Page unavailable','That section could not be found.')+link('home','Return to the atlas','primary');
+}
+function setTitle(){
+  const title=route==='home'?'Regression and statistical learning':(main.querySelector('h1')?.textContent||'Regression')+' · Regression Atlas';
+  document.title=title+' · Benjamin Lewis';
 }
 function navigate(){
   if(location.hash==='#main'){
@@ -249,7 +289,7 @@ function navigate(){
     if(a.getAttribute('href')==='#'+({lesson:'lessons',lab:'labs'}[route]||route))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  document.title=(main.querySelector('h1')?.textContent||'Regression')+' · Regression Atlas';
+  setTitle();
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
@@ -289,7 +329,10 @@ function refresh(key,value,node){
       live.setAttribute('aria-valuetext',range.getAttribute('aria-valuetext'));
       live.parentElement.querySelector('output').textContent=range.parentElement.querySelector('output').textContent;
     }
-  } else main.innerHTML=html;
+  } else {
+    main.innerHTML=html;
+    setTitle();
+  }
   if(key!==null)main.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true;});
   let focus=id?document.getElementById(id):null;
   if(selected)focus=[...main.querySelectorAll('[data-set]')].find(b=>b.dataset.set===selected&&b.dataset.to===to)||

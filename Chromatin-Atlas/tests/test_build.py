@@ -36,7 +36,9 @@ def run(*args, cwd=ROOT, data=None):
 class ReaderTests(unittest.TestCase):
     def test_offline_inputs_match(self):
         self.assertEqual(payload("evidence"), DATA)
-        self.assertNotRegex(INDEX, r'<(?:script|link|img|iframe)\b[^>]*\s(?:src|href)="https?://')
+        canonical = '<link rel="canonical" href="https://gitbenlewis.github.io/reviews/Chromatin-Atlas/">'
+        self.assertEqual(INDEX.count(canonical), 1)
+        self.assertNotRegex(INDEX.replace(canonical, ''), r'<(?:script|link|img|iframe)\b[^>]*\s(?:src|href)="https?://')
         self.assertNotRegex(INDEX, r'agent_files|\.PLAN\.md|/Users/|/private/tmp/|127\.0\.0\.1')
         assets = payload("assets")
         for key, name in (("pdf", build.GUIDE), ("examples", build.EXAMPLES), ("evidence", build.EVIDENCE),
@@ -99,7 +101,12 @@ class ReaderTests(unittest.TestCase):
                     self.assertEqual(a["/A"]["/S"], "/URI")
                     urls.add(a["/A"]["/URI"])
         self.assertTrue(destinations and destinations <= pages)
-        self.assertEqual(urls, {s["url"] for s in DATA["sources"]} | {"https://creativecommons.org/licenses/by/4.0/"})
+        self.assertEqual(urls, {s["url"] for s in DATA["sources"]} | {
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://gitbenlewis.github.io/reviews/",
+            "https://gitbenlewis.github.io/reviews/#methodology",
+        })
+        self.assertEqual(pdf.metadata.author, "Benjamin Lewis")
         text = "\n".join(p.extract_text() for p in pdf.pages)
         self.assertNotRegex(text, r"\ufffd|agent_files|\.PLAN\.md|/Users/")
         self.assertNotRegex(text, r"(?i)two checks|guided cases?|check your reasoning")

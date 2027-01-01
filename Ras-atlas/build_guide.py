@@ -88,7 +88,7 @@ class Guide:
         self.pdf = Canvas(stream, pagesize=letter, invariant=1, pageCompression=1, initialFontName=BODY)
         self.pdf.setTitle("RAS Atlas | A field guide to KRAS, NRAS and HRAS")
         self.pdf.setCreator("RAS Atlas")
-        self.pdf.setAuthor("RAS Atlas")
+        self.pdf.setAuthor("Benjamin Lewis")
         self.pdf.setSubject("Research and clinical evidence reviewed through " + DATE)
         self.pdf.setDateFormatter(lambda *_: "D:20261222120000Z")
         self.data = data
@@ -345,18 +345,20 @@ class Guide:
         self.box(0, 0, W, H, PAPER)
         self.box(0, 0, W, 493, PINE)
         self.brand(42, dark=True)
-        self.text(R, 42, "FIELD GUIDE     /     2026", 10, BOLD, white, "right")
+        self.text(R, 42, "Benjamin Lewis   ·   Scientific reviews", 10, BOLD, white, "right")
+        self.link("https://gitbenlewis.github.io/reviews/", R - 197, 28, 198, 20)
         self.line(L, 61, R, 61, HexColor("#749387"))
         self.text(L-4, 170, "RAS", 90, SERIF, white)
         self.text(L, 210, "KRAS, NRAS", 25.5, SERIF, SAGE)
         self.text(L, 244, "and HRAS", 25.5, SERIF, SAGE)
-        self.para(L, 281, "From a single amino acid to a clinical comparison", 178, 14.5, 21, white)
+        self.para(L, 281, "GDP-bound KRAS G12C and the switch II pocket", 178, 14.5, 21, white)
         self.molecule("6OIM", 233, 84, 348, 344, dark=True)
         self.text(L, 456, "6OIM", 10.5, BOLD, GOLD)
         self.text(L+42, 456, "KRAS G12C backbone in green, GDP in white and bound sotorasib in gold.", 10.6, BODY, white)
         self.cite("pdb6OIM", R, 456, white)
-        self.text(L, 549, "How to read an experiment", 25, SERIF, PINE)
-        self.para(L, 570, "Start with the molecular state. Identify what was measured, in which model and against which comparator. Carry that distinction into six clinical cases and two worked analysis pages.", WIDTH, 12.4, 17)
+        self.text(L, 539, "Shared anchor, different sensitivity", 23, SERIF, PINE)
+        self.cite("pdb6OIM p34161704", R, 539)
+        self.para(L, 559, "In chain A, Cys12 SG lies 1.805 Å from sotorasib C25 in the deposited model. In engineered cells, KRAS G12C with H95D retained sensitivity to sotorasib but lost sensitivity to adagrasib. The clinical series sampled progression on adagrasib, with bypass mechanisms also observed.", WIDTH, 12.2, 16)
         for i, (label, page) in enumerate([("Contents",2), ("Clinical cases",26), ("Sources",len(PAGES))]):
             x = L + i*181
             self.line(x, 652, x+166, 652, RULE)
@@ -641,7 +643,7 @@ class Guide:
             ("Myelodysplastic syndromes", "43/1,067 had RAS mutations in a historical diagnostic series.", "The classification included 80 patients with chronic myelomonocytic leukemia.", "p23512829"),
             ("Chronic myelomonocytic leukemia", "A later two-center study found 461 qualifying pathway mutations among 342 of 814 patients.", "A person could contribute several mutations. Coverage of genes beyond KRAS and NRAS varied.", "p40644618"),
             ("Juvenile myelomonocytic leukemia", "5/10 children with advanced disease responded clinically to trametinib.", "Variant fractions did not fall significantly during treatment, even in responders.", "p38867349"),
-            ("B-lineage acute lymphoblastic leukemia", "76/206 children tested at relapse had a KRAS, NRAS, FLT3 or PTPN11 alteration.", "More sensitive tests identified small diagnostic populations in some matched samples.", "p25253770"),
+            ("B-lineage acute lymphoblastic leukemia", "Results and Table 1 count 78/206 at relapse (37.9%, 95% CI 31.5–44.7%). The abstract gives 76.", "One child contributed to both KRAS and FLT3 counts. Sensitive assays detected small clones at diagnosis in some paired samples.", "p25253770"),
         ], (151, 178, 199))
         y = self.section(y,"Multiple myeloma   /   response definition matters",
             "In a relapsed myeloma analysis, 1/15 bortezomib recipients with mutant NRAS responded, versus 31/59 with wild-type NRAS. The authors gave 95% confidence intervals of 0–19% and 40–65%, respectively. Minimal responses counted. The same association was absent for KRAS.", "p24335104")
@@ -806,7 +808,7 @@ class Guide:
         y = self.begin("Combination therapy", "If two drugs interrupt a feedback loop, the first question is whether suppression lasts longer. A clinical comparison then asks whether the regimen improves a patient outcome.")
         y = self.table(y, ("Evidence", "What it supports", "What remains open"), [
             ("Colorectal cancer models", "EGFR signaling restored ERK activity after KRAS G12C inhibition. Blocking the receptor improved suppression.", "A mechanistic experiment cannot estimate clinical benefit or toxicity.", "p32430388"),
-            ("CodeBreaK 300", "Sotorasib plus panitumumab prolonged progression-free survival versus the active control in refractory metastatic colorectal cancer.", "There was no sotorasib-alone arm. Overall survival differences remained uncertain. See case 2.", "p37870968 p40215429"),
+            ("CodeBreaK 300", "Sotorasib 960 mg with panitumumab prolonged progression-free survival versus the active control in refractory metastatic colorectal cancer.", "There was no sotorasib-alone arm. Overall survival differences remained uncertain. See case 2.", "p37870968 c-cb300-correction p40215429"),
             ("KRYSTAL-10", "In second-line metastatic colorectal cancer, more patients responded to adagrasib plus cetuximab than to chemotherapy.", "The conference report did not show superiority on either primary endpoint, progression-free or overall survival.", "c-krystal10"),
             ("RAMP 201", "After initial randomization, investigators expanded a selected combination in recurrent low-grade serous ovarian cancer.", "The US response analysis used a selected combination cohort. A later update follows the same program.", "p40644648 p42748602"),
         ], (119, 216, 193))
@@ -964,7 +966,7 @@ class Guide:
         y = self.section(y, "CodeBreaK 100   /   " + crc["registry"],
             "A separate cohort of the same phase 2 trial received sotorasib after fluoropyrimidine, oxaliplatin and irinotecan. At the 1 March 2021 cutoff, blinded central review found 6/62 responses, all partial (9.7%, 95% CI 3.6–19.9%), in adults with measurable refractory disease. The lung cohort had different entry criteria. Disease groups were never randomized against each other.", "p34919824 p34096690")
         y = self.section(y, "CodeBreaK 300   /   two outcomes, one trial",
-            "After the same classes of chemotherapy for metastatic disease, 160 patients entered three arms. At the 19 June 2023 cutoff, blinded central review found median progression-free survival of 5.6 months on 960 mg sotorasib plus panitumumab (53 patients) versus 2.2 on trifluridine–tipiracil or regorafenib (54). The HR was 0.49 (95% CI 0.30–0.80). FDA reports 5.6 vs 2.0 and HR 0.48. Later overall survival was uncertain, HR 0.70 (95% CI 0.41–1.18), with limited power and crossover allowed.", "p37870968 c-fda-sotorasib-crc p40215429")
+            "At the 19 June 2023 cutoff, corrected median progression-free survival was 5.6 months on sotorasib 960 mg plus panitumumab (53 patients) versus 2.0 on active control (54), HR 0.48 (95% CI 0.30–0.78). At 240 mg (53 patients), P = 0.036 exceeded the 0.03125 boundary. Later overall survival at 960 mg was uncertain, HR 0.70 (95% CI 0.41–1.18). Crossover was allowed.", "p37870968 c-cb300-correction c-fda-sotorasib-crc p40215429")
         y = self.section(y,"KRYSTAL-10   /   2026 conference report",
             "After a first-line doublet, 231 patients with metastatic disease were assigned to adagrasib plus cetuximab and 230 to chemotherapy with optional vascular pathway inhibition. Data locks were 15 April 2025 for blinded central progression and response review and 23 February 2026 for survival.", "c-krystal10")
         y = self.table(y, ("Endpoint", "Combination", "Control", "Estimate and 95% CI"), [

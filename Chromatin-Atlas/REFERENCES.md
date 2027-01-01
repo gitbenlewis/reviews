@@ -1344,11 +1344,11 @@ Abstract and study description · assay design and supporting evidence
 
 ### 167 · gam
 
-[Multiplex-GAM detects complex chromatin interactions.](https://pubmed.ncbi.nlm.nih.gov/37452186/) [DOI](https://doi.org/10.1038/s41587-023-01876-8)
+[Multiplex-GAM: genome-wide identification of chromatin contacts yields insights overlooked by Hi-C.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10333126/#Fig1) [DOI](https://doi.org/10.1038/s41592-023-01903-1)
 
-Chuong JN. · Nat Biotechnol · 2023 · Literature
+Beagrie RA et al. · Nat Methods · 2023 · Literature
 
-Abstract and study description · Multiplex-GAM detects complex chromatin interactions
+Figure 1a–b · single nuclear profiles, pooled profiles and co-segregation in mouse embryonic stem cells
 
 ### 168 · trace
 

@@ -2,6 +2,8 @@
 
 Checks performed on 29 December 2026 UTC. The [analysis record](analysis/README.md) describes the inputs and operations. [Tables](output/data/Trajectory-evidence.zip) preserve the numerical evidence behind the interactive figures.
 
+A separate check on 31 December 2026 matched barcodes before comparing rows. Shared cell 1154 maps to full row 1694 using one-based numbering. Diffusion pseudotime is 0.5145372 from shared cell 1701 and zero from itself on the released graph. The first-arrival probabilities under the velocity kernel agree with a separate calculation within 0.00000001. The [analysis notes](analysis/README.md#mouse-pancreas) describe a difference in graph weights in a second computing environment and the repeat calculation without just-in-time compilation.
+
 ## Scientific checks
 
 | Investigation | Check and result | Interpretation limit |

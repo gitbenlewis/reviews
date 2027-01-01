@@ -1,5 +1,7 @@
 # The immune system
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 **Innate and adaptive immunity** · Reviewed 28 December 2026 · Standalone educational edition
 
 [Open the live atlas](https://gitbenlewis.github.io/reviews/Immune-System-Atlas/) · [Offline reader](index.html) · [Read the illustrated guide](output/pdf/Immune-System-reference-guide.pdf) · [Evidence tables](output/data/Immune-System-evidence.zip) · [Python, R, Rust and Python + Rust examples](output/data/Immune-System-examples.zip)

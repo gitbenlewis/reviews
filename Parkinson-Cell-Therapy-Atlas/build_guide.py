@@ -73,7 +73,7 @@ class Book:
         self.stream = BytesIO()
         self.c = Canvas(self.stream, pagesize=(W, H), invariant=True, pageCompression=1)
         self.c.setTitle("Stem cell therapies for Parkinson’s disease")
-        self.c.setAuthor("Cell Therapy Atlas")
+        self.c.setAuthor("Benjamin Lewis")
         self.c.setSubject("A guide to public evidence, 28 December 2026")
         self.d = data
         self.refs = {s["id"]: s for s in data["sources"]}
@@ -166,7 +166,10 @@ class Book:
                   size=11.5, leading=16, color=AQUA)
         for key,x in [("ninds",X), ("kyoto",X+38)]:
             self.text(x, 706, f"[{self.refs[key]['number']}]", "Bold", 11, GOLD, dest="ref-"+key)
-        self.text(X, 751, "EVIDENCE REVIEW   /   28 DECEMBER 2026", "Bold", 9.5, AQUA)
+        self.text(X, 731, "Benjamin Lewis", "Bold", 11, PAPER)
+        self.text(X+110, 731, "Scientific reviews", "Bold", 10, GOLD, url="https://gitbenlewis.github.io/reviews/")
+        self.text(X+230, 731, "Methods & sources", "Bold", 10, GOLD, url="https://gitbenlewis.github.io/reviews/#methodology")
+        self.text(X, 751, "NARRATIVE REVIEW   /   28 DECEMBER 2026", "Bold", 9.5, AQUA)
         self.text(R, 751, "OPEN CONTENTS   >", "Bold", 10, GOLD, dest="contents", right=True)
 
     def contents(self):
@@ -208,8 +211,9 @@ class Book:
 
     def kyoto(self):
         y=self.heading("Kyoto University","Movement after grafting in Kyoto")
-        y=self.para("The public account describes seven people who received grafts. A closer look at the primary study distinguishes who was treated from who contributed to the movement analysis.",y)+5
-        self.cite(["apda","kyoto"],y)
+        y=self.para("Two years after grafting, four of six people improved on an exam after more than 12 hours off medication. The open-label study had no control group.",y)+5
+        self.cite(["kyoto","apda"],y)
+        self.text(R, y, "Sawamoto et al. · Figures 1–3 · PMC12095070", "Bold", 10, GREEN, right=True, url=self.refs["kyoto"]["url"]+"#Fig1")
         y += 35
         for i,(label,key) in enumerate([("Recipients in safety follow-up","ky_graft"),("Assessed for movement","ky_eval"),("Improved on the OFF exam","ky_off")]):
             n=self.obs[key]["value"]
@@ -219,9 +223,9 @@ class Book:
                 self.c.circle(322+30*j,H-y+4,9,fill=1,stroke=0)
             self.text(R,y,n,"Bold",14,GREEN,right=True)
             y+=34
-        y=self.para("The first participant had staged procedures. The other six had both sides treated simultaneously. At month 24 four of six improved OFF medication and five of the same six improved ON medication. The groups overlap.",y)+8
+        y=self.para("The first recipient had two surgeries eight months apart. The other six had one bilateral procedure. OFF scores changed by −11, −5, −32, +5, +3 and −17 points from second registration. Lower is better. Five of the same six improved ON medication.",y)+8
         y=self.strip([("OFF exam","−9.5 points"),("ON exam","−4.3 points"),("Fluorodopa PET","+44.7%")],y)
-        y=self.para("The exam numbers are mean changes from baseline. The PET result describes tracer activity in the putamen. The paper found no apparent average improvement in diary ON/OFF time or quality of life at month 24. No randomized group was followed in parallel.",y)+16
+        y=self.para("Exam values are mean changes. PET shows the average of six percentage changes in tracer uptake. The diaries and quality-of-life scores showed no clear average gain. Investigators reported 72 mild events, one moderate dyskinesia and no serious events (Supplementary Table 2). Dyskinesia scores rose in six of seven recipients.",y)+16
         self.text(X,y,"A decision and a new study","Title",20,GREEN)
         y=self.para("Japan granted conditional, time-limited authorization for AMCHEPRY on 6 March 2026. Seven years is the term of authorization. The new postmarketing study targets 35 participants, with an OFF exam outcome at week 96. Both are distinct from the original Kyoto cohort.",y+25)
         self.cite(["kyoto","pmda","list","jpost"],y+8)

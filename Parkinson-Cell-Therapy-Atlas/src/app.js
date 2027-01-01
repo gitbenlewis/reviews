@@ -89,7 +89,7 @@ function render() {
   const selected=sameCompare?[...page.querySelectorAll('select')].indexOf(document.activeElement):-1;
   page.innerHTML=view(area,id,extra);
   const title=$('main h1')?.innerText.replace(/\s+/g,' ');
-  document.title=title+' · Cell Therapy Atlas';
+  document.title=title+(title.includes('Parkinson')?'':' · Parkinson’s cell therapy')+' · Benjamin Lewis';
   const active=({lesson:'lessons',program:'programs',lab:'labs',case:'home'})[area]||area;
   for(const node of document.querySelectorAll('#mast a')) {
     if(node.hash==='#'+active) node.setAttribute('aria-current','page');

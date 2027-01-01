@@ -38,6 +38,14 @@ class DeliveryTests(unittest.TestCase):
             exported = list(csv.DictReader(io.StringIO(self.files[f'output/data/{key}.csv'].decode())))
             self.assertEqual(exported, [{k: str(v) for k, v in row.items()} for row in rows])
 
+    def test_followup_sources_distinguish_all_patients_from_censored_patients(self):
+        trials = {row['id']: row for row in self.payload['trials']}
+        for key in ('laura', 'fla'):
+            self.assertIn('all patients', trials[key]['followup'])
+            self.assertIn('tagEMA', trials[key]['sources'].split())
+        self.assertIn('censored patients', trials['flaos']['followup'])
+        self.assertIn('tagOS', trials['flaos']['sources'].split())
+
     def test_broken_source_links(self):
         for field, value in [('locator', ''),('url', 'file:///example')]:
             data = load()
@@ -98,7 +106,9 @@ class DeliveryTests(unittest.TestCase):
                     links.append(item['/A']['/URI'])
         registries={r['id']:r['url'] for r in self.data['registries']}
         study_links=[registries[key] for t in self.data['trials'] for key in t['registry'].split()]
-        self.assertEqual(links, study_links + [r['url'] for r in self.data['sources']])
+        self.assertEqual(pdf.metadata.author, 'Benjamin Lewis')
+        self.assertIn('36 findings in 254 attempts', texts[0])
+        self.assertEqual(links, ['https://gitbenlewis.github.io/reviews/'] + study_links + [r['url'] for r in self.data['sources']])
         self.assertTrue(any('14.2%' in t and '15.5%' in t for t in texts))
         for chapter in self.data['chapters']:
             self.assertIn('CHAPTER '+chapter['id']+'   /', '\n'.join(texts))

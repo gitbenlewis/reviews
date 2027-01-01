@@ -61,7 +61,7 @@ class Guide:
     def __init__(self, data, stream):
         self.pdf = Canvas(stream, pagesize=letter, invariant=1, pageCompression=1, initialFontName=BODY)
         self.pdf.setTitle("Farnesyltransferase inhibitors | FTI Atlas reference guide")
-        self.pdf.setAuthor("FTI Atlas")
+        self.pdf.setAuthor("Benjamin Lewis")
         self.pdf.setCreator("FTI Atlas")
         # Noon UTC keeps the reviewed date in both UTC and US local time.
         self.pdf.setDateFormatter(lambda *_: "D:20261222120000Z")
@@ -191,22 +191,25 @@ class Guide:
 
     def cover(self):
         self.begin()
-        self.text(LEFT, 86, "MOLECULAR PHARMACOLOGY    /    18 CHAPTERS", 10, BOLD, RUST)
+        self.text(LEFT, 86, "MOLECULAR PHARMACOLOGY", 10, BOLD, RUST)
+        self.text(RIGHT, 86, "Benjamin Lewis   ·   Scientific reviews", 10, BOLD, TEAL, "right")
+        self.pdf.linkURL("https://gitbenlewis.github.io/reviews/", (RIGHT - 188, H - 92, RIGHT, H - 72), thickness=0)
         self.text(LEFT - 2, 148, "Farnesyltransferase", 47, SERIF, PINE)
         self.text(LEFT - 2, 198, "inhibitors", 47, SERIF, PINE)
-        self.paragraph(LEFT, 222, "How a change at one cysteine can redirect a protein, alter a cell’s "
-                       "behavior and shape a clinical experiment.", WIDTH - 12, 16, 21, GRAY, SERIF)
+        self.paragraph(LEFT, 222, "Substrate processing separates a RHEB rescue experiment, "
+                       "a RAS bypass and a defect in lamin maturation.", WIDTH - 12, 16, 21, GRAY, SERIF)
         self.box(LEFT, 296, WIDTH, 94, MINT)
         for i, (heading, question) in enumerate([
-            ("The substrate", "Loss of protein lipidation"),
-            ("The response", "Cellular effects"),
-            ("The evidence", "Study endpoints"),
+            ("RHEB", "Engineered rescue of S6 phosphorylation"),
+            ("K-Ras and N-Ras", "Alternative lipid attachment in COS cells"),
+            ("Progerin", "Retention of the modified tail"),
         ]):
             x = LEFT + 16 + 174 * i
             self.text(x, 322, f"0{i+1}   /   {heading.upper()}", 9.4, BOLD, TEAL)
             self.paragraph(x, 334, question, 143, 13.8, 17.4, PINE, SERIF)
             if i:
                 self.line(x - 16, 311, x - 16, 375)
+        self.refs(["b-rheb", "b-ras", "b-lamin", "b-fibro"], 407)
         self.text(LEFT, 430, "Inside the guide", 19, SERIF, PINE)
         for i, (_, title) in enumerate(PAGES[1:]):
             col = i >= 6
@@ -590,10 +593,10 @@ class Guide:
             self.text(x, y + 161, str(tick), 9, BODY, GRAY, "center")
         self.text(LEFT + 14, y + 187, "US prescribing information, November 2026 revision, section 14, Table 8.",
                   10.5, BODY, GRAY)
-        y = self.section(y + 226, "Read the time horizon",
-                         "The estimate compares areas under the two survival curves up to each stated horizon. "
-                         "The three-year interval includes zero. The 11-year estimate describes additional mean "
-                         "survival during that follow-up and cannot predict an individual’s lifetime.", "c-label")
+        y = self.section(y + 226, "Different matched groups",
+                         "The label compares areas under survival curves for 62 per group. The 2018 combined "
+                         "analysis recorded 4 versus 17 deaths in 63 per group (HR 0.23, 95% CI 0.06–0.90). "
+                         "Both comparisons are observational.", "c-label d29710166")
         self.end(self.note(y, "Limits of the evidence", trial["limitation"], trial["refs"]))
 
     def reference_pages(self):

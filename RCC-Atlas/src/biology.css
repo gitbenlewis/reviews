@@ -7,6 +7,13 @@
 }
 .start h1 {font-size:clamp(56px,6.55vw,100px);line-height:1;letter-spacing:-.057em}
 .start h1 em {display:block;font-weight:400;color:var(--plum)}
+.regional-calls {line-height:1.45;font-size:16px;margin:16px 0}
+.regional-calls dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 11px}
+.regional-calls dl div {border-top:2px solid var(--teal);padding-top:8px}
+.regional-calls dl div:last-child {border-color:var(--plum)}
+.regional-calls dt {font-size:14px}
+.regional-calls dd {font:normal clamp(17px,1.8vw,24px)/1.18 var(--serif);margin:3px 0;color:var(--teal)}
+.regional-calls dl div:last-child dd {color:var(--plum)}
 .cover-text .eyebrow {margin-bottom:18px;color:var(--teal)}
 .cover-text .eyebrow::before {border-color:var(--teal)}
 .intro {margin-top:clamp(20px,2.1vw,29px);max-width:28ch;font:normal clamp(24px,2.19vw,32px)/1.24 var(--serif);letter-spacing:-.023em;text-wrap:balance}

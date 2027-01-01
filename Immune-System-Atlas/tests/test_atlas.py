@@ -146,6 +146,11 @@ class AtlasTests(unittest.TestCase):
                     self.assertIn(note["/Dest"], by_id)
                 if "/A" in note:
                     links.add(note["/A"]["/URI"])
+        self.assertIn("benjamin lewis", pages[0].extract_text().casefold())
+        self.assertTrue({"https://gitbenlewis.github.io/reviews/", "https://gitbenlewis.github.io/reviews/#methodology"} <= links)
+        loc = pdf.get_destination_page_number(by_id["/observations"])
+        for item in self.book["observations"]:
+            self.assertIn(simplify(item["title"]), simplify(pages[loc].extract_text()))
         for src in self.book["sources"]:
             self.assertIn(src["url"], links)
             self.assertIn(f'/ref-{src["number"]}', by_id)

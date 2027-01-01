@@ -135,6 +135,8 @@ PubMed metadata linked 13 original records to errata and flagged no retractions 
 | [PEAK, FDA analysis](https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors) and [registry](https://clinicaltrials.gov/study/NCT05208047) | The randomized comparison included 413 participants. The registry estimated 482 across study parts. |
 | [PIONEER report](https://pubmed.ncbi.nlm.nih.gov/38320129/), [registry](https://clinicaltrials.gov/study/NCT03731260) and [October 2026 label, Table 12](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/212608s021lbl.pdf#page=31) | Part 2 randomized 212 people. The registry covers 251 across parts. Changes in mean symptom score at week 24 were −15.6 and −9.2 in the paper. The label reports −15.33 and −9.64 with missing scores imputed. Its difference of −5.69 points (95% CI −10.16 to −1.23) belongs to that analysis of the same trial. |
 | [METLung report](https://pubmed.ncbi.nlm.nih.gov/27937096/) and [registry](https://clinicaltrials.gov/study/NCT01456325) | The analysis follows the 499 randomized participants in the paper. The registry lists 494. The reason for this difference remains unclear. |
+| [MARIPOSA](https://pubmed.ncbi.nlm.nih.gov/38924756/) and [participant flow](https://clinicaltrials.gov/study/NCT04487080?tab=results) | In arm C, 216 were assigned to lazertinib alone and 213 started treatment. The primary comparison used the other two arms. |
+| [DESTINY-Breast11](https://pubmed.ncbi.nlm.nih.gov/41130363/) and [safety groups](https://clinicaltrials.gov/study/NCT05113251?tab=results) | Arm A had 286 assigned to trastuzumab deruxtecan alone and 283 at risk in the serious adverse event table. |
 
 ## Checks on the investigations
 
@@ -161,7 +163,7 @@ The [rebuild commands](README.md#rebuild-and-check) document the software and de
 | Reader in Chrome | The local file ran alone with the network disabled at 320, 390, 768 and 1,280 CSS pixels. Tests exercised the menu, search, keyboard, simulated touch, citations, KIT views, all chapter sections and all 16 worked examples. They checked 928 aggregate rows, all 965 features, all 20 structures and 255 displayed distances. Each of the 23 downloads matched its file on disk. |
 | Earlier WebKit checks | An isolated macOS WKWebView loaded the earlier edition at 320, 375, 390, 620, 768, 1,041, 1,280 and 1,440 CSS pixels. Checks covered KIT and HER2, the path links to all 36 chapters, all 16 interactive examples, resets and 24 embedded file links. We checked actual downloads in Chrome. |
 | Layout | We inspected desktop and narrow layouts. The browser checks included diagram bounds and page overflow. Separate tests of the individual components exercised 242 biology settings, 224 binding comparisons, 30 modality combinations and 48 trial comparisons. Long distance tables have their own scroll area. |
-| [Print companion](output/pdf/RTK-reference-guide.pdf) | Checked text bounds and link destinations in the 66-page guide. All 998 internal links resolve to pages in the guide. The 176 external links point to the supporting material. |
+| [Print companion](output/pdf/RTK-reference-guide.pdf) | Checked text bounds and link destinations in the 65-page guide. All 994 internal links resolve to pages in the guide. The 177 external links point to 176 sources and the library. |
 | Catalog | The local catalog checks covered 26 published entries and 95 downloads, including navigation, search, filters, keyboard and mobile layouts. |
 
 ### Standalone Rust and Python + Rust
@@ -174,9 +176,9 @@ From the repository root, `python3 -B tests/example_coverage.py RTK-Atlas` check
 
 | Release artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Standalone atlas](index.html) | 8,877,990 | `dc6472bfac45e55f2beae2963b5d04803ff2bfd6cb00346494fae79960528e86` |
-| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 580,135 | `989c29d84bf349b7ed57faacf69e267ae56ec5d5460a67fbb24022e33e669cc0` |
-| [Evidence archive](output/data/RTK-evidence.zip) | 1,788,221 | `3b56c03756d10306594b1e61bf7b65dfa082e4e456f6afeceefe6e7d2e066020` |
+| [Standalone atlas](index.html) | 8,880,116 | `c7b335b67fcc2c2b9fac9b80d715bc79f6dc79df8b7918a8b396ee257c751bb5` |
+| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 578,772 | `b15fbf2b97150df215ba681032731f5a52e88a4acc13ee030dda7798de010060` |
+| [Evidence archive](output/data/RTK-evidence.zip) | 1,788,416 | `361988cc70f7a3e4509dc59c809906240a7972aacb0cb3e4e074a81fd9b18c81` |
 | [ERBB2 examples](output/data/RTK-examples.zip) | 545,113 | `7ea68b2be95feb707e92b84c19853df947a2384f9d182ead4e483408a84b19c4` |
 
 ### Credits and limits

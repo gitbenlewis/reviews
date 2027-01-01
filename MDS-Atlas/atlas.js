@@ -66,32 +66,32 @@ let model=0,point=3,driver=0,trial=0,example=0
 const samples=[[14,0,0],[38,6,0],[62,20,4],[80,36,20],[92,50,38]]
 const colors=['#dcd9e6','#9878c9','#329f99','#ed826f']
 function evolution(){
- $('main').innerHTML=`<div class="row title"><div>${heading('Clonal evolution','At T4, the same bulk frequencies fit both branched and nested clones. The two models differ in which mutations occur together.')}</div>
+ $('main').innerHTML=`<div class="row title"><div><h2>Clonal evolution</h2><p id="clone-lead" class="intro"></p></div>
  <div class="seg" aria-label="Clonal architecture"><button id="m0" data-act="setModel" data-n="0">${icon('branch')}Branched</button><button id="m1" data-act="setModel" data-n="1">${icon('nest')}Nested</button></div></div>
  <div class="card"><div class="split"><div class="pad">
  <div class="row"><h3>Marrow composition</h3><span class="tag">Simulated</span></div>
  <div id="co" aria-live="polite"></div><div class="legend" id="legend"></div>
  <div class="plot" role="img" id="plot" aria-label="Stacked cell fractions by sample. Select a time point below to read exact values."></div>
  <div id="points">${samples.map((_,i)=>`<button data-act="selectPoint" data-n="${i}" aria-label="Sample T${i}">T${i}</button>`).join('')}</div>
- <div class="small" style="text-align:center;margin-top:7px">Tap the chart or a time point</div></div>
+ <div class="small" style="text-align:center;margin-top:7px">Simulated samples · Cell fractions by genotype</div></div>
  <div class="pad side" id="readout" aria-live="polite"></div></div>
- <div class="note"><b>Model assumptions</b> · Each mutation is heterozygous at a diploid locus. All cells contribute equal DNA. The curves interpolate five hypothetical samples. Cell fractions include differentiated progeny and cannot be read as blast percentages.</div></div>
+ <div class="note"><b>Model assumptions</b> · Each variant is heterozygous at a diploid locus. All cells contribute equal DNA, including those with no tracked mutation. The model has no additional purity correction or copy-number change. Under these assumptions each carrier fraction is twice its bulk allele frequency. The curves interpolate five hypothetical samples. Cell fractions include differentiated progeny and cannot be read as blast percentages.</div></div>
  <div class="two"><div class="card"><div class="kicker">Single-cell DNA</div><h3>RUNX1 and NRAS in the same cell</h3><p>In the branched model the mutations occupy separate descendants of a TET2-mutant ancestor. In the nested model every NRAS-mutant cell also carries RUNX1. A single-cell genotype matrix can distinguish the models if both loci are callable.</p><p class="small">Allelic dropout can hide co-occurrence. Doublets can create false co-occurrence. Check both before inferring a tree. ${cite(6)}</p></div>
- <div class="card"><div class="kicker">Paired human samples</div><h3>Changes at progression to AML</h3><p>Menssen and colleagues found signaling mutations in 44% of MDS samples and 60% of matched secondary AML samples across 43 pairs. Separate branches could acquire mutations in the same signaling pathway.</p><p class="small">The study selected patients who progressed. These proportions cannot estimate progression risk for an unselected MDS cohort. ${cite(5)}</p></div></div>
+ <div class="card"><div class="kicker">Paired human samples</div><h3>Changes at progression to AML</h3><p>Across 43 pairs, Menssen and colleagues found at least one signaling mutation in 44% of MDS samples and 60% of secondary AML samples. Multiple signaling mutations occurred in 19% and 47%, respectively. Single-cell DNA sequencing of six selected secondary AML samples placed most signaling mutations in separate subclones. In one case, the same cells carried both NRAS and PTPN11 mutations (Fig. 3C).</p><p class="small">The study selected patients who progressed. These proportions cannot estimate progression risk for an unselected MDS cohort. ${cite(5)}</p></div></div>
  ${details('Why a large clone can coexist with cytopenias','Competitive expansion of a hematopoietic stem or progenitor cell and successful terminal differentiation are distinct phenotypes. A highly cellular marrow may yield few mature erythrocytes, neutrophils or platelets, causing anemia, infections or bleeding. Clone size, blast burden and peripheral counts therefore measure different features of disease. '+cite(1,18))}
  ${details('How to calculate the cell fractions','Let T, R and N be the percentages of cells carrying TET2, RUNX1 and NRAS mutations. Each is twice the respective bulk variant allele frequency (VAF) under the assumptions above. In the branched model, TET2-only cells comprise T − R − N. In the nested model, TET2-only cells comprise T − R and TET2 + RUNX1 double mutants comprise R − N. Copy number changes, loss of heterozygosity or sample admixture can invalidate this shortcut.')}
  ${details('Where CHIP and CCUS fit','Clonal hematopoiesis of indeterminate potential (CHIP) lacks unexplained cytopenia. Clonal cytopenia of undetermined significance (CCUS) has persistent unexplained cytopenia without diagnostic MDS findings. Either may remain stable. A myeloid mutation alone rarely establishes MDS. '+cite(2,3))}`
- $('plot').onclick=e=>{let r=$('plot').getBoundingClientRect();selectPoint(Math.max(0,Math.min(4,Math.round((e.clientX-r.left)*4/r.width))))}
+ $('plot').onclick=e=>{let r=$('plot').getBoundingClientRect();selectPoint(Math.max(0,Math.min(4,Math.round((e.clientX-r.left)*4/r.width))));cloneAddress()}
  setModel(model)
 }
-function fraction([t,r,n]){return [100-t,t-r-(model?0:n),r-(model?n:0),n]}
+function fraction([t,r,n],nested=model){return [100-t,t-r-(nested?0:n),r-(nested?n:0),n]}
 function setModel(i){model=i;[0,1].forEach(j=>$('m'+j).setAttribute('aria-pressed',i===j));selectPoint(point)}
 function selectPoint(i){
  point=i
  const names=['No tracked variant','TET2 only','TET2 + RUNX1',model?'TET2 + RUNX1 + NRAS':'TET2 + NRAS']
  const dot=j=>'<i class="dot" style="background:'+colors[j]+'"></i>'
  $('legend').innerHTML=names.map((n,j)=>`<span class="key">${dot(j)}${n}</span>`).join('')
- const data=samples.map(fraction),bound=Array(5).fill(0)
+ const data=samples.map(row=>fraction(row)),bound=Array(5).fill(0)
  let svg=''
  for(let j=0;j<4;j++){
   const top=bound.slice()
@@ -108,12 +108,19 @@ function selectPoint(i){
  [0,1,2].map(j=>data[i][j]&&data[i].slice(j+1).some(Boolean)?`<i style="position:absolute;width:11px;height:11px;border-radius:100%;background:#fff;border:2px solid #35234d;left:${25*i}%;top:${data[i].slice(0,j+1).reduce((a,b)=>a+b,0)}%;transform:translate(-50%,-50%)"></i>`:'').join('')
  Array.from($('points').children).forEach((b,j)=>{b.style.left=25*j+'%';b.setAttribute('aria-pressed',i===j)})
  const values=samples[i],n=values[2]
+ $('clone-lead').textContent=`Simulation · T${i}. `+(n?
+  `An NRAS variant allele frequency of ${n/2}% allows either 0% or ${n}% of cells to carry both RUNX1 and NRAS. The bulk results are identical.`:
+  'No modeled cell carries NRAS. Both histories produce the same joint and marginal frequencies at this sample.')
+ const pairs=['Branched','Nested'].map((label,j)=>{
+  const [,tet,run]=fraction(values,j)
+  return `<div><b>${label}</b><strong>${j?n:0}%</strong><span>RUNX1 and NRAS together</span><span>${tet}% TET2 alone</span><span>${run}% TET2 with RUNX1 only</span></div>`
+ }).join('')
  $('co').textContent='T'+i+' · '+(model?n:0)+'% carry both RUNX1 and NRAS variants'
  $('readout').innerHTML=`<div class="row"><h3>Sample T${i}</h3><span class="kicker">${model?'Nested':'Branched'}</span></div>
  <div style="margin:9px 0 17px">${names.map((name,j)=>`<div class="metric"><span class="key">${dot(j)}${name}</span><b>${data[i][j]}%</b></div>`).join('')}</div>
  <h3 style="font-size:16px">Bulk variant allele frequency</h3>
  <div class="row" style="margin-top:8px">${values.map((v,j)=>`<div class="small">${['TET2','RUNX1','NRAS'][j]}<div class="big">${v/2}%</div></div>`).join('')}</div>
- <div class="insight" style="margin-top:12px;padding:12px 15px">${n?`<strong>${model?n:0}% of cells</strong> carry both RUNX1 and NRAS variants. The alternative model predicts ${model?0:n}% with identical bulk VAFs.`:'NRAS is absent at this time point. Select T2 or later to distinguish the two models.'}</div>`
+ <div class="histories" aria-label="Alternative histories at T${i}">${pairs}</div>`
 }
 const genes=[
 ['SF3B1','RNA splicing','Iron accumulation in erythroblasts',['Altered 3′ splice sites','Less TMEM14C and ABCB7 protein','Mitochondrial iron retention'],
@@ -138,7 +145,7 @@ const genes=[
 'For the low-blast del(5q) entity, one additional cytogenetic abnormality is allowed except −7 or del(7q). Assess TP53 allelic state before assigning this category. '+cite(2,3),2],
 ['TP53','Genome integrity','The effect of allelic state',['Pathogenic TP53 variant','Second hit or allelic loss','Impaired p53 function'],
 'Two pathogenic variants, a mutation with 17p deletion, or a mutation with copy-neutral loss of heterozygosity can indicate disruption of both alleles. Two unphased variants alone do not prove that they occupy opposite alleles in the same cells. '+cite(2,10),
-'In a large MDS cohort, multi-hit status accounted for much of the association between TP53 mutations, genomic instability and poor outcomes. IPSS-M weights multi-hit TP53 heavily. '+cite(4,10),
+'Of 3,324 people with MDS or related myeloid neoplasms, 378 had a TP53 mutation. Of those, 253 had multiple hits. With death before transformation as a competing event, five-year AML incidence from sampling was 44% in 210 multi-hit cases and 21% in 107 monoallelic cases with follow-up. IPSS-M gives substantial prognostic weight to multi-hit TP53. '+cite(4,10),
 'Integrate sequence variants with allele-specific copy number and B-allele frequencies. A normal total copy number can conceal copy-neutral loss of heterozygosity. VAF alone is ambiguous.',
 'The WHO and ICC use different entity names and blast boundaries. Record the classification edition and the evidence used to infer allelic state. '+cite(2,3)],
 ['IDH1','Cancer metabolism','Evidence for a treatment target',['Neomorphic IDH1 activity','D-2-hydroxyglutarate accumulation','Inhibition of α-KG-dependent enzymes'],
@@ -339,7 +346,7 @@ const cohorts=[
  ['Very high',469,1,.76,[28.2,38.6,42.8],[30.6,45.6,51.3]]]
 let year=1,riskIndex=3
 function risk(){
- $('main').innerHTML=heading('Molecular risk in MDS','Explore the published IPSS-M cohort of 2,701 patients. Select a follow-up interval and a risk group to compare two competing outcomes. '+cite(22))+`
+ $('main').innerHTML=heading('Molecular risk in MDS','The IPSS-M development series included 2,957 patients. Table 2 reports outcomes by risk category for 2,701. A death before transformation removes the possibility of a later AML event. '+cite(4,22))+`
  <div class="card"><div class="split"><div class="pad"><div class="row charttop"><h3>Cumulative incidence</h3><div class="seg" id="years">${[1,2,4].map((y,i)=>`<button data-act="horizon" data-n="${i}">${y} yr</button>`).join('')}</div></div>
  <div class="legend"><div class="key"><i class="dot" style="background:#8761bd"></i>AML transformation</div><div class="key"><i class="dot" style="background:#27938c"></i>Death without AML</div></div>
  <div id="riskBars">${cohorts.map(([name],i)=>`<button class="cohort" data-act="riskPick" data-n="${i}"><span>${name}</span><span class="rTrack"><span></span><span></span></span></button>`).join('')}</div>
@@ -389,14 +396,25 @@ const topics=['clones','drivers','diagnosis','trials','biology','single-cell','r
 const order=[0,4,1,5,2,6,3,7]
 function toContent(){window.scrollTo(0,Math.round(document.querySelector('.hero').getBoundingClientRect().bottom+window.scrollY))}
 function jump(i){go(i);if(location.hash!=='#'+topics[i]){try{history.pushState(null,'','#'+topics[i])}catch{}}toContent()}
-function byHash(){let i=topics.indexOf(location.hash.slice(1));go(i<0?0:i);if(i>=0)toContent();else window.scrollTo(0,0)}
+function byHash(){
+ const state=location.hash.match(/^#clones\/T([0-4])\/(branched|nested)$/)
+ if(state){point=Number(state[1]);model=Number(state[2]==='nested')}
+ const i=state?0:topics.indexOf(location.hash.slice(1))
+ go(i<0?0:i)
+ if(i>=0)toContent();else window.scrollTo(0,0)
+}
+function cloneAddress(){
+ try{history.replaceState(null,'',`#clones/T${point}/${model?'nested':'branched'}`)}catch{}
+}
 function go(i){
+ const section=['Clonal evolution','Molecular drivers','Diagnosis','Trial evidence','Marrow biology','Single-cell analysis','Risk groups','Case studies']
+ document.title=section[i]+' · Myelodysplastic syndromes · Benjamin Lewis'
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',order[j]===i))
  ;[evolution,drivers,classification,trials,biology,single,risk,renderCases][i]()
  const next=order[(order.indexOf(i)+1)%order.length]
- $('main').insertAdjacentHTML('beforeend',`<div class="next"><button data-act="up">Back to top</button><button class="btn" data-act="jump" data-n="${next}">Next · ${['Clonal evolution','Molecular drivers','Diagnosis','Trial evidence','Marrow biology','Single-cell analysis','Risk groups','Case studies'][next]}</button></div>`)
+ $('main').insertAdjacentHTML('beforeend',`<div class="next"><button data-act="up">Back to top</button><button class="btn" data-act="jump" data-n="${next}">${section[next]}</button></div>`)
 }
-const actions={jump,setModel,selectPoint,openStudy,showCase,study,gene,bioSelect,assay,horizon,riskPick,resetSample,sources,close:()=>$('refs').close(),print:()=>window.print(),up:()=>window.scrollTo(0,0)}
+const actions={jump,setModel:i=>{setModel(i);cloneAddress()},selectPoint:i=>{selectPoint(i);cloneAddress()},openStudy,showCase,study,gene,bioSelect,assay,horizon,riskPick,resetSample,sources,close:()=>$('refs').close(),print:()=>window.print(),up:()=>window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
  const fn=actions[b.dataset.act];if(fn)fn(Number(b.dataset.n))

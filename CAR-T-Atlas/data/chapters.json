@@ -45,10 +45,10 @@
     {
       "id": 1,
       "part": 1,
-      "title": "CAR T cells as a living therapy",
-      "lead": "A CAR is a chimeric antigen receptor. It gives a T cell a new way to recognize a target. The cell can respond, divide and sometimes persist for years.",
-      "text": "Mina is a fictional young adult with B-cell leukemia that has returned. At a specialist visit she hears two different descriptions of the treatment. One describes a bag of cells. The other describes what those cells might do after infusion. Both matter.",
-      "more": "A conventional CAR has a recognition region outside the cell and a signaling region inside. When a suitable target is present, the cell may become active. The infused population can grow and later shrink. A count on infusion day cannot tell Mina how many cells will be active a month later.",
+      "title": "Infused dose and expansion in blood",
+      "lead": "An infusion delivers a count of cells. In ELIANA, blood measurements showed how differently those cells could expand after treatment.",
+      "text": "A chimeric antigen receptor (CAR) links an outer recognition domain to signals inside a T cell. When a target activates the cell, its descendants may expand. The dose in the bag cannot specify their later abundance.",
+      "more": "Among 60 day-28 responders with evaluable cellular kinetics, the median time to peak expansion was 10 days. Among six evaluable nonresponders it was 20 days. The assay measured the CAR transgene in blood. The groups formed after treatment, so the comparison cannot show that earlier expansion caused remission.",
       "detailTitle": "The biological origins of a chimeric receptor",
       "detail": "“Chimeric” refers to parts with different biological origins serving in one receptor. Receptor design, the condition of the cells and the tissues they encounter all shape activity. The same named product can yield different exposures in different recipients.",
       "limit": "Detecting cells later establishes their presence in a particular sample. It does not establish continued disease control.",
@@ -65,6 +65,12 @@
         "Infusion",
         "Expansion",
         "Persistence"
+      ],
+      "evidence": [
+        [
+          "C1",
+          "Expansion and persistence"
+        ]
       ]
     },
     {
@@ -321,11 +327,11 @@
       "id": 12,
       "part": 3,
       "title": "The limits of receptor generation labels",
-      "lead": "Generation labels describe conventions for grouping signaling designs. A larger number does not measure benefit.",
+      "lead": "A clinical remission after two cell populations are infused together belongs to the combination. Blood measurements can still distinguish which population expanded.",
       "text": "A common convention calls a receptor with an activation signal alone first generation. A second-generation design adds one costimulatory region, and a third adds two. CD28 and 4-1BB are familiar examples of costimulatory regions. Later generation labels vary across authors.",
-      "more": "A paired study gave two cell populations to the same people. Investigators could compare how much each population expanded and how long it remained detectable. A person who entered remission had received both, so the clinical response belonged to the combination.",
+      "more": "Cheng and colleagues followed seven people with B-cell leukemia who received a mixture of CD19-directed cells carrying either CD28 or 4-1BB signaling. Expansion patterns differed across recipients. Five entered complete remission, but every recipient had received both populations.",
       "detailTitle": "Comparing two cell populations in one person",
-      "detail": "Paired exposure reduces differences between recipients when comparing cell measurements. It also allows the two populations to interact. A parallel comparison can separate treatment groups but remains vulnerable to allocation differences, small samples and other product differences.",
+      "detail": "This within-person design shares the host environment but permits interactions between populations. A separate paired study compared a second-generation and a third-generation receptor. It tested a different contrast from exchanging one costimulatory domain for another.",
       "limit": "A measured difference in expansion cannot tell us how long someone would have survived with either product alone.",
       "refs": [
         "G10",
@@ -334,7 +340,8 @@
         "T59",
         "T60",
         "C71",
-        "C72"
+        "C72",
+        "T279"
       ],
       "route": "study/paired-cd19",
       "caption": "The common scheme counts costimulatory regions beside an activation region. These drawings represent categories of signaling, without a ranking.",
@@ -342,6 +349,16 @@
         "Activation",
         "One additional signal",
         "Two additional signals"
+      ],
+      "evidence": [
+        [
+          "T279",
+          "Abstract · paired populations"
+        ],
+        [
+          "C71",
+          "Figure 1A–B"
+        ]
       ]
     },
     {
@@ -563,11 +580,11 @@
       "id": 21,
       "part": 5,
       "title": "Leukemia remission and blood count recovery",
-      "lead": "A marrow examination can find no morphologically evident leukemia before blood counts recover. Trials can report these outcomes together or separately.",
-      "text": "In B-cell acute lymphoblastic leukemia, or B-ALL, immature cells crowd the marrow. A complete remission, or CR, requires a set of disease and recovery criteria. CRi describes complete remission with incomplete blood count recovery. Read the study’s exact criteria and deadline.",
-      "more": "In ELIANA, 45 of 75 infused children and young adults had CR and another 16 had CRi within three months. In adults, ZUMA-3 reported a combined remission in 39 of 55 phase 2 recipients. FELIX had its own analysis groups, including a specified marrow burden cohort.",
+      "lead": "ELIANA counted 45 complete remissions and 16 with incomplete blood count recovery. Treating both as remission gives 61 events, but the analysis population determines the fraction.",
+      "text": "In B-cell acute lymphoblastic leukemia, complete remission (CR) requires clearance of morphologically evident disease and specified blood count recovery. CRi permits incomplete count recovery. ELIANA’s independent review required a response within three months that persisted for at least 28 days.",
+      "more": "At the April 2017 cutoff, 61/75 infused participants met the endpoint (81%, 95% CI 71–89%). Starting with the 92 enrolled gives 61/92 (66%, 95% CI 56–76%). The main paper reports both results. Its supplementary Table S3 was unavailable for separate verification.",
       "detailTitle": "The ELIANA label denominator",
-      "detail": "The US Kymriah insert reports 52 of 63 evaluable people in its own analysis of ELIANA. Trial identifier, date, eligibility for the endpoint and data source must travel with the result. A regulatory table can legitimately use a different set from a paper.",
+      "detail": "The December 2025 US prescribing information presents 52/63 remissions among evaluable recipients, drawn from 68 treated and 88 enrolled. Its safety section counts 79 recipients. Those populations serve different analyses within the same trial. In adults, ZUMA-3 reported 39/55 remissions in phase 2. FELIX used a separate marrow burden cohort.",
       "limit": "Combining age groups or comparing these percentages as if the products had been randomly assigned would ignore selection and assessment differences.",
       "refs": [
         "C1",
@@ -584,6 +601,16 @@
         "45 CR",
         "16 CRi",
         "14 others"
+      ],
+      "evidence": [
+        [
+          "C1",
+          "Figure 1 and Efficacy"
+        ],
+        [
+          "R33",
+          "Sections 6.1 and 14.1, Table 11"
+        ]
       ]
     },
     {
@@ -612,6 +639,20 @@
         "Week 9",
         "Week 12",
         "Day 150"
+      ],
+      "evidence": [
+        [
+          "C8",
+          "ZUMA-7 results"
+        ],
+        [
+          "C12",
+          "TRANSFORM results"
+        ],
+        [
+          "C4",
+          "BELINDA results"
+        ]
       ]
     },
     {
@@ -804,11 +845,11 @@
       "id": 30,
       "part": 6,
       "title": "Follow-up after subsequent therapy",
-      "lead": "A survival curve depends on its starting point and on what ends observation. A later transplant can change the answer even when the underlying people stay the same.",
-      "text": "Return to ELIANA. Among 65 people who responded within three months in the expanded cohort, estimated five-year relapse-free survival was 49.3% when follow-up stopped at subsequent anticancer treatment including transplant. It was 53.2% when follow-up continued through transplant but stopped at other new anticancer therapy.",
-      "more": "Censoring means that the calculation uses a person’s observed time until a specified point. Later events no longer contribute under that rule. People who leave observation may have a different outlook from those still observed.",
+      "lead": "Among the same 65 early responders in ELIANA, the estimated five-year relapse-free survival changed when the analysis continued through stem cell transplantation.",
+      "text": "Follow-up stopped at any further anticancer therapy in one analysis and at any such therapy except transplantation in the other. The estimates were 49.3% (95% CI 34.8–62.4%) and 53.2% (39.4–65.2%), respectively. Both start at response within three months of infusion.",
+      "more": "Censoring retains the time observed before a specified event and omits later outcomes. If patients selected for subsequent therapy have a different prognosis, the patients remaining under observation may no longer represent the original group.",
       "detailTitle": "When survival follow-up starts",
-      "detail": "Relapse-free survival here starts at response. Overall survival in the same follow-up starts at infusion in 79 recipients. The estimated five-year overall survival values under the two approaches were 55.0% and 62.4%. Look at how few people remain at risk late in the curve.",
+      "detail": "The expanded series included 79 recipients. Seventy eventually responded, including the 65 early responders. For all 79, overall survival starts at infusion. Five-year estimates under the two censoring rules were 55.0% and 62.4%. Few remained at risk late in follow-up.",
       "limit": "The difference between these estimates cannot be attributed to a transplant benefit. The study did not randomly assign transplantation.",
       "refs": [
         "C2",
@@ -823,15 +864,25 @@
         "Response",
         "Transplant",
         "Later event"
+      ],
+      "evidence": [
+        [
+          "C2",
+          "Three-year update"
+        ],
+        [
+          "C3",
+          "Figures 1 and 2"
+        ]
       ]
     },
     {
       "id": 31,
       "part": 7,
       "title": "Systemic inflammation",
-      "lead": "Cytokine release syndrome, or CRS, is a systemic inflammatory reaction associated with immune cell activation. A grade describes severity under a specified definition.",
+      "lead": "A comparison of grading systems identified 85 cases of cytokine release syndrome (CRS) under at least one definition. Only 21 received the same grade under every system.",
       "text": "Activated cells release signaling proteins called cytokines. Other immune cells and tissues can participate in the reaction. The original ASTCT consensus considered fever at onset and used low blood pressure and low oxygen to distinguish severity, with attention to alternative causes.",
-      "more": "In a comparison of grading systems, reviewers found 85 cases under at least one definition. Only 21 received the same grade under all systems. A near agreement about who had the syndrome can coexist with poor agreement about severity.",
+      "more": "Agreement about the presence of CRS can coexist with disagreement about its severity. A trial reporting grade 3 or higher events therefore needs its original grading system and observation window attached to the rate.",
       "detailTitle": "Changes in grading over time",
       "detail": "Timing, other illnesses and treatments can change the recorded features of an event. The 2019 consensus and the 2026 revision belong to different moments. Keep each report’s original grading system when the underlying observations are unavailable.",
       "limit": "This guide explains how to read a study. It cannot determine the cause or urgency of an individual symptom. People receiving treatment should follow the emergency instructions from their own clinical team.",
@@ -849,6 +900,16 @@
         "102 charts",
         "85 with CRS",
         "21 same grade"
+      ],
+      "evidence": [
+        [
+          "C75",
+          "Table 2 and grading comparison"
+        ],
+        [
+          "G13",
+          "Consensus update"
+        ]
       ]
     },
     {
@@ -1070,12 +1131,12 @@
       "id": 40,
       "part": 8,
       "title": "Evidence coverage and bias",
-      "lead": "The interpretation of a result depends on the study population, the comparison, the outcome and the period of observation.",
-      "text": "Consider the claim that Breyanzi is approved for lymphoma. For a US follicular lymphoma question, find the May 2024 accelerated approval, then the February 2026 conversion to traditional approval. The December 2025 marginal zone decision concerns a different indication. The EU record is a separate regulatory history.",
-      "more": "Do the same for benefit and harm. Follow an outcome to the study population, check whether the report updates another analysis, and compare the numerator, time origin and assessment method. A product label, a randomized trial and a late safety series can all be appropriate for different claims.",
+      "lead": "A first authorization date, a later change of indication and a current label describe different regulatory decisions.",
+      "text": "For US follicular lymphoma, lisocabtagene maraleucel received accelerated approval in May 2024 and traditional approval in February 2026. The December 2025 marginal zone lymphoma decision covered a separate indication. The European Union maintains its own record.",
+      "more": "A product label defines the authorized population at one revision. A randomized trial estimates effects for its assigned population. A later safety series may identify an uncommon harm without establishing its frequency.",
       "detailTitle": "Coverage and bias in a review",
-      "detail": "For a review claim, ask which databases were searched, which reports were assessed independently, which are missing and how bias was judged. This atlas exposes those decisions. The search is broader than the evidence synthesized so far.",
-      "limit": "No coverage map can guarantee every technology has been found. Use the recorded dates and unresolved queue to judge how much confidence to place in a conclusion.",
+      "detail": "The search found more reports than have been assessed. Eligibility remains undecided for most report keys. Priority given to recognizable trials and accessible texts may underrepresent negative studies and less familiar technologies.",
+      "limit": "The maps describe evidence assessed so far. Screening, duplicate extraction and outcome-level assessments of bias and certainty remain incomplete.",
       "refs": [
         "R4",
         "R12",
@@ -1095,6 +1156,20 @@
         "Dated source",
         "Population",
         "Limits"
+      ],
+      "evidence": [
+        [
+          "R22",
+          "May 2024 · follicular lymphoma"
+        ],
+        [
+          "R25",
+          "February 2026 · conversion"
+        ],
+        [
+          "R24",
+          "Marginal zone lymphoma"
+        ]
       ]
     }
   ]

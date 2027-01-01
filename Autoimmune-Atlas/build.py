@@ -65,6 +65,7 @@ def build(check=False):
     data = content()
     refs = []
     notes = ["# Autoimmune diseases · References", "",
+             "Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)", "",
              "Public sources reviewed through 29 December 2026. Use the study population and analysis specified in the reader. Correction links accompany the original records.", ""]
     for n, (key, row) in enumerate(data["sources"].items(), 1):
         refs.append(dict(number=n, key=key, **row))

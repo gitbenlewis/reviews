@@ -2,9 +2,9 @@
 
 **[Open the interactive atlas](https://gitbenlewis.github.io/reviews/NSCLC-Atlas/) · Educational review · 28 December 2026**
 
-An RNA sequencing study found 36 additional alterations. One reader gets 14.2% and another gets 15.5%. [Open the atlas](index.html) and switch the denominator to see why. Follow the numbered citation to [Benayed and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC6679790/) and check what happened to the specimens that failed sequencing.
+After DNA profiling detected no driver, Benayed et al. found 36 additional alterations in 254 RNA sequencing attempts (14.2%). Among 232 interpretable tests, the yield was 15.5%. [Compare the denominators](index.html#labs/rna/attempted) against [Figures 2 and 3A of the original report](https://pmc.ncbi.nlm.nih.gov/articles/PMC6679790/). Neither estimate measures sensitivity.
 
-The atlas follows lung adenocarcinoma and squamous cell carcinoma from tissue sampling through molecular testing, treatment studies and progression. It is designed for computational biologists and translational researchers. It cannot diagnose, select treatment for an individual or establish current prescribing requirements.
+The atlas follows lung adenocarcinoma and squamous cell carcinoma from tissue sampling through molecular testing, treatment studies and progression. It cannot diagnose, select treatment for an individual or establish current prescribing requirements.
 
 ## Explore offline
 

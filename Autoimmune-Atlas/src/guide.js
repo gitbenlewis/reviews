@@ -1,6 +1,7 @@
 'use strict';
 // The guide reuses the reader's verified records, drawing functions and arithmetic.
 function makeBook(){
+  document.title='Autoimmune diseases · Benjamin Lewis';
   const sheets=[];
   const page=(id,section,title,body)=>sheets.push({id,section,title,body});
   const jump=(id,t)=>`<a href="#${id}">${t}</a>`;
@@ -13,15 +14,15 @@ function makeBook(){
       i+=count;
     }
   };
-  page('front','Field guide','Autoimmune diseases',`<div class="lead">A field guide to antibodies, tissues and the evidence behind a diagnosis.</div>${plate('thyroid','cover')}
-    <div class="callout">A stimulating antibody can act like a signal to the thyroid. Other antibodies affect transmission at a muscle or simply reveal recognition in a test. ${cite(['graves','mg','ana'])}</div>
-    <p>Illustrated educational review · 29 December 2026</p><p><a href="https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/">Open the interactive atlas ↗</a></p>`);
+  page('front','Field guide','Autoimmune diseases',`<div class="lead">Two antibodies from one blood sample bound the same receptor and had opposite effects.</div>${plate('thyroid','cover')}
+    <div class="callout">In cells bearing the receptor for thyroid-stimulating hormone, K1-18 raised cyclic AMP. K1-70 blocked stimulation. Binding alone cannot predict thyroid hormone output. <a href="${D.sources.evans.url}">Evans et al. · PMID 20550534</a> ${cite(['evans'])}</div>
+    <p>Benjamin Lewis · Narrative review · 29 December 2026</p><p><a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a></p><p><a href="https://gitbenlewis.github.io/reviews/Autoimmune-Atlas/">Open the interactive atlas ↗</a></p>`);
   page('contents','Orientation','Inside the atlas','');
   page('method','Orientation','Sources and scope',`<div class="lead">Tissue findings, study populations and outcome definitions shape the interpretation of each result.</div>
   ${intro('Scope','Selected public human studies, medical reference works, registries and US regulatory records reviewed through 29 December 2026. This guide is educational. It cannot diagnose illness, determine eligibility or recommend care.')}
   ${intro('How conditions were selected','The NIH research portfolio includes related and coexisting conditions. The selected profiles illustrate how different mechanisms can affect the same organ. An organ tag or mechanism is a way to browse complex biology, and does not establish a diagnosis. '+cite(['scope','portfolio','proof','spectrum']))}
   ${intro('Tissue diagrams and cell data','The diagrams do not show measured tissue sizes or positions. The synovial T-cell map uses only pooled, public bin counts. '+cite(['joint']))}
-  ${intro('What a number means','Observed counts, model-adjusted estimates, composite scores, follow-up windows and harms are kept separate. A zero describes observations, while a missing field may be unknown or inapplicable. A report of a retraction is included as a warning only. '+cite(['withdraw','kdigo']))}
+  ${intro('What a number means','Observed counts, model-adjusted estimates, composite scores, follow-up windows and harms are kept separate. A zero describes observations, while a missing field may be unknown or inapplicable. The retracted ADVOCATE report contributes no efficacy results. '+cite(['withdraw','kdigo']))}
   <p>Some summaries are based on public abstracts.</p>`);
   catalogue('course','Contents · Review','Mechanisms and evidence',D.lessons,20,l=>`<p class="listing">${jump('lesson/'+l.id,l.title)}</p>`);
   for(const l of D.lessons){
@@ -49,7 +50,7 @@ function makeBook(){
       j++;
     };
     if(id==='antibody'){
-      D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).forEach((p,k)=>add(p.name,`${plate(p.key,'antibody'+k)}<p class="lead">${p.interpretation}</p>${intro('Limits of interpretation',p.limit+' '+cite(p.refs))}`));
+      D.antibody.flatMap(p=>p.contrast?[p,p.contrast]:[p]).forEach((p,k)=>add(p.name,`${plate(p.key,'antibody'+k)}<p class="lead">${p.interpretation}</p>${observationLinks(p)}${intro('Limits of interpretation',p.limit+' '+cite(p.refs))}`));
       add('Positive in a survey',anaStudy());
     }else if(['kidney','gut','targets'].includes(id)){
       for(const p of D.panels.filter(x=>x.caseId===id)){

@@ -8,6 +8,11 @@
 .start h1 {font-size:clamp(42px,5.72vw,83px);line-height:1.025;letter-spacing:-.057em}
 .start h1 em {font-weight:400;color:var(--plum)}
 .site-copy .eyebrow {margin-bottom:20px}
+.stain-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 22px;margin:19px 0 10px}
+.stain-pair section {display:flex;flex-direction:column;border-top:2px solid var(--plum);padding-top:9px;line-height:1.48}
+.stain-pair section+section {border-color:var(--teal)}
+.stain-pair h2 {font-size:21px;line-height:1.24;margin:0 0 7px}
+.stain-pair .arrow {padding-top:10px;margin-top:auto;font-size:15px;justify-content:flex-start}
 .intro {margin:23px 0 0;max-width:37ch;font-size:clamp(17px,1.52vw,22px);line-height:1.55;color:#434c5c}
 .start-links {display:flex;align-items:center;flex-wrap:wrap;gap:16px 25px;margin:28px 0 16px}
 .start-links a {font-size:16px}

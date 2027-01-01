@@ -67,6 +67,12 @@ class Evidence(unittest.TestCase):
                         self.assertRegex(nct, r"^NCT\d{8}$")
                         self.assertIn("https://clinicaltrials.gov/study/" + nct, record["urls"].splitlines())
 
+    def test_persist5_distinguishes_event_attribution(self):
+        trial = next(row for row in table(self.csv["trials.csv"]) if row["id"] == "c-persist5")
+        self.assertIn("45 of 91", trial["safety"])
+        self.assertIn("17 with events attributed to imatinib", trial["safety"])
+        self.assertIn("PMC6440723", trial["urls"])
+
     def test_zero_responses_and_unreported_counts_remain_distinct(self):
         trials = {row["id"]: row for row in table(self.csv["trials.csv"])}
         self.assertEqual((trials["c-cassier"]["positive"], trials["c-cassier"]["total"]), ("0", "31"))

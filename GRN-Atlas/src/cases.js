@@ -15,7 +15,11 @@ function pairPlot(a){
   p+=`<path d="M${X(i)} ${Y(0)} V${Y(x)}" stroke="${color}" stroke-width="3"/>
   <circle cx="${X(i)}" cy="${Y(x)}" r="6.5" fill="${color}"/>`+labelSVG(X(i),Y(x)-12,fmt(x,2),color,13,'middle','stroke="#fffefa" stroke-width="3.7" paint-order="stroke"');
  });
- return SVG(462,245,'Paired changes in ascending order, in log2 counts per million. '+changes.map(x=>fmt(x,2)).join(', '),p+labelSVG(240,236,'Complete donor pairs · sorted by change','#33595a',14),'chart');
+ return SVG(462,245,'Paired changes in ascending order, in log2 of one plus counts per million. '+changes.map(x=>fmt(x,2)).join(', '),p+labelSVG(240,236,'Complete donor pairs · sorted by change','#33595a',14),'chart');
+}
+function poolChange(a){
+ const logLevel=v=>Math.log2(1+v.count*1e6/v.library);
+ return logLevel(a.stimulated)-logLevel(a.control);
 }
 function pairedPage(part){
  const routes=[['explore','Cells and donors'],['programs','Regulator scores'],['workflow','Analysis walkthrough']];
@@ -40,19 +44,22 @@ function pairedPage(part){
    body=panel('Cells with detectable '+ui.gene,`<p>Each cell contributes once. A detection means the cell has a count greater than zero for this gene.</p>
     ${values.map((v,i)=>track(i?'Stimulated':'Control',detection[i],pct(v.detected,v.n),inks[i])).join('')}
     ${stats(values.map((v,i)=>[fmt(v.detected),i?'positive after':'positive before']))}
-    <p>The two cell pools have different depths and compositions. Thousands of cells can still come from a handful of people. ${cites([14,59])}</p>`);
+    <p>Library depth and the mix of cell states affect detection. Cells from one donor share a biological history, so treating cells as independent donors would overstate the precision of the estimate. ${cites([14,59])}</p>`);
  }else{
    body=panel('Pooled '+ui.gene+' expression',`<p>Sum all included cells within a condition, then normalize by the combined library size. Larger libraries receive more weight.</p>
    ${pooled.map((v,i)=>track(i?'Stimulated':'Control',v/Math.max(1,...pooled),fmt(v,3),inks[i])).join('')}
-   ${stats([[sign(pooled[1]-pooled[0]),'pooled change'],[sign(a.meanChange),'paired mean']])}
-   <p>Both changes use log₂(1 + CPM). Pooling counts before dividing and logging gives a different quantity from averaging changes calculated within donors. ${cites([14,15,60])}</p>`);
+   ${stats([[sign(poolChange(a)),'pooled change'],[sign(a.meanChange),'paired mean']])}
+   <p>Both changes use log₂(1 + CPM). Pooling weights donors by library size within each condition. One combined value per condition cannot show the spread of responses across donors. ${cites([14,15,60])}</p>`);
  }
  return intro+`<div class="controls">${field('group','Cell population',groupNames.map(s=>[s,s==='Mixture'?'Captured mixture':s]))}${field('gene','Gene',uniq(d.results.map(r=>r.gene)))}</div>
  ${tabs('unit',[['cells','Individual cells'],['pool','Pooled library'],['paired','Paired donors']],'Comparison unit')}
- <div class="workspace"><div class="stack">${body}${info('RNA after interferon exposure',`These are RNA measurements after six hours of interferon-β or matched control. STAT1, STAT2 and IRF9 work together in a transcriptional complex. A response in ISG15 can implicate a program while leaving its direct cause open. ${cites([13,16])}`)}</div>
+ <p class="unit-result"><strong>${html(ui.gene)} · ${html(ui.group==='Mixture'?'Captured mixture':ui.group)}</strong> · ${a.pairs} complete donor pairs · ${fmt(a.control.n+a.stimulated.n)} cells<br>
+ Mean paired change in log₂(1 + CPM) <strong>${sign(a.meanChange)}</strong> · ${level==='paired'?'Equal weight per donor':level==='cells'?'Cell detection uses a different denominator':'Pooling weights donors by total counts before taking logs'}</p>
+ <div class="workspace"><div class="stack">${body}${info('RNA after interferon exposure',`The experiment split blood cells from the same people with lupus between interferon-β and control for six hours. Each condition had a separate pooled library. A change common to all donors can therefore include a technical effect. <a class="evidence-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5784859/#F3">Kang et al. · Figure 3</a>. STAT1, STAT2 and IRF9 work together in a transcriptional complex. A response in ISG15 can implicate a program while leaving its direct cause open. ${cites([13,16])}`)}</div>
  <div class="stack">${panel('From cells to people',`<p>${fmt(flow.input)} batch 2 cells → ${fmt(flow.singlets)} labeled singlets → ${fmt(flow.labeled)} with a cell type and donor.</p>
  ${stats([[a.pairs,'complete donor pairs'],[fmt(a.control.n+a.stimulated.n),'cells in this view']])}
  ${table(['Condition','Cells','Detected','Gene counts','All counts'],values.map((v,i)=>[i?'Stimulated':'Control',fmt(v.n),fmt(v.detected),fmt(v.count),fmt(v.library)]),'Aggregate library sizes')}
+ <p class="small"><a class="evidence-link" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2560248">GSM2560248 · control</a> · <a class="evidence-link" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2560249">GSM2560249 · stimulated</a></p>
  <p class="small">“Detected” counts cells with nonzero expression. Sum raw counts over the same donor, condition and cell type for cell-specific pseudobulk. Exclude incomplete pairs. ${cites([13,14,15])}</p>`)}
  ${donorPlot(a,pooled)}
  ${info('Check composition',ui.group==='Mixture'?'The captured mixture includes all retained cell types. Select one type and compare with this estimate. A mixture can change because cell frequencies change.':'The analysis restricts the comparison to '+html(ui.group)+'. It still averages over potentially different substates within this label.',true)}</div></div>

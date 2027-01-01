@@ -19,6 +19,16 @@ async function visit(page,hash){
 async function smoke(page){
   await visit(page,'home');
   await page.locator('.hero a.go').click();
+  assert.match(await page.title(),/Single-cell trajectory analysis · Benjamin Lewis/);
+  assert.equal(await page.locator('#cell').inputValue(),'1154');
+  const origins=page.locator('.pagehead .lead');
+  assert.match(await origins.innerText(),/0\.515 from Ngn3-low cell 1701 and 0\.000 from Ngn3-high cell 1154/);
+  await page.locator('#root').selectOption('1');
+  assert.equal(await page.locator('#cell').inputValue(),'1154');
+  assert.equal(await page.locator('.statline b').first().innerText(),'0.000');
+  await page.locator('#root').selectOption('3');
+  assert.match(await page.locator('main').innerText(),/3,696 cells/);
+  assert.equal(await page.locator('.statline b').first().innerText(),'0.484');
   await page.locator('#root').selectOption('2');
   assert.ok((await page.locator('.statline b').first().innerText()).length);
   await page.locator('.casebar a').nth(1).click();

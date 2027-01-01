@@ -1,5 +1,7 @@
 # Six simulated immune system analyses
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 **Exercises 1–6 use simulated inputs and outputs.** The examples use invented people, visits, cell counts and outcomes. They are separate from the human studies in the atlas. Repeated letters in different files refer to different fictional people.
 
 ## Run and check the examples

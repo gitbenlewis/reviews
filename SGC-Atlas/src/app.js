@@ -45,19 +45,24 @@ function rows(items){
   return `<dl class="facts">${items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${fmt(b)}</dd></div>`).join('')}</dl>`;
 }
 function nest(title,links){
-  return `<section class="block">${section('Next steps',title)}<div class="cards">${links.map(([route,name,desc],i)=>`<a href="#${route}" class="card"><span class="tag">0${i+1}</span><h3>${fmt(name)} ${arrow}</h3><p>${fmt(desc)}</p></a>`).join('')}</div></section>`;
+  return `<section class="block">${section('Reference',title)}<div class="cards">${links.map(([route,name,desc],i)=>`<a href="#${route}" class="card"><span class="tag">0${i+1}</span><h3>${fmt(name)} ${arrow}</h3><p>${fmt(desc)}</p></a>`).join('')}</div></section>`;
 }
 function home(state){
   return `<section class="cover">
    <div class="hero"><div class="tag line">Head &amp; neck oncology</div>
    <h1>Salivary gland<br><i>cancer atlas</i></h1>
-   <p class="lead">Explore where these tumors arise, how their tissue patterns differ and what a molecular result can tell you.</p>
+   <p class="lead">Mucoepidermoid carcinoma in a 15-center pathology series, 2006–2019. ${cite('series')}</p>
+   <dl class="case-mix">${['all','malignant'].map(key=>`<div>
+     <dt>${key==='all'?'All tumors':'Malignancies'}</dt>
+     <dd><strong>${pct(count('mec'),count(key))}</strong> ${num(count('mec'))} / ${num(count(key))}</dd>
+   </div>`).join('')}</dl>
+   <p>Excluding ${num(count('benign'))} benign tumors changes the denominator. Both estimates describe the cases submitted to these centers. Population incidence requires a defined catchment and time at risk.</p>
    <div class="actions">${anchor('glands/parotid','Explore the glands','btn')}${anchor('hras','*HRAS*-mutant SGC','ghost')}</div></div>
-   <figure class="anatomy">${D.plate}<figcaption>${cite('site image anat')}</figcaption></figure>
+   <figure class="anatomy">${D.plate}<figcaption>The authors reported 285 of 508 in minor glands, including 172 in the palate. ${cite('series site image anat')}</figcaption></figure>
   </section>
   ${overviewCount(state)}
-  ${nest('Choose a path',[
-    ['chapters','Read the chapters','From tissue sampling to recurrence and late effects.'],
+  ${nest('Pathology and clinical evidence',[
+    ['chapters','Chapters','From tissue sampling to recurrence and late effects.'],
     ['cases','Case histories','Follow fictional reports from the clinic to the laboratory.'],
     ['studies','Compare the evidence','Read study populations, safety and outcomes side by side.']
   ])}

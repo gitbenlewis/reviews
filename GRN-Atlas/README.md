@@ -1,17 +1,26 @@
 # Gene regulatory networks
 
+**Benjamin Lewis** · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods and sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 [Open the live atlas](https://gitbenlewis.github.io/reviews/GRN-Atlas/) · [Offline reader](index.html) · [Explore CellOracle](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle) · [Choose a tool](https://gitbenlewis.github.io/reviews/GRN-Atlas/#tools) · [Read the illustrated guide](output/pdf/GRN-reference-guide.pdf)
 
 This review connects regulatory DNA, protein occupancy and expression measurements with network models of cell-state changes. It includes six interactive cases, 23 analysis tools and 12 worked examples. Each case links results to the underlying paper, data or software.
 
 **Reviewed 28 December 2026.** To read offline, save `index.html` and open it in a browser with JavaScript enabled. The reader, figures, summaries and three downloads work offline from this one file. Follow external citations when connected. Press `/` to search and Escape to return from a citation.
 
-## Start with CellOracle
+## Eight donors and two ways to combine their cells
 
-1. Open the [mouse cell map](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle). Select **Ery_4** and **Gata1**. Switch the color scale from cell group to RNA detection and then to outgoing links. The tutorial contains 2,671 cells in 24 groups. Each color answers a different question.
-2. In [Fitted links](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/network), select **Ube2c**. Trace its prior evidence, coefficient and rank. Compare the retained targets with **MEP_0**. Change the factor or group to see selections where no outgoing links survive.
-3. Compare the [published controls](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/shift) with the [independent local fit](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/projection). Keep the same location selected while changing the link limit or propagation length. Read the randomized comparison alongside the model. A predicted displacement cannot establish that a cell changed fate.
-4. Use [Scores](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/score) to understand the sign of a projection. Follow the [Python guide](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/python) or the [CellOracle topics](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lessons/O). Recalculate [target overlap](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lab/E11) and a [projection score](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lab/E12) from the example tables.
+[ISG15 in CD14+ monocytes](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/paired) increased in every paired comparison after six hours of interferon-β exposure. The average donor change was +7.26 on the log₂(1 + counts per million) scale. Combining the counts first gave +6.59. Both estimates use 5,385 cells. Pooling weights donors by total counts and applies the log transform after combining them.
+
+[Kang et al., Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC5784859/#F3) describes the experiment. The changes above come from local analysis of [GSE96583, batch 2](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583). Each condition had a separate pooled library, so technical effects can contribute to a shared response. RNA changes alone cannot establish direct regulation.
+
+## CellOracle models of mouse blood development
+
+The [mouse cell map](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle) contains 2,671 cells in 24 groups. Its layers distinguish detected RNA from the number of predicted targets. A change in Gata1 abundance need not change the number of [fitted links](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/network). A proposed link to Ube2c also depends on the prior, fitted coefficient and rank within a group such as Ery_4.
+
+The [published controls](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/shift) and [independent local fit](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/projection) show predicted movement relative to randomized comparisons. A projection [score](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/score) measures alignment with a reference direction. It cannot establish that a cell changed fate.
+
+[Python guide](https://gitbenlewis.github.io/reviews/GRN-Atlas/#case/celloracle/python) · [CellOracle topics](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lessons/O) · [Target overlap](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lab/E11) · [Projection score](https://gitbenlewis.github.io/reviews/GRN-Atlas/#lab/E12)
 
 ## Related studies
 

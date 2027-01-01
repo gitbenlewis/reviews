@@ -28,7 +28,9 @@ class Products(unittest.TestCase):
             with self.subTest(rel=rel):
                 self.assertEqual((build.ROOT / rel).read_bytes(), expected)
         reader = self.files["index.html"].decode()
-        self.assertNotRegex(reader, r'<(?:script|link|img)\b[^>]*(?:src|href)="https?://')
+        canonical = '<link rel="canonical" href="https://gitbenlewis.github.io/reviews/GRN-Atlas/">'
+        self.assertEqual(reader.count(canonical), 1)
+        self.assertNotRegex(reader.replace(canonical, ''), r'<(?:script|link|img)\b[^>]*(?:src|href)="https?://')
         payload = json.loads(reader.split('<script type="application/json" id="atlas">',1)[1].split('</script>',1)[0])
         files = payload.pop("files")
         self.assertEqual(payload, self.data)

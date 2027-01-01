@@ -1,5 +1,7 @@
 # DEE Atlas · Calculation notebook
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 The examples reproduce descriptive calculations using published group data. Python 3.10 or newer and base R are sufficient. All inputs are local. No packages, accounts, network access or participant records are needed.
 
 1. Extract the complete archive if using the ZIP. Run `python3 -B X08.py` or `Rscript --vanilla X08.R` from the extracted folder to compare the EIMFS and KCNT1 cohorts.

@@ -159,7 +159,7 @@
       "author": "Fakih MG et al.",
       "year": "2023",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37870968/",
-      "locator": "Abstract, Methods and Results. Primary analysis by randomized dose, central progression assessment and grade 3 or higher treatment-related events.",
+      "locator": "CodeBreaK 300. Randomized doses, safety and blinded central assessment. The 2025 correction supersedes the original progression estimates.",
       "kind": "Primary study"
     },
     {
@@ -527,8 +527,8 @@
       "title": "Ras pathway mutations are prevalent in relapsed childhood acute lymphoblastic leukemia and confer sensitivity to MEK inhibition",
       "author": "Irving J et al.",
       "year": "2014",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/25253770/",
-      "locator": "Abstract, ALL-REZ BFM 2002 relapse screen, matched diagnostic testing with allele-specific assays and preclinical MEK inhibition.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4246039/",
+      "locator": "ALL-REZ BFM 2002. Results, first paragraph and Table 1 total. Figure 1A shows the gene distribution. The abstract gives a different numerator.",
       "kind": "Primary study"
     },
     {
@@ -953,6 +953,15 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/40812325/",
       "locator": "Methods, eligibility and statistical analysis. The primary progression cutoff was 19 June 2023. The subsequent data snapshot for patient-reported outcomes was 7 March 2024.",
       "kind": "Primary study"
+    },
+    {
+      "id": "c-cb300-correction",
+      "title": "Correction to CodeBreaK 300 · progression-free survival by dose",
+      "author": "New England Journal of Medicine",
+      "year": "2025",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMx240006",
+      "locator": "12 February 2025. Corrected Table 2 and Figure 2, primary endpoint and conclusion. The analysis used the 7 March 2024 data snapshot with the original 19 June 2023 cutoff. PMID 39938112.",
+      "kind": "Journal correction"
     }
   ],
   "chapters": [
@@ -1056,7 +1065,7 @@
         },
         {
           "title": "Relapse changes the population under study",
-          "text": "In childhood B-lineage acute lymphoblastic leukemia, 76/206 tested relapse samples carried alterations in KRAS, NRAS, FLT3 or PTPN11. More sensitive testing found low-level diagnostic populations in some paired cases. In relapsed multiple myeloma, a correlative analysis linked NRAS mutations to less frequent response to bortezomib and counted minimal responses. The response definition and the lack of a corresponding KRAS association both matter when considering another disease.",
+          "text": "Among 206 children with relapsed B-lineage acute lymphoblastic leukemia, the Results and Table 1 identify 78 with a KRAS, NRAS, FLT3 or PTPN11 mutation. The abstract gives 76. The four gene counts sum to 79 because one child carried both KRAS and FLT3 mutations. More sensitive testing found low-level diagnostic populations in some paired cases. In relapsed multiple myeloma, a correlative analysis linked NRAS mutations to less frequent response to bortezomib and counted minimal responses. The response definition and the lack of a corresponding KRAS association both matter when considering another disease.",
           "refs": [
             "p25253770",
             "p24335104"
@@ -1075,7 +1084,7 @@
     {
       "number": 18,
       "title": "Adaptive and acquired resistance",
-      "takeaway": "Prior benefit, sampling time and specimen type shape the interpretation of a progression sample. A newly detected alteration can suggest a mechanism that still needs experimental confirmation.",
+      "takeaway": "At progression after adagrasib, 17 of 38 patients had a candidate resistance mechanism. Seven had multiple candidates. An alteration detected in plasma can coexist with a bypass event in a different lesion.",
       "sections": [
         {
           "title": "Different clocks measure different events",
@@ -1095,7 +1104,7 @@
         },
         {
           "title": "Second-site substitutions in context",
-          "text": "An alteration near the drug-binding pocket can change sensitivity without removing the original G12C. In engineered cells, R68S and Y96C combined with G12C reduced sensitivity to both adagrasib and sotorasib. Substitutions at H95 behaved differently across drugs. A plasma report listing two changes may not show whether they share an allele, a cell or even a lesion. The engineered result supplies a hypothesis for that patient.",
+          "text": "In Ba/F3 models carrying KRAS G12C, adding R68S or Y96C reduced sensitivity to both adagrasib and sotorasib. Adding H95D, H95Q or H95R reduced sensitivity to adagrasib while retaining sensitivity to sotorasib. The engineered substitutions occupy the same allele as G12C. A plasma report listing both calls may leave their phase, cell of origin and anatomical site unresolved. These models support a mechanism without testing a clinical drug switch.",
           "refs": [
             "p34161704"
           ]
@@ -1390,7 +1399,7 @@
     },
     {
       "id": "c-cb300",
-      "study": "CodeBreaK 300 · primary analysis",
+      "study": "CodeBreaK 300 · corrected primary analysis",
       "registry": "NCT05198934",
       "sponsor": "Amgen",
       "phase": "3",
@@ -1405,17 +1414,18 @@
       "regimen": "Sotorasib 960 mg daily with panitumumab",
       "comparator": "Trifluridine–tipiracil or regorafenib",
       "assessment": "Blinded independent central review by RECIST 1.1",
-      "population": "160 randomized. The 960 mg arm included 53 and control 54. A parallel 240 mg arm included 53.",
+      "population": "160 randomized. Sotorasib 960 mg plus panitumumab, 53. Sotorasib 240 mg plus panitumumab, 53. Active control, 54.",
       "endpoint": "Progression-free survival",
       "positive": null,
       "total": null,
-      "estimate": "Publication medians 5.6 versus 2.2 months. Hazard ratio 0.49.",
-      "uncertainty": "95% CI 0.30–0.80 for the hazard ratio. P = 0.006.",
-      "cutoff": "19 June 2023. Median follow-up 7.8 months.",
+      "estimate": "Median progression-free survival was 5.6 months with 960 mg, 3.9 months with 240 mg and 2.0 months with standard care.",
+      "uncertainty": "Against the same control, the 960 mg group had HR 0.48 (95% CI 0.30–0.78), P = 0.005, below the 0.025 boundary. At 240 mg the HR was 0.59 (0.37–0.95), P = 0.036, above the 0.03125 boundary.",
+      "cutoff": "19 June 2023. Median follow-up 7.8 months. The journal correction incorporates late entries from the 7 March 2024 data snapshot.",
       "safety": "Skin toxicity and low magnesium were prominent with combination treatment.",
-      "limitation": "The FDA notice reports 5.6 versus 2.0 months and a hazard ratio of 0.48. Keep these analysis sources distinct. Neither comparison isolates panitumumab’s contribution.",
+      "limitation": "Only the 960 mg combination met the prespecified test. The corrected estimate agrees with the FDA assessment. Neither comparison isolates the effect of adding panitumumab to sotorasib.",
       "refs": [
         "p37870968",
+        "c-cb300-correction",
         "p40812325",
         "c-fda-sotorasib-crc",
         "nct05198934"
@@ -2442,11 +2452,11 @@
       "assessment": "Somatic alterations in four specified genes",
       "population": "206 children with tested relapse material.",
       "endpoint": "Patients with a qualifying pathway mutation",
-      "positive": 76,
+      "positive": 78,
       "total": 206,
-      "estimate": "76/206",
-      "uncertainty": "No interval in the abstract.",
-      "cutoff": "Analysis date unavailable in the abstract.",
+      "estimate": "78/206 (37.9%) in Results and Table 1. The abstract gives 76/206.",
+      "uncertainty": "95% CI 31.5–44.7%. The 30 NRAS, 30 KRAS, 10 FLT3 and nine PTPN11 counts include one child with both KRAS and FLT3 mutations.",
+      "cutoff": "Relapse samples from ALL-REZ BFM 2002. Analysis date unspecified.",
       "safety": "Safety was outside the scope of this analysis.",
       "limitation": "More sensitive assays detected low-level diagnostic subpopulations in some initially negative cases. The selumetinib experiments were preclinical.",
       "refs": [
@@ -3304,7 +3314,7 @@
         "c-k10-primary",
         "c-k10-response"
       ],
-      "observations": "In the phase 2 colorectal cohort of CodeBreaK 100, 6/62 patients had partial responses to sotorasib alone (9.7%, 95% CI 3.6–19.9%). Colorectal models suggested a role for EGFR feedback. In CodeBreaK 300, sotorasib 960 mg with panitumumab prolonged median progression-free survival relative to investigator choice in the primary publication, 5.6 versus 2.2 months. The later overall survival comparison was inconclusive.",
+      "observations": "In the phase 2 colorectal cohort of CodeBreaK 100, 6/62 patients had partial responses to sotorasib alone (9.7%, 95% CI 3.6–19.9%). Colorectal models suggested a role for EGFR feedback. In CodeBreaK 300, sotorasib 960 mg with panitumumab prolonged median progression-free survival relative to investigator choice, 5.6 versus 2.0 months in the corrected analysis. The 240 mg combination missed its prespecified significance threshold. The later overall survival comparison was inconclusive.",
       "interpretation": "KRYSTAL-10 tested a different pair in second line. More patients responded to adagrasib with cetuximab than to chemotherapy, 108/231 versus 36/230. Neither progression-free nor overall survival met its prespecified test. The earlier US accelerated approval for this colorectal combination was withdrawn on 1 September 2026.",
       "limitation": "The KRYSTAL-10 report is a conference abstract. Its treatment line differs from the historical indication. The withdrawal did not apply to adagrasib alone in lung cancer. Neither trial isolates the independent effect of the antibody.",
       "refs": [
@@ -3312,6 +3322,7 @@
         "p34096690",
         "p32430388",
         "p37870968",
+        "c-cb300-correction",
         "p40215429",
         "c-krystal10",
         "c-fda-adagrasib-crc",

@@ -986,11 +986,11 @@ Letter, eligibility, endpoint definitions, disposition and Table 1. Figure 1A–
 
 ### C123
 
-Georgiadis C et al. (2026). [A phase 1 feasibility trial of BE-CAR33, an "off-the-shelf" base-edited CAR33 T cell therapy for acute myeloid leukemia](<https://www.science.org/doi/10.1126/scitranslmed.aei0875>)
+Georgiadis C et al. (2026). [A phase 1 feasibility trial of BE-CAR33, an "off-the-shelf" base-edited CAR33 T cell therapy for acute myeloid leukemia](<https://discovery.ucl.ac.uk/id/eprint/10232951/1/R3_aei0875_STM%20accepted%202026Jun30_comb_RPS.pdf>)
 
-**Article · publisher abstract and editor’s summary checked** · `MED:42616838` · A+B
+**Article · accepted manuscript** · `MED:42616838` · A+B
 
-Science Translational Medicine 18, eaei0875. Abstract, participant flow, adverse events and outcomes. Separate editor’s summary on later progression. The first clinical report of BE-CAR33 documents enrollment, adverse events and an unsuccessful primary assessment in acute myeloid leukemia.
+Georgiadis et al., Science Translational Medicine 18, eaei0875. Abstract, editor’s summary, Results pp. 6–10 and Tables 1–2. Accepted manuscript, PDF, 27 MB. The abstract counts a fall in residual leukemia followed by transplant. Table 2 lists everyone who received a transplant.
 
 ### C124
 
@@ -3444,11 +3444,11 @@ Abstract and Results on TC-210 in solid tumor models Provides model evidence for
 
 ### T194
 
-Georgiadis C et al. (2026). [A phase 1 feasibility trial of BE-CAR33, an "off-the-shelf" base-edited CAR33 T cell therapy for acute myeloid leukemia](<https://pubmed.ncbi.nlm.nih.gov/42616838/>)
+Georgiadis C et al. (2026). [A phase 1 feasibility trial of BE-CAR33, an "off-the-shelf" base-edited CAR33 T cell therapy for acute myeloid leukemia](<https://discovery.ucl.ac.uk/id/eprint/10232951/1/R3_aei0875_STM%20accepted%202026Jun30_comb_RPS.pdf>)
 
-**Clinical report · abstract** · `MED:42616838` · A+B
+**Clinical report · accepted manuscript** · `MED:42616838` · A+B
 
-Abstract, ISRCTN14430213, pediatric cohort, compassionate access and transplant outcomes Identifies the donor CD33 therapy and preserves both the missed primary endpoints and the separate adult experience.
+Georgiadis et al., Science Translational Medicine 18, eaei0875. Abstract, editor’s summary, Results pp. 6–10 and Tables 1–2. Accepted manuscript, PDF, 27 MB. Identifies the donor CD33 therapy and preserves both the missed primary endpoints and the separate adult experience.
 
 ### T195
 
@@ -5116,11 +5116,11 @@ Abstract, NCT05759793 and NCT05219721, RD118 recognition and prior BCMA subgroup
 
 ### T403
 
-Bal S et al. (2026). [Arlocabtagene autoleucel: a GPRC5D-targeted CAR T-cell therapy for heavily pretreated relapsed/refractory multiple myeloma](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13598863/>)
+Bal S et al. (2026). [Arlocabtagene autoleucel: a GPRC5D-targeted CAR T-cell therapy for heavily pretreated relapsed/refractory multiple myeloma](<https://pubmed.ncbi.nlm.nih.gov/42233419/>)
 
-**Clinical report · selected full text checked** · `MED:42233419` · A+B
+**Clinical report · original extraction, abstract rechecked** · `MED:42233419` · A+B
 
-Results and Figures 1–2. The safety population includes all recipients. Five were outside the efficacy analysis. Documents the separately named autologous GPRC5D product arlo-cel.
+Blood, Figures 1–2. PMID 42233419. The abstract reports safety in 84 and efficacy in 79. PMC full text is embargoed until 3 September 2027. Documents the separately named autologous GPRC5D product arlo-cel.
 
 ### T404
 

@@ -19,6 +19,13 @@ async function visit(page, key) {
 }
 
 async function smoke(page) {
+  await visit(page, 'case/paired');
+  assert.match(await page.title(), /Gene regulatory networks · Benjamin Lewis/);
+  assert.equal(await page.locator('.review-credit a').last().getAttribute('href'), 'https://gitbenlewis.github.io/reviews/#methodology');
+  for(const mode of ['cells','pool','paired']){
+    await page.locator(`[data-key="unit"][data-val="${mode}"]`).click();
+    assert.match(await page.locator('.unit-result').innerText(), /ISG15 · CD14\+ Monocytes · 8 complete donor pairs · 5,385 cells[\s\S]*\+7\.26/);
+  }
   await visit(page, 'lesson/M04');
   const enhancer=page.locator('.lessonArt');
   assert.ok(await enhancer.getByRole('img', {name:/GATA1 and TAL1.*BCL11A/}).isVisible());
@@ -28,6 +35,7 @@ async function smoke(page) {
   assert.equal(await diagram.locator('figcaption').count(), 0);
   assert.ok(await diagram.getByRole('img', {name: /DNA/}).isVisible());
   await visit(page, 'home');
+  assert.match(await page.locator('.paired-result').innerText(), /\+7\.26[\s\S]*\+6\.59/);
   await page.locator('.hero a[href="#case/celloracle"]').click();
   await page.locator('#cluster').waitFor();
   assert.equal(await page.locator('h1').innerText(), 'CellOracle');
@@ -303,6 +311,7 @@ async function run(){
       await page.goto(url+'#source-23');
       await page.reload();
       await page.locator('#drawer[open]').waitFor();
+      assert.ok(await page.locator('#drawer .review-credit').evaluate(e=>e.getBoundingClientRect().top>=0));
       await page.keyboard.press('Escape');
       await page.waitForURL(/#sources$/);
       assert.deepEqual(errors,[]);

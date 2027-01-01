@@ -34,7 +34,9 @@ class Delivery(unittest.TestCase):
 
     def test_reader_and_outputs(self):
         self.assertEqual(self.data, self.embedded)
-        self.assertNotRegex(self.html, r'<(?:img|script|iframe)\b[^>]*\bsrc=|<link\b|/Users/|agent_files/')
+        canonical = '<link rel="canonical" href="https://gitbenlewis.github.io/reviews/DEE-Atlas/">'
+        self.assertEqual(self.html.count(canonical), 1)
+        self.assertNotRegex(self.html.replace(canonical, ''), r'<(?:img|script|iframe)\b[^>]*\bsrc=|<link\b|/Users/|agent_files/')
         targets = {k + ".csv" for k in self.data}
         for name, content in self.files.items():
             self.assertTrue((ROOT / name).read_bytes() == content, name)
@@ -121,7 +123,10 @@ class Delivery(unittest.TestCase):
                     links.add(a["/A"]["/URI"])
                 x0, y0, x1, y1 = a["/Rect"]
                 self.assertTrue(0 <= x0 < x1 <= page.mediabox.width and 0 <= y0 < y1 <= page.mediabox.height)
-        self.assertEqual(links, {s["url"] for s in self.data["sources"]})
+        self.assertIn("Benjamin Lewis", text[0])
+        self.assertEqual(pdf.metadata.author, "Benjamin Lewis")
+        library = {"https://gitbenlewis.github.io/reviews/", "https://gitbenlewis.github.io/reviews/#methodology"}
+        self.assertEqual(links, {s["url"] for s in self.data["sources"]} | library)
         whole = " ".join(" ".join(text).split())
         for group in ("lessons", "cases", "studies", "labs"):
             for row in self.data[group]:

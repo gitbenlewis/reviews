@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,9 @@ def check_links(folder):
     assert [entry["url"] for entry in listing["itemListElement"]] == headings
     paths = html.split('<!-- BEGIN GENERATED PATHS -->')[1].split('<!-- END GENERATED PATHS -->')[0]
     assert set(re.findall(r'<li><a href="([^"]+)"', paths)) <= set(cards)
+    shortcuts = re.findall(r'<a href="([^"]+?)#[^"]+">', html.split('<!-- BEGIN GENERATED COMPARISONS -->')[1]
+                           .split('<!-- END GENERATED COMPARISONS -->')[0])
+    assert set(shortcuts) <= set(cards)
     library = html.split('<!-- BEGIN GENERATED DOWNLOADS -->')[1].split('<!-- END GENERATED DOWNLOADS -->')[0]
     downloads = re.findall(r'href="([^"]+)" download=', library)
     published = [path for path in folder.glob("*/chapter.json") if json.loads(path.read_text())["status"] == "published"]
@@ -47,6 +51,19 @@ def main():
         meta = json.loads(chapter.read_text())
         if meta["status"] != "published":
             continue
+        if meta.get("format") == "atlas" or chapter.parent.name in {"AML-Atlas", "MDS-Atlas", "p53-atlas"}:
+            url = PAGES + chapter.parent.name + "/"
+            title = escape(meta["title"]) + " · Benjamin Lewis"
+            with (chapter.parent / meta["entry"]).open(encoding="utf-8") as page:
+                head = page.read(8192).split("</head>")[0]
+            assert f"<title>{title}</title>" in head
+            assert f'<link rel="canonical" href="{url}">' in head
+            assert '<meta name="author" content="Benjamin Lewis">' in head
+            assert f'<meta name="description" content="{escape(meta["summary"])}">' in head
+            for prop, value in {"title": title, "description": escape(meta["summary"]), "url": url,
+                                "image": PAGES + "assets/covers/" + meta["artwork"]}.items():
+                assert f'<meta property="og:{prop}" content="{value}">' in head, (chapter, prop)
+            assert re.search(r'<meta property="og:image:alt" content="[^"]+">', head)
         for kind, name in meta.get("resources", {}).items():
             asset = chapter.parent / name
             if asset.suffix == ".zip":

@@ -5,6 +5,8 @@ import csv
 import io
 import json
 import re
+import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -58,16 +60,25 @@ def check_guide(script: str) -> None:
 
     pages = script.split("const pages=[", 1)[1].split("let current=", 1)[0]
     destinations = {PAGES + "AML-Atlas/#" + name for name in re.findall(r"\['([^']+)',", pages)}
-    for page in PdfReader(AML / "AML-Reference.pdf").pages:
+    sources = json.loads((AML / "guide/pages.json").read_text(encoding="utf-8"))
+    pdf = PdfReader(AML / "AML-Reference.pdf")
+    if pdf.metadata.author != "Benjamin Lewis":
+        raise ValueError("Check the guide attribution")
+    for page, source in zip(pdf.pages, sources, strict=True):
+        body = "".join("".join(block["text"]) for block in source["blocks"])
+        if "".join(page.extract_text().split()) != "".join(body.split()):
+            raise ValueError(f"Check text or missing glyphs on guide page {source['page']}")
         links = [item.get_object().get("/A", {}).get("/URI", "") for item in page.get("/Annots", [])]
-        atlas = {u for u in links if u.startswith(PAGES)}
+        if page.page_number == 0 and PAGES not in links:
+            raise ValueError("Missing library link on the guide cover")
+        atlas = {u for u in links if u.startswith(PAGES) and u != PAGES}
         if not atlas or not atlas <= destinations or any(".chatgpt.site" in u for u in links):
             raise ValueError(f"Check atlas links on guide page {page.page_number + 1}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="verify downloads and PDF links (requires pypdf)")
+    parser.add_argument("--check", action="store_true", help="verify downloads and the rebuilt guide without writing")
     args = parser.parse_args()
 
     script = (AML / "atlas.js").read_text(encoding="utf-8")
@@ -78,6 +89,8 @@ def main() -> None:
     mds = standalone(MDS, (MDS / "atlas.js").read_text(encoding="utf-8"))
     files = {AML / "AML-Atlas.html": aml, AML / "AML-Trials.csv": table, MDS / "MDS-Atlas.html": mds}
     archive = AML / "AML-Atlas.zip"
+    guide = [sys.executable, "-B", str(AML / "guide/build.py")]
+    subprocess.run(guide + (["--check"] if args.check else []), check=True)
     if args.check:
         for path, expected in files.items():
             if path.read_bytes() != expected:

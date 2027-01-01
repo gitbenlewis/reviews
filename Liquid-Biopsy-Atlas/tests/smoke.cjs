@@ -28,6 +28,15 @@ async function fits(page) {
 }
 
 async function smoke(page) {
+  const publication=page.locator('.imprint');
+  assert.match(await publication.innerText(),/Benjamin Lewis/);
+  assert.match(await publication.innerText(),/Targeted clinical review.*29 Dec 2026/);
+  assert.deepEqual(await publication.locator('a').evaluateAll(links=>links.map(a=>a.href)),
+    ['https://gitbenlewis.github.io/reviews/','https://gitbenlewis.github.io/reviews/#methodology']);
+  const opening=await page.locator('.studies-contrast').innerText();
+  assert.match(opening,/459 enrolled.*455.*441/);
+  assert.match(opening,/761 in surveillance.*379 positive.*250/);
+  assert.match(await page.locator('.clinical-lead').innerText(),/357.*never the placebo group/);
   assert.match(await page.locator('.visit-track').innerText(),/150[\s\S]+210/);
   await page.locator('a[href="#lab/1"]').first().press('Enter');
   await page.locator('[data-key="n"]').first().waitFor();
@@ -122,8 +131,10 @@ async function inputs(page,d){
   await go(page,'lab/8');
   for(const s of d.studies){
     await page.locator('[data-key="study"]').selectOption(s.study_id);
+    const comparison=await page.locator('.fixed-result').innerText();
     for(const [key,field] of Object.entries({entry:'screened',assay:'assay_evaluable',random:'randomized',analysis:'analysis_n'})){
       await choose(page,'group',key);
+      assert.equal(await page.locator('.fixed-result').innerText(),comparison);
       assert.equal(await page.locator('.flow .chosen b').textContent(),Number(s[field]).toLocaleString('en-US'));
       assert.equal(await page.locator('.lab-result .facts').count(),Number(key==='random'&&s.design!=='cohort'));
     }
@@ -202,6 +213,18 @@ async function visitAll(page,d){
     const txt=await result(page);
     for(const k of ['endpoint','cutoff','follow_up','population','value','horizon','estimate','interval','interpretation','limitation','locator']){
       assert.ok(txt.includes(r[k]),id+' '+k);
+    }
+    const primary=await page.locator('.lab-result a.paper-link').first().getAttribute('href');
+    assert.ok(r.source_ids.split('|').some(k=>d.sources.find(s=>s.id===k).url===primary));
+    if(r.result_id==='dynamic3-rfs')assert.match(txt,/death from any cause.*earlier protocol/);
+    if(r.study_id==='dynamic3'){
+      const location=r.result_id==='dynamic3-exposure'?'tables/2':r.result_id==='dynamic3-toxicity'?'tables/3':'figures/2';
+      assert.equal(primary,'https://www.nature.com/articles/s41591-025-04030-w/'+location);
+      if(r.result_id==='dynamic3-positive'){
+        assert.match(txt,/968 tested participants.*961 in the survival analyses/);
+        assert.match(txt,/1\.16.*escalation/);
+        assert.ok(await page.locator('.lab-result [href$="/figures/1"]').count());
+      }
     }
     assert.equal(await page.locator('tbody tr').count(),r.comparator?2:1);
     assert.deepEqual(await page.locator('.lab-result a.ref').evaluateAll(links=>links.map(a=>a.hash.split('/')[1])),r.source_ids.split('|'));

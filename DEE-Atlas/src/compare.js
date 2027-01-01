@@ -41,15 +41,22 @@ function cohorts(view = 'all') {
     <div class="groupmetric"><strong>${percent(n, d)}%</strong><span>${value(n)} of ${value(d)} people</span></div>
     <div class="tiles" aria-hidden="true">${Array.from({length:value(d)},(_,i)=>`<i class="${i<value(n)?'on':''}"></i>`).join('')}</div>
     <p>${description} ${cite(source)}</p></article>`;
-  return `<section class="experiment">${section('Ascertainment', 'Study populations and observed frequencies')}
-    <p class="intro">Epilepsy of infancy with migrating focal seizures (EIMFS) is a syndrome. <i>KCNT1</i> is one possible genetic cause. Select a narrower group to see what changes.</p>
+  return `<section class="experiment">
+    <p class="intro">In epilepsy of infancy with migrating focal seizures (EIMFS), a seizure can move between hemispheres. A change in <i>KCNT1</i> can cause this syndrome or a different form of epilepsy.</p>${cohortTable()}<p class="intro">The 36 people in the first row also appear in the second. The narrower group excludes 42 people without a genetic explanation.</p>
     ${tabs('kcnt1/cohorts',solved?'solved':fresh?'new':'all',[['all','Full cohorts'],['solved','Genetically explained EIMFS'],['new','New KCNT1 cases']],'Cohort selection')}
     <div class="cohorts">${group('Start with EIMFS', 'KCNT1-related cases', 'ek', a, 'burgess',
       solved ? 'The 36 remain in the numerator. The denominator now includes only the 93 people with a genetic explanation.' :
-      'Burgess and colleagues enrolled people from 128 families. A genetic cause was found in 93, across 23 genes. Ten had SCN2A findings.',false)}
+      'Investigators found a cause in 93 people across 23 genes. Ten had SCN2A findings. The 135 participants came from 128 families.',false)}
     ${group('Start with KCNT1', 'EIMFS cases', c, b, 'bonardi',
       fresh ? 'Bonardi and colleagues separated 66 previously unpublished cases from the 182 already in the literature.' :
       'The remaining groups were other DEEs (37), sleep-related hypermotor epilepsy (53) and other presentations (6). The series includes earlier reports.',true)}</div>
-    <p class="caption">One square per person, grouped by category. Shading shows the numerator. These separate series may overlap. They cannot estimate population prevalence or an individual’s future.</p>
+    <p class="caption">One square per person. Shaded squares show who had the finding named above each grid.</p>
+    <div class="two splittext"><div><h3>Starting with the seizure pattern</h3>
+      <p><a href="${sources.burgess.url}">Burgess et al., Participants and phenotyping</a> required onset before six months and migration between hemispheres observed clinically or on an electroencephalogram (EEG). These were international referrals. Fifty-five of 135 had appeared in earlier reports. Testing varied by center. ${cite('burgess')}</p>
+      <p>In the <i>KCNT1</i> subgroup, age at assessment ranged from two months to 16 years. People observed at very different ages have had different opportunities to develop a feature. The <a href="${sources.burgessFix.url}">2020 correction</a> addresses reference numbering. ${cite('burgess burgessFix')}</p></div>
+    <div><h3>Starting with a genetic finding</h3>
+      <p><a href="${sources.bonardi.url}">Bonardi et al., Methods and Figure 1</a> used a compatible clinical presentation and supporting variant evidence for the new cases. Their EIMFS definition included onset within six months, migration on EEG and progressive developmental delay. ${cite('bonardi')}</p>
+      <p>Of 66 previously unpublished cases, 33 had EIMFS. By subtraction, the published series contributed 119 of 182. Together they give 152 of 248. The authors checked for duplicate reports within their review. Families could still overlap with the Burgess series. ${cite('bonardi burgess')}</p></div></div>
+    <p>The <a href="${sources.eimfs.url}">ILAE diagnostic criteria</a> allow onset before 12 months and flag onset between six and 12 months for closer assessment. The studies used narrower definitions. Pooling their fractions would mix entry criteria. Neither series measures population prevalence or penetrance, the chance that someone carrying a variant will develop the condition. ${cite('eimfs burgess bonardi')}</p>
     <div class="strip">${link('chapter/K01','Cohort selection')}${link('labs/X08','Reproduce the fractions')}</div></section>`;
 }

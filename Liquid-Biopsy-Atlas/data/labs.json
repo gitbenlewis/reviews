@@ -91,23 +91,24 @@
   },
   {
     "id": 8,
-    "title": "Enrollment and treatment assignment",
+    "title": "Randomization before or after detection",
     "kind": "Clinical utility",
-    "prompt": "Testing can precede or follow randomization. The order changes the population represented in a treatment comparison.",
+    "prompt": "DYNAMIC assigned a management strategy before results. IMvigor011 assigned treatment only after a positive result and further eligibility checks.",
     "lesson": 22,
     "refs": [
       "dynamic2-2022",
       "imvigor011-2025",
-      "tie-2016"
+      "tie-2016",
+      "dynamic3-reporting"
     ],
     "detail": "The IMvigor011 control group",
     "interpretation": "The 83 assigned to placebo were drawn from the eligible positive group. The 357 persistently negative people were observed separately and never served as that arm."
   },
   {
     "id": 9,
-    "title": "Endpoint comparisons",
+    "title": "Outcomes by analysis population",
     "kind": "Clinical utility",
-    "prompt": "Each estimate belongs to a specific report, analysis population, reference group and time horizon.",
+    "prompt": "The analysis population sets the denominator. A change from randomized participants to a monitored group can remove the treatment comparison entirely.",
     "lesson": 27,
     "refs": [
       "dynamic2-2022",

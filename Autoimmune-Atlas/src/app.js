@@ -13,11 +13,15 @@ function source(k){
   return `<article class="reference" id="source-${n}"><span class="eyebrow">[${n}] · ${v.kind}</span><h3>${escapeHTML(v.title)}</h3>
    <p>${escapeHTML(v.by)} · ${v.date}</p><p>${escapeHTML(v.where)}</p><a href="${escapeHTML(v.url)}" rel="noopener noreferrer" target="_blank">Open public record ↗</a>${v.correction?` · <a href="${v.correction}" rel="noopener noreferrer" target="_blank">Read correction ↗</a>`:''}</article>`;
 }
+function observationLinks(item){
+  return item.measurements.map(m=>`<p class="measurement">${escapeHTML(m.text)} <a href="${escapeHTML(D.sources[m.source].url)}">${escapeHTML(m.label)}</a></p>`).join('');
+}
 function home(key){
   const item=D.antibody.find(x=>x.key===key)||D.antibody[0];
   return `<section class="hero">
-   <div><div class="eyebrow overline">An illustrated field guide</div><h1>Autoimmune<br><em>diseases</em></h1>
-   <p class="deck">An antibody can stimulate the thyroid or weaken a muscle. Some antibodies appear in blood tests in people without symptoms.</p>
+   <div><div class="eyebrow overline">${item.label} · Antibody evidence</div><h1><span>Autoimmune</span> <em>diseases</em></h1>
+   <p class="deck">${item.lead}</p>
+   <p class="hero-measure">${item.key==='thyroid'?'In receptor-bearing cells, K1-18 raised cyclic AMP, a signal inside the cell. K1-70 blocked that response. Binding alone cannot tell us which effect dominates in the thyroid. ':item.key==='ana'?'A positive test alone cannot diagnose lupus. ':''}<a href="${D.sources[item.measurements[0].source].url}">${item.measurements[0].label}</a></p>
    <div class="actions">${go('case/antibody/'+item.key,'Compare antibody effects →','btn')}${go('diseases','Browse diseases','quiet')}</div></div>
    <figure class="hero-art">${plate(item.key)}<figcaption>${choose(D.antibody.map((x,j)=>[x.key,pad(j+1)+'  '+x.label]),item.key,'home','Illustration')}<small>Schematic ${cite(item.refs)}</small></figcaption></figure></section>
    <section class="routes"><div class="eyebrow overline">Ways to explore</div><div class="tiles">
@@ -93,7 +97,7 @@ function render(){
   updateCards();updateTerms();
   const section=({directory:'diseases',entry:'diseases',boundaries:'diseases',boundary:'diseases',term:'library',exercise:'library',case:'labs',organ:'labs',mechanism:'labs',profile:'diseases',lesson:'course',sources:'library',downloads:'library',glossary:'library',about:'library'})[a]||a;
   for(const anchor of document.querySelectorAll('nav a'))anchor.setAttribute('aria-current',anchor.hash==='#'+section?'page':'false');
-  document.title=(a==='home'?'':(main.querySelector('h1,h3')?.innerText||'Overview')+' · ')+'Autoimmune Disease Atlas';
+  document.title=(a==='home'?'':(main.querySelector('h1,h3')?.innerText||'Overview')+' · ')+'Autoimmune Disease Atlas · Benjamin Lewis';
   const next=selectedMap?document.querySelector('.bodymap [aria-current=true]'):select?document.getElementById(select):focusLink?[...main.querySelectorAll('a')].find(a=>a.getAttribute('href')===location.hash&&(!linkGroup||a.closest('[role=group]')?.getAttribute('aria-label')===linkGroup)):null;
   if(next)next.focus({preventScroll:true});
   else {window.scrollTo(0,0);main.focus({preventScroll:true})}

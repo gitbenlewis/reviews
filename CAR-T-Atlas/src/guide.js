@@ -17,9 +17,10 @@ function makeGuide(){
   }).join(' ')}</div>`;
   const fig=c=>`<figure>${chapterPlate(c)}<figcaption><span class="tag">Plate ${pad(c.id)}</span>${esc(c.caption)}</figcaption></figure>`;
   const plainTable=(headers,rows)=>`<table><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  add('cover','Cellular immunotherapy',title('Illustrated guide · Benjamin Lewis','CAR-T therapy')+lead('The patient journey, the technology and the evidence')+
-    `${$('#cover').innerHTML}<div class="end"><span>40 chapters · 8 cases · 12 labs</span><span>29 December 2026</span></div>
-    <p class="small">Systematic review in progress.</p>`,'front');
+  add('cover','Cellular immunotherapy',title('Interim systematic review','CAR-T therapy')+lead('In ELIANA, the same 61 remissions represent 81% of recipients and 66% of all enrollees.')+
+    `<p class="small">${reportLink('C1','Figure 1 and Efficacy')} · ${go('journey','Analysis populations')}</p>
+    ${$('#cover').innerHTML}<p class="small">Benjamin Lewis · <a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a></p>
+    <p class="small">Evidence through 29 December 2026. Eligibility remains undecided for ${count(f.status.unreviewed)} of ${count(f.report_keys)} report keys. ${go('review','Selection and limits')}</p>`,'front');
   add('contents','','<h1>Contents</h1>'+
     list([['journey','Referral and infusion'],['directory-1','Chapter directory'],['ch-1','Forty illustrated chapters'],['case-1','Eight case discussions'],['dimensions-1','Technology features'],['multi','Five meanings of dual targeting'],['findings-1','Twelve key findings'],['intervals','Waiting times and access'],['evidence-1','Randomized comparisons'],['early','Myeloma and early risk'],['registry','Regulatory decisions by date'],['review','Methods, selection and uncertainty'],['direct','Direct comparisons, stopped trials and source checks'],['labs-1','Twelve evidence labs'],['exercise','Reproduce the calculations'],['terms-1','Glossary'],['index-1','Linked sources']])+
     `<p class="note">Use the digital reader for the searchable inventory, individual study observations and screening records. This printable companion has a selection of the evidence.</p>`);
@@ -29,8 +30,9 @@ function makeGuide(){
     prose('T cells are part of the immune system. A chimeric antigen receptor, or CAR, helps a T cell recognize a specific feature on another cell. Some healthy cells can carry the same feature.')+
     fig(A.chapters[0])+
     `<h3>The population behind a remission rate</h3>`+
-    prose('In the original ELIANA paper, 61 of 75 recipients had a remission within three months. Start at enrollment, and the count is 61 of 92. The 17 people who did not reach infusion help explain the difference. Neither fraction predicts what will happen to Mina.')+
-    cite(A.chapters[0].refs.concat(['C1']))+
+    prose('In the original ELIANA report, 61 of 75 recipients achieved remission within three months. Seventeen enrollees did not reach infusion. Counting everyone enrolled gives 61 of 92. The main text reports both analyses. Supplementary Table S3 could not be checked separately.')+
+    `<p class="small">The US label reports 52 of 63 evaluable recipients from 68 treated and 88 enrolled (section 14.1, Table 11). A later report includes 79 recipients from 97 enrolled. These analysis sets overlap.</p>`+
+    cite(A.chapters[0].refs.concat(['C1','C2','R33']))+
     `<h3>Planning for the waiting period</h3>`+
     `<p>The care team can explain the expected waiting period, the available support and the plan for follow-up. A study’s relevance depends on how closely its population and starting point match a person’s situation.</p>
     <p class="small">${go('ch-3','The wait')} · ${go('ch-21','What remission means')} · ${go('ch-31','Safety and follow-up')} · ${go('case-1','Mina’s case')}</p>`+
@@ -60,7 +62,7 @@ function makeGuide(){
     `<p>A binding site is not necessarily a separate antigen. Two target names do not show that two receptors occur on every cell. A planned second infusion may never occur.</p>`+
     call('A change in denominator.',multiDesigns[4][6])+cite(multiDesigns.flatMap(x=>x[7])));
   groups(A.findings,2).forEach((set,i)=>add('findings-'+(i+1),'Findings · '+(i+1)+' of '+Math.ceil(A.findings.length/2),
-    title('Interim review · read the source',set[0].group)+
+    title('Interim evidence synthesis',set[0].group)+
     set.map(x=>`<section class="feature"><h2>${esc(x.title)}</h2>${prose(x.text)}<div class="call">${esc(x.meaning)}</div>${cite(x.refs)}</section>`).join(''),'design'));
   add('intervals','Comparing evidence',title('Access to treatment','Reported waiting times')+
     lead('Treatment may be discussed at referral, approved later and received much later. A short clock can leave out a long part of the journey.')+
@@ -148,9 +150,9 @@ function makeGuide(){
     ['Ten referrals, eight enrollments, seven collections and five infusions. The treatment fractions start at 50%, 62.5%, 71.4% or 100%, depending on entry. Among recipients the median waits from the first three milestones are 31, 27 and 25 days.','A recipient-only waiting time omits the people who never reached infusion.',[]],
     ['The same 61 remissions yield 81.3% of 75 infused and 66.3% of 92 enrolled. The paper reports 81% (95% CI 71–89%) and 66% (56–76%). Of 17 absent at infusion, seven had product issues, seven died and three had an adverse event that prevented infusion. The US analysis has 52 of 63, or 83% (71–91%).','The two analyses concern overlapping groups. Do not combine their numerators.',['C1','R33']],
     ['A binding region faces outward. A hinge connects it to a membrane anchor. CD3 zeta and the extra signal lie on the inside. In this example the latter is 4-1BB.','The picture does not measure how far the receptor reaches or how it moves.',['T4']],
-    ['Read the five examples in the design comparison. Four address two targets. The example with two BCMA binders addresses one antigen. Two separate administrations also carry a risk that the second is never given.','Target count alone does not tell you how many cells carry each receptor.',['T1','D4','T13','T15','T16','T17']],
+    ['Of the five designs, four address two targets. The example with two BCMA binders addresses one antigen. Two separate administrations also carry a risk that the second is never given.','Target count alone does not tell you how many cells carry each receptor.',['T1','D4','T13','T15','T16','T17']],
     ['In the reader choose an origin, such as autologous, then require a human study. Compare the list with one restricted to animal models. Open the cited field to check what was actually observed.','A count describes the entries reviewed. It cannot estimate the prevalence of a design in clinical use.',[]],
-    ['Compare the ELIANA enrollment clock with the ZUMA-7 delivery clock. Neither measures a patient’s journey from the first referral. None of the four clinical medians on the interval page shares both endpoints with another.','A missing interval differs from an inapplicable one.',['C1','C4','C9','C48','C24']],
+    ['ELIANA begins at enrollment and ZUMA-7 reports time to delivery. Neither measures a patient’s journey from the first referral. None of the four clinical medians on the interval page shares both endpoints with another.','A missing interval differs from an inapplicable one.',['C1','C4','C9','C48','C24']],
     ['A person with no response and no other event through day 70 can meet the TRANSFORM rule. The BELINDA scan window opens on day 71. ZUMA-7 counts best stable disease by day 150. A death on day 30 counts in all three.','An event definition is part of the comparison.',['C4','C9','C12']],
     ['At month 12, three of six people with known status remain in response. Kaplan–Meier uses each risk set. At months 2, 5 and 8 there is one event among eight, six and four at risk. Multiply 7/8 × 5/6 × 3/4 to obtain 54.6875%.','The two people who never responded have no response duration.',[]],
     ['In the fictional eight-person data, by day 30 there are five episodes among four people. By day 100 there are eight episodes among five people. One person contributes two separate severe episodes.','A severe episode and a regulatory serious event are different classifications.',[]],
@@ -189,7 +191,7 @@ function makeGuide(){
     <p class="meta">${esc(s.author)} · ${esc(s.year)} · ${esc(s.kind)}${s.pmid?' · PMID '+s.pmid:''}</p>
     <p class="locator">${esc(s.locator)}</p></div></div>`).join(''),'references'));
   const numbers=new Map(sheets.map((x,i)=>[x.id,i+1]));
-  document.title='CAR-T therapy · Illustrated guide';
+  document.title='CAR-T therapy · Illustrated guide · Benjamin Lewis';
   document.body.innerHTML=sheets.map(({id,section,body,cls},i)=>`<section class="paper ${cls}" id="${id}">
     <header class="top">${go('contents','CAR-T Atlas')}<span>${esc(section)}</span></header>
     <div class="area"><div class="copy">${body}</div></div>

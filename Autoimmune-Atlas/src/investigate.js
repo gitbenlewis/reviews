@@ -94,7 +94,7 @@ function burden(key){
 function anaStudy(){
   const a=D.nhanes[0];
   return `<h3>Survey weighting for ANA prevalence</h3>
-   <p>NHANES sampled the US population aged 12 and older in 1999–2004. At a serum dilution of 1 in 80, the investigators assessed staining by indirect immunofluorescence. ${cite(['satoh'])}</p>
+   <p>NHANES sampled the US population aged 12 and older in 1999–2004. At a serum dilution of 1 in 80, investigators assessed HEp-2 cell staining by indirect immunofluorescence. <a href="${D.sources.satoh.url}">Satoh et al., Table 1</a>. ${cite(['satoh'])}</p>
    ${table(['Age','Positive / tested','Crude','Weighted','95% CI (weighted)'],D.nhanes.map(t=>[t.ages,`${t.positive} / ${number(t.tested)}`,pct(t.positive,t.tested),`${t.weighted}%`,`${t.low}–${t.high}%`]),'Overall and selected ages · Table 1')}
    <p>${a.positive} ÷ ${number(a.tested)} gives ${pct(a.positive,a.tested)}. Survey weights account for the sampling design. The population estimate of ${a.weighted}% describes antibody positivity. It does not estimate lupus prevalence. The age rows are a subset of the overall sample. ${cite(['satoh','ana'])}</p>`;
 }

@@ -58,6 +58,14 @@ class Evidence(unittest.TestCase):
         self.assertEqual(self.tables['cohorts']['sdcp']['parent'], 'sdcm')
         self.assertNotEqual(self.tables['cohorts']['sdcm']['group'], self.tables['cohorts']['mut']['group'])
 
+    def test_salivary_biomarker_reports_share_registration(self):
+        # The abstract of Fushimi et al. conflicts with its Methods and the UMIN record.
+        for key in ('ar', 'her2'):
+            study = self.tables['studies'][key]
+            self.assertEqual(study['registry'], 'UMIN000009437')
+            self.assertIn('uminAR', study['sources'].split())
+        self.assertIn('R000011090', self.tables['sources']['uminAR']['url'])
+
     def test_salivary_response_flow(self):
         c = self.n
         self.assertEqual(c['protocol']+c['access'], c['tip'])

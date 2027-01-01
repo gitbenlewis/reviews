@@ -6,18 +6,19 @@ function sheet(id,tag,title,html,style=''){
 }
 function guideIntro(){
   sheet('cover','Reference guide','Liquid biopsy &amp; MRD',`<div class="cover-copy">
-    <div class="byline">Benjamin Lewis</div>
-    <h1>Liquid biopsy <em>&amp; MRD</em></h1><p class="deck">A reader’s guide to measurable residual disease</p>
-    ${plasmaPlate()}<p class="illustration">Original illustration · Cell-free DNA fragments in blood, drawn without a scale</p>
-    <h2>Interpreting an undetected result</h2>
-    <p>Sampling, serial measurements and treatment comparisons provide different kinds of evidence.</p>
-    <div class="cover-end">Evidence reviewed 29 December 2026 UTC</div></div>`,'cover');
-  sheet('start','Orientation','How to use this guide',`
+    <div class="cover-credit"><strong>Benjamin Lewis</strong> · <a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a><br>Targeted clinical review · Evidence through 29 December 2026</div>
+    <h1>Liquid biopsy <em>&amp; MRD</em></h1>
+    <figure class="molecules">${plasmaPlate()}<figcaption>Cell-free DNA · schematic</figcaption></figure>
+    <p class="deck">A trial can assign a strategy before a test result or a treatment after detection. The point of randomization changes the comparison.</p>
+    ${contrast(true)}
+    <p class="cover-end">The 357 persistently negative participants were followed without randomization. They do not form the placebo group. ${refs(['imvigor011-2025','imvigor-observation'])}</p>
+    <p class="fine">Each trial has its own cancer setting and outcome. Their estimates cannot rank treatments across studies. <a href="#start">Contents and methods →</a></p></div>`,'cover');
+  sheet('start','Review scope','Specimens, timing and evidence',`
     <p class="deck">A liquid biopsy looks for biological material in a fluid. Cell-free DNA (cfDNA) circulates as fragments. The tumor-derived portion is circulating tumor DNA (ctDNA). ${refs(['nci-biopsy','nci-ctdna'])}</p>
     <p>Measurable residual disease (MRD) depends on the method, marker, specimen and time. It can involve molecular or cellular evidence. This guide uses clinical data for study interpretation and fictional data for calculations. ${refs(['nci-mrd','eln'])}</p>
     <div id="contents"></div>
     ${observation('Clinical interpretation','A signal in a specimen, an association with recurrence and a treatment effect require different comparisons.')}
-    <p class="fine">The atlas is an educational review of selected studies. It cannot interpret personal results or recommend care. Numbered links lead to the source register. Online source links need an internet connection.</p>`);
+    <p class="fine">This review of selected studies cannot interpret personal results or recommend care. Numbered links lead to the source register. Online source links need an internet connection.</p>`);
   D.units.forEach(u=>{
     const lessons=D.lessons.filter(l=>l.unit===u.id);
     sheet('unit-'+u.id,'Review  /  Biomarker studies',E(u.title),
@@ -96,9 +97,9 @@ function guideEvidence(){
     sheet('study-'+s.study_id,''+design[s.design],E(s.name),`
       <p class="deck">${E(s.question)}</p><p class="small-h">${E(s.setting)} · ${E(s.registry||'Observational cohort')}</p>
       <p><b>Eligibility</b> · ${E(s.eligibility)}</p><p><b>Sampling</b> · ${E(s.sampling)}</p>
-      ${participantFlow(s,'random')}
+      ${participantFlow(s,s.design==='cohort'?'analysis':'random')}
       ${s.design==='cohort'?'':`<p><b>Assigned comparison</b> · ${E(s.arm)} versus ${E(s.comparator)}.</p>`}
-      ${observation('What the comparison can establish',s.limitation)}
+      ${observation('Scope of inference',s.limitation)}${s.study_id==='dynamic3'?endpointBasis():''}
       <p class="fine">Reports and source locators ${refs(s.source_ids)}. See the linked outcomes on the following pages.</p>`);
     const pairs=groupPages(rows,2);
     pairs.forEach((pair,index)=>{
@@ -109,7 +110,7 @@ function guideEvidence(){
         ${table('Reported outcomes',['Group','Numerator','Group size','Result'],resultRows(r))}
         <p>${E(r.estimate)}. ${E(r.interval)}.${r.margin?' <b>Margin</b> · '+E(r.margin)+'.':''}</p>
         <p><b>${E(r.interpretation)}</b> ${E(r.limitation)}</p>
-        <p class="fine">${E(r.locator)} ${refs(r.source_ids)}</p></section>`).join('')+
+        <p class="fine">${paper(endpointSource(r),r.locator)} ${refs(r.source_ids)}</p></section>`).join('')+
         '<p class="fine">Dashes mark missing or inapplicable counts. The same study can appear on several pages.</p>','outcomes');
     });
   });
@@ -141,13 +142,13 @@ function guideReference(){
     <p class="deck">This review addresses detection, prognosis and clinical utility. The search cutoff was 29 December 2026 UTC.</p>
     <h3>Selection</h3><p>We used PubMed and Europe PMC searches, named trials, registry entries, regulatory records, professional guidance and primary reports. We retained prospective studies, analytical examples and randomized comparisons that expose distinct decisions. This selection does not exhaust the literature or support a pooled estimate.</p>
     <h3>Interpretation</h3><p>We compared populations, measurement windows, intended use, reference outcomes and actions. We kept report versions separate and linked them to a single study. Selection, treatment after testing, censoring and competing events can change the interpretation. There was no duplicate systematic screening or formal certainty assessment.</p>
-    <h3>What remains uncertain</h3><p>We could not verify all final DYNAMIC-III tables, its calendar cutoff or final positive-arm denominators. The five-year DYNAMIC mortality hazard ratio’s reference arm was unclear. Read the labeled survival percentages for direction. ${refs(['dynamic3-2025','dynamic3-group','dynamic3-review','dynamic2-2025'])}</p>
+    <h3>What remains uncertain</h3><p>The DYNAMIC-III calendar cutoff remains unverified. The journal figures distinguish those tested from those analyzed. The five-year DYNAMIC mortality hazard ratio’s reference arm was unclear. Read the labeled survival percentages for direction. ${refs(['dynamic3-2025','dynamic3-fig1','dynamic3-fig2','dynamic2-2025'])}</p>
     <p>The FDA drug-development guidance and the 2026 US regulatory decision have different purposes. Specific authorizations do not establish a general rule for other cancers, specimens or tests. ${refs(['fda-guidance','fda-action','fda-label'])}</p>
     ${note('To audit a claim.','The evidence archive contains the search log, clinical review notes, dictionary and source records. Compare the result ID with its report, analysis population and source locator. Check subsequent corrections before reuse.')}
     <p class="fine">Original illustrations and invented teaching data accompany summaries of public evidence. The cited sources retain their own rights. The source register records access levels and titles with links to the originals.</p>`);
   const lists=[D.sources.slice(0,5),D.sources.slice(5,10),...groupPages(D.sources.slice(10),4)];
   lists.forEach((sources,i)=>{
-    sheet('refs-'+i,'Reference  /  Checked 29 December 2026 UTC','Source register',sources.map(s=>{
+    sheet('refs-'+i,'Reference  /  Evidence through 29 December 2026','Source register',sources.map(s=>{
       const tag='['+(D.sources.indexOf(s)+1)+']';
       const identifier=s.doi?'DOI '+s.doi:s.url.replace(/^https?:\/\//,'');
       return `<article id="ref-${s.id}" class="source"><div>${tag}</div><div>

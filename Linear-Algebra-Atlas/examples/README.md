@@ -1,5 +1,9 @@
 # Ten calculations in Python and R
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Methods review · Evidence through 29 December 2026
+
 From the directory containing both `data/` and `examples/`, run the lines below with installed tools. Each runner prints the requested numeric results as a key and a value separated by a tab. Omit exercise IDs to print the full set. The two languages read the same inputs. They do not call one another.
 
 ```sh

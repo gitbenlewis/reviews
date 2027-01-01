@@ -13,8 +13,15 @@ const {chromium} = require(fs.existsSync(cached) ? cached : 'playwright');
 
 // The site test supplies a loaded page. Exercise only this chapter here.
 async function smoke(page) {
+  assert.match(await page.title(), /immune system.*Benjamin Lewis/i);
+  assert.match(await page.locator('.review-credit').innerText(), /Narrative review.*28 Dec 2026/s);
+  assert.match(await page.locator('.exposure').innerText(), /no useful antibody.*days.*Months later.*resident memory/is);
+  assert.match(await page.locator('.observations').innerText(), /mice.*day 10.*day 45.*day 90.*10 of 15.*week 29/is);
   await page.getByRole('link',{name:'A first encounter', exact:false}).first().press('Enter');
   await page.locator('#caseResult').waitFor();
+  assert.match(await page.title(), /respiratory virus.*Benjamin Lewis/);
+  assert.match(await page.locator('.trackBlock figcaption').innerText(), /Schematic/);
+  assert.equal(await page.locator('.observations a[href$="PMC6030505/"]').count(),1);
   assert.match(await page.locator('#caseResult').innerText(), /dendritic cell/i);
   await page.locator('#caseResult .ref').first().press('Enter');
   await page.locator('dialog[open] .source').waitFor();
@@ -179,7 +186,7 @@ async function httpCheck(browser) {
     await page.goto(url);
     await smoke(page);
     await page.goto(url+'#case/2?pick=1&stage=3');
-    await page.locator('.trackBlock').getByText('A local response').waitFor();
+    await page.locator('.trackBlock').getByText('Memory T cells recognize infected cells').waitFor();
     await page.locator('[data-key="stage"][data-val="4"]').tap();
     await page.reload();
     assert.match(await page.locator('.trackBlock').innerText(),/More cells join in/);

@@ -37,7 +37,10 @@ def main():
             else:
                 urls.add(a["/A"]["/URI"])
     claims={c["url"] for s in load("data/sources.json") for c in s["claims"]}
-    assert claims==urls,(claims-urls,urls-claims)
+    credit={"https://gitbenlewis.github.io/reviews/","https://gitbenlewis.github.io/reviews/#methodology"}
+    assert urls==claims|credit,(claims-urls,urls-claims-credit)
+    cover={a.get_object()["/A"]["/URI"] for a in doc.pages[0]["/Annots"] if "/A" in a.get_object()}
+    assert credit <= cover and "BenjaminLewis" in text[1] and "8.8888%" in text[1]
     for l in load("data/lessons.json"):
         i=l["id"]-1
         src=4+i+i//3
@@ -60,7 +63,7 @@ def main():
         assert compact(term["term"]) in glossary and compact(term["definition"]) in glossary,term
     assert all(2 in targets[i] for i in targets if i!=1)
     assert all(dest in targets[2] for dest in (3,4,12,20,28,36,44,52,56,57,61,75))
-    print(f"{len(doc.pages)} A4 pages, {links} internal links, {len(urls)} unique source URLs, worked examples, cases and definitions matched")
+    print(f"{len(doc.pages)} A4 pages, {links} internal links, {len(claims)} source URLs plus attribution, worked examples, cases and definitions matched")
 
 
 if __name__=="__main__":

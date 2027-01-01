@@ -91,12 +91,12 @@
   },
   {
     "lab": 11,
-    "title": "How often the rule succeeds",
+    "title": "Probability of a declaration by schedule",
     "xlabel": "True success rate",
     "ylabel": "Probability",
     "first": "10 and 20",
     "second": "20 only",
-    "reading": "With a posterior threshold of 95%, the boundary is 8/10 or 14/20. At a true rate of 0.50, adding an early look raises the false-alarm rate from 5.77% to 8.89%. At 0.70, power rises from 60.80% to 64.91%. Compare the rules under a common error budget before judging efficiency."
+    "reading": "With a 5% false-alarm budget, both rules overspend at p = 0.50. The 95% posterior threshold gives 5.7659% at 20 alone and 8.8888% with an early look. The cutoffs are 8/10 and 14/20. At p = 0.70, power is 60.80% and 64.91% under unequal error rates."
   },
   {
     "lab": 12,

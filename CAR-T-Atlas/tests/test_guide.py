@@ -48,7 +48,10 @@ class Guide(unittest.TestCase):
                     online.add(str(action['/URI']))
         self.assertTrue(seen)
         self.assertTrue(seen<=sources.keys())
-        self.assertEqual(online,{sources[k]for k in seen})
+        self.assertIn("Benjamin Lewis", pages[0].extract_text())
+        self.assertIn("INTERIM SYSTEMATIC REVIEW", pages[0].extract_text())
+        library={"https://gitbenlewis.github.io/reviews/", "https://gitbenlewis.github.io/reviews/#methodology"}
+        self.assertEqual(online,{sources[k]for k in seen}|library)
         self.assertIn('CARTITUDE-4',pages[targets['/early']].extract_text())
         for c in json.loads((ROOT/'data/cases.json').read_text()):
             content=' '.join(pages[targets[f'/case-{c["part"]}']].extract_text().split())

@@ -16,6 +16,19 @@ The [reader](https://gitbenlewis.github.io/reviews/Single-Cell-Trajectory-Atlas/
 | 12–14 | Hsiao and colleagues, imaged human cells. | Public [GSE121265](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121265) supplements. Review the [GEO data disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html). The output contains shuffled angles without well, donor or line identifiers. |
 | 8, 47 | Barile and colleagues, erythroid maturation. | [Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8258993/#Fig3) provides the published evidence. The atlas uses an original schematic and interpretation. No digitization or local fit. |
 
+### Alternate public release of the lineage data
+
+The [GEO record for the in vitro experiment](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4185642) also supplies the four files used by `lineage.py`. Its compressed files have different SHA-256 hashes from the lab downloads in `inputs.csv`. A separate run on the GEO files reproduced `data/clones.json` byte for byte. This verifies the derived result. The two compressed releases remain distinct.
+
+| GEO file after the prefix `GSM4185642_stateFate_inVitro_` | Local name | SHA-256 of the GEO file |
+| --- | --- | --- |
+| `clone_matrix.mtx.gz` | `clones.mtx.gz` | `3ec9c54e9b1b53697f2a247609014c903e6670cc28a5cf0d8016810a101a7148` |
+| `gene_names.txt.gz` | `genes.txt.gz` | `0e4513b828461b9ea1c48740a14686d417f06ff0137c4ae61a780a2c4ae0303d` |
+| `metadata.txt.gz` | `metadata.tsv.gz` | `d98f67d01aa5d9aa3f8000466d6bf19bdb0596ecdc3eb7ef896b6f6ff49b55a2` |
+| `normed_counts.mtx.gz` | `expression.mtx.gz` | `f0736087e71f039baaa3d735f6fde87f391eb8df89c6a8223593e37ab48e2564` |
+
+The manifest check below applies to the original lab download. For the GEO comparison, use a separate input directory with the local names above. Check the GEO hashes against this table before using the lineage command.
+
 ## Refit from public inputs
 
 1. Use isolated environments. The reference run used macOS arm64, Python 3.12.16 with [these package versions](requirements.txt), R 4.5.3 and Bioconductor 3.22. The Python analysis uses AnnData 0.11.4, Scanpy 1.11.5, CellRank 2.0.7, scVelo 0.3.4, Palantir 1.4.6, NumPy 2.2.6, SciPy 1.15.3 and scikit-learn 1.7.2. The R run used slingshot 2.18.0, tradeSeq 1.24.0, SingleCellExperiment 1.32.0, TrajectoryUtils 1.18.0, Biobase 2.70.0, edgeR 4.8.2, mgcv 1.9-5, princurve 2.1.6, igraph 2.3.4, jsonlite 2.0.0, DelayedMatrixStats 1.32.0 and sparseMatrixStats 1.22.0. Check `Rscript --vanilla` sees the intended package library.
@@ -64,6 +77,8 @@ Rscript --vanilla analysis/cycle.R "$INPUT" "$RESULT/cycle.json"
 7. `kinetics.py` distinguishes raw counts, supplied neighborhood means, a finite author fit, the deposited velocity gene mask and a local refit. The refits use the stored graph and moments for Cpe, Nnat, Actn4, Ppp3ca and Ins2. Run deterministic velocity, recover dynamical parameters for up to ten iterations with connected states, then compute dynamical velocity. Check that scVelo retained dynamical mode. The five-gene comparison does not reconstruct the released multi-gene transition matrix.
 8. `states.py` uses the deposited forward transition matrix. Compute a 20-component Brandts Schur decomposition and 11 GPCCA macrostates with 30 representatives. Record the automatic endpoints, then also choose Delta using the annotated biological hypothesis. The diagonal of the coarse matrix describes persistence. Some coarse coefficients can be negative. Every first-arrival calculation uses the nonnegative cell-level matrix.
 9. `fates.py` uses the forward velocity matrix, a soft CellRank kernel derived from the Ngn3-low DPT run and their equal mixture. For each kernel, stop at the selected Alpha, Beta and Epsilon representatives, with or without the Delta representatives. Check that every transient state reaches a stopping set. With transient block Q and transition mass R into each set, solve `(I − Q) B = R` and `(I − Q) t = 1`. B gives first-arrival probabilities and t gives expected steps. The four-endpoint velocity solution is also computed with the CellRank direct solver. The mixed kernel combines transitions before solving.
+
+**Portability of the diffusion graph.** The displayed order uses the reference environment above. In a separate Python 3.10 check with Scanpy 1.11.5, SciPy 1.15.2 and Numba 0.65.0, the compiled run preserved neighbor identities but changed graph weights. Cell 1154 then had pseudotime 0.491 from cell 1701. In that same environment, running `ordering.py` with `NUMBA_DISABLE_JIT=1` reproduced the displayed 0.515 and all six columns to within 0.000001. This sensitivity concerns the numerical environment, separate from the on-screen comparison that holds the graph fixed. Comparing weights as well as neighbor identities helps locate the discrepancy.
 
 ### Human marrow and mouse gene tests
 

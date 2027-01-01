@@ -12,16 +12,21 @@ function add(id,group,body,px=17.5,extra=''){
 const topic=(label,title)=>`<p class="eyebrow">${e(label)}</p><h2>${e(title)}</h2>`;
 const callout=(title,body,cls='worked')=>`<div class="${cls}"><strong>${e(title)}</strong>　${e(body)}</div>`;
 function introduction(){
-  const art=document.createElement('div');
-  art.innerHTML=heroChart();
-  add('cover','Field guide',`<p class="eyebrow">Benjamin Lewis · An illustrated field guide</p>
+  const {scores:{final},intervals:{ridge}}=D.forecast;
+  add('cover','Field guide',`<div class="cover-credit"><strong>Benjamin Lewis</strong> · <a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a><br>Selected methods review · Evidence through 29 December 2026</div>
     <h1>Regression and<br><em>statistical learning</em></h1>
-    <p class="lead">A flexible curve can fit noise along with the signal. Across repeated samples, training error and prediction error can move in opposite directions.</p>
-    <div class="cover-plot">${art.querySelector('.hero-chart').outerHTML}
-    <p class="caption">Twenty simulated responses in orange. A cubic fit in green follows one sample, pale lines follow eight others, and the dashed line traces the true mean. Across 320 samples, mean squared error is 0.52 in training and 0.76 on new data. ${lessonRef(21)}</p></div>
-    <div class="cols"><div><h3>Forecasts</h3><p>Capital Bikeshare records show how timing and information leakage can change a model comparison.</p></div>
-    <div><h3>Repeated observations</h3><p>Voice recordings and growth trajectories illustrate the difference between new people and later observations.</p></div></div>
-    <p>${gotoPage('contents','Open the linked contents · p.')}　 ${gotoPage('forecast','Investigate the forecast · p.')}</p>`,18,'cover');
+    <p class="lead">A perfect forecast after closing. Across ${D.overview.days} days, casual and registered rentals add up to the exact total. Neither count is available at opening.</p>
+    <div class="cover-plot"><h3>Mean absolute error in daily rentals</h3>
+    ${grid(['Information available','Method','Rentals per day'],[
+      ['After closing · ineligible','Same-day sum','0.00'],
+      ['At opening','Same weekday last week',num(final.seasonal.mae)],
+      ['At opening','Ordinary least squares',num(final.ols.mae)],
+      ['At opening','Ridge regression',num(final.ridge.mae)]],'Capital Bikeshare · original analysis')}
+    <p class="caption">The models made 184 one-day forecasts from 1 July to 31 December 2012. Each used calendar terms or earlier counts. The analysis assumes that the previous day’s total was available at opening.</p></div>
+    <div class="cols"><div><h3>Against last week</h3><p>Ridge reduced error by ${num(-ridge.change)} rentals per day. Resampling paired errors in seven-day blocks gave a descriptive 95% interval of ${num(-ridge.bounds[1])} to ${num(-ridge.bounds[0])} for that reduction. ${pointers(['B56'])}</p></div>
+    <div><h3>Against least squares</h3><p>Ridge missed by just ${num(final.ols.mae-final.ridge.mae)} fewer rentals per day. The interval at left compares ridge with last week’s count. It cannot establish a stable ranking of the two fitted regressions.</p></div></div>
+    <p class="refs">${primaryLink('D1','Hadi Fanaee-T · UCI Bike Sharing')} · day.csv · casual + registered = cnt. Original analysis in forecast.py, select, assess and block_interval. ${pointers(['D1'])}</p>
+    <p>${gotoPage('contents','Contents · p.')}　 ${gotoPage('forecast','Forecast design · p.')}　 ${exampleRef(10)}</p>`,18,'cover');
   const columns=[0,5].map(offset=>`<div>${parts.slice(offset,offset+5).map(([title],i)=>{
     const k=i+offset;
     return `<div class="block"><h3>${e(title)}</h3>${D.lessons.slice(k*5,k*5+5).map(l=>gotoPage('lesson-'+l.id,l.title)).join('')}</div>`;
@@ -39,7 +44,7 @@ function introduction(){
     <p>Use the first seven days as lag history. Fit on earlier dates only. Each of three 90-day validation windows follows the preceding training window. The comparison below uses the same 270 validation dates for every method.</p>
     ${grid(scoreHead,modelKeys.map(k=>[familyNames[k],...measures(D.forecast.scores.development[k])]),'Development scores')}
     <p>Errors are in rentals. Signed error averages forecast minus observed. R² uses the mean in the evaluation sample. Ridge leads by only 1.55 rentals in mean absolute error over OLS. This gap alone says little about the next period.</p>
-    ${callout('Assessment on future dates','The final period tests a procedure chosen on earlier dates. A model revised after examining the final errors needs a new assessment period.')}
+    ${callout('Assessment on future dates','Only calendar terms and earlier totals enter the 184 later forecasts. The fitted coefficients stay fixed. Revisions based on these outcomes need a fresh assessment period.')}
     <div class="next">${exampleRef(1)}${exampleRef(5)}${exampleRef(10)}</div>`);
   const branches=[
     ['Continuous mean','Start with OLS','Check the residual shape and rank. If curvature remains, add a prespecified interaction or a smooth term. Use ridge when instability matters more than an unpenalized slope.',6],
@@ -92,14 +97,14 @@ function lessonPages(){
   for(const l of D.lessons){
     const i=Math.floor((l.id-1)/5),pair=Math.ceil(l.lab/2);
     add('lesson-'+l.id,parts[i][0],
-      topic('Regression and statistical learning',l.title)+
+      topic(l.origin,l.title)+
       `<p class="lead">${e(l.lead)}</p>
       ${l.explain.map(t=>'<p>'+e(t)+'</p>').join('')}
       <div class="pair">${plot({...l.figure,guide:true})}<div>
       <div class="formula">${formulaMarkup(l.formula)}</div><p>${e(l.math)}</p></div></div>
       ${callout('Worked example',l.worked)}
       ${callout('Interpretation and limits',l.caution,'caution')}
-      <div class="refs">Read further　${pointers(l.refs)}</div>
+      <div class="refs">${primaryLink(l.primary)}　${pointers(l.refs)}</div>
       <div class="next">${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
   }
 }
@@ -108,9 +113,9 @@ function workbooks(){
   const f=D.features.paths.find(p=>p.rho===.98&&p.mix===.5);
   const h=D.survival, m=D.mixed.voice;
   const cases=[
-    ['A clock on each prediction','Three forecasts use information available to the dispatcher before opening.',
+    ['A clock on each prediction','Five forecasts assume earlier totals were available before opening.',
       grid(['Date','Yesterday','Last week','Ridge','Observed'],D.bike.slice(0,5).map(r=>[r.date,r.lag1,r.seasonal,num(r.ridge,1),r.actual]),'First five development forecasts'),
-      'All dates use earlier counts. The first forecast uses parameters fitted through 4 October 2011. A lag is available because the previous count is finalized before the next prediction.'],
+      'All dates use earlier counts. The first forecast uses parameters fitted through 4 October 2011. The analysis assumes the previous count was finalized before the next prediction.'],
     ['Residuals around a fitted line','At x = 1, 2 and 3 hundred pages the jobs take 2, 2 and 5 minutes. A slope of one provides a comparison with the least squares solution.',
       grid(['x','Observed','Fitted','Residual','Residual²'],[[1,2,1.5,.5,.25],[2,2,3,-1,1],[3,5,4.5,.5,.25]],'Least squares check'),
       'The mean-only residual sum of squares is 6. The new line reduces it to 1.5. Check the residual sum and the sum weighted by x. Both vanish. The fitted slope changes if the last response changes.'],
@@ -135,7 +140,7 @@ function workbooks(){
     ['Selection on noise','The lowest error on 20 outcomes selects a model for evaluation on another 80. All candidates and responses are independent standard normal draws.',
       grid(['Candidates','Selected MSE','Fresh MSE','Fresh SE'],D.evaluation.tuning.map(v=>[v.k,num(v.val,3),num(v.test,3),num(v.se,3)]),'Noise search over 320 independent draws'),
       'Adding candidates cannot increase the minimum on the same validation outcomes. The new outcomes remain unpredictable. Use a nested loop when comparing selection rules.'],
-    ['Forecasts on future dates','Four models selected during development predict daily demand on 184 days from 1 July through 31 December 2012.',
+    ['Forecasts on future dates','Four models selected during development predict recorded rentals on 184 days from 1 July through 31 December 2012.',
       grid(scoreHead,modelKeys.map(k=>[familyNames[k],...measures(D.forecast.scores.final[k])]),'Final assessment'),
       'Ridge MAE fell by 250.45 rentals relative to the weekly baseline. A descriptive 95% interval for the change runs from −483.69 to −70.10 using 2,000 paired seven-day block draws. Comparisons condition on fixed fits. One system and half a year cannot establish performance elsewhere.']
   ];
@@ -171,7 +176,7 @@ function backMatter(){
   const list=[...sources.values()];
   for(let i=0;i<list.length;i+=7){
     const items=list.slice(i,i+7);
-    add('sources-'+(i/7+1),'References and data',topic('Sources checked 29 December 2026','References '+(i+1)+'–'+(i+items.length))+
+    add('sources-'+(i/7+1),'References and data',topic('Evidence through 29 December 2026','References '+(i+1)+'–'+(i+items.length))+
       (i===0?'<p>Software labels refer to the version used or the cited edition. Live manuals can change.</p>':'')+
       '<section class="references">'+items.map(r=>sourceItem(r).replace('<article class="source">','<article class="source" id="guide-ref-'+r.number+'">')).join('')+'</section>',16.5);
   }
@@ -179,7 +184,7 @@ function backMatter(){
     `<p class="lead">This review covers selected statistical methods. It offers no individual clinical guidance. Data sources and modeling choices constrain every interpretation.</p>
     <h3>Reused data</h3>
     <p>Bike Sharing, Hadi Fanaee-T (2013), and Parkinsons Telemonitoring, A. Tsanas and M. Little (2009), UCI Machine Learning Repository. ${pointers(['D1','D2'])} Used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes include line endings in the daily file, feature engineering, folds, fitted values, summaries and displays. No individual voice records accompany this guide.</p>
-    <p>The R datasets ChickWeight and NCCTG lung support the growth and survival examples. ${pointers(['D3','D4'])} Follow-up is uneven. Use the original datasets to reproduce study fits. The other experiments are constructed or simulated. The examples do not validate a deployed model.</p>
+    <p>The R datasets ChickWeight and NCCTG lung support the growth and survival examples. ${pointers(['D3','D4'])} The lung dictionary gives survival in days without a clinical time origin. Original analyses use the recorded durations. The other experiments are constructed or simulated. The examples do not validate a deployed model.</p>
     ${callout('Check the comparison','Ask when inputs were measured, which observations shared an identity and which cases informed a choice. Report raw denominators, uncertainty, missingness and the cost of mistakes.')}
     <h3 style="margin-top:1em">Survival scoring</h3>
     <p>In the five training folds, estimate the baseline hazard and the probability G of staying uncensored. For the weighted Brier score, deaths by horizon h receive weight 1/G just before death and observations beyond h receive 1/G(h). Earlier censoring contributes zero. Divide by the full assessment count.</p>
@@ -197,7 +202,7 @@ function makeGuide(){
   methodPages();
   backMatter();
   const numbering=new Map(pages.map(({id},i)=>[id,i+1]));
-  document.title='Regression and statistical learning · Reference guide';
+  document.title='Regression and statistical learning · Benjamin Lewis';
   document.body.innerHTML=pages.map(({id,group,px,body,extra},i)=>`<section id="guide-${id}" data-section="${e(extra||group)}" class="leaf ${extra}">
     ${i?`<header class="running"><a href="#guide-contents">Regression Atlas</a><span>${e(group)}</span></header>`:''}
     <div class="sheet" style="font-size:${px}px"><div class="sheetbody">${body}</div></div>

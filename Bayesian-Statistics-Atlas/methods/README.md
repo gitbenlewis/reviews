@@ -1,5 +1,9 @@
 # Bayesian statistics · evidence and numerical methods
 
+Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods & sources](https://gitbenlewis.github.io/reviews/#methodology)
+
+Methods review · Evidence through 29 December 2026
+
 This is a collection of reproducible teaching calculations. All observations are fictional. The review date is 29 December 2026. See `methods/search.md` for access limits and the distinction between the US draft and the illustrative decision rules. No clinical recommendation follows from this material.
 
 ## Reproduce the evidence archive
@@ -55,3 +59,11 @@ The ZIP includes UTF-8 CSV tables and source JSON. In a CSV, fields containing m
 The fictional LUMEN-301 course uses a 30 June 2026 study cutoff. The response window here ends on day 60. Every randomized `ITTFL=Y` participant contributes under planned `TRT01P`, including participants without exposure. Key the participant and response tables on `STUDYID` and `USUBJID`. Use only `PARAMCD=RESP` and `PARAMCD=CR` rows with `ANL01FL=Y` and original `AVALC=Y` or `N`. Preserve an explicit negative course flag when no qualifying assessment exists. Never replace an absent flag with a negative response.
 
 A broad response includes CR, CRh or CRi by day 60. Strict CR is a subset. The 120 synthetic participants matched on arm and both indicators in the separate regression projection. There were 240 selected binary rows and no missing flags, duplicate selected keys or discordant projections. The input hashes, file paths and source revision are in `data/inputs/aml.json`. Counts are observations from this version. They are not checks for dataset integrity. The analysis compares marginal response probabilities. Age-adjusted regression odds ratios have a different interpretation.
+
+## One posterior threshold and two schedules
+
+1. Use independent binary outcomes with fixed success probability p. Under the Beta(1, 1) prior the posterior tail after y of n equals the probability that a binomial count with n + 1 trials and probability 0.5 is at most y. The smallest y with tail at least 0.95 is eight at ten and 14 at 20. This illustration stops for success only.
+2. Let X and Y be counts in two independent blocks of ten. A final-only success requires X + Y ≥ 14. With two looks a declaration occurs for X ≥ 8 or for X < 8 and X + Y ≥ 14. Under p = 0.5 all 2²⁰ ordered histories are equally likely. The early event accounts for 56 × 1,024 histories. Another 35,862 histories first qualify at 20. The expected enrollment is 20 − 10 × Pr(X ≥ 8).
+3. Under Beta(5, 5), a separate prior sensitivity analysis, the corresponding tail is the probability of at most y + 4 successes in n + 9 independent trials at 0.5. The thresholds rise to 9 and 15. The test in `tests/test_models.py` independently checks both priors using beta survival probabilities and exact sequence counts.
+4. The reader’s seed 48111 simulates 20,000 independent studies. For exact declaration probability q the Monte Carlo standard error on the proportion scale is √[q(1 − q)/20,000]. At the null, two looks under the original prior yield a simulation estimate of 8.77% with standard error 0.20 percentage points. This numerical uncertainty describes the simulation. The exact probability remains 8.8888%.
+5. Ryan et al., [case study 2 and Fig. 3](https://link.springer.com/article/10.1186/s12874-020-01042-7), examine interim decisions in a different trial design. [Ventz and Trippa](https://pubmed.ncbi.nlm.nih.gov/25196832/) discuss constraints on operating characteristics. The examples above are original calculations. The 5% error budget is illustrative.

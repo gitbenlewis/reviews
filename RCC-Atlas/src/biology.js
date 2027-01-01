@@ -279,11 +279,16 @@ function siteView(id,home){
   view.innerHTML=(home?'':sectionNav('sites'))+
     `<section class="atlas-front ${home?'start':'site-detail'}">
       <div class="cover-text">
-        ${home?`<div class="eyebrow">An illustrated review</div>
+        ${home?`<div class="eyebrow">Multiregion sampling</div>
           <h1>Renal cell <em>carcinoma</em></h1>
-          <p class="intro">A single biopsy can miss differences between regions of a kidney tumor.</p>
+          <p class="intro">In one clear-cell tumor, only 34% of mutations detected across the nephrectomy specimen were found in every evaluable region. ${cite(['b-p22397650'])}</p>
+          <div class="regional-calls">
+            <div class="smallcap">Separate fictional example · PBRM1</div>
+            <dl>${D.sampling.filter(r=>r.feature==='PBRM1').map(r=>`<div><dt>Core ${r.region}</dt><dd>${r.call===null?'Test failed':r.call?'Detected':'Negative'}</dd></div>`).join('')}</dl>
+            A and B establish discordance. Core C adds a SETD2 finding but leaves two histories possible for PBRM1. The variant could be confined to B or shared by B and C.
+          </div>
           <p class="invitation"></p>
-          <div class="start-links">${go('labs/sampling/A','Sample region A','primary-button')+arrow('chapter/1','Start reading')}</div>
+          <div class="start-links">${go('labs/sampling/AB/matrix','Compare A and B','primary-button')+arrow('labs/sampling/ABC/tree','Add core C')}</div>
           <div class="review-date">Evidence through 28 December 2026</div>`:
           heading('Anatomy','Inside the kidney','Choose a landmark in the kidney or nephron. A, B and C mark sites in one fictional mass.')}
       </div>
@@ -307,8 +312,8 @@ function siteView(id,home){
     if(active!==layer){
       active=layer;
       if(home)$('.invitation').textContent=layer.id==='kidney'?
-        'Choose A, B or C in the fictional mass. Compare the findings from one region with the next.':
-        'Follow the arrows through the tubule. Switch back to the kidney to choose a site in the fictional mass.';
+        'The kidney map links each core to the sampled region.':
+        'The nephron view follows tubular flow. The kidney view locates the three samples.';
       canvas.dataset.mode=layer.id;
       $$('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===layer.id)));
       canvas.innerHTML=plate(layer);
@@ -324,7 +329,7 @@ function siteView(id,home){
     ${home?'':`<div class="site-notes">${fields(site,{clue:'Finding',comparison:'Comparison'})}${limit(site)}
       ${links([['chapter/1','Read about anatomy'],['chapter/3','Examine imaging patterns'],['labs/sampling/A','Sample the mass']])}</div>`}`;
     if(save)replace(page+'/'+site.id);
-    if(!home)document.title=site.name+' · RCC Atlas';
+    if(!home)document.title=site.name+' · RCC Atlas · Benjamin Lewis';
   }
   $('.plate-tools').onclick=e=>{
     const b=e.target.closest('[data-layer]');
@@ -398,7 +403,7 @@ function variants(id){
     }
     $$('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===row.id)));
     menu.value=row.id;
-    document.title=row.gene+' '+row.alteration+' · RCC Atlas';
+    document.title=row.gene+' '+row.alteration+' · RCC Atlas · Benjamin Lewis';
     article.dataset.record=row.id;
     const related={
       VHL:[['pathways/b-path-oxygen','Explore oxygen sensing'],['chapter/6','Read about VHL loss']],
@@ -443,7 +448,7 @@ function pathways(id){
     }[r.id]||[];
     menu.value=r.id;
     $$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===r.id)));
-    document.title=r.name+' · RCC Atlas';
+    document.title=r.name+' · RCC Atlas · Benjamin Lewis';
     article.dataset.record=r.id;
     article.innerHTML=`<h2>${esc(r.name)}</h2><p>${esc(r.stimulus)}</p>
       <figure><ol class="path-strip">${r.steps.map((s,i)=>`<li>

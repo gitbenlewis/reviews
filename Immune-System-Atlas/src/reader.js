@@ -27,21 +27,36 @@ function refs(ids) {
 const sourceItem=s=>`<article class="source">${tag('['+s.number+']  '+s.kind+' · '+s.year)}<h3>${esc(s.title)}</h3><p>${esc(s.author)} · ${esc(s.venue)}</p><p>${esc(s.locator)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open original ↗</a></article>`;
 const courseList=()=>D.parts.map(p=>`<section class="part" id="part-${p.id}"><div class="partHead">${tag('Part '+pad(p.id))}<h2>${esc(p.name)}</h2><p>${esc(p.goal)}</p></div>
 <div>${D.chapters.filter(c=>partOf(c.id)===p).map(c=>`<a href="#chapter/${c.id}" class="line"><b>${pad(c.id)}</b><span>${esc(c.title)}</span><i aria-hidden="true">↗</i></a>`).join('')}</div></section>`).join('');
+function observationCards(cite) {
+  return D.observations.map(o=>`<article><h3>${esc(o.title)}</h3>
+    <p>${esc(o.finding)} ${cite(o.refs)}</p>
+    <p class="study-limit">${esc(o.limit)}</p>
+    <a class="study-link" href="${esc(sourceFor(o.refs[0]).url)}">${esc(o.locator)}</a></article>`).join('');
+}
+function airwayComparison() {
+  return `<div class="exposure" role="group" aria-label="Fictional comparison at the ciliated airway lining">
+    <p><b>First contact.</b> As a virus reaches the ciliated airway lining, mucus can trap particles. Infected cells release warning signals. In this example, no useful antibody or memory T cells already recognize the virus.</p>
+    <p><b>Over the next few days.</b> Matching T and B cells multiply in a nearby lymph node. This expansion takes time.</p>
+    <p><b>Months later.</b> On re-exposure, antibody already present in the mucus can bind the virus at once. Resident memory T cells can respond if infection starts. Protection can be partial.</p>
+  </div>`;
+}
 function home() {
   return `<section class="hero"><div>
-    ${tag('A field guide to human immunology')}
+    ${tag('Human immunology · Fictional comparison')}
     <h1>The immune <br>system</h1>
-    <p>Innate defenses respond as a virus reaches the airway. Antibodies and memory cells change what happens when it returns.</p>
+    ${airwayComparison()}
     <div class="flow">${link('case/1','A first encounter','btn primary')}${go('course','Browse 48 chapters','btn')}</div>
   </div>
-  <figure class="cover"><img src="${D.cover}" width="560" height="560" alt="Illustration of a branching blue-green dendritic cell meeting a round amber T cell."><figcaption><span>01</span> A dendritic cell meets a T cell</figcaption></figure></section>
+  <figure class="cover"><img src="${D.cover}" width="560" height="560" alt="Illustration of a branching blue-green dendritic cell meeting a round amber T cell."><figcaption><span>01</span> A dendritic cell presents a fragment of antigen to a T cell. Schematic.</figcaption></figure></section>
   <section class="band">
-   ${tag('Fictional cases')}${sectionHead('Three encounters, one airway','cases','All 12 cases')}
+   ${tag('Innate and adaptive immunity')}${sectionHead('Three encounters, one airway','cases','All 12 cases')}
    <div class="introGrid"><div>
-    <p>The same airway encounters a virus twice and then a different trigger, pollen. Each response depends on which defenses are already present.</p>
+    <p>Innate defenses use receptors that detect common signs of infection or damage. Adaptive responses expand cells that recognize a particular target, or antigen. Antibody and memory cells can persist into a later encounter. Tolerance helps limit responses to self and harmless exposures.</p>
     ${D.cases.slice(0,3).map(c=>`<button class="line" type="button" data-preview="${c.id}" aria-pressed="${c.id===1}"><b>${pad(c.id)}</b><span>${esc(c.title)}</span><i>→</i></button>`).join('')}
-    <div id="previewLink">${link('case/1','Open the first encounter')}</div>
+    <p class="evidence-note">These fictional phases overlap. The studies below measured different responses in specific tissues.</p><div id="previewLink">${link('case/1','Open the first encounter')}</div>
    </div><figure class="diagram" id="airPreview">${airwayScene(1)}<figcaption>${esc(D.cases[0].setup)}</figcaption></figure></div>
+   <h2 class="observed">Evidence from tissue, blood and lymph nodes</h2>
+   <div class="observations">${observationCards(refs)}</div>
   </section>
   <section class="band">${tag('Cell portraits')}${sectionHead('Follow a cell','labs/cells','Compare cells')}
   <div class="portraits">${['dendritic','neutrophil','nk','bcell','tcell'].map(key=>`<a href="#cell/${key}">${pic(key,D.cells.find(c=>c.icon===key).name)}</a>`).join('')}</div></section>
@@ -96,13 +111,13 @@ function encounterTrack(n){
   const sites={marrow:'Bone marrow and tissues',airway:'Airway lining',lymph:'Lymphatic vessel',node:'Lymph node',blood:'Blood and airway',tissue:'Local tissue'};
   const next=D.cases[n].title;
   return `<section id="response" tabindex="-1" class="trackStory">
-   ${tag('Timeline')}
+   ${tag('Fictional sequence · Phases can overlap')}
    <h2>${esc(story.title)}</h2>
    ${choices('stage','Choose a moment',labels)}
-   <div class="trackBlock"><figure>${plate(row.slice(5),'',false)}<figcaption>${esc(sites[row[4]])} · ${esc(row[1])}</figcaption></figure>
+   <div class="trackBlock"><figure>${plate(row.slice(5),'',false)}<figcaption>Schematic · ${esc(sites[row[4]])} · ${esc(row[1])}</figcaption></figure>
     <div>${labeled(row[2],row[3])} ${refs(story.refs)}</div>
    </div>
-   <div class="between">${hint('Phases can overlap. Icons show selected participants.') }${link('case/'+(n+1),next,'btn primary')}</div>
+   <div class="between">${hint('Timing varies with the exposure and tissue. The icons identify selected cells and molecules.')}${link('case/'+(n+1),next,'btn primary')}</div>
   </section>`;
 }
 function caseView(c){
@@ -115,6 +130,7 @@ function caseView(c){
     ${n<=3?'<button type="button" class="btn primary" data-track>Follow the response ↓</button>':''}
   </div></div>
   ${n<=3?encounterTrack(n):''}
+  ${n<=2?`<section class="band">${tag('Published observations')}<h2>Airway samples and immune memory</h2><div class="observations">${observationCards(refs)}</div></section>`:''}
   <section class="band">${tag('Explore the mechanisms')}<div class="flow">${lLink(c.lab)}${c.chapters.map(cLink).join('')}</div></section>
   ${pager(n>1?['case/'+(n-1),D.cases[n-2].title]:null,n<12?['case/'+(n+1),D.cases[n].title]:['cases','All cases'])}`;
 }
@@ -188,7 +204,7 @@ function render(keep=false) {
     $('#labBody').replaceWith(holder.content.querySelector('#labBody'));
   } else view.innerHTML=html;
   if(page==='labs'&&slug==='structure') drawTrace();
-  document.title=(view.querySelector('h1')?.innerText||'The immune system').replace(/\s+/g,' ')+' · Immune System Atlas';
+  document.title=(view.querySelector('h1')?.innerText||'The immune system').replace(/\s+/g,' ')+' · Immune System Atlas · Benjamin Lewis';
   document.querySelectorAll('.mast nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!keep) {window.scrollTo(0,0);view.focus({preventScroll:true});}
 }

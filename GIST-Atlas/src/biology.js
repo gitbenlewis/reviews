@@ -131,9 +131,15 @@ function siteView(id,home=false){
       <div class="site-copy">
         ${home?`<div class="eyebrow">Sarcoma biology</div>
           <h1>Gastrointestinal<br><em>stromal tumors</em></h1>
-          <p class="intro">The site of a gastrointestinal stromal tumor (GIST) helps narrow the diagnosis. The tissue sample and molecular findings add evidence about its origin and behavior. </p>
-          <div class="start-links">${go('chapter/1','Start reading','primary-button')}${arrow('chapters','All '+D.chapters.length+' chapters')}</div>
-          <small>Evidence reviewed through 22 December 2026</small>
+          <p class="intro">All 44 esophageal leiomyomas in one series contained CD117-positive cells. The diagnostic distinction is <em>which cells stained</em>. ${cite(['b-p25487836'])}</p>
+          <div class="stain-pair" role="group" aria-label="Two fictional spindle cell specimens">
+            <section><h2>Scattered cells</h2>In an esophageal mass, the spindle cell fascicles express desmin and actin. The CD117 signal comes from admixed mast cells and Cajal cells.
+            ${arrow('specimens/b-specimen-muscle','Esophageal specimen')}</section>
+            <section><h2>Lesional cells</h2>Diffuse CD117 and DOG1 in a jejunal tumor support GIST. A limited DNA assay can still miss a KIT deletion across an exon boundary.
+            ${arrow('specimens/b-specimen-coverage','Jejunal specimen')}</section>
+          </div>
+          <small>Two fictional specimens · Staining alone cannot establish genotype or drug sensitivity. ${cite(['b-p19606013','b-p33258138'])}</small>
+          <div class="start-links">${go('chapter/1','Cell of origin','primary-button')}${arrow('chapters','All chapters')}</div>
           ${go('downloads','Field guide and downloads','mobile-guide')}`:
           heading('Anatomy','Sites of origin','Explore the pattern at each site and the limits of the comparison. The markers show anatomical locations. Their size does not represent frequency.')}
       </div>
@@ -160,7 +166,7 @@ function siteView(id,home=false){
       ${home?'':`<div class="site-notes">${fields(site,{clue:'Site features',comparison:'Compare sites'})}${limit(site)}
       ${links([['chapter/1','Read about the cell of origin'],['specimens','Inspect a specimen'],['labs/risk','Explore recurrence classifications']])}</div>`}`;
     if(save)replace((home?'home':'sites')+'/'+site.id);
-    if(!home)document.title=site.name+' · GIST Atlas';
+    if(!home)document.title=site.name+' · GIST Atlas · Benjamin Lewis';
   }
   $('.tract-canvas').onclick=e=>{
     const hit=e.target.closest('[data-site],[data-organ]');
@@ -250,7 +256,7 @@ function variants(id){
     const same=rows.filter(r=>r.gene===gene&&r.exon===exon);
     const target=positionLink(row),pathway=molecular['b-'+gene.toLowerCase()];
     menu.value=row.id;
-    document.title=gene+' '+row.alteration+' · GIST Atlas';
+    document.title=gene+' '+row.alteration+' · GIST Atlas · Benjamin Lewis';
     $$('[data-exon]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gene===gene&&b.dataset.exon===exon)));
     if(!byId(same,article.dataset.record)){
       choices.innerHTML=`<h3>${esc(gene)} exon ${esc(exon)}</h3>
@@ -338,7 +344,7 @@ function pathways(id){
     $$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===r.id)));
     const subtype=['sdh','insulator'].includes(r.id.slice(7))?'sdh':
       ['pdgfra','nf1'].includes(r.id.slice(7))?r.id.slice(7):'kit';
-    document.title=r.name+' · GIST Atlas';
+    document.title=r.name+' · GIST Atlas · Benjamin Lewis';
     article.dataset.record=r.id;
     article.innerHTML=`<h2>${esc(r.name)}</h2><p>${esc(r.stimulus)}</p>
       <figure><ol class="path-strip">${r.steps.map((s,i)=>`<li>

@@ -24,6 +24,17 @@ class Review(unittest.TestCase):
     def setUp(self):
         self.data = build.read_data()
 
+    def test_cosmic_313_safety_sets_distinguish_cause_and_report(self):
+        exported = build.evidence_csv(self.data, "trials").decode("utf-8-sig")
+        trials = keyed(csv.DictReader(io.StringIO(exported)))
+        initial = trials["c-cosmic313"]["safety"]
+        self.assertIn("any cause", initial)
+        self.assertIn("337/426", initial)
+        self.assertIn("236/424", initial)
+        for key in ("c-cosmic313-update", "c-cosmic313-os"):
+            self.assertIn("treatment-related", trials[key]["safety"])
+            self.assertIn("426 versus 423", trials[key]["safety"])
+
     def test_exported_response_uses_measurable_disease_and_preserves_zero(self):
         payload = build.evidence_csv(self.data, "trials").decode("utf-8-sig")
         rows = keyed(csv.DictReader(io.StringIO(payload)))

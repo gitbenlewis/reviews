@@ -354,6 +354,35 @@ body:has(dialog[open]){overflow:hidden}
   .pills button{min-height:44px}
   .bar-chart>div{grid-template-columns:74px auto 81px}
 }
+.imprint{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.15rem .8rem;font-size:.84rem;color:var(--soft);border-bottom:1px solid var(--line);padding-block:10px}
+.imprint a,.imprint time{white-space:nowrap}
+body:has(.term-focus) .imprint{position:sticky;top:0;background:var(--paper);z-index:2}
+.clinical-lead{padding-block:clamp(32px,4vw,58px) 32px}
+.clinical-lead h1{font-size:clamp(2.9rem,5.3cqw,5.1rem);line-height:1.04;letter-spacing:-.052em}
+.clinical-lead .lede{max-width:81ch}
+.studies-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.4vw,48px)}
+.studies-contrast section{border-top:3px solid var(--teal);padding-block:23px 8px;display:flex;flex-direction:column;gap:.92rem}
+.studies-contrast section+section{border-color:var(--red)}
+.studies-contrast h2{font-size:clamp(1.8rem,2.65cqw,2.6rem);margin:0}
+.studies-contrast p{margin:0;max-width:62ch}
+.studies-contrast strong{color:var(--teal)}
+.studies-contrast section+section strong{color:var(--berry)}
+.evidence-point{font:400 .92rem/1.58 var(--sans);color:var(--soft);overflow-wrap:anywhere}
+.studies-contrast .evidence-point{margin-top:auto}
+.evidence-point .textlink{font-size:inherit}
+.cohort-caption{margin:18px 0 32px;border-top:1px solid var(--line);padding-top:15px;color:var(--soft)}
+.fixed-result{background:var(--teal-wash);margin-top:1.1em;padding:1.1em;border-left:4px solid var(--teal)}
+.fixed-result h3{font-size:1.45em}
+.fixed-result p:last-child{margin-bottom:0}
+@container reader (max-width:740px){
+  .imprint{font-size:.8rem}
+  .imprint span:nth-child(2){order:2;flex-basis:100%}
+  .studies-contrast{grid-template-columns:1fr}
+  .clinical-lead{padding-block:24px}
+  .clinical-lead h1{font-size:clamp(2.5rem,10cqw,4rem);margin:.4em 0}
+  .studies-contrast section{padding-top:18px}
+}
+@container reader (max-width:430px){.brand{font-size:1.2rem}.clinical-lead h1{font-size:clamp(2.15rem,10cqw,2.65rem)}}
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition:none!important}
 }

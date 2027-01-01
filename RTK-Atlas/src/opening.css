@@ -9,7 +9,12 @@
 .rtk-intro h1{margin:23px 0 21px;font:normal clamp(45px,5.62vw,83px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.054em;color:#152f40}
 .rtk-intro h1 em{color:#006862;letter-spacing:-.053em}
 .rtk-intro>p{margin:0;font-size:clamp(18px,1.44vw,21px);line-height:1.55;max-width:43ch;color:#415768}
-.rtk-intro small{display:block;margin-top:24px;color:#546976;font-size:14px}
+.kit-readouts{display:grid;gap:0;margin:19px 0 0;line-height:1.46;font-size:16px}
+.kit-readouts>div{display:grid;grid-template-columns:minmax(84px,20%) 1fr;gap:14px;border-top:1px solid #c7d7d7;padding:11px 0}
+.kit-readouts dt{color:#006862;font-weight:650}
+.kit-readouts dd{margin:0}
+.rtk-parallel{font-size:16px;line-height:1.5;margin:12px 0 18px;color:#314c5c}
+@media(max-width:510px){.kit-readouts>div{grid-template-columns:1fr;gap:5px}}
 .rtk-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:33px}
 .rtk-actions a,.rtk-routes a,.rtk-result a{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.35;font-weight:600;color:#006862;text-decoration:none}
 .rtk-actions a[href="#kit"]{min-height:44px}

@@ -19,7 +19,7 @@ function render(focus){
   bind(section,id,rest);
   (document.getElementById(focus)||main).focus({preventScroll:true});
   if(!focus)window.scrollTo(0,0);
-  document.title=(main.querySelector('h1')?.innerText.replaceAll('\n',' ')||'Non-small cell lung cancer')+' · NSCLC Atlas';
+  document.title=(main.querySelector('h1')?.innerText.replaceAll('\n',' ')||'Non-small cell lung cancer')+' · NSCLC Atlas · Benjamin Lewis';
 }
 document.querySelector('.skip').onclick=e=>{
   e.preventDefault();

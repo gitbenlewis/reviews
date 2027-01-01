@@ -40,7 +40,7 @@ function render(reset=false) {
   document.querySelectorAll("header a").forEach(a=>{
     if(a.hash==="#"+section)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
-  document.title=(view==="home"?"Single-cell communication analysis":root.querySelector("h1")?.textContent||"Atlas")+" · Communication Atlas";
+  document.title=(view==='home'?'':((root.querySelector('h1')?.textContent)||'Reference')+' · ')+'Single-cell communication analysis · Benjamin Lewis';
   if(same){
     root.querySelectorAll("details").forEach(d=>{
       if(oldDetails.includes(d.querySelector("summary").textContent))d.open=true;

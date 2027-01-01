@@ -95,7 +95,7 @@ function navigate(){
     else a.removeAttribute('aria-current');
   });
   draw();
-  document.title=(routeName==='home'?'Bayesian statistics · Scientific reviews':main.querySelector('h1').textContent+' · Bayesian statistics');
+  document.title=(routeName==='home'?'Bayesian statistics':main.querySelector('h1').textContent+' · Bayesian statistics')+' · Benjamin Lewis';
   if(finder.open) finder.close();
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
@@ -163,7 +163,11 @@ main.addEventListener('click',async e=>{
       state={...lab.defaults};
       if(activeLab===11) survey=null;
       break;
-    case 'numbers':saveFile('Bayesian-lab-'+pad(activeLab)+'.json',JSON.stringify({lab:lab.id,settings:state,values:labData(lab,state)},null,2),'application/json');return;
+    case 'numbers':saveFile('Bayesian-lab-'+pad(activeLab)+'.json',JSON.stringify({lab:lab.id,settings:state,values:labData(lab,state),provenance:{
+      review:'Bayesian statistics',author:'Benjamin Lewis',collection:'https://gitbenlewis.github.io/reviews/',
+      methods:'https://gitbenlewis.github.io/reviews/#methodology',type:'Methods review',evidenceThrough:'2026-12-29',
+      sourceFamilies:lab.refs,origin:'Fictional example',limits:lab.limit
+    }},null,2),'application/json');return;
     case 'reverse':state.bits=state.bits.split('').reverse().join('');break;
     case 'reveal':state.reveal=1-state.reveal;break;
     case 'restore-count':state.count=null;break;

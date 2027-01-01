@@ -4,8 +4,8 @@ const kitRegions = {
     label:'Stem cell factor', site:'Arg381', position:381, title:'Stem cell factor and receptor pairing',
     description:'Two copies of KIT bind a stem cell factor dimer. Domains 4 and 5 face the other receptor near the membrane.',
     text:'A stem cell factor (SCF) dimer brings two KIT molecules together. Their first three domains engage SCF. The next two domains, D4 and D5, contact the other receptor near the membrane. A later study of full-length KIT resolved an asymmetric D5 interface.',
-    evidence:'In mouse fibroblasts, changing Arg381 in D4 and Phe506 in D5 together eliminated detectable SCF-induced phosphorylation at Tyr703. A separate study found that SCF supported survival and growth in cultured human intestinal mast cells.',
-    caution:'The crystal shows the external domains. The phosphorylation and cell growth results come from separate experiments.',
+    evidence:'In mouse fibroblasts, the R381A and F506A substitutions together eliminated detectable SCF-induced phosphorylation at Tyr703 across the tested concentrations. The investigators normalized the signal to receptor abundance at the surface. A separate study found that SCF supported survival and growth in cultured human intestinal mast cells.',
+    caution:'The ectodomain crystal omits both the membrane and the kinase. Full-length cryo-EM resolves receptor geometry. Neither structure measures cell survival.',
     refs:['p17662946','p36943885','p10224352','pdb2E9W'],
     links:[['structures/2E9W','Inspect KIT bound to SCF'],['structures/2E9W/381','Find the D4 contact'],['pathways/b-path-kit-scf','Follow the signal'],['experiments/b-exp-kit-scf','Inspect the experiment']]
   },
@@ -99,7 +99,7 @@ function renderKIT(view,cite,state) {
       <h2>${item.title}</h2><p>${item.text}</p><p>${item.evidence} ${cite(item.refs)}</p>
       <aside class="limit"><p>${item.caution}</p></aside>
       <nav aria-label="Evidence for ${item.label}">${item.links.map(([path,label])=>link(path,label)).join('')}</nav>`;
-    document.title=item.label+' · KIT example · RTK Atlas';
+    document.title=item.label+' · KIT example · RTK Atlas · Benjamin Lewis';
   }
   for(const b of buttons)b.addEventListener('click',()=>{
     select(b.dataset.kitMode);

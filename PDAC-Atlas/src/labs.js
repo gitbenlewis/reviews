@@ -120,7 +120,7 @@ function cohorts(host,{esc,cite,replace}){
         left=panel('Source matrix · '+k,'Extreme copy codes',ratio('Exact −2',r.deepLoss,r.copyTested)+ratio('Fractional −1.5',r.fractional,r.copyTested)+ratio('Exact +2',r.amplified,r.copyTested));
         right=panel('Selection','Specimens with copy-number results',`<div class="l-big">${frac(r.copyTested,n)}</div>
           <p>Specimens on the gene’s copy panel with a nonmissing call. The source uses discrete codes. These are not absolute counts of DNA copies.</p>`);
-        lesson='The displayed source categories are distinct. A fractional negative code stays separate from a deep deletion call. The matrix cannot assign gains to the mutant or reference copy.';
+        lesson='The May file separates −2 from −1.5. The portal can combine these codes. For example, across all 2,336 tumors, SMAD4 had 98 at −2 and four at −1.5. The 31 December 2026 portal check returned 102 at −2. Neither count assigns a gain to a particular allele.';
       }else{
         left=panel('Somatic sequence · '+title,k+' calls',
           `<div class="l-big">${pct(r.detected,r.tested)}</div>${ratio('Positive tumors',r.detected,r.tested)}
@@ -132,8 +132,11 @@ function cohorts(host,{esc,cite,replace}){
       }
     }
     context=`${num(n)} tumors from ${num(sub.people)} people. ${sub.axis==='Study'?'Specimen location and disease stage are two overlapping views.':sub.axis==='Specimen'?'Classified by where the sequenced tissue came from.':'Classified by stage at diagnosis, irrespective of which site supplied the sample.'}`;
-    result.innerHTML=`<p class="l-meta">${context} ${cite(sub.refs)}</p><div class="l-grid">${left}${right}</div><aside class="l-insight"><p>${lesson}</p></aside>
-      <details><summary>Data source and counting rules</summary><p>MSK-IMPACT panels 341, 410, 468 and 505. The 13 May 2026 Datahub snapshot is bundled here as aggregate counts. Sequence counts use on-panel somatic missense, nonsense, nonstop, splice-site, reading-frame, in-frame and translation-start calls. Eligibility does not guarantee sufficient depth at every base.</p>
+    const releaseNote=k==='KMT2D'&&mode.value!=='copy'
+      ? '<p class="l-meta">KMT2D counts depend on the release. Across all 2,336 participants, the May snapshot has 86 with a qualifying call. A 31 December 2026 check of the <a href="https://www.cbioportal.org/study/summary?id=pdac_msk_2024" target="_blank" rel="noopener noreferrer">public study</a> returned 100. The reason for the difference remains unresolved. The panels below use the May snapshot.</p>'
+      : '';
+    result.innerHTML=`${releaseNote}<p class="l-meta">${context} ${cite(sub.refs)}</p><div class="l-grid">${left}${right}</div><aside class="l-insight"><p>${lesson}</p></aside>
+      <details><summary>Data source and counting rules</summary><p>MSK-IMPACT panels 341, 410, 468 and 505. The tables preserve the 13 May 2026 Datahub snapshot as aggregate counts. The <a href="https://www.cbioportal.org/study/summary?id=pdac_msk_2024" target="_blank" rel="noopener noreferrer">current portal</a> can differ in variant calls and copy categories. Sequence counts use on-panel somatic missense, nonsense, nonstop, splice-site, reading-frame, in-frame and translation-start calls. Eligibility does not guarantee sufficient depth at every base.</p>
       <p>Study labels use GENOMIC_GROUP and KRAS_VARIANT. The KRAS_MUTANT flag marks manual review below the usual calling threshold. A second protein change counts here only when it has a distinct nonblank protein annotation. For dosage, use KRAS_MUT_DOSAGE. For gains, remove records with ALLELE_SELECTION equal to “Selection for WT allele” and use nonblank KRAS_MUT_GAINED, including zero. Missing values in one field can have an observed value in another.</p>
       <p>${esc(study.limitation)} Adapted from cBioPortal Datahub under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database License 1.0 ↗</a>. ${cite(study.refs)}</p></details>`;
   }
@@ -309,7 +312,8 @@ function spatial(host,{esc,cite,replace}){
       <div id="lab-key" class="l-legend"></div>
       <figcaption class="l-help">Counts describe the icons in this drawing. No patient coordinates, microscopic field or measured cell densities are shown.</figcaption></figure>
     <div id="lab-community" aria-live="polite"></div></div>
-    ${insight('Keep the unit of analysis visible','The spatial study examined 21 tumors, including 18 with matching single-nucleus data. It reports associations across regions. Many cells can contribute to one region. A nearby cell is not necessarily a signaling partner. '+cite(row.refs))}
+    ${insight('Regional RNA and cell coordinates','Hwang and colleagues profiled 21 tumors spatially, including 18 with matching single-nucleus data. The controls change an illustration of regional expression patterns. Counts and positions are constructed. '+cite(row.refs))}
+    ${insight('Measured proximity in a separate cohort','Väyrynen and colleagues estimated the probability of at least one M2-like macrophage within 20 µm of a tumor cell. Across 292 patients the adjusted disease-free survival hazard ratio was 1.72 (95% CI 1.14–2.60), highest versus lowest quartile. A denser population alone creates more neighbors. A spatial test could shuffle phenotype labels among macrophages within each tissue compartment, retaining cell positions and counts. Neither co-location nor that test establishes signaling. '+cite(['b-p33262135']))}
     <div class="more-links">${link('labs/cohorts/g-hwang','Assay coverage by participant')}${link('labs/expression','Mix RNA signals')}${link('chapter/12','Spatial evidence')}</div>`;
   function draw(write){
     if(write)replace('labs/spatial/'+row.id+'/'+focus);
@@ -702,9 +706,9 @@ function structures(host,{esc,cite,replace}){
   resize=new ResizeObserver(draw);resize.observe(canvas);
 }
 const views={structures,evolution,cohorts,spatial,liquid,purity,expression,trials};
-window.PdacLabs={items,render(id,host,api){
+window.PdacLabs={items,neighborhood,render(id,host,api){
   resize?.disconnect();
-  document.title=items.find(item=>item.id===id).name+' · PDAC Atlas';
+  document.title=items.find(item=>item.id===id).name+' · PDAC Atlas · Benjamin Lewis';
   views[id](host,api);
 }};
 })();

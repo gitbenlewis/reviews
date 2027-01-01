@@ -47,7 +47,7 @@ class Guide:
         self.stream = BytesIO()
         self.c = Canvas(self.stream, pagesize=(W, H), invariant=1, pageCompression=1)
         self.c.setTitle('Non-small cell lung cancer | NSCLC Atlas field guide')
-        self.c.setAuthor('Scientific reviews')
+        self.c.setAuthor('Benjamin Lewis')
         self.sources = {s['id']: i for i, s in enumerate(data['sources'], 1)}
         self.page = 0
         self.positions = {}
@@ -149,15 +149,17 @@ class Guide:
     def cover(self):
         self.rect(0, 0, W, H, PAPER)
         self.label(X, 54, 'THORACIC ONCOLOGY     /     FIELD GUIDE', BOLD, 11, GREEN)
+        self.label(W-X, 54, 'Benjamin Lewis   ·   Scientific reviews', BOLD, 10, GREEN, 'right')
+        self.c.linkURL('https://gitbenlewis.github.io/reviews/', (W-X-185, H-62, W-X, H-40))
         self.line(X, 70, W-X, 70)
         self.label(X, 145, 'Non-small cell', SERIF, 57)
         self.label(X, 205, 'lung cancer', SERIF, 57)
-        self.text(244, 'From the site of a biopsy to the population in a clinical trial', BODY, 15, 20, GRAY)
+        self.text(244, 'RNA yield in driver-negative lung adenocarcinoma', BODY, 15, 20, GRAY)
         self.lungs()
         self.rect(0, 666, W, 162, DARK)
-        self.label(X, 703, '32 CHAPTERS     /     10 EXERCISES     /     SOURCE DIRECTORY', BOLD, 10, GOLD)
-        self.label(X, 745, 'Tissue, assays and clinical evidence', SERIF, 21, WHITE)
-        self.label(X, 791, '28 December 2026    ·    Educational use only', BODY, 11, WHITE)
+        self.label(X, 703, 'LUNG ADENOCARCINOMA     /     BENAYED ET AL.     /     FIGURE 01', BOLD, 10, GOLD)
+        self.label(X, 745, '36 findings in 254 attempts, 232 interpretable tests', SERIF, 21, WHITE)
+        self.label(X, 791, '14.2% per attempt    ·    15.5% per successful test    ·    28 December 2026', BODY, 11, WHITE)
         self.jump('contents', 0, 666, W, 162)
 
     def lungs(self):
@@ -275,7 +277,7 @@ class Guide:
             self.rect(x,598,257,97,DARK,8)
             self.label(x+14,623,'All attempts' if not i else 'Successful tests',BOLD,10,WHITE)
             self.label(x+14,668,f"{n['positive']} / {n[k]}    {100*n['positive']/n[k]:.1f}%",SERIF,23,GOLD)
-        self.text(721,'Both fractions use the same 36 findings. The 22 coverage failures remain in the first denominator. Neither fraction estimates sensitivity without a reference for true positives.',size=11,leading=14)
+        self.text(721,'The 22 coverage failures have unknown status. The authors classed 33 of 36 findings as actionable. Neither fraction measures sensitivity. See Benayed et al., Figures 2 and 3A.',size=11,leading=14)
         self.cites('rna',761)
 
     def landscape(self):

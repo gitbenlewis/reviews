@@ -26,10 +26,18 @@ const fits = async page => assert.ok(await page.evaluate(() =>
 async function smoke(page) {
   await route(page, 'home');
   await fits(page);
+  const pair = await page.locator('.case-mix dd').allTextContents();
+  assert.deepEqual(pair.map(s => s.trim()), ['8.9% 508 / 5,739', '25.6% 508 / 1,988']);
   assert.equal(await page.locator('.metric').innerText(), '8.9%');
   await follow(page, 'home/malignant');
   assert.equal(await page.locator('.metric').innerText(), '25.6%');
   assert.match(await page.locator('.ratioLabel').innerText(), /1,988/);
+  await page.reload();
+  await route(page, 'home/malignant');
+  assert.equal(await page.locator('.metric').innerText(), '25.6%');
+  assert.ok(await page.locator('#counts').evaluate(el =>
+    document.activeElement === el && el.getBoundingClientRect().top < innerHeight));
+  assert.ok(await page.locator('.switch').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
   const citation = page.locator('.primer [data-cite]').first();
   await citation.focus();
   const before = await page.evaluate(() => scrollY);

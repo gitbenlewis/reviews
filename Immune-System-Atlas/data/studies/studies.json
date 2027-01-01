@@ -60,6 +60,16 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3140559/",
       "locator": "Results on antibody responses, Fig. 1a, PBMC microarrays and Methods on the 2008–2009 groups",
       "kind": "Human influenza study"
+    },
+    {
+      "id": "q-lung",
+      "title": "Pulmonary antigen encounter regulates the establishment of tissue-resident CD8 memory T cells in the lung airways and parenchyma",
+      "author": "McMaster SR et al.",
+      "year": "2018",
+      "venue": "Mucosal Immunology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030505/",
+      "locator": "Figures 2b–d and 4b. Early recruitment and later persistence of influenza-specific CD8 T cells in mouse airway samples and lung tissue",
+      "kind": "Mouse study"
     }
   ],
   "studies": [
@@ -587,6 +597,44 @@
           "locator": "Results, Fig. 1a",
           "ref": "q-influenza"
         }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "title": "Airway memory in people",
+      "finding": "Ramirez and colleagues found memory B and T cells in nasal and nasopharyngeal swabs. The two nearby sites differed in cell composition. A blood sample can miss that local variation.",
+      "limit": "A swab samples only part of the airway. Detecting a cell does not establish how long it has lived there or whether it will prevent illness.",
+      "locator": "Ramirez et al. · Fig. 1 · PMID 39085605",
+      "refs": [
+        "f-memory"
+      ]
+    },
+    {
+      "title": "Recruitment and persistence in mice",
+      "finding": "In mice with prior influenza priming, the groups with local inflammation alone and with matching antigen as well had similar numbers of virus-specific CD8 T cells in airway samples and lung tissue on day 10. By day 45, fewer remained in the inflammation-only group.",
+      "limit": "Recruitment looked similar early on. Persistence differed later. Those sampling days describe this mouse experiment. They cannot date a human response.",
+      "locator": "McMaster et al. · Figs. 2 and 4 · PMID 29453412",
+      "refs": [
+        "q-lung"
+      ]
+    },
+    {
+      "title": "An innate response after BCG vaccination",
+      "finding": "Cirovic and colleagues studied 15 adults who received BCG and five who received placebo. By day 90, the rise from baseline in interleukin-1β release after an unrelated fungal stimulus was greater in the BCG group. The team also found changes in marrow progenitor gene expression.",
+      "limit": "Interleukin-1β is an inflammatory signal. Mixed blood cells provided this readout. The study links vaccination to altered responsiveness without establishing protection against disease.",
+      "locator": "Cirovic et al. · Figs. 1B and 3 · PMID 32544459",
+      "refs": [
+        "i-trainedhuman"
+      ]
+    },
+    {
+      "title": "B cells in draining lymph nodes",
+      "finding": "After mRNA vaccination, Kim and colleagues found spike-binding B cells in germinal centres in 10 of 15 participants sampled at week 29. Germinal centres are sites where activated B cells compete for signals that support further maturation.",
+      "limit": "The 15 participants provided lymph-node samples within a larger study. This fraction describes cell detection in that subset. It cannot estimate vaccine effectiveness or the duration of airway immunity.",
+      "locator": "Kim et al. · Fig. 1b–c · PMID 35168246",
+      "refs": [
+        "i-gchuman"
       ]
     }
   ]

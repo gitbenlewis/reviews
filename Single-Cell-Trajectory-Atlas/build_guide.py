@@ -153,13 +153,18 @@ def cover():
     line(X,74,R,74)
     text(X,162,"Single-cell","H",62)
     text(X,228,"trajectories","I",63,TEAL)
-    text(X,275,"Pseudotime, RNA velocity and cell fate prediction","S",17,MUTED)
+    text(X,262,"Pseudotime, RNA velocity and cell fate prediction","S",16,MUTED)
+    text(X,292,"Benjamin Lewis    /    Selected methods review","B",10.5,TEAL)
     points(PAN["xy"],PAN["group"],(X+15,326,WIDTH-30,270),selected=INDEX,radius=2.1)
     legend(["Ngn3 low","Ngn3 high","Fev+","Alpha","Beta","Epsilon","Delta"],COLORS,641,X+7,73)
     line(X,665,R,665)
-    para(X,693,"The ring marks a single progenitor among 2,531 cells from the embryonic mouse pancreas. Three models describe the cell’s position, local change and predicted fate.",WIDTH-12,13,19,"S")
-    jump("Open the interactive reader",X,791,BASE,11)
-    text(R,791,"DECEMBER 2026","B",9,MUTED,"right")
+    para(X,689,"The ring marks cell 1154 among 2,531 pancreatic cells from mouse embryos at day 15.5. Its diffusion pseudotime is 0.515 from Ngn3-low cell 1701 and zero from itself. The graph stays fixed. Neither distance tells us how much time has passed.",WIDTH-8,11.5,16,"S")
+    jump("Cell 1154 and its two origins",X,761,BASE+"#case/pancreas?cell=1154",10)
+    jump("Original study  [1]",X+232,761,"https://pubmed.ncbi.nlm.nih.gov/31160421/",10)
+    line(X,774,R,774)
+    jump("Scientific reviews",X,796,"https://gitbenlewis.github.io/reviews/",9)
+    jump("Methods & sources",X+112,796,"https://gitbenlewis.github.io/reviews/#methodology",9)
+    text(R,796,"Evidence through 29 Dec 2026","B",9,MUTED,"right")
     c.showPage()
 
 
@@ -191,9 +196,9 @@ def illustration(key):
     box(X,165,WIDTH,267,"#F4F6F1")
     if key=="pancreas":
         text(X+16,188,"Cell 1154  /  Relative position across orderings","B",11,TEAL)
-        barplot(["Ngn3 low root","Ngn3 high root","Beta root","More cells, same root","Ductal root","Supplied Palantir"],
+        barplot(["Ngn3 low · cell 1701","Ngn3 high · cell 1154","Beta · cell 142","More cells, same root","Ductal root","Supplied Palantir"],
                 PAN["times"][INDEX],[TEAL,TEAL,ORANGE,"#577AB0","#577AB0","#855F97"],percent=False)
-        text(X+16,415,"Each row uses its own reference or graph. The horizontal scale runs from 0 to 1.","S",10,MUTED)
+        text(X+16,415,"The first three rows use the same graph. Each ordering runs from 0 to 1.","S",10,MUTED)
     elif key=="velocity":
         g=DATA["genes"][0]
         text(X+16,188,"Cpe  /  Neighborhood moments","B",11,TEAL)
@@ -243,7 +248,7 @@ def illustration(key):
                 dot(W/2+math.sin(2*math.pi*f)*r,299-math.cos(2*math.pi*f)*r,1.2,color)
         legend(["Imaging reference","RNA estimate"],[TEAL,ORANGE],416,X+22,140)
 CASES = {
-"pancreas":("The cell under the ring","The starting example is cell 1154, the observed Ngn3-high progenitor nearest its group center in the local 30-component representation. The Ngn3-low origin gives it diffusion pseudotime 0.515. Make the selected cell the reference and its own distance becomes zero.",
+"pancreas":("The cell under the ring","Cell 1154 lies nearest the Ngn3-high group center in 30 principal components. Its barcode maps to row 1694 in the larger release. On the 2,531-cell graph, diffusion pseudotime is 0.515 from Ngn3-low cell 1701 and zero from itself.",
 "The effect of the starting cell","Moving the start to a mature Beta cell reverses much of the rank order (Spearman correlation -0.855). Rebuilding the graph on 3,696 cells with the original matched root gives 0.980 on shared cells. These are comparisons of ranks within one collection day."),
 "velocity":("Cpe counts and neighborhood means","The selected cell has zero observed spliced and unspliced counts for Cpe. Its neighborhood means are 0.286 and 0.153. The deposited dynamical estimate is +0.309 in model units. Neighbors supply information that was absent from this cell's raw measurement.",
 "Interpreting the phase portrait","The sign follows incoming splicing minus loss in a simple rate model. A dynamical estimate can incorporate additional smoothing and phase information. Compare the fitted and masked gene lists before treating a named marker as directional evidence."),
@@ -256,7 +261,7 @@ CASES = {
 "transport":("Day 17.5 as a held-out sample","The serum samples contain 3,678 cells on day 17, 4,068 on day 17.5 and 3,799 on day 18. Fit 32 states using only the flanks. Map pairwise midpoints into this representation and compare the predicted distribution with the held-out one.",
 "A simple comparison matters","An equal mixture of flanking distributions scores 0.186, slightly closer than the balanced transport estimate at 0.192. These results belong to this compact local analysis. The original Waddington-OT study uses a richer model."),
 "clones":("Units of observation","Day 2 has 28,249 cells, of which 4,638 carry a clone assignment. Of 2,672 early clones, 1,243 also have day-6 members. A destructive measurement at the early collection permits later observations of relatives. The early cell itself is gone.",
-"Prevent leakage","Hold out whole clones. Predict the distribution of four day-6 annotation groups from a day-2 profile using 30 training neighbors. Score per family. The result describes recoverable relatives in this experiment and cannot establish a single cell's eventual fate."),
+"Predictions for held-out families","The comparison holds out whole clones. Thirty training neighbors predict the day-6 distribution over four groups from a day-2 profile. Each family contributes one score. The result describes recoverable relatives in this experiment and cannot establish a single cell's eventual fate."),
 "cycle":("A phase has no privileged origin","Fluorescent reporters give an imaging-derived reference for 888 cells in six lines. A separate ridge model of 12 endogenous markers predicts sine and cosine, holding out one line at a time. The outer and inner rings show the two phase distributions.",
 "Use a circular error","For a gap g measured in turns, use the shorter of g and 1 - g. The mean angular error is 0.147 turns for the RNA model and 0.238 for the training mean. This is a local comparison, separate from the published peco analysis.")}
 
@@ -274,6 +279,8 @@ def cases():
             raise ValueError(("Case text",key,end))
         paragraph_card(596,second,b,114)
         jump("Open the investigation",X,743,BASE+"#case/"+key)
+        if key=="clones":
+            jump("GEO · GSM4185642",X+353,743,"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4185642",10)
         jump("Related topic  /  "+case["lesson"],X+183,743,case["lesson"])
         text(X,766,"Sources","B",9.5,MUTED)
         for n,item in enumerate(case["refs"]):
@@ -381,7 +388,7 @@ def build_pdf():
     out=io.BytesIO()
     c=Canvas(out,pagesize=A4,pageCompression=1,invariant=1)
     c.setTitle("Single-cell trajectories | Reference guide")
-    c.setAuthor("Trajectory Atlas")
+    c.setAuthor("Benjamin Lewis")
     cover()
     contents()
     cases()

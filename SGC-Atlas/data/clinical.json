@@ -17,16 +17,16 @@
     {
       "id": "ar",
       "name": "Combined androgen blockade",
-      "registry": "UMIN000005703",
-      "design": "Prospective single-arm phase II. Leuprorelin plus bicalutamide.",
+      "registry": "UMIN000009437",
+      "design": "Prospective phase II. Leuprorelin plus bicalutamide. The Methods and registry agree on the study ID. The abstract gives a different ID.",
       "population": "36 eligible. 34 salivary duct carcinomas and 2 adenocarcinomas NOS. 33 recurrent or metastatic and 3 unresectable locally advanced cases.",
       "selection": "AR-positive by nuclear staining. Protocol threshold at least 1%. Observed staining ranged from 30% to 100%.",
       "assessment": "Investigator assessment under RECIST 1.1 every six weeks.",
       "result": "15/36 responses, 41.7% (95% CI 25.5–59.2). The study’s clinical benefit rate was 27/36, or 75%.",
-      "safety": "One patient stopped a study agent due to an adverse event. Liver enzyme and creatinine abnormalities were reported.",
+      "safety": "One discontinuation for toxicity was reported for each drug. The paper does not say whether the same person stopped both. Liver enzyme and creatinine abnormalities occurred.",
       "time": "Median follow-up 15 months. Enrollment in 2012–2016. Exact cutoff not used here.",
       "limit": "A permissive staining threshold does not show that the response estimate applies to weakly positive tumors. No concurrent comparator.",
-      "sources": "ar"
+      "sources": "ar uminAR"
     },
     {
       "id": "her2",
@@ -34,13 +34,13 @@
       "registry": "UMIN000009437",
       "design": "Single-arm phase II. Antibody combined with chemotherapy.",
       "population": "57 eligible patients with locally advanced or recurrent or metastatic salivary duct carcinoma.",
-      "selection": "HER2-positive SDC under the trial’s definition. Do not equate an isolated ERBB2 sequence variant with this population.",
+      "selection": "Salivary duct carcinoma with HER2 IHC 3+ or IHC 2+ and positive FISH. An ERBB2 sequence variant alone did not qualify.",
       "assessment": "Overall response was primary. The analysis also reported clinical benefit and survival.",
       "result": "Reported ORR 70.2% (95% CI 56.6–81.6) among 57. Median PFS 8.9 months (95% CI 7.8–9.9).",
       "safety": "Grade 3 febrile neutropenia occurred in 8/57. A grade 4 decrease in neutrophils was reported in 34/57.",
       "time": "2019 paper. Cutoff not specified in the abstract.",
       "limit": "Selected SDC population. There is no randomized comparison with androgen blockade or antibody–drug conjugates here.",
-      "sources": "her2 herTest"
+      "sources": "her2 herTest uminAR"
     },
     {
       "id": "adc",
@@ -63,7 +63,7 @@
       "design": "Combined phase I and phase II salivary cases. Single-agent analysis.",
       "population": "24 treated patients with TRK fusion-positive salivary gland cancer. Several histologies were represented, including secretory carcinoma.",
       "selection": "All 24 had ETV6::NTRK3. This is a fusion-selected subset.",
-      "assessment": "Investigator RECIST 1.1. Three complete and 19 partial responses, two with progression.",
+      "assessment": "Investigator RECIST 1.1. Three complete responses, 19 partial and two progressions. Results specify one partial response pending confirmation despite the Methods statement about confirmation.",
       "result": "22/24 responded. The paper reports 92% (95% CI 73–99). The 24-month PFS estimate was 78%.",
       "safety": "No discontinuations for adverse events among the 24. Most treatment-related events were grade 1–2.",
       "time": "20 July 2020 cutoff. Median PFS follow-up 30.9 months.",
@@ -106,7 +106,7 @@
       "population": "13 recurrent or metastatic salivary cancers with prior systemic treatment. 12 evaluable on central imaging.",
       "selection": "Activating HRAS alterations across histologies. Disease progression in the previous six months.",
       "assessment": "Central verification under RECIST 1.1. One bone-only case unevaluable.",
-      "result": "1/12 partial response (8.3% recalculated), ongoing at 14 months. 7/12 stable and 4/12 progressive. Median PFS 7 months (95% CI 5.9–10.1).",
+      "result": "1/12 partial response (8.3% recalculated), ongoing at 14 months. 7/12 stable and 4/12 progressive. Across all 13 treated patients, median PFS was 7 months (95% CI 5.9–10.1).",
       "safety": "Toxicity led to dose changes in 6/13, including severe cytopenias and reversible kidney injury. No one stopped because of toxicity.",
       "time": "6 January 2020 analysis. Median follow-up 22 months.",
       "limit": "No concurrent comparator. Stable-disease range differs between abstract and full text. No universal allele or VAF claim.",

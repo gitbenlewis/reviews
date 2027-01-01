@@ -1,8 +1,12 @@
 # Chromatin and epigenomics
 
+**Benjamin Lewis** · [Scientific reviews](https://gitbenlewis.github.io/reviews/) · [Methods and sources](https://gitbenlewis.github.io/reviews/#methodology)
+
 [Open the live atlas](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/) · [Offline reader](index.html) · [Reference guide](output/pdf/Chromatin-reference-guide.pdf) · [Evidence tables](output/data/Chromatin-evidence.zip) · [Python, R, Rust and Python + Rust examples](output/data/Chromatin-examples.zip)
 
-The atlas follows the β-globin neighborhood in K562 cells through chromatin accessibility, histone modifications, DNA methylation and three-dimensional contacts. It uses public cell-line data, curated reference annotations, public methods and published study summaries. Evidence cutoff and review date are 28 December 2026.
+Two K562 ATAC-seq intervals in [ENCFF333TAT](https://www.encodeproject.org/files/ENCFF333TAT/) overlap the [HBG1 transcript](https://gitbenlewis.github.io/reviews/Chromatin-Atlas/#locus/HBG1), but only one summit does. On GRCh38, the reverse-strand transcript starts at base 5,249,857 in one-based coordinates. Peak_9228 reaches its maximum at 5,249,959, 102 bases upstream. The overlap rule changes the answer even though the file stays fixed.
+
+The interval browser aligns accessibility, histone modifications, DNA methylation and three-dimensional contacts in the β-globin neighborhood. The files share a cell-line label. They cannot establish that the measurements came from the same cells. Evidence date 28 December 2026.
 
 ## Reader and data
 

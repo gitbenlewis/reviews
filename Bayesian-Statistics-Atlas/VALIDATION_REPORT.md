@@ -1,6 +1,6 @@
 # Verification of the Bayesian Statistics Atlas
 
-**29 December 2026 · Chapter validation**
+**31 December 2026 · Local verification · Evidence through 29 December 2026**
 
 The revised reader, guide and archives were checked locally. The original release also covered the catalog and artwork.
 
@@ -9,13 +9,13 @@ The revised reader, guide and archives were checked locally. The original releas
 | Area | Evidence |
 | --- | --- |
 | Methods | 36 topics, 12 interactive analyses, 136 linked glossary terms, four cases and a worked decision analysis. Legacy links still resolve. |
-| Evidence | 39 linked claims in 13 source families. Each claim includes a locator and access type. See the [source register](REFERENCES.md) and [search limits](methods/search.md). |
+| Evidence | 42 linked claims in 13 source families. Each claim includes a locator and access type. See the [source register](REFERENCES.md) and [search limits](methods/search.md). |
 | Scientific review | Separate numerical and editorial reviews checked the inputs, equations and source locators. The review corrected link-function direction, the centered intercept example, the comparison at site E and the time unit in the Gamma rate. This is an internal checks record. No external peer review is claimed. |
-| Calculations | 102 independent numerical reference rows and 36 chapter tests passed. Separate evaluations covered 7,239 distinct numeric settings across 11 live calculators. A further test replays each diagnostic run and both calibration procedures. |
+| Calculations | 102 independent numerical reference rows and 37 chapter tests passed. Separate evaluations covered 7,239 distinct numeric settings across 11 live calculators. A further test replays each diagnostic run and both calibration procedures. |
 | Fictional data | The 120 randomized rows and 240 selected response flags reconciled to the course and regression records, with no unmatched, missing, duplicated or inconsistent endpoint keys. Negative tests reject silently dropped flags, invalid responses, non-nested outcomes and out-of-window successes. |
-| Programs | All 114 default outputs agreed to ten decimal places across Python, R, standalone Rust and Python calling Rust. The last two share the native implementation. Five Rust tests passed. Formatting and strict Clippy checks passed. |
+| Programs | At the original release, all 114 default outputs agreed to ten decimal places across Python, R, standalone Rust and Python calling Rust. The last two share the native implementation. Five Rust tests passed. Formatting and strict Clippy checks passed. |
 | Offline reader | 74 routes exercised on disk and over loopback at 320, 390, 640, 768 and 1280 CSS pixels. Chrome exercised direct access to results, optional notes, navigation, controls, reset, invalid addresses, keyboard focus, touch emulation, search, the downloadable audit and all three embedded downloads. |
-| Print | 83 A4 pages, 811 internal annotations and 39 unique source URLs. Worked examples, caveats, equations, case interpretations, figure captions and definitions matched their source records. |
+| Print | 84 A4 pages, 816 internal annotations and 42 unique source URLs plus the collection and methods links. Worked examples, caveats, equations, case interpretations, figure captions and definitions matched their source records. |
 | Archives | Checked exact member lists, byte equality with the HTML downloads, CRCs and privacy. The evidence archive has 33 entries, including numerical scripts and claim tables. The examples archive has 16 entries. Both omit environments, compiled libraries, participant records and private planning files. |
 | Rebuild | The reader, guide, references and both ZIPs passed local build checks. At the original release, a clean export also reproduced the files byte for byte and a separate cover render matched the WebP. |
 
@@ -26,9 +26,14 @@ The revised reader, guide and archives were checked locally. The original releas
 3. The count example gives rate 2.75 per hour, predictive mean 5.5 and variance 8.25. Converting every exposure to minutes preserves the predicted count. A conditional Gaussian covariance solve reproduced the slope 0.5 and variance 1/14. At x = 2, prediction adds one to the mean variance.
 4. With every whole site left out in turn, changing its scoreable count left the training weights unchanged. Rational recursion on last outcome, running total and switches reproduced all 4,096-sequence probabilities. The lower switch-count tail is 0.016699 across all totals and 2/924 conditional on six successes.
 5. NumPy and a separate R implementation agreed on both split statistics, bulk and tail effective sizes and Monte Carlo error. The intentionally poor run gave R-hat 3.459861 and bulk effective size 4.43553 despite very high acceptance. This is the expected failure. Mean calibration ranks were 49.8835 for correct updating and 24.738 for omitted failures. See [diagnostic methods](methods/diagnostics.md).
-6. The current 3/10 and historical 14/20 case gave historical mixture weight 0.224448. In the unrelated one-arm example, exact first crossings at 8/10 and 14/20 give false-alarm probabilities 0.057659 for one look and 0.088888 for two. At true rate 0.70 the corresponding powers are 0.608010 and 0.649125.
+6. The current 3/10 and historical 14/20 case gave historical mixture weight 0.224448. In the unrelated one-arm example, exact first crossings at 8/10 and 14/20 give false-alarm probabilities 0.057659 for one look and 0.088888 for two. Both exceed the illustrative 5% budget. At true rate 0.70 the corresponding powers are 0.608010 and 0.649125 under different error rates. At p = 0.5, 57,344 complete histories cross early and another 35,862 first succeed at 20. The expected sample size is 19.453125. A separate Beta(5, 5) sensitivity calculation raises the two boundaries to 9 and 15.
 7. By day 60 the fictional experimental and control arms had 45/60 versus 40/60 broad responses, and 39/60 versus 36/60 strict complete remissions. Under independent uniform priors, the chances of exceeding a five-point difference were 0.647875 and 0.493600. Adaptive integration, polynomial checks and arm reversal agreed. Results have no clinical application.
 8. The numerical tests use absolute tolerance 10⁻¹⁰ for direct probabilities, 10⁻⁹ for the arm integration comparisons and Monte Carlo errors for simulated frequencies. See [the numerical protocol](methods/README.md) for the seeds, units and bounds. In the extracted, perturbed example set every language recomputed each exercise without reference outputs and rejected a malformed case for each ID. This check exposed an equal-cost tie with an odd batch, now covered by the smallest-capacity tests.
+
+## Source checks
+
+1. The January 2026 US document retained draft status at verification. The two added design papers discuss the methodological distinction. Neither provides the fictional study’s results.
+2. An erratum to the leave-one-out paper corrects references and estimated Pareto shape notation. The reader uses exact held-out fits. See the [access notes](methods/search.md) and [source S07.4](index.html#source-7).
 
 ## Checks and environments
 
