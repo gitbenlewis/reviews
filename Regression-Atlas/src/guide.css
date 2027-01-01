@@ -129,3 +129,22 @@ sub,sup{line-height:0;font-size:.72em}
 .equations{font:1.02em/1.38 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
 .equations sub{line-height:0}
 .algebra p{margin:0;font:.94em/1.39 var(--serif)}
+.penalty-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em}
+.penalty-profiles section{border-top:2px solid var(--ink);padding-top:.55em;font-size:.92em}
+.penalty-profiles section:nth-child(2){border-color:var(--warm)}
+.penalty-profiles section:nth-child(3){border-color:#485a9c}
+.penalty-profiles h3{font-size:1.35em}
+.penalty-profiles h3 .pg{font-size:.75em}
+.penalty-profiles section div{font-weight:bold;color:var(--ink);margin-bottom:.4em}
+.penalties .formula{margin-top:.75em;text-align:center}
+.penalties .pair{align-items:center}
+.penalties .pair .table-scroll{margin:.35em 0}
+.penalties .pair .plot text{font-size:22px}
+.penalties .table-scroll+p.caption{margin-top:-.45em}
+.penalties .sheet{line-height:1.35}
+.penalties .lead{font-size:1.11em}
+.penalties h2{font-size:1.97em}
+.penalties .refs,.penalties .next{margin-top:.6em}
+.penalties th,.penalties td{padding:.36em .48em}
+.penalties .table-scroll{margin:.55em 0 .84em}
+.penalties .refs+p,.penalties p+h3{margin-top:.6em}

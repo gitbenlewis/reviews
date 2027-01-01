@@ -131,7 +131,7 @@ function lessonIndex(k) {
   return section('Regression and statistical learning','Statistical methods','Worked examples connect the choice of outcome, assumptions about the data and evidence for predictions on new observations.')+
     `<div class="index-layout"><nav class="toc" aria-label="Method groups">${link('lessons','All methods',k?'':'active')}${parts.map(([t],i)=>link('lessons/'+(i+1),t,k===i+1?'active':'')).join('')}</nav>
     <div>${parts.map(([title,desc],i)=>!k||i===k-1?
-    `<section class="part"><h2>${e(title)}</h2><p>${e(desc)}</p>
+    `<section class="part"><h2>${e(title)}</h2><p>${e(desc)}</p>${i===4?penaltyLink():''}
     ${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="index-entry" href="#lesson/${l.id}"><div><strong>${e(l.title)}</strong><small>${e(l.lead)}</small></div><i>↗</i></a>`).join('')}</section>`:'').join('')}
     ${k?link(k<10?'lessons/'+(k+1):'labs',k<10?parts[k][0]+' →':'All analyses →','primary'):''}</div></div>`;
 }
@@ -225,7 +225,7 @@ function lessonWorking(l){
 function lesson(l){
   const p=Math.floor((l.id-1)/5);
   return `<nav class="crumb">${link('lessons','Methods')} <span>/</span> ${link('lessons/'+(p+1),parts[p][0])}</nav>
-    <article><div class="lesson-heading">${section(l.origin,l.title,l.lead)}${evidenceAt(l.primary)}</div>
+    <article><div class="lesson-heading">${section(l.origin,l.title,l.lead)}${evidenceAt(l.primary)}${penalties.some(p=>p.id===l.id)?penaltyLink():''}</div>
     <div class="lesson-spread"><div class="prose">${l.explain.map(v=>'<p>'+e(v)+'</p>').join('')}
     <div class="formula">${formulaMarkup(l.formula)}</div>
     ${l.solution?`<p class="principle">${e(l.math)}</p>`:`<details><summary>How the equation works</summary><p>${e(l.math)}</p></details>`}</div>
@@ -244,6 +244,126 @@ function labIndex(){
 }
 
 const modelRows=[['target','Quantity estimated'],['formula','Equation or criterion'],['loss','How it fits'],['scale','How to read a coefficient'],['assume','Assumptions'],['tune','Training choices'],['check','Diagnostic'],['validate','Fair evaluation'],['trade','When it helps and when it fails']];
+const penaltyTitle='Ridge, lasso and elastic net';
+const penaltyRoute='compare/regularization';
+const penaltyLink=()=>link(penaltyRoute,'Compare ridge, lasso and elastic net →','under');
+const penalties=[
+  {id:22,name:'Ridge',mix:0,term:'λb²/2',fit:'For many small effects, L2 shrinkage trades bias for lower variance. The marginal cost grows with |b|. No threshold forces small slopes to zero.'},
+  {id:23,name:'Lasso',mix:1,term:'λ|b|',fit:'L1 can set slopes exactly to zero, reducing the measurements needed for prediction. Correlated substitutes can exchange places across samples.'},
+  {id:24,name:'Elastic net',mix:.5,term:'λ(b²/4 + |b|/2)',fit:'With 0 < α < 1, L1 permits zeros and L2 favors sharing among correlated predictors. Tuning α as well as λ adds selection uncertainty.'}
+];
+const penaltyData='Four observations with x = (−1, −1, 1, 1) and y = (6, 8, 12, 14) give an intercept of 10 and a least squares slope of 3.';
+const penaltyLoss='Q(b) = RSS/(2n) + λ[(1 − α)Σbⱼ²/2 + αΣ|bⱼ|]';
+const penaltyCross='At b = 1, the derivatives of b²/2 and |b| are both 1. At λ = 2 they exactly offset the error derivative 1 − 3 = −2. The crossover depends on the data and units.';
+const penaltyDuplicates='For identical columns, every nonnegative split of a fixed positive slope costs the same under lasso. Any positive L2 component forces an equal split. With near duplicates the split can vary.';
+const groupingSource='<a href="https://doi.org/10.1111/j.1467-9868.2005.00503.x" target="_blank" rel="noopener noreferrer">Zou &amp; Hastie (2005), §2.3, Lemma 2 and Theorem 1 ↗</a>';
+const penaltyFolds='In a separate simulation, only x₁ and x₃ of six predictors generate the outcome. Varying x₂ changes its correlation with x₁ while keeping 100 outcomes and five folds fixed. Each split uses 80 training rows to scale both training and 20 validation rows.';
+const penaltyAssessment='Compare methods on matched splits. Repeat scaling, model choice and tuning of λ and any free α inside each outer training set. Estimate error on untouched outer folds or a separate test set.';
+
+function penaltyProfiles(guide=false){
+  return '<div class="penalty-profiles">'+penalties.map(({id,name,mix,term,fit})=>
+    `<section><h3>${guide?gotoPage('lesson-'+id,name+' · p.'):link('lesson/'+id+'?working=1',name)}</h3>
+    <div>α = ${mix}　 ·　 ${term}</div><p>${e(fit)}</p></section>`).join('')+'</div>';
+}
+
+// For a single standardized column, the cross-product per row is 3.
+const comparisonSlope=(lam,mix)=>Math.max(3-lam*mix,0)/(1+lam*(1-mix));
+function comparisonPaths(lam,guide=false){
+  const x=seq(61).map(i=>i/10);
+  return plot({title:'One standardized predictor',unit:'Fitted slope',axis:'Penalty strength λ',
+    x,xlim:[0,6],ylim:[-.12,3.12],cursor:lam,guide,
+    series:penalties.map(p=>series(p.name,x.map(t=>comparisonSlope(t,p.mix))))});
+}
+
+function foldComparison(rho,rule){
+  return penalties.map(({name,mix})=>{
+    const path=D.features.paths.find(p=>p.mix===mix&&p.rho===rho);
+    const lambda=rule==='min'?path.best:rule==='one'?path.one:.04;
+    const row=path.rows.find(q=>q.lam===lambda);
+    return {name,mix,path,row};
+  });
+}
+function foldResults(fits,guide=false){
+  const data=[['Method','λ','b₁','b₂','x₂ in folds','Nonzero','CV MSE'],
+    ...fits.map(({name,row:r})=>[name,r.lam,num(r.coef[0],3),num(r.coef[1],3),
+      Math.round(5*r.active[1])+' / 5',r.coef.filter(b=>Math.abs(b)>1e-7).length,num(r.mse,4)])];
+  const [header,...rows]=guide?data:data[0].map((_,j)=>data.map(row=>row[j]));
+  return grid(header,rows,'Full-sample standardized slopes, training-fold inclusion and validation error');
+}
+const foldKey='Standardized slopes and nonzero counts use all 100 rows. Fold inclusion counts training fits with |b₂| > 10⁻⁷, the cutoff for a nonzero slope. CV MSE averages five validation mean squared errors.';
+
+function proxyAllocation(fits){
+  const totals=fits.map(({row:{coef}})=>coef[0]+coef[1]);
+  const fractions=fits.map(({name,row},i)=>pct(row.coef[1]/totals[i])+' for '+name.toLowerCase());
+  return `The combined slopes b₁ + b₂ range from ${num(Math.min(...totals),3)} to ${num(Math.max(...totals),3)}. The share b₂ / (b₁ + b₂) is ${fractions[0]}, ${fractions[1]} and ${fractions[2]}.`;
+}
+
+function comparePenalties(){
+  const strength=new Controls(), tuning=new Controls();
+  const lam=strength.choose('lambda','Penalty strength λ',[0,.5,1,2,2.5,3,4,6],1,true);
+  const rho=tuning.choose('rho','Predictors 1 and 2',[[.1,'Weak correlation'],[.98,'Strong correlation']],.98,true);
+  const rule=tuning.choose('rule','Choice of λ',[['manual','λ = 0.04'],['min','Min. CV error'],['one','One SE']],'manual',true);
+  const fits=foldComparison(rho,rule);
+  const slopes=[],costs=[];
+  for(const {name,mix} of penalties){
+    const b=comparisonSlope(lam,mix);
+    const {error,penalty}=ridgeTerms(lam,b), l1=lam*mix*b, l2=(1-mix)*penalty;
+    slopes.push([name,num(b,3),num(10+b,3),num(8*error,3)]);
+    costs.push([name,num(error,3),num(l1,3),num(l2,3),num(error+l1+l2,3)]);
+  }
+  const interpretation=lam===0?'All three fits recover least squares.':
+    lam<2?'Ridge shrinks this slope most. Lasso gives the largest slope.':
+    lam===2?'All three slopes equal 1. The predictions match even though the penalties differ.':
+    lam<3?'Lasso now shrinks the slope most. Ridge gives the largest slope.':
+    lam<6?'Lasso reaches zero at λ = 3. Elastic net and ridge still retain the predictor.':
+    'Elastic net reaches zero at λ = 6. Ridge stays positive at every finite λ in this example.';
+  const corr=num(fits[0].path.corr,3);
+  return `<nav class="crumb">${link('compare','Compare models')} <span>/</span> ${link('lessons/5',parts[4][0])}</nav>
+    <article class="penalty-review">
+    ${section('Regularization · squared error',penaltyTitle,'In this four-row fit, ridge shrinks the slope most at λ = 1. All three slopes equal 1 at λ = 2. At λ = 3 only lasso reaches zero.')}
+    <div class="penalty-pair">
+      <div><p>${penaltyData}</p>${strength.html}
+        ${grid(['Method','Slope','ŷ at x = 1','RSS'],slopes,'Four-row fits at λ = '+lam)}
+        <p class="penalty-current">${interpretation}</p>
+        <p class="caption">RSS is the training residual sum of squares. Elastic net uses an equal mix (α = 0.5). The vertical line marks the selected λ.</p>
+      </div>${comparisonPaths(lam)}
+    </div>
+    <section><h2>Sparsity, shrinkage and the cost of a slope</h2>
+      <p>Standardize predictors on the training rows and leave the intercept unpenalized. The mixing parameter α weights the absolute penalty (L1) against the squared penalty (L2). Each term below applies to one slope b.</p>
+      <div class="formula">${formulaMarkup(penaltyLoss)}</div>
+      ${penaltyProfiles()}
+      ${workedEquations({title:'The crossover and the two zero thresholds',steps:[
+        {label:'One loss, three penalties',lines:['RSS/8 = [1 + (b − 3)²]/2','Q′(b) = b − 3 + λ[(1 − α)b + α]　for b > 0'],
+          note:'For b < 0 the absolute term contributes −λα, and the derivative stays negative. The minimum therefore lies at zero or on the positive branch.'},
+        {label:'Solve the positive branch',lines:['[1 + λ(1 − α)]b = 3 − λα','b̂ = max(3 − λα, 0) / [1 + λ(1 − α)]'],note:penaltyCross},
+        {label:'Test the boundary',lines:['0 ∈ [−3 − λα, −3 + λα]　⇔　λα ≥ 3'],
+          note:'At zero the absolute term admits a range of slopes. Lasso crosses the threshold at λ = 3 and the half mix at 6. Ridge has α = 0. With other columns present, test the absolute cross-product per row with the partial residual after subtracting their fitted contributions.'}
+      ]},`<h3>Objective at each fitted slope · λ = ${lam}</h3>
+      ${grid(['Method','RSS/8','L1','L2','Q'],costs,'Error and penalty terms at each minimizing slope')}
+      <p class="caption">Q adds the unrounded error and penalty terms. Each row minimizes a different objective when λ is positive. Use held-out prediction error to compare fits.</p>`)}
+      <p class="caption">${primaryLink('A27','Friedman, Hastie & Tibshirani (2010), §2')} · With this scaling, scikit-learn uses ${primaryLink('D8','Ridge')} with alpha = nλ and ${primaryLink('D9','ElasticNet')} with alpha = λ and l1_ratio = α. Setting l1_ratio = 1 gives lasso.</p>
+    </section>
+    <section><h2>Correlated predictors can trade weight</h2>
+      <p>${penaltyDuplicates} ${groupingSource}</p>
+      <p>${penaltyFolds}</p>
+      <div class="penalty-settings">${tuning.html}</div>
+      <h3>Sample correlation r = ${corr}</h3>
+      ${foldResults(fits)}
+      <p class="caption">${foldKey}</p>
+      <p class="proxy-share">${proxyAllocation(fits)} These shares describe standardized coefficients, not fractions of variance explained.</p>
+      <p>${rule==='one'?'The one-SE rule picks the largest candidate λ within one estimated standard error of each minimum. Training sets overlap, so this cutoff has no confidence-interval interpretation.':
+          rule==='min'?'Each method minimizes its own five-fold error across eight candidates. Reusing that minimum to report performance can make a tuned model look too accurate.':
+          'Holding λ at 0.04 isolates the change in penalty. The training loss and the penalized objectives cannot identify the best predictor of new outcomes.'}</p>
+      <div class="further"><strong>Full paths</strong>${fits.map(({name,mix,path,row})=>
+        link('lab/10?mix='+mix+'&rho='+rho+'&rule='+rule+'&lambda='+path.rows.indexOf(row)+'&working=1',name+' →')).join('')}</div>
+      ${note('Model selection',penaltyAssessment)}
+      <p class="caption">Simulation and fits · <code>analysis/features.py</code> · Fold assignments in <code>data/splits/paths.csv</code> · ${primaryLink('A6','Cawley & Talbot (2010), §4')}</p>
+      ${download('evidence','Data and analysis')}
+      ${citations(['A27','D8','D9','A5','A29','A6'])}
+    </section></article>`;
+}
+
+
 function compare(){
   const c=new Controls();
   const outcome=c.choose('outcome','Outcome type',[['continuous','Continuous'],['binary','Binary event'],['count','Count or rate'],['positive','Strictly positive, skewed'],['time','Censored time to event'],['unknown','Outcome not yet defined'],['any','All outcome types']],'continuous');
@@ -296,7 +416,7 @@ function compare(){
       ${lessonLink(m.lesson)}<p>${referenceRow(D.lessons[m.lesson-1].refs)}</p></article>`).join('')+'</div>';
   }else body=note('Insufficient information for a recommendation',q.join(' '),'warn')+link('lesson/2','Define the unit and horizon →','under');
   return section('Model finder · '+D.methods.length+' methods','Compare models','Start with the decision. These filters narrow the methods covered here. They cannot certify a model or determine the sample size you need.')+
-    `<div class="workbench"><aside class="controls"><div class="control-head"><h2>Analysis settings</h2><button data-reset>Reset</button></div>${c.html}</aside><div class="results">
+    `${penaltyLink()}<div class="workbench"><aside class="controls"><div class="control-head"><h2>Analysis settings</h2><button data-reset>Reset</button></div>${c.html}</aside><div class="results">
     ${body}<div class="shortcuts"><h3>Useful comparisons</h3>
     ${link('compare?left=lasso&right=elastic','Lasso and elastic net')}
     ${link('compare?left=pcr&right=pls','PCR and PLS')}
@@ -355,7 +475,7 @@ function render(){
   if(route==='lesson'&&Number.isInteger(k)&&D.lessons[k-1])return lesson(D.lessons[k-1]);
   if(route==='labs')return labIndex();
   if(route==='lab'&&Number.isInteger(k)&&D.labs[k-1])return lab(D.labs[k-1]);
-  if(route==='compare')return compare();
+  if(route==='compare')return item==='regularization'?comparePenalties():compare();
   if(route==='aml')return amlCase(item);
   if(route==='library')return library(item);
   return section('Page unavailable','That section could not be found.')+link('home','Return to the atlas','primary');
@@ -435,6 +555,9 @@ function refresh(key,value,node){
   if(focus&&document.activeElement!==focus)focus.focus({preventScroll:true});
   window.scrollTo(0,top);
   let msg=key===null?'Controls reset.':(main.querySelector('.metrics,.readout')?.innerText||'View updated.');
+  if(route==='compare'&&item==='regularization'){
+    msg=(key==='lambda'?$('.penalty-current'):$('.proxy-share')).textContent;
+  }
   $('#announce').textContent=msg;
 }
 function saveFile(name,blob){
@@ -500,6 +623,7 @@ main.addEventListener('pointermove',dragPoint);
 for(const key of ['pointerup','pointercancel','lostpointercapture'])main.addEventListener(key,()=>{dragging=null;});
 
 const directory=[
+  ['Comparison',penaltyTitle,penaltyRoute,'Regularization L1 L2 shrinkage coefficients correlation sparsity cross-validation'],
   ...D.lessons.map(l=>['Method',l.title,'lesson/'+l.id,[l.lead,...l.explain,l.math,l.worked].join(' ')]),
   ...Object.entries(amlPanels).map(([key,title])=>['AML case',title,'aml/'+key,'LUMEN-301 ADaM AML acute myeloid leukemia CDISC '+amlKeywords[key]]),
   ...D.labs.map(l=>['Analysis',l.title,'lab/'+l.id,l.intro+' '+l.action+' Python R Rust PyO3 Cargo Python + Rust']),

@@ -2,11 +2,17 @@
 
 **1 January 2027 UTC** · Local reproducibility checks on macOS arm64. The evidence horizon remains 29 December 2026. Local tests establish neither deployment nor clinical validity.
 
+## Ridge, lasso and elastic net
+
+1. The comparison uses the original four observations. Direct residual calculations checked slopes, predictions, RSS, both penalty terms and their sum at eight λ values. At all 183 plotted slopes, the objective agreed with independent scalar minimization to within 10⁻¹¹. At λ = 2, all three slopes equal 1 while the respective objectives are 3.5, 4.5 and 4.
+2. For each simulated design, an independent calculation solved the ridge normal equations and enumerated the possible coefficient signs and zeros for the L1 fits. Across 48 full fits and 240 training-fold fits, the largest absolute differences were below 7 × 10⁻⁸ for full-sample slopes and 8 × 10⁻⁹ for fold mean squared errors. All fold inclusion frequencies, minimum-error choices and one-standard-error choices agreed. The data and both ZIP archives are unchanged.
+3. Browser checks covered all 84 routes at eight widths from 320 to 1,920 CSS pixels. The comparison runs over HTTP and offline. The 129-page guide adds the comparison on pages 128–129. All 1,437 internal link annotations resolve, including links from the three methods. The guide retains all 100 bibliography destinations.
+
 ## Worked equations
 
 1. At λ = 1, the four-row ridge calculation gives an intercept of 10, slope of 1.5 and objective of 13/8 + 1.5²/2 = 2.75. The browser values agreed with direct residual calculations at all six penalty values and every 0.05 slope increment from 0 to 3.5.
 2. The six-predictor checks used unrounded full-sample coefficients. Across 48 fits the maximum absolute discrepancy in the optimality conditions was below 1.6 × 10⁻⁹, including the subgradient interval at zero. The original coefficients, predictions, fold assignments and validation scores were unchanged. The component example reproduced the narrow-signal ridge test RMSE of 0.268 on 80 separate rows.
-3. The 127-page guide has 1,409 internal link annotations. All resolved, including the links between each of the 20 methods and its working. Extracted calculations matched the reader. Browser checks opened every worked panel at widths from 320 to 1,440 CSS pixels and tested the three interactive analyses with networking disabled. All 36 chapter tests passed.
+3. The preceding 127-page guide had 1,409 internal link annotations. All resolved, including the links between each of the 20 methods and its working. Extracted calculations matched the reader. Browser checks opened every worked panel at widths from 320 to 1,440 CSS pixels and tested the three interactive analyses with networking disabled. All 36 chapter tests passed.
 
 ## Forecast and survival comparisons · 31 December edition
 

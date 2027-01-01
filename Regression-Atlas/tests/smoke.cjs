@@ -121,6 +121,60 @@ async function workedEquations(page) {
   assert.match(await $('.solution[open]').innerText(),/6.99082.*0.296/);
 }
 
+async function penaltyComparison(page){
+  const $=s=>page.locator(s);
+  const button=(key,value)=>$('button[data-set="'+key+'"][data-to="'+value+'"]');
+  const cells=selector=>$(selector+' tbody tr').evaluateAll(rows=>
+    rows.map(tr=>[...tr.cells].slice(1).map(td=>td.textContent)));
+  for(const route of ['lessons/5','compare','lab/10','lesson/23','lesson/24','lesson/22']){
+    await go(page,route);
+    assert.ok(await $('main a[href="#compare/regularization"]').isVisible(),route);
+  }
+  await $('main a[href="#compare/regularization"]').press('Enter');
+  await $('.penalty-review').waitFor();
+  await $('.solution summary').press('Enter');
+  const mix=[0,1,.5];
+  for(const [lam,slopes] of [
+    [0,[3,3,3]],[.5,[2,2.5,2.2]],[1,[1.5,2,5/3]],[2,[1,1,1]],
+    [2.5,[6/7,.5,7/9]],[3,[.75,0,.6]],[4,[.6,0,1/3]],[6,[3/7,0,0]]
+  ]){
+    await button('lambda',lam).press('Space');
+    assert.ok(await button('lambda',lam).evaluate(el=>el===document.activeElement));
+    assert.ok(await $('.solution[open]').isVisible());
+    const estimates=await cells('.penalty-pair>div');
+    const costs=await cells('.solution');
+    slopes.forEach((b,i)=>{
+      const rss=[6,8,12,14].reduce((v,y,k)=>v+(y-10-(k<2?-b:b))**2,0);
+      const l1=lam*mix[i]*b,l2=lam*(1-mix[i])*b*b/2;
+      assert.deepEqual(estimates[i],[b,10+b,rss].map(v=>v.toFixed(3)));
+      assert.deepEqual(costs[i],[rss/8,l1,l2,rss/8+l1+l2].map(v=>v.toFixed(3)));
+    });
+  }
+  const paths=JSON.parse(read('data/features.json')).paths;
+  for(const rho of [.1,.98]){
+    await button('rho',rho).click();
+    for(const rule of ['manual','min','one']){
+      await button('rule',rule).click();
+      const table=await cells('.penalty-review>section:last-child');
+      for(const [i,alpha] of mix.entries()){
+        const p=paths.find(q=>q.mix===alpha&&q.rho===rho);
+        const lam=rule==='manual'?.04:rule==='min'?p.best:p.one;
+        const r=p.rows.find(q=>q.lam===lam);
+        const mse=r.folds.reduce((s,v)=>s+v,0)/r.folds.length;
+        assert.deepEqual(table.map(row=>row[i]),[String(lam),...r.coef.slice(0,2).map(v=>v.toFixed(3)),
+          Math.round(r.active[1]*5)+' / 5',String(r.coef.filter(v=>Math.abs(v)>1e-7).length),mse.toFixed(4)]);
+      }
+    }
+  }
+  await page.reload();
+  assert.equal(await button('rule','one').getAttribute('aria-pressed'),'true');
+  await $('.penalty-review .further a').first().click();
+  await $('.results .solution[open]').waitFor();
+  assert.equal(await button('mix',0).getAttribute('aria-pressed'),'true');
+  assert.match(await $('.results .solution').innerText(),/λ = 0.12/);
+}
+
+
 async function checks(page) {
   const $ = s => page.locator(s);
   const click = (k,v) => $('[data-set="' + k + '"][data-to="' + v + '"]').click();
@@ -296,6 +350,7 @@ async function run() {
     const web = observe(await browser.newPage({viewport:{width:1280,height:900}}));
     await evidenceChecks(web,host);
     await smoke(web);
+    await penaltyComparison(web);
     for (const file of Object.values(chapter.resources)) {
       const result = await web.request.get(host+file);
       assert.equal(result.status(),200);
@@ -309,10 +364,11 @@ async function run() {
     await evidenceChecks(page,url);
     await checks(page);
     await workedEquations(page);
+    await penaltyComparison(page);
     console.log('Passed offline interactions, language views, direct source comparisons, ZIPs and report');
     const routes = await page.evaluate(() => {
       const d = JSON.parse(document.querySelector('#records').textContent);
-      return ['home','lessons','labs','compare','library','library/sources','library/glossary',
+      return ['home','lessons','labs','compare','compare/regularization','library','library/sources','library/glossary',
         ...['records','remission','survival','visits','validation','code'].map(t=>'aml/'+t),
         ...d.lessons.map(l=>'lesson/'+l.id),...d.labs.map(l=>'lab/'+l.id)];
     });

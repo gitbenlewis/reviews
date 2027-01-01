@@ -31,7 +31,7 @@ function introduction(){
     const k=i+offset;
     return `<div class="block"><h3>${e(title)}</h3>${D.lessons.slice(k*5,k*5+5).map(l=>gotoPage('lesson-'+l.id,l.title)).join('')}</div>`;
   }).join('')}</div>`).join('');
-  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust'],[equationKey(4),'Worked equations']];
+  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust'],[equationKey(4),'Worked equations'],['regularization','Ridge, lasso and elastic net'],['regularization-folds','Correlated predictors']];
   add('contents','',`<h2>Contents</h2><div class="cols">${columns}</div><div class="extras">${extras.map(([id,t])=>gotoPage(id,t)).join('')}</div>`,16.5,'index');
   const first=D.bike[0];
   add('forecast','Case study',topic('Forecast timing','A perfect prediction after closing')+
@@ -147,7 +147,7 @@ function lessonPages(){
       ${callout('Worked example',l.worked)}
       ${callout('Interpretation and limits',l.caution,'caution')}
       <div class="refs">${primaryLink(l.primary)}　${pointers(l.refs)}</div>
-      <div class="next">${l.solution?gotoPage(equationKey(l.id),'Worked equations · p.'):''}${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
+      <div class="next">${l.solution?gotoPage(equationKey(l.id),'Worked equations · p.'):''}${penalties.some(p=>p.id===l.id)?gotoPage('regularization','Three penalties · p.'):''}${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
   }
 }
 
@@ -206,7 +206,7 @@ function methodPages(){
       return `<article><h3>${e(m.name)}</h3><dl>${modelRows.map(([k,t])=>`<div><dt>${e(t)}</dt><dd>${k==='formula'?formulaMarkup(m[k]):e(m[k])}</dd></div>`).join('')}</dl><p class="refs">${lessonRef(m.lesson)} · ${pointers(D.lessons[m.lesson-1].refs)}</p></article>`;
     };
     add('models-'+(i+1),'Compare models',topic('Model comparison',comparisons[i])+
-      `<div class="methods">${panel(left)}${panel(right)}</div>`,17.5,'method-sheet');
+      `<div class="methods">${panel(left)}${panel(right)}</div>${i<2?gotoPage('regularization','Ridge, lasso and elastic net · p.'):''}`,17.5,'method-sheet');
   });
 }
 function backMatter(){
@@ -234,6 +234,40 @@ function backMatter(){
     <div class="refs">The evidence download includes the frozen comparison, analysis programs, dictionary, study citations, simulation seeds and split definitions. Use the interactive reader for complete numeric tables and the model report.</div>`);
 }
 
+function penaltyPages(){
+  const fits=foldComparison(.98,'manual');
+  add('regularization','Compare models',topic('Regularization · squared error',penaltyTitle)+
+    `<p class="lead">At λ = 1 ridge shrinks this slope more than lasso. At λ = 2 the three fitted slopes coincide. Equal λ need not mean equal shrinkage.</p>
+    <p>${penaltyData} The intercept is unpenalized. Each term applies to one standardized slope.</p>
+    <div class="formula">${formulaMarkup(penaltyLoss)}</div>
+    ${penaltyProfiles(true)}
+    <div class="pair">${comparisonPaths(2,true)}
+      <div><h3>Fitted slope by λ</h3>${grid(['λ',...penalties.map(p=>p.name)],[0,1,2,2.5,3,6].map(lam=>[lam,...penalties.map(p=>num(comparisonSlope(lam,p.mix),3))]),'Fitted slopes')}
+      <p class="caption">Lasso reaches zero at 3, the half mix at 6. The ridge slope stays positive.</p></div>
+    </div>
+    <h3>The crossover at λ = 2</h3>
+    <p>RSS/8 = [1 + (b − 3)²]/2. For b &gt; 0, set b − 3 + λ[(1 − α)b + α] = 0. If λα ≥ 3, zero minimizes Q. Together these give b̂ = max(3 − λα, 0) / [1 + λ(1 − α)].</p>
+    <p>${penaltyCross}</p>
+    <div class="refs">${primaryLink('A27','Friedman, Hastie & Tibshirani (2010), §2')}　${pointers(['A27','D8','D9'])}</div>
+    <div class="next">${gotoPage(equationKey(22),'Ridge calculation · p.')}${gotoPage(equationKey(23),'Thresholds · p.')}${gotoPage('regularization-folds','Correlated predictors · p.')}</div>`,17.5,'penalties');
+  add('regularization-folds','Compare models',topic('Ridge, lasso and elastic net · simulation','Correlated predictors can trade weight')+
+    `<p class="lead">${penaltyDuplicates}</p>
+    <p class="refs">${groupingSource}</p>
+    <p>${penaltyFolds}</p>
+    <h3>Different allocations at the same λ</h3>
+    <p>At λ = 0.04, r = ${num(fits[0].path.corr,3)}. ${proxyAllocation(fits)}</p>
+    ${foldResults(fits,true)}
+    <p class="caption">${foldKey}</p>
+    <h3>Each method at its own minimum</h3>
+    <p>Of eight candidates, the one-SE rule takes the largest λ within one standard error of the minimum.</p>
+    ${grid(['r','Method','Best λ','CV MSE','SE at best λ','One-SE λ'],[.1,.98].flatMap(rho=>foldComparison(rho,'min').map(({name,path,row})=>[num(path.corr,3),name,row.lam,num(row.mse,4),num(row.se,4),path.one])),'Five-fold tuning on two designs')}
+    <p class="caption">SE = standard deviation of five errors / √5. Overlapping training sets limit its use to a tuning heuristic.</p>
+    ${callout('Model selection',penaltyAssessment,'caution')}
+    <p class="refs">Simulation · analysis/features.py and data/splits/paths.csv　${pointers(['D8','D9','A5','A6','A29'])}</p>
+    <div class="next">${gotoPage('regularization','Three penalties · p.')}${gotoPage('path-loss','Six-slope objective · p.')}${gotoPage('splits','Validation designs · p.')}</div>`,17.5,'penalties');
+}
+
+
 function makeGuide(){
   state=new URLSearchParams();
   chartIndex=0;
@@ -244,6 +278,7 @@ function makeGuide(){
   methodPages();
   backMatter();
   workedPages();
+  penaltyPages();
   const numbering=new Map(pages.map(({id},i)=>[id,i+1]));
   document.title='Regression and statistical learning · Benjamin Lewis';
   document.body.innerHTML=pages.map(({id,group,px,body,extra},i)=>`<section id="guide-${id}" data-section="${e(extra||group)}" class="leaf ${extra}">

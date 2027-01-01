@@ -56,7 +56,7 @@ function lab(l){
     </div>
   </div>
   <section class="reading-end"><h2>Related methods</h2>
-  <div class="further">${l.lessons.map(lessonLink).join('')}</div>
+  <div class="further">${l.lessons.map(lessonLink).join('')}${l.id===10?penaltyLink():''}</div>
   <details><summary>Code in Python, R, Rust and Python + Rust</summary>
     <p>Extract the examples folder and open it in a terminal. Add <code>--details</code> to see intermediate values. Use <code>--explore</code> when changing inputs.</p>
     <example-code exercise="${ex}"></example-code>

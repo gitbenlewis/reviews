@@ -177,6 +177,52 @@ details.solution{border-block:1px solid var(--line);margin:24px 0}
 .algebra p{font-size:.99rem;line-height:1.55;max-width:64ch}
 .prose p.principle{font:1rem/1.55 var(--sans);letter-spacing:0;color:var(--sub)}
 .loss-derivative{font:1.18rem/1.5 var(--serif);color:var(--green);margin-bottom:.6rem}
+.penalty-review .section-intro{padding:26px 0 32px;max-width:none}
+.penalty-review .lead{max-width:76ch}
+.penalty-pair,.penalty-settings,.penalty-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,62px)}
+.penalty-pair{align-items:center}
+.penalty-pair>.figure{margin:0}
+.penalty-review>section{border-top:1px solid var(--line);margin-top:36px;padding-top:30px}
+.penalty-review>section:last-child{max-width:910px;margin-inline:auto}
+.penalty-review h2{margin-bottom:14px}
+.penalty-pair>div>p:not(.caption),.penalty-review>section>p:not(.caption){font:1.18rem/1.5 var(--serif)}
+.penalty-current{color:var(--green)}
+.penalty-review .control button{min-height:40px;font-size:.94rem}
+.penalty-review .segment button{padding-inline:6px}
+.penalty-pair .segment button{min-width:1.8rem;padding-inline:2px}
+.penalty-review fieldset{min-width:0}
+.penalty-review .caption{font-size:.92rem;overflow-wrap:anywhere}
+.penalty-profiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:28px 0}
+.penalty-profiles section{padding-top:16px;border-top:3px solid var(--green)}
+.penalty-profiles section:nth-child(2){border-color:var(--warm)}
+.penalty-profiles section:nth-child(3){border-color:#485a9c}
+.penalty-profiles section div{font:1.18rem/1.4 var(--serif);margin:10px 0;color:var(--ink)}
+.penalty-settings{gap:8px 24px;margin-bottom:26px}
+.penalty-review .further{margin-top:18px}
+.penalty-review .download{margin-top:12px}
+.penalty-review .figure .plot text{font-size:18px}
+.penalty-review td,.penalty-review th{font-size:.95rem}
+.part>.under,.lesson-heading>.under,.section-intro+.under{display:inline-block;margin:-8px 0 22px}
+@media(max-width:960px){
+  .penalty-pair,.penalty-settings{grid-template-columns:minmax(0,1fr);gap:14px}
+  .penalty-settings .control+.control{margin-top:0}
+  .penalty-pair>.figure{width:100%;max-width:640px;justify-self:center}
+  .penalty-review .figure .plot text{font-size:20px}
+  .penalty-profiles{gap:20px}
+}
+@media(max-width:760px){
+  .penalty-profiles{grid-template-columns:minmax(0,1fr)}
+  .penalty-review .control button{font-size:.87rem;min-height:42px}
+  .penalty-review th,.penalty-review td{min-width:0;font-size:.86rem;padding:.6rem .32rem}
+  .penalty-review .figure .plot text{font-size:24px}
+  .penalty-review .legend{gap:4px 12px}
+  .penalty-review .formula{font-size:1.15rem}
+}
+.penalty-review .solution>h3{margin-top:1.25em;font-size:1.4rem}
+@media(max-width:420px){
+  .penalty-review .solution>summary .eyebrow{width:calc(100% - 3rem)}
+  .penalty-review .solution td,.penalty-review .solution th{padding-inline:.19rem;font-size:.81rem}
+}
 .loss-links{margin:1rem 0 .5rem}
 .loss-links a,.loss-links strong{display:inline-block}
 .ridge-compare{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.65rem 0 .6rem;padding:clamp(16px,2.3vw,32px);border:1px solid var(--line);border-radius:6px;background:var(--white)}

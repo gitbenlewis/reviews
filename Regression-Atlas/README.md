@@ -23,6 +23,10 @@ In the [four-row ridge calculation](https://gitbenlewis.github.io/reviews/Regres
 
 Twenty methods include expandable calculations. The [line fit](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/3?working=1), [penalty path](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/10?working=1) and [component comparison](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/11?working=1) update the equations with the inputs. The [guide](output/pdf/Regression-reference-guide.pdf#page=116) collects the derivations on pages 116–127, including ridge on page 121.
 
+## Ridge, lasso and elastic net
+
+The [three-way comparison](https://gitbenlewis.github.io/reviews/Regression-Atlas/#compare/regularization) traces the fitted slopes through their crossover at λ = 2. A separate six-predictor simulation compares coefficient allocation, fold inclusion and validation error at a common λ, at each method’s minimum and under the one-standard-error rule. The [print comparison](output/pdf/Regression-reference-guide.pdf#page=128) occupies pages 128–129.
+
 ## Topics
 
 | Method | Scope |
