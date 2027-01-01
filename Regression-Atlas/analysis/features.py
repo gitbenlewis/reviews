@@ -20,19 +20,40 @@ def regressor(alpha, strength, n):
     return ElasticNet(alpha=strength, l1_ratio=alpha, tol=1e-9, max_iter=50000)
 
 
-def paths():
+def path_sample():
     rng = np.random.default_rng(6509)
     raw = rng.standard_normal((100,7))
     y = 2*raw[:,0] - 1.1*raw[:,2] + .8*raw[:,6]
+    designs = {}
+    for rho in [.1, .98]:
+        x = raw[:,:6].copy()
+        x[:,1] = rho*x[:,0] + np.sqrt(1-rho**2)*x[:,1]
+        designs[rho] = x
+    return designs, y
+
+
+def path_moments():
+    """Full-sample products for reconstructing the objective, separate from fold errors."""
+    designs, y = path_sample()
+    centered = y - y.mean()
+    n = len(y)
+    moments = []
+    for rho, x in designs.items():
+        z = StandardScaler().fit_transform(x)
+        moments.append(dict(rho=rho, n=n, intercept=y.mean(), yy=centered@centered/n,
+                            xy=z.T@centered/n, gram=z.T@z/n))
+    return moments
+
+
+def paths():
+    designs, y = path_sample()
     folds = list(KFold(5, shuffle=True, random_state=81).split(y))
     ids = np.zeros(len(y),int)
     for k,(_,held) in enumerate(folds,1):
         ids[held]=k
     table(SPLIT/"paths.csv",pd.DataFrame(dict(row=np.arange(len(y))+1,fold=ids)))
     results = []
-    for rho in [.1, .98]:
-        x = raw[:,:6].copy()
-        x[:,1] = rho*x[:,0] + np.sqrt(1-rho**2)*x[:,1]
+    for rho, x in designs.items():
         for alpha in [0., .5, 1.]:
             rows = []
             for lam in LAMBDA:
@@ -45,9 +66,10 @@ def paths():
                     loss.append(((pred-y[te])**2).mean())
                     insample.append(((fit.predict(X)-y[tr])**2).mean())
                     active.append(abs(fit.coef_)>1e-7)
-                full = regressor(alpha,lam,len(x)).fit(StandardScaler().fit_transform(x),y)
+                standardized = StandardScaler().fit_transform(x)
+                full = regressor(alpha,lam,len(x)).fit(standardized,y)
                 support = abs(full.coef_)>1e-7
-                design = StandardScaler().fit_transform(x)[:,support]
+                design = standardized[:,support]
                 sv = np.linalg.svd(design,compute_uv=False)
                 # Local smoother trace, conditional on the active set. Include the intercept.
                 complexity = 1+np.sum(sv**2/(sv**2+len(x)*lam*(1-alpha)))
@@ -61,16 +83,30 @@ def paths():
     return results
 
 
-def pcr():
+def component_samples():
     # Random orthogonal directions with known, very different training variances.
     rng = np.random.default_rng(67)
     a = rng.normal(size=(160,2))
     q = np.linalg.qr(a[:80]-a[:80].mean(axis=0))[0]
     a[:80] = q*np.sqrt(80)
     x = a * [5,.4]
-    out = []
     for axis in [0,1]:
-        y = 2*a[:,axis]+rng.normal(0,.25,len(a))
+        yield axis, x, 2*a[:,axis]+rng.normal(0,.25,len(a))
+
+
+def component_moments():
+    moments = []
+    for axis, x, y in component_samples():
+        design = x[:80] - x[:80].mean(axis=0)
+        u = y[:80] - y[:80].mean()
+        moments.append(dict(axis=axis, intercept=y[:80].mean(), yy=u@u,
+                            xy=design.T@u, gram=design.T@design))
+    return moments
+
+
+def pcr():
+    out = []
+    for axis, x, y in component_samples():
         for k in [1,2]:
             p = make_pipeline(PCA(n_components=k), LinearRegression()).fit(x[:80], y[:80])
             pls = PLSRegression(n_components=k, scale=False).fit(x[:80], y[:80])
@@ -137,4 +173,5 @@ def screening():
 
 
 if __name__ == "__main__":
-    save("features.json",dict(paths=paths(),components=pcr(),genes=screening()))
+    save("features.json",dict(paths=paths(), moments=path_moments(), components=pcr(),
+                              componentMoments=component_moments(), genes=screening()))

@@ -13,6 +13,11 @@ function makeBook(){
     if(i<0)throw Error('Missing contents item '+k);
     return `<a href="#${k}" class="contents"><span>${safe(label||sheets[i].title)}</span><b>${i+1}</b></a>`;
   };
+  const equations=[
+    ['Projection and QR',18,19],['Variance and reconstruction',25,27],
+    ['Minimum norm and ridge',28,31],['Gradients and predictive error',32,48]
+  ];
+  const equationKey=id=>'calculation-'+num(equations.find(([,a,b])=>a===id||b===id)[1]);
   const initial=pca();
   page('cover','Reference guide',D.title,
     `<div class="cover-credit"><strong>Benjamin Lewis</strong> · <a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a><br>Methods review · Evidence through 29 December 2026</div>
@@ -59,7 +64,7 @@ function makeBook(){
         <div class="small"><strong>Derivation</strong> &nbsp;${safe(l.derive)}</div>
         <div class="warning"><p>${safe(l.trap)}</p></div>
         <p>${safe(l.comparison)}</p><div>${cites(l.refs)}</div>
-        ${bar([toLab(l.lab),toEx(p.part)])}`,l===p.lessons[0]);
+        ${bar([...(l.solution?[link(equationKey(l.id),'Worked equations')]:[]),toLab(l.lab),toEx(p.part)])}`,l===p.lessons[0]);
     }
   }
   for(const l of D.labs){
@@ -85,7 +90,7 @@ function makeBook(){
       <p class="inputs"><strong>Starting values</strong> &nbsp;${inputs}</p>
       <div class="${snap.warning?'warning':'tip'}">${safe(snap.summary)}</div>
       ${template.innerHTML}<div>${cites(lessons[l.lesson-1].refs)}</div>
-      ${bar([toLesson(l.lesson),toEx(Math.ceil(l.id/2)),link('directory','All analyses')])}`,l.id===1);
+      ${bar([toLesson(l.lesson),toEx(Math.ceil(l.id/2)),l.id===13?link('ridge-fit','Ridge equations'):link('directory','All analyses')])}`,l.id===1);
   }
   caseSheets(page,prompt,bar,toEx,toLab);
   for(const e of D.exercises){
@@ -108,12 +113,26 @@ function makeBook(){
     <h2>Rights and transformations</h2>${attribution()}`,true);
   [D.sources.slice(0,6),D.sources.slice(6,12),D.sources.slice(12,18),...split(D.sources.slice(18),5)].forEach((group,i)=>page('sources-'+num(i+1),'References','Sources '+group[0].id+'–'+group.at(-1).id,
     group.map(s=>sourceEntry(s).replace('</article>',`<p class="caption">${safe(s.url)}</p></article>`)).join(''),i===0));
+  for(const [title,a,b] of equations){
+    const body=[a,b].map(id=>{
+      const l=lessons[id-1];
+      return `<article class="proof"><h2>${safe(l.solution.title)}</h2>
+        ${equationSteps(l.solution.steps)}
+        <div class="caption">${toLesson(id)}　${cites(l.refs)} ${id===31?link('ridge-fit','Two slopes →'):''}</div>
+        </article>`;
+    }).join('');
+    page(equationKey(a),'Worked equations',title,body,a===18);
+  }
+  page('ridge-fit','Worked equations','Two slopes and an unpenalized intercept',
+    `<p>Four training rows have response (6.5, 1.5, 3.5, 0.5) and predictors x and x + 0.2z. Here x = (1, −1, 1, −1) and z = (1, 1, −1, −1). Compare the unpenalized solution with λ = 4.</p>
+    ${[0,4].map(lambda=>`<article class="proof"><h2>λ = ${lambda}</h2>${equationSteps(ridgeSystem(ridgeFit(lambda),lambda))}</article>`).join('')}
+    <div class="caption">${toLab(13)}　${link(equationKey(31),'One slope')}　${cites(lessons[30].refs)}</div>`);
   sheets[1].body=`${prompt('Matrices, models and their applications')}
     <p>The same matrix operations underlie prediction from chemical measurements and paired comparisons in expression data. Each topic links to a figure and a reproducible calculation.</p>
     ${row('start','Principal components and notation')}${D.lessons.map(p=>row('lesson-'+num(p.lessons[0].id),p.title)).join('')}
     ${row('directory','Analyses and code')}${row('wine-01','UCI Wine')}${row('airway-01','Paired airway expression')}
     ${row('reference-01','Symbols and troubleshooting')}
-    ${row('reproduce','Reproduction and attribution')}${row('sources-01','Numbered references')}`;
+    ${row('reproduce','Reproduction and attribution')}${row('sources-01','Numbered references')}${row(equationKey(18),'Worked equations')}`;
   sheets[2].body=`<p>The figures use the initial values from the interactive reader. The code archive supplies matching Python and R programs.</p>`+
     D.lessons.map(p=>`<div class="entry"><strong>${p.title}</strong>
       <div>${D.labs.filter(l=>Math.ceil(l.id/2)===p.part).map(l=>link('lab-'+num(l.id),l.title)).join(' · ')}</div>

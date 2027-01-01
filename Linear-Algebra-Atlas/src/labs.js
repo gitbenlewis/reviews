@@ -69,5 +69,8 @@ function updateLab(){
   const r=engines[activeLab](state);
   $('#lab-status').textContent=r.summary;
   $('#lab-status').className=r.warning?'warning':'tip';
-  $('#lab-result').innerHTML=r.body;
+  const target=$('#lab-result');
+  const open=activeLab===13?$$('details',target).map(d=>d.open):[];
+  target.innerHTML=r.body;
+  if(open.length)$$('details',target).forEach((d,i)=>d.open=open[i]);
 }

@@ -119,3 +119,13 @@ sub,sup{line-height:0;font-size:.72em}
 .aml-sheet h3{margin-top:.85em}
 .aml-sheet .pair h3{margin-top:0}
 .aml-sheet .table-scroll{margin-block:.6em}
+
+.solutions h2{font-size:1.68em;margin-bottom:.4em}
+.solutions .refs{margin:.28em 0 1.25em}
+.solutions .curve-pair{display:grid;grid-template-columns:1.2fr 1fr;gap:1.3em;align-items:center}
+.loss-curve{width:100%;fill:var(--faded);font:16px var(--sans)}
+.algebra{display:grid;grid-template-columns:1fr 1fr;column-gap:1.3em;border-top:1px solid var(--line);padding:.54em 0}
+.algebra h4{grid-column:1/-1;font:600 .89em/1.25 var(--sans);color:var(--ink);margin:0 0 .39em;letter-spacing:0}
+.equations{font:1.02em/1.38 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
+.equations sub{line-height:0}
+.algebra p{margin:0;font:.94em/1.39 var(--serif)}

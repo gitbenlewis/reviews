@@ -97,11 +97,13 @@ function lessonPage(l){
     <div class="reading"><article>${lead(p.title,l.title,l.summary)}${methodRefs(l.refs)}
     <div class="shape">${safe(l.shape)}</div>
     ${l.id===1?details('Notation for a scalar, vector and matrix',`<p>${safe(l.idea)}</p>`):`<p>${safe(l.idea)}</p>`}
-    <section><h2>Worked calculation</h2>${formula(l.work)}<p>${safe(l.read)}</p></section>
+    <section><h2>Worked calculation</h2>${formula(l.work)}
+    ${l.solution?details(l.solution.title,equationSteps(l.solution.steps)+`<p class="caption">${safe(l.derive)}</p>`):''}
+    <p>${safe(l.read)}</p></section>
     <p>${safe(l.comparison)}</p>
     <div class="row">${jump('lab',lab.id,lab.title,'secondary')}${l.id===49?go('wine','Open Wine →'):l.id===50?go('airway','Open airway →'):''}</div>
     ${note('Interpretation and limits',l.trap,'warning')}
-    ${details('Derivation',`<p>${safe(l.derive)}</p>`)}
+    ${l.solution?'':details('Derivation',`<p>${safe(l.derive)}</p>`)}
     ${details('Run the same calculation in Python or R',`<p>Python with <code>import numpy as np</code></p>${code(l.python)}<p>Base R</p>${code(l.r)}${jump('exercise',p.part,'Complete code example →')}`)}
     <nav class="pager" aria-label="Related topics">${prev?go(lHref(prev),'← '+prev.title):go('start','← Overview')}${next?go(lHref(next),next.title+' →'):go(pathName==='core'?'replay':'cases',pathName==='core'?'Sample reconstruction →':'Case studies →')}</nav></article>
     <aside><h2>${p.title}</h2>${p.lessons.map(s=>`<a href="#${lHref(s)}" ${s.id===l.id?'aria-current="page"':''}>${safe(s.title)}</a>`).join('')}

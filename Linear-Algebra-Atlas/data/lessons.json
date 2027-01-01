@@ -549,7 +549,38 @@
           ]
         ],
         "summary": "The closest point on the diagonal to (3, 1) is (2, 2). The remaining difference is perpendicular to the line.",
-        "comparison": "The residual (1, −1) has squared length 2. Doubling the fitted direction halves its coefficient, leaving the projected point unchanged."
+        "comparison": "The residual (1, −1) has squared length 2. Doubling the fitted direction halves its coefficient, leaving the projected point unchanged.",
+        "solution": {
+          "title": "Minimize distance along a line",
+          "steps": [
+            {
+              "label": "Reduce the fit to one scalar",
+              "lines": [
+                "bu = (b, b),     y = (3, 1)",
+                "E(b) = (3 − b)² + (1 − b)²",
+                "= 10 − 8b + 2b²"
+              ],
+              "note": "Every feasible fit has equal coordinates. The squared distance is the residual sum of squares."
+            },
+            {
+              "label": "Identify the closest point",
+              "lines": [
+                "E′(b) = 4b − 8 = 0",
+                "E(b) = 2 + 2(b − 2)²"
+              ],
+              "note": "The positive square vanishes only at b = 2. The minimum squared distance is 2."
+            },
+            {
+              "label": "Perturb the fit",
+              "lines": [
+                "e = (3, 1) − (2, 2) = (1, −1)",
+                "eᵀu = 1 − 1 = 0",
+                "E(2 + h) − E(2) = 2h²"
+              ],
+              "note": "A move by h along u adds only its squared length. The cross term vanishes because the residual is perpendicular to u."
+            }
+          ]
+        }
       },
       {
         "id": 19,
@@ -582,7 +613,37 @@
           ]
         ],
         "summary": "A single constant column fits both observations at 2. Factoring the column exposes the projection and the scale separately.",
-        "comparison": "For a constant fit to (1, 5, 6), the mean is 4 and the residuals sum to zero. Redundant columns can change coefficient uniqueness without moving the closest point."
+        "comparison": "For a constant fit to (1, 5, 6), the mean is 4 and the residuals sum to zero. Redundant columns can change coefficient uniqueness without moving the closest point.",
+        "solution": {
+          "title": "Separate the two parts of the QR residual",
+          "steps": [
+            {
+              "label": "Rotate into two unit directions",
+              "lines": [
+                "q = (1, 1)ᵀ/√2,     v = (1, −1)ᵀ/√2",
+                "qᵀy = 4/√2,     vᵀy = 2/√2",
+                "qᵀA = √2,     vᵀA = 0"
+              ],
+              "note": "The design column lies entirely along q. The coordinate along v is independent of the coefficient."
+            },
+            {
+              "label": "Preserve squared length",
+              "lines": [
+                "E(β) = ‖y − Aβ‖²",
+                "= (4/√2 − √2 β)² + (2/√2)²"
+              ],
+              "note": "Orthogonal rotation preserves this sum. Only its first term can be reduced."
+            },
+            {
+              "label": "Solve the triangular equation",
+              "lines": [
+                "√2 β = 4/√2     ⇒     β = 2",
+                "E(2) = 0 + 2 = 2"
+              ],
+              "note": "For full column rank, the same argument gives Rβ = Qᵀy with a unique solution. The orthogonal residual remains."
+            }
+          ]
+        }
       },
       {
         "id": 20,
@@ -763,7 +824,39 @@
           ]
         ],
         "summary": "The A–B contrast accounts for eight ninths of the centered variation. Its sign depends on the chosen direction.",
-        "comparison": "The centered S3 row (−2, 2, 1) gives a first score of −2√2. Reflecting both the loading and the score leaves the reconstruction and sample distances fixed."
+        "comparison": "The centered S3 row (−2, 2, 1) gives a first score of −2√2. Reflecting both the loading and the score leaves the reconstruction and sample distances fixed.",
+        "solution": {
+          "title": "Maximize the variance of a unit projection",
+          "steps": [
+            {
+              "label": "Center the three columns",
+              "lines": [
+                "A = (2, 2, −2, −2)ᵀ,     B = −A",
+                "C = (1, −1, 1, −1)ᵀ",
+                "AᵀA = 16,     CᵀC = 4,     AᵀC = 0"
+              ],
+              "note": "Subtract the teaching matrix means (10, 10, 4). The opposite A and B columns share one direction of variation."
+            },
+            {
+              "label": "Bound the score energy",
+              "lines": [
+                "v = (a, b, c)ᵀ,     a² + b² + c² = 1",
+                "‖Xcv‖² = 16(a − b)² + 4c²",
+                "≤ 32(a² + b²) + 4c² = 32 − 28c²"
+              ],
+              "note": "Since 2(a² + b²) − (a − b)² = (a + b)² ≥ 0, equality in the bound requires b = −a. Here Xc denotes the centered matrix."
+            },
+            {
+              "label": "Achieve the bound",
+              "lines": [
+                "c = 0,     a = −b = 1/√2",
+                "S1 score = 2/√2 + 2/√2 = 2√2",
+                "share = 32/(16 + 16 + 4) = 8/9"
+              ],
+              "note": "Dividing all energies by three for sample variances leaves the maximizing direction and share unchanged. Reversing its sign flips every score."
+            }
+          ]
+        }
       }
     ]
   },
@@ -824,7 +917,39 @@
           ]
         ],
         "summary": "Rank one reconstructs A and B exactly. All four units of squared error come from feature C.",
-        "comparison": "The mean alone leaves squared error 36. If the two leading energies instead tie at 32 each, any optimal rank-one choice leaves error 32."
+        "comparison": "The mean alone leaves squared error 36. If the two leading energies instead tie at 32 each, any optimal rank-one choice leaves error 32.",
+        "solution": {
+          "title": "Minimize the rank-one reconstruction error",
+          "steps": [
+            {
+              "label": "Fit a score for each row",
+              "lines": [
+                "E(t) = ‖x − tv‖²",
+                "= ‖x‖² − 2t vᵀx + t²",
+                "E′(t) = 2(t − vᵀx) = 0",
+                "t = vᵀx"
+              ],
+              "note": "Write each centered row as a column x and take v of unit length. Each fitted score is a projection."
+            },
+            {
+              "label": "Choose the direction",
+              "lines": [
+                "E(v) = Σ ‖x‖² − Σ(vᵀx)²",
+                "= 36 − ‖Xcv‖² ≥ 36 − 32 = 4"
+              ],
+              "note": "The leading direction v = (1, −1, 0)ᵀ/√2 captures 32 of the 36 centered squared units. No other line can capture more."
+            },
+            {
+              "label": "Check the discarded entries",
+              "lines": [
+                "S1 fit = (10, 10, 4) + (2, −2, 0)",
+                "S1 residual = (12, 8, 5) − (12, 8, 4)",
+                "E = 1² + (−1)² + 1² + (−1)² = 4"
+              ],
+              "note": "Only column C has nonzero residuals. The second component restores C and reduces squared error to zero."
+            }
+          ]
+        }
       },
       {
         "id": 28,
@@ -853,7 +978,38 @@
           ]
         ],
         "summary": "One fit admits many coefficient vectors. The minimum-length solution divides the combined slope equally.",
-        "comparison": "The minimum squared coefficient length is 152, compared with 160 at t = 0. Rescaling a feature changes the cost of a unit of its coefficient."
+        "comparison": "The minimum squared coefficient length is 152, compared with 160 at t = 0. Rescaling a feature changes the cost of a unit of its coefficient.",
+        "solution": {
+          "title": "Choose the shortest exact solution",
+          "steps": [
+            {
+              "label": "Identify all zero-error fits",
+              "lines": [
+                "E = (12 − β₀)² + (8 − β₀ − β₁ − β₂)²",
+                "β₀ = 12,     β₁ + β₂ = −4"
+              ],
+              "note": "Both residuals can vanish. With identical columns, changing the coefficient split leaves the two fitted values fixed."
+            },
+            {
+              "label": "Minimize length within that set",
+              "lines": [
+                "β₁ = −4 + t,     β₂ = −t",
+                "N(t) = 12² + (t − 4)² + t²",
+                "N′(t) = 4t − 8 = 0"
+              ],
+              "note": "Minimizing N over these exact fits is a second optimization. Moving off the solution set would change the residual loss."
+            },
+            {
+              "label": "Check the null direction",
+              "lines": [
+                "N(t) = 152 + 2(t − 2)²",
+                "β = (12, −2, −2)ᵀ",
+                "βᵀ(0, 1, −1)ᵀ = 0"
+              ],
+              "note": "The solution is orthogonal to every allowed change in the split. At t = 0 the same residual loss costs eight more squared units of length."
+            }
+          ]
+        }
       },
       {
         "id": 29,
@@ -951,7 +1107,40 @@
           ]
         ],
         "summary": "With a centered predictor of squared length 4, a ridge penalty of 4 halves the fitted slope.",
-        "comparison": "For one feature and λ = 12, the slope is 8/(4 + 12) = 0.5 under the unnormalized sum of squares. Shrinking the intercept would also move the baseline."
+        "comparison": "For one feature and λ = 12, the slope is 8/(4 + 12) = 0.5 under the unnormalized sum of squares. Shrinking the intercept would also move the baseline.",
+        "solution": {
+          "title": "Derive the ridge slope from unscaled error",
+          "steps": [
+            {
+              "label": "Profile out the intercept",
+              "lines": [
+                "J(a,b) = Σ(yᵢ − a − bxᵢ)² + λb²",
+                "∂J/∂a = 2n(a + bx̄ − ȳ) = 0",
+                "a = ȳ − bx̄"
+              ],
+              "note": "Use centered x and y below. Set C = yᵀy. Centering leaves the intercept free of the penalty."
+            },
+            {
+              "label": "Expand the loss",
+              "lines": [
+                "J(b) = C − 2b xᵀy + (xᵀx + λ)b²",
+                "= C − 16b + (4 + λ)b²",
+                "J′(b) = −16 + 2(4 + λ)b",
+                "b̂ = 8/(4 + λ)"
+              ],
+              "note": "For λ ≥ 0 the curvature is 2(4 + λ) > 0. The unknown constant C cancels from the derivative and every loss difference."
+            },
+            {
+              "label": "Verify the minimum at λ = 4",
+              "lines": [
+                "J(b) = C − 8 + 8(b − 1)²",
+                "J(1) = C − 8,     J(2) = C",
+                "b̂(0) = 2,     b̂(12) = 1/2"
+              ],
+              "note": "Relative to b = 2, b = 1 adds 4 to RSS and saves 12 in penalty. For RSS/(2n) + γb²/2 the same fit uses λ = nγ on the same inputs."
+            }
+          ]
+        }
       },
       {
         "id": 32,
@@ -976,7 +1165,39 @@
           ]
         ],
         "summary": "The loss is 2.5 at weight 1. A gradient of −5 means that a small increase in weight lowers the loss.",
-        "comparison": "At w = 1.5, the residual (−0.5, −1) gives half squared loss (0.25 + 1)/2 = 0.625. Each input column contributes its own dot product with the residual."
+        "comparison": "At w = 1.5, the residual (−0.5, −1) gives half squared loss (0.25 + 1)/2 = 0.625. Each input column contributes its own dot product with the residual.",
+        "solution": {
+          "title": "Follow a gradient step to the minimum",
+          "steps": [
+            {
+              "label": "Write the one-parameter loss",
+              "lines": [
+                "L(w) = [(w − 2)² + (2w − 4)²]/2",
+                "= 5(w − 2)²/2",
+                "L′(w) = 5(w − 2)"
+              ],
+              "note": "At w = 1 the residual is (−1, −2)ᵀ and the slope of the loss is −5."
+            },
+            {
+              "label": "Choose the step size",
+              "lines": [
+                "w₁ = 1 − η(−5) = 1 + 5η",
+                "L(w₁) = 5(5η − 1)²/2",
+                "η = 1/5     ⇒     w₁ = 2"
+              ],
+              "note": "The reciprocal curvature reaches the minimum in one step in this scalar problem. At η = 2/5 the loss returns to its initial value."
+            },
+            {
+              "label": "Include a ridge term",
+              "lines": [
+                "J(w) = L(w) + λw²/2",
+                "J′(w) = (5 + λ)w − 10",
+                "ŵ = 10/(5 + λ)"
+              ],
+              "note": "At λ = 5 the optimum moves to 1. The residual gradient of −5 and the penalty gradient of +5 cancel there."
+            }
+          ]
+        }
       },
       {
         "id": 33,
@@ -1481,7 +1702,39 @@
           ]
         ],
         "summary": "The leading direction keeps 99.01% of training variation and misses the entire simulated predictive signal.",
-        "comparison": "Omitting z loses four entries of magnitude one. Held-out mean squared error uses a separate sample and denominator, so a reconstruction gain need not improve predictions."
+        "comparison": "Omitting z loses four entries of magnitude one. Held-out mean squared error uses a separate sample and denominator, so a reconstruction gain need not improve predictions.",
+        "solution": {
+          "title": "Compare variance retained with error minimized",
+          "steps": [
+            {
+              "label": "Use the four training contrasts",
+              "lines": [
+                "x = (10, 10, −10, −10)ᵀ",
+                "z = (1, −1, 1, −1)ᵀ,     y = z",
+                "xᵀz = 0,     xᵀx = 400,     zᵀz = 4"
+              ],
+              "note": "With unscaled columns, rank one keeps the x direction. It captures 400/404 of the variation and no response cross-product."
+            },
+            {
+              "label": "Minimize using x alone",
+              "lines": [
+                "RSS(b) = ‖y − bx‖² = 4 + 400b²",
+                "RSS′(b) = 800b     ⇒     b̂ = 0",
+                "MSE = 4/4 = 1"
+              ],
+              "note": "For every test response of ±1 the zero prediction incurs one squared unit of error."
+            },
+            {
+              "label": "Restore the low-variance column",
+              "lines": [
+                "RSS(b,c) = ‖z − bx − cz‖²",
+                "= 400b² + 4(1 − c)²",
+                "b̂ = 0,     ĉ = 1"
+              ],
+              "note": "Both squares vanish. The construction y = z also holds in the test rows, so their MSE falls to zero."
+            }
+          ]
+        }
       },
       {
         "id": 49,

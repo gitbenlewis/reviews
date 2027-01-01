@@ -52,6 +52,12 @@ const go = (hash,label,cls='link') => `<a href="#${hash}" class="${cls}">${safe(
 const jump = (kind,id,label,cls) => go(`${kind}/${num(id)}`, label, cls);
 const mark = (text, cls='eyebrow') => `<p class="${cls}">${safe(text)}</p>`;
 const lead = (tag,title,intro) => `<div class="lead">${mark(tag)}<h1>${safe(title)}</h1>${intro?`<p>${safe(intro)}</p>`:''}</div>`;
+function equationSteps(steps){
+  return steps.map(({label,lines,note})=>`<div class="algebra">
+    <h3>${safe(label)}</h3>
+    <div class="equations">${lines.map(line=>`<div>${safe(line.replace(/ {3,}/g,' '))}</div>`).join('')}</div>
+    <p>${safe(note)}</p></div>`).join('');
+}
 const details = (title,body,open=false) => `<details${open?' open':''}><summary>${safe(title)}</summary><div class="inside">${body}</div></details>`;
 const formula = lines => `<div class="formula">${lines.map(line=>`<div>${safe(line)}</div>`).join('')}</div>`;
 const note = (title,text,cls='tip') => `<div class="${cls}"><strong>${safe(title)}</strong><p>${safe(text)}</p></div>`;

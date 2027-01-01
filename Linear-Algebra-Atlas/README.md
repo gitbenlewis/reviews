@@ -20,6 +20,12 @@ These are original calculations from public extracts, separate from the source s
 Open the HTML in a modern browser with JavaScript enabled. The calculations run locally.
 
 
+## Worked equations
+
+The [one-predictor calculation](index.html#lesson/31) minimizes unscaled RSS + λb². With xᵀx = 4 and xᵀy = 8, λ = 4 reduces the slope from 2 to 1. In the [two-predictor comparison](index.html#lab/13), change λ to see the normal equations, elimination, residual sum of squares and penalty. The training intercept remains 3.
+
+Eight methods include expandable derivations. The [guide](output/pdf/Linear-Algebra-reference-guide.pdf#page=106) collects them on pages 106–109 and compares two fitted ridge systems on page 110.
+
 ## Downloads and code
 
 1. [Printable reference guide](output/pdf/Linear-Algebra-reference-guide.pdf) includes the opening calculation, notation key, worked calculations, figures, case studies, reproducible examples and source locators.

@@ -1,12 +1,18 @@
 # Regression Atlas validation report
 
-**31 December 2026 UTC** · Local reproducibility checks on macOS arm64. The evidence horizon remains 29 December 2026. Local tests establish neither deployment nor clinical validity.
+**1 January 2027 UTC** · Local reproducibility checks on macOS arm64. The evidence horizon remains 29 December 2026. Local tests establish neither deployment nor clinical validity.
 
-## Forecast and survival comparisons
+## Worked equations
+
+1. At λ = 1, the four-row ridge calculation gives an intercept of 10, slope of 1.5 and objective of 13/8 + 1.5²/2 = 2.75. The browser values agreed with direct residual calculations at all six penalty values and every 0.05 slope increment from 0 to 3.5.
+2. The six-predictor checks used unrounded full-sample coefficients. Across 48 fits the maximum absolute discrepancy in the optimality conditions was below 1.6 × 10⁻⁹, including the subgradient interval at zero. The original coefficients, predictions, fold assignments and validation scores were unchanged. The component example reproduced the narrow-signal ridge test RMSE of 0.268 on 80 separate rows.
+3. The 127-page guide has 1,409 internal link annotations. All resolved, including the links between each of the 20 methods and its working. Extracted calculations matched the reader. Browser checks opened every worked panel at widths from 320 to 1,440 CSS pixels and tested the three interactive analyses with networking disabled. All 36 chapter tests passed.
+
+## Forecast and survival comparisons · 31 December edition
 
 1. An independent reconstruction of the 184 paired errors used the lagged daily totals and a fit frozen on 30 June. The previous-day and previous-week inputs assume complete reporting each morning. The zero-error reconstruction uses two same-day counts and is ineligible. Fitting a revised model after viewing the reserved dates makes its assessment on those dates exploratory.
 2. An explicit Efron risk-set calculation on the 228 NCCTG records reproduced the adjusted female-to-male hazard ratio of 0.599 and Wald interval of 0.431 to 0.831. The 165 events use status 2. The clinical time origin is unspecified in the R dictionary. The 54 deaths at cutoff in the fictional AML example belong to a different analysis.
-3. The current guide contains 115 pages. Its 1,229 internal links resolved and its external annotations include all 100 bibliography destinations. Extracted text matched each method’s title, lead, explanations, equation notes, worked example and limits. Both ZIPs passed integrity and offline download checks. Browser tests covered 83 routes at each of 320, 390, 768, 931, 1,280, 1,440, 1,536 and 1,920 CSS pixels. A 640 by 450 viewport at device scale 2 approximated 200% zoom. These are emulations in Chrome 159.
+3. That edition’s guide contained 115 pages. Its 1,229 internal links resolved and its external annotations include all 100 bibliography destinations. Extracted text matched each method’s title, lead, explanations, equation notes, worked example and limits. Both ZIPs passed integrity and offline download checks. Browser tests covered 83 routes at each of 320, 390, 768, 931, 1,280, 1,440, 1,536 and 1,920 CSS pixels. A 640 by 450 viewport at device scale 2 approximated 200% zoom. These are emulations in Chrome 159.
 4. Some providers restricted automated access. The Cox paper supports the model through its publisher abstract. The R survival manual documents ties and diagnostics. For TRIPOD+AI, the official expanded checklist supplies the reporting items. No independent human or external peer review is claimed.
 
 ## Checks from the 29 December edition

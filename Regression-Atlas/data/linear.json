@@ -466,7 +466,37 @@
       ],
       "lab": 2,
       "primary": "A15",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "The cost minimum shifts from 90 to 130 slots",
+        "steps": [
+          {
+            "label": "Compare the slopes",
+            "lines": [
+              "D = 80, 90, 130",
+              "C(q) = Σ [3(D − q)₊ + (q − D)₊]"
+            ],
+            "note": "Each unmet slot costs three and each spare slot costs one. The positive part u₊ equals max(u, 0). Equal scenario probabilities let us minimize the sum."
+          },
+          {
+            "label": "Locate the change of sign",
+            "lines": [
+              "80 < q < 90     C′ = 1 − 6 = −5",
+              "90 < q < 130     C′ = 2 − 3 = −1",
+              "q > 130     C′ = 3"
+            ],
+            "note": "Below 80 the slope is −9. The cost keeps falling past the median and starts rising at 130."
+          },
+          {
+            "label": "Evaluate the decision",
+            "lines": [
+              "C(90) = 10 + 3 × 40 = 130",
+              "C(130) = 50 + 40 = 90"
+            ],
+            "note": "Expected cost falls from 43.33 to 30. Equal penalties would put the change of sign at the median, 90."
+          }
+        ]
+      }
     },
     {
       "id": 5,
@@ -579,7 +609,38 @@
       ],
       "lab": 3,
       "primary": "A7",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Fit the line by minimizing squared residuals",
+        "steps": [
+          {
+            "label": "Remove the intercept",
+            "lines": [
+              "RSS = Σ(yᵢ − a − bxᵢ)²",
+              "∂RSS/∂a = −2Σ(yᵢ − a − bxᵢ)",
+              "a = ȳ − bx̄ = 3 − 2b"
+            ],
+            "note": "Setting the derivative to zero forces the line through (2, 3). Centering leaves x deviations (−1, 0, 1) and y deviations (−1, −1, 2)."
+          },
+          {
+            "label": "Minimize over the slope",
+            "lines": [
+              "RSS(b) = (b − 1)² + 1 + (2 − b)²",
+              "= 2b² − 6b + 6",
+              "RSS′(b) = 4b − 6 = 0"
+            ],
+            "note": "The second derivative is 4. The unique minimizer is b = 1.5, so a = 3 − 2 × 1.5 = 0."
+          },
+          {
+            "label": "Check the minimum",
+            "lines": [
+              "RSS(b) = 1.5 + 2(b − 1.5)²",
+              "RSS(1.5) = 0.25 + 1 + 0.25 = 1.5"
+            ],
+            "note": "A half-unit slope change adds 0.5 minutes squared after refitting the intercept."
+          }
+        ]
+      }
     },
     {
       "id": 7,
@@ -675,7 +736,47 @@
       ],
       "lab": 3,
       "primary": "A8",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "A flat direction in the least squares loss",
+        "steps": [
+          {
+            "label": "Reduce two coefficients to one",
+            "lines": [
+              "z = x,     s = b₁ + b₂",
+              "ŷ = a + sx,     a = 3 − 2s",
+              "RSS = 1.5 + 2(s − 1.5)²"
+            ],
+            "note": "With x = (1, 2, 3) and y = (2, 2, 5), all pairs with sum 1.5 attain the same minimum."
+          },
+          {
+            "label": "Choose a split at fixed s",
+            "lines": [
+              "b₁ = t,     b₂ = s − t",
+              "b₁² + b₂² = 2(t − s/2)² + s²/2"
+            ],
+            "note": "The shortest pair at s = 1.5 is (0.75, 0.75). A positive ridge penalty also changes the fitted sum when s is free."
+          },
+          {
+            "label": "Change the second counter",
+            "lines": [
+              "ŷ = 1.5x + b₂(z − x)",
+              "x = 2,     z = 2.05",
+              "b₂ = 10     ⇒     ŷ = 3.5"
+            ],
+            "note": "With b₂ = 0 the prediction stays at 3. Agreement in training hides the difference."
+          },
+          {
+            "label": "Let ridge choose the total",
+            "lines": [
+              "Q(s) = RSS(s)/6 + λs²/4",
+              "Q′(s) = 2(s − 1.5)/3 + λs/2",
+              "s = 6/(4 + 3λ)"
+            ],
+            "note": "At λ = 1, the fitted total is 6/7, both slopes are 3/7 and the intercept is 9/7. This uses the original unscaled job counts. Changing their units would change the trade-off."
+          }
+        ]
+      }
     },
     {
       "id": 9,
@@ -833,7 +934,40 @@
       ],
       "lab": 4,
       "primary": "A13",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Separate the fitted slope from its uncertainty",
+        "steps": [
+          {
+            "label": "Minimize the residual loss",
+            "lines": [
+              "mⱼ = 10j,     d = (1, 2, 4)",
+              "yⱼ = mⱼ ± dⱼ",
+              "RSS = 42 + 2 Σ(mⱼ − a − bj)²"
+            ],
+            "note": "At j = 1, 2, 3 the two deviations about each mean cancel. Setting a = 0 and b = 10 removes every adjustable term. Positive weights shared within each pair leave this particular line unchanged."
+          },
+          {
+            "label": "Compute the conventional SE",
+            "lines": [
+              "Sxx = 2(1² + 0² + 1²) = 4",
+              "s² = 42/(6 − 2) = 10.5",
+              "SE = √(10.5/4) ≈ 1.62"
+            ],
+            "note": "The usual calculation assumes a common error variance. The six observations leave four residual degrees of freedom."
+          },
+          {
+            "label": "Use leverage-adjusted residuals",
+            "lines": [
+              "hᵢ = 1/6 + (xᵢ − 2)²/4",
+              "V = Σ[(xᵢ − 2)eᵢ/(1 − hᵢ)]²/4²",
+              "= (2 + 32)/[16(7/12)²]",
+              "SE = √V ≈ 2.50"
+            ],
+            "note": "Only the end pairs contribute to the HC3 slope variance. Each has leverage 5/12 per observation. The slope stays at ten. Two repeats per input give little information about the variance pattern."
+          }
+        ]
+      }
     },
     {
       "id": 12,
@@ -1147,7 +1281,36 @@
       ],
       "lab": 7,
       "primary": "A21",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Recover the logit and apply the odds ratio",
+        "steps": [
+          {
+            "label": "Fit a constant probability",
+            "lines": [
+              "L(p) = −q ln p − (1 − q) ln(1 − p)",
+              "L′(p) = (p − q) / [p(1 − p)]"
+            ],
+            "note": "For a group with event fraction q between zero and one, average log loss falls until p = q and rises afterward. Use q = 0.10 as an illustration."
+          },
+          {
+            "label": "Shift log odds",
+            "lines": [
+              "p₀ = 0.1     ⇒     odds₀ = 1/9",
+              "η₁ = ln(1/9) + ln 2 = ln(2/9)"
+            ],
+            "note": "The coefficient ln 2 is stipulated. One baseline probability alone cannot estimate it."
+          },
+          {
+            "label": "Invert the link",
+            "lines": [
+              "p₁ = (2/9)/(1 + 2/9) = 2/11",
+              "p₁ − p₀ ≈ 0.0818"
+            ],
+            "note": "The same shift applied to even odds gives 2/(1 + 2) = 2/3. It is the change in log odds that stays constant."
+          }
+        ]
+      }
     },
     {
       "id": 18,
@@ -1269,7 +1432,38 @@
       ],
       "lab": 8,
       "primary": "A24",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Estimate the Poisson rates from the likelihood",
+        "steps": [
+          {
+            "label": "Group the exposure terms",
+            "lines": [
+              "μᵢ = Tᵢr,     η = ln r",
+              "L(η) = Σ[Tᵢ exp(η) − yᵢη]"
+            ],
+            "note": "In each team the Poisson negative log likelihood drops terms independent of the rate. The log exposure is a fixed offset."
+          },
+          {
+            "label": "Set the score to zero",
+            "lines": [
+              "L′(η) = exp(η)ΣTᵢ − Σyᵢ",
+              "r = Σyᵢ / ΣTᵢ",
+              "L″(η) = exp(η)ΣTᵢ > 0"
+            ],
+            "note": "Positive total counts give a finite minimum. With no events the rate approaches zero as η tends to −∞."
+          },
+          {
+            "label": "Translate rates to coefficients",
+            "lines": [
+              "Team A     (4 + 11)/30 = 0.5",
+              "Team B     (11 + 19)/30 = 1",
+              "β₀ = ln 0.5,     β₁ = ln(1/0.5)"
+            ],
+            "note": "At 20 weeks for A, exp(ln 20 + ln 0.5) = 10. Team B needs only 10 weeks for the same expectation."
+          }
+        ]
+      }
     },
     {
       "id": 20,
@@ -1388,7 +1582,38 @@
       ],
       "lab": 9,
       "primary": "A26",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Separate irreducible error from squared bias",
+        "steps": [
+          {
+            "label": "Find the best constant",
+            "lines": [
+              "R(c) = [(8 − c)² + (12 − c)²]/2",
+              "= 4 + (c − 10)²",
+              "R′(c) = 2(c − 10)"
+            ],
+            "note": "The minimum of 4 at c = 10 is the fresh-response variance. Even a perfect estimate of the mean leaves that error."
+          },
+          {
+            "label": "Average over fitted values",
+            "lines": [
+              "E[(Ĉ − 10)²] = Var(Ĉ) + (E[Ĉ] − 10)²",
+              "E[R(Ĉ)] = 4 + Var(Ĉ) + bias²"
+            ],
+            "note": "Expand Ĉ − 10 around its mean. The cross term averages to zero. The new outcome is independent of the training draw at this input."
+          },
+          {
+            "label": "Compare three rules",
+            "lines": [
+              "Always 8     4 + 0 + 4 = 8",
+              "8, 8, 10, 10     4 + 1 + 1 = 6",
+              "6, 14, 6, 14     4 + 16 + 0 = 20"
+            ],
+            "note": "The middle rule reduces variance by 15 relative to the last rule at the cost of one additional unit of squared bias."
+          }
+        ]
+      }
     },
     {
       "id": 22,
@@ -1399,9 +1624,9 @@
         "Center and scale each predictor using training rows. Otherwise, measuring the same distance in meters or kilometers changes the cost of its coefficient. Leave the intercept unpenalized so the fitted level can track the outcome mean."
       ],
       "formula": "Minimize RSS/(2n) + λ Σ bⱼ²/2",
-      "math": "The sum covers slopes. With one centered column x having mean square 1, let z = Σ xᵢyᵢ ÷ n. Differentiating gives b − z + λb = 0, so b = z ÷ (1 + λ). A positive λ shrinks the slope. In several dimensions the fit shrinks most along directions with little predictor variation, such as the difference of nearly identical counters.",
-      "worked": "Use illustrative inputs −1, −1, 1, 1 and outcomes 6, 8, 12, 14. The intercept is 10 and z = 3. At λ = 1 the slope falls to 1.5. For x = 1 the prediction moves from 13 to 11.5. With z = 3 and λ = 2, the slope is 3/(1 + 2) = 1. In the unscaled residual-sum-of-squares convention, n = 80 and λ = 0.25 correspond to a ridge penalty of 20.",
-      "caution": "Compare validation errors before adopting shrinkage. The scikit-learn Ridge objective uses RSS plus alpha times the squared slopes. Multiply our objective by 2n to get alpha = nλ, or 4 in this example.",
+      "math": "For a centered predictor with mean square one, z = Σxᵢyᵢ/n is the least squares slope. Ridge divides z by 1 + λ. With several predictors, shrinkage is strongest along low-variance directions such as the difference of nearly identical counters.",
+      "worked": "For x = (−1, −1, 1, 1) and y = (6, 8, 12, 14), the intercept is 10 and the unpenalized slope is 3. At λ = 1 the slope falls to 1.5. The prediction at x = 1 moves from 13 to 11.5. At λ = 2 the slope falls to 1.",
+      "caution": "Choose λ using validation error. The scikit-learn Ridge objective is RSS + alpha × Σbⱼ². Multiplying the displayed objective by 2n gives alpha = nλ. Four rows at λ = 1 give alpha = 4. A separate fit with 80 rows at λ = 0.25 uses alpha = 20.",
       "figure": {
         "title": "One standardized slope",
         "labels": [
@@ -1433,11 +1658,59 @@
         "A15",
         "A16",
         "A27",
-        "A33"
+        "A33",
+        "D8"
       ],
       "lab": 10,
       "primary": "A27",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Minimize the ridge loss",
+        "steps": [
+          {
+            "label": "Fit the intercept without a penalty",
+            "lines": [
+              "x = (−1, −1, 1, 1)",
+              "y = (6, 8, 12, 14),     n = 4",
+              "Q(a,b) = Σ(yᵢ − a − bxᵢ)²/8 + λb²/2",
+              "∂Q/∂a = a + bx̄ − ȳ = a − 10"
+            ],
+            "note": "The predictor has mean zero and mean square one. Setting the intercept derivative to zero gives a = 10 for every b."
+          },
+          {
+            "label": "Expand the four residuals",
+            "lines": [
+              "y − 10 = (−4, −2, 2, 4)",
+              "RSS(b) = (b − 4)² + (b − 2)²",
+              "             + (2 − b)² + (4 − b)²",
+              "= 40 − 24b + 4b²"
+            ],
+            "note": "The cross-product is 4 + 2 + 2 + 4 = 12, so z = 12/4 = 3. The term −24b comes from −2 × 12b."
+          },
+          {
+            "label": "Minimize at fixed λ",
+            "lines": [
+              "Q(b) = (40 − 24b + 4b²)/8 + λb²/2",
+              "= 5 − 3b + (1 + λ)b²/2",
+              "Q′(b) = (1 + λ)b − 3 = 0",
+              "b̂ = 3/(1 + λ),     Q″(b) = 1 + λ"
+            ],
+            "note": "For λ ≥ 0 the curvature is positive. The stationary point is the unique minimum. At λ = 1 the fitted slope is 3/2."
+          },
+          {
+            "label": "Verify the trade-off at λ = 1",
+            "lines": [
+              "Q(b) = 5 − 3b + b²",
+              "= (b − 1.5)² + 2.75",
+              "RSS(1.5) = 2(2.5² + 0.5²) = 13",
+              "Q(1.5) = 13/8 + 1.5²/2 = 2.75",
+              "Q(3) = 4/8 + 3²/2 = 5"
+            ],
+            "note": "Moving from 3 to 1.5 adds 1.125 to the error term and saves 3.375 in penalty. The net decrease is 2.25. The prediction at x = 1 is 10 + 1.5 = 11.5."
+          }
+        ]
+      },
+      "duplicate": "With two identical copies of x, a positive penalty splits their total slope s equally. The loss becomes 5 − 3s + s²/2 + λs²/4. Its derivative vanishes at s = 3/(1 + λ/2). At λ = 1 each slope is 1. Duplicating a column halves the effective penalty on its total."
     },
     {
       "id": 23,
@@ -1495,7 +1768,38 @@
       ],
       "lab": 12,
       "primary": "A27",
-      "origin": "Simulation"
+      "origin": "Simulation",
+      "solution": {
+        "title": "Minimize on each side of the lasso threshold",
+        "steps": [
+          {
+            "label": "Keep the same squared error",
+            "lines": [
+              "RSS(b) = 40 − 24b + 4b²",
+              "Q(b) = 5 − 3b + b²/2 + λ|b|"
+            ],
+            "note": "Pair x = (−1, −1, 1, 1) with y = (6, 8, 12, 14). The intercept stays at 10. The absolute-value term has a corner at zero."
+          },
+          {
+            "label": "Check the two smooth branches",
+            "lines": [
+              "b > 0     Q′ = b − 3 + λ",
+              "b < 0     Q′ = b − 3 − λ",
+              "λ = 1     ⇒     b̂ = 3 − 1 = 2"
+            ],
+            "note": "The negative branch would require b = 4, contradicting b < 0. At b = 2, RSS = 8 and Q = 8/8 + 2 = 3."
+          },
+          {
+            "label": "Check the corner",
+            "lines": [
+              "Q′(0−) = −3 − λ",
+              "Q′(0+) = −3 + λ",
+              "λ ≥ 3     ⇒     Q′(0−) ≤ 0 ≤ Q′(0+)"
+            ],
+            "note": "At λ = 3 the minimum is exactly zero in slope. In general b̂ = sign(z) max(|z| − λ, 0), so z = −2 and λ = 0.5 give −1.5."
+          }
+        ]
+      }
     },
     {
       "id": 24,
@@ -1558,11 +1862,44 @@
         "A6",
         "A15",
         "A27",
-        "A29"
+        "A29",
+        "D9"
       ],
       "lab": 10,
       "primary": "A29",
-      "origin": "Simulation"
+      "origin": "Simulation",
+      "solution": {
+        "title": "Fit the elastic net and select a penalty",
+        "steps": [
+          {
+            "label": "Separate the two penalties",
+            "lines": [
+              "α = 1/2,     λ = 1,     z = 3",
+              "Q(b) = 5 − 3b + b²/2 + b²/4 + |b|/2"
+            ],
+            "note": "For x = (−1, −1, 1, 1) and y = (6, 8, 12, 14), the intercept is 10. The penalty splits its weight between the absolute and half-squared slope."
+          },
+          {
+            "label": "Solve for the nonzero slope",
+            "lines": [
+              "Q′(0+) = −3 + 1/2 < 0",
+              "b > 0     Q′(b) = 1.5b − 2.5",
+              "b̂ = 2.5/1.5 = 5/3",
+              "Q(b̂) = 35/12 ≈ 2.9167"
+            ],
+            "note": "The positive branch is convex and the derivative to the left of zero is negative. The slope lies between ridge at 1.5 and lasso at 2."
+          },
+          {
+            "label": "Use held-out losses to choose λ",
+            "lines": [
+              "Mean MSE = Σ MSEₖ / 5 = 0.5944",
+              "SE = SD(MSEₖ) / √5 ≈ 0.0947",
+              "Limit ≈ 0.5944 + 0.0947 = 0.6891"
+            ],
+            "note": "The separate six-predictor simulation minimizes validation error at 0.04. The largest λ within the limit is 0.12. At 0.3 the error is already 0.7374."
+          }
+        ]
+      }
     },
     {
       "id": 25,
@@ -1608,11 +1945,54 @@
         "A6",
         "A15",
         "A30",
-        "A31"
+        "A31",
+        "D8"
       ],
       "lab": 11,
       "primary": "A30",
-      "origin": "Simulation"
+      "origin": "Simulation",
+      "solution": {
+        "title": "Recover the ridge error on the narrow signal",
+        "steps": [
+          {
+            "label": "Keep the original units",
+            "lines": [
+              "XᵀX = diag(2000, 12.8)",
+              "Xᵀu ≈ (32.90260, 64.20533)ᵀ",
+              "uᵀu ≈ 326.56353"
+            ],
+            "note": "The two centered columns are orthogonal. Their squared lengths are 80 × 25 and 80 × 0.16. Subtract the training mean 0.03242 from y to get u, using full precision for the fit."
+          },
+          {
+            "label": "Penalize both slopes",
+            "lines": [
+              "J = ‖u − Xb‖² + b₁² + b₂²",
+              "∇J = 2[(XᵀX + I)b − Xᵀu] = 0",
+              "b₁ ≈ 32.90260/2001 ≈ 0.01644",
+              "b₂ ≈ 64.20533/13.8 ≈ 4.65256"
+            ],
+            "note": "The diagonal entries are positive, giving a unique minimum. The unscaled penalty is one. On the average-loss scale the corresponding λ is 1/80."
+          },
+          {
+            "label": "Compare shrinkage by direction",
+            "lines": [
+              "wide     2000/2001 ≈ 0.9995",
+              "narrow     12.8/13.8 ≈ 0.9275",
+              "J ≈ 5.65673 + 21.64659 ≈ 27.30332"
+            ],
+            "note": "These fractions multiply the ordinary slopes. The narrow slope falls from 5.01604 to 4.65256. This is the direction carrying the simulated signal."
+          },
+          {
+            "label": "Score the separate 80 test rows",
+            "lines": [
+              "Σ(yᵢ − ŷᵢ)² ≈ 5.73982",
+              "RMSE ≈ √(5.73982/80) ≈ 0.268",
+              "OLS RMSE ≈ √0.06358 ≈ 0.252"
+            ],
+            "note": "The predictions use the training intercept and slopes. Test error excludes the penalty. Both components together span the original predictors, explaining the match between PCR with two scores and ordinary least squares."
+          }
+        ]
+      }
     }
   ],
   "terms": [

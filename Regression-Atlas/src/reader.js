@@ -135,13 +135,101 @@ function lessonIndex(k) {
     ${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="index-entry" href="#lesson/${l.id}"><div><strong>${e(l.title)}</strong><small>${e(l.lead)}</small></div><i>↗</i></a>`).join('')}</section>`:'').join('')}
     ${k?link(k<10?'lessons/'+(k+1):'labs',k<10?parts[k][0]+' →':'All analyses →','primary'):''}</div></div>`;
 }
+function workedSteps(steps){
+  return steps.map(({label,lines,note})=>`<div class="algebra">
+    <h4>${e(label)}</h4>
+    <div class="equations">${lines.map(line=>`<div>${formulaMarkup(line.trim().replace(/ {3,}/g,' '))}</div>`).join('')}</div>
+    <p>${e(note)}</p></div>`).join('');
+}
+function workedEquations(solution,extra=''){
+  return `<details class="solution"${state.get('working')==='1'?' open':''}><summary><span class="eyebrow">Worked equations</span> ${e(solution.title)}</summary>
+    <div class="steps">${workedSteps(solution.steps)}</div>${extra}</details>`;
+}
+
+// For the four observations in method 22, RSS = 4 + 4(b − 3)² after fitting the intercept.
+function ridgeTerms(lambda,b){
+  const error=(1+(b-3)**2)/2, penalty=lambda*b*b/2;
+  return {error,penalty,total:error+penalty};
+}
+function ridgeCurve(lambda,b){
+  const best=3/(1+lambda), objective=s=>ridgeTerms(lambda,s).total;
+  const step=Math.ceil(Math.max(objective(0),objective(3.5))/4);
+  const x=s=>37+96*s, y=q=>207-45*q/step;
+  const line=(b1,q1,b2,q2)=>`<line x1="${x(b1)}" x2="${x(b2)}" y1="${y(q1)}" y2="${y(q2)}"/>`;
+  // A quadratic Bézier reproduces the exact parabola using its tangent at b = 0.
+  const curve=l=>`M${x(0)} ${y(5)} Q${x(1.75)} ${y(5-3*1.75)} ${x(3.5)} ${y(ridgeTerms(l,3.5).total)}`;
+  return `<svg viewBox="0 0 396 259" class="loss-curve" role="img" aria-labelledby="loss-title"><title id="loss-title">${e(
+      'Objective versus slope at λ = '+lambda+'. The minimum is '+labelNum(objective(best))+' at b = '+labelNum(best)+'. The selected slope '+labelNum(b)+' gives '+labelNum(objective(b))+'.')}</title>
+    <g stroke="#d2ddd4">${seq(5).map(i=>line(0,i*step,3.5,i*step)).join('')}</g>
+    <g text-anchor="end">${seq(5).map(i=>`<text x="27" y="${y(i*step)+5}">${i*step}</text>`).join('')}</g>
+    <g text-anchor="middle">${seq(8).map(i=>`<text x="${x(i/2)}" y="229">${i/2}</text>`).join('')}
+    <text x="205" y="253">Slope b</text></g>
+    <g fill="none">
+      <path d="${curve(0)}" stroke="#647873" stroke-dasharray="5 4" stroke-width="2"/>
+      <path d="${curve(lambda)}" stroke="#076552" stroke-width="3"/>
+      <g stroke="#076552" stroke-dasharray="3 3">${line(best,0,best,objective(best))}</g>
+      <circle cx="${x(best)}" cy="${y(objective(best))}" r="6.5" fill="#fffef9" stroke="#076552" stroke-width="3"/>
+      ${b===best?'':`<g stroke="#ad411d" stroke-width="1.5">${line(b,0,b,objective(b))}</g>`}
+      <circle cx="${x(b)}" cy="${y(objective(b))}" r="4" fill="#ad411d"/>
+    </g></svg>`;
+}
+function ridgeComparison(lambda,b){
+  const best=3/(1+lambda), {error,penalty,total}=ridgeTerms(lambda,b);
+  const gap=(1+lambda)*(b-best)**2/2, value=n=>Number(n.toFixed(6));
+  return `<div class="loss-derivative">Q′(b) = ${lambda===0?'':labelNum(1+lambda)}b − 3 = 0  ⇒  b̂ = 3/${labelNum(1+lambda)} = ${labelNum(best)}</div>
+    <dl class="loss-values">
+    <div><dt>RSS / 8</dt><dd>${value(error)}</dd></div>
+    <div><dt>λb² / 2</dt><dd>${value(penalty)}</dd></div>
+    <div><dt>Total Q</dt><dd>${value(total)}</dd></div></dl>
+    <p>${gap===0?'Minimum at b = '+labelNum(best)+'.':'At b = '+labelNum(b)+', Q is '+value(gap)+' above its minimum of '+labelNum(ridgeTerms(lambda,best).total)+' at b = '+labelNum(best)+'.'}
+    At x = 1 the prediction is ${labelNum(10+b)}.</p>`;
+}
+function lossComparison(k){
+  const choices=[[22,'Ridge','1.5'],[23,'Lasso','2'],[24,'Elastic net (α = ½)','5/3']];
+  return '<p class="loss-links">Same four rows at λ = 1 '+choices.map(([id,label,slope])=>{
+    const text=label+' · '+slope;
+    return id===k?'<strong>'+text+'</strong>':link('lesson/'+id+'?working=1',text);
+  }).join('  /  ')+'</p>';
+}
+function ridgeExplorer(figure){
+  return `<section class="ridge-compare"><div>
+    <h3>Where the minimum moves</h3>
+    <p>The minimum balances the error RSS/8 and the penalty λb²/2. Moving b by Δ from that slope costs (1 + λ)Δ²/2.</p>
+    <div class="slope-controls"><label>Penalty λ<select id="ridge-lambda">${figure.labels.map(v=>
+      `<option${v==='1'?' selected':''}>${e(v)}</option>`).join('')}</select></label>
+    <div><label for="ridge-slope">Slope b</label> <output id="ridge-value" for="ridge-slope">1.5</output><input id="ridge-slope" type="range" min="0" max="3.5" step="0.05" value="1.5"></div></div>
+    <div id="ridge-report" aria-live="polite" aria-atomic="true">${ridgeComparison(1,1.5)}</div>
+    <button type="button" class="reset-slope" id="ridge-fit">Use minimizing slope</button>
+    </div><figure class="loss-plot">
+    <figcaption class="loss-key"><span>Penalized loss Q</span><span>RSS / 8</span></figcaption>
+    <div id="ridge-curve">${ridgeCurve(1,1.5)}</div>
+    <p class="caption">The ring marks the minimum. The orange point is the selected slope. At λ = 0 the curves coincide.</p>
+    </figure></section>`;
+}
+function moveRidge(minimize){
+  const lambda=Number($('#ridge-lambda').value), slope=$('#ridge-slope');
+  if(minimize)slope.value=3/(1+lambda);
+  const b=Number(slope.value);
+  $('#ridge-value').value=labelNum(b);
+  $('#ridge-curve').innerHTML=ridgeCurve(lambda,b);
+  $('#ridge-report').innerHTML=ridgeComparison(lambda,b);
+}
+
+function lessonWorking(l){
+  const duplicate=l.id===22?ridgeExplorer(l.figure)+
+    `<p>${e(l.duplicate)} ${link('lesson/8?working=1','Derive the split →')}</p>`:'';
+  const compare=[22,23,24].includes(l.id)?lossComparison(l.id):'';
+  return workedEquations(l.solution,duplicate+compare);
+}
+
 function lesson(l){
   const p=Math.floor((l.id-1)/5);
   return `<nav class="crumb">${link('lessons','Methods')} <span>/</span> ${link('lessons/'+(p+1),parts[p][0])}</nav>
     <article><div class="lesson-heading">${section(l.origin,l.title,l.lead)}${evidenceAt(l.primary)}</div>
     <div class="lesson-spread"><div class="prose">${l.explain.map(v=>'<p>'+e(v)+'</p>').join('')}
     <div class="formula">${formulaMarkup(l.formula)}</div>
-    <details><summary>How the equation works</summary><p>${e(l.math)}</p></details></div>
+    ${l.solution?`<p class="principle">${e(l.math)}</p>`:`<details><summary>How the equation works</summary><p>${e(l.math)}</p></details>`}</div>
+    ${l.solution?lessonWorking(l):''}
     <aside>${plot(l.figure)}<div class="callout"><span class="eyebrow">Worked example</span><p>${e(l.worked)}</p></div></aside></div>
     <div class="reading-end">${note('Interpretation and limits',l.caution,'warn')}
     <div class="lab-jump"><div><span class="eyebrow">Interactive analysis</span><h3>${e(D.labs[l.lab-1].title)}</h3></div>
@@ -314,6 +402,11 @@ function refresh(key,value,node){
     state.set('slope',String((y-2)/2));
     state.set('intercept',String(+((4+y)/3-(y-2)).toFixed(4)));
   }
+  const panel=main.querySelector('details.solution');
+  if(key!==null&&panel){
+    if(panel.open)state.set('working','1');
+    else state.delete('working');
+  }
   replaceFragment();
   const open=key===null?[]:[...main.querySelectorAll('details')].map(el=>el.open);
   const html=render();
@@ -353,7 +446,8 @@ function saveFile(name,blob){
 main.addEventListener('click',event=>{
   const b=event.target.closest('button');
   if(!b)return;
-  if(b.hasAttribute('data-reset'))refresh(null,null,b);
+  if(b.id==='ridge-fit')moveRidge(true);
+  else if(b.hasAttribute('data-reset'))refresh(null,null,b);
   else if(b.hasAttribute('data-set'))refresh(b.dataset.set,b.dataset.to,b);
   else if(b.hasAttribute('data-zip')){
     const name=b.dataset.zip;
@@ -363,12 +457,14 @@ main.addEventListener('click',event=>{
 });
 main.addEventListener('change',event=>{
   const el=event.target;
-  if(el.hasAttribute('data-key')&&el.type!=='range')refresh(el.dataset.key,el.type==='checkbox'?+el.checked:el.value,el);
+  if(el.id==='ridge-lambda')moveRidge(true);
+  else if(el.hasAttribute('data-key')&&el.type!=='range')refresh(el.dataset.key,el.type==='checkbox'?+el.checked:el.value,el);
 });
 const norm=t=>String(t).normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^a-z0-9α-ω]+/gu,' ').trim();
 main.addEventListener('input',event=>{
   const el=event.target;
-  if(el.type==='range')refresh(el.dataset.key,el.value,el);
+  if(el.id==='ridge-slope')moveRidge(false);
+  else if(el.type==='range')refresh(el.dataset.key,el.value,el);
   if(el.id==='filter'){
     const words=norm(el.value).split(' ');
     let found=0;

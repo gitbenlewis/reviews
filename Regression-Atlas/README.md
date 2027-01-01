@@ -17,6 +17,12 @@ Open `index.html` locally in a browser. The HTML contains the methods, interacti
 3. **Follow an AML participant.** [Trace LUMEN-301-016](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/records?person=016) from the clinical data course to a regression. Switch between [remission](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/remission), [repeated labs](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/visits), [survival](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/survival) and [validation](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/validation). The same case appears on pages 8–13 of the guide. Every trial record is fictional.
 4. **Run the code.** The [ten exercises](examples/README.md) each have Python, R, Rust and Python + Rust implementations. The [additional AML example](methods/aml.md) uses a small dependency-free Rust library and a direct Python call to it. All commands below run outside the browser.
 
+## Worked equations
+
+In the [four-row ridge calculation](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lesson/22?working=1), λ = 1 changes the fitted slope from 3 to 1.5. The squared-error term rises from 0.5 to 1.625 while the penalty falls from 4.5 to 1.125. Change λ or the slope to compare the objective with its minimum. The [lasso](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lesson/23?working=1) and [elastic net](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lesson/24?working=1) use the same four observations.
+
+Twenty methods include expandable calculations. The [line fit](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/3?working=1), [penalty path](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/10?working=1) and [component comparison](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/11?working=1) update the equations with the inputs. The [guide](output/pdf/Regression-reference-guide.pdf#page=116) collects the derivations on pages 116–127, including ridge on page 121.
+
 ## Topics
 
 | Method | Scope |

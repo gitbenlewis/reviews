@@ -147,6 +147,55 @@ class Forecast(unittest.TestCase):
 
 
 class Simulation(unittest.TestCase):
+    def test_penalized_minima(self):
+        x, y = [-1, -1, 1, 1], [6, 8, 12, 14]
+        def objective(b, lam, mix):
+            rss = sum((v-mean(y)-b*u)**2 for u,v in zip(x,y))
+            return rss/(2*len(x)) + lam*((1-mix)*b*b/2 + mix*abs(b))
+        ridge = build.contents()["lessons"][21]
+        for label,b in zip(ridge["figure"]["labels"],ridge["figure"]["series"][0]["values"]):
+            lam = float(label)
+            self.assertAlmostEqual(b*(1+lam), 3)
+            for delta in (-.5, .5):
+                self.assertAlmostEqual(objective(b+delta,lam,0)-objective(b,lam,0),
+                                       (1+lam)*delta**2/2)
+        for mix,b,lam,loss in [(0,1.5,1,2.75), (.5,5/3,1,35/12), (1,2,1,3), (1,0,3,5)]:
+            self.assertAlmostEqual(objective(b,lam,mix),loss)
+            for delta in (-.01,.01):
+                self.assertGreater(objective(b+delta,lam,mix),loss)
+
+    def test_component_ridge_predictions(self):
+        features = read("features")
+        products = {m["axis"]:m for m in features["componentMoments"]}
+        for row in features["components"]:
+            m = products[row["axis"]]
+            self.assertAlmostEqual(m["gram"][0][1],0)
+            slopes = [v/(m["gram"][j][j]+1) for j,v in enumerate(m["xy"])]
+            for x,expected in zip(row["x"],row["ridge"]):
+                self.assertAlmostEqual(m["intercept"]+sum(t*b for t,b in zip(x,slopes)),expected)
+            rss = m["yy"]-2*sum(b*v for b,v in zip(slopes,m["xy"]))
+            rss += sum(b*b*m["gram"][j][j] for j,b in enumerate(slopes))
+            self.assertGreaterEqual(rss,0)
+
+    def test_path_optimality(self):
+        features = read("features")
+        moments = {m["rho"]:m for m in features["moments"]}
+        for path in features["paths"]:
+            m = moments[path["rho"]]
+            self.assertEqual(m["n"],len(records("splits/paths.csv")))
+            for row in path["rows"]:
+                b, lam, mix = row["coef"], row["lam"], path["mix"]
+                self.assertEqual(len(b),len(m["xy"]))
+                # For nonzero slopes the derivative vanishes. At zero use the full L1 interval.
+                for j,v in enumerate(b):
+                    g = m["gram"][j]
+                    self.assertAlmostEqual(g[j],1)
+                    grad = sum(u*w for u,w in zip(g,b))-m["xy"][j]+lam*(1-mix)*v
+                    if v:
+                        self.assertAlmostEqual(grad,-math.copysign(lam*mix,v))
+                    else:
+                        self.assertLessEqual(abs(grad),lam*mix+1e-8)
+
     def test_error_decomposition(self):
         d=read("simulation")
         for r in d["exact"]:

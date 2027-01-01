@@ -31,7 +31,7 @@ function introduction(){
     const k=i+offset;
     return `<div class="block"><h3>${e(title)}</h3>${D.lessons.slice(k*5,k*5+5).map(l=>gotoPage('lesson-'+l.id,l.title)).join('')}</div>`;
   }).join('')}</div>`).join('');
-  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust']];
+  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust'],[equationKey(4),'Worked equations']];
   add('contents','',`<h2>Contents</h2><div class="cols">${columns}</div><div class="extras">${extras.map(([id,t])=>gotoPage(id,t)).join('')}</div>`,16.5,'index');
   const first=D.bike[0];
   add('forecast','Case study',topic('Forecast timing','A perfect prediction after closing')+
@@ -93,6 +93,48 @@ function introduction(){
     `<div class="refs">${lessonRef(11)} · ${lessonRef(12)} · ${pointers(['D6','D25'])}</div>`);
 }
 
+const equationGroups=[[4,29],[6,11],[8],[17,19],[21,28],[22],[23,24],[25,27],[32,34],[37,38],[46,47]];
+const equationKey=id=>'calculation-'+equationGroups.find(group=>group.includes(id))[0];
+
+function workedPages(){
+  const ridge=D.lessons[21];
+  for(const group of equationGroups){
+    let body=group.map(id=>{
+      const l=D.lessons[id-1];
+      return `<article class="proof"><h2>${e(l.solution.title)}</h2>
+        ${workedSteps(l.solution.steps)}
+        <div class="refs">${gotoPage('lesson-'+id,l.title+' · p.')}　${pointers(l.refs)}</div></article>`;
+    }).join('');
+    if(group.includes(8)){
+      body+=`<h3>Duplicating a standardized predictor</h3>
+        <p>For the four observations in ${gotoPage(equationKey(22),'the ridge calculation · p.')}, the cross-product per row is three. ${e(ridge.duplicate)}</p>
+        ${grid(['λ','One slope','Two slopes combined','Each if split equally'],ridge.figure.labels.map(label=>{
+          const k=Number(label), combined=3/(1+k/2);
+          return [label,num(3/(1+k),3),num(combined,3),num(combined/2,3)];
+        }),'Same four observations, different design matrices')}
+        <p class="caption">At λ = 0 the equal split is one of many least squares solutions. All splits with the same total make identical predictions.</p>`;
+    }
+    if(group.includes(22)){
+      body+=`<div class="curve-pair"><div>${ridgeCurve(1,3)}</div><div>
+        <h3>At λ = 1</h3><p>The solid curve adds the ridge penalty to the dashed error curve. The orange point uses the least squares slope. The ring minimizes the sum.</p>
+        <p>For any change Δ from the minimizing slope, the total rises by (1 + λ)Δ²/2.</p></div></div>
+        <p class="refs">${gotoPage(equationKey(8),'Duplicate predictors · p.')}　${gotoPage(equationKey(23),'Lasso and elastic net · p.')}　${gotoPage('path-loss','Six slopes · p.')}</p>`;
+    }
+    add(equationKey(group[0]),'Worked equations',body,17.5,'solutions');
+    if(group.includes(24)){
+      const path=D.features.paths.find(p=>p.mix===.5&&p.rho===.98);
+      const row=path.rows.find(q=>q.lam===path.best);
+      const calculation=pathMinimum(path,row);
+      add('path-loss','Worked equations',`<h2>${e(calculation.title)}</h2>
+        <p>Elastic net with α = 0.5 and strong correlation. The objective below uses all rows. The choice of λ minimizes mean validation error in a separate five-fold calculation.</p>
+        ${grid(['x1','x2','x3','x4','x5','x6'],[row.coef.map(v=>num(v,5))],'Six standardized slopes · full fit')}
+        ${workedSteps(calculation.steps)}
+        <p class="caption">Validation fold MSEs　${row.folds.map(v=>num(v,4)).join('　')}<br>Mean ${num(row.mse,4)}　 ·　 Estimated SE ${num(row.se,4)}　 ·　 One-SE choice λ = ${path.one}</p>
+        <div class="refs">${gotoPage(equationKey(23),'Selection rule · p.')}　${lessonRef(24)}　${pointers(D.lessons[23].refs)}</div>`,18,'solutions');
+    }
+  }
+}
+
 function lessonPages(){
   for(const l of D.lessons){
     const i=Math.floor((l.id-1)/5),pair=Math.ceil(l.lab/2);
@@ -105,7 +147,7 @@ function lessonPages(){
       ${callout('Worked example',l.worked)}
       ${callout('Interpretation and limits',l.caution,'caution')}
       <div class="refs">${primaryLink(l.primary)}　${pointers(l.refs)}</div>
-      <div class="next">${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
+      <div class="next">${l.solution?gotoPage(equationKey(l.id),'Worked equations · p.'):''}${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
   }
 }
 
@@ -201,6 +243,7 @@ function makeGuide(){
   workbooks();
   methodPages();
   backMatter();
+  workedPages();
   const numbering=new Map(pages.map(({id},i)=>[id,i+1]));
   document.title='Regression and statistical learning · Benjamin Lewis';
   document.body.innerHTML=pages.map(({id,group,px,body,extra},i)=>`<section id="guide-${id}" data-section="${e(extra||group)}" class="leaf ${extra}">

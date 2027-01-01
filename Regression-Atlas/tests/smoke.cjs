@@ -75,6 +75,52 @@ async function evidenceChecks(page, url) {
   await go(page,'home');
 }
 
+async function workedEquations(page) {
+  const $ = s=>page.locator(s);
+  await go(page,'lesson/22');
+  await $('.solution summary').press('Enter');
+  assert.match(await $('.solution').innerText(),/13\/8 .* = 2.75/);
+  assert.equal(await page.getByRole('slider',{name:'Slope b',exact:true}).inputValue(),'1.5');
+  assert.equal(await $('#ridge-lambda').inputValue(),'1');
+  for(const lam of [0,.5,1,2,3,4]){
+    await $('#ridge-lambda').selectOption(String(lam));
+    const b = Number(await $('#ridge-slope').inputValue());
+    assert.equal(b,3/(1+lam));
+    const rss = [-4,-2,2,4].reduce((s,y,i)=>s+(y-(i<2?-b:b))**2,0);
+    const terms = (await $('.loss-values dd').allTextContents()).map(Number);
+    assert.deepEqual(terms,[rss/8,lam*b*b/2,rss/8+lam*b*b/2].map(v=>+v.toFixed(6)));
+  }
+  await $('#ridge-lambda').selectOption('1');
+  await $('#ridge-slope').fill('3');
+  assert.match(await $('#ridge-report').innerText(),/2.25 above .*2.75/);
+  await $('#ridge-fit').press('Enter');
+  assert.equal(await $('#ridge-slope').inputValue(),'1.5');
+  await $('.loss-links a').first().click();
+  await $('h1').filter({hasText:'Lasso and zero coefficients'}).waitFor();
+  assert.ok(await $('.solution[open]').isVisible());
+  assert.match(await $('.solution').innerText(),/Check the corner/);
+  await go(page,'lab/3');
+  await $('.solution summary').press('Enter');
+  await $('#c-y').press('ArrowRight');
+  assert.match(await $('.solution[open]').innerText(),/1.75/);
+  await go(page,'lab/10?working=1');
+  assert.ok(await $('.solution[open]').isVisible());
+  assert.match(await $('.solution').innerText(),/0.35558/);
+  await $('[data-set="mix"][data-to="0"]').click();
+  await $('#c-lambda').press('End');
+  assert.match(await $('.solution[open]').innerText(),/λ = 2/);
+  assert.ok(await $('#c-lambda').evaluate(el=>el===document.activeElement));
+  await $('.solution summary').press('Space');
+  await $('#c-lambda').press('Home');
+  assert.equal(await $('.solution').evaluate(el=>el.open),false);
+  assert.doesNotMatch(page.url(),/working=1/);
+  await go(page,'lab/11');
+  await $('.solution summary').press('Enter');
+  assert.match(await $('.solution').innerText(),/5.73982.*0.268/);
+  await $('[data-set="axis"][data-to="0"]').click();
+  assert.match(await $('.solution[open]').innerText(),/6.99082.*0.296/);
+}
+
 async function checks(page) {
   const $ = s => page.locator(s);
   const click = (k,v) => $('[data-set="' + k + '"][data-to="' + v + '"]').click();
@@ -99,8 +145,8 @@ async function checks(page) {
   await go(page, 'lesson/17');
   assert.equal(await $('[data-set^="q"],.quiz').count(),0);
   assert.ok((await $('.callout').innerText()).includes('18.18%'));
-  await $('.prose details summary').click();
-  assert.ok(await $('.prose details p').isVisible());
+  await $('.solution summary').click();
+  assert.ok(await $('.solution .algebra p').first().isVisible());
   await $('.crosslink a').click();
   await $('#c-age').waitFor();
   await $('#c-age').press('Home');
@@ -262,6 +308,7 @@ async function run() {
     page.on('request', req=>{if(req.url().startsWith('http'))errors.push(req.url());});
     await evidenceChecks(page,url);
     await checks(page);
+    await workedEquations(page);
     console.log('Passed offline interactions, language views, direct source comparisons, ZIPs and report');
     const routes = await page.evaluate(() => {
       const d = JSON.parse(document.querySelector('#records').textContent);

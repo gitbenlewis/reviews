@@ -86,8 +86,17 @@ class Geometry(unittest.TestCase):
             close(np.linalg.norm(e), 1 if delta else np.sqrt(5), atol=tol)
             close(b, [2 - 1/delta, 1/delta] if delta else [1, 1], rtol=1e-7)
         self.assertGreater(a.ridge(0)["norm"], a.ridge(1)["norm"])
-        for lam in (0, 1, 100):
-            close(a.ridge(lam)["intercept"], 3)
+
+    def test_ridge_normal_equations(self):
+        # Compare the augmented least-squares fit with the unscaled objective in the reader.
+        for lam in (0, .01, .1, .5, 1, 4, 10, 100):
+            fit = a.ridge(lam)
+            b = fit["slopes"]
+            close(fit["intercept"], 3)
+            gram = np.array([[4, 4], [4, 4.16]]) + lam * np.eye(2)
+            close(gram @ b, [8, 8.8])
+            close(fit["residual"]**2 + lam * fit["norm"]**2, 21 - b @ [8, 8.8])
+        close(a.ridge(0)["slopes"], [-3, 5])
 
     def test_nonnegative_factor_symmetry_and_sketch(self):
         w, h = np.array([[1, 2], [3, 1]]), np.array([[2, 1, 0], [1, 0, 2]])

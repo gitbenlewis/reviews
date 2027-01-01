@@ -135,6 +135,13 @@ details{border-block:1px solid var(--rule)}
 details+details{border-top:0}
 summary{min-height:45px;padding:.7em 0;color:var(--teal);font-weight:610;cursor:pointer}
 .inside{padding:.15rem 0 1rem}
+.reading section details{margin:1rem 0}
+.algebra{padding:.9rem 0}
+.algebra+.algebra{border-top:1px solid var(--rule)}
+.algebra h3{font-family:inherit;font-size:.95rem;line-height:1.4;letter-spacing:0;color:var(--teal);margin:0 0 .6em}
+.equations{font:1.12rem/1.65 var(--serif);font-variant-numeric:tabular-nums;margin:.5rem 0;padding-left:1rem;border-left:3px solid var(--rule)}
+.inside .algebra p{margin-top:.7rem;font-size:.96rem}
+@media(max-width:460px){.equations{font-size:1rem;padding-left:.6rem}}
 pre{font: .85rem/1.6 var(--mono);max-height:48vh;max-width:100%;overflow:auto;background:var(--navy);padding:16px;border-radius:10px;color:#fff}
 .refs,.cite{font-size:.85rem}
 .cite{display:inline;margin-right:.42em}

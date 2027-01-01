@@ -8,13 +8,37 @@ function ridgeFit(lambda){
   const second=(t-b*r/a)/(d-b*b/a),first=(r-b*second)/a;
   const pred=x.map((v,i)=>intercept+first*v+second*x2[i]);
   const beta=[first,second],e=sub(train,pred);
-  return {beta,intercept,train,valid,pred,residual:norm(e),mse:norm2(sub(valid,pred))/valid.length,loss:norm2(e)+lambda*norm2(beta)};
+  return {beta,intercept,train,valid,pred,a,b,d,r,t,residual:norm(e),mse:norm2(sub(valid,pred))/valid.length,loss:norm2(e)+lambda*norm2(beta)};
+}
+function ridgeSystem(fit,lambda){
+  const {a,b,d,r,t,beta}=fit, [first,second]=beta;
+  const rhs=t-b*r/a, diagonal=d-b*b/a;
+  return [
+    {label:'Center and differentiate',lines:[
+      'J = ‖u − Xβ‖² + λ‖β‖²',
+      '∇J = 2(XᵀX + λI)β − 2Xᵀu = 0',
+      `${fmt(a)}β₁ + ${fmt(b)}β₂ = ${fmt(r)}`,
+      `${fmt(b)}β₁ + ${fmt(d)}β₂ = ${fmt(t)}`],
+    note:`Subtract ${fmt(fit.intercept)} from the training response to get u. The centered columns x and x + 0.2z have squared lengths 4 and 4.16, with cross-product 4. Add λ = ${lambda} to both diagonal entries. The intercept stays unpenalized.`},
+    {label:'Eliminate the first slope',lines:[
+      `β₁ = (${fmt(r)} − ${fmt(b)}β₂) / ${fmt(a)}`,
+      `(${fmt(d)}−16/${fmt(a)})β₂ = ${fmt(t)}−32/${fmt(a)}`,
+      `${fmt(diagonal,6)}β₂ ≈ ${fmt(rhs,6)}`,
+      `β₂ ≈ ${fmt(second,6)},     β₁ ≈ ${fmt(first,6)}`],
+    note:'Both pivots are positive even at λ = 0. The loss has a unique minimum. The small second pivot at zero allows large opposing slopes.'},
+    {label:'Check the loss at the solution',lines:[
+      `RSS ≈ ${fmt(fit.residual**2,6)}`,
+      `λ(β₁² + β₂²) ≈ ${fmt(lambda*norm2(beta),6)}`,
+      `J ≈ ${fmt(fit.loss,6)}`],
+    note:'The training residual norm is a length. Square it before adding the penalty. The separate validation MSE divides by four and excludes the penalty.'}
+  ];
 }
 function ridgeLab(s){
   const r=ridgeFit(s.lambda);
   return out(`At λ = ${s.lambda}, the intercept is ${r.intercept}. Raising the penalty shrinks the slopes. Validation error can fall and then rise.`,
     metrics([['Slope norm',fmt(norm(r.beta))],['Training residual',fmt(r.residual)],['Validation MSE',fmt(r.mse)],['Penalized loss',fmt(r.loss)]])+
     formula([`Slopes = ${vector(r.beta)}`,'Prediction = 3 + β₁x + β₂(x + 0.2z)','Loss = ‖y − prediction‖² + λ‖βslopes‖²'])+
+    details('Solve the two ridge equations at λ = '+s.lambda,equationSteps(ridgeSystem(r,s.lambda)))+
     table('Observed and simulated responses',['ID','Training y','Prediction','Validation y'],D.fit.map((r0,i)=>[r0.id,fmt(r.train[i]),fmt(r.pred[i]),fmt(r.valid[i])]))+
     `<p>The response is 3 plus the fixture y. A separate simulated target 3 + 2x + 0.25z uses the same inputs. This is a controlled comparison of shrinkage. Use independent held-out observations to assess real-world performance.</p>`+
     details('Compare all penalties',table('Intercept excluded from every penalty',['λ','Slope norm','Residual norm','Validation MSE'],specs[13][0].items.map(([k])=>{

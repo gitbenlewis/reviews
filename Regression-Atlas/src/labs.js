@@ -166,6 +166,15 @@ function fitLine(c){
     grid(['x','Observed','Fitted','Residual','Squared'],x.map((v,i)=>[v,y[i],p[i],r[i],r[i]**2]),'Residual calculations')+
     note(Math.abs(rss-best)<1e-8?'Minimum reached':'There is room to improve',
       'The minimum sum of squares is '+num(best,3)+'. Here Σr = '+num(sum(r),3)+' and Σxr = '+num(sum(r.map((v,i)=>v*x[i])),3)+'. The optimal slope equals (y₃ − y₁)/2 and the intercept is ȳ − 2 × slope.')+
+    workedEquations({title:'Find the minimum for the current observations',steps:[
+      {label:'Remove the intercept',lines:['ȳ = (2 + 2 + '+y3+')/3 ≈ '+num(mean(y),4),'a = ȳ − 2b','Σ(xᵢ − 2)² = 1 + 0 + 1 = 2'],
+        note:'The intercept derivative vanishes when the line goes through the two means. The remaining loss depends on the combined slope b.'},
+      {label:'Set the slope derivative to zero',lines:['RSS′ = 4b − 2('+y3+' − 2)','b̂ = ('+y3+' − 2)/2 = '+labelNum(b),'â = ȳ − 2b̂ ≈ '+num(a,4)],
+        note:'The positive second derivative is 4. With the extra column 2x, b represents the sum of the first slope and twice the second.'},
+      {label:'Account for the excess error',lines:['RSS − min RSS = 2(b − b̂)²','+ 3(a + 2b − ȳ)²',
+        '≈ '+num(2*(usedB-b)**2,4)+' + '+num(3*(usedA+2*usedB-mean(y))**2,4)+' ≈ '+num(rss-best,4)],
+        note:'The terms measure the slope error and the error at the mean input. The minimum RSS is '+num(best,4)+'.'}
+    ]})+
     (duplicate?note('Rank 2 with 3 columns','The slopes '+num(b,3)+' and 0 on x and 2x give the same fitted values as 0 and '+num(b/2,3)+'. Only their combined slope is identified.','warn'):
       '<p>With distinct x values, the two-column design has rank two. The fitted response is the projection of y onto the space spanned by a constant and x.</p>');
 }
@@ -321,6 +330,37 @@ function biasVariance(c){
     note('Compare like with like','Keep noise at 0.8 and sample size at 20. Degrees 3 and 12 use the same responses. The more flexible curve fits training data better but usually wanders farther from the known mean in this experiment.')+
     foldTable(['n','Degree','Training','Bias²','Variance','Noise','Sum','Fresh MSE','SE'],s.trials.filter(v=>v.sd===sd).map(v=>[v.n,v.degree,v.train,v.bias2,v.variance,v.noise,v.expected,v.measured,v.se]),'All sizes and degrees for this noise level');
 }
+function pathMinimum(path,row){
+  const m=D.features.moments.find(g=>g.rho===path.rho);
+  const {coef:b,lam}=row, l1=lam*path.mix, l2=lam*(1-path.mix);
+  const product=m.gram.map(g=>sum(g.map((v,i)=>v*b[i])));
+  const scores=m.xy.map((z,i)=>z-(product[i]-m.gram[i][i]*b[i]));
+  const soft=t=>Math.sign(t)*Math.max(0,Math.abs(t)-l1);
+  const score=scores[0], shrunk=soft(score);
+  const gap=Math.max(...scores.map((t,i)=>Math.abs(soft(t)/(m.gram[i][i]+l2)-b[i])));
+  const square=sum(b.map(v=>v*v)), absolute=sum(b.map(Math.abs));
+  const error=(m.yy+sum(b.map((v,i)=>v*(product[i]-2*m.xy[i]))))/2;
+  const a=l1*absolute, c=l2*square/2;
+  return {title:'Reconstruct the full fit at λ = '+lam,steps:[
+    {label:'Center all '+m.n+' rows',lines:['u = y − ȳ,     ȳ ≈ '+num(m.intercept,5),
+      'G = XᵀX/n,     z = Xᵀu/n','uᵀu/n ≈ '+num(m.yy,5)+',     z₁ ≈ '+num(m.xy[0],5)],
+    note:'X contains six standardized predictors. These full-sample products and coefficients are in features.json. Each fold uses a separate fit and scaler.'},
+    {label:'Minimize over the first slope',lines:[
+      't = z₁ − (G₁₂b₂ + … + G₁₆b₆)','t ≈ '+num(score,5),
+      'Q(v) = (1 + '+labelNum(l2)+')v²/2 − tv','+ '+labelNum(l1)+'|v| + constant',
+      'b₁ ≈ '+num(shrunk,5)+' / '+labelNum(1+l2)+' ≈ '+num(shrunk/(1+l2),5)],
+    note:'Hold the other five slopes fixed and set b₁ = v. Soft threshold t by λα = '+labelNum(l1)+', then divide by G₁₁ + λ(1 − α). Each diagonal entry of G is one.'},
+    {label:'Check all six slopes',lines:[
+      'S(t) = sign(t) max(|t| − λα, 0)','bⱼ = S(tⱼ) / [Gⱼⱼ + λ(1 − α)]',
+      'Largest update ≈ '+gap.toExponential(2)],
+    note:'Recompute each partial score with that column omitted from the sum. At the convex minimum every coordinate update leaves its slope unchanged, including zero slopes with |tⱼ| ≤ λα. The discrepancy uses unrounded fits.'},
+    {label:'Evaluate the full objective',lines:['RSS/(2n) = (uᵀu/n − 2zᵀb + bᵀGb)/2',
+      'L1 ≈ '+num(a,5)+',     L2 ≈ '+num(c,5),'Q ≈ '+num(error,5)+' + '+num(a+c,5),
+      '≈ '+num(error+a+c,5)],
+    note:'L1 = λαΣ|bⱼ| and L2 = λ(1 − α)Σbⱼ²/2. The loss plot averages unpenalized MSE across five refits. Its training value cannot be substituted into this calculation.'}
+  ]};
+}
+
 function penalty(c){
   const mix=c.choose('mix','Model',[[0,'Ridge'],[.5,'Elastic net'],[1,'Lasso']],.5,true);
   const rho=c.choose('rho','Predictors 1 and 2',[[.1,'Weak correlation'],[.98,'Strong correlation']],.98,true);
@@ -340,8 +380,36 @@ function penalty(c){
     '<div class="formula">RSS/(2n) + λ[(1−α)‖β‖²/2 + α‖β‖₁]</div><p>Here α = '+mix+'. Center and scale in each training fold and leave the intercept alone. '+
     (mix?'In scikit-learn use ElasticNet alpha = '+r.lam+' and l1_ratio = '+mix+'.':'In scikit-learn use Ridge alpha = nλ. This is '+num(80*r.lam,3)+' in an 80-row training fold and '+num(100*r.lam,3)+' for all 100 rows.')+
     ' Coefficients use the full demonstration fit. Local degrees of freedom sum one for the intercept and s² / [s² + nλ(1−α)] per active singular value s. We count slopes above 10⁻⁷ in magnitude.</p>'+
+    workedEquations(pathMinimum(p,r))+
     foldTable(['λ','Training MSE','Validation MSE','Estimated SE','Effective df'],rows.map(q=>[q.lam,q.train,q.mse,q.se,q.df]),'All tuning candidates');
 }
+function componentFit(sample){
+  const m=D.features.componentMoments.find(t=>t.axis===sample.axis);
+  const g=m.gram.map((row,i)=>row[i]);
+  const ols=m.xy.map((v,i)=>v/g[i]);
+  const b=m.xy.map((v,i)=>v/(g[i]+1));
+  const penalty=sum(b.map(v=>v*v)),total=m.yy-sum(b.map((v,i)=>v*m.xy[i]));
+  const errors=sample.x.map(([x,z],i)=>sample.truth[i]-m.intercept-b[0]*x-b[1]*z);
+  const sse=sum(errors.map(v=>v*v));
+  return workedEquations({title:'Ridge and PCR on the same two directions',steps:[
+    {label:'Fit both ridge slopes',lines:[
+      'J = ‖u − Xb‖² + b₁² + b₂²',
+      'b₁ ≈ '+num(m.xy[0],5)+' / 2001 ≈ '+num(b[0],5),
+      'b₂ ≈ '+num(m.xy[1],5)+' / 13.8 ≈ '+num(b[1],5)],
+    note:'Subtract the training mean '+num(m.intercept,5)+' to obtain u. The columns are orthogonal. Setting each derivative to zero divides the cross-product by the squared column length plus one.'},
+    {label:'Keep the test outcomes separate',lines:[
+      'J ≈ '+num(total-penalty,5)+' + '+num(penalty,5)+' ≈ '+num(total,5),
+      'Test SSE ≈ '+num(sse,5),
+      'RMSE ≈ √('+num(sse,5)+'/80) ≈ '+num(Math.sqrt(sse/80),3)],
+    note:'The first sum combines training RSS and the ridge penalty. The test sum uses only squared prediction errors. For the point-by-point comparison select Ridge above.'},
+    {label:'Change the number of PCR scores',lines:[
+      'PCR slopes ≈ ('+num(ols[0],5)+', '+num(sample.k===1?0:ols[1],5)+')',
+      'PCR test MSE ≈ '+num(sample.pcrMSE,5),
+      'PCR test RMSE ≈ '+num(Math.sqrt(sample.pcrMSE),3)],
+    note:sample.k===1?'The first score keeps the wide direction. PCR removes the narrow slope entirely, whereas ridge retains 12.8/13.8 of its ordinary value.':'Both scores recover the ordinary slopes in the original coordinates. PCR keeps both without shrinkage. The ridge fit is independent of the PCR component control.'}
+  ]});
+}
+
 function components(c){
   const axis=c.choose('axis','Signal location',[[1,'Narrow axis'],[0,'Wide axis']],1,true);
   const k=c.choose('k','Components',[1,2],1,true);
@@ -355,6 +423,7 @@ function components(c){
     '<p>Use 80 training rows with orthogonal directions. Their variances with divisor 80 are 25 and 0.16. The response uses twice the standardized signal direction plus noise with SD 0.25. The comparison holds the 80 assessment rows fixed. Screening chooses the strongest univariate F statistic on training data. Ridge uses alpha 1 in the original units.</p>'+
     note(axis?'The small component matters':'The first component points toward the signal',
       'Only PCR and PLS change with the component control. Variance retained describes the PCR projection. One PLS direction can also struggle if scale and noise pull the covariance away from the narrow signal.')+
+    componentFit(a)+
     foldTable(['Large axis','Small axis','Response','Selected prediction'],a.x.map(([x,y],i)=>[x,y,a.truth[i],a[view][i]]),'Inspect each held-out point');
 }
 const labelList=ids=>ids.join(', ');

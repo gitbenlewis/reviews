@@ -547,7 +547,38 @@
       ],
       "lab": 9,
       "primary": "B2",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Minimize the weighted error at noon",
+        "steps": [
+          {
+            "label": "Center the time variable",
+            "lines": [
+              "t = (−1, 0, 1),     w = (1, 2, 1)",
+              "Q = (6 − a + b)² + 2(8 − a)²",
+              "       + (14 − a − b)²"
+            ],
+            "note": "The local line a + bt predicts a at noon. The weighted sum of times is zero, so the intercept and slope equations separate."
+          },
+          {
+            "label": "Solve both equations",
+            "lines": [
+              "∂Q/∂a = 8a − 72 = 0",
+              "∂Q/∂b = 4b − 16 = 0",
+              "a = 9,     b = 4"
+            ],
+            "note": "Both curvatures are positive. Fitted counts are 5, 9 and 13, so the weighted residual sum of squares is 1 + 2 + 1 = 4."
+          },
+          {
+            "label": "Change the center weight",
+            "lines": [
+              "a(w) = (6 + 8w + 14)/(2 + w)",
+              "a(6) = 68/8 = 8.5"
+            ],
+            "note": "The fitted noon value moves toward 8. With symmetric outer weights and zero time at noon the slope remains 4."
+          }
+        ]
+      }
     },
     {
       "id": 28,
@@ -608,7 +639,39 @@
       ],
       "lab": 2,
       "primary": "B6",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Minimize the loss in each tree leaf",
+        "steps": [
+          {
+            "label": "Fit a shared prediction",
+            "lines": [
+              "Q(c) = Σ(yᵢ − c)²",
+              "Q′(c) = 8c − 48 = 0",
+              "Q(6) = 16 + 4 + 4 + 16 = 40"
+            ],
+            "note": "The four outcomes are 2, 4, 8 and 10. A constant fit uses the mean."
+          },
+          {
+            "label": "Fit separate predictions",
+            "lines": [
+              "Q(L,R) = 4 + 2(L − 3)² + 2(R − 9)²",
+              "L = (2 + 4)/2 = 3",
+              "R = (8 + 10)/2 = 9"
+            ],
+            "note": "Each leaf has residuals −1 and 1. The split reduces total squared error by 40 − 4 = 36."
+          },
+          {
+            "label": "Damp the first update",
+            "lines": [
+              "6 + η(−3, 3) = (4.5, 7.5) at η = 0.5",
+              "Q(η) = 4 + 36(1 − η)²",
+              "Q(0.5) = 13"
+            ],
+            "note": "A full step minimizes this training loss. A half step deliberately leaves residual structure for later updates."
+          }
+        ]
+      }
     },
     {
       "id": 29,
@@ -648,7 +711,37 @@
       ],
       "lab": 4,
       "primary": "B7",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Find the minimum of pinball loss",
+        "steps": [
+          {
+            "label": "Count the observations on each side",
+            "lines": [
+              "r = delay − allowance",
+              "L(r) = 0.9r₊ + 0.1(−r)₊",
+              "slope = 0.1k − 0.9(5 − k)"
+            ],
+            "note": "Between consecutive delays, k deliveries are early. An extra minute adds 0.1 for each early delivery and saves 0.9 for each late one."
+          },
+          {
+            "label": "Find the sign change",
+            "lines": [
+              "5 < allowance < 36     slope = −0.5",
+              "allowance > 36     slope = 0.5"
+            ],
+            "note": "Earlier segments have still more negative slopes. The minimum is the kink at 36, the fifth ordered delay since 5 × 0.9 = 4.5."
+          },
+          {
+            "label": "Check two allowances",
+            "lines": [
+              "L at 4 = 0.1(2 + 1) + 0.9(1 + 32) = 30",
+              "L at 36 = 0.1(34 + 33 + 32 + 31) = 13"
+            ],
+            "note": "These are sums over the five trips. Dividing both by five preserves the minimizing allowance."
+          }
+        ]
+      }
     },
     {
       "id": 30,
@@ -808,7 +901,38 @@
       ],
       "lab": 13,
       "primary": "B11",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Derive the shrinkage weight from two variances",
+        "steps": [
+          {
+            "label": "Penalize a personal deviation",
+            "lines": [
+              "d = personal mean − 10",
+              "Q(u) = n(d − u)²/8 + u²/2"
+            ],
+            "note": "The personal mean has conditional variance 4/n and the shared deviation u has prior variance 1. The negative log posterior above omits constants in u."
+          },
+          {
+            "label": "Balance the two precisions",
+            "lines": [
+              "Q′(u) = n(u − d)/4 + u = 0",
+              "(n + 4)u = nd",
+              "û = n d/(n + 4)"
+            ],
+            "note": "The curvature n/4 + 1 is positive. The Gaussian posterior is symmetric, so its mode is also the mean. The next visit has conditional mean 10 + û."
+          },
+          {
+            "label": "Compare people averaging 15",
+            "lines": [
+              "n = 1     10 + 5/5 = 11",
+              "n = 4     10 + 20/8 = 12.5",
+              "n = 16     10 + 80/20 = 14"
+            ],
+            "note": "Multiplying Q by eight gives n(d − u)² + 4u². The penalty of four follows from the variance ratio, with both variances treated as known."
+          }
+        ]
+      }
     },
     {
       "id": 33,
@@ -926,7 +1050,37 @@
       ],
       "lab": 14,
       "primary": "B15",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Minimize the two Gaussian variance objectives",
+        "steps": [
+          {
+            "label": "Fit the unknown mean",
+            "lines": [
+              "ȳ = (2 + 4 + 6)/3 = 4",
+              "RSS = (−2)² + 0² + 2² = 8"
+            ],
+            "note": "Let v be the positive error variance. For independent Gaussian observations the profiled negative log likelihood uses all three normalization terms."
+          },
+          {
+            "label": "Compare the log terms",
+            "lines": [
+              "Lₘ(v) = (m/2) ln v + 8/(2v)",
+              "Lₘ′(v) = (mv − 8)/(2v²)"
+            ],
+            "note": "Up to constants, ML uses m = 3. Restricted likelihood uses the two orthogonal residual contrasts after projecting out the mean, giving m = 2."
+          },
+          {
+            "label": "Read the turning points",
+            "lines": [
+              "v̂ = 8/m",
+              "ML     8/3 ≈ 2.67",
+              "REML     8/2 = 4"
+            ],
+            "note": "The derivative changes from negative to positive in each case. A mixed model with several variance components generally needs a joint numerical fit."
+          }
+        ]
+      }
     },
     {
       "id": 35,
@@ -1072,7 +1226,39 @@
       ],
       "lab": 15,
       "primary": "B54",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Build the partial likelihood with tied events",
+        "steps": [
+          {
+            "label": "Form the risk set at day three",
+            "lines": [
+              "x = 0     B, C, F, G",
+              "x = 1     A, D, E, H",
+              "r = exp(β),     risk weight = 4 + 4r"
+            ],
+            "note": "Everyone with entry < 3 ≤ exit contributes. C is censored at day three and remains at risk. A and B fail together, with combined weight 1 + r."
+          },
+          {
+            "label": "Use the Efron adjustment",
+            "lines": [
+              "D₁ = 4 + 4r",
+              "D₂ = D₁ − (1 + r)/2 = 3.5 + 3.5r",
+              "L₃(β) = r / (D₁D₂)"
+            ],
+            "note": "The numerator multiplies the event weights r and 1. The second denominator removes half the sum of their weights."
+          },
+          {
+            "label": "Evaluate the tied contribution",
+            "lines": [
+              "β = 0     ⇒     r = 1",
+              "L₃(0) = 1/(8 × 7) = 1/56",
+              "−ln L₃(0) = ln 56 ≈ 4.0254"
+            ],
+            "note": "The Kaplan–Meier step uses the event fraction instead, 1 − 2/8 = 0.75. Fitting β requires every event time."
+          }
+        ]
+      }
     },
     {
       "id": 38,
@@ -1120,7 +1306,42 @@
       ],
       "lab": 16,
       "primary": "B54",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Fit the Cox coefficient and recover the hazard ratio",
+        "steps": [
+          {
+            "label": "Collect the six denominator terms",
+            "lines": [
+              "r = exp(β),     Dⱼ = aⱼ + bⱼr",
+              "(aⱼ, bⱼ) = (4, 4), (3.5, 3.5),",
+              "(2, 4), (3, 2), (2, 2), (2, 1)",
+              "Q(β) = Σ ln Dⱼ − 3β"
+            ],
+            "note": "Day three supplies two Efron terms. Days five, seven, eight and nine add one each. Three events have x = 1. Q is the negative log partial likelihood."
+          },
+          {
+            "label": "Take two Newton steps",
+            "lines": [
+              "pⱼ = bⱼr / Dⱼ",
+              "Q′ = Σpⱼ − 3,     Q″ = Σpⱼ(1 − pⱼ)",
+              "β₁ = 0 − (−0.1)/1.43444 ≈ 0.06971",
+              "β₂ ≈ 0.069657"
+            ],
+            "note": "At β = 0 the six fractions are 1/2, 1/2, 2/3, 2/5, 1/2 and 1/3. Positive curvature gives a unique minimum here."
+          },
+          {
+            "label": "Return to the ratio scale",
+            "lines": [
+              "SE = 1/√1.43626 ≈ 0.8344",
+              "HR = exp(0.069657) ≈ 1.072",
+              "exp(0.069657 ± 1.96 × 0.8344)",
+              "≈ (0.209, 5.502)"
+            ],
+            "note": "This is a model-based Wald interval for a one-unit contrast. The two absolute survival examples use a separate assumed HR of 0.5."
+          }
+        ]
+      }
     },
     {
       "id": 39,
@@ -1550,7 +1771,38 @@
       ],
       "lab": 8,
       "primary": "B45",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Minimize the deviance and check a zero count",
+        "steps": [
+          {
+            "label": "Compare predicted and fitted means",
+            "lines": [
+              "D(y, μ) = 2[y ln(y/μ) + μ − y]",
+              "∂D/∂μ = 2(1 − y/μ)"
+            ],
+            "note": "For y > 0, the derivative changes sign at μ = y. At y = 0 the continuous limit of the log term is zero and D = 2μ."
+          },
+          {
+            "label": "Evaluate the three observations",
+            "lines": [
+              "D(0, 1) = 2",
+              "D(2, 2) = 0",
+              "D(7, 4) = 2[7 ln(7/4) − 3] ≈ 1.835"
+            ],
+            "note": "The zero-count loss approaches zero as μ decreases toward zero. A finite log link always returns a positive mean."
+          },
+          {
+            "label": "Average on the chosen scale",
+            "lines": [
+              "Mean deviance ≈ (2 + 0 + 1.835)/3",
+              "≈ 1.28",
+              "RMSE = √[(1² + 0² + 3²)/3] ≈ 1.83"
+            ],
+            "note": "The deviance and the root mean squared error measure different quantities. Their numeric values cannot be ranked against one another."
+          }
+        ]
+      }
     },
     {
       "id": 47,
@@ -1605,7 +1857,36 @@
       ],
       "lab": 19,
       "primary": "B46",
-      "origin": "Worked illustration"
+      "origin": "Worked illustration",
+      "solution": {
+        "title": "Locate the minimum Brier score in one group",
+        "steps": [
+          {
+            "label": "Use the 30% group",
+            "lines": [
+              "B(p) = [3(1 − p)² + 7p²]/10",
+              "= 0.3 − 0.6p + p²"
+            ],
+            "note": "Three events and seven non-events share one probability p. The Brier score averages squared probability errors."
+          },
+          {
+            "label": "Complete the square",
+            "lines": [
+              "B(p) = 0.21 + (p − 0.3)²",
+              "B′(p) = 2p − 0.6 = 0"
+            ],
+            "note": "The group score is smallest at its event fraction, 0.3. This is an in-sample identity. A future group can have a different fraction."
+          },
+          {
+            "label": "Sharpen the probabilities",
+            "lines": [
+              "p = 0.3² / (0.3² + 0.7²) ≈ 0.1552",
+              "B(p) ≈ 0.21 + 0.1448² ≈ 0.2310"
+            ],
+            "note": "Both forecasts fall below the 0.5 decision threshold. The classification stays the same while the probability error rises."
+          }
+        ]
+      }
     },
     {
       "id": 48,

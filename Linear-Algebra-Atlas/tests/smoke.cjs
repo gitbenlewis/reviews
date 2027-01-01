@@ -82,6 +82,27 @@ async function labs(page){
   }
   console.log('PASS lab inputs, output changes, error states and resets');
 }
+async function workedEquations(page){
+  await routeTo(page,'lesson/31');
+  await page.locator('.reading section details summary').press('Enter');
+  assert.match(await page.locator('.reading details[open]').innerText(),/C − 8 \+ 8\(b − 1\)²/);
+  await routeTo(page,'lab/13');
+  await page.locator('#lab-result details summary').first().press('Enter');
+  const values=page.locator('#lab-result details[open] .equations');
+  assert.match(await values.nth(1).innerText(),/β₁ ≈ −3/);
+  const select=page.locator('#ctrl-lambda');
+  await select.focus();
+  for(const value of await select.locator('option').evaluateAll(nodes=>nodes.map(n=>Number(n.value)))){
+    await select.selectOption(String(value));
+    const loss=await values.last().innerText();
+    const a=4+value, d=4.16+value, det=a*d-16;
+    const b1=(8*d-4*8.8)/det, b2=(a*8.8-32)/det;
+    assert.ok(Math.abs(Number(loss.split('≈').at(-1))-(21-8*b1-8.8*b2))<1e-6);
+    assert.ok(await select.evaluate(el=>el===document.activeElement));
+    await overflow(page);
+  }
+}
+
 async function mathChecks(page){
   const report=await page.evaluate(()=>{
     const failures=[];
@@ -350,6 +371,7 @@ async function run(){
         await page.locator('[data-trace="1"]').tap();
         assert.match(await page.locator('.trace').innerText(),/S2/);
       }
+      await workedEquations(page);
       await capstones(page);
       await downloads(page);
       await auditViews(page,offline?[1280,768]:[320,390]);
