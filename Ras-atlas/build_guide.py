@@ -620,7 +620,7 @@ class Guide:
             self.text(L+400,yy,f"{p}/{p+q} ({p/(p+q):.1%})",11.25,BOLD,TEAL)
         self.text(L+16,y+123,"The partner filter includes coding substitutions, indels and splice-site calls. Copy loss is excluded.",10,BODY,MUTED)
         y = self.section(end,"What a bulk specimen leaves unresolved",
-            "The STK11 call proportion is higher in the KRAS hotspot group here. A cross-tabulation does not locate the variants in the same cell. To test a dependency, compare a controlled perturbation in matched models and ask whether restoring the target rescues viability.", "r-tcga-luad-source p19477428")
+            "STK11 calls are more frequent in the KRAS hotspot group. Bulk data cannot place both variants in one cell. In Singh et al., viability after KRAS depletion varied by cell line. The correction replaces a blot in the separate MST1R experiment (Fig. 6D).", "r-tcga-luad-source p19477428 p33689705")
         ex = self.data["examples"]["data/examples/dependencies.csv"]
         rows = []
         for label in ("pancreas","lung","pooled"):
@@ -769,7 +769,7 @@ class Guide:
 
         y = self.begin("Beyond occupancy", "A drug can reduce protein abundance, a nucleic acid can reduce production and a T cell can recognize a displayed fragment. These strategies need different readouts.")
         y = self.section(y,"Recruiting a ubiquitin ligase",
-            "Setidegrasib (ASP3082) brings KRAS G12D together with the VHL ubiquitin ligase complex. A ternary complex makes selective degradation possible. To demonstrate the effect, measure protein loss over time alongside binding. An RNA-directed approach such as AZD4785 can lower messenger RNA before protein falls.", "p40849515 p28615361")
+            "Setidegrasib (ASP3082) brings KRAS G12D together with the VHL ubiquitin ligase complex. AZD4785 lowered KRAS RNA and protein in preclinical models, including wild-type KRAS. The erratum record does not identify the changed field. Human benefit remains unestablished.", "p40849515 p28615361 p28747515")
         y = self.table(y, ("Phase 1 setidegrasib", "Population", "Readout"), [
             ("Dose selection", "203 enrolled. Of these, 76 received 600 mg intravenously each week.", "42% of the 76 had grade 3 or higher events on treatment, across diseases.", "p41879829"),
             ("Non-small cell lung cancer", "45 previously treated patients at this dose.", "Median progression-free survival 8.3 months (95% CI 4.1 to not estimable).", "p41879829"),

@@ -103,7 +103,7 @@ function accessibility() {
       <label class="stack">Display metric<select id="atac-metric"><option value="fraction">Mitochondrial read fraction</option><option value="tss_enrichment">TSS enrichment</option></select></label>
       <div id="atac-bars" aria-live="polite"></div>
       ${table(['Replicate','Mitochondrial','Non-mitochondrial','Mito %','TSS'],calc.bam.map(r=>[r.rep+' '+cite(r.id),fmt(r.mito_reads),fmt(r.non_mito_reads),fmt(r.fraction,2)+'%',fmt(r.tss_enrichment,2)]),'Alignment QC')}
-      <p class="caption">Each fraction divides mitochondrial reads by the sum of both read categories in that alignment. TSS enrichment is the source’s score.</p></div>
+      <p class="caption">ENCODE combines mapped counts from two alignment passes. In replicate 2, 38,392,399 of 259,578,195 reads were mitochondrial. The filtered BAM excludes them. TSS enrichment is ENCODE’s score. ${cite('encode-mito')}</p></div>
       ${callout('Two measures of quality','Replicate 2 ranks highest on both measures. Mitochondrial reads reduce nuclear sampling, while a strong TSS signal can still be present. Review complexity, insert sizes and reproducibility together.')}
       <h2>One interval, three summits</h2><p>Two reads may delimit one recovered fragment. Its ends can estimate insertion positions. Clustering signal creates calls, and several calls can share the same boundaries. ${cite('ata','ENCFF333TAT')}</p>
       <div class="panel">${summitPlot()}<p>Three offsets describe different local maxima. For base coverage the interval contributes its length only once.</p>${link('lab/X02','See exact positions →')}</div>

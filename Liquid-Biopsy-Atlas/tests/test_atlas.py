@@ -207,6 +207,36 @@ class AtlasTests(unittest.TestCase):
         self.assertNotEqual(rows["imvigor011-dfs"]["denominator"], rows["imvigor011-safety"]["denominator"])
         self.assertEqual(studies["tie2016"]["randomized"], "0")
 
+    def test_altair_interval_rounding(self):
+        rows = self.index(self.d["results"], "result_id")
+        for key in ("altair-dfs", "altair-central"):
+            row = rows[key]
+            estimate, = map(float, re.findall(r"\d+\.\d+", row["estimate"]))
+            lower, upper = map(float, re.findall(r"\d+\.\d+", row["interval"]))
+            # Check possible overlap with a log-symmetric interval, allowing printed precision.
+            largest = ((lower + 0.005) * (upper + 0.005)) ** 0.5
+            smallest = ((lower - 0.005) * (upper - 0.005)) ** 0.5
+            overlaps = estimate - 0.005 <= largest and estimate + 0.005 >= smallest
+            self.assertEqual(overlaps, key == "altair-dfs")
+        self.assertIn("if the interval", rows["altair-central"]["limitation"])
+
+    def test_marker_results_and_time_origins(self):
+        rows = self.index(self.d["results"], "result_id")
+        serial, lead = rows["tie2016-serial"], rows["tie2016-lead"]
+        self.assertEqual(int(serial["denominator"]), 8 + 15 + 3 + 1)
+        self.assertEqual(int(serial["numerator"]), 8 + 15)
+        self.assertEqual(int(serial["comparator_numerator"]), 8 + 3)
+        self.assertEqual(int(lead["denominator"]), 19 + 4)  # S3 and S4 include same-day detections.
+        self.assertFalse(lead["comparator_denominator"])
+        self.assertIn("tie-supplement", lead["source_ids"].split("|"))
+        for key, at_risk in (("imvigor011-neg1", 303), ("imvigor011-neg2", 116)):
+            self.assertEqual(rows[key]["denominator"], "357")
+            self.assertIn(f"{at_risk} remained at risk", rows[key]["interpretation"])
+            self.assertIn("cystectomy", rows[key]["horizon"])
+        for key in ("dynamic3-positive", "dynamic3-rfs"):
+            self.assertIn("unverified", rows[key]["cutoff"])
+            self.assertIn("95%", rows[key]["interval"])
+
     def test_offline_files_and_export_boundaries(self):
         reader = build.read(self.meta["entry"])
         raw = re.search(r'<script type="application/json" id="downloads-data">(.*?)</script>', reader)[1]

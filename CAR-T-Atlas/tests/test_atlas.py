@@ -199,6 +199,56 @@ class Atlas(unittest.TestCase):
         self.assertIn('hg38', report['limitations'])
         self.assertIn('hg38', notice['findings'])
 
+    def test_supplementary_analysis_sets(self):
+        reports = keyed(read('sources'))
+        outcomes = keyed(read('outcomes'))
+        q = outcomes['karmma-3-015']
+        self.assertEqual(q['report'], 'MED:38423700')
+        self.assertIn('27/35 versus 9/10', q['note'])
+        self.assertIn('32 versus 10 patients', q['note'])
+        self.assertIn('Table S2', reports['C17']['locator'])
+        self.assertIn('S235230262400005X-gr1.jpg', reports['C17']['locator'])
+        n = next(x for x in outcomes.values() if x['ref']=='C28' and x['measure'].startswith('Neurotoxicity'))
+        self.assertEqual((int(n['n']), int(n['N'])), (16 + 12 - 8, 97))
+        self.assertIn('S0140673621009338-mmc1.pdf', reports['C28']['locator'])
+
+    def test_enterocolitis_denominators(self):
+        outcomes = keyed(read('outcomes'))
+        classified, incidence = (outcomes['iec-ec-00'+k] for k in ('1', '2'))
+        self.assertEqual((int(classified['n']), int(classified['N'])), (31 + 10, 54 - 1))
+        self.assertEqual(int(classified['N']) - int(classified['n']), 12)
+        self.assertEqual((int(incidence['n']), int(incidence['N'])), (int(classified['n']) - 2, 1308))
+        self.assertIn('Figure 1b', classified['note'])
+        self.assertIn('MOESM3_ESM.pdf#page=6', keyed(read('sources'))['C126']['locator'])
+
+    def test_belinda_cutoffs(self):
+        observations = keyed(read('outcomes'))
+        self.assertIn('0.82–1.40', observations['belinda-001']['interval'])
+        self.assertIn('1.12 (95% CI 0.86–1.46)', observations['belinda-001']['note'])
+        self.assertEqual(observations['belinda-014']['result'], '1.24')
+        self.assertIn('1.07 (95% CI 0.79–1.46)', observations['belinda-014']['note'])
+        self.assertIn('2023-508343-48-00', keyed(read('sources'))['C4']['locator'])
+
+    def test_endpoint_hierarchy_and_censoring(self):
+        outcomes = keyed(read('outcomes'))
+        self.assertIn('0.41 (95% CI 0.30–0.56)', outcomes['cartitude-4-001']['note'])
+        self.assertIn('Panel C', outcomes['ct041-st-01-013']['note'])
+        self.assertIn('exploratory', outcomes['daly-2-eu-018']['note'])
+        rows = {(r['study'], r['result']): r for r in read('comparison_checks')}
+        pfs = rows['cartitude-4', 'PFS']
+        self.assertIn('65 versus 119', pfs['reporting'])
+        self.assertIn('65 versus 122', pfs['reporting'])
+        self.assertIn('157 versus 124', rows['cartitude-4', 'OS']['missingness'])
+
+    def test_repeated_infusions_have_distinct_units(self):
+        rows = keyed(read('outcomes'))
+        tian = rows['gd2-midline-005']
+        self.assertEqual((tian['n'], tian['N']), ('11', '11'))
+        self.assertIn('44/62', tian['note'])
+        crs = rows['gd2-midline-006']
+        self.assertEqual((crs['n'], crs['N']), ('3', '8'))
+        self.assertIn('21/62', crs['note'])
+
     def test_study_populations_and_access(self):
         pending=keyed(self.a['pending'])
         self.assertFalse(pending.keys() & self.studies.keys())

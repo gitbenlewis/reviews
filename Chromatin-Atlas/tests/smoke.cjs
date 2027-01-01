@@ -31,6 +31,9 @@ async function smoke(page) {
   await ready(page, 'accessibility/atac');
   const bars = page.locator('#atac-bars');
   assert.match(await bars.innerText(), /14\.79%/);
+  const mitochondrial = page.locator('main .caption').filter({hasText: 'two alignment passes'});
+  assert.match(await mitochondrial.innerText(), /38,392,399 of 259,578,195/);
+  await mitochondrial.locator('[data-source="encode-mito"]').waitFor();
   await page.selectOption('#atac-metric', 'tss_enrichment');
   assert.match(await bars.innerText(), /14\.14/);
   await page.locator('main [data-source="ENCSR868FGK"]').first().click();
@@ -158,6 +161,11 @@ async function otherViews(page) {
   await go(page,'histones/counts');
   assert.equal(await page.innerText('main h1'),'Variants, residues and chemical labels');
   assert.match(await page.innerText('main'),/Agreement across histone families/);
+  assert.match(await page.innerText('main'),/At 16 positions/);
+  await page.locator('main p a[href="#histones/P33778.K46"]').click();
+  await ready(page,'histones/P33778.K46');
+  assert.match(await page.innerText('#site-matches'), /AJ345[\s\S]*AJ346[\s\S]*AJ347/);
+  await go(page,'histones/counts');
   await page.locator('main details summary').first().click();
   const firstLink = page.locator('main details[open] a').first();
   const [protein,site] = (await firstLink.innerText()).split(' ');

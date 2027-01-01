@@ -820,8 +820,11 @@ class Guide:
         y = self.section(y, "Keep the baseline clone visible",
                          "An early osimertinib analysis followed 15 people with non-small cell lung cancer and detectable EGFR T790M before treatment. Six developed detectable C797S, five retained T790M without C797S, and four lost detectable T790M while the activating alteration remained. A newly detected variant could have been below the earlier detection limit.",
                          "p25939061")
+        y = self.section(y, "Overlap within patients",
+                         "Among 16 patients receiving lirafugratinib as their first FGFR inhibitor, plasma showed acquired FGFR2 kinase mutations in eight and bypass alterations in nine. Five had both, so 12 had either finding. Plasma alone cannot assign both to one clone.",
+                         "p41571046 t-refocus-s1")
         self.end(self.note(y, "A bypass hypothesis needs a separate test",
-                           "In gefitinib-resistant cells, amplified MET maintained ERBB3-dependent PI3K signaling. The study also found MET amplification in four of 18 resistant tumor specimens. The model tests mechanism. The specimens document occurrence. A randomized trial is needed to estimate a treatment effect after a different prior therapy.",
+                           "In gefitinib-resistant cells, amplified MET maintained ERBB3-dependent PI3K signaling. The study also found MET amplification in four of 18 resistant tumor specimens. The experiment tests a mechanism. The biopsy series alone cannot establish a treatment effect.",
                            "p17463250"))
 
     def hazard_plot(self, y, title, rows, legend, refs):

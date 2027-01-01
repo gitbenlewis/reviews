@@ -245,14 +245,15 @@
           ]
         },
         {
-          "title": "Overall survival at the third interim analysis",
-          "text": "At the third interim analysis, there were 55 versus 86 deaths. Estimated four-year OS was 91.2% versus 86.0%, with an HR of 0.62 (95% CI 0.44–0.87). Among treated participants, serious events of any cause occurred in 20.7% versus 11.5%. A later peer-reviewed analysis estimated five-year OS at 87.7% versus 82.3%. The final seven-year conference update also favored pembrolizumab. These reports follow the same people. Counting them as three independent studies would overstate the amount of evidence.",
+          "title": "Overall survival at 57.2 months of follow-up",
+          "text": "By 15 September 2023, 55 of 496 participants assigned pembrolizumab and 86 of 498 assigned placebo had died. Estimated four-year survival was 91.2% versus 86.0% (HR 0.62, 95% CI 0.44–0.87). Among treated participants, serious events of any cause occurred in 20.7% versus 11.5%. At the February 2026 cutoff, deaths totaled 86 versus 118. All estimates follow the same randomized groups.",
           "refs": [
             "c-38631003",
             "c-keynew",
             "c-42648402",
             "c-kn-final",
-            "c-kn-dana"
+            "c-kn-dana",
+            "c-kn-slides"
           ]
         },
         {
@@ -445,12 +446,14 @@
         },
         {
           "title": "Target biology in inherited disease",
-          "text": "When VHL function is lost, HIF-2α can accumulate despite available oxygen. Belzutifan binds HIF-2α and interferes with its pairing with HIF-1β, reducing transcription of target genes. Erythropoietin can fall. Anemia and low blood oxygen are important clinical risks. In LITESPARK-004, adults with inherited VHL disease had measurable RCC without an immediate need for surgery. Confirmed renal responses increased from 30 of 61 at the first report to 41 of the same 61 with longer observation. The trial had no randomized control.",
+          "text": "When VHL function is lost, HIF-2α can accumulate despite available oxygen. Belzutifan binds HIF-2α and interferes with its pairing with HIF-1β, reducing transcription of target genes. Erythropoietin can fall. Anemia and low blood oxygen are important clinical risks. In LITESPARK-004, adults with inherited VHL disease had measurable RCC without an immediate need for surgery. Renal responses rose from 30/61 at the first report to 41/61 at 49.9 months of median follow-up. Thirteen grade 3 treatment-related events affected 11 participants. The trial had no randomized control.",
           "refs": [
             "c-welireg",
             "c-34818478",
             "c-40228516",
-            "c-vhlletter"
+            "c-vhlletter",
+            "c-ls004-sup",
+            "c-40609591"
           ]
         },
         {
@@ -899,15 +902,19 @@
       "endpoint": "Recurrence-free survival",
       "positive": null,
       "total": null,
-      "estimate": "125 versus 133 events among those with RCC.",
-      "uncertainty": "The indexed report gives HR 0.94 (95% CI 0.74–1.21), one-sided P = 0.32. The deposited manuscript gives HR 0.95 (0.74–1.22), P = 0.34 for the same event counts.",
+      "estimate": "125/381 versus 133/399 recurrence-free survival events in the RCC population.",
+      "uncertainty": "Published Figure 2 gives HR 0.94 (95% CI 0.74–1.21), one-sided P = 0.32. The deposited manuscript and trial registry give HR 0.95 (0.74–1.22), P = 0.34 for the same event counts.",
       "cutoff": "24 May 2023. Median follow-up 30.4 versus 30.1 months. Trial stopped for futility in March 2022.",
-      "safety": "366 versus 387 began protocol treatment. Treatment-related grade 3–4 lipase elevations in 17 versus none.",
-      "limitation": "Both versions found no significant benefit. The effect of the 2025 correction on these estimates is unclear. Randomization preceded confirmation of pathology. The comparison cannot isolate postoperative treatment.",
+      "safety": "The safety analysis included 366 who received nivolumab or underwent surgery versus 387 who underwent surgery. Grade 3–4 treatment-related lipase elevations occurred in 17/366 versus 0/387.",
+      "limitation": "Neither analysis established benefit. The 2025 correction concerns patient counts and the appendix. It does not explain the difference in hazard ratios. Randomization preceded pathologic confirmation. The comparison cannot isolate postoperative treatment.",
       "refs": [
         "c-38942046",
         "c-prosper-manuscript",
-        "c-prosper-notice"
+        "c-prosper-notice",
+        "c-prosper-f1",
+        "c-prosper-f2",
+        "c-prosper-appendix",
+        "c-prosper-reg"
       ]
     },
     {
@@ -954,14 +961,17 @@
       "total": null,
       "estimate": "55 versus 86 deaths. Estimated survival at 48 months was 91.2% versus 86.0%.",
       "uncertainty": "HR 0.62 (95% CI 0.44–0.87), P = 0.005.",
-      "cutoff": "15 September 2023. Third interim analysis, median follow-up 57.2 months.",
+      "cutoff": "15 September 2023. Median follow-up 57.2 months. The journal calls this the third interim analysis.",
       "safety": "Treated groups of 488 and 496. Serious events of any cause in 20.7% versus 11.5%. Treatment-related grade 3–4 events in 18.6% versus 1.2%.",
-      "limitation": "The same participants contributed to the earlier disease-free survival analysis. This comparison had no belzutifan arm.",
+      "limitation": "The trial plan placed its second survival look at 132 deaths. A June 2021 update was added between planned looks. The 2026 abstract calls the positive survival analysis IA2, the journal calls it IA3. Identify the result by cutoff and 141 deaths.",
       "refs": [
         "c-38631003",
         "c-keylabel",
         "c-keynew",
-        "c-kn564-reg"
+        "c-kn564-reg",
+        "c-kn-sap",
+        "c-kn-cadth",
+        "c-kn-final"
       ]
     },
     {
@@ -1057,13 +1067,14 @@
       "endpoint": "Disease-free survival",
       "positive": null,
       "total": null,
-      "estimate": "At seven years, estimated disease-free survival was 57.2% versus 44.6%.",
+      "estimate": "Investigators recorded 197 events among 496 assigned pembrolizumab and 264 among 498 assigned placebo. Median disease-free survival was not reached versus 68.3 months. Seven-year estimates were 57.2% versus 44.6%.",
       "uncertainty": "HR 0.68 (95% CI 0.56–0.82).",
       "cutoff": "4 February 2026. Median follow-up 85.9 months. ESMO 2026 abstract 3589RO.",
-      "safety": "The investigator reported no additional serious treatment-related events at this update. Initial treated groups were 488 and 496.",
-      "limitation": "Conference update of the same 994 participants. The investigator confirmed the hazard ratios. Detailed rates and intervals come from meeting coverage because the complete abstract was restricted.",
+      "safety": "Serious treatment-related events affected 58/488 versus 1/496 treated participants. Counts were unchanged between the 69.5- and 85.9-month analyses. Grade 3–4 treatment-related events affected 91/488 versus 6/496.",
+      "limitation": "The final abstract reports these event counts, medians, seven-year estimates and interval. The hazard ratio also rounded to 0.68 at the first cutoff, when only 260 events had accrued. Both analyses follow the same participants.",
       "refs": [
         "c-kn-final",
+        "c-kn-slides",
         "c-kn-dana",
         "c-kn-coverage",
         "c-42648402",
@@ -1085,13 +1096,14 @@
       "endpoint": "Overall survival",
       "positive": null,
       "total": null,
-      "estimate": "Estimated seven-year survival was 82.3% versus 76.6%. Neither median had been reached.",
+      "estimate": "By cutoff, 86/496 versus 118/498 had died. Seven-year survival was 82.3% versus 76.6%, with 227 versus 204 at risk. Neither median had been reached.",
       "uncertainty": "HR 0.70 (95% CI 0.53–0.92).",
       "cutoff": "4 February 2026. Median follow-up 85.9 months. ESMO 2026 abstract 3589RO.",
-      "safety": "The investigator reported no additional serious treatment-related events at this update. Initial treated groups were 488 and 496.",
-      "limitation": "Conference update of the same 994 participants. The investigator confirmed the hazard ratios. Detailed rates and intervals come from meeting coverage because the complete abstract was restricted.",
+      "safety": "Serious treatment-related events affected 58/488 versus 1/496 treated participants. Counts were unchanged between the 69.5- and 85.9-month analyses. Grade 3–4 treatment-related events affected 91/488 versus 6/496.",
+      "limitation": "The published excerpt confirms both death counts. The investigator’s survival slide gives the interval and seven-year estimates. The earlier analysis had already met the survival endpoint. No further formal test was planned.",
       "refs": [
         "c-kn-final",
+        "c-kn-slides",
         "c-kn-dana",
         "c-kn-coverage",
         "c-42648402",
@@ -1491,11 +1503,13 @@
       "estimate": "41 of 61 (67%) responded, including 7 complete and 34 partial responses.",
       "uncertainty": "95% CI 54–79%.",
       "cutoff": "3 April 2023. Median follow-up 49.9 months. Published in 2025.",
-      "safety": "11 of 61 participants (18%) had grade 3 treatment-related events. None had grade 4–5 treatment-related events.",
-      "limitation": "Longer observation allowed further responses in the same 61 people. Neither report compared belzutifan with immediate surgery.",
+      "safety": "Thirteen grade 3 treatment-related events occurred in 11 of 61 participants (18%). No grade 4 or 5 treatment-related events were reported.",
+      "limitation": "The 41 renal responses in Table 3 of the appendix include 11 among 15 recipients of erythropoiesis-stimulating agents and 30 among 46 others. This post hoc division was observational. The six-year report updates the same cohort.",
       "refs": [
         "c-40228516",
-        "c-34818478"
+        "c-34818478",
+        "c-ls004-sup",
+        "c-40609591"
       ]
     },
     {
@@ -3867,10 +3881,12 @@
       "estimate": "Median 13 months. Estimated progression-free survival at 24 months was 23%.",
       "uncertainty": "95% CI 7–16 months for the median and 11–37% at 24 months.",
       "cutoff": "13 December 2022. Median follow-up from enrollment 34 months among survivors. Published in 2024.",
-      "safety": "Grade 3–4 adverse events affected 22 of 40 (55%). Toxicity led 13 of 40 to stop both drugs (33%, 95% CI 18–47%). The initial safety report counted treatment-related events across both cohorts.",
+      "safety": "Grade 3–4 treatment-related adverse events affected 20 of 40 participants (50%). Toxicity led 13 of 40 to stop both drugs (33%, 95% CI 18–47%). The corrected figures apply to cohort 1. The initial safety analysis combined both cohorts.",
       "limitation": "The extended report follows the original cohort. It does not provide a comparison against another therapy.",
       "refs": [
         "c-38782695",
+        "c-39426859",
+        "c-ncc-toxicity",
         "c-35298296"
       ]
     },
@@ -5214,9 +5230,9 @@
       "author": "Choueiri TK et al.",
       "year": "2026",
       "title": "3589RO Final protocol-prespecified analysis of the phase 3 KEYNOTE-564 trial of adjuvant pembrolizumab versus placebo in clear cell renal cell carcinoma (ccRCC)",
-      "kind": "ESMO Congress abstract, restricted access",
-      "url": "https://doi.org/10.1016/j.annonc.2026.08.3842",
-      "locator": "Abstract 3589RO. DOI and presentation identity verified. See the investigator report for hazard ratios and the meeting report for detailed estimates."
+      "kind": "Conference abstract · published excerpt",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0923753426053408",
+      "locator": "ESMO 3589RO, Methods and Results through the death counts. DOI 10.1016/j.annonc.2026.08.3842. The excerpt ends before the survival estimates."
     },
     {
       "id": "c-kn-dana",
@@ -6206,7 +6222,7 @@
       "title": "Cabozantinib Plus Nivolumab in Patients with Non-Clear Cell Renal Cell Carcinoma: Updated Results from a Phase 2 Trial",
       "kind": "Extended phase 2 report",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38782695/",
-      "locator": "Abstract and full article, Results paragraphs on follow-up and toxicity at data cutoff. Outcomes among the original 40 participants in cohort 1."
+      "locator": "Results, original cohort 1 at the December 2022 cutoff. For treatment-related adverse events, use the corrected counts in Supplementary Tables 2 and 4."
     },
     {
       "id": "c-cabonivo-final",
@@ -6251,7 +6267,106 @@
       "title": "Correction to Lancet Oncol 2024, volume 25, pages 1038–52",
       "kind": "Correction notice",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41308686/",
-      "locator": "Bibliographic link to PROSPER. The indexed notice does not specify which results were affected."
+      "locator": "Lancet Oncology 26, p. e625. The 24 November 2025 amendment concerns counts in Results and Figure 1 and an appendix revision. It supplies no explanation for the difference in hazard ratios."
+    },
+    {
+      "id": "c-39426859",
+      "author": "Fitzgerald KN et al.",
+      "year": "2025",
+      "title": "Corrigendum to the updated phase 2 trial of cabozantinib plus nivolumab in non-clear cell renal cell carcinoma",
+      "kind": "Published correction",
+      "url": "https://doi.org/10.1016/j.eururo.2024.10.002",
+      "locator": "European Urology 87, p. 96. Four treatment-related adverse event estimates in the text were corrected to agree with the tables."
+    },
+    {
+      "id": "c-ncc-toxicity",
+      "author": "Fitzgerald KN et al.",
+      "year": "2025",
+      "title": "Corrected safety tables for cabozantinib plus nivolumab in non-clear cell renal cell carcinoma",
+      "kind": "Supplementary tables (DOCX)",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0302283824026435-mmc1.docx",
+      "locator": "Table 2, treatment-related events and discontinuation in cohort 1. Table 4, grade 3–4 elevations of AST and ALT."
+    },
+    {
+      "id": "c-prosper-f1",
+      "author": "Allaf ME et al.",
+      "year": "2024",
+      "title": "PROSPER · Participant flow",
+      "kind": "Journal figure (JPG)",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204524002110-gr1.jpg",
+      "locator": "Current Figure 1, assignment, confirmed RCC and safety populations. The nivolumab disposition box lists 356 participants. Surgery alone also qualified participants for the safety analysis."
+    },
+    {
+      "id": "c-prosper-f2",
+      "author": "Allaf ME et al.",
+      "year": "2024",
+      "title": "PROSPER · Recurrence-free survival",
+      "kind": "Journal figure (JPG)",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204524002110-gr2.jpg",
+      "locator": "Figure 2, legend and upper right. Events, population with RCC, HR and one-sided P value from randomization."
+    },
+    {
+      "id": "c-prosper-appendix",
+      "author": "Allaf ME et al.",
+      "year": "2025",
+      "title": "PROSPER · Amended appendix",
+      "kind": "Trial appendix",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204524002110-mmc1.pdf",
+      "locator": "Amendment date on cover. Tables 2 and 3 give adverse events by grade and treatment attribution."
+    },
+    {
+      "id": "c-prosper-reg",
+      "author": "ECOG-ACRIN Cancer Research Group",
+      "year": "2026",
+      "title": "PROSPER · Registered results",
+      "kind": "Trial registry",
+      "url": "https://clinicaltrials.gov/study/NCT03055013?tab=results",
+      "locator": "NCT03055013, results posted through 29 December 2026. Primary outcome, stratified log-rank comparison and Cox estimate. The adverse-event assessment uses separate populations."
+    },
+    {
+      "id": "c-ls004-sup",
+      "author": "Srinivasan R et al.",
+      "year": "2025",
+      "title": "LITESPARK-004 · Objective responses with extended follow-up",
+      "kind": "Amended appendix",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204525000993-mmc1.pdf#page=7",
+      "locator": "Corrected 30 June 2025. Supplementary Table 3, renal columns. In a post hoc breakdown by erythropoiesis-stimulating agent use, 11/15 and 30/46 responded. These are observational subgroups."
+    },
+    {
+      "id": "c-40609591",
+      "author": "Lancet Oncology",
+      "year": "2025",
+      "title": "Correction to LITESPARK-004",
+      "kind": "Correction record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40609591/",
+      "locator": "The index links the notice to the article. The appendix identifies its revision date. The exact changes remain unclear. DOI 10.1016/S1470-2045(25)00354-7."
+    },
+    {
+      "id": "c-kn-slides",
+      "author": "Choueiri TK et al.",
+      "year": "2026",
+      "title": "KEYNOTE-564 final analysis · ESMO presentation",
+      "kind": "Photographs of conference slides",
+      "url": "https://kolpulse.com/kol-pulse-esmo26-slides-gu",
+      "locator": "3589RO. OS, ITT Population and AE Summary, As-Treated Population. Post 2114365614181745073, images 2–3. The slides show seven-year survival and serious treatment-related events."
+    },
+    {
+      "id": "c-kn-sap",
+      "author": "Merck Sharp & Dohme",
+      "year": "2020",
+      "title": "KEYNOTE-564 protocol and analysis plan",
+      "kind": "Protocol and statistical analysis plan",
+      "url": "https://cdn.clinicaltrials.gov/large-docs/34/NCT03142334/Prot_SAP_000.pdf#page=166",
+      "locator": "Protocol 564-04. Analysis plan, Tables 5 and 7, PDF pp. 166 and 168. The second planned survival analysis targeted 132 deaths."
+    },
+    {
+      "id": "c-kn-cadth",
+      "author": "CADTH",
+      "year": "2023",
+      "title": "Clinical review of adjuvant pembrolizumab for renal cell carcinoma",
+      "kind": "Health technology assessment",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK601747/",
+      "locator": "Table 9 and following paragraph. An amendment added six months of follow-up to an efficacy update between the first two planned analyses. The cutoff was 14 June 2021."
     }
   ]
 }

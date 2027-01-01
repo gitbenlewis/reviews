@@ -860,8 +860,8 @@ class Guide:
                          "The 38 with D842V sit inside the 43. The all-dose analyses follow the same 56 people twice. In the later report median response duration was 27.6 months among responders. Median progression-free survival was 34.0 months across the D842V group. Thirty-two of 56 experienced cognitive effects. The duration estimate conditions on an earlier response.",
                          "c-fda-navigator b-p33465704 c-32615108")
         y = self.section(y, "Defining the molecular cohort",
-                         "The all-dose D842V group included 20 people from dose escalation and 36 from expansion. Eleven of the 56 had no prior tyrosine kinase inhibitor exposure. The initial safety analysis comprised 82 patients across disease genotypes. A toxicity count in that group needs its own denominator.",
-                         "c-32615108 b-p33465704")
+                         "The all-dose D842V group included 20 people from dose escalation and 36 from expansion. Eleven of the 56 had no prior tyrosine kinase inhibitor exposure. In the initial safety set across genotypes, 47/82 had a grade 3–4 treatment-related event, including anemia in 14/82.",
+                         "c-32615108 b-p33465704 c-navigator-sup")
         y = self.section(y, "VOYAGER asked about a broader population",
                          "After two or three inhibitors, 240 patients were assigned avapritinib and 236 regorafenib. Only 13 had D842V detected in plasma. Median progression-free survival was 4.2 versus 5.6 months, hazard ratio 1.25 (95% confidence interval 0.99 to 1.57, P = 0.055). The trial did not demonstrate superiority. The secondary response rates of 17.1% versus 7.2% do not change that conclusion.",
                          "c-34343033")
@@ -883,8 +883,8 @@ class Guide:
                          "INTRIGUE assigned ripretinib or sunitinib after imatinib. Among 327 with a primary KIT exon 11 mutation, median progression-free survival was 8.3 versus 7.0 months (hazard ratio 0.88, 95% interval 0.66 to 1.16). Superiority was not established. Across all 453 randomized, medians were 8.0 versus 8.3 months (hazard ratio 1.05, 0.82 to 1.33).",
                          "c-35947817 c-40408605")
         self.end(self.note(y, "A testing sequence can close",
-                           "In INVICTUS the response comparison missed its prespecified significance boundary. The planned sequence therefore precluded formal testing of overall survival. Later survival observations must retain that limitation.",
-                           "c-32511981 c-36485007"))
+                           "INVICTUS missed its response threshold, precluding formal testing of survival. Median survival of 11.6 vs 1.8 months among placebo recipients who did or did not cross over also reflects selection. Only survivors could switch.",
+                           "c-32511981 c-36485007 c-invictus-sup"))
 
         y = self.begin("Sunitinib and bezuclastinib cover different KIT alterations in laboratory studies. In PEAK part 2, the randomized question was whether adding bezuclastinib improved outcomes on continuous sunitinib.")
         y = self.section(y, "The primary comparison",

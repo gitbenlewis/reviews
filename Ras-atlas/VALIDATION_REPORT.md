@@ -4,7 +4,7 @@ Reviewed **22 December 2026**. This report describes the standalone edition of [
 
 ## What was verified
 
-The review contains 22 chapters, 146 sections. Each section cites one or more records. The 426 distinct sources include 237 papers indexed in PubMed, 54 ClinicalTrials.gov records, 38 chemical records, 32 cohort snapshots, 22 US regulatory or prescribing documents, 18 experimental structures and 25 additional records. A database entry, an abstract and a peer-reviewed trial report can describe the same intervention. Source counts do not measure the number of independent results.
+The review contains 22 chapters, 146 sections. Each section cites one or more records. The 428 distinct sources include 239 records keyed by PubMed ID, 54 ClinicalTrials.gov records, 38 chemical records, 32 cohort snapshots, 22 US regulatory or prescribing documents, 18 experimental structures and 25 additional records. A database entry, an abstract and a peer-reviewed trial report can describe the same intervention. Source counts do not measure the number of independent results.
 
 1. Compared all PubMed identifiers with Europe PMC metadata, including title, first author, year of print or online publication and the linked identifier. Reviewed primary experiments, assays and outcomes using journal text, available tables, abstracts, registry results, conference materials and regulatory documents. Coverage is selective. A bibliographic match does not establish access to an entire article.
 2. Checked chapter and evidence references, linked cases, individual record IDs and source URLs for internal consistency. The first twelve source numbers and four original study comparisons are preserved in the web edition. Separate records retain study analysis dates, registry dates, regulatory event dates and the atlas review date.
@@ -54,20 +54,22 @@ The review contains 22 chapters, 146 sections. Each section cites one or more re
 2. Checked [seven selected FDA actions](output/data/authorizations.csv). The [original FDA notice](https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-adagrasib-cetuximab-kras-g12c-mutated-colorectal-cancer) dates accelerated approval of adagrasib plus cetuximab for KRAS G12C colorectal cancer to 21 June 2024. The [withdrawal list](https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals) shows 1 June 2024. The atlas preserves the discrepancy, uses the contemporaneous notice for the approval date and records the voluntary withdrawal on 1 September 2026 for this colorectal regimen. The separate lung indication has its own record.
 3. Some publisher and database pages returned access challenges or HTTP errors. Indexed text was available for the AACR GFH375 abstract and the Japanese chemical record. Sources with incomplete endpoints or inaccessible full text retain explicit limits. External links, regulatory status and trial records can change after the review date.
 
+The [Singh correction](https://www.sciencedirect.com/science/article/pii/S1535610821001112) replaces an E-cadherin blot from the MST1R experiment in Figure 6D. The [viability comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC2743093/) uses Figures 1–2. The [AZD4785 erratum](https://pubmed.ncbi.nlm.nih.gov/28747515/) has an indexed link to the [preclinical study](https://pubmed.ncbi.nlm.nih.gov/28615361/). Its changed field remains unverified. The [clinical record](https://clinicaltrials.gov/study/NCT03101839) establishes study status.
+
 ## Browser and downloads
 
 1. Regenerated the 24 artifacts from an isolated copy of public inputs. Two complete builds with different Python hash seeds matched byte for byte. The check mode detected missing or changed artifacts and left them untouched. Unlisted scripts, an extra dataset, an unrelated image and a private planning file did not enter the outputs. Simulated CRLF line endings on files outside the LF-pinned and binary paths also passed. These checks used macOS, without a native Windows build.
-2. Compared every field in all 19 [CSV tables](output/data/RAS-evidence.zip) to the curated records. The 4,360 exported rows contain 4,556 links to sources. The source IDs, locators and URLs align line for line. All members of both archives match their individual files. The [examples package](output/data/RAS-examples.zip) includes instructions, nine synthetic CSVs, the Python and R references, the Rust project and its Python driver. The reference scripts produced the same 47 result rows after extraction, including an absolute path containing spaces.
-3. Opened a copy of the HTML with no sibling files and the network disabled. Verified all 146 sections, 426 source records, cohort and co-mutation counts, 64 clinical observations and six cases. Explicitly checked unavailable GENIE results, an empty denominator, an unmeasurable rate, filter resets, keyboard focus, dialog dismissal and calculation limits.
+2. Compared every field in all 19 [CSV tables](output/data/RAS-evidence.zip) to the curated records. The 4,362 exported rows contain 4,559 links to sources. The source IDs, locators and URLs align line for line. All members of both archives match their individual files. The [examples package](output/data/RAS-examples.zip) includes instructions, nine synthetic CSVs, the Python and R references, the Rust project and its Python driver. The reference scripts produced the same 47 result rows after extraction, including an absolute path containing spaces.
+3. Opened a copy of the HTML with no sibling files and the network disabled. Verified all 146 sections, 428 source records, cohort and co-mutation counts, 64 clinical observations and six cases. Explicitly checked unavailable GENIE results, an empty denominator, an unmeasurable rate, filter resets, keyboard focus, dialog dismissal and calculation limits.
 4. Checked all 755 displayed reference positions and 38 rate estimates. Rotated and reset all 18 structural models. Compared each of the 219 displayed distances and atom labels to the selected coordinates. Following KRAS4A Met189 into 6OIM preserves the requested position and explains the lack of coordinates. Moving to KRAS4B explains why its sequence ends at 188. Tested all 41 drug profiles and the 33 enlarged chemical drawings.
 5. Saved all 22 embedded downloads across four offline Chrome sessions and compared every byte with the files on disk. An initial rapid sequence of downloads in a single session timed out. The checks distribute file saves across sessions. For all tables in a single download, use the evidence ZIP.
 6. Checked desktop and narrow-screen layouts, native controls and keyboard and touch interactions in Chrome. A macOS WebKit run on the earlier edition caught long menu choices extending past the viewport. After correction, all 22 chapters and the longest choices in 29 additional selectors fit at 320, 390, 768 and 1,270 CSS pixels. The WebKit checks exercised chapter navigation, source navigation, study records, molecular views and calculators. A physical iPhone and assistive technologies were outside the test setup.
 
 ## Printable guide
 
-The [40-page guide](output/pdf/RAS-reference-guide.pdf) has a cover and contents, 22 chapters across 23 pages, six case pages and a nine-page index. The guide numbers 141 selected sources in order of first use. Match the stable identifier in each printed locator to the [complete bibliography](REFERENCES.md) when moving between editions. PDF numbers and web numbers differ.
+The [41-page guide](output/pdf/RAS-reference-guide.pdf) has a cover and contents, 22 chapters across 23 pages, six case pages and a ten-page index. The guide numbers 143 selected sources in order of first use. Match the stable identifier in each printed locator to the [complete bibliography](REFERENCES.md) when moving between editions. PDF numbers and web numbers differ.
 
-The guide has 32 outline entries and 653 link annotations. All 511 internal links reach pages in the guide. The 142 external links lead to the library and 141 cited sources. The layout checks cover rendered pages and text bounds. No physical print test was performed.
+The guide has 32 outline entries and 662 link annotations. All 518 internal links reach pages in the guide. The 144 external links lead to the library and 143 cited sources. The layout checks cover rendered pages and text bounds. No physical print test was performed.
 
 ## Reproduction
 
@@ -75,11 +77,11 @@ The [build and test commands](README.md#rebuild-and-check) were run locally. The
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [index.html](index.html) | `343624982d32931ee25a4403dd3401cf4f754ead0afae2971c88878b9ce4cbb0` |
-| [RAS-reference-guide.pdf](output/pdf/RAS-reference-guide.pdf) | `99d7a5b0533b5813b5828cc20353d4920529e93bfdd19988803a21a8b0403295` |
-| [RAS-evidence.zip](output/data/RAS-evidence.zip) | `91753660c179eabbb3cf717e258c6abfbd08fd9392b6339a75f54b5e02643cd2` |
+| [index.html](index.html) | `e2fa790124b1526d7d7a3b51b17cadf9da53382897422571bf9a0d1eafb30459` |
+| [RAS-reference-guide.pdf](output/pdf/RAS-reference-guide.pdf) | `b0da7af5a93274ed8ee83595e1353cb41f6ee0d3a6dd9e0bda251457bc35782b` |
+| [RAS-evidence.zip](output/data/RAS-evidence.zip) | `c9dc3e602c4a2ac9c651bff89d638b11db3b9e6ff48fbb4c0a999dfa1a4d42bb` |
 | [RAS-examples.zip](output/data/RAS-examples.zip) | `c287b8c09f360bf413d20ce0928dd2b419bf0a08d0ed2e29c27f57bcf3f94da7` |
-| [REFERENCES.md](REFERENCES.md) | `9203cb9b765cdc5c536810c85aecb6b49241708268d9360ae1edffbe335f22fc` |
+| [REFERENCES.md](REFERENCES.md) | `a263f9bc744b2b55fddb661526b3bbeffac83f64762c2aac9fac4197e315ff46` |
 
 ## Standalone Rust and Python + Rust
 

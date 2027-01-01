@@ -1056,7 +1056,7 @@ Abstract and study description · regulatory transcription
 
 ENCODE · Michael Snyder, Stanford · UM1HG009442 · Released file
 
-ENCSR868FGK · GRCh38 · bam · QC only · non_mito_reads · mito_reads · tss_enrichment
+ENCSR868FGK · GRCh38 · filtered BAM. Associated QC fields mito_reads, non_mito_reads and tss_enrichment.
 
 ### 132 · ENCFF128WZG
 
@@ -1064,7 +1064,7 @@ ENCSR868FGK · GRCh38 · bam · QC only · non_mito_reads · mito_reads · tss_e
 
 ENCODE · Michael Snyder, Stanford · UM1HG009442 · Released file
 
-ENCSR868FGK · GRCh38 · bam · QC only · non_mito_reads · mito_reads · tss_enrichment
+ENCSR868FGK · GRCh38 · filtered BAM. Associated QC fields mito_reads, non_mito_reads and tss_enrichment.
 
 ### 133 · ENCFF077FBI
 
@@ -1072,7 +1072,7 @@ ENCSR868FGK · GRCh38 · bam · QC only · non_mito_reads · mito_reads · tss_e
 
 ENCODE · Michael Snyder, Stanford · UM1HG009442 · Released file
 
-ENCSR868FGK · GRCh38 · bam · QC only · non_mito_reads · mito_reads · tss_enrichment
+ENCSR868FGK · GRCh38 · filtered BAM. Associated QC fields mito_reads, non_mito_reads and tss_enrichment.
 
 ### 134 · ENCFF328NMN
 
@@ -1849,3 +1849,11 @@ PDB archive data files, CC0 1.0 public domain dedication
 ensembl.org · Documentation
 
 Use of Ensembl data and attribution terms
+
+### 230 · encode-mito
+
+[ATAC-seq pipeline v1.9.1 · Mitochondrial fraction](https://github.com/ENCODE-DCC/atac-seq-pipeline/blob/v1.9.1/src/encode_task_frac_mito.py#L40-L60)
+
+ENCODE Data Coordinating Center · Workflow
+
+encode_task_frac_mito.py, lines 40–60. Mapped counts from two alignment passes. See atac.wdl, lines 1060–1092.

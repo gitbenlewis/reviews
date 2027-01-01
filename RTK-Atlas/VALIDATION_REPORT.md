@@ -114,7 +114,7 @@ We compared the chemical component identifiers in the 15 small-molecule complexe
 
 ## Source and result checks
 
-The [source index](REFERENCES.md) has 493 distinct entries. Reference numbers follow first use in chapter sections, then the remaining records in the tables. Use stable IDs for joins. Adding an earlier citation can change the numbers. The printed bibliography keeps the master numbers for the subset cited in the guide.
+The [source index](REFERENCES.md) has 494 distinct entries. Reference numbers follow first use in chapter sections, then the remaining records in the tables. Use stable IDs for joins. Adding an earlier citation can change the numbers. The printed bibliography keeps the master numbers for the subset cited in the guide.
 
 1. We checked 303 PubMed identifiers against literature metadata, including the records linked via 15 PubMed Central URLs. We reviewed first online and issue dates when they differed. The chapter sources include the published corrections to the [HER2–HER3 structural study](https://pubmed.ncbi.nlm.nih.gov/35132240/) and the [EGFR transformation study](https://pubmed.ncbi.nlm.nih.gov/39284164/). The literature set includes 25 records dated 2026.
 2. We checked the 51 registry links from the 49 analyses against 42 distinct [ClinicalTrials.gov](https://clinicaltrials.gov/) records, including the study title, phase and last update. One report can combine several trials. A registry can also have separate analyses of different endpoints, populations or follow-up times. The primary report or regulatory analysis supplies the reported result. A registry listing alone cannot establish efficacy.
@@ -125,6 +125,7 @@ PubMed metadata linked 13 original records to errata and flagged no retractions 
 
 | Check | What changed the interpretation |
 | --- | --- |
+| [ReFocus](https://pubmed.ncbi.nlm.nih.gov/41571046/) | Among 16 participants without prior FGFR inhibitor exposure, the [patient table (XLSX)](https://ars.els-cdn.com/content/image/1-s2.0-S092375342600013X-mmc1.xlsx) shows three with FGFR2 kinase mutations alone, four with bypass alterations alone, five with both and four with neither. Eight had any FGFR2 kinase mutation. Only five had multiple entries in that column. Patient-level co-detection cannot establish clonal phase. |
 | [Lung adenocarcinoma and HER2](https://pubmed.ncbi.nlm.nih.gov/26723242/) | The three opening results use 148 specimens for sequence testing, 175 for gene amplification and 25 for protein staining. A measured zero among the stained specimens says nothing about staining in the untested specimens. |
 | [DESTINY-Breast04](https://pmc.ncbi.nlm.nih.gov/articles/PMC10561652/) | The primary progression-free survival analysis covered 494 hormone receptor-positive participants among 557 randomized. The full group and primary group overlap. |
 | [LUMINOSITY update, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13293683/) | Among 172 treated participants, 168 had an efficacy evaluation. The response-duration row gives 29 responders in the high-expression group and 20 in the intermediate group, each out of 84. These sum to 49 among 168. |
@@ -158,12 +159,12 @@ The [rebuild commands](README.md#rebuild-and-check) document the software and de
 | Check | Outcome |
 | --- | --- |
 | Clean build | An isolated copy without generated outputs detected the missing files in check mode. After a rebuild, all 25 generated outputs matched the originals byte for byte. |
-| Data integrity | All 15 Python tests passed. Coverage includes primary gene symbols, sequence coordinates, specimen membership, missing calls, duplicate events, invalid joins, archive selection, source accessions, model geometry, chapter and investigation links, measurement conditions and embedded download bytes. |
-| Evidence exports | All 3,032 rows across the 20 tables matched the selected records and ordered references. Every archive member matched its individual CSV. A missing count remained blank. Measured zero remained numeric. |
+| Data integrity | All 16 Python tests passed. Coverage includes primary gene symbols, sequence coordinates, specimen membership, missing calls, duplicate events, invalid joins, archive selection, source accessions, model geometry, chapter and investigation links, measurement conditions and embedded download bytes. |
+| Evidence exports | All 3,033 rows across the 20 tables matched the selected records and ordered references. Every archive member matched its individual CSV. A missing count remained blank. Measured zero remained numeric. |
 | Reader in Chrome | The local file ran alone with the network disabled at 320, 390, 768 and 1,280 CSS pixels. Tests exercised the menu, search, keyboard, simulated touch, citations, KIT views, all chapter sections and all 16 worked examples. They checked 928 aggregate rows, all 965 features, all 20 structures and 255 displayed distances. Each of the 23 downloads matched its file on disk. |
 | Earlier WebKit checks | An isolated macOS WKWebView loaded the earlier edition at 320, 375, 390, 620, 768, 1,041, 1,280 and 1,440 CSS pixels. Checks covered KIT and HER2, the path links to all 36 chapters, all 16 interactive examples, resets and 24 embedded file links. We checked actual downloads in Chrome. |
 | Layout | We inspected desktop and narrow layouts. The browser checks included diagram bounds and page overflow. Separate tests of the individual components exercised 242 biology settings, 224 binding comparisons, 30 modality combinations and 48 trial comparisons. Long distance tables have their own scroll area. |
-| [Print companion](output/pdf/RTK-reference-guide.pdf) | Checked text bounds and link destinations in the 65-page guide. All 994 internal links resolve to pages in the guide. The 177 external links point to 176 sources and the library. |
+| [Print companion](output/pdf/RTK-reference-guide.pdf) | Checked text bounds and link destinations in the 66-page guide. All 1,003 internal links resolve to pages in the guide. The 179 external links point to 178 sources and the library. |
 | Catalog | The local catalog checks covered 26 published entries and 95 downloads, including navigation, search, filters, keyboard and mobile layouts. |
 
 ### Standalone Rust and Python + Rust
@@ -176,9 +177,9 @@ From the repository root, `python3 -B tests/example_coverage.py RTK-Atlas` check
 
 | Release artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Standalone atlas](index.html) | 8,880,116 | `c7b335b67fcc2c2b9fac9b80d715bc79f6dc79df8b7918a8b396ee257c751bb5` |
-| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 578,772 | `b15fbf2b97150df215ba681032731f5a52e88a4acc13ee030dda7798de010060` |
-| [Evidence archive](output/data/RTK-evidence.zip) | 1,788,416 | `361988cc70f7a3e4509dc59c809906240a7972aacb0cb3e4e074a81fd9b18c81` |
+| [Standalone atlas](index.html) | 8,888,914 | `1d51e59689c2f85d9ab72780d53b53619b42a2be99b9ca08611f19fbc48540b9` |
+| [Printable guide](output/pdf/RTK-reference-guide.pdf) | 582,614 | `22c62e40ed7ee7d171634da9aa24661c15c708ab6d16e4756c28ca3f97395c92` |
+| [Evidence archive](output/data/RTK-evidence.zip) | 1,789,544 | `b20b7c8ba6fedd410102a57d01231b5cda7055a4d7f9fbcc21d89ea659b8c44e` |
 | [ERBB2 examples](output/data/RTK-examples.zip) | 545,113 | `7ea68b2be95feb707e92b84c19853df947a2384f9d182ead4e483408a84b19c4` |
 
 ### Credits and limits

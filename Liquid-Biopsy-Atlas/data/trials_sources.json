@@ -146,7 +146,7 @@
     "url": "https://asset.researchtopractice.com/2025/Webinar/PostESMO_GUCancers_Nov20.pdf#page=113",
     "locator": "Page 113, embedded figure for the negative cohort and the eligibility footnote",
     "access": "Conference figure reproduced in educational slides",
-    "note": "Use the embedded figure for the persistently negative group. Its title, no-treatment group and eligibility note correct a mismatch with the host slide heading."
+    "note": "The no-treatment group and footnote identify the negative cohort despite the incorrect slide heading. The disease-free survival risk table has 303 people at 12 months and 116 at 24 months. The overall survival table uses a different risk set."
   },
   {
     "id": "imvigor-lba8",
@@ -169,7 +169,7 @@
     "url": "https://s3.eu-central-1.amazonaws.com/m-anage.com.storage.esmo/static/esmo2025_abstracts/LBA9.html.pdf",
     "locator": "Page 1, Methods and Results, negative group",
     "access": "ESMO 2025 congress PDF",
-    "note": "Median follow-up was 45 months at the meeting and 47 months overall in the journal. Figure 1 distinguishes tested and analyzed patients. Table 3 specifies grades 3 and 4.",
+    "note": "The written abstract reports 45 months of follow-up. The negative-group slide gives 47 months. The journal reports 47 months overall. These figures alone do not identify a common database lock.",
     "doi": "10.1016/j.annonc.2025.09.038"
   },
   {
@@ -253,5 +253,83 @@
     "access": "Original journal table",
     "note": "The journal row counts 22 of 353 and 37 of 349 negative participants. The footnote mentions six grade 5 events separately.",
     "doi": "10.1038/s41591-025-04030-w"
+  },
+  {
+    "id": "dynamic3-asco",
+    "title": "DYNAMIC-III · Initial analysis of escalation after a positive test",
+    "authors": "Tie J et al.",
+    "year": 2025,
+    "venue": "Journal of Clinical Oncology · ASCO abstract 3503",
+    "url": "https://doi.org/10.1200/JCO.2025.43.16_suppl.3503",
+    "locator": "Results, positive group",
+    "access": "Conference abstract",
+    "note": "The first report uses a 90% interval. The subsequent journal analysis adds events and gives a 95% interval.",
+    "doi": "10.1200/JCO.2025.43.16_suppl.3503"
+  },
+  {
+    "id": "dynamic3-asco-slide",
+    "title": "DYNAMIC-III · Escalation and recurrence-free survival",
+    "authors": "Tie J et al., reproduced by Strickler J",
+    "year": 2025,
+    "venue": "ASCO figure in The Role of ctDNA-MRD Assessment in the Management of Colon Cancer",
+    "url": "https://omnioncology.net/wp-content/uploads/2025/11/Strickler-ctDNA-for-MRD-NOV2025.pdf#page=40",
+    "locator": "Page 40, event table and lower right of figure",
+    "access": "Reproduced presentation slide",
+    "note": "The figure identifies the positive-group cutoff as 14 November 2024. The P value of 0.57 rounds to 0.6 in the conference abstract."
+  },
+  {
+    "id": "dynamic3-esmo-slide",
+    "title": "DYNAMIC-III · Reduction and recurrence-free survival",
+    "authors": "Tie J et al., reproduced by PharmaStar",
+    "year": 2025,
+    "venue": "ESMO presentation · LBA9",
+    "url": "https://www.pharmastar.it/binary_files/pdfmultimediali/PDF_ESMO_04_57242.pdf#page=101",
+    "locator": "Page 101, lower-right inset, event table and date",
+    "access": "Reproduced presentation slide",
+    "note": "The negative-group slide gives a database lock of 29 July 2025. The date applies to this analysis. It does not establish the end of safety observation."
+  },
+  {
+    "id": "altair-protocol",
+    "title": "ALTAIR · Enrollment and allocation",
+    "authors": "ALTAIR investigators",
+    "year": 2024,
+    "venue": "EPOC 1905 · Country protocol v10.1",
+    "url": "https://cdn.clinicaltrials.gov/large-docs/97/NCT04457297/Prot_000.pdf#page=34",
+    "locator": "Pages 34–35, sections 5.1–5.3",
+    "access": "Protocol filed with ClinicalTrials.gov",
+    "note": "The enrollment system returns a registration number and assigned drug number. Randomization occurs within enrollment."
+  },
+  {
+    "id": "altair-sap",
+    "title": "ALTAIR · Disease-free survival",
+    "authors": "ALTAIR investigators",
+    "year": 2024,
+    "venue": "EPOC 1905 · Statistical analysis plan v1.20",
+    "url": "https://cdn.clinicaltrials.gov/large-docs/97/NCT04457297/SAP_001.pdf#page=9",
+    "locator": "Page 9, section 4.2, item 3, DFS1",
+    "access": "Analysis plan filed with ClinicalTrials.gov",
+    "note": "The first day counts. An event on the enrollment date contributes one day. Participants with no subsequent scan or event are censored at enrollment."
+  },
+  {
+    "id": "imvigor-sap",
+    "title": "IMvigor011 · Analysis sets and time origins",
+    "authors": "F. Hoffmann-La Roche",
+    "year": 2024,
+    "venue": "BO42843 · Statistical analysis plan v2",
+    "url": "https://cdn.clinicaltrials.gov/large-docs/44/NCT04660344/SAP_001.pdf#page=17",
+    "locator": "PDF pages 17 and 22, sections 3.3, 3.4 and 4.4.2",
+    "access": "Analysis plan filed with ClinicalTrials.gov",
+    "note": "The exploratory negative cohort requires follow-up information. Its survival clock starts at cystectomy. Randomized efficacy starts at assignment and the safety analysis requires a dose."
+  },
+  {
+    "id": "tie-supplement",
+    "title": "Stage II colon cancer · Serial marker results at recurrence",
+    "authors": "Tie J et al.",
+    "year": 2016,
+    "venue": "Science Translational Medicine · Supplementary materials",
+    "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5346159/NIHMS853089-supplement-supplemental.pdf#page=5",
+    "locator": "Tables S3–S5, starting on page 5",
+    "access": "Author supplement via BioStudies",
+    "note": "The two marker classifications can be paired within people. The supplement reports numeric intervals for ctDNA and no equivalent series for carcinoembryonic antigen."
   }
 ]

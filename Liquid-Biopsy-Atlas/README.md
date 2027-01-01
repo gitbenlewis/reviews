@@ -14,7 +14,7 @@ Targeted clinical review · Evidence through 29 December 2026
 2. The [sampling model](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/1), [timeline](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/4) and [assignment diagram](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/8) separate molecular detection, timing and study design.
 3. The [predictive values](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/5), [day 150 risk set](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/6?day=150) and [endpoint comparisons](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#lab/9) preserve the selected inputs in the address.
 4. The [integrated case study](https://gitbenlewis.github.io/reviews/Liquid-Biopsy-Atlas/#capstone) connects the fictional timeline with the limits of inference. Its analysis can be saved as Markdown.
-5. For print, the [53-page guide](output/pdf/Liquid-Biopsy-reference-guide.pdf) includes the probability tree on page 10, the timeline on page 12, the participant comparison on page 17, the endpoint interpretation guide on page 18 and source locators from page 44.
+5. For print, the [55-page guide](output/pdf/Liquid-Biopsy-reference-guide.pdf) includes the probability tree on page 10, the timeline on page 12, the participant comparison on page 17, the endpoint interpretation guide on page 18 and source locators from page 44.
 
 ## Scope
 

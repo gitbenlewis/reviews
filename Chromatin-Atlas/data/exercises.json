@@ -66,8 +66,8 @@
   {
     "id": "X03",
     "title": "The denominator behind a percentage",
-    "method": "Clip ATAC intervals, sort and merge before summing lengths. Divide by the 80 kb length. Read the separate pooled FRiP. For each alignment divide mitochondrial reads by mitochondrial plus non-mitochondrial reads.",
-    "read": "Bases in the window, eligible reads in the peak analysis and reads in an alignment are three different populations. Replicate 2 leads both mitochondrial fraction and TSS enrichment. Inspect several QC measures together.",
+    "method": "Clip ATAC intervals to 80 kb and merge overlaps before computing coverage. Use the pooled FRiP separately. For each replicate, divide mitochondrial mapped reads by the sum of mapped mitochondrial and non-mitochondrial counts from two alignment passes.",
+    "read": "Window coverage uses bases. FRiP uses eligible reads. The mitochondrial fraction uses mapped counts before final filtering. Replicate 2 leads in both mitochondrial fraction and TSS enrichment.",
     "fields": [
       {
         "label": "Rows",
@@ -125,7 +125,8 @@
       "ENCFF534DCE",
       "ENCFF128WZG",
       "ENCFF077FBI",
-      "frip"
+      "frip",
+      "encode-mito"
     ],
     "view": "accessibility/atac",
     "lead": "The union of clipped intervals gives the fraction of the 80 kb window covered by ATAC calls."
@@ -250,7 +251,7 @@
     "id": "X07",
     "title": "Evidence levels in the histone workbook",
     "method": "Add CL3 and CL2 for experimental support, CL1a for retrieved records and CL1b for the article total. As a sensitivity check, flag each less-specific methyl label with a more specific label on the same accession and residue among retrieved records. Count a flagged cell only once.",
-    "read": "Subtracting the flagged cells matches all five family totals in Table 2. The confidence-class subtotals still differ. This comparison cannot establish the authors’ counting rule or upgrade support for a specific state. We retain all cells.",
+    "read": "Omitting broad labels matches five family totals but misses seven class counts in Table 2. At 16 sites, retaining stronger broad evidence instead of a narrower inference reconciles the counts. Neither rule confirms a subtype.",
     "fields": [
       {
         "label": "Experimental support",

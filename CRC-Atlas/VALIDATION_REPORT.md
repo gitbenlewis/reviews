@@ -15,7 +15,7 @@ The review follows adult colorectal adenocarcinoma from tissue sampling through 
 | [Mechanisms](output/data/pathways.csv) and [variants](output/data/variants.csv) | 15 pathways, 14 [qualitative conditions](output/data/signaling.csv) and 21 substitutions on 14 versioned transcripts |
 | [Clinical analyses](output/data/trials.csv) | 132 analysis or protocol records, 34 explicit response fractions, two protocols without posted results, 29 [therapy profiles](output/data/drugs.csv) and 21 [dated US decisions](output/data/actions.csv) |
 | [Cases](output/data/cases.csv) and [labs](output/data/labs.csv) | 12 cases with 39 stages, ten labs, 19 [worked study comparisons](output/data/trialReads.csv) and six [paired exercises](examples/README.md) |
-| [Evidence archive](output/data/CRC-evidence.zip) | 33 tables with 4,127 data rows and a guide to units and joins. Each of the 366 [source records](output/data/sources.csv) has a URL, locator and at least one citation. |
+| [Evidence archive](output/data/CRC-evidence.zip) | 33 tables with 4,130 data rows and a guide to units and joins. Each of the 369 [source records](output/data/sources.csv) has a URL, locator and at least one citation. |
 | [Printable reference](output/pdf/CRC-reference-guide.pdf) | 82 pages with every chapter section, 13 illustrations, all cases and all source records. |
 
 ## Samples included in each analysis
@@ -50,6 +50,8 @@ A cohort is a group selected for a particular study or analysis. The files below
 10. In [TRIPLETE](https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/), the investigators report nonproportional hazards after Figure 5. The 26-month restricted means were 14.3 and 13.6 months. Their reported difference of 0.62 months uses the original precision.
 11. The [BEACON update](https://pmc.ncbi.nlm.nih.gov/articles/PMC8078423/) gives 224, 220 and 221 randomized in the triplet, doublet and control arms. Safety required at least one dose and a post-treatment assessment. The [registry safety groups](https://clinicaltrials.gov/study/NCT02928224?tab=results) include 222, 216 and 193, respectively.
 12. The [CodeBreaK 300 correction](https://www.nejm.org/doi/full/10.1056/NEJMx240006) and [FDA assessment](https://www.fda.gov/drugs/cancer-approvals/fda-approves-sotorasib-panitumumab-kras-g12c-mutated-colorectal-cancer) agree on progression-free survival for sotorasib 960 mg plus panitumumab versus control. The two dose comparisons used different significance thresholds. The corrected P value of 0.036 for 240 mg exceeds its 0.03125 threshold.
+13. In HERACLES, the [published abstract](https://pubmed.ncbi.nlm.nih.gov/27108243/) gives 914 screened and the [flow diagram](https://ars.els-cdn.com/content/image/1-s2.0-S1470204516001509-mmc1.pdf#page=20) 912. Both identify 48 HER2-positive cancers. Nineteen were ineligible and two died before enrollment. The response analysis includes 27 people. The [correction record](https://pubmed.ncbi.nlm.nih.gov/27733268/) does not resolve the screening discrepancy.
+14. The [amended CheckMate 8HW appendix](https://ars.els-cdn.com/content/image/1-s2.0-S0140673624028484-mmc1.pdf) confirms a correction on 27 February 2025. The first-line and all-lines comparisons retain separate analysis sets and significance thresholds.
 
 ## Reproducing the results
 
@@ -57,12 +59,12 @@ Run the [build and test commands](README.md#reproduce-the-local-build) from this
 
 | Check | Result on the reviewed files |
 | --- | --- |
-| [Cohort tests](tests/test_cohorts.py) and [build tests](tests/test_build.py) | All 22 tests passed with Python 3.12.16, ReportLab 4.4.10 and base R 4.5.3. The build check found no stale outputs. |
+| [Cohort tests](tests/test_cohorts.py) and [build tests](tests/test_build.py) | All 23 tests passed with Python 3.12.16, ReportLab 4.4.10 and base R 4.5.3. The build check found no stale outputs. |
 | Clean build | Copied the data, reader sources, examples and build scripts to a new directory. The reader, reference index and 36 downloads matched the original 38 files byte for byte. All 33 CSV tables matched their input fields after parsing. |
 | [Python](examples/crc_lab.py) and [R](examples/crc_lab.R) | Extracted the exercise archive into a new directory. The six exercises returned identical tab-separated results in both languages, with 71 data rows. |
 | [Offline browser test](tests/smoke.cjs) | Node 24.24.0, Playwright 1.62.1 and Chrome 159.0.8154.113 opened a copy of the HTML by itself at widths of 320 and 1,280 pixels. Both runs exercised navigation, keyboard controls and all ten labs. All 36 embedded files matched the originals. Saving the PDF, both archives and `trials.csv` through Chrome reproduced their bytes. |
 
-The current 82-page guide has 1,153 internal links, 366 external source destinations and a library link. The source records and links match the downloadable list. Page 29 distinguishes experimental resolution from distances calculated between atomic positions.
+The current 82-page guide has 1,155 internal links, 369 external source destinations and a library link. The source records and links match the downloadable list. Page 29 distinguishes experimental resolution from distances calculated between atomic positions.
 
 The following additional checks covered the earlier edition. The browser and clean build results above cover the current reader.
 

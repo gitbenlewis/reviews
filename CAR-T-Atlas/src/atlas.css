@@ -203,6 +203,7 @@ body:has(dialog[open]){overflow:hidden}
 .dotsKey .response{background:var(--teal);border-color:var(--teal)}
 .dotsKey .miss{border-color:var(--rust);background:repeating-linear-gradient(135deg,#f8e9da 2px 4px,#ac4e34 4px 5px)}
 .dotsKey .out{background:#e5e2d9;border-color:var(--line)}
+.dots .unknown,.dotsKey .unknown{border:1px solid var(--navy);background:#aec2dd;border-radius:2px}
 .vcenter{align-self:center}
 .bigvalue{font:400 clamp(3rem,6vw,5.5rem)/1.03 var(--serif);letter-spacing:-.06em;color:var(--teal);font-variant-numeric:lining-nums}
 .labframe{border-block:1px solid var(--navy);padding:2rem 0;margin:1.2rem 0 1.8rem}

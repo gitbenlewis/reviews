@@ -57,6 +57,14 @@ class Evidence(unittest.TestCase):
         self.assertIn("294 had forms", trials["c-opra-grade"]["population"])
         self.assertIn("160 participants", trials["c-ipacs"]["population"])
 
+    def test_heracles_screening_and_response(self):
+        trial = self.table("trials")["c-heracles"]
+        self.assertEqual((trial["positive"], trial["total"]), ("8", "27"))
+        self.assertIn("914 screened", trial["population"])
+        self.assertIn("flow diagram 912", trial["population"])
+        self.assertIn("c-heracles-flow", trial["refs"])
+        self.assertIn("c-heracles-notice", trial["refs"])
+
     def test_codebreak_300_corrected_publication_matches_fda_comparison(self):
         trials = self.table("trials")
         trial, agency = trials["c-codebreak300"], trials["c-codebreak300-fda"]

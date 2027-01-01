@@ -2,7 +2,7 @@
 
 ## Receptor tyrosine kinases in health and cancer
 
-[Open the atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/) · [Read the 65-page guide](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Download 20 evidence tables](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Browse the sources](REFERENCES.md)
+[Open the atlas](https://gitbenlewis.github.io/reviews/RTK-Atlas/) · [Read the 66-page guide](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/pdf/RTK-reference-guide.pdf) · [Download 20 evidence tables](https://gitbenlewis.github.io/reviews/RTK-Atlas/output/data/RTK-evidence.zip) · [Browse the sources](REFERENCES.md)
 
 **Review through 22 December 2026 · Focused update on 29 December 2026**
 

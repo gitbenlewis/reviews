@@ -959,10 +959,10 @@ class Guide:
                        "Bars mark 95% confidence intervals. A ratio of 1 represents equal hazards.",
                        10.5, 13.5, BODY, MUTED)
         final = record(self.d["trials"], "c-kn564-final-os")
-        self.band(648, "A separate study   /   KEYNOTE-564", "The seven-year overall survival estimates for "
-                  "pembrolizumab versus placebo were 82.3% and 76.6%. The complete ESMO 2026 abstract was "
-                  "restricted. Detailed rates and intervals rely on meeting coverage. An investigator confirmed "
-                  "the hazard ratios.", final["refs"], 80)
+        self.band(648, "A separate study   /   KEYNOTE-564", "The final abstract records 86/496 versus 118/498 deaths. "
+                  "The investigator’s slide estimates seven-year survival at 82.3% with pembrolizumab and "
+                  "76.6% with placebo, with 227 and 204 still at risk. The 2023 analysis had already met "
+                  "the survival endpoint.", final["refs"], 80)
 
     def rare(self):
         self.plate("rare", "The same treatment in two disease cohorts and different treatments in separate single-arm studies both leave the comparison unrandomized.")

@@ -230,7 +230,7 @@ class Book:
             v = files[key]["qc"]
             rows.append([key, f'{v["mito_reads"]:,}', f'{v["non_mito_reads"]:,}',
                          f'{self.results["X03"][5+j]:.2f}%', f'{v["tss_enrichment"]:.2f}'])
-        self.grid(["Alignment", "Mito reads", "Non-mito", "Mito fraction", "TSS"], rows,
+        self.grid(["File with QC", "Mito reads", "Non-mito", "Mito fraction", "TSS"], rows,
                   [117, 113, 113, 103, 76])
         self.para("Replicate 2 has the highest mitochondrial fraction and the highest transcription start "
                   "site enrichment. Inspect library complexity, insert sizes, usable nuclear fragments and "
@@ -252,9 +252,9 @@ class Book:
         x = self.results["X03"]
         self.para(f"The window has {x[0]} rows and {x[1]} distinct spans. The union covers {x[3]:.2f}% "
                   f"of 80 kb. The pooled file reports {x[4]:.2f}% FRiP among eligible read observations. "
-                  "Mitochondrial fractions use the alignment’s mitochondrial plus non-mitochondrial reads.")
+                  "ENCODE combines two alignment passes. Replicate 2 has 38,392,399 mitochondrial reads among 259,578,195 mapped reads before final filtering.")
         self.text("Summits and shared intervals   >   C02", M, 685, 10.5, BOLD, TEAL, "C02")
-        self.refs_line(["ENCSR868FGK", "ENCFF333TAT", *bams, "eAT", "frip"])
+        self.refs_line(["ENCSR868FGK", "ENCFF333TAT", *bams, "eAT", "frip", "encode-mito"])
 
         self.page("levels", "Two levels of histone evidence", "K562    /    Histones", ORANGE)
         self.para("Protein-level records annotate a chemical state at a residue. To place that state on "
@@ -281,10 +281,10 @@ class Book:
         rows.append(["Total", "Two counting conventions", f'{self.results["X07"][2]:,}', f'{sum(q.values()):,}'])
         self.grid(["Class", "Evidence", "Paper entries", "Labeled cells"], rows, [72, 238, 107, 105])
         x = self.results["X07"]
-        self.para(f"The workbook retains all labeled cells. In a sensitivity check, subtracting {x[5]:,} "
-                  f"overlapping ambiguous methyl labels gives {x[6]:,} entries. That matches the article "
-                  "by family, but some confidence levels differ. The authors’ counting rule remains uncertain. "
-                  "Open the reader to inspect each comparison.")
+        self.para(f"Omitting {x[5]:,} broad methyl labels gives {x[6]:,} entries but misses seven class counts. "
+                  "At 16 sites the broad label has stronger evidence than every narrower label. Keeping it "
+                  "and omitting the sole narrower CL1a inference there matches all 20 counts in Table 2. "
+                  "This post hoc check cannot identify the authors’ rule or confirm a chemical subtype.")
         self.y += 16
         self.para("CHHM adapted from Ma, Ding, Xu and Poon (2024) under CC BY 4.0. Transcribed "
                   "workbook labels, sequences and style codes. The K562 example is an independent comparison.",

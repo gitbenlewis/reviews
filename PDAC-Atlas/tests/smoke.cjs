@@ -564,8 +564,12 @@ async function checkCohorts(page, include) {
       assert.deepEqual(await attrList(feature.locator('option'), 'value'), rows.map(r => r.gene));
       for (const r of rows) {
         await feature.selectOption(r.gene);
-        const version = results.getByText('KMT2D counts depend on the release.', {exact: false});
+        const version = results.getByText('KMT2D depends on the gene identifier.', {exact: false});
         assert.equal(await version.count(), r.gene === 'KMT2D' && key !== 'copy' ? 1 : 0);
+        if (r.gene === 'KMT2D' && key !== 'copy')
+          await contains(version, '17 calls labeled MLL2', '14 additional tumors', '100 and 92');
+        if (r.gene === 'SMAD4' && key === 'copy')
+          await contains(results, 'All 102 specimens appear as −2', '2,234 are zero in both');
         if (key === 'sequence') {
           assert.deepEqual(await rates.allTextContents(), [rate(r.detected, r.tested), rate(sub.krasGroup, n),
             rate(sub.otherMapk, n), rate(sub.mapkWt, n)], r.id);

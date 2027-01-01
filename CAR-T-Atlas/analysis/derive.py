@@ -294,7 +294,9 @@ def exports(atlas):
     product_links = review_tables(atlas,tables)
     defs=atlas['sourcesByID']
     tables['sources']=table('id report title author year kind url pmid locator eligibility reason retrieved reuse',
-        ({**s,'retrieved':DATE,'reuse':'Citation and commentary. Source terms apply.'}for s in atlas['sources']))
+        ({**s,'retrieved':DATE,'reuse':'Citation and commentary. Source terms apply.',
+          'locator':s['locator'] + ''.join(f" {m['label']} (checked 1 January 2027) {m['url']}"
+                                           for m in s.get('materials', []))} for s in atlas['sources']))
     axis_rows,trial_rows=coverage(atlas,read('profile_context'),read('version_links'))
     tables['coverage']=table('variant setting stage axis status terms refs reports trials',axis_rows)
     tables['profile_trials']=table('variant registry basis',trial_rows)

@@ -30,7 +30,7 @@ function makeGuide(){
     prose('T cells are part of the immune system. A chimeric antigen receptor, or CAR, helps a T cell recognize a specific feature on another cell. Some healthy cells can carry the same feature.')+
     fig(A.chapters[0])+
     `<h3>The population behind a remission rate</h3>`+
-    prose('In the original ELIANA report, 61 of 75 recipients achieved remission within three months. Seventeen enrollees did not reach infusion. Counting everyone enrolled gives 61 of 92. The main text reports both analyses. Supplementary Table S3 could not be checked separately.')+
+    prose('In the original ELIANA report, 61 of 75 recipients achieved remission within three months. Seventeen enrollees did not reach infusion. Counting everyone enrolled gives 61 of 92. Table S3 distinguishes six nonresponses from eight unknown responses among those infused.')+
     `<p class="small">The US label reports 52 of 63 evaluable recipients from 68 treated and 88 enrolled (section 14.1, Table 11). A later report includes 79 recipients from 97 enrolled. These analysis sets overlap.</p>`+
     cite(A.chapters[0].refs.concat(['C1','C2','R33']))+
     `<h3>Planning for the waiting period</h3>`+
@@ -181,7 +181,7 @@ function makeGuide(){
   const grouped=[[]];
   let length=0;
   for(const item of refsSorted){
-    const cost=item.title.length+item.locator.length+item.kind.length+item.author.length+128;
+    const cost=item.title.length+item.locator.length+item.kind.length+item.author.length+128+(item.materials||[]).reduce((n,m)=>n+m.label.length+3,0);
     if(length+cost>2240||grouped.at(-1).length>=7){grouped.push([]);length=0}
     grouped.at(-1).push(item);length+=cost;
   }
@@ -189,7 +189,7 @@ function makeGuide(){
     set.map(s=>`<div id="source-${s.id}" class="reference"><div class="key">${s.id}</div><div>
     <a href="${esc(s.url)}">${esc(s.title)}</a>
     <p class="meta">${esc(s.author)} · ${esc(s.year)} · ${esc(s.kind)}${s.pmid?' · PMID '+s.pmid:''}</p>
-    <p class="locator">${esc(s.locator)}</p></div></div>`).join(''),'references'));
+    <p class="locator">${esc(s.locator)}${(s.materials||[]).map(m=>` · <a href="${esc(m.url)}">${esc(m.label)}</a>`).join('')}</p></div></div>`).join(''),'references'));
   const numbers=new Map(sheets.map((x,i)=>[x.id,i+1]));
   document.title='CAR-T therapy · Illustrated guide · Benjamin Lewis';
   document.body.innerHTML=sheets.map(({id,section,body,cls},i)=>`<section class="paper ${cls}" id="${id}">

@@ -1078,7 +1078,7 @@
       "year": "2026",
       "kind": "Circulating tumor DNA analysis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41571046/",
-      "locator": "Abstract, 28 treated participants and the subgroup of 16 without prior FGFR inhibition. A subsequent erratum is indexed as PMID 43212148. This account follows the indexed abstract."
+      "locator": "Abstract and Figure 1, 28 participants. The abstract describes polyclonal resistance. Table S1 counts patients with any acquired FGFR2 kinase mutation. The scope of the erratum (PMID 43212148) remains unclear."
     },
     {
       "id": "p41632446",
@@ -1232,6 +1232,15 @@
       "kind": "Clinical pharmacology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/33048459/",
       "locator": "Abstract, potency, exposure and tolerability in early oncology trials. A proposed design approach."
+    },
+    {
+      "id": "t-refocus-s1",
+      "author": "Ellis H et al.",
+      "title": "ReFocus · Acquired alterations during lirafugratinib treatment",
+      "year": "2026",
+      "kind": "Supplementary table (XLSX)",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S092375342600013X-mmc1.xlsx",
+      "locator": "Supplementary Table S1, patients A–P. Cross-tabulation of acquired alterations in columns F and G for the FGFR inhibitor–naïve group in column D."
     }
   ],
   "chapters": [
@@ -1514,10 +1523,11 @@
         },
         {
           "title": "Coexisting mechanisms in a sample",
-          "text": "After MET inhibitor resistance in non-small cell lung cancer with MET exon 14 alterations, seven of 20 patients had an on-target finding and nine had an off-target finding. One had both. The union is 15, leaving five without an identified mechanism. In a separate lirafugratinib cohort, eight of 16 patients without prior FGFR inhibition had polyclonal FGFR2 alterations and nine had bypass alterations. At least one patient must belong to both groups. The counts alone cannot establish whether the same cells carried both findings.",
+          "text": "After MET inhibitor resistance in non-small cell lung cancer with MET exon 14 alterations, seven of 20 patients had an on-target finding and nine had an off-target finding. One had both. The union is 15, leaving five without an identified mechanism. In ReFocus, 16 patients received lirafugratinib as their first FGFR inhibitor. Plasma testing detected acquired FGFR2 kinase mutations in eight and RTK–MAPK bypass alterations in nine. Five had both, so 12 of 16 had at least one finding. Plasma co-detection cannot establish that the alterations arose in the same clone.",
           "refs": [
             "p32034073",
             "p41571046",
+            "t-refocus-s1",
             "p41632446"
           ]
         },
@@ -3616,11 +3626,12 @@
       "disease": "FGFR2-altered solid tumors",
       "model": "Circulating tumor DNA from 28 lirafugratinib-treated patients in the ReFocus program, including 16 without prior FGFR inhibitor exposure.",
       "timing": "During emergence of resistance, reported in 2026. The remaining 12 had prior FGFR inhibitor resistance.",
-      "observation": "Within the 16 previously untreated with FGFR inhibitors, eight showed polyclonal FGFR2 kinase alterations and nine showed receptor or MAP kinase bypass changes.",
+      "observation": "Among 16 patients with no prior FGFR inhibitor, 8 had acquired FGFR2 kinase mutations and 9 had RTK–MAPK bypass alterations. Five had both (A, B, D, F and H in Table S1), leaving 3 with FGFR2 changes alone, 4 with bypass alone and 4 with neither.",
       "comparison": "A separate analysis reported M538 or L618 changes in 11 of 16 acquired-resistance cases. The same denominator size does not establish an identical cohort definition.",
-      "limitation": "The first two categories cannot be disjoint because 8 + 9 exceeds 16. The two publications may overlap and should not be pooled as independent samples.",
+      "limitation": "Only five of the eight had multiple FGFR2 entries. Plasma variants cannot by themselves resolve which alterations share a clone. The two publications may overlap and should not be pooled as independent samples.",
       "refs": [
         "p41571046",
+        "t-refocus-s1",
         "p41632446"
       ]
     },

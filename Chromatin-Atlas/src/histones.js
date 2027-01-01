@@ -100,7 +100,7 @@ function histAudit() {
     <p>Ma and colleagues report 31 modification types and two UV-induced crosslink types across 64 human histone variants. The workbook uses ${Object.keys(D.sites.labels).length} labels, including state-specific and ambiguous forms. ${cite('chhm','chwb')}</p>
     ${table(['Evidence class','Article entries','Workbook cells'],[...Object.entries(evidenceNames).map(([key,v])=>['CL'+key+' · '+q(v),fmt(published[codes[key]]),fmt(siteRows.filter(x=>x.level===key).length)]),
       ['Total',fmt(scores.X07[2]),fmt(siteRows.length)]],'Evidence reconciliation')}
-    <p>Across ${fmt(calc.unique(siteRows.map(r=>r.acc+':'+r.seq)))} distinct variant positions, one residue can have multiple chemical labels. A comparison flags ${fmt(scores.X07[5])} ambiguous methyl labels that also have more specific records among retrieved annotations. Subtracting those flags matches the article’s five family totals. Some evidence-class subtotals still differ. Neither inventory counts genomic peaks or experiments.</p>
+    <p>Across ${fmt(calc.unique(siteRows.map(r=>r.acc+':'+r.seq)))} distinct variant positions, one residue can have multiple chemical labels. A comparison flags ${fmt(scores.X07[5])} ambiguous methyl labels that also have more specific records among retrieved annotations. Omitting all the broad labels reproduces family totals but misses seven confidence-class counts. The choice of which label to keep matters at 16 positions.</p>
     ${cta('histones/counts','Inspect the counting rules','outline')}
     <p class="caption">Adapted from Ma, Ding, Xu and Poon (2024), CHHM, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. We transcribed labels, source symbols and positions, decoded cell styles and added search aliases. Original evidence is retained. ${cite('manual','chwb')}</p>
     <p>For protein nomenclature, comparative catalogs and enzyme context see HistoneDB, HISTome2 and the earlier catalog. ${cite('hdb','hist','hc')}</p></section>`;
@@ -117,11 +117,13 @@ function countingPage() {
     return [f, fmt(calc.unique(all.map(r=>r.acc))),fmt(calc.unique(all.map(r=>r.acc+':'+r.seq))),
       fmt(all.length),fmt(flags.length),fmt(all.length-flags.length),fmt(total(paper.rows[f]))];
   });
+  const changes=count.filter(x=>x.alternative!==x.row);
   const evidence=paper.classes.map((k,i)=>{
     const all=siteRows.filter(r=>r.level===k).length;
     const flagged=count.filter(x=>x.row[6]===k).length;
     const reported=total(Object.values(paper.rows).map(r=>r[i]));
-    return ['CL'+k,fmt(all),fmt(flagged),fmt(all-flagged),fmt(reported),fmt(all-flagged-reported)];
+    const alternative=all-count.filter(x=>x.alternative[6]===k).length;
+    return ['CL'+k,fmt(all),fmt(all-flagged),fmt(alternative),fmt(reported)];
   });
   const label=v=>q(v[4])+' · CL'+v[6]+' · '+q(v[7]);
   return heading('Histone inventory','Variants, residues and chemical labels',
@@ -135,18 +137,22 @@ function countingPage() {
     ${table(['Broad label','More specific label at the same position'],[
       ['meX (K)','me (K), me2 or me3'],['meX (R)','Nω-me, sym/asym me2, sym me2 or asym me2'],
       ['sym/asym me2','sym me2 or asym me2']],'Methylation labels being compared')}
-    <p>CL1b marks additional inferences made by the authors. These remain in the totals and do not trigger a flag. The comparison subtracts only flagged cells. All original labels and support codes remain in the explorer and downloads.</p>
+    <p>CL1b marks additional inferences made by the authors. These stay in both counts and never trigger a flag. Each comparison leaves the underlying workbook and downloads intact.</p>
     ${table(['Family','Proteins','Positions','Cells','Flagged','After subtraction','Article'],summary,'Family reconciliation')}
-    ${callout('Agreement across histone families',`Subtracting ${fmt(count.length)} overlapping cells gives ${fmt(scores.X07[6])} records. The resulting family totals agree with the article. The evidence levels below show why this agreement alone cannot identify the authors’ counting rule.`)}
-    ${table(['Class','Cells','Flagged','After subtraction','Article','Difference'],evidence,'Evidence classes after subtraction')}
-    <p>Difference is the comparison count minus the article count. A broad label can have stronger evidence than a specific label at the same residue. Keep the evidence attached to its original claim. For example, confirming dimethylation does not establish its symmetry.</p>
+    ${callout('Agreement across histone families',`Omitting each broad label gives ${fmt(scores.X07[6])} entries. That matches every family total in Table 2, yet leaves 15 fewer CL3 entries, one fewer CL2 entry and 16 more CL1a entries.`)}
+    <h2>Evidence strength and chemical specificity</h2>
+    <p>At ${changes.length} positions the broad label has stronger evidence than every narrower label. Each has one narrower label supported only by database inference (CL1a). In a second count, keep the broad observation at these positions and omit that inference instead.</p>
+    ${table(['Class','All cells','Specificity first','Retain stronger evidence','Table 2'],evidence,'Two ways to count overlapping methylation labels')}
+    <p>The second count matches all 20 family and confidence-class combinations. We tested this rule after seeing the discrepancy. The published method assigns each residue its highest observed evidence level but does not specify how to count overlapping chemical labels. ${cite('chhm','manual')}</p>
+    <p>For ${link('histones/P33778.K46','P33778 K46')}, workbook cell AJ345 supports methylation (CL3), AJ346 infers monomethylation (CL1a) and AJ347 supports dimethylation (CL2). Both counts keep AJ347. Omitting AJ346 in place of AJ345 preserves evidence for methylation without establishing monomethylation. ${cite('chwb')}</p>
     <div class="actions">${cta('lab/X07','Reproduce the calculation')}${link('downloads','Download the source tables')}</div></section>
     <section class="panel"><h2>Inspect the overlapping records</h2>
-    <p>Each row starts with a flagged label. The corresponding labels keep the original evidence level and workbook cell address. Select a position to inspect all labels on that protein. ${cite('chwb')}</p>
+    <p>The first count omits the broad label. Where the second count differs, the last column identifies the omitted inference. Each position links to the full set of labels. ${cite('chwb')}</p>
     ${families.map(f=>{
       const matches=count.filter(v=>proteins[v.row[0]].family===f);
-      return details('#'+f+' · '+matches.length+' overlaps',table(['Protein and site','Flagged label','Related labels'],
-        matches.map(({row,related})=>[link('histones/'+row[0]+'.'+row[1]+row[3],row[0]+' '+row[1]+row[3]),label(row),related.map(label).join('<br>')]),'Overlaps in '+f));
+      return details('#'+f+' · '+matches.length+' overlaps',table(['Protein and site','Broad label','Related labels'],
+        matches.map(({row,related,alternative})=>[link('histones/'+row[0]+'.'+row[1]+row[3],row[0]+' '+row[1]+row[3]),label(row),
+          related.map(r=>label(r)+(r===alternative?' · omitted in second count':'')).join('<br>')]),'Overlaps in '+f));
     }).join('')}
     </section>`;
 }

@@ -33,7 +33,7 @@ REFS = ["g-varghese", "g-msk-hub", "g-panels"]
 
 
 def datahub(path):
-    remote = f"cBioPortal/datahub/{REVISION}/{path}.txt"
+    remote = f"cbioportal-curation-gene-update/datahub/{REVISION}/{path}.txt"
     with urlopen("https://raw.githubusercontent.com/" + remote, timeout=60) as response:
         raw = response.read()
     if raw.startswith(b"version https://git-lfs.github.com/"):

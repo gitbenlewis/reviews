@@ -117,12 +117,18 @@ function atlasMetrics(data) {
     if (!byPosition.has(id)) byPosition.set(id, []);
     byPosition.get(id).push(row);
   }
+  const rank = level => data.histones.paperByFamily.classes.indexOf(level);
   const overlapsByLabel = [];
   for (const rows of byPosition.values()) {
     for (const row of rows) {
       if (!narrower.has(row[4])) continue;
       const related = rows.filter(r => narrower.get(row[4]).includes(r[4]));
-      if (related.length) overlapsByLabel.push({row, related});
+      if (!related.length) continue;
+      // Compare which whole cell to omit, keeping the support for each label intact.
+      const inferred = related.filter(r => r[6]==='1a');
+      const stronger = related.every(r => rank(row[6]) < rank(r[6]));
+      const alternative = stronger && inferred.length===1 ? inferred[0] : row;
+      overlapsByLabel.push({row, related, alternative});
     }
   }
 

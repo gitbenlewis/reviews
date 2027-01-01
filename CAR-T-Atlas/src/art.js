@@ -92,7 +92,7 @@ const quantitativePlates={
   29:['CARTITUDE-1',['Enrolled',113],['Infused',97],['Long remissions',32]],
   30:['ELIANA',['Early responders',65]],
   31:['CRS across grading scales',['Charts',102],['CRS by at least one scale',85],['Same grade across scales',21]],
-  35:['Enterocolitis',['Suspected',54],['Adjudicated',41],['Cases in window',39],['Exposed in window',1308]],
+  35:['Enterocolitis',['Evaluable',53],['Met criteria',41],['Cases in window',39],['Exposed in window',1308]],
   38:['CASTLE',['Lupus',9,10],['Lung stability',9,9],['Muscle response',4,5]],
   39:['STEADFAST',['Donors',13],['Recipients',13],['Treated',8],['Controls',3],['Withdrawals',2]]
 };

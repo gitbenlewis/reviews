@@ -35,6 +35,36 @@ class Review(unittest.TestCase):
             self.assertIn("treatment-related", trials[key]["safety"])
             self.assertIn("426 versus 423", trials[key]["safety"])
 
+    def test_corrected_cohort_one_safety_in_trial_export(self):
+        exported = build.evidence_csv(self.data, "trials").decode("utf-8-sig")
+        row = keyed(csv.DictReader(io.StringIO(exported)))["c-ncc-update"]
+        self.assertIn("Grade 3–4 treatment-related adverse events affected 20 of 40", row["safety"])
+        self.assertIn("13 of 40 to stop both drugs", row["safety"])
+        self.assertIn("c-39426859", row["refs"])
+        self.assertIn("c-ncc-toxicity", row["refs"])
+
+    def test_keynote_follow_up_and_risk_sets(self):
+        exported = build.evidence_csv(self.data, "trials").decode("utf-8-sig")
+        trials = keyed(csv.DictReader(io.StringIO(exported)))
+        self.assertIn("141 deaths", trials["c-kn564-os"]["limitation"])
+        dfs = trials["c-kn564-final-dfs"]
+        self.assertIn("197 events", dfs["estimate"])
+        self.assertIn("264 among 498", dfs["estimate"])
+        survival = trials["c-kn564-final-os"]
+        self.assertIn("86/496 versus 118/498", survival["estimate"])
+        self.assertIn("227 versus 204 at risk", survival["estimate"])
+        self.assertIn("58/488 versus 1/496", survival["safety"])
+        self.assertIn("c-kn-slides", survival["refs"])
+
+    def test_prosper_population_and_version(self):
+        exported = build.evidence_csv(self.data, "trials").decode("utf-8-sig")
+        trial = keyed(csv.DictReader(io.StringIO(exported)))["c-prosper"]
+        self.assertIn("125/381 versus 133/399", trial["estimate"])
+        self.assertIn("17/366 versus 0/387", trial["safety"])
+        self.assertIn("Figure 2 gives HR 0.94", trial["uncertainty"])
+        self.assertIn("registry give HR 0.95", trial["uncertainty"])
+        self.assertIn("c-prosper-f2", trial["refs"])
+
     def test_exported_response_uses_measurable_disease_and_preserves_zero(self):
         payload = build.evidence_csv(self.data, "trials").decode("utf-8-sig")
         rows = keyed(csv.DictReader(io.StringIO(payload)))

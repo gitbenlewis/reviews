@@ -1,6 +1,6 @@
 # Renal Cell Carcinoma Atlas
 
-[Open the illustrated reader](https://gitbenlewis.github.io/reviews/RCC-Atlas/) · [Read the 67-page guide](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/pdf/RCC-reference-guide.pdf) · [Get 34 evidence tables](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-evidence.zip) · [Python, R, Rust and Python + Rust examples](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-examples.zip)
+[Open the illustrated reader](https://gitbenlewis.github.io/reviews/RCC-Atlas/) · [Read the 68-page guide](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/pdf/RCC-reference-guide.pdf) · [Get 34 evidence tables](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-evidence.zip) · [Python, R, Rust and Python + Rust examples](https://gitbenlewis.github.io/reviews/RCC-Atlas/output/data/RCC-examples.zip)
 
 **Evidence reviewed through 28 December 2026**
 

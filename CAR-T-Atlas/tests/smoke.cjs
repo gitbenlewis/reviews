@@ -20,7 +20,12 @@ async function smoke(page){
   assert.match(await which('#home-demo').innerText(),/52 of 63 people/);
   await which('[data-value=enrolled]').press('Enter');
   assert.match(await which('#home-demo').innerText(),/66\.3%/);
-  assert.match(await which('#home-demo').innerText(),/Table S3 could not/);
+  assert.match(await which('#home-demo').innerText(),/Table S3 includes all 17/);
+  for(const [group,n] of Object.entries({response:61,other:6,unknown:8,miss:17}))
+    assert.equal(await page.locator('#home-demo .dots .'+group).count(),n);
+  await which('[data-value=label]').press('Enter');
+  assert.equal(await page.locator('#home-demo .dots .unknown').count(),0);
+  await which('[data-value=enrolled]').press('Enter');
   await which('[data-ref=C1]').press('Enter');
   await page.locator('dialog[open]').waitFor();
   assert.match(await which('dialog a').getAttribute('href'),/^https:\/\//);
@@ -119,6 +124,8 @@ async function inspect(page,wide){
       try{
         showRef(s.id);
         if(!inside.querySelector('a[href^="https://"]')||!inside.textContent.includes(s.locator))issues.push('Citation '+s.id);
+        for(const m of s.materials||[])if(!Array.from(inside.querySelectorAll('a')).some(a=>a.href===m.url&&a.textContent.startsWith(m.label)))
+          issues.push('Supporting file '+s.id+' '+m.label);
         modal.close();
       }catch(e){issues.push(s.id+' '+e.message)}
     }
@@ -151,6 +158,9 @@ async function coverageScenario(page,go){
   await go('variant/v-tisa-cel');
   await page.locator('[href="#decisions?brand=Kymriah"]').first().click();
   assert.equal(await page.locator('[name=brand]').inputValue(),'Kymriah');
+  await go('study/iec-ec');
+  assert.match(await page.locator('main').innerText(), /53 evaluable/);
+  assert.match(await page.locator('main').innerText(), /39 cases among 1,308/);
   await go('planned/aurora-mg');
   assert.match(await page.locator('main').innerText(),/NCT06799247/);
   await go('registry?q=NCT06799247');

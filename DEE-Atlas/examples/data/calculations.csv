@@ -6,7 +6,7 @@ M04,X02,Infants with an identified cause,pct,known evaluated,%,64.4,"Use the 250
 M05,X02,Genetic testing after an unresolved assessment,pct,tested unresolved,%,72.3,The total of 112 is specific to the group remaining after the first stage.,cause
 M06,X03,Patients across the diagnostic groups,sum,lgsRep drRep elseRep,patients,108,The sum of the patient groups happens to match the recording count. Neither gives the number of seizures.,monitor spasmDiary diaries
 M07,X03,Proportion with LGS,share,lgsRep drRep elseRep,%,60.2,Use the sum of the patient counts as the denominator. Sensitivity requires matched diary and reference events.,monitor spasmDiary diaries
-M08,X03,Excess enrollment in the electronic diary group relative to the overnight group,diff,diary overnight,children,305,The indexed abstract gives these group sizes. A correction notice is linked from the source. Group size alone cannot quantify missed spasms.,monitor spasmDiary diaries
+M08,X03,Difference in cohort sizes across recording methods,diff,diary overnight,children,305,This difference describes enrollment. Estimating missed spasms requires paired observations of the same children over the same hours.,monitor spasmDiary diaries
 M09,X04,Difference in responder percentages,diff,drActive drControl,percentage points,16,The trial reported a responder odds ratio of 2.00 (95% CI 0.93 to 4.30). The interval includes one.,dravetTrial label
 M10,X04,Relative decline between active-arm medians,change,drB drT,%,52.4,This descriptive ratio of published medians is not the median of individual percentage changes or a placebo contrast.,dravetTrial label
 M11,X05,Epilepsy in the SCN2A study,pct,scnEpi scnAll,%,78.1,The sample was broader than an epilepsy-only group.,scores

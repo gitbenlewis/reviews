@@ -12,9 +12,11 @@ These IDs identify readings of source documents. Two IDs can refer to the same p
 
 Maude SL et al. (2018). [Tisagenlecleucel in Children and Young Adults with B-Cell Lymphoblastic Leukemia](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5996391/>)
 
-**Article · full text checked** · `MED:29385370` · A+B
+**Article · main text and appendix checked** · `MED:29385370` · A+B
 
-Patients and end points, Figure 1 and legend, Efficacy (cites supplementary Table S3), Safety and Tables 1–3. The supplement itself was unavailable. International pediatric and young adult trial identifies a CD19 product and follows people from enrollment.
+Patients, Figure 1 and Efficacy. Appendix Table S3, pp. 15–16, separates the infused analysis and enrolled sensitivity analysis. Safety, Tables 1–3. International pediatric and young adult trial identifies a CD19 product and follows people from enrollment.
+
+Supporting files checked 1 January 2027 · [Table S3 (PDF)](<https://www.ebi.ac.uk/biostudies/files/S-EPMC5996391/NIHMS966186-supplement-appendix.pdf#page=16>)
 
 ### C2
 
@@ -38,7 +40,9 @@ Bishop MR et al. (2022). [Second-Line Tisagenlecleucel or Standard Care in Aggre
 
 **Article · indexed abstract and publisher excerpts checked** · `MED:34904798` · A+B
 
-Abstract, Methods and Results. Event definition, waiting interval, response and fatal adverse events. Results · crossover, survival paragraph citing Figure S5 and deaths in adverse events section. Methods · qualifying assessment window. Randomized phase 3 trial of second-line treatment strategies in aggressive B-cell lymphoma. Index abstract retrieved.
+Bishop et al., Methods and Results, including Figure S5 discussion. Separately, Novartis CCTL019H2301 v1.0, 10 January 2025, synopsis p. 5, Tables 11-1 to 11-3 and p. 86. Public redacted sponsor report via TrialWatch. Randomized phase 3 trial of second-line treatment strategies in aggressive B-cell lymphoma. Index abstract retrieved.
+
+Supporting files checked 1 January 2027 · [EU trial record](<https://euclinicaltrials.eu/ctis-public/view/2023-508343-48-00>) · [Final synopsis (PDF)](<https://trialwatch.app/files/53433b3518bcde001713af833d4058c2eb499c0e2fec854ebc62393cd8f2af8a/raw#page=5>) · [Clinical study report](<https://trialwatch.app/files/0109d90a7a9c840fa7669b53763a5eca93d95bc9eb3a6c73b10fa6d4ffd797cf>)
 
 ### C5
 
@@ -126,7 +130,9 @@ Ailawadhi S et al. (2024). [Ide-cel vs standard regimens in triple-class-exposed
 
 **Article · abstract and manuscript results checked** · `MED:39197072` · B
 
-Abstract, final progression-free survival and interim overall survival. Manuscript pp 13–14, Figure 3A and table on PDF p 25. Updated KarMMa-3 survival and disease control from the same randomized groups.
+KarMMa-3, Results and Figure 1, manuscript pp. 13–14. The FDA briefing reports early mortality, nonproportional hazards and crossover. Updated KarMMa-3 survival and disease control from the same randomized groups.
+
+Supporting files checked 1 January 2027 · [FDA briefing (PDF)](<https://www.fda.gov/media/176989/download#page=19>)
 
 ### C16
 
@@ -140,9 +146,11 @@ Trial Design, Study Population, Figures 1–3, Table 2, Deaths in intent-to-trea
 
 Delforge M et al. (2024). [Health-related quality of life in patients with triple-class exposed relapsed and refractory multiple myeloma treated with idecabtagene vicleucel or standard regimens: patient-reported outcomes from the phase 3, randomised, open-label KarMMa-3 clinical trial](<https://pubmed.ncbi.nlm.nih.gov/38423700/>)
 
-**Article · indexed abstract only, correction pending** · `MED:38423700` · B
+**Article · abstract, figure and supplement, correction pending** · `MED:38423700` · B
 
-Abstract, Methods and Findings. Correction PMID 38490233 is indexed, its effect on the results is unverified. Patient-reported health outcomes nested in KarMMa-3. A linked correction requires review.
+Abstract, Findings. Figure 1A lists the patients in the global health analysis. Table S2 (pp. 20–21) reports QLQ-C30 compliance. The effect of correction PMID 38490233 remains unverified. Patient-reported health outcomes nested in KarMMa-3. A linked correction requires review.
+
+Supporting files checked 1 January 2027 · [Table S2 (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S235230262400005X-mmc1.pdf#page=20>) · [Figure 1 (JPG)](<https://ars.els-cdn.com/content/image/1-s2.0-S235230262400005X-gr1.jpg>)
 
 ### C18
 
@@ -150,7 +158,9 @@ San-Miguel J et al. (2023). [Cilta-cel or Standard Care in Lenalidomide-Refracto
 
 **Article · indexed abstract and publisher excerpts checked** · `MED:37272512` · A+B
 
-Abstract, Results. Randomized disease control and neurologic events among as-treated recipients. Statistical analysis · time weights for progression. Progression-free survival figure and text on the first eight weeks. Check the survival counts against FDA Table 16. Randomized comparison of a cilta-cel treatment strategy with active alternatives in earlier myeloma.
+Primary analysis and Figure 1. SAP amendment 1, pp. 4 and 18–19. Joint briefing p. 25. FDA clinical review pp. 58, 73 and 79, statistical review Table 7. Deaths in C120. Randomized comparison of a cilta-cel treatment strategy with active alternatives in earlier myeloma.
+
+Supporting files checked 1 January 2027 · [Analysis plan (PDF)](<https://cdn.clinicaltrials.gov/large-docs/27/NCT04181827/SAP_001.pdf#page=18>) · [Early events (PDF)](<https://www.fda.gov/media/176988/download#page=25>) · [Clinical review (PDF)](<https://www.fda.gov/media/178689/download#page=58>) · [Statistical review (PDF)](<https://www.fda.gov/media/177750/download#page=15>)
 
 ### C19
 
@@ -158,7 +168,9 @@ Einsele H et al. (2026). [Cilta-cel in lenalidomide-refractory multiple myeloma 
 
 **Article · full text sections checked** · `MED:41519141` · B
 
-Abstract, Methods and Findings. Second interim overall survival and safety by treated group. Introduction, statistical analysis and Figure 2A–B. Safety deaths differ from the randomized analysis. Updated survival, progression and harms from the original randomized myeloma comparison.
+Methods, Findings and Figure 2A–B. Appendix Table S2, reasons for censoring at the second interim survival analysis. Safety and randomized populations differ. Updated survival, progression and harms from the original randomized myeloma comparison.
+
+Supporting files checked 1 January 2027 · [Table S2 (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S1470204525006539-mmc1.pdf#page=20>)
 
 ### C20
 
@@ -228,9 +240,11 @@ Efficacy and Safety, efficacy-evaluable population and FDA adjudication of the i
 
 Berdeja JG et al. (2021). [Ciltacabtagene autoleucel, a B-cell maturation antigen-directed chimeric antigen receptor T-cell therapy in patients with relapsed or refractory multiple myeloma (CARTITUDE-1): a phase 1b/2 open-label study](<https://pubmed.ncbi.nlm.nih.gov/34175021/>)
 
-**Article · indexed abstract and correction notice** · `MED:34175021` · A+B
+**Article · indexed abstract, correction notice and amended appendix** · `MED:34175021` · A+B
 
-Abstract, Methods and Findings. C31 confirms an appendix correction without specifying the field. Initial report of cilta-cel in heavily pretreated myeloma. Effect of appendix change unknown.
+Abstract, Findings. Corrected appendix, Tables S9–S10 (pp. 20–21), including the overlap footnote. C31 establishes the date of the amendment. The notice does not specify the changed field. Initial report of cilta-cel in heavily pretreated myeloma. Effect of appendix change unknown.
+
+Supporting files checked 1 January 2027 · [Tables S9–S10 (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S0140673621009338-mmc1.pdf#page=20>)
 
 ### C29
 
@@ -270,7 +284,9 @@ Qi C et al. (2025). [Claudin-18 isoform 2-specific CAR T-cell therapy (satri-cel
 
 **Article · indexed abstract and publisher excerpts checked** · `MED:40460847` · A+B
 
-Abstract, Methods and Findings. Eligibility, disposition, progression-free survival and safety. Statistical analysis, Results · Figure 3A and crossover model text on p 9. Randomized gastric cancer trial identifies satri-cel, assigned strategies and treated populations.
+Methods, Results and Figure 3A. Supplementary Figure S6, switching analysis. Statistical plan pp. 173, 190–191 and 213, survival assumptions and timing. Randomized gastric cancer trial identifies satri-cel, assigned strategies and treated populations.
+
+Supporting files checked 1 January 2027 · [Figure S6 (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S0140673625008608-mmc1.pdf#page=36>) · [Analysis plan (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S0140673625008608-mmc1.pdf#page=214>)
 
 ### C34
 
@@ -414,7 +430,9 @@ Borchmann P et al. (2026). [Zamtocabtagene autoleucel, a tandem CD20-CD19-direct
 
 **Article · full text sections and table checked** · `MED:42933440` · A+B
 
-Abstract, Methods and Findings. Randomized efficacy, treated safety and treatment-attributed deaths with separately reported denominators. Methods · analysis populations. Results · Figures 1 and 2D, Table 2 and crossover paragraph. European randomized comparison of tandem CD20-CD19 CAR-T and R-GemOx specifically in patients ineligible for transplant.
+Table 2 and Figures 1 and 2D. Appendix pp. 3–4, Tables S18 and S25. Analysis plan, switching model and unadjusted comparison on PDF pp. 272–273. European randomized comparison of tandem CD20-CD19 CAR-T and R-GemOx specifically in patients ineligible for transplant.
+
+Supporting files checked 1 January 2027 · [Endpoint hierarchy (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S1470204526002901-mmc1.pdf#page=5>) · [Table S18 (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S1470204526002901-mmc1.pdf#page=32>) · [Switching model (PDF)](<https://ars.els-cdn.com/content/image/1-s2.0-S1470204526002901-mmc2.pdf#page=272>)
 
 ### C52
 
@@ -758,7 +776,9 @@ Monje M et al. (2025). [Intravenous and intracranial GD2-CAR T cells for H3K27M+
 
 **Article · full text checked** · `MED:39537919` · B
 
-Demographics, Extended Data Figure 2, Table 2, Figure 1 and Response Expanded midline glioma cohort. C95 corrects the order of citations.
+Table 1, Figure 1b, Table 2 and Extended Data Figure 2. Supplementary Tables S3 and S5. Waterfall Plot and toxicity sheets in the source workbook. Expanded midline glioma cohort. C95 corrects the order of citations.
+
+Supporting files checked 1 January 2027 · [Tables S3–S5 (PDF)](<https://pmc-oa-opendata.s3.amazonaws.com/PMC11735388.1/41586_2024_8171_MOESM1_ESM.pdf#page=137>) · [Figure data (XLSX)](<https://pmc-oa-opendata.s3.amazonaws.com/PMC11735388.1/41586_2024_8171_MOESM4_ESM.xlsx>)
 
 ### C95
 
@@ -788,9 +808,11 @@ Abstract · nonrandomized phase 1 safety window, follow-up and disease activity 
 
 Hong M et al. (2026). [BCMA-CD19 armored compound CAR T cells in systemic lupus erythematosus: extended follow-up of a phase 1 clinical trial](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12857108/>)
 
-**Article · full text checked** · `MED:41612420` · A+B
+**Article · main text and follow-up tables** · `MED:41612420` · A+B
 
-Main text · cohort and remission definitions before Table 1, renal and safety paragraphs after Figure 1. Supplementary tables not independently extracted A phase 1 extended report identifies a dual-target product and individual lupus disease activity.
+Cohort and remission definitions before Table 1. Follow-up appendix, Tables 1, 2 and 4. The renal series and safety table have distinct reporting limits. A phase 1 extended report identifies a dual-target product and individual lupus disease activity.
+
+Supporting files checked 1 January 2027 · [Follow-up tables (DOCX)](<https://pmc-oa-opendata.s3.amazonaws.com/PMC12857108.1/13045_2026_1779_MOESM1_ESM.docx>)
 
 ### C99
 
@@ -1014,7 +1036,9 @@ Sainz TP et al. (2026). [Expansion and cytotoxicity of mucosal CAR+ T cells in e
 
 **Article · full text checked** · `MED:43058221` · A+B
 
-Methods, cohort selection. Results, clinical course and incidence. Extended Data Figure 1a, Figures 1b–d and 3a–b with legends and accompanying text. Discussion, reference 35 and Funding. This clinical and tissue study reports the frequency and course of intestinal inflammation with CAR-positive infiltrates after cilta-cel.
+Results, Figs. 1 and 3. Extended Data Fig. 1a. Supplementary Tables 1 and 6 distinguish 17 endoscopy patients from the 158-recipient incidence cohort. Peer review file, p. 6, for the companion series. This clinical and tissue study reports the frequency and course of intestinal inflammation with CAR-positive infiltrates after cilta-cel.
+
+Supporting files checked 1 January 2027 · [Supplementary tables (PDF)](<https://pmc-oa-opendata.s3.amazonaws.com/PMC13863473.1/41591_2026_4731_MOESM1_ESM.pdf#page=22>) · [Author response (PDF)](<https://pmc-oa-opendata.s3.amazonaws.com/PMC13863473.1/41591_2026_4731_MOESM3_ESM.pdf#page=6>)
 
 ### C127
 
@@ -5812,7 +5836,7 @@ Mikkilineni L et al. (2026). [Multicenter characterization of enterocolitis asso
 
 **Article · abstract and selected text** · `MED:43058222` · B
 
-Results, Methods and abstract. Case classification and incidence through September 2025. Retrospective multicenter adjudication of suspected enterocolitis.
+Fig. 1b and Results, IEC-EC cohort. Methods, study population and incidence. Discussion, references 1, 6, 20 and 21 for overlapping reports. Retrospective multicenter adjudication of suspected enterocolitis.
 
 ### S5
 

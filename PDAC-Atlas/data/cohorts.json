@@ -15,8 +15,8 @@
       "year": "2026",
       "title": "MSK pancreatic adenocarcinoma · pdac_msk_2024",
       "kind": "Public study snapshot",
-      "url": "https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/public/pdac_msk_2024",
-      "locator": "13 May 2026 revision 407d7340aeee. Clinical sample and patient annotations, case lists, assay matrix, mutations and discrete copy calls. Aggregate adaptation under ODbL 1.0. The archived counts differ from the 31 December 2026 API check for KMT2D calls and fractional copy codes. See VALIDATION_REPORT.md for the comparison."
+      "url": "https://github.com/cbioportal-curation-gene-update/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/public/pdac_msk_2024",
+      "locator": "13 May 2026 revision 407d7340aeee, preserved in the cBioPortal curation fork. Clinical files, case lists, assay matrix, data_mutations.txt (exact gene symbols) and data_cna.txt (fractional codes retained). Aggregate adaptation under ODbL 1.0."
     },
     {
       "id": "g-panels",
@@ -24,8 +24,8 @@
       "year": "2026",
       "title": "MSK-IMPACT panel definitions at the study revision",
       "kind": "Public assay definitions",
-      "url": "https://github.com/cBioPortal/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/reference_data/gene_panels",
-      "locator": "Gene lists in data_gene_panel_impact341, impact410, impact468 and impact505. Match the assay column for each specimen."
+      "url": "https://github.com/cbioportal-curation-gene-update/datahub/tree/407d7340aeee1bee00eeab729c9df411348cc424/reference_data/gene_panels",
+      "locator": "Archived in the cBioPortal curation fork. Gene lists in data_gene_panel_impact341, impact410, impact468 and impact505. Match the assay column for each specimen."
     },
     {
       "id": "g-license",
@@ -70,7 +70,7 @@
       "title": "Pancreatic Adenocarcinoma (MSK, Nat Med 2024)",
       "kind": "Portal comparison",
       "url": "https://www.cbioportal.org/study/summary?id=pdac_msk_2024",
-      "locator": "31 December 2026 comparison. Study pdac_msk_2024, sequenced specimens, KMT2D (Entrez 8085) somatic coding calls and SMAD4 copy codes. The atlas tables use the May release."
+      "locator": "Study pdac_msk_2024. The portal groups 96 KMT2D and 17 MLL2 calls under Entrez Gene 8085. Four SMAD4 values of −1.5 in the May matrix appear as −2. Checked 31 December 2026 and matched by specimen on 1 January 2027."
     }
   ],
   "cohorts": [

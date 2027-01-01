@@ -27,6 +27,9 @@ def references(atlas):
                          f'{plain(r["author"])} ({plain(r["year"])}). [{plain(r["title"])}](<{r["url"]}>)',
                          f'**{plain(r["kind"])}** · `{r["report"]}` · {r["eligibility"]}',
                          f'{plain(r["locator"])} {plain(r["reason"])}'])
+            if r.get('materials'):
+                links = ' · '.join(f'[{m["label"]}](<{m["url"]}>)' for m in r['materials'])
+                rows.append(f'Supporting files checked 1 January 2027 · {links}')
     return '\n\n'.join(rows)+'\n'
 
 

@@ -250,6 +250,18 @@ async function checkChapter(page, chapter) {
     await page.locator('#tabs [data-v="trials"]').click();
     await page.locator('#trialQ').fill('LACEWING');
     await page.locator('#evidence th').filter({hasText: 'LACEWING'}).waitFor();
+    await page.locator('#trialQ').fill('NCT04801797');
+    const report = page.locator('#evidence');
+    await report.getByText('PARADIGM', {exact:false}).first().waitFor();
+    const values = await report.innerText();
+    assert.match(values, /86 vs 82 who received/);
+    assert.match(values, /67\/86[\s\S]*46\/86/);
+    assert.match(values, /71% of 63 tested vs 74% of 38/);
+    assert.match(values, /18\.0 \(12\.5 to not reached\)/);
+    await report.locator('a[href="https://doi.org/10.1056/NEJMoa2602804"]').first().waitFor();
+    await page.locator('#trialQ').fill('NCT02039726');
+    await report.locator('a[href*="S1470204519301500-mmc1.pdf"]').first().waitFor();
+    assert.match(await report.innerText(), /8\/241 vs 0\/94[\s\S]*10\/241 vs 0\/94/);
     await page.locator('#tabs [data-v="cases"]').click();
     await page.locator('.case-study').filter({hasText: '40 / (40 + 120) = 25%'}).waitFor();
     assert.equal(await page.locator('[data-act="answer"]').count(), 0);
@@ -266,6 +278,11 @@ async function checkChapter(page, chapter) {
     const before = await result.innerText();
     await page.locator('#scN').press('ArrowRight');
     assert.notEqual(await result.innerText(), before);
+    await page.locator('nav [data-n="3"]').click();
+    await page.getByRole('button', {name: 'IMerge', exact: true}).click();
+    const imerge = page.locator('#study');
+    assert.match(await imerge.innerText(), /9\/60[\s\S]*Prior luspatercept was allowed[\s\S]*2\/59[\s\S]*5\/59/);
+    await imerge.locator('a.cite[href*="/38245245/"]').waitFor();
     await page.locator('nav [data-n="7"]').click();
     await page.locator('#case-studies article').filter({hasText: '0% to 30%'}).locator('.cite').first().waitFor();
   } else if (chapter === p53) {

@@ -39,9 +39,19 @@ for (const {row,related} of m.overlapsByLabel) {
   assert.notEqual(row[6],'1b');
   assert.ok(related.length && related.every(x => x[6]!=='1b' && x[0]===row[0] && x[2]===row[2] && x[4]!==row[4]));
 }
+const alternate = m.overlapsByLabel.map(x => x.alternative);
+assert.equal(new Set(alternate).size, alternate.length);
+for (const {row,related,alternative} of m.overlapsByLabel) {
+  if (alternative === row) continue;
+  assert.ok(related.includes(alternative));
+  assert.equal(alternative[6], '1a');
+  assert.ok(related.every(r=>paper.classes.indexOf(row[6])<paper.classes.indexOf(r[6])));
+}
 for (const [key,row] of Object.entries(paper.rows)) {
   const cells = data.sites.rows.filter(x=>family(x)===key);
   assert.equal(cells.length - flagged.filter(x=>family(x)===key).length, m.total(row));
+  const retained = cells.filter(x=>!alternate.includes(x));
+  assert.deepEqual(paper.classes.map(k=>retained.filter(x=>x[6]===k).length),row);
 }
 const compared = paper.classes.map(k => data.sites.rows.filter(x=>x[6]===k).length - flagged.filter(x=>x[6]===k).length);
 assert.notDeepEqual(compared, paper.classes.map((_,i)=>m.total(Object.values(paper.rows).map(row=>row[i]))));

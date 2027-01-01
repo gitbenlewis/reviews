@@ -1386,7 +1386,7 @@ class Guide:
                          "The anatomy, tissue diagrams, worked comparisons and fictional cases are educational illustrations. Page 8 projects Protein Data Bank coordinates, entries 6OIM and 9BG6 (CC0 1.0). Protein identities follow the UniProt Consortium’s UniProtKB records P01116-2 and P62937 (CC BY 4.0). Study results describe selected groups. US indications refer to dated regulatory actions. Comparisons in this guide do not specify treatment for an individual.",
                          "b-anatomy m-6oim m-9bg6 m-4b m-cyp")
         y = self.note(y, "Study and database credit",
-                      "MSK aggregates adapt Varghese and colleagues’ pancreatic adenocarcinoma study in cBioPortal Datahub, pdac_msk_2024, revision 407d7340aeee of 13 May 2026. The tables use the Open Database License 1.0. For KMT2D, the snapshot has 86 positive tumors among 2,336. An API check on 31 December 2026 found 100. The cause is unresolved. Published comparisons credit The Cancer Genome Atlas, PASS-01 and Hwang and colleagues separately.",
+                      "MSK aggregates adapt Varghese and colleagues’ pancreatic adenocarcinoma study in cBioPortal Datahub, pdac_msk_2024, revision 407d7340aeee of 13 May 2026. The tables use the Open Database License 1.0. The exact KMT2D symbol selects 86 of 2,336 tumors. The portal includes 14 more labeled MLL2 under Entrez Gene 8085, giving 100. Published comparisons credit The Cancer Genome Atlas, PASS-01 and Hwang and colleagues separately.",
                       "g-msk-hub g-msk-api g-license b-p39753968 b-p28810144 b-p40929627 b-p35902743", MINT, TEAL)
         url = "https://opendatacommons.org/licenses/odbl/1-0/"
         self.text(L, y+18, url, 10.8, BODY, BLUE)

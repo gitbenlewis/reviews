@@ -568,10 +568,10 @@ function showRef(id){
     <p class="small">${esc(s.author)} · ${esc(s.year)} · ${esc(s.kind)}${s.pmid?' · PMID '+esc(s.pmid):''}</p>
     <div class="wash"><strong>Where to look</strong><p>${esc(s.locator)}</p></div><p>${esc(s.reason)}</p>
     ${a.notices?`<p class="small"><b>Indexed article links</b> · ${esc(a.notices)}</p>`:''}
-    <p>${external(s.url,'Open original source')}</p>
+    <p>${[external(s.url,'Open original source'),...(s.materials||[]).map(m=>external(m.url,m.label))].join(' · ')}</p>
     ${notes.map(updateLine).join('')}
     ${places.length?`<details class="listed"><summary>Linked study and technology profiles</summary>${places.map(([p,n])=>listline(p,'·',n)).join('')}</details>`:''}
-    <p>${link('audit?q='+s.report,'Screening record →')}</p><div class="fine">Checked 29 December 2026 · The original publisher’s access conditions apply.</div>`);
+    <p>${link('audit?q='+s.report,'Screening record →')}</p><div class="fine">Checked 29 December 2026${s.materials?' · Supporting files checked 1 January 2027':''} · The original publisher’s access conditions apply.</div>`);
 }
 function glossary(q){
   return head('Quick reference','Terms in plain language','Follow the chapter link for an example. Use the search above the list to find a term or abbreviation.')+

@@ -267,9 +267,9 @@
       "head": "Counting units",
       "body": "Frequency per 28 observed days uses the event count divided by observed days, multiplied by 28. This assumes the observed time represents the period. With no observed days, the rate is undefined. The proportion of seizure-free days requires dates and reliable daily coverage. A relative reduction also needs a positive baseline. A response threshold instead counts people.",
       "example": "Diary reports and video-EEG",
-      "interpretation": "An Australian review compared diaries with reports from 108 ambulatory video-EEG recordings. Sensitivity asks which EEG seizures were recorded in diaries. Positive predictive value asks which diary events were confirmed. The investigators used clinical reports and did not re-read the underlying recordings. Neither metric alone establishes the other.",
+      "interpretation": "An Australian review compared diaries with reports from 108 ambulatory video-EEG recordings. Sensitivity conditions on EEG seizures. Positive predictive value conditions on diary entries. The investigators used clinical reports without re-reading the recordings. LaGrant and colleagues compared separate cohorts, so a difference between their groups cannot give a paired detection rate.",
       "refs": "diaries spasmDiary NCT07600736",
-      "exampleRefs": "monitor",
+      "exampleRefs": "monitor spasmDiary",
       "next": "G22",
       "tool": "labs/X03"
     },

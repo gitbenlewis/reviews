@@ -24,8 +24,8 @@
       "id": "X03",
       "title": "Seizure diaries and overnight recordings",
       "tag": "Observation",
-      "intro": "The Australian review reports 108 recordings and gives patient counts by diagnosis. Keep the two units separate. A second study compared a large electronic diary group with a separate overnight recording group.",
-      "caution": "Neither study’s group sizes give the number of observed diary days. A 28-day event rate needs the event total and observed days. Missing days stay unknown. The two diary study groups had different observation methods.",
+      "intro": "The Australian comparison used 108 recordings. In a separate study, LaGrant and colleagues counted 24,675 diary episodes in 314 children. Overnight video-EEG captured 535 spasms in 93 episodes among nine other children.",
+      "caution": "One episode can contain a cluster. The hourly comparison included a subset of 86 diary users with recorded onset before age one. The separate groups cannot estimate how often a caregiver missed a confirmed event. Rates per 28 days require observed days.",
       "inputs": "lgsRep drRep elseRep reports diary overnight",
       "refs": "monitor spasmDiary diaries",
       "lesson": "G21"
@@ -202,12 +202,12 @@
     {
       "id": "M08",
       "lab": "X03",
-      "prompt": "Excess enrollment in the electronic diary group relative to the overnight group",
+      "prompt": "Difference in cohort sizes across recording methods",
       "op": "diff",
       "keys": "diary overnight",
       "unit": "children",
       "expected": 305,
-      "explanation": "The indexed abstract gives these group sizes. A correction notice is linked from the source. Group size alone cannot quantify missed spasms.",
+      "explanation": "This difference describes enrollment. Estimating missed spasms requires paired observations of the same children over the same hours.",
       "refs": "monitor spasmDiary diaries"
     },
     {

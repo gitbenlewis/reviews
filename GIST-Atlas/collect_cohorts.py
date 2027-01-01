@@ -57,7 +57,7 @@ def keyed(rows, field):
 
 def datahub(path):
     """Resolve ordinary files and Git LFS pointers at the same immutable revision."""
-    key = f"cBioPortal/datahub/{HUB}/{path}.txt"
+    key = f"cbioportal-curation-gene-update/datahub/{HUB}/{path}.txt"
     with urlopen("https://raw.githubusercontent.com/" + key, timeout=90) as stream:
         content = stream.read()
     if content.startswith(b"version https://git-lfs.github.com/"):
@@ -288,8 +288,8 @@ def collect():
                  url="https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/", locator=locator),
             dict(id=tag + "-matrix", author="cBioPortal Datahub", year="2026",
                  title=sid + " original study matrices", kind="Profile data",
-                 url=f"https://github.com/cBioPortal/datahub/tree/{HUB}/public/{sid}",
-                 locator="data_cna.txt, gene rows and tumor columns. See also data_clinical_sample.txt and data_mutations.txt."),
+                 url=f"https://github.com/cbioportal-curation-gene-update/datahub/tree/{HUB}/public/{sid}",
+                 locator="Archived Datahub commit d5f07cdbc33a in the cBioPortal curation fork. data_cna.txt, gene rows and tumor columns. See also data_clinical_sample.txt and data_mutations.txt."),
         ])
         data["cohorts"].append(series)
         data["subsets"].extend(subsets)

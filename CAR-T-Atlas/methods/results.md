@@ -16,8 +16,8 @@ A hazard ratio (HR) describes the relative rates of an event over follow-up. Whe
 | ZUMA-7 | OS | 0.73 (0.54–0.98) | By assignment · 177 deaths | Moderate support | [C10](../REFERENCES.md#c10) |
 | TRANSFORM | EFS | 0.356 (0.243–0.522) | Primary analysis | Moderate support | [C12](../REFERENCES.md#c12) |
 | TRANSFORM | OS | 0.757 (0.481–1.191) | By assignment | Uncertain | [C13](../REFERENCES.md#c13) |
-| BELINDA | EFS | 1.07 (0.82–1.40) | By assignment | Uncertain | [C4](../REFERENCES.md#c4) |
-| BELINDA | OS | 1.24 (0.83–1.85) | Unadjusted within strata | Uncertain | [C4](../REFERENCES.md#c4) |
+| BELINDA | EFS | 1.07 (0.82–1.40) | May 2021 | Uncertain | [C4](../REFERENCES.md#c4) |
+| BELINDA | OS | 1.24 (0.83–1.85) | May 2021 | Uncertain | [C4](../REFERENCES.md#c4) |
 | KarMMa-3 | PFS | 0.49 (0.38–0.65) | Primary article | Moderate support | [C14](../REFERENCES.md#c14) |
 | KarMMa-3 | OS | 1.01 (0.73–1.40) | Interim by assignment | Uncertain | [C15](../REFERENCES.md#c15) |
 | CARTITUDE-4 | PFS | 0.26 (0.18–0.38) | Weighted analysis | Moderate support | [C18](../REFERENCES.md#c18) |

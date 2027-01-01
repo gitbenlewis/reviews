@@ -23,7 +23,8 @@ class Evidence(unittest.TestCase):
                 self.assertTrue(all(s[k].strip() for k in ("title", "author", "kind", "locator", "year", "venue")))
                 self.assertTrue(urlparse(s["url"]).hostname)
                 if s["pmid"]:
-                    pmc = {"31054119": "PMC6694367", "24591078": "PMC4158617"}.get(s["pmid"])
+                    pmc = {"31054119": "PMC6694367", "24591078": "PMC4158617",
+                           "34293636": "PMC10164279"}.get(s["pmid"])
                     expected = (f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/" if pmc else
                                 f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/")
                     self.assertEqual(s["url"], expected)

@@ -192,10 +192,12 @@
         },
         {
           "title": "Two analyses of the same 56 participants",
-          "text": "The initial all-dose D842V report counted 49 responses among 56 participants by November 2018. By March 2020, central review counted 51 among the same 56, or 91% with a 95% confidence interval of 80–97%. Median response duration was 27.6 months among responders. Median progression-free survival was 34.0 months, measured from a different origin in the broader D842V analysis. Cognitive effects were reported in 32 of 56. The safety history grew longer along with the opportunity to observe response.",
+          "text": "The initial all-dose D842V report counted 49 responses among 56 participants by November 2018. By March 2020, central review counted 51 among the same 56, or 91% with a 95% confidence interval of 80–97%. Median response duration was 27.6 months among responders. Median progression-free survival was 34.0 months, measured from a different origin in the broader D842V analysis. Cognitive effects were reported in 32 of 56. The initial safety analysis included 82 people across genotypes. Its event percentages cannot be compared directly with later D842V-only estimates.",
           "refs": [
             "c-32615108",
-            "c-33465704"
+            "c-33465704",
+            "c-navigator-sup",
+            "c-32888469"
           ]
         },
         {
@@ -236,10 +238,12 @@
         },
         {
           "title": "A later-line study with an ordered statistical plan",
-          "text": "In INVICTUS, after at least three prior inhibitors, the primary progression-free survival endpoint favored ripretinib over placebo. The next test concerned objective response. Eight of 85 versus none of 44 responded, with P = 0.0504 against a prespecified boundary of 0.047. The sequence therefore stopped before overall survival. Its observed medians of 15.1 and 6.6 months remain descriptive. A hierarchy limits false positive claims across multiple endpoints even when a later outcome appears clinically striking.",
+          "text": "In INVICTUS, after at least three prior inhibitors, the primary progression-free survival endpoint favored ripretinib over placebo. The next test concerned objective response. Eight of 85 versus none of 44 responded, with P = 0.0504 against a prespecified boundary of 0.047. The sequence therefore stopped before overall survival. Its observed medians of 15.1 and 6.6 months remain descriptive. Comparing placebo recipients by later crossover also breaks randomization. Patients had to survive long enough to switch.",
           "refs": [
             "c-32511981",
-            "c-36485007"
+            "c-36485007",
+            "c-invictus-sup",
+            "c-32615117"
           ]
         },
         {
@@ -989,12 +993,14 @@
       "estimate": "49 of 56 responded (88%), five completely and 44 partially.",
       "uncertainty": "95% confidence interval 76–95%.",
       "cutoff": "16 November 2018. Median follow-up 15.9 months in the D842V group.",
-      "safety": "Grade 3–4 treatment-related events in 47 of 82 in the broader initial safety set. Anemia was the most frequent.",
+      "safety": "Among all 82 in the initial safety population, 47 (57%) had a grade 3–4 treatment-related event. Anemia occurred in 14 (17%). This denominator includes other genotypes.",
       "limitation": "Escalation primarily assessed dose and safety. The all-dose molecular group spans parts of the trial. The later paper follows these same 56 people.",
       "refs": [
         "c-32615108",
         "c-33465704",
-        "c-nct02508532"
+        "c-nct02508532",
+        "c-navigator-sup",
+        "c-32888469"
       ]
     },
     {
@@ -1169,12 +1175,14 @@
       "estimate": "Median 6.3 versus 1.0 months, hazard ratio 0.15. Progression or death occurred in 51 versus 37 by the cutoff.",
       "uncertainty": "95% confidence interval for the hazard ratio 0.09–0.25. P below 0.0001.",
       "cutoff": "31 May 2019. Median follow-up 6.3 versus 1.6 months.",
-      "safety": "Serious treatment-related events in eight of 85 versus three of 43. Grade 3–4 related events with ripretinib included lipase elevation and hypertension.",
-      "limitation": "The response comparison missed its prespecified significance boundary, so a formal overall survival test was unavailable. Placebo participants could cross over after progression.",
+      "safety": "One of 44 assigned placebo never started treatment. Serious treatment-related events occurred in 8/85 versus 3/43 treated participants. Lipase elevation and hypertension were among grade 3–4 related events with ripretinib.",
+      "limitation": "The testing sequence stopped after the response comparison. Figure S4 reports median survival of 11.6 versus 1.8 months among placebo recipients who did or did not cross over. Survival to crossover and clinical selection confound that contrast.",
       "refs": [
         "c-32511981",
         "c-36485007",
-        "c-nct03353753"
+        "c-nct03353753",
+        "c-invictus-sup",
+        "c-32615117"
       ]
     },
     {
@@ -2679,6 +2687,42 @@
       "kind": "Trial registry",
       "url": "https://clinicaltrials.gov/study/NCT04595747",
       "locator": "Study overview, eligibility, arms and primary outcomes. Last update posted 2026-11-18, active, not recruiting. Registry enrollment spans a succinate dehydrogenase-deficient cohort and a separate sarcoma cohort."
+    },
+    {
+      "id": "c-navigator-sup",
+      "author": "Heinrich MC et al.",
+      "year": "2020",
+      "title": "NAVIGATOR · Initial efficacy and safety populations",
+      "kind": "Amended appendix",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204520302692-mmc1.pdf#page=10",
+      "locator": "Corrected 1 September 2020. Table S4 lists 56 participants with PDGFRA D842V. Tables S7 and S8 distinguish the 82-person safety set."
+    },
+    {
+      "id": "c-32888469",
+      "author": "Lancet Oncology",
+      "year": "2020",
+      "title": "Correction to NAVIGATOR",
+      "kind": "Correction record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32888469/",
+      "locator": "The index links the notice to the article. The appendix identifies its revision date. The exact changes remain unclear. DOI 10.1016/S1470-2045(20)30489-7."
+    },
+    {
+      "id": "c-invictus-sup",
+      "author": "Blay JY et al.",
+      "year": "2020",
+      "title": "INVICTUS · Crossover from placebo after progression",
+      "kind": "Amended appendix",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204520301686-mmc1.pdf#page=6",
+      "locator": "Corrected 29 June 2020. Figure S4 separates placebo recipients by subsequent crossover. The two groups formed after randomization."
+    },
+    {
+      "id": "c-32615117",
+      "author": "Lancet Oncology",
+      "year": "2020",
+      "title": "Correction to INVICTUS",
+      "kind": "Correction record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32615117/",
+      "locator": "The index links the notice to the article. The appendix identifies its revision date. The exact changes remain unclear. DOI 10.1016/S1470-2045(20)30353-3."
     }
   ]
 }

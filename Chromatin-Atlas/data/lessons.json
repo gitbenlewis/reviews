@@ -131,7 +131,7 @@
   {
     "id": "A03",
     "title": "Usable fragments and library quality",
-    "read": "For each alignment, divide mitochondrial reads by mitochondrial plus non-mitochondrial reads. The fraction in replicate 2 is about 14.79%. Those reads compete for sequencing capacity with usable nuclear molecules.",
+    "read": "ENCODE combines mapped counts from two alignment passes. In replicate 2, mitochondrial reads account for 38,392,399 of 259,578,195 reads (14.79%). The filtered BAM excludes mitochondrial alignments and contains 152,787,170 reads.",
     "decide": "The number of unique nuclear fragments depends on alignment, quality and duplicate filters. Insert lengths, excluded intervals, mappability, library complexity, subsampled saturation and agreement among replicates together help explain a low yield.",
     "risk": "Duplicate fractions tend to rise when resequencing a finite library. Comparisons at unequal depth can confuse saturation with failed preparation.",
     "lab": "X03",
@@ -140,7 +140,8 @@
       "nfatacseq",
       "ENCFF534DCE",
       "ENCFF128WZG",
-      "ENCFF077FBI"
+      "ENCFF077FBI",
+      "encode-mito"
     ],
     "lead": "In the K562 example, replicate 2 combines a high mitochondrial fraction with the strongest reported promoter enrichment. Fragment lengths require mate information absent from the peak extract."
   },

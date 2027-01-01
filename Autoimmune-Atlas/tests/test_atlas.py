@@ -97,6 +97,16 @@ class Evidence(unittest.TestCase):
             if term.get("note"):
                 self.assertTrue(term["refs"] and term["category"])
 
+    def test_adapt_analysis_sets(self):
+        panel = next(row for row in DATA["panels"] if row.get("result", {}).get("study") == "ADAPT")
+        efficacy = panel["result"]
+        self.assertEqual((efficacy["active"], efficacy["activeTotal"]), (44, 65))
+        self.assertEqual((efficacy["control"], efficacy["controlTotal"]), (19, 64))
+        harms = [row for row in DATA["harms"] if row["study"] == "ADAPT"]
+        self.assertEqual({r["arm"]: (r["affected"], r["exposed"]) for r in harms},
+                         {"Efgartigimod": (4, 84), "Placebo": (7, 83)})
+        self.assertTrue(all("adaptFDA" in r["refs"] for r in [panel, *harms]))
+
     def test_denominators(self):
         for name, numerator, total in (("nhanes", "positive", "tested"), ("cells", "met", "eligible"),
                                        ("tulip", "active", "total"), ("tulip", "control", "placebo"),

@@ -76,7 +76,7 @@
     "overall": "The tisa-cel strategy did not demonstrate superiority. Baseline imbalance raises concern, but the adjusted HR of 0.95 also leaves benefit uncertain.",
     "precision": "Both medians were 3.0 months. HR 1.07 (95% CI 0.82–1.40) permits benefit or harm and cannot establish equivalence.",
     "transfer": "These were transplant-eligible adults with early failure of first-line therapy. The median 52-day collection-to-infusion interval describes this trial.",
-    "overlap": "The randomized article, registry and infused-only analyses overlap. Week-12 rules differ from the composites used in ZUMA-7 and TRANSFORM.",
+    "overlap": "The May 2024 sponsor analysis retains the randomized arms. The registry also reports the original analysis. Other trials use different definitions of an event.",
     "limitations": "Selected main-text sections and registry results were checked. Neither delays nor bridging can be isolated as the reason for this finding."
   },
   {
@@ -92,8 +92,8 @@
     "overall": "The original comparison cannot establish a survival benefit or harm. Adjustment changes the point estimate considerably.",
     "precision": "Unadjusted HR 1.24 (95% CI 0.83–1.85). Covariate-adjusted HR 0.99 (0.64–1.52). Both intervals span sizeable effects in either direction.",
     "transfer": "Later access to cellular therapy in this transplant-eligible population limits extrapolation to systems with restricted rescue options.",
-    "overlap": "The adjusted and unadjusted analyses use the same trial. Counts of fatal adverse events address a separate question.",
-    "limitations": "The article’s main text reports both estimates. Supplementary Figure S5, longer follow-up and individual censoring patterns were not independently verified."
+    "overlap": "The 2021 and 2024 cutoffs, as well as both adjusted and unadjusted analyses, use the same randomized participants. Crossover rose from 81 to 93 controls.",
+    "limitations": "The article reports both early estimates. The sponsor’s later report (C4, Table 11-3 and p. 86) gives a stratified HR of 1.07 (95% CI 0.79–1.46) with 24 lost per arm. The individual censoring histories and original Figure S5 remain unchecked."
   },
   {
     "study": "karmma-3",
@@ -135,13 +135,13 @@
     "assignment": "Computer-generated stratified blocks allocated 208 vs 211. Factors included planned regimen, disease stage and number of prior lines. Baseline characteristics were balanced.",
     "deviations": "All 208 assigned cilta-cel started bridging. Of these, 176 received cilta-cel on protocol and 20 as subsequent therapy. The comparison retains early progression and nonreceipt.",
     "missing": "All 419 were included. The later report describes censoring before subsequent therapy or at randomization without postbaseline assessment. Prognosis may affect those losses.",
-    "measurement": "Central laboratory results and an algorithm assessed progression using myeloma criteria. Time to progression or death started at randomization.",
-    "reporting": "The prespecified weighted log-rank test gave weeks 0–8 zero weight. During those weeks 22 vs eight progressed or died. Kaplan–Meier estimates include the early period.",
+    "measurement": "The trial’s computerized algorithm and the independent review used by FDA define separate event sets. Both start at randomization. The unweighted analysis includes the 22 versus eight early events.",
+    "reporting": "The amended analysis plan is dated 8 November 2022, after the 1 November cutoff. It moved the unweighted test to sensitivity analysis. Dates alone cannot establish when investigators knew the results.",
     "overall": "Progression-free survival favored cilta-cel under both analyses. Early events differed and the later report found nonproportional hazards, so the size of benefit depends on timing.",
     "precision": "Weighted HR 0.26 (95% CI 0.18–0.38), unweighted HR 0.40 (0.29–0.55). At 12 months estimates were 75.9% vs 48.6%.",
     "transfer": "Participants had lenalidomide-refractory myeloma after one to three prior lines. Controls received one of two regimens and most were assigned the daratumumab combination.",
     "overlap": "C19 updates the same contrast with a weighted HR of 0.29 and an unweighted HR of 0.39. Both estimates reuse the original groups.",
-    "limitations": "I checked the primary report and indexed update sections. Censoring reasons by treatment and the detailed sensitivity analysis appendix need further review."
+    "limitations": "Clinical and statistical FDA reviews both report independent review HR 0.41 (0.30–0.56), with 122 versus 119 control events in the respective tables. The reason for this discrepancy is unclear."
   },
   {
     "study": "cartitude-4",
@@ -150,14 +150,14 @@
     "locator": "C19, Lancet Oncology Statistical analysis, Results and Figure 2B, cutoff 1 May 2024. C18, Figure 1. FDA CARVYKTI clinical review, Table 16, cutoff 1 Nov 2022.",
     "assignment": "The intention-to-treat analysis retains 208 vs 211 participants from the original computer-generated block randomization. The trial safety population included 208 per arm.",
     "deviations": "Open treatment and later therapies can influence survival. Twenty assigned participants received cilta-cel as later treatment after discontinuing the initial strategy.",
-    "missing": "There were 50 vs 83 deaths by assignment, compared with 50 vs 82 in the safety population. Survival was censored when participants were last known alive.",
+    "missing": "The randomized analysis had 50 vs 83 deaths. Table S2 accounts for 158 vs 128 censored, including 157 vs 124 at cutoff, one vs zero lost and zero vs four consent withdrawals.",
     "measurement": "All-cause death from randomization includes time awaiting treatment. The primary progression analysis used a distinct weighting rule. Survival proportionality was not formally tested.",
     "reporting": "The prespecified second interim test used a threshold of 0.0108 and observed P=0.0009. The earlier survival estimate was immature.",
     "overall": "Overall survival favored assignment to cilta-cel at this analysis. The FDA also reported 29/208 vs 25/211 deaths through ten months, a separate early window.",
     "precision": "After median follow-up of 33.6 months, HR 0.55 (95% CI 0.39–0.79). Neither median was reached, limiting estimates of survival time gained.",
     "transfer": "This comparison reflects patients with lenalidomide-refractory myeloma, access to bridging and these specific alternative regimens.",
     "overlap": "The FDA counted 39 vs 47 deaths by assignment at the earlier cutoff. C18’s safety paragraph gives 39 vs 46 and separately notes a control death before treatment.",
-    "limitations": "I checked indexed article sections and FDA Table 16. The full censoring appendix and later survival maturity were not verified."
+    "limitations": "The safety analysis includes 82 control deaths among 208 treated. Later survival maturity remains to be assessed."
   },
   {
     "study": "ct041-st-01",
@@ -189,7 +189,7 @@
     "precision": "Median 7.92 vs 5.49 months. HR 0.69 (95% CI 0.46–1.05) allows substantial benefit or a small increase in the death hazard.",
     "transfer": "The comparison applies to selected patients with previously treated, biomarker-positive gastric or junctional cancer in China and access to later therapy.",
     "overlap": "The adjusted HR of 0.47 and the treated-only analysis reuse the same randomized study. Neither is an independent trial.",
-    "limitations": "I checked selected full-text sections. Switching assumptions and censoring in the supplementary analyses remain unverified."
+    "limitations": "Figure S6 separates treatment restriction from hypothetical adjustment for switching. The analysis plan describes censoring at last known alive. The assumptions behind the counterfactual survival times cannot be confirmed from these curves."
   },
   {
     "study": "daly-2-eu",
@@ -198,14 +198,14 @@
     "locator": "C51, Lancet Oncology Methods, Results, Figure 1 and Table 2. Cutoff 15 Jan 2025. C52, NCT04844866 Part I.",
     "assignment": "External web randomization used minimization. The trial randomized 168. The planned comparison of 82 vs 78 excludes eight controls whose physicians selected Pola-BR.",
     "deviations": "Treatment was open. Of 82 assigned zamto-cel and 78 assigned R-GemOx, 76 per group received treatment. Nonreceipt remained in the primary comparison.",
-    "missing": "The committee recorded 52 vs 63 events. Two vs one withdrew consent before treatment. Detailed censoring rules were in a separate appendix.",
+    "missing": "There were 52 vs 63 events. Of 30 vs 15 censored, 23 vs 11 remained event-free at cutoff. Four vs one stopped the study without an event. Three in each group lacked adequate baseline or subsequent assessments.",
     "measurement": "Masked review counted progression, death or failure to reach at least partial response at or beyond week 8 leading to new therapy. That decision could reflect known assignment.",
     "reporting": "The planned R-GemOx comparison met the one-sided 0.025 threshold (P<0.0001). The pooled comparator analysis was secondary. Eligibility changed during recruitment.",
     "overall": "The trial supports better event-free survival against R-GemOx. Clinician choice of comparator regimen and subsequent care matter when interpreting this contrast.",
     "precision": "Median 6.21 vs 2.53 months. HR 0.39 (95% CI 0.27–0.58). Median follow-up of 17 months limits long-term conclusions.",
     "transfer": "European transplant-ineligible second-line patients had a median age of 74. The trial provides no direct comparison with other CAR T cells or newer regimens.",
     "overlap": "The 160-person primary contrast is nested within randomized Part I. Keep the wider comparator and single-arm Part II separate.",
-    "limitations": "I checked indexed article sections and registry details. The analysis plan, timing of comparator choice and supplementary censoring rules need independent review."
+    "limitations": "The supplement distinguishes censoring from discontinuation. Randomization covers the full comparison, but the 82 vs 78 prespecified comparison excludes eight Pola-BR controls."
   },
   {
     "study": "daly-2-eu",
@@ -214,13 +214,13 @@
     "locator": "C51, Lancet Oncology Statistical analysis, Table 2, Figure 2D and Discussion. Cutoff 15 Jan 2025. C52, NCT04844866 Part I.",
     "assignment": "The published survival model uses the 82 vs 78 comparison after web randomization. Eight additional controls had a separate comparator regimen.",
     "deviations": "A protocol amendment permitted switching. Twenty-eight R-GemOx controls received zamto-cel on study. Other cellular treatments were available after progression.",
-    "missing": "The survival table lists 36 vs 34 events. The investigators call the data immature. Arm-specific losses and model recensoring were not independently checked.",
+    "missing": "Table S25 reports 36/82 vs 34/78 deaths. Model assumptions and recensoring can change the comparison even with similar crude proportions.",
     "measurement": "Death is objective, but the displayed survival estimate uses a rank-preserving structural failure time model to adjust for treatment switching.",
     "reporting": "The methods name the switching model for this secondary endpoint. The inspected table did not provide an unadjusted randomized survival HR.",
     "overall": "Overall survival remains uncertain. The model cannot establish the survival effect of initial assignment under the observed switching policy.",
     "precision": "Adjusted HR 0.77 (95% CI 0.48–1.23), one-sided P=0.17. The interval includes lower and higher mortality hazards.",
     "transfer": "Subsequent access to CAR T-cell therapy and the R-GemOx comparator limit transfer to other care settings.",
     "overlap": "The switching-adjusted curve, primary comparison and larger comparator analysis draw on overlapping randomized groups.",
-    "limitations": "I checked indexed sections of the primary report. A common effect of treatment across switch times and the supplementary model details remain unverified."
+    "limitations": "The switching model requires the same immediate, multiplicative effect on survival time at different switch times. The plan also specifies a conventional analysis, whose hazard ratio was not located."
   }
 ]

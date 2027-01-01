@@ -53,6 +53,15 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid structure file"):
             build.checked_model(ROOT, {**row, "file": "../../build.py"}, receptor)
 
+    def test_refocus_co_detection(self):
+        therapy = json.loads((ROOT / "data/therapy.json").read_bytes())
+        therapy["resistance"] = [r for r in therapy["resistance"] if r["id"] == "t-res-fgfr"]
+        rows = csv.DictReader(io.StringIO(build.evidence_csv("resistance", therapy).decode("utf-8-sig")))
+        fgfr = next(row for row in rows if row["id"] == "t-res-fgfr")
+        self.assertIn("Five had both (A, B, D, F and H", fgfr["observation"])
+        self.assertIn("S092375342600013X-mmc1.xlsx", fgfr["urls"])
+        self.assertIn("Table S1", fgfr["locators"])
+
     def test_source_id_matches_link(self):
         with self.assertRaisesRegex(ValueError, "accession"):
             build.check_source({"id": "p20602996", "year": "2010", "url": "https://pubmed.ncbi.nlm.nih.gov/26723242/"})

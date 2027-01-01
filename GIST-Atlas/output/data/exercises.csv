@@ -1,16 +1,16 @@
 ﻿id,name,question,method,interpretation,refs,locators,urls
 e-specimen,People and tumors,One person can contribute more than one tumor.,"In each cohort and subset, compare the fraction of tested tumors with a variant against the fraction of represented people with at least one observed positive tumor.",Repeated specimens give some people more weight. A distinct-person measure can still depend on the number of samples collected.,"g-msk23
 g-msk25
-g-msk25-matrix","gist_msk_2023, import 2026-01-07. SAMPLE_CLASS, SAMPLE_TYPE, sequencing panels, _mutations and _cna for tumor specimens. Selection in collect_cohorts.py. January 2026 import. Tumor sample classes, sequencing panels and returned discrete copy calls, aggregated by the accompanying code.
+e-matrix25","gist_msk_2023, import 2026-01-07. SAMPLE_CLASS, SAMPLE_TYPE, sequencing panels, _mutations and _cna for tumor specimens. Selection in collect_cohorts.py. January 2026 import. Tumor sample classes, sequencing panels and returned discrete copy calls, aggregated by the accompanying code.
 gist_msk_2025, import 2026-01-20. SAMPLE_CLASS, SAMPLE_TYPE, sequencing panels, _mutations and _gistic for tumor specimens. Selection in collect_cohorts.py. January 2026 import. Group by SAMPLE_CLASS before calculating a frequency from the mutation profile.
-data_cna.txt, gene rows and tumor columns. See also data_clinical_sample.txt and data_mutations.txt. data_clinical_sample.txt, panel assignment and sample class, and data_cna.txt, copy call availability.","https://www.cbioportal.org/study/summary?id=gist_msk_2023
+data_clinical_sample.txt, panel assignment and sample class, and data_cna.txt, copy call availability.","https://www.cbioportal.org/study/summary?id=gist_msk_2023
 https://www.cbioportal.org/study/summary?id=gist_msk_2025
 https://github.com/cBioPortal/datahub/tree/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/gist_msk_2025"
-e-copy,RB1 copy calls,Two exports differ in their representation of RB1.,"Reconstruct the source code −2 count, the fractional −1.5 count and the portal value −2 count. Compare equal denominators.",The public API includes the fractional source code within its −2 grouping in these records. Preserve the distinction before interpreting an apparent difference.,"g-msk23-matrix
-g-msk25-matrix
+e-copy,RB1 copy calls,Two exports differ in their representation of RB1.,"Reconstruct the source code −2 count, the fractional −1.5 count and the portal value −2 count. Compare equal denominators.",The public API includes the fractional source code within its −2 grouping in these records. Preserve the distinction before interpreting an apparent difference.,"e-matrix
+e-matrix25
 g-msk23
-g-msk25","data_cna.txt, gene rows and tumor columns. See also data_clinical_sample.txt and data_mutations.txt. data_cna.txt, RB1 row versus portal discrete copy value. Compare subject and specimen keys in data_clinical_sample.txt across series.
-data_cna.txt, gene rows and tumor columns. See also data_clinical_sample.txt and data_mutations.txt. data_clinical_sample.txt, panel assignment and sample class, and data_cna.txt, copy call availability.
+g-msk25","data_cna.txt, RB1 row versus portal discrete copy value. Compare subject and specimen keys in data_clinical_sample.txt across series.
+data_clinical_sample.txt, panel assignment and sample class, and data_cna.txt, copy call availability.
 gist_msk_2023, import 2026-01-07. SAMPLE_CLASS, SAMPLE_TYPE, sequencing panels, _mutations and _cna for tumor specimens. Selection in collect_cohorts.py. January 2026 import. Tumor sample classes, sequencing panels and returned discrete copy calls, aggregated by the accompanying code.
 gist_msk_2025, import 2026-01-20. SAMPLE_CLASS, SAMPLE_TYPE, sequencing panels, _mutations and _gistic for tumor specimens. Selection in collect_cohorts.py. January 2026 import. Group by SAMPLE_CLASS before calculating a frequency from the mutation profile.","https://github.com/cBioPortal/datahub/tree/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/gist_msk_2023
 https://github.com/cBioPortal/datahub/tree/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/gist_msk_2025

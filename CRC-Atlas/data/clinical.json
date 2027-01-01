@@ -895,9 +895,11 @@
         },
         {
           "title": "Screening and selection in HERACLES",
-          "text": "HERACLES screened 914 people with KRAS exon 2 wild-type disease, identified 48 HER2-positive cancers and reported eight responses among 27 enrolled. MOUNTAINEER tested tucatinib plus trastuzumab in a different RAS wild-type population after chemotherapy. The primary endpoint pooled combination cohorts A and B. Three complete and 29 partial responses made 32 of 84. The safety set included 86 exposed to the pair. The later response report follows the same participants.",
+          "text": "In HERACLES, eight of 27 enrolled participants responded. The abstract reports 914 screened with KRAS exon 2 wild-type disease and the flow diagram 912. Both identify 48 HER2-positive cancers. MOUNTAINEER tested tucatinib plus trastuzumab in a different RAS wild-type population after chemotherapy. The primary endpoint pooled combination cohorts A and B. Three complete and 29 partial responses made 32 of 84. The safety set included 86 exposed to the pair. The later response report follows the same participants.",
           "refs": [
             "c-27108243",
+            "c-heracles-flow",
+            "c-heracles-notice",
             "c-37142372",
             "c-41526345",
             "c-mountaineer-reg"
@@ -2754,7 +2756,8 @@
       "refs": [
         "c-39874977",
         "c-cm-notice",
-        "c-nivo-label"
+        "c-nivo-label",
+        "c-8hw-appendix"
       ]
     },
     {
@@ -3694,7 +3697,7 @@
       "biomarker": "Treatment-refractory, HER2-positive, KRAS exon 2 wild-type metastatic disease",
       "regimen": "Trastuzumab plus lapatinib",
       "comparator": "No randomized control",
-      "population": "914 screened with wild-type KRAS codons 12 and 13. Colorectal-specific immunohistochemistry and hybridization criteria identified 48 HER2-positive cancers. Of these, 27 entered the trial.",
+      "population": "Among people with KRAS exon 2 wild-type metastatic disease, the abstract reports 914 screened and the flow diagram 912. Both report 48 HER2-positive cases. Of these, 19 were ineligible and two died before enrollment. The other 27 entered the trial.",
       "assessment": "Independent central review among all 27 enrolled",
       "endpoint": "Objective response",
       "positive": 8,
@@ -3703,9 +3706,11 @@
       "uncertainty": "95% CI 14–50%.",
       "cutoff": "15 October 2015. Median follow-up 94 weeks.",
       "safety": "Six of 27 had grade 3 events, including fatigue in four. No grade 4 or 5 events reported.",
-      "limitation": "The 48 screen-positive patients are not the efficacy denominator. Historical KRAS exon 2 screening differs from an extended RAS panel.",
+      "limitation": "Response uses 27 enrolled participants. The discrepancy limits estimates of screening yield. KRAS codons 12 and 13 alone cannot establish extended RAS status.",
       "refs": [
-        "c-27108243"
+        "c-27108243",
+        "c-heracles-flow",
+        "c-heracles-notice"
       ]
     },
     {
@@ -5831,7 +5836,7 @@
       "title": "Nivolumab plus ipilimumab versus nivolumab in microsatellite instability-high metastatic colorectal cancer (CheckMate 8HW): a randomised, open-label, phase 3 trial",
       "kind": "Randomized trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39874977/",
-      "locator": "CheckMate 8HW. All-lines nivolumab comparison, central confirmation, treated safety set and deaths."
+      "locator": "CheckMate 8HW. All-lines comparison with nivolumab, central confirmation, treated safety set and deaths. The journal corrected the appendix on 27 February 2025."
     },
     {
       "id": "c-42926106",
@@ -6218,7 +6223,7 @@
       "title": "Dual-targeted therapy with trastuzumab and lapatinib in treatment-refractory, KRAS codon 12/13 wild-type, HER2-positive metastatic colorectal cancer (HERACLES): a proof-of-concept, multicentre, open-label, phase 2 trial",
       "kind": "Single-arm phase 2 trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27108243/",
-      "locator": "HERACLES. KRAS exon 2 eligibility, HER2 testing, screened and treated populations, response and adverse events."
+      "locator": "Abstract, Methods and Findings. KRAS exon 2 selection, 914 screened, 48 positive, 27 enrolled, independent response assessment and grade 3 events. The screening total differs from the appendix."
     },
     {
       "id": "c-37142372",
@@ -6831,6 +6836,33 @@
       "kind": "Trial registry",
       "url": "https://clinicaltrials.gov/study/NCT00647530",
       "locator": "BCTU-FOXTROT-001. Study Overview and Primary Outcome Measures. Actual enrollment 1,053. Recurrence or persistent disease within two years of randomization."
+    },
+    {
+      "id": "c-heracles-flow",
+      "author": "Sartore-Bianchi A et al.",
+      "year": "2016",
+      "title": "HERACLES · Screening and enrollment",
+      "kind": "Trial appendix",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204516001509-mmc1.pdf#page=20",
+      "locator": "CONSORT flow diagram, Appendix p. 19 (PDF p. 20). The diagram counts 864 negative and 48 positive screens. Of 48, 19 were ineligible and two died before enrollment."
+    },
+    {
+      "id": "c-heracles-notice",
+      "author": "The Lancet Oncology",
+      "year": "2016",
+      "title": "Correction linked to the HERACLES phase 2 report",
+      "kind": "Correction record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27733268/",
+      "locator": "Volume 17, p. e420. The index does not specify the affected fields. It cannot resolve the screening discrepancy."
+    },
+    {
+      "id": "c-8hw-appendix",
+      "author": "André T et al.",
+      "year": "2025",
+      "title": "CheckMate 8HW · Nivolumab comparison",
+      "kind": "Amended trial appendix",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0140673624028484-mmc1.pdf",
+      "locator": "Cover, appendix amendment of 27 February 2025. The all-lines and first-line analyses use different patient sets and testing boundaries."
     }
   ]
 }
