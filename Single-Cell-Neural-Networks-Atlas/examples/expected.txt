@@ -1,0 +1,33 @@
+NB mean 4.0000, gate 0.00, mean 4.00, P(0) 0.111111, P(1) 0.148148, -log P(0) 2.197225
+NB mean 4.0000, gate 0.25, mean 3.00, P(0) 0.333333, P(1) 0.111111, -log P(0) 1.098612
+NB mean 5.3333, gate 0.25, mean 4.00, P(0) 0.305785, P(1) 0.081142, -log P(0) 1.184873
+Positive-count cost increment at fixed component mean 0.287682 nats
+KL from N(1,1) to N(0,1) 0.50 nats
+Zero methylated reads at 20 trials and p=0.2: 0.01152922
+Donor       PCA     scVI   scANVI    scANVI-PCA
+    A    0.4483   0.4434   0.5292   +0.0810
+    B    0.5209   0.5131   0.6184   +0.0975
+    C    0.5333   0.5352   0.5539   +0.0206
+    D    0.4712   0.4453   0.4701   -0.0011
+    E    0.5638   0.5041   0.5907   +0.0269
+    F    0.5162   0.5623   0.6370   +0.1208
+    G    0.5084   0.4773   0.5185   +0.0101
+    H    0.5255   0.5313   0.6536   +0.1281
+    I    0.5761   0.5222   0.6278   +0.0516
+Mean     0.5182   0.5038   0.5777   +0.0595
+Contributions to mean difference from PCA
+  scvi shared +0.0134   other -0.0278   sum -0.0144
+scanvi shared +0.0372   other +0.0223   sum +0.0595
+Marker         Mean    Ridge  totalVI
+CD3          0.9339   0.8510   0.6619
+CD4          0.8776   0.7773   0.7053
+CD14         0.8429   0.8896   0.7460
+CD45RA       0.9029   0.7844   0.7149
+CD71         0.8510   0.7469   0.6961
+CD146        1.0112   1.0036   1.0106
+All markers  0.9800   0.9450   0.8636
+Lower error with totalVI than ridge: 130/134
+Count scale    mean RMSE    pooled RMSE    pooled w/o CD71    CD71 SSE share
+mean            60.2405       190.8449            91.6532           77.11%
+ridge           56.7675       159.6052            84.7189           72.04%
+total           50.6317       161.9713            80.9050           75.24%

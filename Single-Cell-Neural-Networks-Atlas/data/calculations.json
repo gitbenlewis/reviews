@@ -1,0 +1,44 @@
+[
+  {
+    "id": "scanvi",
+    "title": "Supervision in the loss",
+    "body": "Suppose the classifier assigns 0.8 to the observed class and 0.2 to another. The labeled cross-entropy is −log(0.8) = 0.2231 nats. The default multiplier of 50 gives 11.1572 on the objective scale for that example.",
+    "detail": "The cross-entropy is averaged over the labeled batch. The all-cell branch also weights class-dependent latent terms by classifier probabilities. A larger multiplier changes the objective even if the label count stays fixed.",
+    "status": "Illustrative calculation"
+  },
+  {
+    "id": "totalvi",
+    "title": "Background and capture efficiency",
+    "body": "Set background rate b = 2, foreground multiplier a = 5, background probability π = 0.25 and efficiency e = 0.4. Foreground alone contributes (1 − π)ab = 7.5 before efficiency. The complete mean is e[πb + (1 − π)ab] = 0.4 × 8 = 3.2 counts.",
+    "detail": "Turning on background and restoring efficiency have opposite effects here. Decode at the paired batch before averaging posterior draws. In the marrow analysis a matched-draw comparison verified the multiplier for every marker.",
+    "status": "Illustrative calculation and fitted scale check"
+  },
+  {
+    "id": "multivi",
+    "title": "Masking changes both fusion and penalty",
+    "body": "Two observed modalities with latent means 1 and 5 yield an equal-weight mean of 3. Mask the second and the mean returns to 1. In a separate one-coordinate example, means 0 and 2 with variances 4 give a symmetric Gaussian KL of 1 under the usual variance convention.",
+    "detail": "In 1.5.3 the caller passes square roots of the variances to sym_kld, which takes another square root for Normal scale. Effective variance is 2 here. The measured penalty is 2 for the paired row and 0 for the unpaired row. This check isolates one term of the model loss.",
+    "status": "Synthetic module check"
+  },
+  {
+    "id": "peakvi",
+    "title": "Batch reduction changes relative weight",
+    "body": "With p = 0.8, d = 0.5 and r = 0.5, detection probability is 0.2. Counts of 1 and 4 both give target 1. For two cells the reconstruction sum is −2 log(0.2) = 3.2189. Each latent KL is 0.5 for N(1, 1) against N(0, 1).",
+    "detail": "At KL weight 1, summing the two ordinary per-cell objectives gives 4.2189. The 1.5.3 loss broadcasts the reconstruction sum over both KL entries before summing, giving 2 × 3.2189 + 1 ≈ 7.4378. A change in batch size changes this relative weighting.",
+    "status": "Synthetic module check"
+  },
+  {
+    "id": "poissonvi",
+    "title": "Detection and multiplicity",
+    "body": "With 2,000 fragments and a decoder fraction of 0.0001, the conditional Poisson rate is 0.2. The probability of one or more events is 1 − exp(−0.2) ≈ 0.1813. At twice that exposure the probability is about 0.3297.",
+    "detail": "Doubling depth doubles the rate but increases the detection probability by a factor of 1.82. A unit-library normalized fraction alone supplies neither detection probability. The chosen region-bias convention must be the same at both depths.",
+    "status": "Illustrative calculation"
+  },
+  {
+    "id": "methylvi",
+    "title": "Holding coverage fixed",
+    "body": "For n = 20 reads and methylation mean μ = 0.2, binomial variance is 20 × 0.2 × 0.8 = 3.2. A beta-binomial with γ = 0.1 multiplies this by 1 + 19γ = 2.9. Its variance is 9.28 and its expected count is still 4.",
+    "detail": "The beta parameters are μ(1 − γ)/γ = 1.8 and (1 − μ)(1 − γ)/γ = 7.2. Evaluating the probability mass at zero gives P(0) ≈ 0.09787, compared with 0.01153 for the binomial. At coverage 1 the two laws coincide.",
+    "status": "Synthetic distribution check"
+  }
+]

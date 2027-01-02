@@ -1,0 +1,120 @@
+{
+  "cells": 90261,
+  "genes": 13953,
+  "proteins": 134,
+  "shared_names": 36,
+  "median_counts": [
+    3917.0,
+    1371.0
+  ],
+  "labels": 45,
+  "labels_in_draw": 45,
+  "sites": 4,
+  "batches": 12,
+  "donors": 9,
+  "row_key_unique": true,
+  "batch_match": true,
+  "count_layer": "layers/counts",
+  "sample_seed": 194122,
+  "per_donor": 1536,
+  "draw": 13824,
+  "flow": [
+    {
+      "fold": "A",
+      "cells": 11035,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 36
+    },
+    {
+      "fold": "B",
+      "cells": 6106,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 35
+    },
+    {
+      "fold": "C",
+      "cells": 5584,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 30
+    },
+    {
+      "fold": "D",
+      "cells": 9122,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 31
+    },
+    {
+      "fold": "E",
+      "cells": 4978,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 40
+    },
+    {
+      "fold": "F",
+      "cells": 11473,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 33
+    },
+    {
+      "fold": "G",
+      "cells": 30669,
+      "batches": 4,
+      "sampled": 1536,
+      "sites": 4,
+      "labels": 40
+    },
+    {
+      "fold": "H",
+      "cells": 3929,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 33
+    },
+    {
+      "fold": "I",
+      "cells": 7365,
+      "batches": 1,
+      "sampled": 1536,
+      "sites": 1,
+      "labels": 35
+    }
+  ],
+  "original_split": {
+    "train": 66175,
+    "iid_holdout": 9020,
+    "test": 15066
+  },
+  "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194122/suppl/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz",
+  "compressed_sha256": "b9b50fade9349719cba23c97c6515d3501a32ee3735fe95fe51221d2e8a5f361",
+  "h5ad_sha256": "a0d193bb30f01a280c219c3ac40fd4b0a46b7c3bcb89223a1053f0f9a4cef434",
+  "sample_records": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122&targ=gsm&form=text&view=brief",
+  "metadata": {
+    "Cite (GEX & ADT)": {
+      "records": 12,
+      "donors": 9
+    },
+    "Multiome (GEX)": {
+      "records": 13,
+      "donors": 10
+    },
+    "Multiome (ATAC)": {
+      "records": 13,
+      "donors": 10
+    },
+    "shared_site_donor": 11,
+    "unique_donors": 10
+  }
+}

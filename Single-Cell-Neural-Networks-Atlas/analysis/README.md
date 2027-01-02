@@ -1,0 +1,55 @@
+# Reproducing the marrow comparisons
+
+This is a new analysis of the CITE-seq part of [GSE194122](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122), deposited by the Open Problems consortium. [Luecken et al., pages 5–7](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/158f3069a435b314a80bdcb024f8e422-Paper-round2.pdf#page=5) describe separate marker-informed annotation and the nested collection design. The rotations here replace the competition splits. No Multiome cells are matched to CITE-seq cells.
+
+## Inputs and environment
+
+1. Use a new working directory with space for both compressed and decompressed files, intermediate sparse matrices and fits. Download the [processed CITE-seq H5AD archive](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194122/suppl/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz) as `cite.h5ad.gz`. Save the [sample records](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122&targ=gsm&form=text&view=brief) as `geo.txt`. Extract the archive as `cite.h5ad`. The two SHA-256 digests are declared in `prepare.py`. Apply the [provider terms](https://www.ncbi.nlm.nih.gov/home/about/policies/). Keep cell-level files out of distributed summaries.
+2. The tested environment used CPython 3.12.16 on macOS arm64 with CPU PyTorch on an Apple A18 Pro (six cores, 8 GiB RAM). Each process used one compute thread. At most two fitting processes ran at once. `requirements-macos-arm64.txt` records resolved distribution versions. They are platform-specific. Recreate them in a separate environment using `python3.12 -m venv env` then `env/bin/python -m pip install -r analysis/requirements-macos-arm64.txt`. Activate the environment before the following commands. Some packages may require a source build. All marrow training starts locally without external model weights.
+3. In the chapter or extracted code directory set `RUN` to the absolute path of that working directory. Use a fresh directory for every new design, input or dependency version. Interrupted runs resume from complete fold files. The scripts never download missing data.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONHASHSEED=0
+python -B analysis/verify_runtime.py "$RUN/runtime.json"
+python -B analysis/prepare.py "$RUN" "$RUN/cohort.json"
+python -B analysis/fit.py "$RUN" --pilot --mode main paired zinb
+for d in A B C D E F G H I
+do
+  python -B analysis/fit.py "$RUN" --fold "$d" --mode paired main
+  python -B analysis/fit.py "$RUN" --fold "$d" --mode repeat zinb
+done
+for d in 1 2 3 4 5 6 7 8 9
+do
+  python -B analysis/fit.py "$RUN" --kind cell --fold "$d"
+done
+for site in site1 site2 site3 site4
+do
+  python -B analysis/fit.py "$RUN" --kind site --fold "$site"
+done
+python -B analysis/summarize.py "$RUN" "$RUN/results.json"
+python -B analysis/check_fits.py "$RUN" "$RUN/results.json"
+```
+
+## Analysis contract
+
+1. Validate the compressed sparse count matrix, row keys, feature identities, donor field and batch suffix against the sample records. No additional biological QC or relabeling. Subsample 1,536 cells uniformly without replacement per donor from the processed file with NumPy generator seed 194122. Letter codes follow a seeded permutation. The draw preserves within-donor site composition in expectation.
+2. Hold out each donor with all of their sites. Reserve the next donor cyclically for calibration and fit on the remaining seven. Withheld cells supply no labels or fitted features. In a separate cell-split analysis, shuffle rows into nine equal blocks with the same held-out and calibration sizes. In the site sensitivity, remove every donor represented at the test site from the other partitions and reserve one remaining donor for calibration. The site analysis uses fewer fitting donors and changes the population.
+3. Select the 768 highest-variance genes on fitting log(1 + counts per 10,000 RNA molecules) across all deposited RNA features. Stable ties follow file order. Within the selected genes use the new row sum for PCA log normalization and for observed scVI depth. Apply 16-component randomized PCA and one-hidden-layer 128-unit NB scVI with a 16-dimensional state. No donor, site, protein or query-label input. All fits use the seven donors directly, without an additional random validation subset. The probes use training-only standardization and L2 multinomial regression. Select the first maximum calibration macro-F1 over inverse penalties 0.01, 0.1, 1. scikit-learn 1.10 uses alpha = 1/C.
+4. Train scVI for 40 epochs at the tagged optimizer defaults, with 10 epochs of KL warm-up. Initialize scANVI from the same NB fit for 20 epochs with a one-epoch warm-up. Batch size is 256. One sensitivity keeps roughly a quarter of fitting labels within each class, always at least one. This presupposes the taxonomy and retains calibration annotations. Another repeats the two neural models at seed 194123. The ZINB branch changes only the scVI observation law before fitting the same probe. Diagnostic count draws condition on observed RNA and selected depth. The displayed zero fraction is one posterior predictive reconstruction per test cell.
+5. Select temperature from 0.5, 0.75, 1, 1.5, 2 and 3 by supported calibration negative log likelihood. Forced predictions set the primary comparison. Accuracy includes every test cell. Per-fold macro-F1 averages across labels represented in both fitting and test cells, after excluding unsupported truths. An erroneous call to a fitting-only class still costs a false negative. The common-label analysis averages F1 for labels present in every donor, retaining false positives from other supported classes. Ten equally spaced confidence bins estimate calibration error on supported truths. A separate rejection rule with the lower empirical tenth percentile of supported calibration confidence counts rejected supported cells as misses.
+6. In the paired branch mask a random quarter of fitting cells at the whole-antibody-panel level. The design indicator distinguishes paired from RNA-only rows. totalVI uses the 16-dimensional state and 128-unit hidden layers (two in the encoder and one in the decoder), NB RNA, 40 epochs, KL warm-up over 10 epochs, adversarial alignment, no empirical protein prior, no early stopping or learning-rate reduction. Hide every test antibody before encoding. Transform to the paired batch and average 16 posterior draws with both background and capture efficiency included. Verify the learned batch scaling at matched random draws. Compare raw counts with the paired fitting mean and nonnegative-clipped ridge predictions from standardized RNA PCs at alpha = 1. Neither model receives test ADT library size. Scale RMSE by the paired fitting population standard deviation for that antibody, then average over donors and markers.
+7. `summarize.py` reads the private score matrices, verifies identities and aggregates the results. Paired resampling intervals use 20,000 draws of nine donor differences with replacement, seed 194122, without refitting. Interpret them as sensitivity to donor weighting under overlapping training sets. Training cost varies by host. The process peak is cumulative. Trainable parameter counts cover the neural module and exclude the auxiliary discriminator in the totalVI training plan. Numeric agreement can vary with platform, kernels and package versions.
+
+A post hoc weighting diagnostic uses the same frozen antibody outputs. Average raw RMSE across donor–marker pairs, then compare that result with the square root of the pooled mean squared error over all cell–marker observations. Recalculate the latter excluding CD71, the largest contributor to total squared residuals. This checks the influence of one marker chosen after seeing the errors. The primary score remains the mean standardized RMSE.
+
+The small standard-library examples and evidence tables provide an independent way to check reported scores without downloading the input matrices. To decompose each donor’s macro-F1 difference from PCA, divide the sum of class differences over shared labels by the number of all eligible labels in that donor. Apply the same denominator to the other eligible labels. The sum recovers the original difference. Averaging only shared labels instead uses the smaller shared denominator. scANVI warned about categories with fewer than three fitting examples in some runs. No labels were dropped in response.
+
+## Separate reference file check
+
+The lung comparison reads file structure and feature identifiers. It plays no part in the marrow fits. The [scvi-tools scANVI card](https://huggingface.co/scvi-tools/human-lung-cell-atlas-scanvi/blob/6978d287b08ac777ca7c015e5220f2feec29ad0a/README.md) records the version and a CC BY 4.0 license. Review the data terms separately. The [HLCA study](https://doi.org/10.1038/s41591-023-02327-2) gives the population and the original core count in the Results introducing Fig. 3a.
+
+1. Use the same GSE194122 CITE-seq H5AD as above. Obtain [the pinned adata.h5ad](https://huggingface.co/scvi-tools/human-lung-cell-atlas-scanvi/blob/6978d287b08ac777ca7c015e5220f2feec29ad0a/adata.h5ad) separately and save as `hlca.h5ad`. The repository lists SHA-256 `40162a8b1c08d199eaa482a8345904e6f05ece33bd7b5ee689021cf66c8591f4` for this reference file. The check used selected byte ranges. The full reference digest was not recomputed.
+2. Run `python -B analysis/audit_reference.py "$RUN/cite.h5ad" "$RUN/hlca.h5ad" "$RUN/reference.json"`. The script accepts local files only. It checks the two posterior shapes and reads feature identifiers and file metadata. It does not load expression data or a checkpoint. An artificial row of ones tests the tagged query helper. With names, it raises a zero-overlap error. With Ensembl IDs, the helper warns below 80% overlap, restores reference order and inserts 870 zeros. The warning is a software rule. It cannot establish a threshold for biological applicability. The reference label categories include the unlabeled level.
+3. Compare with `reference.json` in the evidence tables. For each assay, the feature digest covers the Ensembl IDs in stored order, UTF-8 with one LF after each ID. Compare exact strings before and after switching the marrow key to `gene_id` on GEX columns. Match 0 of 2,000 by feature name and 1,130 of 2,000 by identifier. Matching columns cannot establish biological transferability.
+
+The paper reports 584,444 cells and the model bundle has 584,944 rows. The reason for the difference is unresolved. The card’s “Data is Minified” field says False and the setup includes `use_minified = true`. The file contains a `latent_posterior_parameters` flag and empty sparse X. See the [storage modes](https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_base_model.py#L1777-L1816) and [query alignment](https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_archesmixin.py#L488-L539) in the implementation reviewed here.

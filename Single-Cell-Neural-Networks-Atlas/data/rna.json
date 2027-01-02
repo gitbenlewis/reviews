@@ -1,0 +1,913 @@
+[
+  {
+    "id": "scvi",
+    "name": "scVI",
+    "classes": [
+      "scvi.model.SCVI"
+    ],
+    "family": "Count variational autoencoder",
+    "task": "Separate cell state, depth and batch in RNA counts.",
+    "inputs": "Raw cell-by-gene UMI counts and optional batch labels. The default depth L is the sum over registered genes for each cell. Filtering genes therefore changes L.",
+    "mechanism": "A nonlinear encoder maps log1p counts to a diagonal Gaussian over cell state z. Given z and batch, the decoder predicts gene fractions ρ and zero-gate probabilities π. The negative binomial component has mean Lρ and gene-specific inverse dispersion.",
+    "objective": "The evidence lower bound combines expected count log likelihood with a penalty for divergence from the standard normal prior.",
+    "outputs": "At fixed z, depth and batch, a zero-inflated count has mean (1 − π)Lρ. Normalization at unit depth returns estimates of ρ. Posterior predictive draws also include count noise and the zero gate.",
+    "limitation": "Batch substitution cannot identify biology when condition and batch coincide. Cells within a donor share that donor’s exposures.",
+    "comparison": "Compare held-out donors under NB and ZINB at matched depth. Score positive counts alongside zero frequencies within cell types.",
+    "implementation": "SCVI defaults to gene_likelihood='zinb' and use_observed_lib_size=True. Use 'nb' for the ungated likelihood. get_normalized_expression() defaults to one latent draw.",
+    "sources": [
+      {
+        "title": "Lopez et al. (2018) · Deep generative modeling for single-cell transcriptomics",
+        "url": "https://doi.org/10.1038/s41592-018-0229-2",
+        "locator": "Online Methods, The scVI probabilistic model and Fast inference via stochastic optimization",
+        "support": "The paper models depth as latent and separates transcript proportions from the zero mechanism.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · SCVI constructor",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_scvi.py#L114-L136",
+        "locator": "SCVI.__init__",
+        "support": "The class defaults to observed depth and accepts the likelihood name 'nb'.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · VAE inference and likelihood",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_vae.py#L362-L600",
+        "locator": "_regular_inference, generative and loss",
+        "support": "Count totals, log1p encoding, batch substitution and the count and divergence terms.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · RNA normalization",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_rnamixin.py#L163-L330",
+        "locator": "RNASeqMixin.get_normalized_expression, arguments and choice of scale versus mu",
+        "support": "The numeric library size scales the decoded fractions and n_samples controls Monte Carlo replication.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · scVI guide",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/scvi.md?plain=1#L130-L183",
+        "locator": "Dimensionality reduction, Normalization and Data simulation",
+        "support": "Latent means, normalized expression and posterior predictive sampling target different quantities.",
+        "status": "Software · tagged guide"
+      }
+    ]
+  },
+  {
+    "id": "linearscvi",
+    "name": "LDVAE",
+    "classes": [
+      "scvi.model.LinearSCVI"
+    ],
+    "family": "VAE with a linear decoder",
+    "task": "Associate each latent coordinate with gene loadings.",
+    "inputs": "Raw RNA counts and optional batch categories. The default model infers library size under a batch-specific lognormal prior.",
+    "mechanism": "A nonlinear encoder infers cell factors. A linear predictor maps factors and batch to gene scores, then softmax converts scores to fractions. At fixed batch, a unit change in one factor changes the log ratio of two gene fractions by the difference between their loadings.",
+    "objective": "Negative binomial reconstruction competes with divergence penalties for the cell factors and depth.",
+    "outputs": "get_loadings() returns genes by latent factors. It incorporates fitted batch normalization and removes batch-category coefficients.",
+    "limitation": "An isolated coefficient cannot specify an absolute count change. Signs and axes may move across fits even if the reconstructed subspace persists.",
+    "comparison": "Compare subspaces with PCA after matching genes and documenting scaling. Align factors before comparing signs. In 125,775 cells from 411 mouse embryos, Svensson et al. reported smaller reconstruction error for the nonlinear VAE than for four linear variants.",
+    "implementation": "LinearSCVI defaults to gene_likelihood='nb' and use_observed_lib_size=False. Match both settings before attributing a difference from scVI to decoder architecture.",
+    "sources": [
+      {
+        "title": "Svensson et al. (2020) · Interpretable factor models of single-cell RNA-seq via variational autoencoders",
+        "url": "https://doi.org/10.1093/bioinformatics/btaa169",
+        "locator": "Sections 2–3 and Fig. 1a–c, Pijuan-Sala mouse gastrulation data",
+        "support": "The authors compare four linear variants with a nonlinear VAE after 100 epochs and interpret paired loadings. The comparison concerns reconstruction.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · LinearSCVI constructor and loadings",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_linear_scvi.py#L91-L159",
+        "locator": "__init__ and get_loadings",
+        "support": "The constructor initializes depth priors and the public table indexes rows by gene.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Linear decoder",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/nn/_base_components.py#L476-L528",
+        "locator": "LinearDecoderSCVI.forward",
+        "support": "The softmax follows the linear predictor. A log ratio cancels its common normalizer.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Effective factor weights",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_vae.py#L846-L895",
+        "locator": "LDVAE.__init__ and get_loadings",
+        "support": "The extracted slopes include the learned normalization scale and omit batch indicators.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "autozi",
+    "name": "AUTOZI",
+    "classes": [
+      "scvi.model.AUTOZI"
+    ],
+    "family": "VAE with gene-specific mixture weights",
+    "task": "Quantify support for extra zeros beyond a negative binomial model.",
+    "inputs": "Raw RNA counts across cells, with an optional batch indicator. The default mixture decision is gene-specific.",
+    "mechanism": "For gene g, a beta-distributed weight δg multiplies the negative binomial probability. The remaining weight multiplies a zero-inflated negative binomial with the same count component. If π is the second component’s gate probability, the effective gate has probability (1 − δg)π.",
+    "objective": "Variational fitting combines the mixture log likelihood with cell-level divergence penalties and a global beta divergence.",
+    "outputs": "The fitted beta distribution gives q(δg < 0.5). Clivio et al. favor zero inflation when this probability exceeds 0.5 under equal misclassification costs.",
+    "limitation": "A gene-level decision cannot explain one zero. In a separate mouse heart analysis using scRATE, adjusting for cell type removed 72 of 76 initial zero-inflation calls at the two-standard-error threshold.",
+    "comparison": "Check held-out probabilities of positive counts and zeros against an NB model within cell states. Repeat across plausible lower bounds on π.",
+    "implementation": "get_alphas_betas() returns alpha_posterior and beta_posterior. The defaults set both prior shapes to 0.5 and minimal_dropout to 0.01.",
+    "sources": [
+      {
+        "title": "Clivio et al. (2019) · Detecting Zero-Inflated Genes in Single-Cell Transcriptomics Data",
+        "url": "https://doi.org/10.1101/794875",
+        "locator": "Sections 1–3, bioRxiv version 3, 29 November 2019",
+        "support": "The authors define δ as the weight on the ungated component and specify a posterior decision rule under asymmetric costs.",
+        "status": "Preprint · full text"
+      },
+      {
+        "title": "Choi et al. (2020) · Biological origins of zero inflation",
+        "url": "https://doi.org/10.1186/s13059-020-02103-2",
+        "locator": "Table 2a–c and Fig. 3, mouse ventricular non-myocytes",
+        "support": "Of 76 initial calls in 10,519 cells, 72 lost support, three persisted and one fit failed. Three additional genes gained support. These results concern scRATE.",
+        "status": "Peer-reviewed article · corrected full text"
+      },
+      {
+        "title": "Choi et al. (2020) · Publisher correction",
+        "url": "https://doi.org/10.1186/s13059-020-02182-1",
+        "locator": "Correction notice, 3 November 2020",
+        "support": "The publisher restored the missing Background section in HTML. The notice reports no change to Table 2.",
+        "status": "Publisher correction · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · AUTOZI likelihood",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_autozivae.py#L265-L412",
+        "locator": "rescale_dropout, get_reconstruction_loss and loss",
+        "support": "The NB term receives weight δ and the ZINB term receives 1 − δ. The global penalty concerns the beta posterior.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · AUTOZI public interface",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_autozi.py#L105-L163",
+        "locator": "AUTOZI.__init__ and get_alphas_betas",
+        "support": "This release uses the plural method name and sets the two prior shapes and gate floor.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · AUTOZI posterior fields",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_autozivae.py#L146-L161",
+        "locator": "AutoZIVAE.get_alphas_betas",
+        "support": "The dictionary contains posterior and prior shape parameters.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "Clivio et al. · Detecting zero-inflated genes (2019)",
+        "url": "https://mlcb.github.io/mlcb2019_proceedings/papers/paper_65.pdf#page=2",
+        "locator": "Page 2, section 3, decision costs",
+        "support": "Equal costs specify the decision threshold. This proceedings account and the preprint describe the same study.",
+        "status": "Conference proceedings · full text"
+      }
+    ]
+  },
+  {
+    "id": "amortizedlda",
+    "name": "Amortized LDA",
+    "classes": [
+      "scvi.model.AmortizedLDA"
+    ],
+    "family": "Topic model with a shared inference network",
+    "task": "Estimate mixed gene programs in individual cells.",
+    "inputs": "For a chosen number K of topics, each cell contributes a vector of gene counts. Molecules are exchangeable within the cell.",
+    "mechanism": "Each cell mixes K topics and each topic gives a probability distribution over genes. Multiplying these two matrices gives per-cell gene probabilities. A neural encoder estimates local topic parameters while the model fits global topic profiles across cells.",
+    "objective": "The variational bound uses a count-weighted sum of log probabilities. Logistic-normal approximations replace the Dirichlet priors to permit differentiable sampling.",
+    "outputs": "get_latent_representation() estimates cell-by-topic proportions. Each column of get_feature_by_topic() distributes one topic’s mass across genes.",
+    "limitation": "Topic fractions sum to one. An increase forces other fractions to shrink even when their absolute transcript counts stay fixed. Topics can exchange labels across fits.",
+    "comparison": "Match topics by gene profiles across donor splits. Compare held-out molecule prediction with rank-K nonnegative matrix factorization and a Gaussian-latent VAE.",
+    "implementation": "For encoder scale s, the training guide passes s² as the normal scale. The cell summary sampler uses softplus(2 log s), equivalent to log(1 + s²). More draws cannot remove that difference.",
+    "sources": [
+      {
+        "title": "Blei, Ng and Jordan (2003) · Latent Dirichlet allocation",
+        "url": "https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf#page=4",
+        "locator": "Section 3, generative process and Fig. 1",
+        "support": "The original topic mixture models discrete observations. It supplies no evaluation of this single-cell implementation.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Srivastava and Sutton (2017) · Autoencoding variational inference for topic models",
+        "url": "https://arxiv.org/pdf/1703.01488#page=4",
+        "locator": "Sections 3.1–3.2, marginalizing assignments and approximating Dirichlet beliefs",
+        "support": "The inference network and logistic-normal approximation have a separate methodological origin.",
+        "status": "Conference paper · full text via arXiv"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Topic probabilities and training distribution",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_amortizedlda.py#L19-L211",
+        "locator": "CategoricalBoW.log_prob and the two forward methods, especially lines 205–210",
+        "support": "Count weighting and a product of probability matrices define the observation term. The guide squares the encoder scale.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Cell-topic sampling",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_amortizedlda.py#L315-L341",
+        "locator": "AmortizedLDAPyroModule.get_topic_distribution, lines 329–340",
+        "support": "The summary computes softplus of twice the log scale before sampling.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Topic tables",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_amortizedlda.py#L135-L201",
+        "locator": "get_feature_by_topic and get_latent_representation",
+        "support": "The feature table transposes the internal topic matrix. Both methods default to 5,000 draws.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "drvi",
+    "name": "DRVI",
+    "classes": [
+      "scvi.external.DRVI"
+    ],
+    "family": "VAE with additive decoder components",
+    "task": "Resolve nonlinear gene programs along latent dimensions.",
+    "inputs": "Cell-by-gene counts for the default likelihood, with optional covariates and a prespecified number of latent dimensions.",
+    "mechanism": "A Gaussian encoder supplies coordinates to separate decoder branches. For each gene, the default pooling computes logsumexp of the branch scores minus log of the branch count. Exponentiating gives the arithmetic mean of positive contributions before normalization across genes.",
+    "objective": "The default likelihood evaluates a negative binomial in log space. The variational penalty retains a standard normal prior. The decoder structure supplies the constraint on how coordinates combine.",
+    "outputs": "Per-gene scores summarize a branch’s contribution across observed cells. Traversing one coordinate can probe combinations absent from the data.",
+    "limitation": "Softmax couples genes through a shared denominator. Additivity before normalization guarantees neither additive count changes nor biological independence.",
+    "comparison": "Across four blood datasets, the authors selected factors by cell-type annotation before comparing ranked genes. Check rank stability across donor splits alongside LDVAE and compare reconstruction at matched depth.",
+    "implementation": "DRVI defaults to 32 coordinates, one split per coordinate and gene_likelihood='pnb'. Directional get_effect_of_splits_within_distribution() requires one coordinate per split.",
+    "sources": [
+      {
+        "title": "Moinfar and Theis (2024, revised 2026) · Disentangling cellular heterogeneity into interpretable biological factors through structured latent representations",
+        "url": "https://doi.org/10.1101/2024.11.06.622266",
+        "locator": "Methods on additive decoders and on consistency and transferability, Supplementary Figs. 6–7, version 4, 8 June 2026",
+        "support": "The revised preprint describes log-sum-exp pooling. Its comparison of four blood datasets uses annotations to choose factors before comparing gene ranks.",
+        "status": "Preprint · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · DRVI constructor",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/drvi/_model.py#L74-L99",
+        "locator": "DRVI.__init__",
+        "support": "The public wrapper sets the dimensionality, split mapping, pooling rule and likelihood.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · DRVI split count",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/drvi/_module.py#L193-L226",
+        "locator": "DRVIModule.__init__",
+        "support": "An unspecified split count resolves to the latent dimension.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Split decoder",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/drvi/_base_components.py#L263-L323",
+        "locator": "DecoderDRVI._apply_split, _aggregate and forward",
+        "support": "Each branch sees one chunk. The pooled score subtracts log of the split count.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · DRVI count likelihoods",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/drvi/_distributions.py#L136-L174",
+        "locator": "build_gene_likelihood",
+        "support": "The log-softmax and log library size determine the log mean for pnb.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · DRVI effect scores",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/drvi/_interpretability_mixin.py#L315-L361",
+        "locator": "get_effect_of_splits_within_distribution",
+        "support": "The directional scores separate positive and negative activations for each one-dimensional split.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "jointembeddingscvi",
+    "name": "Joint-Embedding SCVI",
+    "classes": [
+      "scvi.external.JointEmbeddingSCVI"
+    ],
+    "family": "Count VAE with paired-view regularization",
+    "task": "Preserve cell identity when fewer molecules are observed.",
+    "inputs": "Integer RNA counts. A second view comes from the same cell, so the two views share a biological source.",
+    "mechanism": "For a cell with depth L above the minimum, draw a target depth uniformly on the log scale between the minimum and L. Keep each molecule independently with probability target/L. The same encoder processes both views.",
+    "objective": "The training loss adds a cross-correlation penalty to the negative variational bound. Across a minibatch, matching coordinates of full and thinned latent draws should correlate near one and different coordinates near zero.",
+    "outputs": "The result is one cell embedding and the usual count decoder. Correlation measures agreement across cells, without quantifying the error for any one cell.",
+    "limitation": "Thinning cannot reproduce selective transcript loss or ambient contamination. Depth invariance can suppress biological variation in RNA abundance.",
+    "comparison": "Compare against use_joint_embedding=False on paired thinnings of unseen donors. Report rare-class recall separately from reconstruction.",
+    "implementation": "JointEmbeddingVAE defaults to joint_embedding_weight=100, lambda_off_diag=0.01 and variance_weight=0. Evaluation and single-cell minibatches omit the correlation term.",
+    "sources": [
+      {
+        "title": "Svensson (2026) · Improving SCVI for low-count cells through self-supervised augmentation",
+        "url": "https://doi.org/10.64898/2026.02.11.705441",
+        "locator": "Fig. 2 and Methods, Training SCVI with binomial thinning and Joint embedding-based self-supervised learning, version 1, 13 February 2026",
+        "support": "The preprint evaluates simulated depth loss by thinning high-count cells. It also describes a variance penalty whose default software weight is zero.",
+        "status": "Preprint · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · JointEmbeddingSCVI configuration",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/joint_embedding_scvi/_model.py#L103-L144",
+        "locator": "_module_cls and __init__",
+        "support": "The public wrapper uses JointEmbeddingVAE with a default minimum target of 10 molecules.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Depth sampling and correlation",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/joint_embedding_scvi/_utils.py#L64-L151",
+        "locator": "sample_thinning_probs and cross_correlation_loss",
+        "support": "The sampled depth controls retention. Squared diagonal deviations and squared off-diagonal entries receive separate weights.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Joint embedding training loss",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/joint_embedding_scvi/_module.py#L137-L206",
+        "locator": "JointEmbeddingVAE.loss",
+        "support": "The base loss persists during evaluation and for singleton minibatches. The two training views contribute sampled z values.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "sysvi",
+    "name": "SysVI",
+    "classes": [
+      "scvi.external.SysVI"
+    ],
+    "family": "Conditional VAE with a mixture prior and cycle loss",
+    "task": "Integrate studies separated by large systematic shifts.",
+    "inputs": "Size-factor normalized, log1p-transformed expression. One categorical batch_key defines the system to switch. Other covariates condition the model.",
+    "mechanism": "The paper decodes and re-encodes a cell under a different system. Its VampPrior combines encoder distributions from learned pseudo-inputs. Version 1.5.3 mixes components separately for each coordinate and uses the encoder standard deviation as the component variance.",
+    "objective": "Gaussian reconstruction and prior divergence accompany a penalty on cycle distances. The paper standardizes the two sets of posterior means separately. Version 1.5.3 standardizes them jointly before summing squared differences.",
+    "outputs": "A shared embedding supports comparison of states represented across systems. A short cycle distance measures internal agreement.",
+    "limitation": "A state unique to one study has no observed counterpart. Stronger alignment can merge it with a distinct population.",
+    "comparison": "Compare the standard normal and mixture priors with and without the cycle term. Check markers and rare populations within each system before scoring cross-system mixing.",
+    "implementation": "In 1.5.3, generative() creates px and px_cycle. The cycle encoder receives px.loc from the original system together with the switched batch label. This differs from the published cycle, which uses the switched reconstruction.",
+    "sources": [
+      {
+        "title": "Hrovatin et al. (2025) · Integrating single-cell RNA-seq datasets with substantial batch effects",
+        "url": "https://doi.org/10.1186/s12864-025-12126-3",
+        "locator": "Methods, Integration, Cycle-consistency loss and The VampPrior",
+        "support": "The published cycle switches the decoder system before re-encoding. Learned pseudo-inputs supply prior components.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · System registration",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/sysvi/_model.py#L199-L243",
+        "locator": "SysVI.setup_anndata",
+        "support": "The main batch category and remaining covariates have distinct roles. The registered layer contains transformed expression.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Prior components",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/sysvi/_priors.py#L144-L205",
+        "locator": "VampPrior.get_params, log_prob and kl, lines 144–205",
+        "support": "The code uses a coordinate-wise log-sum-exp over components and takes another square root of the encoder scale.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Cycle input",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/sysvi/_module.py#L179-L243",
+        "locator": "_get_inference_cycle_input, lines 204–210 and _get_generative_input, lines 236–243",
+        "support": "The input expression comes from px.loc, paired with cycle_batch and the original additional covariates.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Two decoder calls",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/sysvi/_module.py#L304-L379",
+        "locator": "generative and forward, lines 317–325 and 364–379",
+        "support": "px uses batch_index and px_cycle uses cycle_batch. The forward pass calls the cycle input helper.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Cycle penalty",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/sysvi/_module.py#L393-L514",
+        "locator": "loss and latent_cycle_consistency, particularly lines 504–514",
+        "support": "The implementation jointly standardizes posterior locations and sums squared coordinate differences for each cell.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools · SysVI parameterization",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/sysvi/_base_components.py#L118-L132",
+        "locator": "EncoderDecoder.forward, lines 118–132",
+        "support": "The square root of variance is supplied as the normal scale. The prior subsequently takes another square root.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Normal scale",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/distributions/_normal.py#L33-L41",
+        "locator": "Normal.__init__, lines 33–41",
+        "support": "The wrapper passes scale unchanged to the underlying normal distribution.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "decipher",
+    "name": "Decipher",
+    "classes": [
+      "scvi.external.Decipher"
+    ],
+    "family": "Hierarchical VAE with a two-dimensional display",
+    "task": "Compare visible trajectories with higher-dimensional cell states.",
+    "inputs": "Raw cell-by-gene counts. The registered layer supplies both the expression profile and the observed library size for each cell.",
+    "mechanism": "A two-dimensional standard normal variable v generates a conditional Gaussian state z with ten coordinates by default. A second decoder maps z through softmax to fractions. Multiplication by observed depth gives negative binomial means.",
+    "objective": "The inference network first encodes log1p counts into z, then combines a draw of z with those counts to infer v. The default β of 0.1 downweights the divergence term for v.",
+    "outputs": "The display is part of the fitted model. Imputed expression comes from decoding the estimated z at observed depth.",
+    "limitation": "Nearby display points may conceal differences in z. A path through sampled cells supplies neither elapsed time nor ancestral relationships.",
+    "comparison": "Compare neighbors in v and z. The paper’s ordering benchmark draws on five simulated datasets with sparse transitions. Independent lineage measurements can test whether a visible branch reflects descent.",
+    "implementation": "get_latent_representation() plugs the z location into the v encoder. With give_z=True it returns the intermediate location directly.",
+    "sources": [
+      {
+        "title": "Nazaret et al. (2025) · Joint representation and visualization of derailed cell states with Decipher",
+        "url": "https://doi.org/10.1186/s13059-025-03682-8",
+        "locator": "Fig. 1b, Fig. 2a–c and Methods, The generative model and Decipher’s inference",
+        "support": "The hierarchy and simulated ordering benchmark concern state geometry. The October 2025 change history records a license correction.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Decipher probability model",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/decipher/_module.py#L42-L149",
+        "locator": "Constructor, model and guide",
+        "support": "The code sets both dimensions, the v penalty and the opposite order of generation and inference.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Display coordinates and imputation",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/decipher/_model.py#L150-L238",
+        "locator": "get_latent_representation and compute_imputed_gene_expression",
+        "support": "The public display uses the location of z. The imputation multiplies decoded fractions by each observed library size.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "scanvi",
+    "name": "scANVI",
+    "classes": [
+      "scvi.model.SCANVI"
+    ],
+    "family": "Semi-supervised hierarchical count VAE",
+    "task": "Transfer an existing annotation vocabulary across RNA datasets.",
+    "inputs": "Raw counts, optional batch and a categorical annotation with a reserved value for cells lacking labels. Keep all cells from a test donor outside a frozen fit.",
+    "mechanism": "A discrete type and a Gaussian variable for within-type variation specify a distribution over cell state z. The decoder generates RNA from z and batch. In reverse, the classifier maps inferred z to probabilities over the modeled types.",
+    "objective": "The implementation weights class-specific latent terms by predicted probabilities and adds cross-entropy on labeled cells. The default training plan multiplies that classification loss by 50.",
+    "outputs": "predict(soft=True) evaluates the classifier at the posterior mean by default. Averaging probabilities over latent draws is a different estimator.",
+    "limitation": "The reserved value marks missing supervision. An absent lineage can still receive a confident known label.",
+    "comparison": "At equal label budgets, compare a linear classifier on frozen scVI means. Report per-donor rare-class recall and calibration. Withhold a whole class separately to measure rejection.",
+    "implementation": "SCANVI.from_scvi_model() transfers compatible weights and retains a registered labels_key. Supply the key if absent. unlabeled_category identifies cells missing an annotation.",
+    "sources": [
+      {
+        "title": "Xu et al. (2021) · Probabilistic harmonization and annotation of single-cell transcriptomics data with deep generative models",
+        "url": "https://doi.org/10.15252/msb.20209620",
+        "locator": "Methods, equations 1–9 and Fig. 5a–b",
+        "support": "The paper defines the hierarchy and evaluates annotation after joint harmonization. The PBMC target cells participate in that representation.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · scANVI variational loss",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_scanvae.py#L133-L274",
+        "locator": "SCANVAE.__init__ and loss, lines 194–224 and 262–265",
+        "support": "The classifier weights the expanded label terms. A labeled minibatch contributes a separate classification loss.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Labeled-cell objective",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/base/_base_module.py#L545-L571",
+        "locator": "SupervisedModuleClass.classification_loss",
+        "support": "Cross-entropy compares classifier logits with observed integer labels.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Supervision weight",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/train/_trainingplans.py#L863-L899",
+        "locator": "SemiSupervisedTrainingPlan.__init__",
+        "support": "The training plan forwards classification_ratio with default 50.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Annotation categories and initialization",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_scanvi.py#L132-L298",
+        "locator": "SCANVI.__init__ and from_scvi_model",
+        "support": "The unlabeled value is reserved and the pretrained weights load into compatible parts of the hierarchy.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Predicted class scores",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_training_mixin.py#L247-L399",
+        "locator": "SemisupervisedTrainingMixin.predict",
+        "support": "The soft option retains class probabilities. The default uses the posterior mean.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Label subsampling",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/dataloaders/_semi_dataloader.py#L57-L83",
+        "locator": "SemiSupervisedDataLoader, initialization",
+        "support": "Training builds separate full-data and labeled subsets.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Joint iteration",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/dataloaders/_concat_dataloader.py#L75-L90",
+        "locator": "ConcatDataLoader.__iter__",
+        "support": "In single-process training the smaller loader cycles to match the larger one.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "cellassign",
+    "name": "CellAssign",
+    "classes": [
+      "scvi.external.CellAssign"
+    ],
+    "family": "Marker-constrained negative binomial mixture",
+    "task": "Assign cells to candidate types without labeled examples.",
+    "inputs": "Marker counts, positive cell size factors, a binary genes-by-types marker matrix and optional covariates. Estimate size factors before restricting expression to the marker panel.",
+    "mechanism": "For each candidate type, the log mean combines a log-size offset, gene baseline, covariate effects and a positive increment for listed markers. An unmarked gene can still be expressed. A smooth function of the mean sets inverse dispersion.",
+    "objective": "The model calculates type probabilities directly from count likelihoods and mixture weights. Minibatch optimization uses the probability-weighted joint log likelihood with priors on marker effects and type frequencies.",
+    "outputs": "Each row gives assignment probabilities over the supplied columns. This calculation requires no learned cell embedding.",
+    "limitation": "Identical marker columns give no prior evidence for telling two types apart. A missing type can redistribute probability across the listed candidates.",
+    "comparison": "Remove markers in correlated groups and score against an independent assay or withheld markers. Rechecking the defining markers alone is circular.",
+    "implementation": "Register size_factor_key in setup_anndata(). Pass cell_type_markers to CellAssign. predict() takes no AnnData argument and returns a table with a default integer index.",
+    "sources": [
+      {
+        "title": "Zhang et al. (2019) · Probabilistic cell-type assignment of single-cell RNA-seq for tumor microenvironment profiling",
+        "url": "https://doi.org/10.1038/s41592-019-0529-1",
+        "locator": "Online Methods, The CellAssign model, Model description and Inference",
+        "support": "The marker matrix controls positive effects. The original method alternates assignment and parameter updates.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · CellAssign mixture likelihood",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/cellassign/_module.py#L140-L245",
+        "locator": "CellAssignModule.generative and loss",
+        "support": "The code forms gene-by-type means, computes normalized assignment weights and applies priors to the fitted parameters.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Marker alignment and prediction",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/cellassign/_model.py#L55-L139",
+        "locator": "CellAssign example, __init__ and predict",
+        "support": "The example computes size factors before subsetting. Marker rows are reordered to var_names. The returned table specifies columns only.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · CellAssign registration",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/cellassign/_model.py#L249-L275",
+        "locator": "setup_anndata",
+        "support": "The size-factor field is part of AnnData registration.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · CellAssign inference guide",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/cellassign.md?plain=1#L87-L125",
+        "locator": "E step and M step",
+        "support": "The implementation estimates the objective on minibatches.",
+        "status": "Software · tagged guide"
+      }
+    ]
+  },
+  {
+    "id": "solo",
+    "name": "Solo",
+    "classes": [
+      "scvi.external.SOLO"
+    ],
+    "family": "Classifier on a pretrained VAE representation",
+    "task": "Flag droplets whose counts resemble two pooled cells.",
+    "inputs": "Registered raw RNA counts and a fitted scVI model. Choose a single capture lane because cells in separate lanes cannot collide.",
+    "mechanism": "Sample pairs of observed droplets with replacement and sum their count vectors. Encode each simulated doublet and original droplet with the same fitted model. Concatenate the latent representation with log library size.",
+    "objective": "A feed-forward classifier minimizes cross-entropy between simulated pairs and the observed pool. The latter can contain genuine doublets.",
+    "outputs": "The soft doublet score describes this training distinction. With two simulated pairs per observed droplet, two thirds of the constructed examples carry the doublet label.",
+    "limitation": "The original paper calibrated scores for prevalence. In this release predict() applies softmax directly. Same-type pairs can resemble singlets, and genotype labels miss pairs from one donor.",
+    "comparison": "Compare precision and recall with a depth-only threshold by lane. Vary simulated prevalence and separate same-type from mixed-type collisions where identifiable.",
+    "implementation": "SOLO.from_scvi_model() accepts restrict_to_batch and defaults to doublet_ratio=2. predict() scores observed droplets by default. return_logits=True exposes unnormalized scores.",
+    "sources": [
+      {
+        "title": "Bernstein et al. (2020) · Solo doublet identification by semi-supervised deep learning",
+        "url": "https://doi.org/10.1016/j.cels.2020.05.010",
+        "locator": "Fig. 1a and STAR Methods, Doublet Rate Calibration and Known False Negative Rates for Experimental Doublet Detection Methods",
+        "support": "The original classifier used a frozen encoder, a library-size feature and a separate adjustment for training versus expected prevalence.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Xi and Li (2021) · Benchmarking computational doublet detection",
+        "url": "https://doi.org/10.1016/j.cels.2020.11.008",
+        "locator": "Fig. 2a and 2e–f, Discussion and Methods, Solo",
+        "support": "Simulations vary prevalence and distinguish homotypic pairs. The authors document incomplete experimental labels in 16 datasets and use the original Solo package.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · SOLO training examples",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/solo/_model.py#L107-L280",
+        "locator": "from_scvi_model and create_doublets",
+        "support": "The default ratio, lane restriction, parent sampling and extra log-library feature determine the classification inputs.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Classifier objective",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/train/_trainingplans.py#L1562-L1609",
+        "locator": "ClassifierTrainingPlan.__init__",
+        "support": "The default loss is cross-entropy.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · SOLO outputs",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/solo/_model.py#L392-L449",
+        "locator": "predict",
+        "support": "The default excludes simulated doublets and applies softmax directly. The method documents changed behavior since version 1.1.3.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "scar",
+    "name": "scAR",
+    "classes": [
+      "scvi.external.SCAR"
+    ],
+    "family": "VAE with native and ambient components",
+    "task": "Estimate the native portion of a droplet’s recorded signal.",
+    "inputs": "Raw droplet counts and an ambient feature profile aligned to the same genes. Cell-free droplets from the same suspension can inform that profile.",
+    "mechanism": "The decoder predicts a native composition b and contamination fraction ε for each cell. With ambient composition a, the observed feature probability is (1 − ε)b + εa.",
+    "objective": "By default the model sums binomial log probabilities over genes at the observed depth and penalizes latent divergence. The likelihood includes both sources of molecules.",
+    "outputs": "get_denoised_counts() scales the native component by depth and randomly rounds fractional counts. For multiple draws it takes the gene-wise median.",
+    "limitation": "Native expression resembling the background is hard to apportion. Across ten blood libraries, Nie et al. found that standalone scAR overestimated contamination against a mitochondrial genotype proxy despite improving cluster purity.",
+    "comparison": "Retain the original matrix. Compare plausible background profiles by library and check both off-type signal removal and marker retention in the expected cells.",
+    "implementation": "With ambient_profile=None, SCAR pools adata.X. get_ambient_profile preserves raw gene order when subsetting. Align both matrices before storing proportions positionally in adata.varm and pass ambient_profile=\"ambient_profile\" to use them.",
+    "sources": [
+      {
+        "title": "Sheng et al. (2022) · Probabilistic machine learning ensures accurate ambient denoising in droplet-based single-cell omics",
+        "url": "https://doi.org/10.1101/2022.01.14.476312",
+        "locator": "Methods, Modelling count data using Binomial regression and Variational inference for scAR, version 4, 24 March 2022",
+        "support": "The native composition and contamination fraction are latent. Cell-free droplets supply the ambient distribution.",
+        "status": "Preprint · full text"
+      },
+      {
+        "title": "Nie et al. (2026) · Benchmarking ambient RNA decontamination",
+        "url": "https://doi.org/10.1038/s41467-026-77458-4",
+        "locator": "Fig. 2d–g and Methods, scAR version 0.7.0",
+        "support": "Ten PBMC libraries show that absolute contamination error and cluster purity can move in different directions. The comparison used standalone scAR.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Native and contaminated likelihoods",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/scar/_module.py#L283-L384",
+        "locator": "generative and loss",
+        "support": "The decoder scales native and ambient fractions separately and combines them for likelihood evaluation.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Ambient profile fallback",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/scar/_model.py#L88-L149",
+        "locator": "SCAR.__init__",
+        "support": "Without a profile the constructor pools all entries in X. The default likelihood code 'b' selects binomial counts.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Background estimation and count export",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/scar/_model.py#L206-L376",
+        "locator": "get_ambient_profile and get_denoised_counts, lines 271–273, 309–318 and 358–370",
+        "support": "The raw droplet route stores a profile in varm. Export rounds native expectations stochastically before taking medians.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "contrastivevi",
+    "name": "contrastiveVI",
+    "classes": [
+      "scvi.external.ContrastiveVI"
+    ],
+    "family": "VAE with shared and target-enriched factors",
+    "task": "Separate variation shared across groups from variation enriched in a target.",
+    "inputs": "Raw RNA counts, disjoint background and target cell indices, and optional batch labels. The background defines which variation the model can treat as shared.",
+    "mechanism": "Distinct encoders infer a shared vector z and a salient vector s. During training one decoder sees (z, 0) for background cells and (z, s) for target cells. Both groups inform the shared representation.",
+    "objective": "Both groups contribute zero-inflated negative binomial reconstruction and a divergence penalty for z. Only target cells contribute the corresponding penalty for s.",
+    "outputs": "get_normalized_expression() returns 'background' from (z, 0) and 'salient' from (z, s). The latter contains both components. Their difference is a model contrast.",
+    "limitation": "A lineage or processing batch confined to the target can dominate s. Setting s to zero cannot establish a causal response.",
+    "comparison": "Repeat the contrast with composition-matched backgrounds and compare within-lineage changes using donor-level count aggregates.",
+    "implementation": "get_latent_representation() defaults to 'salient' and calls the generic encoder. Background-cell outputs can be nonzero despite the training constraint. The optional wasserstein_penalty defaults to zero.",
+    "sources": [
+      {
+        "title": "Weinberger, Lin and Lee (2023) · Isolating salient variations of interest in single-cell data with contrastiveVI",
+        "url": "https://doi.org/10.1038/s41592-023-01955-3",
+        "locator": "Abstract, three treatment–control RNA datasets",
+        "support": "The article distinguishes shared from treatment-specific variation and describes visualization, clustering and expression analyses.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Weinberger, Lin and Lee (2022 revision) · contrastiveVI methods manuscript",
+        "url": "https://www.biorxiv.org/content/10.1101/2021.12.21.473757v3.full",
+        "locator": "Methods, The contrastiveVI generative process and Inference with contrastiveVI, 25 June 2022",
+        "support": "The earlier manuscript specifies a zero salient vector for the background and shared decoder parameters. It is a version of the same study.",
+        "status": "Preprint · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Contrastive decoding",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/contrastivevi/_module.py#L247-L409",
+        "locator": "_generic_inference, inference, _generic_generative and reconstruction_loss",
+        "support": "Group-specific inference replaces the background salient draw with zero. The joint decoder supplies ZINB parameters.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Contrastive loss",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/contrastivevi/_module.py#L573-L592",
+        "locator": "loss",
+        "support": "The target supplies the salient divergence term. A separate weighted penalty concerns the background salient distribution.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Contrastive model settings",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/contrastivevi/_model.py#L86-L138",
+        "locator": "__init__ and train",
+        "support": "The optional Wasserstein weight defaults to zero. Training accepts separate sets of indices.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Contrastive representation retrieval",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/contrastivevi/_model.py#L260-L321",
+        "locator": "get_latent_representation",
+        "support": "The getter uses _generic_inference and returns qs_m by default, without applying the training mask.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Two expression reconstructions",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/contrastivevi/_model.py#L427-L479",
+        "locator": "get_normalized_expression",
+        "support": "The two evaluations hold z and depth fixed and switch s between zero and its inferred value.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "mrvi",
+    "name": "MrVI",
+    "classes": [
+      "scvi.external.MRVI"
+    ],
+    "family": "Hierarchical count VAE with sample-conditioned attention",
+    "task": "Estimate how sample differences vary across cell states.",
+    "inputs": "Raw RNA counts with sample_key identifying the specimens to compare and batch_key marking nuisance variation. A donor can contribute several specimens.",
+    "mechanism": "The encoder estimates a shared state u. Attention between u and a sample embedding supplies a residual added to a projection of u, yielding sample-specific z. A separate attention block handles multiple batches during decoding.",
+    "objective": "Negative binomial reconstruction competes with a Gaussian mixture prior on u and a penalty on the size of the sample residual.",
+    "outputs": "Substituting each of S sample identities at fixed u gives S predicted states and an S-by-S distance matrix per cell. Expression contrasts regress those states on sample covariates. Abundance contrasts compare densities in u.",
+    "limitation": "Distances can extrapolate where a sample lacks comparable cells. In donor-group comparisons the donor remains the replicate, including across repeated visits.",
+    "comparison": "Compare within-type expression contrasts with donor pseudobulk, check sample support and repeat after omitting each donor.",
+    "implementation": "get_latent_representation() defaults to u, although its encoder uses sample identity. Set give_z=True for z. get_local_sample_distances() defaults to Euclidean distances between point estimates.",
+    "sources": [
+      {
+        "title": "Boyeau, Hong et al. (2025) · Deep generative modeling of sample-level heterogeneity in single-cell genomics",
+        "url": "https://doi.org/10.1038/s41592-025-02808-x",
+        "locator": "Fig. 1b–d and Methods, Predicting counterfactual cell states through Accounting for out-of-distribution samples",
+        "support": "A cell indexes a comparison among samples. The authors describe sample substitution, local regression and restrictions where a state lacks support.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Squair et al. (2021) · Confronting false discoveries in single-cell differential expression",
+        "url": "https://doi.org/10.1038/s41467-021-25960-2",
+        "locator": "Fig. 3a–d, disabling aggregation and replacing true replicates with random cell groups",
+        "support": "The benchmark isolates the role of biological replication in expression testing. It predates the MrVI article.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Sample and batch attention",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/mrvi/_module.py#L140-L361",
+        "locator": "DecoderZXAttention.forward, EncoderUZ.forward and EncoderXU.forward",
+        "support": "The tagged encoder conditions on the sample even for u. The sample residual and batch effect use separate attention blocks.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Sample substitution and fitting",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/mrvi/_module.py#L414-L682",
+        "locator": "MRVAE.__init__, inference, generative and loss",
+        "support": "The counterfactual sample enters after u. Reconstruction and penalties on u and the residual contribute to the loss.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · MrVI coordinates",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/mrvi/_model.py#L357-L423",
+        "locator": "get_latent_representation",
+        "support": "give_z selects the sample-specific representation.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Local sample distances",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/mrvi/_model.py#L799-L872",
+        "locator": "get_local_sample_distances",
+        "support": "Defaults use mean representations and the L2 norm. Normalized distances require posterior samples.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Expression and abundance guide",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/mrvi.md?plain=1#L124-L150",
+        "locator": "Comparative analysis",
+        "support": "Regression on substituted states and ratios of aggregate posterior densities target different kinds of change.",
+        "status": "Software · tagged guide"
+      }
+    ]
+  },
+  {
+    "id": "vivs",
+    "name": "VIVS",
+    "classes": [
+      "scvi.external.VIVS"
+    ],
+    "family": "Conditional randomization test with a VAE sampler",
+    "task": "Test whether a gene adds information about a measured response.",
+    "inputs": "Raw RNA counts X, paired responses Y in obsm under y_obsm_key, and any registered batch. The null is conditional independence of one gene and Y given the remaining genes and nuisance factors.",
+    "mechanism": "A count VAE models X without Y. A predictor maps log counts per million to Y. The default NB sampler fixes the latent draw and original depth, which includes the tested gene. Replacing that count changes the denominator when recomputing log counts per million.",
+    "objective": "Replace one gene at a time, renormalize, and recompute average predictive loss. The one-sided p-value counts replacements with loss at most the observed loss, adding one to numerator and denominator.",
+    "outputs": "With 500 draws the smallest raw p-value is 1/501. Benjamini–Hochberg adjustment applies across genes separately for each response.",
+    "limitation": "Calibration depends on exchangeability under the fitted sampler. Predictive accuracy cannot establish this condition or causal regulation. Cells sharing a donor can be dependent.",
+    "comparison": "Check calibration with null responses that preserve donor structure. A joint test of correlated genes concerns the group conditional on its complement.",
+    "implementation": "get_importance() defaults to validation_indices only when both adata and indices are omitted.",
+    "sources": [
+      {
+        "title": "Boyeau et al. (2024) · VI-VS · Calibrated identification of feature dependencies in single-cell multiomics",
+        "url": "https://doi.org/10.1186/s13059-024-03419-z",
+        "locator": "Methods, equations 1–6 and 8 and Proposition 1, plus Fig. 3a",
+        "support": "The conditional null and validity result assume an appropriate generative model. A semi-synthetic check used 6,855 blood cells from one donor and five simulated responses.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Response registry and fitting",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/vivs/_model.py#L135-L205",
+        "locator": "setup_anndata and train",
+        "support": "The generative fit precedes response prediction. A supplied pretrained sampler skips the first phase.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Conditional randomization",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/vivs/_model.py#L229-L367",
+        "locator": "_encode_for_knockoffs, _crt_pvalue and get_importance",
+        "support": "The implementation fixes the latent draw, uses a plus-one rank, adjusts per response and defaults to 500 draws on the validation subset.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Single-gene substitution",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/vivs/_model.py#L450-L462",
+        "locator": "_compute_gene_statistic",
+        "support": "A replacement occurs in the count matrix before the predictor input is recomputed.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Prediction statistic",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/vivs/_module.py#L73-L186",
+        "locator": "ImportanceScoreNet.forward, normalize_log_cpm and xy_input",
+        "support": "The response loss uses log probabilities. Transformed counts and optional batch indicators feed the predictor.",
+        "status": "Software · tagged source"
+      }
+    ]
+  },
+  {
+    "id": "velovi",
+    "name": "VeloVI",
+    "classes": [
+      "scvi.external.VELOVI"
+    ],
+    "family": "Kinetic VAE with four transcriptional states",
+    "task": "Infer local changes in spliced RNA abundance.",
+    "inputs": "Paired spliced and unspliced abundance layers. Gayoso, Weiler et al. smoothed normalized data over 30 neighbors and scaled each gene to the unit interval.",
+    "mechanism": "A joint encoder links gene-specific times through a cell representation. The decoder weights induction, repression and their steady states. For fitted unspliced u and spliced s, the spliced derivative is βu − γs, with splicing rate β and degradation rate γ.",
+    "objective": "Gaussian mixtures score both layers. Divergence penalties constrain cell states and Dirichlet mixture weights. A switch-point penalty declines as the latent divergence weight rises.",
+    "outputs": "Velocity and latent time are cell-by-gene estimates. Posterior draws reveal uncertainty in direction.",
+    "limitation": "Units are transformed abundance per model time. Neither hours nor lineage probabilities follow from a velocity vector. Smoothing can mix branches.",
+    "comparison": "FUCCI proteins ordered cells. Adjacent positions’ median smoothed spliced RNA supplied the reference sign. Among filtered genes, veloVI exceeded the EM model’s sign accuracy for 66% of 140 RPE1 genes and 68% of 395 U2OS genes.",
+    "implementation": "get_velocity() defaults to one draw, state averaging and clipping at minus observed spliced abundance. Use clip=False to inspect the untruncated derivative.",
+    "sources": [
+      {
+        "title": "Gayoso, Weiler et al. (online 2023, issue 2024) · Deep generative modeling of transcriptional dynamics for RNA velocity analysis in single cells",
+        "url": "https://doi.org/10.1038/s41592-023-01994-w",
+        "locator": "Figures 1a and 2b–e, Methods, Data preprocessing and Benchmarking against EM and steady-state models, equation 38",
+        "support": "The FUCCI comparison reports the fraction of genes with higher sign accuracy against a cell-cycle proxy. The preprocessing includes neighborhood smoothing and gene-wise scaling.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Kinetic likelihood",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/velovi/_module.py#L418-L593",
+        "locator": "generative, loss and get_px",
+        "support": "Dirichlet state weights enter normal mixtures for both abundances. The endpoint penalty is multiplied by one minus the KL weight.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Spliced velocity",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/velovi/_model.py#L448-L623",
+        "locator": "get_velocity, especially lines 561–585 and 617–623",
+        "support": "The code evaluates the derivative on fitted abundances, assigns zero velocity to steady states and clips the reported value by default.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Layer registration and direction",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/velovi/_model.py#L927-L995",
+        "locator": "setup_anndata and get_directional_uncertainty",
+        "support": "The registered layers are continuous. Repeated velocity draws support per-cell directional summaries.",
+        "status": "Software · tagged source"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · Kinetic equations and time",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/velovi.md?plain=1#L48-L112",
+        "locator": "Model Overview and Latent Time and Velocity",
+        "support": "The guide distinguishes kinetic rates, four transcriptional states and gene-specific time estimates.",
+        "status": "Software · tagged guide"
+      }
+    ]
+  }
+]

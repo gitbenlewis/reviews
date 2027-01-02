@@ -1,0 +1,735 @@
+[
+  {
+    "id": "spot-abundance",
+    "title": "A rare population can be easier to detect when it spans more regions",
+    "family": "Spatial abundance",
+    "packages": [
+      "cell2location",
+      "DestVI",
+      "RCTD",
+      "NNLS"
+    ],
+    "contrast": "Two spots can have the same fraction of B cells and different numbers of B cells. Cell2location combines reference expression signatures with spatial counts, allowing detection efficiency to vary by location. It estimates abundance per cell type. DestVI also allows expression within each type to change with a latent state.",
+    "evidence": "In Spotless, Sang-aram and colleagues simulated two rare-cell patterns from seven expression datasets, with ten replicates per combination. They averaged the area under the precision–recall curve over replicates for each of 14 settings. Cell2location and RCTD had the highest scores for detecting presence. Detection generally deteriorated when the rare type occupied only one region.",
+    "test": "Compare with nonnegative least squares (NNLS) using the same signatures. Report prevalence alongside precision–recall. Score fractions against known mixtures and total abundance against independent nuclei counts in held-out sections. Vary the assumed number of cells per spot.",
+    "limit": "The simulated replicates reuse source populations. Detecting occupied spots leaves absolute calibration unresolved. Shared expression signatures can also make two related types difficult to distinguish.",
+    "python": "In the lymph-node example, cell2location.models.RegressionModel estimates signatures from labeled reference cells. Cell2location fits the spatial AnnData. The obsm key q05_cell_abundance_w_sf holds marginal fifth percentiles of posterior abundance. Summing them generally differs from the fifth percentile of total abundance.",
+    "sources": [
+      {
+        "title": "Kleshchevnikov et al. · Cell2location (2022)",
+        "url": "https://doi.org/10.1038/s41587-021-01139-4",
+        "locator": "Abstract, mouse brain, human lymph node and gut",
+        "support": "Bayesian mapping and the distinction between reference and spatial measurements.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Lopez et al. · DestVI (2022)",
+        "url": "https://doi.org/10.1038/s41587-022-01272-8",
+        "locator": "Abstract, spatial deconvolution and continuous variation",
+        "support": "A separate latent state allows expression to vary within each cell type.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Cable et al. · RCTD (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8606190/",
+        "locator": "Fig. 2a, RCTD inputs and model",
+        "support": "An annotated single-cell reference supports decomposition of spatial mixtures across platforms.",
+        "status": "Peer-reviewed article · full author manuscript"
+      },
+      {
+        "title": "Sang-aram et al. · Spotless (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11126312/",
+        "locator": "Figs. 3–4 and Appendix 3, cell2location and DestVI",
+        "support": "Rare-cell detection with cell2location and RCTD, averaging across replicates and the NNLS baseline.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Cell2location · Human lymph node example",
+        "url": "https://cell2location.readthedocs.io/en/latest/notebooks/cell2location_tutorial.html",
+        "locator": "RegressionModel, N_cells_per_location, detection_alpha and export_posterior",
+        "support": "Reference fit, spatial hyperparameters and the abundance quantile in AnnData.",
+        "status": "Software · documentation checked 1 January 2027"
+      }
+    ]
+  },
+  {
+    "id": "contact-bands",
+    "title": "A clearer contact map can still miss domain boundaries",
+    "family": "Chromatin contacts",
+    "packages": [
+      "scVI-3D",
+      "3DVI",
+      "BandNorm"
+    ],
+    "contrast": "In single-cell Hi-C, contact frequency depends on genomic distance. BandNorm rescales counts within distance bands. The scVI-3D workflow fits separate variational models to chromosome bands or pooled bands and concatenates their embeddings. A cell with no contacts in a modeled band receives a zero embedding for that band in the published analysis.",
+    "evidence": "Zheng and colleagues aggregated the Kim2020 data by known cell line. For rare IMR90 cells the scVI-3D map looked closer to bulk Hi-C. For GM12878, median agreement on topologically associating domain boundaries was 85.71% with BandNorm and 66.67% with scVI-3D. The denominator was boundaries called in aggregated single-cell data, with a match within 1 Mb of a bulk domain boundary.",
+    "test": "Match cells, bin size, depth and distance range. Compare label separation separately from boundary agreement. Repeat aggregation with inferred labels to expose mixing of rare populations. Check how strongly empty bands predict cell identity.",
+    "limit": "The two examples involve different cell lines and endpoints. Agreement after pooling labeled cells cannot establish that an imputed contact occurred in an individual nucleus.",
+    "python": "The ecosystem lists scVI-3D as 3DVI. Its scVI-3D.py script reads per-cell locus-pair counts and genome sizes. Outputs include normalized contacts and cell embeddings in separate files.",
+    "sources": [
+      {
+        "title": "Zheng et al. · BandNorm and scVI-3D (2022)",
+        "url": "https://doi.org/10.1186/s13059-022-02774-z",
+        "locator": "Table 1, Figs. 5–7a and Methods on fitting band matrices",
+        "support": "Kim2020 aggregation, the direction and tolerance of the boundary comparison, and missing bands.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scVI-3D · Reference implementation",
+        "url": "https://github.com/yezhengSTAT/scVI-3D/blob/6750bb3daa6c711c936de8887605a4d3ff01406a/README.md",
+        "locator": "README §§2–5, poolStrategy, latentEmbeddings and scVI-3D_norm",
+        "support": "Pooled bands, five input columns and separate output files.",
+        "status": "Software · versioned documentation"
+      },
+      {
+        "title": "scvi-tools · Ecosystem projects",
+        "url": "https://scvi-tools.org/ecosystem/",
+        "locator": "3DVI entry and linked repository",
+        "support": "The 3DVI link resolves to the scVI-3D repository.",
+        "status": "Software · documentation checked 1 January 2027"
+      }
+    ]
+  },
+  {
+    "id": "reference-mapping",
+    "title": "A query can fit the reference and still lack a valid label",
+    "family": "Reference transfer",
+    "packages": [
+      "scArches",
+      "trVAE",
+      "scPoli"
+    ],
+    "contrast": "trVAE penalizes distributional discrepancies across conditions in a decoder layer. The original scArches procedure adds inputs for new studies to conditional models and trains their connecting weights. The published scPoli procedure instead learns new sample embeddings and assigns cells by distance to reference prototypes, the latent centers of labeled types.",
+    "evidence": "De Donno and colleagues mapped six healthy lung samples containing nine identities absent from the Human Lung Cell Atlas reference. They rejected cells above the query’s 90th percentile of prototype distance. Some Schwann cells were flagged, but regulatory and γδ T cells largely received familiar T-cell labels. Overall accuracy was 75%, compared with 69% for the earlier atlas method.",
+    "test": "Keep query donors identical across frozen inference, adaptation with unlabeled cells and a joint refit. Record missing reference genes and new covariates. Set rejection thresholds on separate donors with withheld types. Report both false rejection of known types and recall of absent types.",
+    "limit": "A query quantile largely determines the fraction rejected. It cannot estimate the prevalence of unfamiliar cells. A difference in annotation granularity can also look like a novel population.",
+    "python": "scarches.models.scPoli.load_query_data expands the model for query AnnData. In the inspected implementation, freeze=True still allows embeddings and, for count models, dispersion parameters (theta) to train. Check the trainable tensors before interpreting classify output as frozen transfer.",
+    "sources": [
+      {
+        "title": "Lotfollahi et al. · trVAE (2020)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33381839/",
+        "locator": "Abstract, Results",
+        "support": "Maximum mean discrepancy acts after the bottleneck in the decoder.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Lotfollahi et al. · scArches (2021)",
+        "url": "https://doi.org/10.1038/s41587-021-01001-7",
+        "locator": "Fig. 2a–e and Methods, architecture surgery",
+        "support": "Comparison of study-specific weights, input layers and full fine-tuning.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "De Donno et al. · scPoli (2023)",
+        "url": "https://doi.org/10.1038/s41592-023-02035-2",
+        "locator": "Fig. 3f–g, accompanying healthy-query results, Supplementary Fig. 5 and Methods on reference mapping",
+        "support": "Prototype distances, six-sample query, missing identities, quantile choice and overall accuracy.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "scArches · scPoli implementation",
+        "url": "https://github.com/theislab/scarches/blob/d35cde61fff4dec6b86660817f4750fa35ff836d/scarches/models/scpoli/scpoli_model.py#L706-L835",
+        "locator": "classify, line 410 and load_query_data, lines 706–835",
+        "support": "The freeze branch enables gradients for names containing embedding or theta.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scPoli · Count decoder",
+        "url": "https://github.com/theislab/scarches/blob/d35cde61fff4dec6b86660817f4750fa35ff836d/scarches/models/scpoli/scpoli.py#L152-L185",
+        "locator": "Negative binomial likelihoods, lines 152–185",
+        "support": "The decoder transforms theta into a condition-specific dispersion parameter.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scArches · trVAE query mapping",
+        "url": "https://docs.scarches.org/en/latest/trvae_surgery_pipeline.html",
+        "locator": "Unsupervised surgery pipeline with TRVAE, reference and query models",
+        "support": "The package exposes a distinct trVAE mapping workflow.",
+        "status": "Software · documentation checked 1 January 2027"
+      }
+    ]
+  },
+  {
+    "id": "count-denoising",
+    "title": "Stronger protein agreement leaves the missing RNA counts uncertain",
+    "family": "Count reconstruction",
+    "packages": [
+      "DCA",
+      "scVI"
+    ],
+    "contrast": "A negative binomial decoder can follow either a deterministic or a stochastic encoder. DCA maps each expression profile to a bottleneck vector and estimates count distribution parameters. The original scVI encoder produces a Gaussian approximation to the posterior over cell state. Variation of counts around a mean and uncertainty about that state are different quantities.",
+    "evidence": "Eraslan and colleagues analyzed 8,005 human cord-blood cells from a paired RNA and protein study. Within the T-cell subset, they reported CD3E RNA in 80% before denoising and 99.9% after DCA, alongside 99.9% positivity for CD3 protein. They assessed eight RNA–protein correlations across all 8,005 cells. The positivity figures use the smaller T-cell denominator.",
+    "test": "Hold out donors and compare RNA–protein correlations both within each annotated type and across the mixture. Include unsmoothed RNA and a predictor using only training-set cell-type means. Test whether smoothing suppresses real variation within types.",
+    "limit": "A shared difference between T cells and other cells can drive the pooled correlation. Surface protein abundance is an imperfect proxy for RNA copy number, and a positive fitted mean is compatible with observing zero molecules.",
+    "python": "Preserve measured counts before calling dca.api.dca. The denoise mode replaces AnnData.X, while latent mode stores X_dca in obsm. SCVI.get_latent_representation returns posterior means by default. posterior_predictive_sample produces simulated observations.",
+    "sources": [
+      {
+        "title": "Eraslan et al. · Deep count autoencoder (2019)",
+        "url": "https://doi.org/10.1038/s41467-018-07931-2",
+        "locator": "Figs. 1 and 6b–d, Methods on the CITE-seq cord-blood experiment",
+        "support": "Count likelihood, negative binomial fit, CD3 example and the population used for correlations.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Lopez et al. · scVI (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289068/",
+        "locator": "Online Methods, variational distribution for cell state and library size",
+        "support": "The encoder parameterizes a diagonal Gaussian distribution for latent state.",
+        "status": "Peer-reviewed article · full author manuscript"
+      },
+      {
+        "title": "DCA · AnnData interface",
+        "url": "https://github.com/theislab/dca/blob/6abd12469734d743e8c24e0d37cbb006ae1a0f54/dca/api.py#L19-L137",
+        "locator": "dca parameters and returns, lines 19–137",
+        "support": "The denoise and latent modes write different results.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · scVI",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/scvi.md",
+        "locator": "Dimensionality reduction and posterior_predictive_sample",
+        "support": "Latent means summarize the inferred cell state. Simulated counts add variation from the observation model.",
+        "status": "Tagged software · model guide"
+      }
+    ]
+  },
+  {
+    "id": "background-correction",
+    "title": "Cleaner markers can coincide with less faithful cell neighborhoods",
+    "family": "Ambient RNA",
+    "packages": [
+      "CellBender",
+      "scAR",
+      "scvi.external.SCAR"
+    ],
+    "contrast": "CellBender models which droplets contain cells and estimates background from the unfiltered count matrix. scAR separates native and ambient contributions using a background composition. Cell selection and count correction can therefore change a comparison independently.",
+    "evidence": "In replicate 2 of a mouse kidney mixture, Janssen and colleagues detected the proximal-tubule marker Slc34a1 in about 60% of other cells before correction and 7% after CellBender 0.2.0. Local neighbor agreement with genotype-cleaned profiles worsened slightly in single-cell data but improved in the high-background nuclei sample nuc2. In a separate blood-cell benchmark, Nie and colleagues found improved classification scores but lower neighbor overlap with both CellBender 0.3.0 and scAR 0.7.0.",
+    "test": "Score the same barcodes before and after correction. Report changed cell calls separately. Compare marker loss inside and outside the expected population, preservation of low-expression genes and neighbor overlap by sample. Vary the ambient profile.",
+    "limit": "Genotype differences reveal only a subset of contaminants. The kidney study did not include scAR. The standalone scAR benchmark cannot validate the separate scvi-tools implementation.",
+    "python": "CellBender remove-background writes a corrected count file. With AnnData and no explicit ambient_profile, scvi.external.SCAR in 1.5.3 uses normalized column totals of adata.X. Its get_ambient_profile route can use raw droplets. get_denoised_counts stochastically rounds expected counts.",
+    "sources": [
+      {
+        "title": "Fleming et al. · CellBender (2023)",
+        "url": "https://doi.org/10.1038/s41592-023-01943-7",
+        "locator": "Abstract, cell-containing and cell-free droplets",
+        "support": "Joint identification of cells and the background profile.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Sheng et al. · scAR (2022)",
+        "url": "https://www.biorxiv.org/content/10.1101/2022.01.14.476312v4",
+        "locator": "Abstract, ambient RNA and protein signals",
+        "support": "Original method and technologies studied.",
+        "status": "bioRxiv preprint · abstract, version 4"
+      },
+      {
+        "title": "Janssen et al. · Mouse kidney mixtures (2023)",
+        "url": "https://doi.org/10.1186/s13059-023-02978-x",
+        "locator": "Fig. 6b,e, downstream analysis and Methods on CellBender",
+        "support": "Non-tubule detection rate, genotype proxy, nuclei comparison and v0.2.0.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Nie et al. · Ambient RNA benchmark (2026)",
+        "url": "https://doi.org/10.1038/s41467-026-77458-4",
+        "locator": "Fig. 2a–g and Methods on decontamination tools",
+        "support": "Donor-mixed blood data, classification and neighborhood metrics, and standalone software versions.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "CellBender 0.3.0 · Usage",
+        "url": "https://cellbender.readthedocs.io/en/v0.3.0/usage/index.html",
+        "locator": "remove-background inputs and outputs",
+        "support": "Raw feature–barcode matrix and corrected HDF5 output.",
+        "status": "Software · versioned documentation"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · SCAR source",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/scar/_model.py#L134-L143",
+        "locator": "Lines 134–143, 206–320 and 321–375",
+        "support": "Default composition, optional raw-droplet estimate and randomized rounding.",
+        "status": "Tagged software · source inspected"
+      }
+    ]
+  },
+  {
+    "id": "label-capacity",
+    "title": "A classifier’s training budget changes the apparent gain from depth",
+    "family": "Supervised annotation",
+    "packages": [
+      "scTab",
+      "MLP",
+      "Logistic regression",
+      "CellTypist"
+    ],
+    "contrast": "Regularized multinomial logistic regression assigns each class a linear score in the supplied features. A multilayer perceptron (MLP) learns nonlinear combinations before the class scores. Both can minimize the same weighted cross-entropy. Neither needs to reconstruct expression.",
+    "evidence": "Fischer and colleagues split a human CELLxGENE collection of 5,052 donors and 164 cell types by donor. On the test set, mean macro F1 was 0.7304 ± 0.0015 for CellTypist trained on 1.5 million cells, 0.7848 ± 0.0001 for the full-data linear model and 0.7971 ± 0.0012 for the augmented MLP. The spreads are standard deviations over fits. The MLP gained 0.0123 over the full-data linear model, calculated from these reported means.",
+    "test": "Compare the MLP with the full-data linear model on the same donors. Cross architecture with augmentation, match class weights and tune regularization on validation donors. Report paired differences by donor and class alongside pooled macro F1.",
+    "limit": "The apparent advantage over CellTypist includes differences in training size and implementation. The study credited predictions more specific than the supplied ontology label. Exact-label scoring can change the comparison. Variation over fits misses uncertainty across donors.",
+    "python": "The scTab study supplied the linear model and MLP with 19,331 genes, normalized each cell to 10,000 counts and applied log1p. Its Python inference notebook maps expression to class predictions. Matching the checkpoint’s ordered genes is essential.",
+    "sources": [
+      {
+        "title": "Fischer et al. · scTab (2024)",
+        "url": "https://doi.org/10.1038/s41467-024-51059-5",
+        "locator": "Fig. 1a–c, cross-tissue classification results and Methods for MLP, optimized linear model and CellTypist",
+        "support": "Donor split, label scoring, performance, feature scaling, augmentation and weight decay.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Domínguez Conde et al. · CellTypist (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612735/",
+        "locator": "Fig. 1 and Methods on CellTypist training",
+        "support": "Original logistic annotation model. Fischer and colleagues retrained their comparator.",
+        "status": "Peer-reviewed article · full author manuscript"
+      },
+      {
+        "title": "Theis lab · scTab",
+        "url": "https://github.com/theislab/scTab/blob/5ede7f2ba1f9618b86924f2ff587931de18f4ada/notebooks-tutorials/model_inference.md",
+        "locator": "Inference steps, phases 1–3",
+        "support": "Raw input, column order, checkpoint loading and conversion of prediction indices to labels.",
+        "status": "Software · versioned documentation"
+      }
+    ]
+  },
+  {
+    "id": "graph-edges",
+    "title": "Feature links and spatial neighbors answer different questions",
+    "family": "Graphs and convolution",
+    "packages": [
+      "GLUE",
+      "scglue",
+      "DiagVI",
+      "STAGATE",
+      "scBasset"
+    ],
+    "contrast": "GLUE encodes links between features such as genes and accessible peaks. Separate autoencoders embed cells and an adversary encourages agreement across assays. DiagVI uses unbalanced optimal transport to align distributions, allowing unequal mass. In STAGATE, neighboring tissue locations exchange expression information through attention. In scBasset, convolution filters move along sequence positions.",
+    "evidence": "Cao and Gao assessed alignment against paired RNA and chromatin measurements. On SNARE-seq the next-lowest error was 3.6 times GLUE’s, measured by the fraction of candidates closer than a cell’s true partner. Dong and Zhang instead evaluated spatial clustering in 12 human cortical sections from three people. STAGATE’s adjusted Rand index against manual annotations was 0.60 in section 151676.",
+    "test": "For alignment, withhold pairing labels and remove entire classes of feature links alongside random edge corruption. For spatial transfer, hold out whole sections before graph construction. Compare against expression alone. For sequence prediction, separate overlapping genomic windows across folds.",
+    "limit": "A correct cell match cannot validate a particular regulatory edge. Agreement with anatomical layers in one section leaves transfer to a new donor unresolved.",
+    "python": "scglue.models.fit_SCGLUE takes a mapping of AnnData objects and a guidance graph. STAGATE.train_STAGATE reads Spatial_Net from uns and writes location embeddings to obsm. SCBASSET expects regions as rows and cells as columns.",
+    "sources": [
+      {
+        "title": "Cao and Gao · GLUE (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546775/",
+        "locator": "Figs. 1 and 2c–d, single-cell alignment and prior corruption",
+        "support": "Feature graph, adversarial alignment and true-partner error across three paired assays.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Dong and Zhang · STAGATE (2022)",
+        "url": "https://doi.org/10.1038/s41467-022-29439-6",
+        "locator": "Figs. 1 and 2a–c, Methods on human cortex",
+        "support": "Spatial neighbor graph, annotation provenance and the section-specific result.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Yuan and Kelley · scBasset (2022)",
+        "url": "https://doi.org/10.1038/s41592-022-01562-8",
+        "locator": "Abstract, sequence-based modeling of accessibility",
+        "support": "Convolutional model for single-cell chromatin accessibility.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "GLUE · Training interface",
+        "url": "https://github.com/gao-lab/GLUE/blob/0e5905c1686473bc3057bafd80a25dd3fddb509c/scglue/models/__init__.py#L48-L156",
+        "locator": "fit_SCGLUE parameters and return value",
+        "support": "Assay-specific AnnData objects, guidance graph and fitted model.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "STAGATE · Training interface",
+        "url": "https://github.com/zhanglabtools/STAGATE/blob/d6dd9f4747ff4f0356347ee9f662d9404bd68143/STAGATE/Train_STAGATE.py#L8-L100",
+        "locator": "train_STAGATE, lines 8–100",
+        "support": "Location graph, optional pruning and embedding output.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · DiagVI",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/diagvi.md",
+        "locator": "Guidance graph and unbalanced optimal transport",
+        "support": "The alignment loss differs from GLUE’s adversarial objective.",
+        "status": "Tagged software · model guide"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · scBasset",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/scbasset.md",
+        "locator": "Input layout and convolutional architecture",
+        "support": "The training unit is a region, with a sequence and a vector of accessibility targets.",
+        "status": "Tagged software · model guide"
+      }
+    ]
+  },
+  {
+    "id": "rna-tokens",
+    "title": "The most abundant transcript need not be the first token",
+    "family": "Transformer inputs",
+    "packages": [
+      "Geneformer",
+      "scGPT",
+      "scFoundation",
+      "scVI"
+    ],
+    "contrast": "An illustrative cell has counts (6, 3, 1, 0) for genes A–D. With one-to-one vocabulary matches, scaling this library of 10 to 10,000 gives (6,000, 3,000, 1,000, 0). Dividing the positive entries by hypothetical corpus medians (6, 1, 2) gives (1,000, 3,000, 500). Geneformer V1 therefore orders the genes B, A, C.",
+    "evidence": "Theodoris and colleagues reported that the original 2,048-token limit accommodated 93% of rank lists in Genecorpus-30M. The remaining lists lose their tails. In the example, shortening the list to two would remove C. The calculation illustrates input encoding only.",
+    "test": "Check Ensembl mappings before ranking. Change column order for tied scores, since the rank function specifies no biological tie-breaker. Track omitted genes, truncation, random seeds, sequence lengths and peak memory under each checkpoint’s preprocessing.",
+    "limit": "An unmeasured gene can disappear like a measured zero. Attention alone cannot establish regulatory direction. A count VAE such as scVI retains all four observed counts, including D’s zero.",
+    "python": "Given unbinned counts, matched gene IDs and a numeric cls_id, scGPT’s tokenize_batch excludes zeros by default and yields a class token valued at 0, then (A, 6), (B, 3), (C, 1). With scFoundation’s raw single-cell path and resolution factor f1, the encoder takes log1p of (6,000, 3,000, 1,000) and two base-10 log depth values (1, 1). The decoder takes 19,266 positions and returns 19,264 gene embeddings.",
+    "sources": [
+      {
+        "title": "Theodoris et al. · Geneformer (2023)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949956/",
+        "locator": "Fig. 1c and Methods, rank value encoding",
+        "support": "Original context length, corpus coverage and expression ranking.",
+        "status": "Peer-reviewed article · full author manuscript"
+      },
+      {
+        "title": "Cui et al. · scGPT (2024)",
+        "url": "https://doi.org/10.1038/s41592-024-02201-0",
+        "locator": "Abstract, pretraining and downstream adaptation",
+        "support": "Original generative transformer and the distinction between pretraining and adaptation.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Hao et al. · scFoundation (2024)",
+        "url": "https://doi.org/10.1038/s41592-024-02305-7",
+        "locator": "Abstract, asymmetric architecture",
+        "support": "The architecture differs from a uniform transformer encoder.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "Geneformer · V1 tokenizer",
+        "url": "https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/tokenizer.py",
+        "locator": "rank_genes, V1 branch, tokenize_anndata and input_ids truncation",
+        "support": "Corpus scaling, Ensembl mapping, descending sort and V1 length limit.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scGPT · Token and value arrays",
+        "url": "https://github.com/bowang-lab/scGPT/blob/cebd6fae655b9c585a4807daa3ac31bb764f06b4/scgpt/tokenizer/gene_tokenizer.py#L292-L401",
+        "locator": "tokenize_batch and pad_batch, lines 292–401",
+        "support": "Supplied values, nonzero filtering, class token and random selection of overlength inputs.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scFoundation · Embedding input",
+        "url": "https://github.com/biomap-research/scFoundation/blob/397631c495eddf9ad6644fc00c6ea8139e651245/model/get_embedding.py#L135-L220",
+        "locator": "main_gene_selection, padding and raw single-cell path, lines 45–60, 96–99 and 158–219",
+        "support": "Fixed gene order, normalization, two depth tokens and gene-level output.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scFoundation · Encoder and decoder inputs",
+        "url": "https://github.com/biomap-research/scFoundation/blob/397631c495eddf9ad6644fc00c6ea8139e651245/model/load.py#L181-L198",
+        "locator": "getEncoerDecoderData, lines 181–198",
+        "support": "Positive-value selection for the encoder and full position indices for the decoder.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scvi-tools 1.5.3 · scVI",
+        "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/scvi.md",
+        "locator": "Count input and observation model",
+        "support": "The likelihood applies to the supplied count features, including measured zeros.",
+        "status": "Tagged software · model guide"
+      }
+    ]
+  },
+  {
+    "id": "pretraining-evidence",
+    "title": "A fitted adapter changes the test of a pretrained representation",
+    "family": "Transfer benchmarks",
+    "packages": [
+      "Geneformer",
+      "scGPT",
+      "SCMBench",
+      "scVI"
+    ],
+    "contrast": "Zero-shot embedding uses fixed weights without fitting to the target dataset. A linear probe learns class scores from labeled reference cells. An adapter can learn a new representation from the target assays, while full fine-tuning can update the entire encoder. Each comparison grants different access to the evaluation population.",
+    "evidence": "Across five human RNA datasets, Kedzierska and colleagues found that frozen embeddings from scGPT and Geneformer often trailed simpler baselines. PBMC 12k was an exception for scGPT on the biological conservation score. On paired RNA and chromatin data from PBMC-10k, SCMBench reported higher integration accuracy for scGPT with an scVI adapter than for zero-shot scGPT. Separately, DenAdel and colleagues varied pretraining on the 22.2-million-cell scTab corpus. Across four classification datasets, fine-tuned models including scVI and Geneformer reached 95% of the best micro-F1 within each model, dataset and sampling scheme using at most 10% of that corpus.",
+    "test": "Use the same held-out donors, label budget and features for every probe. Compare with principal components and random initialization. Record target-data fitting separately from prior exposure. Tabula Sapiens and Immune overlapped scGPT pretraining in the 2025 evaluation.",
+    "limit": "Near-saturation relative to a model’s own maximum says little about absolute accuracy. The two blood benchmarks measure different tasks.",
+    "python": "The 2025 test used scGPT code 0.1.6 and Geneformer 5d0082c. SCMBench’s scGPT-Scratch retains gene embeddings. The paper describes eight transferred blocks for scGPT-ft. Its public loader checks exact module names. A parameter key such as transformer_encoder.layers.0.linear1.weight fails that test. Actual block transfer remains unverified.",
+    "sources": [
+      {
+        "title": "Kedzierska et al. · Zero-shot evaluation (2025)",
+        "url": "https://doi.org/10.1186/s13059-025-03574-x",
+        "locator": "Fig. 1b, Methods on datasets and code availability",
+        "support": "Five RNA datasets, the PBMC exception, code versions and pretraining overlap.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Wang et al. · SCMBench (2026)",
+        "url": "https://doi.org/10.1038/s41467-026-72570-x",
+        "locator": "Fig. 6a–d and Methods, scGPT implementation",
+        "support": "Paired integration, fitted adapter and the reported distinction between initialization schemes.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "DenAdel et al. · Pretraining diversity (2026)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13412022/",
+        "locator": "Figs. 1 and 3a–c, cell type classification and saturation definition",
+        "support": "Downsampling of scTab and within-model threshold for the four classification datasets.",
+        "status": "Peer-reviewed article · full author manuscript"
+      },
+      {
+        "title": "Microsoft · Zero-shot evaluation",
+        "url": "https://github.com/microsoft/zero-shot-scfoundation/blob/ca9a1b494971ef497f9c24881b7e66f395d79bac/README.md",
+        "locator": "Dependencies and evaluation notebooks",
+        "support": "scGPT 0.1.6 and Geneformer 5d0082c are the evaluated code revisions.",
+        "status": "Software · versioned documentation"
+      },
+      {
+        "title": "SCMBench · Initialization code",
+        "url": "https://github.com/ml4bio/SCMBench/blob/34fb4e4cfa5372fc9146ac4437f0e7d3b5410d6a/methods/scGPT-ft/run_scGPT_ft.py#L419-L438",
+        "locator": "Lines 419–438, keep_keys and pretrained_state_dict",
+        "support": "Direct embedding copy and exact key test. This source inspection does not reconstruct the reported fits.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "scGPT · Multi-omics model",
+        "url": "https://github.com/bowang-lab/scGPT/blob/cebd6fae655b9c585a4807daa3ac31bb764f06b4/scgpt/model/multiomic_model.py#L80-L135",
+        "locator": "Value and transformer encoders, lines 80–135",
+        "support": "Encoder modules contain nested parameters with longer names.",
+        "status": "Software · source at a fixed revision"
+      }
+    ]
+  },
+  {
+    "id": "input-coverage",
+    "title": "The genes reaching an encoder can change the comparison",
+    "family": "Input coverage",
+    "packages": [
+      "scGPT",
+      "Geneformer",
+      "PCA",
+      "scikit-learn"
+    ],
+    "contrast": "In Chi et al., scGPT’s vocabulary covered 99.0–99.5% of counts per cell, yet only 33.7–40.5% reached its input. Geneformer received 92.4–96.5%. These are ranges of cohort medians. The authors held the embeddings fixed and refitted the expression baseline on the genes each encoder saw in each cell.",
+    "evidence": "Across 125,000 cells, four folds held out donors in blood (64 people), skin (17) and lung (27). Mean donor macro recall used the finest annotation levels (71, 86 and 57 labels). Unseen labels counted as errors. scGPT minus a 5,000-gene, 50-PC baseline was −26.6, −11.6 and −6.4 percentage points, respectively. Refitting the baseline on each cell’s retained genes changed the gaps to −2.2, −1.6 and +3.5. The 95% donor bootstrap interval in blood was −3.5 to −1.0 after masking. The skin interval included zero.",
+    "test": "The baseline lost 9.9 points in lung. Subtract that loss from the comparator and the scGPT difference becomes −6.4 + 9.9 = +3.5. The scGPT prediction did not change. For Geneformer, matching inputs shifted baseline recall by at most 2.1 points and left a deficit in all three cohorts.",
+    "limit": "Masking was post hoc. The comparator ranked first among 32 configurations in blood. The lung cohort came from one study in the HLCA core. Pretraining overlap remains uncertain. The marrow score uses supported macro-F1, which also penalizes false positives.",
+    "python": "For scGPT 0.2.4 (CP, 51 bins), one of 512 tokens encodes the cell. Above the limit, sample 511 nonzero vocabulary genes. Both arms used standardized, class-balanced logistic regression. For masked PCA, recompute library totals after masking. Select genes by raw-count variance and fit both scalers and PCA inside each training fold.",
+    "sources": [
+      {
+        "title": "Chi et al. · Study provenance and evaluation sensitivity (2026)",
+        "url": "https://doi.org/10.1002/advs.79375",
+        "locator": "Table 1, Fig. 6A–B and accompanying Results, Methods 5.4–5.6",
+        "support": "Paired donor splits, scGPT input and post hoc cell-specific masks, the 32 baseline configurations, recall differences and 5,000 donor bootstrap resamples. Study-level matching cannot prove cell-level exposure.",
+        "status": "Peer-reviewed article · online 20 December 2026 · full text"
+      },
+      {
+        "title": "Cui et al. · scGPT (2024)",
+        "url": "https://doi.org/10.1038/s41592-024-02201-0",
+        "locator": "Abstract, pretraining and downstream adaptation",
+        "support": "Original generative transformer and the distinction between pretraining and adaptation.",
+        "status": "Peer-reviewed article · abstract"
+      },
+      {
+        "title": "scGPT · Token and value arrays",
+        "url": "https://github.com/bowang-lab/scGPT/blob/cebd6fae655b9c585a4807daa3ac31bb764f06b4/scgpt/tokenizer/gene_tokenizer.py#L292-L401",
+        "locator": "tokenize_batch and pad_batch, lines 292–401",
+        "support": "Supplied values, nonzero filtering, class token and random selection of overlength inputs.",
+        "status": "Software · source at a fixed revision"
+      }
+    ]
+  },
+  {
+    "id": "response-distributions",
+    "title": "Holding out one cell type’s response differs from holding out a donor",
+    "family": "Distributional response",
+    "packages": [
+      "scGen",
+      "pertpy",
+      "CPA",
+      "CellOT"
+    ],
+    "contrast": "scGen translates control cells by a difference between latent group means. CPA combines an inferred basal state with covariate and condition embeddings before decoding. CellOT learns a transport map between unpaired populations. Its predictions can vary across starting states even under one condition.",
+    "evidence": "All three papers used Kang’s peripheral blood data (GSE96583). The scGen and CPA analyses included holding out stimulated cell types. Bunne and colleagues instead withheld each of eight donors with lupus, supplied that donor’s control cells at prediction and compared with training that included half the donor’s cells. CellOT had lower maximum mean discrepancy than the reported baselines. Generalization was difficult for all methods in a separate seven-patient glioblastoma cohort.",
+    "test": "Report the error in mean change per donor alongside maximum mean discrepancy, a kernel measure of distributional difference. Fix the gene set and kernel before scoring. Compare with unchanged controls and a shared mean shift. Check cell-type proportions separately from within-type shifts.",
+    "limit": "Repeated use of Kang’s data gives related comparisons. Similar population distributions can arise from multiple cell-to-cell correspondences. A transported profile cannot reveal the individual cell’s unobserved counterfactual.",
+    "python": "In pertpy 1.0.6, Scgen.predict returns predicted AnnData and the latent shift. CPA.predict writes CPA_pred in obsm. CellOT’s transport function returns mapped profiles with the source observations’ metadata by default.",
+    "sources": [
+      {
+        "title": "Kang et al. · Multiplexed blood cells (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5784859/",
+        "locator": "Fig. 3 and associated analysis of inter-individual variability",
+        "support": "The interferon-response comparison used blood cells from eight people.",
+        "status": "Peer-reviewed article · full author manuscript"
+      },
+      {
+        "title": "Kang et al. · Author correction (2020)",
+        "url": "https://www.nature.com/articles/s41587-020-0715-9",
+        "locator": "Correction to three Methods equations",
+        "support": "The notice concerns three equations in the original Methods. The comparison uses the reported eight-donor design.",
+        "status": "Published correction · full text"
+      },
+      {
+        "title": "Lotfollahi et al. · scGen (2019)",
+        "url": "https://doi.org/10.1038/s41592-019-0494-8",
+        "locator": "Abstract and Supplementary Fig. 7 caption",
+        "support": "Latent vector arithmetic and held-out cell types in the Kang dataset.",
+        "status": "Peer-reviewed article · abstract and figure caption"
+      },
+      {
+        "title": "Lotfollahi et al. · CPA (2023)",
+        "url": "https://doi.org/10.15252/msb.202211517",
+        "locator": "Fig. 1, cell-type response results accompanying Appendix Fig. S3 and Methods, Kang dataset",
+        "support": "Condition composition and withholding stimulated cells of a specified type.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Bunne et al. · CellOT (2023)",
+        "url": "https://doi.org/10.1038/s41592-023-01969-x",
+        "locator": "Fig. 4a–c, Extended Data Fig. 6, distributional metrics and Data availability",
+        "support": "Held-out donors, matched test sets, maximum mean discrepancy and the separate glioblastoma result.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Bunne et al. · Author correction (2023)",
+        "url": "https://doi.org/10.1038/s41592-023-02073-w",
+        "locator": "Notice on the online Methods",
+        "support": "The correction restored the Methods section to both published formats.",
+        "status": "Published correction · full text"
+      },
+      {
+        "title": "pertpy 1.0.6 · Scgen",
+        "url": "https://pertpy.readthedocs.io/en/1.0.6/_modules/pertpy/tools/_scgen/_scgen.html",
+        "locator": "Scgen.predict, latent_stim minus latent_ctrl",
+        "support": "The implementation returns the predicted matrix in AnnData and the estimated shift.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "CPA · Prediction interface",
+        "url": "https://github.com/theislab/cpa/blob/fbd7c0250edc23eff003a10c99655579c53afd63/cpa/_model.py#L654-L704",
+        "locator": "CPA.predict, lines 654–704",
+        "support": "The output matrix is stored in the supplied object.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "CellOT · Transport interface",
+        "url": "https://github.com/bunnech/cellot/blob/522d2b953da8ad244fcf36f64521487fdf763788/cellot/transport.py",
+        "locator": "transport and transport_cellot",
+        "support": "Input observations retain their metadata when stored with predicted features.",
+        "status": "Software · source at a fixed revision"
+      }
+    ]
+  },
+  {
+    "id": "linear-controls",
+    "title": "Beating the mean is easier than predicting nonadditivity",
+    "family": "Prediction benchmarks",
+    "packages": [
+      "scGPT",
+      "GEARS",
+      "CPA",
+      "Linear baselines"
+    ],
+    "contrast": "For a new pair of known conditions, the additive baseline sums their individual effects. A new single condition requires different information. A linear predictor can use gene and condition embeddings. A constant predictor returns the training mean.",
+    "evidence": "For Norman’s K562 data, Ahlmann-Eltze and colleagues withheld 62 of 124 pairs in each of five splits. The additive prediction beat all tested models on Euclidean error across the 1,000 most highly expressed genes. For unseen single conditions, they found no consistent gain over simple models. On Norman’s data, Miller and colleagues later reported gains over additivity on six of 18 metrics, with 31 pairs used for training and 31 for validation. In fivefold validation on 2,045 single perturbations from the Replogle K562 essential-gene subset, scGPT and GEARS often beat uninformative baselines on metrics emphasizing response-specific changes, while ordinary mean squared error showed no such advantage.",
+    "test": "Score expression, change from controls and deviation from an average response. Systema’s mean baseline pools perturbed training cells. Its Figure 4 reference averages condition centroids. Miller’s mean baseline weights training conditions equally. Check how well a metric separates split-sample and constant estimates.",
+    "limit": "These evaluations reuse screens. Splits, reference means and software differ, including scGPT 0.2.1 versus 0.2.4. A shared response can raise control-centered correlations without distinguishing conditions. Gains over the mean leave performance against a fitted linear model open.",
+    "python": "The additive Python script sums two log-expression means and subtracts the control mean. CellSimBench separates control-centered from mean-centered differences and computes gene-weighted errors.",
+    "sources": [
+      {
+        "title": "Ahlmann-Eltze et al. · Linear baselines (2025)",
+        "url": "https://doi.org/10.1038/s41592-025-02772-6",
+        "locator": "Figs. 1a and 2a,c, Extended Data Fig. 2 and Methods on splits and software",
+        "support": "Double and single prediction designs, additive control, 1,000-gene error and software revisions.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Viñas Torné et al. · Systema (2025)",
+        "url": "https://doi.org/10.1038/s41587-025-02777-8",
+        "locator": "Figures 1a, 3a–c and 4a. Methods, Reference-based metrics resilient to systematic variation, O_pert.",
+        "support": "The training-cell mean and the condition-centroid reference differ in their weighting. Shared effects can obscure response specificity.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Miller et al. · Calibrated metrics (2026)",
+        "url": "https://doi.org/10.1038/s41587-026-03307-w",
+        "locator": "Figs. 1 and 2b–d, Extended Data Figs. 6 and 8, Norman19 results and Methods, equation 2",
+        "support": "Split-cell controls, training-set mean, Replogle denominator, metric dependence and the revised Norman split.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Roohani et al. · GEARS (2023)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180609/",
+        "locator": "Fig. 1, model architecture",
+        "support": "Original graph-based prediction model. The reported comparisons come from the independent evaluations.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Linear benchmark · Additive prediction",
+        "url": "https://github.com/const-ae/linear_perturbation_prediction-Paper/blob/bfa6eeea2bd145a1af2ec0127a2e808cc38456a9/benchmark/src/run_additive_model.py#L45-L92",
+        "locator": "sum_single_predictions and single_lookup, lines 45–92",
+        "support": "Condition means and control subtraction on the supplied scale.",
+        "status": "Software · source at a fixed revision"
+      },
+      {
+        "title": "CellSimBench · Condition-level scores",
+        "url": "https://github.com/shiftbioscience/Perturbation-Models-Outperform-Baselines/blob/15361aec8392fb45a75c8c9da88ca5e6510fca97/cellsimbench/core/metrics_engine.py#L134-L190",
+        "locator": "Per-condition metrics, lines 134–190",
+        "support": "Gene weights and the two reference vectors appear in separate calculations.",
+        "status": "Software · source at a fixed revision"
+      }
+    ]
+  },
+  {
+    "id": "generated-paths",
+    "title": "A plausible intermediate population can follow many different paths",
+    "family": "Generation and time",
+    "packages": [
+      "scGAN",
+      "scDiffusion",
+      "TrajectoryNet"
+    ],
+    "contrast": "scGAN trains a generator against a critic that distinguishes synthetic from observed profiles. scDiffusion iteratively removes noise from latent vectors and can use a classifier to guide sampling. Its denoising steps index noise levels. TrajectoryNet instead integrates a learned velocity field across experimental times.",
+    "evidence": "In a 68,579-cell blood dataset, Marouf and colleagues reported a classifier area under the ROC curve of 0.65 for real versus scGAN samples and 0.52 for two real subsets. In a different test, Tong and colleagues withheld intermediate measurements from a four-time-point mouse cortex series. Mean Wasserstein distance between predicted and held-out distributions in five principal components was 0.859 ± 0.07 with density and velocity constraints versus 1.096 for static transport. The table covers two biological replicates and reports standard deviations over three seeds.",
+    "test": "Compare synthetic profiles with donors excluded from training. Check rare-state frequencies for missing populations and nearest training neighbors for memorization. For temporal interpolation, withhold whole time points and compare with an unchanged earlier distribution.",
+    "limit": "A classifier near chance may miss rare failures. The scDiffusion study reused PBMC68k but excluded a scarce helper T-cell class. Matching held-out distributions cannot identify individual trajectories or establish lineage.",
+    "python": "The scGAN interface can export synthetic expression in H5AD. scDiffusion’s cell_sample.py saves latent arrays in NPZ before decoding. TrajectoryNet accepts an embedding matrix and sample_labels marking collection times.",
+    "sources": [
+      {
+        "title": "Marouf et al. · scGAN (2020)",
+        "url": "https://doi.org/10.1038/s41467-019-14018-z",
+        "locator": "Fig. 1e and Methods, PBMC dataset and preprocessing",
+        "support": "Classifier discrimination, real-subset control and original blood sample size.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Luo et al. · scDiffusion (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11368386/",
+        "locator": "Fig. 1, §§2.1–2.3 and opening of Results before §3.1",
+        "support": "Latent diffusion, classifier guidance and removal of a rare PBMC class.",
+        "status": "Peer-reviewed article · full text"
+      },
+      {
+        "title": "Tong et al. · TrajectoryNet (2020)",
+        "url": "https://proceedings.mlr.press/v119/tong20a/tong20a.pdf",
+        "locator": "§§5.1–5.2, Fig. 6 and Table 2, mean column",
+        "support": "Ambiguity of motion, intermediate-time validation, five-dimensional projection and replicate summaries.",
+        "status": "Proceedings · full paper"
+      },
+      {
+        "title": "scGAN · Reference implementation",
+        "url": "https://github.com/imsb-uke/scGAN/blob/0fc1bdfc173a062a08cd2e5504401fb561f87b17/README.md",
+        "locator": "README, main.py and generated-cell output",
+        "support": "The generated expression table can be written to H5AD.",
+        "status": "Software · versioned documentation"
+      },
+      {
+        "title": "scDiffusion · Reference implementation",
+        "url": "https://github.com/EperLuo/scDiffusion/blob/e20ee19090739a874fd8ae001d8337e4d480e52b/README.md",
+        "locator": "Generate new sample, cell_sample.py",
+        "support": "The initial output is a latent representation that requires decoding.",
+        "status": "Software · versioned documentation"
+      },
+      {
+        "title": "TrajectoryNet · Reference implementation",
+        "url": "https://github.com/KrishnaswamyLab/TrajectoryNet/blob/810c89b081f95405bc0ad42bfb3cb41038e13700/README.rst",
+        "locator": "Custom data format and evaluation",
+        "support": "Embedding and sample labels provide state coordinates and time groups.",
+        "status": "Software · versioned documentation"
+      }
+    ]
+  }
+]

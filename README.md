@@ -126,6 +126,10 @@ DYNAMIC randomized a testing strategy. IMvigor011 randomized treatment after a p
 
 A read error can turn a partial file into a plausible total. Compare Rust ownership, iteration and error handling in a streaming parser.
 
+### [Neural networks for single-cell analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Neural-Networks-Atlas/)
+
+Across nine marrow donors, scANVI outperformed a PCA classifier on mean macro-F1. For scVI, changing which cell labels counted reversed the comparison.
+
 <!-- END GENERATED CHAPTERS -->
 
 **Clinical trial data resources** · [Field guide (PDF)](https://gitbenlewis.github.io/reviews/clinical_trial_data/output/pdf/CDISC_Cheat_Sheet.pdf) · [Chapter notes and offline instructions](clinical_trial_data/#start-here)

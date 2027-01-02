@@ -1,0 +1,362 @@
+[
+  {
+    "id": "design",
+    "title": "Luecken et al. · A sandbox for prediction and integration of DNA, RNA, and protein data in single cells (2021)",
+    "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/158f3069a435b314a80bdcb024f8e422-Paper-round2.pdf#page=5",
+    "locator": "Pages 5–7, Figures 1–2 and processing, annotation and splits",
+    "support": "Ten donors in the study, nested site design, separate marker-informed annotation. The donor rotations here differ from the challenge.",
+    "status": "Proceedings · full paper"
+  },
+  {
+    "id": "geo",
+    "title": "NCBI GEO · GSE194122",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122",
+    "locator": "Series summary, overall design and CITE-seq supplementary H5AD",
+    "support": "The series description reports 12 healthy donors. The processed CITE-seq file is the source of the measurements, labels and donor grouping.",
+    "status": "Primary data · processed matrix inspected"
+  },
+  {
+    "id": "samples",
+    "title": "GSE194122 · sample-level records",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122&targ=gsm&form=text&view=brief",
+    "locator": "Sample_title and Sample_characteristics_ch1, donor id",
+    "support": "Recount by donor ID, assay and site. Multiple samples from one person contribute dependent observations.",
+    "status": "Primary data · metadata recomputed"
+  },
+  {
+    "id": "terms",
+    "title": "NCBI · data usage policies",
+    "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+    "locator": "Copyright and molecular data usage",
+    "support": "Public access does not grant blanket redistribution rights for contributed material. The downloads contain derived summaries and code.",
+    "status": "Provider policy"
+  },
+  {
+    "id": "tag",
+    "title": "scvi-tools · 1.5.3",
+    "url": "https://pypi.org/project/scvi-tools/1.5.3/",
+    "locator": "Distribution metadata, release history, Python requirement",
+    "support": "Release of 8 December 2026. Requires Python 3.12 or later.",
+    "status": "Software · release record"
+  },
+  {
+    "id": "index",
+    "title": "scvi-tools · model guide index",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/docs/user_guide/models/index.md",
+    "locator": "Models, tagged table of contents",
+    "support": "The 32 entries define the scope of the model catalog. Several models use more than one fit.",
+    "status": "Software · tagged guide"
+  },
+  {
+    "id": "core",
+    "title": "scvi.model exports",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/__init__.py",
+    "locator": "Public imports and lazy attribute lookup",
+    "support": "Core model classes and the optional mlxSCVI implementation. The MLX path was not exercised.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "external",
+    "title": "scvi.external exports",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/external/__init__.py",
+    "locator": "Public imports and __all__",
+    "support": "External classes in this distribution. JointEmbeddingVAE is a lower-level module.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "ecosystem",
+    "title": "scvi-tools · ecosystem directory",
+    "url": "https://scvi-tools.org/ecosystem/",
+    "locator": "Individual project entries",
+    "support": "Companion packages, pretrained models, applications and documentation tools have different roles.",
+    "status": "Maintainer directory · accessed 1 January 2027"
+  },
+  {
+    "id": "release",
+    "title": "scvi-tools · release notes",
+    "url": "https://docs.scvi-tools.org/en/1.5.3/changelog.html",
+    "locator": "1.5.0, Removed, #3786 and 1.5.2, Changed, #4077",
+    "support": "The JAX backend was removed. The spatial models are transitioning to a companion library.",
+    "status": "Software · release notes"
+  },
+  {
+    "id": "spatial",
+    "title": "scVIVA-Tools · user API",
+    "url": "https://docs.scviva-tools.org/en/stable/api/user.html",
+    "locator": "User API, models, external methods and HarremanAnalysis",
+    "support": "Spelling and namespace of the companion implementations. This page can change independently of scvi-tools.",
+    "status": "Software · companion API inspected"
+  },
+  {
+    "id": "hub",
+    "title": "Ergen et al. · Scvi-hub (2025)",
+    "url": "https://doi.org/10.1038/s41592-025-02799-9",
+    "locator": "Abstract and repository description",
+    "support": "Pretrained single-cell model sharing. Availability of a model does not establish query transfer performance.",
+    "status": "Peer-reviewed article · abstract"
+  },
+  {
+    "id": "map",
+    "title": "scvi-tools · ArchesMixin",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_archesmixin.py#L48-L137",
+    "locator": "load_query_data, freeze flags. See also prepare_query_anndata at line 286.",
+    "support": "Feature alignment and parameter freezing determine the information used in query adaptation.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "model",
+    "title": "scvi-tools · SCVI registration and defaults",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_scvi.py#L114-L127",
+    "locator": "SCVI constructor and setup_anndata at line 220",
+    "support": "Default latent dimension, hidden layer width, ZINB likelihood and observed library size.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "encoder",
+    "title": "scvi-tools · VAE inference",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_vae.py#L359-L415",
+    "locator": "_regular_inference",
+    "support": "The inference network sees transformed counts. The observed depth is the log of the registered count sum.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "decoder",
+    "title": "scvi-tools · VAE generative path",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_vae.py#L447-L551",
+    "locator": "generative, likelihood dispatch",
+    "support": "Decoder scale, rate and dispersion, conditional batch and NB or ZINB likelihood.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "loss",
+    "title": "scvi-tools · VAE loss",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_vae.py#L553-L582",
+    "locator": "loss and KL weighting",
+    "support": "Reconstruction sums over genes. The state KL is annealed and the optional library KL is separate.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "normalize",
+    "title": "scvi-tools · normalized RNA",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_rnamixin.py#L163-L251",
+    "locator": "get_normalized_expression, library_size, n_samples and transform_batch",
+    "support": "Choosing a reference batch changes the model condition. Unit-library expression and a noisy prediction are different targets.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "posterior",
+    "title": "scvi-tools · posterior predictive samples",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_rnamixin.py#L503-L582",
+    "locator": "posterior_predictive_sample",
+    "support": "Replicated measurements condition on the observed expression profile used in inference.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "de",
+    "title": "scvi-tools · differential expression",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_rnamixin.py#L370-L452",
+    "locator": "differential_expression, change mode, delta and batch_correction",
+    "support": "Model-based group effects depend on the contrast and decision region.",
+    "status": "Software · source inspected"
+  },
+  {
+    "id": "scanvi",
+    "title": "scvi-tools · SCANVI transfer",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_scanvi.py#L209-L300",
+    "locator": "from_scvi_model",
+    "support": "Reuse a fitted unsupervised model, register a label field and reserve an unlabeled category.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "predict",
+    "title": "scvi-tools · scANVI classification",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_training_mixin.py#L247-L399",
+    "locator": "predict with soft=True and use_posterior_mean=True",
+    "support": "Soft predictions, the posterior mean option and output column names.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "protein",
+    "title": "scvi-tools · totalVI output scale",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_totalvi.py#L535-L566",
+    "locator": "get_normalized_expression. Parameter semantics at lines 403–478.",
+    "support": "Both efficiency and background are required here to put the predicted mixture mean on the measured-count scale.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "mask",
+    "title": "scvi-tools · totalVI loss and masking",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_totalvae.py#L623-L705",
+    "locator": "Batch and panel masks, protein loss and warm-up. See also lines 296–316 and 403–450.",
+    "support": "The reconstruction loss masks missing antibody panels. The decoder uses batch-specific efficiency for both rates.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "scib",
+    "title": "Luecken et al. · Benchmarking atlas-level data integration (2022)",
+    "url": "https://doi.org/10.1038/s41592-021-01336-8",
+    "locator": "Figure 1 and Methods, integration metrics",
+    "support": "Sixteen methods, 13 tasks and 14 integration metrics. Batch removal and conservation measure different properties.",
+    "status": "Peer-reviewed article · full text"
+  },
+  {
+    "id": "silhouette",
+    "title": "Rautenstrauch et al. · Shortcomings of silhouette (2026)",
+    "url": "https://doi.org/10.1038/s41587-025-02743-4",
+    "locator": "Figures 1 and 2a–b, NeurIPS four-batch illustration",
+    "support": "Cluster geometry and the nearest competing cluster can mask technical variation at a higher level of the design.",
+    "status": "Peer-reviewed article · full text"
+  },
+  {
+    "id": "replication",
+    "title": "Squair et al. · Confronting false discoveries in single-cell differential expression (2021)",
+    "url": "https://doi.org/10.1038/s41467-021-25960-2",
+    "locator": "Figures 1, 3 and 4",
+    "support": "Evaluation using external comparisons and simulations shows why biological replication matters for expression contrasts.",
+    "status": "Peer-reviewed article · full text"
+  },
+  {
+    "id": "vae",
+    "title": "Lopez et al. · Deep generative modeling for single-cell transcriptomics (2018)",
+    "url": "https://doi.org/10.1038/s41592-018-0229-2",
+    "locator": "Figure 1 and Online Methods, the scVI probabilistic model",
+    "support": "Original latent depth and cell state model. The implementation in this review conditions on observed depth.",
+    "status": "Peer-reviewed article · full text"
+  },
+  {
+    "id": "zero",
+    "title": "Svensson · Droplet scRNA-seq is not zero-inflated (2020)",
+    "url": "https://doi.org/10.1038/s41587-019-0379-5",
+    "locator": "Table 1 and Figure 1a–e, cell-free RNA controls",
+    "support": "Sampling zeros in controls and the distinction between technical zeros and heterogeneous cell states.",
+    "status": "Peer-reviewed report · primary text and figures"
+  },
+  {
+    "id": "count",
+    "title": "Choi et al. · Bayesian model selection for zero inflation (2020)",
+    "url": "https://doi.org/10.1186/s13059-020-02103-2",
+    "locator": "Mouse heart analysis, model comparison with cell-type covariates",
+    "support": "Heterogeneous populations can produce excess zeros. The statistical interpretation changes after conditioning.",
+    "status": "Peer-reviewed article · full text"
+  },
+  {
+    "id": "corr",
+    "title": "Choi et al. · Publisher correction (2020)",
+    "url": "https://doi.org/10.1186/s13059-020-02182-1",
+    "locator": "Correction notice",
+    "support": "Restoration of the Background section in the online version.",
+    "status": "Publisher correction"
+  },
+  {
+    "id": "matrix",
+    "title": "Gayoso et al. · A Python library for probabilistic analysis of single-cell omics data (2022)",
+    "url": "https://doi.org/10.1038/s41587-021-01206-w",
+    "locator": "Abstract, library structure and model interfaces",
+    "support": "The software framework exposes multiple probabilistic models through related interfaces. The tagged source defines current behavior.",
+    "status": "Peer-reviewed article · abstract"
+  },
+  {
+    "id": "dense",
+    "title": "scvi-tools · Hidden-layer path",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/nn/_base_components.py#L76-L141",
+    "locator": "FCLayers constructor and layer assembly",
+    "support": "The linear layer precedes optional normalization, the activation and dropout.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "configuration",
+    "title": "scvi-tools · Encoder and decoder settings",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/module/_vae.py#L146-L286",
+    "locator": "VAE constructor, encoder covariates and decoder activation",
+    "support": "The module selects separate normalization paths and changes the decoder activation when using an external size factor.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "registration",
+    "title": "scvi-tools · Registered measurements",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_scvi.py#L220-L258",
+    "locator": "SCVI.setup_anndata and AnnDataManager.register_fields",
+    "support": "Registry fields connect count, batch, label, size factor and covariate arrays to the data manager.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "latent",
+    "title": "scvi-tools · Latent representations",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_vaemixin.py#L290-L367",
+    "locator": "VAEMixin.get_latent_representation",
+    "support": "The trained feature order is required. The mean and a latent sample are different outputs.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "opt",
+    "title": "scvi-tools · Optimization",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/train/_trainingplans.py#L168-L221",
+    "locator": "TrainingPlan defaults. See also training_step, lines 458–486, and the adversarial plan, lines 675–693.",
+    "support": "The default optimizer is Adam. The training plan handles the KL schedule and can add a discriminator.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "pyro",
+    "title": "scvi-tools · Probabilistic programs",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/train/_trainingplans.py#L1450-L1536",
+    "locator": "PyroTrainingPlan, optimizer, model and guide",
+    "support": "Pyro stochastic variational inference uses separate model and guide callables.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "diff",
+    "title": "scvi-tools · Directional change probabilities",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_differential.py#L282-L368",
+    "locator": "DifferentialComputation.get_bayes_factors, including the test_mode default at line 83",
+    "support": "The change calculation distinguishes the larger directional tail from the sum of both tails.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "mlx",
+    "title": "scvi-tools · Optional MLX implementation",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/_mlxscvi.py#L30-L144",
+    "locator": "mlxSCVI initializer, registration and latent API. The loss is in module/_mlxvae.py, lines 359–381.",
+    "support": "The MLX implementation exposes NB and Poisson likelihoods. It has a distinct training mixin.",
+    "status": "Software · 1.5.3 source"
+  },
+  {
+    "id": "hlca",
+    "title": "Sikkema et al. · Integrated human lung cell atlas (2023)",
+    "url": "https://doi.org/10.1038/s41591-023-02327-2",
+    "locator": "Results, text introducing Fig. 3a, HLCA core",
+    "support": "The paper gives 584,444 cells from 107 individuals across 14 datasets. The number differs from the later scANVI companion file.",
+    "status": "Peer-reviewed article · full text"
+  },
+  {
+    "id": "lungcard",
+    "title": "scvi-tools · Human Lung Cell Atlas scANVI card",
+    "url": "https://huggingface.co/scvi-tools/human-lung-cell-atlas-scanvi/blob/6978d287b08ac777ca7c015e5220f2feec29ad0a/README.md",
+    "locator": "Revision 6978d287, metadata, Metrics and Model Properties",
+    "support": "The card records scvi-tools 1.4.2, NB RNA, 30 latent dimensions, 2,000 variables and 584,944 cells. The minification flag disagrees with the attached H5AD. The card lists CC BY 4.0.",
+    "status": "Model card · revision dated 1 March 2026"
+  },
+  {
+    "id": "lungfile",
+    "title": "scvi-tools · HLCA scANVI companion AnnData",
+    "url": "https://huggingface.co/scvi-tools/human-lung-cell-atlas-scanvi/blob/6978d287b08ac777ca7c015e5220f2feec29ad0a/adata.h5ad",
+    "locator": "X/data, X shape, var/_index, obs categories, obsm and uns",
+    "support": "The file contains 584,944 rows, 2,000 unique Ensembl IDs, posterior location and variance matrices, no stored X entries and no layers. Only the feature dictionary and file structure were used.",
+    "status": "Model data · selective HDF5 read on 2 January 2027"
+  },
+  {
+    "id": "pad",
+    "title": "scvi-tools · feature matching for a query",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_archesmixin.py#L488-L539",
+    "locator": "_archesmixin.py, MIN_VAR_NAME_RATIO at line 40 and query alignment at lines 488–539",
+    "support": "No overlap stops the operation. Positive overlap below 80% produces a warning. Missing columns are zero-padded and sorted. The threshold is a software rule and cannot establish biological suitability.",
+    "status": "Software · scvi-tools 1.5.3"
+  },
+  {
+    "id": "minify",
+    "title": "scvi-tools · posterior storage",
+    "url": "https://github.com/scverse/scvi-tools/blob/1.5.3/src/scvi/model/base/_base_model.py#L1777-L1816",
+    "locator": "minify_adata, minified_data_type, lines 1777–1816",
+    "support": "Posterior parameters can be retained with or without observed counts. Reading the storage type matters before attempting new encoder inference.",
+    "status": "Software · scvi-tools 1.5.3"
+  }
+]
