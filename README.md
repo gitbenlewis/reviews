@@ -108,7 +108,7 @@ Reversing a principal axis preserves the fit. Including a held-out airway pair i
 
 ### [Regression and statistical learning](https://gitbenlewis.github.io/reviews/Regression-Atlas/)
 
-Same-day counts reconstruct bike rentals after closing. A forecast made before opening exposes leakage and changes how regression models compare.
+Compare regression models through the quantities they estimate, the assumptions behind their uncertainty and the validation designs that measure prediction error.
 
 ### [Single-cell communication analysis](https://gitbenlewis.github.io/reviews/Single-Cell-Communication-Atlas/)
 

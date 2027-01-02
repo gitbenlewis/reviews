@@ -277,40 +277,44 @@
     {
       "id": 1,
       "title": "Leakage in a perfect bike forecast",
-      "lead": "On every recorded day, two counts recover total rentals exactly. Both arrive too late for a forecast at opening.",
+      "lead": "A chronological holdout gives a perfect score to a forbidden predictor. The same 184 days expose a substantial gap between the two forecasts available before the daily total is known.",
       "explain": [
-        "Suppose a shift planner had to estimate rentals before the first ride on 1 January 2011. The weekday was known then. Casual and registered counts accumulated throughout the day. The file records rentals, so it cannot reveal unmet demand.",
-        "At closing time, you can describe the mix of rentals. At opening time, you can predict the coming total using earlier information. To ask how many extra rentals a discount would generate, you need a comparison between two possible fare policies."
+        "Capital Bikeshare records casual and registered rentals as components of the daily count. On 1 January 2011 these were 331 and 654. Their sum reconstructs all 985 rentals. The identity holds on all 731 dates, including every date reserved for assessment.",
+        "An opening-time forecast cannot use either component of that day. On 1 July through 31 December 2012, compare the previous week’s same-day total with a ridge fit frozen in June. Each uses earlier finalized counts. The reconstructed total serves as a deliberately invalid control."
       ],
       "formula": "Total rentals = casual rentals + registered rentals",
       "math": "The equation is an accounting identity. For a policy question, let Y(1) and Y(0) denote the same day’s potential totals with and without the discount. The average effect is the mean of Y(1) − Y(0) across the target days. Only one total is observed per day under the policy actually used.",
-      "worked": "The UCI file records 331 casual and 654 registered rentals that Saturday. Their sum is 985. The same equality holds on every recorded day, so a rule that adds those fields scores zero error, even on later dates.",
+      "worked": "The valid comparison gives 1,129.79 − 879.34 = 250.45 fewer rentals of mean absolute error for ridge. The component sum would improve that score by another 879.34 only by using information from the outcome window. A chronological split separates dates but cannot correct this feature definition.",
       "caution": "Reject the sum for staffing. Keep it as a bookkeeping check. A policy claim would need a credible design, such as randomizing eligible days while accounting for any spillover into later days.",
       "figure": {
-        "title": "One Saturday after closing",
+        "title": "One holdout, different information sets",
         "labels": [
-          "Casual",
-          "Registered",
-          "Total"
+          "Late sum",
+          "Week lag",
+          "Ridge"
         ],
-        "unit": "rentals",
+        "unit": "mean absolute error · rentals per day",
         "series": [
           {
-            "name": "Recorded",
+            "name": "July–December 2012",
             "values": [
-              331,
-              654,
-              985
+              0,
+              1129.79,
+              879.34
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Observed on 1 January 2011. The first two bars add to the third. All three totals become available only after closing."
+        "caption": "The zero uses both same-day totals after closing. Only the weekly lag and ridge were eligible at the forecast origin.",
+        "axis": "Predictor",
+        "showValues": true
       },
       "refs": [
         "A1",
         "A2",
-        "A3"
+        "A3",
+        "D5",
+        "A5"
       ],
       "lab": 1,
       "primary": "A1",
@@ -319,43 +323,42 @@
     {
       "id": 2,
       "title": "The unit of prediction",
-      "lead": "The first week contributes 9,413 rentals but only seven daily predictions to a date-level comparison in one system.",
+      "lead": "Sampling a date uniformly gives a mean of 1,344.7 daily rentals. Sampling a rental uniformly and looking up the size of its day gives 1,412.0. Both estimates use the same week.",
       "explain": [
         "One row in the daily file represents one date across a whole bike system. A person can rent several times. A busy station can run out of bikes even on a quiet day elsewhere. The system total alone cannot identify unique riders, station shortages or trips that customers abandoned.",
-        "For this exercise, predict the day’s completed rentals at the start of each calendar day. The intended population is future operating days of the same system. Changing the question to next week’s total moves the deadline for every input and changes the outcome."
+        "The sampling scheme determines how often each date enters the average. Counts in the first week were 985, 801, 1,349, 1,562, 1,600, 1,606 and 1,510. Sampling an individual rider would require another distribution because repeat rentals are possible."
       ],
-      "formula": "Weekly total = Y₁ + Y₂ + Y₃ + Y₄ + Y₅ + Y₆ + Y₇",
-      "math": "Each Y is one daily count. Summing gives a weekly count. Dividing by seven gives a daily average in rentals per day. Weighting days by their rental counts would give busy days extra influence, changing the population represented by the average.",
-      "worked": "The first seven observed days of 2011 sum to 9,413 rentals. That is 1,344.7 per day on average and seven daily observations. The opening Saturday contributes one observation, just like Sunday with 801 rentals.",
+      "formula": "Rental-weighted mean = Σ Yᵢ² / Σ Yᵢ",
+      "math": "For daily count Y, let μ be its mean over uniformly sampled dates. Sampling a rental selects a date with probability proportional to Y. Its expected daily total is E[Y²]/μ = μ + Var(Y)/μ, using the empirical variance with divisor seven.",
+      "worked": "The seven dates contribute 9,413 rentals. A uniform date gives 9,413/7 = 1,344.7. A random rental puts 1,606/9,413 of the weight on 6 January and 801/9,413 on 2 January. The size-weighted average rises by 67.25 rentals per day. The two targets share all seven dates.",
       "caution": "Seven adjacent dates can share weather, commuting patterns and holidays. Preserve their time order when assessing a forecast. A transfer claim about another city needs evidence from other systems.",
       "figure": {
-        "title": "One week of rentals",
+        "title": "Size bias from sampling rentals",
         "labels": [
-          "1 Jan",
           "2 Jan",
-          "3 Jan",
-          "4 Jan",
-          "5 Jan",
-          "6 Jan",
-          "7 Jan"
+          "6 Jan"
         ],
-        "unit": "rentals",
+        "unit": "probability of selecting the date · %",
         "series": [
           {
-            "name": "Daily total",
+            "name": "Random date",
             "values": [
-              985,
-              801,
-              1349,
-              1562,
-              1600,
-              1606,
-              1510
+              14.29,
+              14.29
+            ]
+          },
+          {
+            "name": "Random rental",
+            "values": [
+              8.51,
+              17.06
             ]
           }
         ],
-        "kind": "line",
-        "caption": "Observed Capital Bikeshare rentals, 1–7 January 2011. Each point carries equal weight in the daily average."
+        "kind": "bar",
+        "caption": "The least and most active dates of 1–7 January 2011 have equal weight by date. The busier day receives twice as much weight by rental.",
+        "axis": "Date",
+        "showValues": true
       },
       "refs": [
         "A1",
@@ -369,44 +372,45 @@
     {
       "id": 3,
       "title": "Predictors available at forecast time",
-      "lead": "The previous Saturday’s count overshoots 8 January by 26 rentals. A trailing average that included 8 January would leak part of the target.",
+      "lead": "Two forecasts use the same seven days of history. A weekly lag preserves the day of week. A moving average smooths over the weekend and produces much larger errors on both weekend dates.",
       "explain": [
         "Assume the system finalizes yesterday’s total before today begins. At the start of Saturday 8 January 2011, the previous Saturday’s count and the totals for 1–7 January are available. A weather forecast issued before opening could qualify. The file contains the weather that actually occurred.",
-        "Target leakage can hide in a familiar calculation. A trailing average stored on the row for 8 January may include 8 January itself. Shift the series back one day before taking seven consecutive values. Check both the dates in the window and the reporting delay.",
-        "For a forecast issued at the start of 8 January, the preceding seven days are 1–7 January. A weather forecast archived at issue time preserves both the available information and its errors."
+        "Target leakage can hide in a familiar calculation. A trailing average stored on the row for 8 January may include 8 January itself. Shift the series back one day before taking seven consecutive values. Check both the dates in the window and the reporting delay."
       ],
       "formula": "Forecast on day t = Y(t − 7)",
       "math": "Y(t − k) is a lag of k days. The seasonal baseline copies the same weekday one week earlier. A different rule averages Y(t − 1) through Y(t − 7). Both are feasible here. The weekly lag needs a full week of history, so all methods start on the same eligible date.",
-      "worked": "On 8 January the weekly forecast is 985 and the observed count is 959. The forecast overshoots by 26 rentals. The trailing mean would be 9,413 ÷ 7 = 1,344.7. On 9 January the newly finalized 959 can enter the trailing mean.",
+      "worked": "The weekly lag on 8 January gives 985 against 959 observed. Averaging 1–7 January gives 9,413/7 = 1,344.7. For 9 January, drop 985 and add the finalized 959. The rolling mean is 1,341 against 822 observed. On 10 January it becomes 1,344 against 1,321.",
       "caution": "If totals take two days to finalize, shift the latest usable date back again. A random split cannot repair a predictor that already includes the answer.",
       "figure": {
-        "title": "Three one-day forecasts",
+        "title": "Averaging erases the weekend contrast",
         "labels": [
-          "8 Jan",
-          "9 Jan",
-          "10 Jan"
+          "Sat 8",
+          "Sun 9",
+          "Mon 10"
         ],
-        "unit": "rentals",
+        "unit": "absolute error · rentals",
         "series": [
           {
             "name": "Seven-day lag",
             "values": [
-              985,
-              801,
-              1349
+              26,
+              21,
+              28
             ]
           },
           {
-            "name": "Observed",
+            "name": "Prior-week mean",
             "values": [
-              959,
-              822,
-              1321
+              385.71,
+              519,
+              23
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Derived from 1–10 January 2011. Each forecast uses a recorded total from seven days earlier. The absolute errors are 26, 21 and 28 rentals."
+        "caption": "January 2011. On Monday the ranking reverses. The three dates illustrate sensitivity to the forecast rule and cannot settle the model choice.",
+        "axis": "January date",
+        "showValues": true
       },
       "refs": [
         "A1",
@@ -501,7 +505,7 @@
     {
       "id": 5,
       "title": "A reserved period for assessment",
-      "lead": "A search over 22 settings gave ridge a 1.55-rental advantage over least squares in development. The next 184 days test that choice.",
+      "lead": "Ridge wins on pooled validation loss while ordinary least squares wins in two of the three windows. The pooled rule weights the size of each gap as well as its sign.",
       "explain": [
         "After seven days of history, 540 eligible dates remain through 30 June 2012. Start with 270 days for training. Predict the next 90, expand the training set by those 90 and repeat until you have three validation windows. Each prediction faces a day later than the model’s training dates.",
         "Compare the weekly baseline, ordinary least squares, ridge and gradient boosting on matching dates. Use validation to choose calendar and lag inputs, the ridge penalty or tree depth. Rank candidates by pooled mean absolute error (MAE). Break ties with fewer predictors, then simpler models and stronger regularization.",
@@ -509,39 +513,30 @@
       ],
       "formula": "Validation MAE = (S₁ + S₂ + S₃) ÷ 270",
       "math": "Each S sums absolute errors in one 90-day window. Equal window lengths make the pooled result equal to the average of their three MAEs. Fit every learned transformation on that window’s training data, including the scale used for each predictor.",
-      "worked": "Refit each selected family on all 540 dates and freeze the overall choice before scoring 1 July through 31 December. On 2 July, yesterday’s finalized total can enter the forecast. The coefficients stay fixed across all 184 days.",
+      "worked": "For the selected settings the average gap is (−5.666 + 0.982 + 0.030)/3 = −1.55 rentals per day. Counting windows won would choose a different model. Freeze the rule and refit on the 540 dates available through June. During the next 184 days only lagged inputs update.",
       "caution": "Reject the perfect component sum at the availability check. Repeated one-day forecasts can use updated history. A six-month forecast issued in June would require a different test. Revising choices after seeing July–December errors makes that period exploratory.",
       "figure": {
-        "title": "Growing training windows",
+        "title": "One window determines the pooled winner",
         "labels": [
-          "5 Oct ’11",
-          "3 Jan ’12",
-          "2 Apr ’12",
-          "1 Jul ’12"
+          "Oct ’11",
+          "Jan ’12",
+          "Apr ’12"
         ],
-        "unit": "days",
+        "unit": "ridge MAE minus OLS MAE · rentals",
         "series": [
           {
-            "name": "Training",
+            "name": "90-day validation windows",
             "values": [
-              270,
-              360,
-              450,
-              540
-            ]
-          },
-          {
-            "name": "Scored next",
-            "values": [
-              90,
-              90,
-              90,
-              184
+              -5.67,
+              0.98,
+              0.03
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Counts derived from the UCI dates and the atlas split rule. Labels mark the first scored day. The fourth block is the final assessment."
+        "caption": "Each label marks the first month of a validation block. The first reduction exceeds both later increases. The selected settings stay fixed across the three comparisons.",
+        "axis": "Window start",
+        "showValues": true
       },
       "refs": [
         "A1",
@@ -557,55 +552,51 @@
     {
       "id": 6,
       "title": "The least squares line",
-      "lead": "For three print jobs, a slope of 1.5 minutes per hundred pages leaves the smallest possible sum of squared errors.",
+      "lead": "A straight line reduces the in-sample squared error from 6 to 1.5 minutes squared. Deleting each job in turn exposes the sensitivity of the two endpoint predictions.",
       "explain": [
         "For an illustrative print shop, measure x in hundreds of pages and y in minutes. The three jobs give (1, 2), (2, 2) and (3, 5). Start with a constant prediction of 3 minutes, the mean. The errors are −1, −1 and 2, so their squared sum is 6.",
-        "Tilt the line upward. The large error on the longest job shrinks. A residual is the observed time minus the fitted time. Squaring makes both directions count and makes a miss of two minutes cost four times as much as a miss of one."
+        "The endpoints have leverage 5/6 and the middle job has leverage 1/3. For a full-rank deletion, the error from fitting without observation i equals eᵢ/(1 − hᵢ). A half-minute endpoint residual becomes three minutes. The larger in-sample miss in the middle grows to only 1.5 minutes in magnitude."
       ],
       "formula": "RSS = Σ (yᵢ − a − bxᵢ)²",
       "math": "RSS is the residual sum of squares. Set its derivative with respect to the intercept a to zero. The residuals sum to zero, giving a = ȳ − bx̄. Substituting into the slope equation gives b = Σ(xᵢ − x̄)(yᵢ − ȳ) ÷ Σ(xᵢ − x̄)². The denominator is positive when x varies.",
-      "worked": "Here x̄ = 2 and ȳ = 3. The numerator is 1 + 0 + 2 = 3 and the denominator is 2. Thus b = 1.5 and a = 0. Residuals 0.5, −1 and 0.5 give RSS = 1.5 minutes squared. For the 300-page job the residual is 5 − 4.5 = 0.5 minute. If it takes one minute longer, the slope becomes (6 − 2)/2 = 2 minutes per hundred pages.",
+      "worked": "Here x̄ = 2 and ȳ = 3. The slope is (1 + 0 + 2)/(1 + 0 + 1) = 1.5 and the intercept is 0. Residuals 0.5, −1 and 0.5 give RSS = 1.5. Deletion gives squared error 3² + 1.5² + 3² = 20.25. The two-point fits have no residual degrees of freedom.",
       "caution": "We estimated the intercept and obtained zero. Forcing every future line through the origin would impose an extra constraint, even if the printer needs setup time.",
       "figure": {
-        "title": "Minutes for three print jobs",
+        "title": "The endpoint errors grow sixfold",
         "labels": [
-          "100 pages",
-          "200 pages",
-          "300 pages"
+          "100",
+          "200",
+          "300"
         ],
-        "unit": "minutes",
+        "unit": "observed minus predicted · minutes",
         "series": [
           {
-            "name": "Observed",
+            "name": "Full fit",
             "values": [
-              2,
-              2,
-              5
+              0.5,
+              -1,
+              0.5
             ]
           },
           {
-            "name": "Fitted line",
-            "values": [
-              1.5,
-              3,
-              4.5
-            ]
-          },
-          {
-            "name": "Mean only",
+            "name": "Omit that job",
             "values": [
               3,
-              3,
+              -1.5,
               3
             ]
           }
         ],
-        "kind": "line",
-        "caption": "At 200 pages the observed time lies one minute below the line. That one job contributes 1 of the 1.5 squared minutes."
+        "kind": "bar",
+        "caption": "The omitted endpoint lies outside the remaining design. Removing the middle job leaves an interpolation problem.",
+        "axis": "Pages",
+        "showValues": true
       },
       "refs": [
         "A7",
-        "A8"
+        "A8",
+        "A14",
+        "D6"
       ],
       "lab": 3,
       "primary": "A7",
@@ -645,43 +636,44 @@
     {
       "id": 7,
       "title": "Slope units and the intercept",
-      "lead": "The same fitted job takes 3.75 minutes or 225 seconds. Centering the page count at 200 gives the intercept a concrete interpretation.",
+      "lead": "Moving the reference from zero to 200 pages divides the estimated intercept variance by seven. The fitted line and the uncertainty of any fixed prediction remain unchanged.",
       "explain": [
-        "The illustrated printer takes an estimated 1.5 extra minutes for each additional hundred pages. A colleague quotes 0.9 extra seconds per page. Convert the output from minutes to seconds and the input from hundreds to pages before deciding whether the two estimates disagree.",
-        "The intercept is the fitted value at input zero. The shop observed jobs of 100–300 pages, so a zero-page job lies outside the data. Put zero at 200 pages instead. The new intercept answers a practical question about an ordinary job."
+        "Use the same three jobs, 100, 200 and 300 pages completed in 2, 2 and 5 minutes. For x measured in hundreds of pages, the least squares line is 1.5x minutes. The residual variance estimate is 1.5 min² with just one degree of freedom.",
+        "For an intercept at c hundred pages the variance estimate is 1.5[1/3 + (c − 2)²/2]. At c = 0 the fitted intercept describes extrapolation. At c = 2 it estimates the mean at the design center. The slope estimate is identical under both parameterizations."
       ],
       "formula": "Fitted seconds = 180 + 0.9 × (pages − 200)",
       "math": "Let P denote pages. The original line in minutes is 1.5 × P ÷ 100. Multiplying by 60 gives 0.9P seconds. Write P as 200 + (P − 200) and expand. The constant becomes 180 seconds and the change per page stays 0.9 seconds.",
-      "worked": "At 250 pages, the original line gives 1.5 × 2.5 = 3.75 minutes. The centered line gives 180 + 0.9 × 50 = 225 seconds. Relative to a 200-page job that is an extra 45 seconds. At a reference of 250 pages the intercept becomes 225 seconds. Forty extra pages still add 0.9 × 40 = 36 seconds.",
+      "worked": "At zero pages, V̂(â) = 1.5(1/3 + 4/2) = 3.5 min². At 200 pages this falls to 0.5 min². At 250 pages either form predicts 3.75 minutes, or 225 seconds, with estimated mean variance 0.6875 min². The change in the named intercept reflects a change in target.",
       "caution": "Centering moves the origin, while changing the unit rescales the coefficient. Neither operation adds evidence for 2,000-page jobs. Keep a record of the units and the observed range.",
       "figure": {
-        "title": "Time relative to a 200-page job",
+        "title": "Intercept precision depends on the origin",
         "labels": [
-          "100 pages",
-          "150 pages",
-          "200 pages",
-          "250 pages",
-          "300 pages"
+          "0",
+          "100",
+          "200",
+          "300"
         ],
-        "unit": "seconds",
+        "unit": "estimated intercept variance · min²",
         "series": [
           {
-            "name": "Time difference",
+            "name": "Reference size",
             "values": [
-              -90,
-              -45,
-              0,
-              45,
-              90
+              3.5,
+              1.25,
+              0.5,
+              1.25
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Illustrative fitted contrasts. A negative bar means less time than the 200-page reference. Every predicted duration is positive."
+        "caption": "Homoskedastic least squares with one residual degree of freedom. The variance minimum is at the mean input.",
+        "axis": "Pages",
+        "showValues": true
       },
       "refs": [
         "A7",
-        "A9"
+        "A9",
+        "A10"
       ],
       "lab": 3,
       "primary": "A7",
@@ -887,65 +879,65 @@
     {
       "id": 11,
       "title": "Patterns in residuals",
-      "lead": "The estimated slope stays at ten minutes per size step while the standard error rises from 1.62 to 2.50 under HC3.",
+      "lead": "Moving the largest deviations from an endpoint to the center cuts the HC3 slope standard error from 2.50 to 1.36 minutes per step. The line, residual sum of squares and conventional standard error are identical.",
       "explain": [
-        "In an illustrative timing test, two jobs at each size take 9 and 11, 18 and 22, then 26 and 34 minutes. The fitted times are 10, 20 and 30. Each pair straddles its mean. The widening fan suggests unequal conditional variance, also called heteroscedasticity.",
-        "A bend in the center suggests missing curvature. A run of positive errors in time order suggests dependence or a shift. A normal quantile plot compares ordered residuals with expected normal quantiles. Inspect its tails for extremes, but use a time plot to assess dependence."
+        "Use two jobs at each size x = 1, 2, 3. In the first arrangement the times are 9 and 11, 18 and 22, 26 and 34 minutes. In a constructed alternative they are 9 and 11, 16 and 24, 28 and 32. Both have means 10, 20 and 30 and the same six residuals in a different order.",
+        "The fitted slope is a weighted sum of responses. Its weights are −¼, 0 and ¼ per job at the three sizes. The middle pair contributes to pooled residual variance but has zero weight in the slope. HC3 squares the product of each slope weight and its deletion residual."
       ],
-      "formula": "Weighted RSS = Σ wᵢ × residualᵢ²",
-      "math": "For independent observations with a correct mean, use weights w proportional to inverse error variances if those variances are justified. Weighted least squares changes each observation’s contribution to the fit. An alternative keeps the ordinary fit and estimates its uncertainty with HC3, which uses squared residuals divided by (1 − leverage)².",
-      "worked": "Code the three sizes as 1, 2 and 3. The ordinary slope is 10 minutes per size step. Its conventional standard error is 1.62 minutes per step. HC3 gives 2.50. Both calculations describe the same fitted slope. HC3 uses residuals and leverage to revise the covariance estimate for a fixed line. Inverse-variance weighting changes the fit itself. Doubling the error standard deviation reduces the relative weight to one quarter.",
-      "caution": "Two repeats per size give weak evidence about variance. Show the sensitivity, collect more repeats and check the mean first. HC3 alone leaves serial correlation unaddressed.",
+      "formula": "V̂(b) = Σ [(xᵢ − 2)eᵢ / (4(1 − hᵢ))]²",
+      "math": "Here eᵢ is a residual and hᵢ is leverage. Both endpoints have hᵢ = 5/12. At x = 2, hᵢ = 1/6 but the slope weight vanishes. A different contrast, such as the fitted mean at x = 2, gives the middle pair nonzero weight.",
+      "worked": "Let q be the endpoint share of RSS. Dividing the HC3 slope variance by 42/16 gives q/(7/12)². The estimates agree at q = 49/144 ≈ 34%. The two shares, 34/42 and 10/42, lie on opposite sides. The first fit gets 32/34 of its HC3 slope variance from size 3.",
+      "caution": "HC3 can fall on either side of the common-variance estimate. With two observations per size this comparison isolates the effect of residual location. It gives little evidence about the true variance law or interval coverage. Correlated jobs would require additional covariance terms.",
       "figure": {
-        "title": "Two errors at each fitted time",
+        "title": "Slope uncertainty depends on residual location",
         "labels": [
-          "10 min",
-          "20 min",
-          "30 min"
+          "Conventional",
+          "HC3"
         ],
-        "unit": "residual minutes",
+        "unit": "slope SE · minutes per size step",
         "series": [
           {
-            "name": "Lower time",
+            "name": "±4 at endpoint",
             "values": [
-              -1,
-              -2,
-              -4
+              1.62,
+              2.5
             ]
           },
           {
-            "name": "Upper time",
+            "name": "±4 at center",
             "values": [
-              1,
-              2,
-              4
+              1.62,
+              1.36
             ]
           }
         ],
-        "kind": "line",
-        "caption": "Horizontal labels are fitted minutes. The center stays at zero while the distance between the two observations grows from 2 to 8 minutes."
+        "kind": "bar",
+        "caption": "Both fits have slope 10 and RSS 42 min². Only the HC3 estimate tracks which observations carry the larger residuals.",
+        "axis": "Covariance estimate",
+        "showValues": true
       },
       "refs": [
         "A9",
         "A12",
         "A13",
         "A14",
-        "A34"
+        "A34",
+        "T28"
       ],
       "lab": 4,
       "primary": "A13",
       "origin": "Worked illustration",
       "solution": {
-        "title": "Separate the fitted slope from its uncertainty",
+        "title": "Relocate the largest residuals",
         "steps": [
           {
             "label": "Minimize the residual loss",
             "lines": [
-              "mⱼ = 10j,     d = (1, 2, 4)",
-              "yⱼ = mⱼ ± dⱼ",
+              "mⱼ = 10j,     yⱼ = mⱼ ± dⱼ",
+              "d = (1, 2, 4) or (1, 4, 2)",
               "RSS = 42 + 2 Σ(mⱼ − a − bj)²"
             ],
-            "note": "At j = 1, 2, 3 the two deviations about each mean cancel. Setting a = 0 and b = 10 removes every adjustable term. Positive weights shared within each pair leave this particular line unchanged."
+            "note": "Pairwise cross terms cancel. Either ordering gives 2 Σdⱼ² = 42. Setting a = 0 and b = 10 removes every adjustable term."
           },
           {
             "label": "Compute the conventional SE",
@@ -954,17 +946,17 @@
               "s² = 42/(6 − 2) = 10.5",
               "SE = √(10.5/4) ≈ 1.62"
             ],
-            "note": "The usual calculation assumes a common error variance. The six observations leave four residual degrees of freedom."
+            "note": "Pooling leaves four residual degrees of freedom. The conventional slope standard error uses the same total in both arrangements."
           },
           {
             "label": "Use leverage-adjusted residuals",
             "lines": [
               "hᵢ = 1/6 + (xᵢ − 2)²/4",
               "V = Σ[(xᵢ − 2)eᵢ/(1 − hᵢ)]²/4²",
-              "= (2 + 32)/[16(7/12)²]",
-              "SE = √V ≈ 2.50"
+              "End      √[34/(16(7/12)²)] ≈ 2.50",
+              "Center   √[10/(16(7/12)²)] ≈ 1.36"
             ],
-            "note": "Only the end pairs contribute to the HC3 slope variance. Each has leverage 5/12 per observation. The slope stays at ten. Two repeats per input give little information about the variance pattern."
+            "note": "Only the endpoints enter the slope variance. Their squared residuals sum to 34 or 10. Endpoint leverage stays at 5/12."
           }
         ]
       }
@@ -983,8 +975,7 @@
       "worked": "The last point has fitted time 14.6, residual 0.4, leverage 0.92 and Cook’s distance 17.25. The fourth has residual −1 and distance 0.234. Moving the last time to 10 would leave its leverage unchanged while putting every job on one line.",
       "caution": "Check records and units before acting. Report fits with and without a valid influential job. Huber loss limits the impact of large residuals, yet an extreme input with a small residual can still pull the line.",
       "figure": {
-        "title": "Leverage across five jobs",
-        "axis": "Bundles per job",
+        "title": "Deletion changes which job looks unusual",
         "labels": [
           "1",
           "2",
@@ -992,26 +983,40 @@
           "4",
           "10"
         ],
-        "unit": "leverage",
+        "unit": "absolute prediction error · minutes",
         "series": [
           {
-            "name": "Leverage",
+            "name": "Full fit",
             "values": [
-              0.38,
-              0.28,
-              0.22,
+              0.8,
               0.2,
-              0.92
+              0.4,
+              1,
+              0.4
+            ]
+          },
+          {
+            "name": "Omit that job",
+            "values": [
+              1.29,
+              0.28,
+              0.51,
+              1.25,
+              5
             ]
           }
         ],
         "kind": "bar",
-        "caption": "The isolated job has almost half the total leverage of 2. Leverage depends on the inputs alone."
+        "caption": "The four-bundle error rises from 1 to 1.25 minutes on deletion. At ten bundles the increase is from 0.4 to 5 minutes, a factor of 1/(1 − 0.92) = 12.5.",
+        "axis": "Bundles per job",
+        "showValues": false
       },
       "refs": [
         "A8",
         "A14",
-        "A15"
+        "A15",
+        "T4",
+        "D6"
       ],
       "lab": 4,
       "primary": "A14",
@@ -1020,49 +1025,54 @@
     {
       "id": 13,
       "title": "Reference levels and contrasts",
-      "lead": "Changing the reference category rewrites the equation. Both encodings still give seven minutes for a photo job.",
+      "lead": "Two indicator codings give the same unpenalized fit. Applying the same numerical ridge penalty to their raw slopes gives different photo predictions, 5.375 and 5.625 minutes.",
       "explain": [
-        "At a fixed job size, suppose three illustrative modes average 2 minutes for mono, 4 for color and 7 for photo. Use mono as the reference. A color indicator C equals 1 for color jobs and 0 otherwise. A photo indicator P works the same way. A mono job sets both to zero.",
-        "With an intercept, three exhaustive categories need two indicators for a full-rank fit. All three indicators would add up to the constant column. Changing the reference changes the meaning of zero while preserving every fitted time in this unpenalized model."
+        "At a fixed job size, treat the means for mono, color and photo as three equally weighted observations of 2, 4 and 7 minutes. Denote the indicators by M, C and P. The intercept absorbs the reference category. Including all three indicators as well would make the design rank deficient.",
+        "Minimize RSS + b₁² + b₂² with a free intercept a and two unscaled indicators. With reference r, the penalty is the sum of squared differences between each other fitted mean and the fitted mean for r. Changing r changes which two differences incur a cost."
       ],
-      "formula": "Fitted minutes = 2 + 2C + 5P = 4 − 2M + 3P",
-      "math": "M denotes the mono indicator. Substitute C = 1 − M − P into the first expression. The intercept moves to 4, the mono coefficient becomes −2 and the photo coefficient becomes 3. The photo versus color contrast is 5 − 2 = 3 under either coding.",
-      "worked": "For a photo job, the first equation gives 2 + 5 = 7. The second gives 4 + 3 = 7. A fourth mode, foil, has no fitted mean here. Encoding it as all zeros would silently predict the reference time. With photo as reference, the color contrast becomes 4 − 7 = −3 minutes.",
-      "caution": "Learn levels on training rows. Pool rare modes into a supported group when justified, or flag unseen modes for review. If encoding a level by its outcome average, exclude each training row’s own outcome through separate training folds.",
+      "formula": "OLS fit = 2 + 2C + 5P = 4 − 2M + 3P",
+      "math": "Substitute C = 1 − M − P to recover the second line. Under either coding the unpenalized photo versus color contrast is 3. The two indicator slopes have squared sum 29 in the first basis and 13 in the second. The same fitted vector thus carries different penalties.",
+      "worked": "For each nonreference mean yⱼ, setting the slope derivative to zero gives bⱼ = (yⱼ − a)/2. The intercept equation gives a = (13 + yᵣ)/4. With mono as reference a = 3.75, so the photo fit is (7 + 3.75)/2 = 5.375. With color the intercept becomes 4.25 and the photo fit is 5.625.",
+      "caution": "Preserve the original penalty under a change of basis, or use a symmetric penalty on deviations from a common mean if no category should anchor shrinkage. An unseen fourth category has no estimated contrast. Encoding it as all zeros silently assigns the reference prediction.",
       "figure": {
-        "title": "One fit, two references",
+        "title": "The baseline anchors shrinkage",
         "labels": [
           "Mono",
           "Color",
           "Photo"
         ],
-        "unit": "minutes",
+        "unit": "fitted time · minutes",
         "series": [
           {
             "name": "Mono reference",
             "values": [
-              2,
-              4,
-              7
+              3.75,
+              3.875,
+              5.375
             ]
           },
           {
             "name": "Color reference",
             "values": [
-              2,
-              4,
-              7
+              3.125,
+              4.25,
+              5.625
             ]
           }
         ],
         "kind": "bar",
-        "caption": "The paired bars match within each mode. The coefficient for photo changes because the comparison changes."
+        "caption": "Ridge with an unpenalized intercept. Both fits sum to 13 minutes. The unpenalized fitted means are 2, 4 and 7 under either coding.",
+        "axis": "Print mode",
+        "showValues": true,
+        "precision": 3
       },
       "refs": [
         "A5",
         "A8",
         "A9",
-        "A16"
+        "A16",
+        "A27",
+        "D8"
       ],
       "lab": 6,
       "primary": "A16",
@@ -1382,46 +1392,43 @@
     {
       "id": 19,
       "title": "Exposure offsets for event counts",
-      "lead": "Both groups contribute 30 weeks. Their 15 and 30 calls imply fitted rates of 0.5 and 1 per week with exposure in the offset.",
+      "lead": "Pooling calls over exposure gives a rate ratio of 2.00. Giving each time window equal weight raises it to 2.16, even though the two teams have equal total follow-up.",
       "explain": [
-        "Count service calls during nonoverlapping observation windows. For a team with a constant rate, twice as many weeks should give twice the expected number of calls. A Poisson model represents a random count. Exposure records how much time that count had to accumulate.",
+        "The two observation windows last 10 and 20 weeks. Team A logs 4 and 11 calls. Team B logs 11 and 19. The shorter window has a lower rate for A and a higher rate for B. Increasing its weight therefore moves the two estimates apart.",
         "Use a log link and add the natural log of weeks as an offset. Its coefficient stays at one. The model estimates how team membership relates to calls per week. An ordinary fitted coefficient on log weeks would allow a different exposure relationship."
       ],
       "formula": "ln μ = ln T + β₀ + β₁x",
       "math": "Here T is positive exposure in weeks and x equals one for team B and zero for A. Exponentiating gives expected count μ = T × exp(β₀ + β₁x). Dividing by T gives the rate. Taking the B rate over the A rate cancels the intercept, leaving exp(β₁).",
-      "worked": "In the illustrated data, A records 4 and 11 calls over 10 and 20 weeks. B records 11 and 19 over the same durations. The fitted rates are 15 ÷ 30 = 0.5 and 30 ÷ 30 = 1 call per week. The rate ratio is 2. A in 20 weeks and B in 10 both expect 10 calls. A rate of 0.5 calls per week gives four expected calls in eight weeks. A positive exposure can yield zero observed events and still have a finite log offset.",
+      "worked": "Pooled rates are 15/30 = 0.5 and 30/30 = 1 call per week. Equal weighting gives (0.40 + 0.55)/2 = 0.475 and (1.10 + 0.95)/2 = 1.025. The ratio rises to 1.025/0.475 ≈ 2.16. Under a constant rate within team, pooling uses the longer interval’s greater precision.",
       "caution": "A zero count can occur during positive exposure. Zero weeks makes ln T undefined. Investigate the record and whether any event was possible. Check for changing rates, clustering and extra variation before trusting Poisson uncertainty.",
       "figure": {
-        "title": "Calls by team and exposure",
+        "title": "Exposure weights change the rate ratio",
         "labels": [
-          "A · 10 wk",
-          "B · 10 wk",
-          "A · 20 wk",
-          "B · 20 wk"
+          "Team A",
+          "Team B"
         ],
-        "unit": "calls",
+        "unit": "estimated calls per week",
         "series": [
           {
-            "name": "Observed counts",
+            "name": "Pooled",
             "values": [
-              4,
-              11,
-              11,
-              19
+              0.5,
+              1
             ]
           },
           {
-            "name": "Poisson means",
+            "name": "Mean of rates",
             "values": [
-              5,
-              10,
-              10,
-              20
+              0.475,
+              1.025
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Each team contributes 30 weeks. Within either team, doubling exposure doubles the expected count and leaves its rate unchanged."
+        "caption": "For each team, a 10-week interval and a 20-week interval receive weights 1/3 and 2/3 in the pooled rate. An average of the two rates assigns each half the weight.",
+        "axis": "Team",
+        "showValues": true,
+        "precision": 3
       },
       "refs": [
         "A18",

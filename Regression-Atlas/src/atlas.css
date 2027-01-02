@@ -134,7 +134,7 @@ main :is(section,article,aside,div,figure,details,fieldset,form){min-width:0}
 .section-intro .lead,.lab-heading .lead{margin-top:14px;max-width:63ch;color:var(--sub)}
 .crumb{padding-top:28px;font-size:.9rem;color:var(--sub)}
 .crumb span{display:inline-block;padding-inline:6px;color:var(--line)}
-.lesson-heading .section-intro,.lab-heading{padding:30px 0 36px}
+.lab-heading{padding:30px 0 36px}
 .lesson-heading,.lab-heading{border-bottom:1px solid var(--line)}
 .index-layout,.workbench{display:grid;grid-template-columns:minmax(240px,27%) minmax(0,1fr);gap:clamp(36px,5.2vw,88px);align-items:start}
 .toc{position:sticky;top:20px;padding-block:12px;border-top:1px solid var(--line);max-height:calc(100vh - 40px);overflow:auto}
@@ -202,7 +202,7 @@ details.solution{border-block:1px solid var(--line);margin:24px 0}
 .penalty-review .download{margin-top:12px}
 .penalty-review .figure .plot text{font-size:18px}
 .penalty-review td,.penalty-review th{font-size:.95rem}
-.part>.under,.lesson-heading>.under,.section-intro+.under{display:inline-block;margin:-8px 0 22px}
+.part>.under,.section-intro+.under{display:inline-block;margin:-8px 0 22px}
 @media(max-width:960px){
   .penalty-pair,.penalty-settings{grid-template-columns:minmax(0,1fr);gap:14px}
   .penalty-settings .control+.control{margin-top:0}
@@ -450,7 +450,7 @@ pre,code{font:.92rem/1.55 var(--mono)}
   .lesson-spread{margin:25px 0;gap:24px}
   .prose p,.prose details>p{font-size:1.15rem}
   .reading-end{margin-top:30px}
-  .lab-heading,.lesson-heading .section-intro{padding-block:20px 25px}
+  .lab-heading{padding-block:20px 25px}
   .workbench{margin-top:20px}
   .controls{padding:20px}
   .control{margin-top:14px}
@@ -559,4 +559,43 @@ sub,sup{line-height:0;font-size:.72em}
   .case-count strong{font-size:2.55rem}
   .case-tabs{justify-content:start;gap:4px 2px;margin-bottom:14px}
   .case-tabs+.workbench{margin-top:12px}
+}
+
+.hero-demo h2{font-size:clamp(1.6rem,2.25vw,2rem);margin-bottom:.35em}
+.hero-demo h2+p{margin-bottom:1em;font-size:.98rem}
+.lesson-heading{padding:26px 0 28px}
+.lesson-heading h1{max-width:26ch}
+.lesson-heading>.lead,.method-case>.lead{max-width:72ch;color:var(--sub);margin-top:14px}
+.lesson-heading .further{margin-top:20px}
+.theorem{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:13px clamp(32px,5vw,78px);align-items:start;padding:32px 0}
+.theorem+.theorem{border-top:1px solid var(--fine)}
+.theorem h2{font-size:clamp(1.6rem,2.35vw,2.05rem);text-wrap:pretty}
+.theory-cites{display:inline-block;font:600 .88rem/1.35 var(--sans);letter-spacing:0;color:var(--green);vertical-align:middle}
+.theory-cites a{display:inline-block;padding:3px 2px}
+.theorem p{grid-column:2;font:1.18rem/1.57 var(--serif);text-wrap:pretty}
+.theorem p:last-child{margin:0}
+.theorem .identity{grid-column:1;grid-row:2;border-left:3px solid var(--green);padding:.3em 0 .3em .9em;font:1.22rem/1.52 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.identity div+div{margin-top:.34em}
+.theorem :is(sub,sup){font-size:.73em;line-height:0}
+.method-theory+.sources{margin-top:0;border-bottom:1px solid var(--line)}
+.method-case{padding-top:2.6rem}
+.method-case h2{margin-top:.35em;scroll-margin-top:6rem}
+.method-case .lead{font-size:clamp(1.2rem,1.7vw,1.53rem)}
+.method-case .evidence-at{margin-top:14px}
+.method-case .lesson-spread{margin-block:24px}
+.method-case .strip-heading{flex-wrap:wrap}
+@media(max-width:960px){
+  .theorem{display:block;padding-block:26px}
+  .theorem h2{margin-bottom:14px}
+  .theorem p{font-size:1.15rem}
+  .theorem .identity{margin:18px 0;font-size:1.15rem}
+  .lesson-heading h1{font-size:clamp(2.23rem,5.9vw,3rem)}
+  .lesson-heading>.lead{font-size:1.26rem}
+  .method-case{padding-top:1.5rem}
+}
+.hero-text h1 em{white-space:normal}
+.hc3-presets{display:flex;gap:0 1rem;flex-wrap:wrap}
+#endpoint-rss{display:block;width:100%;min-height:44px}
+@media(max-width:960px){
+  .toc a.active{white-space:normal;flex:none;max-width:100%}
 }

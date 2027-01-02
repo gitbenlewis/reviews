@@ -1,0 +1,2597 @@
+{
+  "sources": [
+    {
+      "id": "T1",
+      "title": "Making and Evaluating Point Forecasts",
+      "author": "Tilmann Gneiting",
+      "year": "2011",
+      "url": "https://arxiv.org/abs/0912.0902",
+      "locator": "§§3.1 and 3.3. Consistent scores for expectations and quantiles. Preprint arXiv 0912.0902."
+    },
+    {
+      "id": "T2",
+      "title": "Seasonal Adjustment of Economic Time Series and Multiple Regression Analysis",
+      "author": "Michael C. Lovell",
+      "year": "1963",
+      "url": "https://doi.org/10.1080/01621459.1963.10480682",
+      "locator": "Journal of the American Statistical Association 58, 993–1010. Partial regression and residualizing both variables."
+    },
+    {
+      "id": "T3",
+      "title": "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity",
+      "author": "Halbert White",
+      "year": "1980",
+      "url": "https://doi.org/10.2307/1912934",
+      "locator": "Econometrica 48, 817–838. Consistent covariance estimation with unknown heteroskedasticity. HC3 is a later modification."
+    },
+    {
+      "id": "T4",
+      "title": "Detection of Influential Observation in Linear Regression",
+      "author": "R. Dennis Cook",
+      "year": "1977",
+      "url": "https://doi.org/10.1080/00401706.1977.10489493",
+      "locator": "Technometrics 19, 15–18. Deletion distance and its decomposition into residual and design contributions."
+    },
+    {
+      "id": "T5",
+      "title": "Inference and Missing Data",
+      "author": "Donald B. Rubin",
+      "year": "1976",
+      "url": "https://doi.org/10.1093/biomet/63.3.581",
+      "locator": "Biometrika 63, 581–592. Abstract and conditions for ignoring the missingness process in likelihood inference."
+    },
+    {
+      "id": "T6",
+      "title": "Generalized Linear Models",
+      "author": "J. A. Nelder and R. W. M. Wedderburn",
+      "year": "1972",
+      "url": "https://doi.org/10.2307/2344614",
+      "locator": "Journal of the Royal Statistical Society A 135, 370–384. Link, systematic component and iterative weighted linear regression."
+    },
+    {
+      "id": "T7",
+      "title": "Confounding and Collapsibility in Causal Inference",
+      "author": "Sander Greenland, Judea Pearl and James M. Robins",
+      "year": "1999",
+      "url": "https://doi.org/10.1214/ss/1009211805",
+      "locator": "Statistical Science 14, 29–46. Conditional and marginal measures of association and collapsibility of the odds ratio."
+    },
+    {
+      "id": "T8",
+      "title": "On the existence of maximum likelihood estimates in logistic regression models",
+      "author": "Adelin Albert and J. A. Anderson",
+      "year": "1984",
+      "url": "https://doi.org/10.1093/biomet/71.1.1",
+      "locator": "Biometrika 71, 1–10. Separation, quasi-complete separation and overlap."
+    },
+    {
+      "id": "T9",
+      "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+      "author": "Arthur E. Hoerl and Robert W. Kennard",
+      "year": "1970",
+      "url": "https://doi.org/10.1080/00401706.1970.10488634",
+      "locator": "Technometrics 12, 55–67. Ridge estimator and mean squared error in canonical coordinates."
+    },
+    {
+      "id": "T10",
+      "title": "Regression Shrinkage and Selection Via the Lasso",
+      "author": "Robert Tibshirani",
+      "year": "1996",
+      "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
+      "locator": "Journal of the Royal Statistical Society B 58, 267–288. §2.1, constrained estimator, and orthonormal design discussion."
+    },
+    {
+      "id": "T11",
+      "title": "Regularization and variable selection via the elastic net",
+      "author": "Hui Zou and Trevor Hastie",
+      "year": "2005",
+      "url": "https://doi.org/10.1111/j.1467-9868.2005.00503.x",
+      "locator": "§§2.2–2.3, equation 6, Lemma 2 and Theorem 1. The path here uses the direct penalized solution before the paper’s later rescaling."
+    },
+    {
+      "id": "T12",
+      "title": "A Note on the Use of Principal Components in Regression",
+      "author": "Ian T. Jolliffe",
+      "year": "1982",
+      "url": "https://doi.org/10.2307/2348005",
+      "locator": "Applied Statistics 31, 300–303. Counterexamples to eliminating components solely by eigenvalue."
+    },
+    {
+      "id": "T13",
+      "title": "Robust Locally Weighted Regression and Smoothing Scatterplots",
+      "author": "William S. Cleveland",
+      "year": "1979",
+      "url": "https://doi.org/10.1080/01621459.1979.10481038",
+      "locator": "Journal of the American Statistical Association 74, 829–836. Local weighted polynomial fitting and robustness iterations."
+    },
+    {
+      "id": "T14",
+      "title": "Random Forests",
+      "author": "Leo Breiman",
+      "year": "2001",
+      "url": "https://doi.org/10.1023/A:1010933404324",
+      "locator": "Machine Learning 45, 5–32. Randomized trees, correlation and regression forests."
+    },
+    {
+      "id": "T15",
+      "title": "Greedy Function Approximation: A Gradient Boosting Machine",
+      "author": "Jerome H. Friedman",
+      "year": "2001",
+      "url": "https://doi.org/10.1214/aos/1013203451",
+      "locator": "Annals of Statistics 29, 1189–1232. Algorithm 1, steepest descent in function space and fitting negative gradients."
+    },
+    {
+      "id": "T16",
+      "title": "Regression Quantiles",
+      "author": "Roger Koenker and Gilbert Bassett Jr.",
+      "year": "1978",
+      "url": "https://doi.org/10.2307/1913643",
+      "locator": "Econometrica 46, 33–50. Definition of regression quantiles by asymmetric absolute loss."
+    },
+    {
+      "id": "T17",
+      "title": "Distribution-Free Predictive Inference for Regression",
+      "author": "Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani and Larry Wasserman",
+      "year": "2018",
+      "url": "https://arxiv.org/abs/1604.04173",
+      "locator": "Journal of the American Statistical Association 113, 1094–1111. Split conformal algorithm and finite-sample marginal coverage."
+    },
+    {
+      "id": "T18",
+      "title": "Random-Effects Models for Longitudinal Data",
+      "author": "Nan M. Laird and James H. Ware",
+      "year": "1982",
+      "url": "https://doi.org/10.2307/2529876",
+      "locator": "Biometrics 38, 963–974. Two-stage normal model and covariance of repeated measurements."
+    },
+    {
+      "id": "T19",
+      "title": "Longitudinal data analysis using generalized linear models",
+      "author": "Kung-Yee Liang and Scott L. Zeger",
+      "year": "1986",
+      "url": "https://doi.org/10.1093/biomet/73.1.13",
+      "locator": "Biometrika 73, 13–22. Generalized estimating equations and sandwich covariance in §3."
+    },
+    {
+      "id": "T20",
+      "title": "Nonparametric Estimation from Incomplete Observations",
+      "author": "E. L. Kaplan and Paul Meier",
+      "year": "1958",
+      "url": "https://doi.org/10.1080/01621459.1958.10501452",
+      "locator": "Journal of the American Statistical Association 53, 457–481. Product-limit estimator at ordered failures."
+    },
+    {
+      "id": "T21",
+      "title": "Partial residuals for the proportional hazards regression model",
+      "author": "David Schoenfeld",
+      "year": "1982",
+      "url": "https://doi.org/10.1093/biomet/69.1.239",
+      "locator": "Biometrika 69, 239–241. Event-specific observed covariate minus its fitted risk-set expectation."
+    },
+    {
+      "id": "T22",
+      "title": "Proportional hazards tests and diagnostics based on weighted residuals",
+      "author": "Patricia M. Grambsch and Terry M. Therneau",
+      "year": "1994",
+      "url": "https://doi.org/10.1093/biomet/81.3.515",
+      "locator": "Biometrika 81, 515–526. Time-varying coefficients and residual-based tests."
+    },
+    {
+      "id": "T23",
+      "title": "A Proportional Hazards Model for the Subdistribution of a Competing Risk",
+      "author": "Jason P. Fine and Robert J. Gray",
+      "year": "1999",
+      "url": "https://doi.org/10.1080/01621459.1999.10474144",
+      "locator": "Journal of the American Statistical Association 94, 496–509. Subdistribution risk set and regression model for cumulative incidence."
+    },
+    {
+      "id": "T24",
+      "title": "Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions",
+      "author": "Steven G. Self and Kung-Yee Liang",
+      "year": "1987",
+      "url": "https://doi.org/10.1080/01621459.1987.10478472",
+      "locator": "Likelihood ratios on parameter boundaries."
+    },
+    {
+      "id": "T25",
+      "title": "A New Vector Partition of the Probability Score",
+      "author": "Allan H. Murphy",
+      "year": "1973",
+      "url": "https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2",
+      "locator": "Journal of Applied Meteorology 12, 595–600. Reliability, resolution and uncertainty for probability forecasts."
+    },
+    {
+      "id": "T26",
+      "title": "Comparing Predictive Accuracy",
+      "author": "Francis X. Diebold and Roberto S. Mariano",
+      "year": "1995",
+      "url": "https://doi.org/10.1080/07350015.1995.10524599",
+      "locator": "Journal of Business & Economic Statistics 13, 253–263. Loss differential, equal predictive accuracy and long-run variance."
+    },
+    {
+      "id": "T27",
+      "title": "Quasi-likelihood functions, generalized linear models, and the Gauss—Newton method",
+      "author": "R. W. M. Wedderburn",
+      "year": "1974",
+      "url": "https://doi.org/10.1093/biomet/61.3.439",
+      "locator": "Biometrika 61, 439–447. Mean–variance specification and estimating equations without a full likelihood."
+    },
+    {
+      "id": "T28",
+      "title": "Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties",
+      "author": "James G. MacKinnon and Halbert White",
+      "year": "1985",
+      "url": "https://doi.org/10.1016/0304-4076(85)90158-7",
+      "locator": "Journal of Econometrics 29, 305–325. Jackknife-related covariance estimators. Use the HC3 software notes for the exact variant displayed."
+    },
+    {
+      "id": "T29",
+      "title": "Regression Analysis of Grouped Survival Data with Application to Breast Cancer Data",
+      "author": "R. L. Prentice and L. A. Gloeckler",
+      "year": "1978",
+      "url": "https://doi.org/10.2307/2529588",
+      "locator": "Biometrics 34, 57–67. Grouped event times under a continuous proportional hazards model."
+    },
+    {
+      "id": "T30",
+      "title": "How Biased Is the Apparent Error Rate of a Prediction Rule?",
+      "author": "Bradley Efron",
+      "year": "1986",
+      "url": "https://doi.org/10.1080/01621459.1986.10478291",
+      "locator": "Journal of the American Statistical Association 81, 461–470. Expected optimism and the covariance penalty for squared loss."
+    },
+    {
+      "id": "T31",
+      "title": "Bagging Predictors",
+      "author": "Leo Breiman",
+      "year": "1996",
+      "url": "https://doi.org/10.1023/A:1018054314350",
+      "locator": "Machine Learning 24, 123–140. Bootstrap aggregation for regression and the role of instability."
+    },
+    {
+      "id": "T32",
+      "title": "Generalized Cross-Validation as a Method for Choosing a Good Ridge Parameter",
+      "author": "Gene H. Golub, Michael Heath and Grace Wahba",
+      "year": "1979",
+      "url": "https://doi.org/10.1080/00401706.1979.10489751",
+      "locator": "Technometrics 21, 215–223. Rotation-invariant cross-validation and the trace of the influence matrix."
+    },
+    {
+      "id": "T33",
+      "title": "Improving predictive inference under covariate shift by weighting the log-likelihood function",
+      "author": "Hidetoshi Shimodaira",
+      "year": "2000",
+      "url": "https://doi.org/10.1016/S0378-3758(00)00115-4",
+      "locator": "Journal of Statistical Planning and Inference 90, 227–244. Density-ratio weighting when the covariate distribution changes."
+    },
+    {
+      "id": "T34",
+      "title": "Adjusting the Outputs of a Classifier to New a Priori Probabilities: A Simple Procedure",
+      "author": "Marco Saerens, Patrice Latinne and Christine Decaestecker",
+      "year": "2002",
+      "url": "https://doi.org/10.1162/089976602753284446",
+      "locator": "Neural Computation 14, 21–41. Correcting posterior probabilities after a change in class prior probabilities."
+    }
+  ],
+  "methods": [
+    {
+      "id": 1,
+      "title": "Prediction, estimation and leakage",
+      "lead": "The optimal prediction depends on what is observable when the decision is made. Adding future information can lower even the population error while making the reported performance unattainable.",
+      "sections": [
+        {
+          "heading": "The target under squared loss",
+          "argument": "Let F represent information available at prediction time. Among all functions of F, the conditional mean m = E[Y | F] minimizes expected squared error when Y has finite variance. Write Y − a as (Y − m) + (m − a) for any eligible prediction a.",
+          "equations": [
+            "E[(Y − a)² | F] = Var(Y | F) + (m − a)²"
+          ],
+          "implication": "The cross term disappears because the conditional mean of Y − m is zero. The remaining variance sets a limit for this information set. A regression restricted to a linear span can incur an additional approximation error even with unlimited training data.",
+          "refs": [
+            "T1",
+            "A2"
+          ]
+        },
+        {
+          "heading": "The advantage of inadmissible information",
+          "argument": "Suppose G contains F and a measurement made later. With m_{G} = E[Y | G], the law of total variance gives the reduction in optimal risk attributable to enlarging the information set.",
+          "equations": [
+            "R(F) − R(G) = E[(m_{G} − m)²] ≥ 0"
+          ],
+          "implication": "If G contains a deterministic reconstruction of Y, the right model achieves zero error on entirely new rows. An independent test split cannot repair an invalid measurement time. Audit release timestamps, revisions and aggregates covering the outcome window.",
+          "refs": [
+            "A4",
+            "A5"
+          ]
+        },
+        {
+          "heading": "Prediction and intervention",
+          "argument": "A conditional association can be useful for prediction even when changing the predictor would have no corresponding effect. For treatment A and pretreatment covariates X, standardization to the distribution of X gives a potential-outcome mean under specific identifying assumptions.",
+          "equations": [
+            "E[Y(a)] = E_{X}{E[Y | A = a, X]}"
+          ],
+          "implication": "This equality needs consistency, conditional exchangeability and positivity for treatment a in the target population. High validation accuracy alone supplies none of them. A policy change can also alter the associations on which the original predictor relied.",
+          "refs": [
+            "A2",
+            "A3"
+          ]
+        }
+      ],
+      "caseTitle": "A perfect score from unavailable inputs"
+    },
+    {
+      "id": 2,
+      "title": "Sampling units and risk weights",
+      "lead": "A mean over observations gives more weight to units that contribute more rows. A mean over people or sites first gives each unit the same weight. The resulting risks can differ even with identical predictions.",
+      "sections": [
+        {
+          "heading": "Two empirical distributions",
+          "argument": "Suppose independent clusters g contribute n_{g} observations each. Write L̄_{g} for mean prediction loss within cluster g, G for the number of clusters and N for the number of rows. Drawing a row uniformly favors large clusters.",
+          "equations": [
+            "R_{row} = Σ_{g} n_{g} L̄_{g} / N",
+            "R_{cluster} = Σ_{g} L̄_{g} / G"
+          ],
+          "implication": "The first risk describes a random encounter in the observed pool. The second describes a random cluster followed by a random observed encounter in it. Representativeness for a different population requires a sampling or transport argument in either case.",
+          "refs": [
+            "B9",
+            "B49"
+          ]
+        },
+        {
+          "heading": "Informative cluster size",
+          "argument": "Give the G clusters equal mass and use divisor G for their empirical covariance. Subtracting the two risks yields an exact expression with n̄ = N/G.",
+          "equations": [
+            "R_{row} − R_{cluster} = Cov_{G}(n_{g}, L̄_{g}) / n̄"
+          ],
+          "implication": "Equal cluster sizes eliminate this gap. If difficult cases return more often, encounter-weighted loss rises even without a change in the joint set of predictions. Inverse-size weights recover the equal-cluster average but do not restore outcomes from unobserved visits.",
+          "refs": [
+            "B9",
+            "B51"
+          ]
+        },
+        {
+          "heading": "Aggregation and uncertainty",
+          "argument": "For additive outcomes, an error in the predicted total equals the sum of the component errors eᵢ. Squaring after addition introduces terms absent from a row-wise loss.",
+          "equations": [
+            "E[(Σᵢ eᵢ)²] = Σᵢ E[eᵢ²] + 2Σ_{i<j} E[eᵢeⱼ]"
+          ],
+          "implication": "Errors can cancel or reinforce. Choose the outcome aggregation before selecting the loss. Estimate uncertainty at the sampling level that generated the dependence, with whole clusters for independent subjects or suitable time blocks for a single dependent series.",
+          "refs": [
+            "B51",
+            "B52"
+          ]
+        }
+      ],
+      "caseTitle": "Sampling a day or a rental"
+    },
+    {
+      "id": 3,
+      "title": "Forecast origins and feature availability",
+      "lead": "A lagged feature is eligible only when its entire construction is available at the forecast origin. Forecast horizon, measurement delay and historical revisions impose different restrictions.",
+      "sections": [
+        {
+          "heading": "Observation time and release time",
+          "argument": "Let t be the decision time and h the forecast horizon. Observation x_{s} occurs at s but enters the information set only at release time r(s). If revisions occur, x_{s}^{(t)} denotes the version available by t.",
+          "equations": [
+            "F_{t} = σ{x_{s}^{(t)} : r(s) ≤ t}",
+            "ŷ_{t+h|t} = f_{t}(F_{t})"
+          ],
+          "implication": "Here σ denotes the information generated by the listed records. A schedule known in advance may describe a future date. A retrospectively corrected measurement with an earlier event date can still be unavailable. A historical replay requires the vintage as well as the timestamp.",
+          "refs": [
+            "A4",
+            "D5"
+          ]
+        },
+        {
+          "heading": "A lag measured from the target",
+          "argument": "For a target indexed by t + h, consider a predictor labeled lag k with a constant release delay d. It uses the observation at t + h − k. The release restriction becomes",
+          "equations": [
+            "t + h − k + d ≤ t ⇒ k ≥ h + d"
+          ],
+          "implication": "For a trailing mean, the newest member of its window has to satisfy this bound. During training, the label must also have matured by the fit date. A gap between training and testing can enforce that constraint if its width reflects the actual delays.",
+          "refs": [
+            "A4",
+            "B38"
+          ]
+        },
+        {
+          "heading": "Direct and recursive horizons",
+          "argument": "A direct method fits a separate predictor for each horizon. A recursive method feeds its own outputs into a one-step transition. Even an accurate conditional mean transition m need not compose into a multistep conditional mean.",
+          "equations": [
+            "E[m(Y_{t+1}) | F_{t}] ≠ m(E[Y_{t+1} | F_{t}]) in general"
+          ],
+          "implication": "For a nonlinear Markov transition, the first expression integrates over the uncertain intermediate value. A plug-in forecast can miss that curvature. Backtesting with realized intermediate outcomes instead evaluates a sequence of updated forecasts.",
+          "refs": [
+            "A9",
+            "B39"
+          ]
+        }
+      ],
+      "caseTitle": "Two baselines at the same forecast origins"
+    },
+    {
+      "id": 4,
+      "title": "Loss functions and optimal decisions",
+      "lead": "A point forecast minimizes an expected loss. Squared error targets a mean, absolute error targets a median, and unequal costs on either side select a specific quantile.",
+      "sections": [
+        {
+          "heading": "From a forecast distribution to an action",
+          "argument": "Let F be the conditional distribution of demand Y given the available information. Capacity a costs cᵤ per unit of unmet demand and cₒ per unused unit, both positive. With v₊ = max(v, 0), the conditional risk is convex.",
+          "equations": [
+            "R(a) = cᵤ E[(Y − a)₊] + cₒ E[(a − Y)₊]"
+          ],
+          "implication": "Increasing a saves cᵤ when demand exceeds capacity and spends cₒ when capacity already exceeds demand. Only the probability on each side enters the marginal trade-off. The size of a miss still determines the total realized cost.",
+          "refs": [
+            "T1",
+            "A4"
+          ]
+        },
+        {
+          "heading": "The optimum at a kink",
+          "argument": "At a continuity point, R′(a) = (cᵤ + cₒ)F(a) − cᵤ. At an atom the left derivative uses F(a−), the probability strictly below a. A minimum occurs when the left and right derivatives bracket zero.",
+          "equations": [
+            "F(a−) ≤ τ ≤ F(a)  τ = cᵤ / (cᵤ + cₒ)"
+          ],
+          "implication": "Any qualifying quantile minimizes risk. With discrete demand, an interval of actions can tie. Multiplying both costs by a common factor preserves the action and rescales the economic consequences.",
+          "refs": [
+            "T16",
+            "T1"
+          ]
+        },
+        {
+          "heading": "Cost sensitivity and model assessment",
+          "argument": "For a smooth distribution with density f positive at the τ-quantile q, differentiating F(q) = τ gives the local sensitivity of the decision.",
+          "equations": [
+            "dq / dτ = 1 / f(q)"
+          ],
+          "implication": "A small change in the cost ratio can move the optimal capacity sharply in a sparse tail. Compare models using the relevant asymmetric loss on matched future observations. If costs themselves depend on demand, the constant-cost quantile rule need not apply.",
+          "refs": [
+            "T1",
+            "A4"
+          ]
+        }
+      ],
+      "caseTitle": "Costs of excess and shortage"
+    },
+    {
+      "id": 5,
+      "title": "Holdout risk after model selection",
+      "lead": "An untouched assessment estimates the performance of a frozen procedure in the assessment population. Reusing its outcomes for selection changes which quantity the score can support.",
+      "sections": [
+        {
+          "heading": "Conditional risk of the selected fit",
+          "argument": "Let D include every observation used for preprocessing, fitting and tuning. Conditional on D and algorithmic randomness, freeze the prediction rule f_{D}. On new independent draws Z = (X, Y) from population P, define its risk and empirical estimate.",
+          "equations": [
+            "R_{P}(f_{D}) = E_{P}[L(Y, f_{D}(X)) | D]",
+            "R̂ = Σᵢ L(yᵢ, f_{D}(xᵢ)) / m"
+          ],
+          "implication": "For m independent assessment units drawn from P independently of D, this average is conditionally unbiased. Its variance conditional on the fit is the variance of one loss divided by m. Repeated fitting introduces another source of variation.",
+          "refs": [
+            "B49",
+            "A6"
+          ]
+        },
+        {
+          "heading": "The cost of looking twice",
+          "argument": "Suppose the same assessment set supplies unbiased risk estimates for several fixed candidates. The minimum is a concave function of the vector of estimates.",
+          "equations": [
+            "E[minⱼ R̂ⱼ] ≤ minⱼ E[R̂ⱼ]"
+          ],
+          "implication": "Unbiased candidate scores can therefore produce an optimistic winning score. Even an informal choice of features, endpoint or exclusion made after seeing the assessment can feed information back into development. The release history of a model matters for interpretation.",
+          "refs": [
+            "A6",
+            "B55"
+          ]
+        },
+        {
+          "heading": "A later period has its own target",
+          "argument": "In a chronological evaluation, the loss distribution can evolve with date. For a frozen policy and initial training data D, average over the future histories that determine each loss.",
+          "equations": [
+            "R_{period} = Σ_{t∈T} E[L_{t} | D] / |T|"
+          ],
+          "implication": "Successive errors may be dependent. Earlier test outcomes may legitimately enter later lag features under a fixed update policy. Distinguish this prespecified update from revising the policy after inspection. Extrapolation beyond the period needs evidence about stability or drift.",
+          "refs": [
+            "D5",
+            "B39",
+            "B52"
+          ]
+        }
+      ],
+      "caseTitle": "A pooled win driven by one window"
+    },
+    {
+      "id": 6,
+      "title": "Least squares as projection",
+      "lead": "Least squares identifies a fitted vector by orthogonality. The same algebra estimates a conditional mean under a linear specification or the closest linear approximation under a chosen distribution of inputs.",
+      "sections": [
+        {
+          "heading": "The normal equations",
+          "argument": "Let y be the n outcomes and X the n by p design, including a column of ones for an intercept. Differentiating the residual sum of squares R(b) = ‖y − Xb‖² gives the normal equations. Write e = y − Xβ̂.",
+          "equations": [
+            "∇R(β̂) = −2Xᵀe = 0",
+            "β̂ = (XᵀX)^{−1}Xᵀy when rank(X) = p"
+          ],
+          "implication": "For any other b, the change X(β̂ − b) lies in the column space of X. Its inner product with e vanishes. This first-order condition gives a global minimum even if the coefficient vector is not unique.",
+          "refs": [
+            "A7",
+            "A8"
+          ]
+        },
+        {
+          "heading": "Which mean the projection recovers",
+          "argument": "Orthogonality splits the in-sample loss into two nonnegative pieces. In the population, the analogous minimizer β* requires finite second moments and a nonsingular second-moment matrix for the predictor vector x.",
+          "equations": [
+            "R(b) = R(β̂) + ‖X(b − β̂)‖²",
+            "E[xxᵀ]β* = E[xY]"
+          ],
+          "implication": "If E[Y | x] = xᵀβ, then β* = β. With curvature, β* depends on the distribution of x. A change in case mix can change the best slope even when the underlying response curve stays fixed.",
+          "refs": [
+            "A8",
+            "A2"
+          ]
+        },
+        {
+          "heading": "Precision under a fixed design",
+          "argument": "Assume E[y | X] = Xβ and write B = (XᵀX)^{−1}. Subtracting β from the solution leaves a linear transformation of the errors ε. Their covariance Ω determines the uncertainty.",
+          "equations": [
+            "β̂ − β = B Xᵀε",
+            "Var(β̂ | X) = B XᵀΩ X B"
+          ],
+          "implication": "For Ω = σ²I this reduces to σ²B and least squares has minimum covariance among linear unbiased estimators. Unequal variances break that efficiency argument. A robust covariance estimate leaves the projection unchanged, whereas weighting changes the objective.",
+          "refs": [
+            "T3",
+            "A12"
+          ]
+        }
+      ],
+      "caseTitle": "A projection and three deletion errors"
+    },
+    {
+      "id": 7,
+      "title": "Centering and changes of units",
+      "lead": "An invertible change of units leaves unrestricted fitted values intact. The intercept, its precision and the cost of penalizing a coefficient can all change.",
+      "sections": [
+        {
+          "heading": "Transforming the same line",
+          "argument": "For a fitted mean a + bx, write u = (x − c)/s with fixed s > 0. Substituting x = c + su gives the coefficients in the new coordinates. Express the outcome in units v = (y − d)/t with t > 0 as well.",
+          "equations": [
+            "a + bx = (a + bc) + (bs)u",
+            "v̂ = (a + bc − d)/t + (bs/t)u"
+          ],
+          "implication": "The new intercept estimates the mean at x = c in the transformed units. With a free intercept this is a reparameterization. Constraining the new intercept to zero imposes a mean of d at c and generally changes the fit.",
+          "refs": [
+            "A7",
+            "A16"
+          ]
+        },
+        {
+          "heading": "Choosing an origin for precision",
+          "argument": "For uncorrelated errors with common variance σ² and a correct straight-line mean, set S = Σᵢ(xᵢ − x̄)² > 0. The estimated mean at c combines the sample mean and the slope, whose covariance with the sample mean is zero.",
+          "equations": [
+            "â + b̂c = ȳ + b̂(c − x̄)",
+            "Var(â + b̂c | X) = σ²[1/n + (c − x̄)²/S]"
+          ],
+          "implication": "Centering at x̄ minimizes the variance of the intercept in this model. The slope standard error scales by s/t with the slope itself. Unequal variances can move the most precise reference location away from the unweighted mean.",
+          "refs": [
+            "A10",
+            "A8"
+          ]
+        },
+        {
+          "heading": "Where invariance ends",
+          "argument": "Hold the outcome scale fixed. An equal quadratic penalty on coefficients of standardized predictors uⱼ charges unequal amounts per unit of the original slopes bⱼ. With scales sⱼ the penalty becomes",
+          "equations": [
+            "λ Σⱼ (sⱼ bⱼ)² / 2"
+          ],
+          "implication": "Changing a unit without the corresponding scale adjustment alters shrinkage. Estimate centers and scales on each training partition and reuse them unchanged for assessment. A column with zero training variance supplies no within-partition slope information.",
+          "refs": [
+            "A16",
+            "T9",
+            "A5"
+          ]
+        }
+      ],
+      "caseTitle": "The effect of centering on intercept precision"
+    },
+    {
+      "id": 8,
+      "title": "Rank, estimability and instability",
+      "lead": "Exact collinearity leaves whole coefficient directions unidentified. Near collinearity amplifies noise along those directions, even when fitted values within the observed design are stable.",
+      "sections": [
+        {
+          "heading": "Contrasts that survive rank loss",
+          "argument": "If Xv = 0 for a nonzero v, every vector β + tv gives the same fitted mean. A contrast cᵀβ is identifiable from Xβ only when its value is invariant along every such direction.",
+          "equations": [
+            "X(β + tv) = Xβ",
+            "cᵀv = 0 for every v in null(X)"
+          ],
+          "implication": "Equivalently, c belongs to the row space of X. With duplicate columns the sum of their slopes is estimable. Predictions assigning different values to those two inputs require an extra restriction even if a numerical solver returns a unique answer.",
+          "refs": [
+            "A8",
+            "A15"
+          ]
+        },
+        {
+          "heading": "Noise in singular directions",
+          "argument": "Write the reduced singular value decomposition X = UDVᵀ using the positive singular values dⱼ and corresponding orthonormal vectors uⱼ and vⱼ. The minimum-norm solution divides each observed response component by its singular value.",
+          "equations": [
+            "β̂ = Σⱼ vⱼ (uⱼᵀy)/dⱼ",
+            "Var(vⱼᵀβ̂ | X) = σ²/dⱼ² if Ω = σ²I"
+          ],
+          "implication": "Multiplication by X cancels the division in the fitted vector UUᵀy. At a new input x, the component of mean-estimation variance in direction j is σ²(xᵀvⱼ)²/dⱼ². Small departures from the observed predictor relationships can be costly.",
+          "refs": [
+            "A8",
+            "T9"
+          ]
+        },
+        {
+          "heading": "Computation and identification",
+          "argument": "With full column rank, the ratio of largest to smallest singular value gives the spectral condition number. Forming the normal equations squares this ratio.",
+          "equations": [
+            "κ₂(XᵀX) = κ₂(X)²"
+          ],
+          "implication": "QR factorization avoids that squaring. Singular value decomposition also exposes the weak directions. Dropping one imposes a rank decision. Ridge instead shrinks it continuously and selects a scale-dependent allocation among duplicates. Neither choice supplies observations that separate the original effects.",
+          "refs": [
+            "A15",
+            "A33",
+            "T9"
+          ]
+        }
+      ],
+      "caseTitle": "Two counters for the same quantity"
+    },
+    {
+      "id": 9,
+      "title": "Partial regression and adjustment",
+      "lead": "An adjusted slope is identified by variation left after projecting out other predictors. A reversal after adjustment can arise from group composition alone. Its interpretation depends on why those predictors entered the model.",
+      "sections": [
+        {
+          "heading": "Residualizing both variables",
+          "argument": "Let x be the predictor of interest and Z a full-rank adjustment matrix including an intercept. For a proposed slope b, minimizing over the coefficients of Z leaves the residual from projecting y − xb off Z.",
+          "equations": [
+            "M = I − Z(ZᵀZ)^{−1}Zᵀ",
+            "b̂ = (xᵀMy)/(xᵀMx) = (Mx)ᵀ(My)/‖Mx‖²"
+          ],
+          "implication": "This is the Frisch–Waugh–Lovell identity. It requires Mx ≠ 0. The residual regression reproduces the full slope. Its usual variance calculation must account for the dimensions already used to fit Z.",
+          "refs": [
+            "T2",
+            "A8"
+          ]
+        },
+        {
+          "heading": "Within-group information",
+          "argument": "With a separate intercept per group g, M subtracts each group mean. Let S_{g} be the sum of squared deviations of x within g and b_{g} the slope where S_{g} > 0. Summing over those groups, the common adjusted slope is",
+          "equations": [
+            "b̂ = Σ_{g} S_{g} b_{g} / Σ_{g} S_{g}"
+          ],
+          "implication": "Groups with no internal variation contribute no slope information. The estimate weights the rest by spread as well as size. If slopes vary, a target population average of group-specific slopes may require interactions and quite different weights.",
+          "refs": [
+            "T2",
+            "A7"
+          ]
+        },
+        {
+          "heading": "The source of a reversal",
+          "argument": "For a scalar adjustment z, regress y on an intercept, x and z. Call the two fitted slopes b and γ. Taking covariance with x and using the residual orthogonality gives an exact sample identity.",
+          "equations": [
+            "b_{raw} = b + γ Cov(x,z)/Var(x)"
+          ],
+          "implication": "A sufficiently large composition term can reverse the sign. Removing it has a causal interpretation only under additional identification conditions, including appropriate confounder selection and overlap. Conditioning on a consequence shared by exposure and outcome can induce an association.",
+          "refs": [
+            "T2",
+            "A3"
+          ]
+        }
+      ],
+      "caseTitle": "A comparison reversed by job mix"
+    },
+    {
+      "id": 10,
+      "title": "Mean and prediction intervals",
+      "lead": "An interval for a fitted mean measures estimation error. Predicting a new observation also requires its conditional variation and, for dependent data, its covariance with the fitted mean.",
+      "sections": [
+        {
+          "heading": "Leverage at the prediction point",
+          "argument": "For a full-rank design X with p columns and a fixed new vector x₀ including the intercept, assume a correct linear mean and error covariance σ²I. Propagating coefficient uncertainty gives the mean-estimation variance.",
+          "equations": [
+            "h₀ = x₀ᵀ(XᵀX)^{−1}x₀",
+            "Var(x₀ᵀβ̂ | X) = σ²h₀"
+          ],
+          "implication": "At the predictor centroid h₀ = 1/n. Far outside the design h₀ can exceed one, unlike an in-sample diagonal of the hat matrix. This calculation accounts for uncertainty within the assumed linear form. It cannot diagnose extrapolation bias.",
+          "refs": [
+            "A10",
+            "A8"
+          ]
+        },
+        {
+          "heading": "A future observation adds noise",
+          "argument": "Let the new error be independent of the fitted sample with the same variance. Under Gaussian errors, s² = RSS/(n − p) is independent of the fitted coefficients. For t the 1 − α/2 quantile with n − p degrees of freedom, the pointwise intervals are",
+          "equations": [
+            "Mean x₀ᵀβ̂ ± t s √h₀",
+            "Observation x₀ᵀβ̂ ± t s √(1 + h₀)"
+          ],
+          "implication": "Information can drive h₀ toward zero while the second width approaches the noise scale. Neither interval gives simultaneous coverage over many selected inputs. Normality matters especially for a single future observation, whose error does not average away.",
+          "refs": [
+            "A11",
+            "A10"
+          ]
+        },
+        {
+          "heading": "Changing the dependence model",
+          "argument": "Write δ = x₀ᵀ(β̂ − β) and ε₀ for the future deviation. Conditional on the design, the prediction-error variance is",
+          "equations": [
+            "Var(ε₀ − δ) = Var(ε₀) + Var(δ) − 2 Cov(ε₀,δ)"
+          ],
+          "implication": "A robust coefficient covariance estimates only the middle contribution. Heterogeneous noise requires the conditional error distribution at x₀. A later observation on the same subject can also share a random effect with the data used to fit the predictor.",
+          "refs": [
+            "T3",
+            "B10",
+            "A11"
+          ]
+        }
+      ],
+      "caseTitle": "One new job at the mean size"
+    },
+    {
+      "id": 11,
+      "title": "Residual geometry and robust covariance",
+      "lead": "A residual inherits the geometry of the fitted design. With uncorrelated, equal-variance errors, residual variance falls as leverage rises. HC3 changes coefficient uncertainty while leaving the fitted line intact.",
+      "sections": [
+        {
+          "heading": "The residual projection",
+          "argument": "For a full-rank design X with n rows and p columns, let H project onto the column space of X and let M = I − H. Write y = μ + ε with E[ε | X] = 0 and covariance Ω. The observed residual vector is e = My.",
+          "equations": [
+            "H = X(XᵀX)^{−1}Xᵀ",
+            "E[e | X] = Mμ  Var(e | X) = MΩMᵀ"
+          ],
+          "implication": "A correct linear mean gives Mμ = 0. A missing nonlinear term leaves its component orthogonal to X in the residuals. With an intercept, Xᵀe = 0 guarantees zero sample covariance with each included predictor even when the true mean is curved.",
+          "refs": [
+            "A8",
+            "A34"
+          ]
+        },
+        {
+          "heading": "Leverage changes the reference scale",
+          "argument": "If Ω = σ²I, symmetry and idempotence give MΩMᵀ = σ²M. For leverage hᵢ = Hᵢᵢ, the diagonal shrinks and off-diagonal residual correlations can arise even with independent errors.",
+          "equations": [
+            "Var(eᵢ | X) = σ²(1 − hᵢ)",
+            "rᵢ = eᵢ / [s √(1 − hᵢ)]"
+          ],
+          "implication": "Here s² = eᵀe/(n − p). Studentization adjusts the scale under the common-variance model. A persistent fan in rᵢ can reflect a variance trend, a misspecified mean or omitted structure. Check the conditional center before modeling the spread.",
+          "refs": [
+            "A14",
+            "A13"
+          ]
+        },
+        {
+          "heading": "Changing the covariance or the fit",
+          "argument": "Set B = (XᵀX)^{−1}. For independent rows, HC3 substitutes squared deletion residuals for unknown variances in the sandwich estimator.",
+          "equations": [
+            "V̂_{HC3} = B Xᵀ diag[(eᵢ / (1 − hᵢ))²] X B"
+          ],
+          "implication": "The coefficient vector remains B Xᵀy. Near-unit leverage amplifies the correction, and six rows give little basis for asymptotic inference. Inverse-variance weighting changes the fit itself. Within-cluster covariance requires cross-products between rows that a diagonal correction omits.",
+          "refs": [
+            "T3",
+            "T28",
+            "A13",
+            "A12"
+          ]
+        }
+      ],
+      "caseTitle": "Equal residual loss, different slope precision"
+    },
+    {
+      "id": 12,
+      "title": "Leverage, deletion and influence",
+      "lead": "Leverage measures potential sensitivity to a response. Influence measures the change on refitting. A high-leverage point can pull the fit close enough to conceal its own discrepancy.",
+      "sections": [
+        {
+          "heading": "Sensitivity comes from the design",
+          "argument": "In ordinary least squares, let xᵢ be the column vector of p predictors including the intercept and B = (XᵀX)^{−1}. Holding the design fixed, the derivative of the fitted value at i with respect to its own outcome equals the diagonal of the projection matrix.",
+          "equations": [
+            "hᵢ = xᵢᵀ B xᵢ = ∂ŷᵢ / ∂yᵢ",
+            "0 ≤ hᵢ ≤ 1  Σᵢ hᵢ = rank(X) = p"
+          ],
+          "implication": "Average leverage is p/n. Distance along a poorly sampled combination of predictors matters even when each marginal value looks ordinary. A cutoff proportional to p/n screens for unusual designs without establishing a recording error.",
+          "refs": [
+            "A8",
+            "A14"
+          ]
+        },
+        {
+          "heading": "Deleting one row",
+          "argument": "Write eᵢ = yᵢ − xᵢᵀβ̂. Removing row i subtracts xᵢxᵢᵀ from the normal matrix. If the reduced design retains full rank, the rank-one inverse identity gives the exact coefficient change and the deleted prediction error.",
+          "equations": [
+            "β̂ − β̂_{−i} = B xᵢ eᵢ / (1 − hᵢ)",
+            "yᵢ − xᵢᵀβ̂_{−i} = eᵢ / (1 − hᵢ)"
+          ],
+          "implication": "As hᵢ approaches one, even a small residual may imply a substantial refit. At hᵢ = 1, deletion loses a coefficient direction. Its prediction at the omitted row cannot be recovered from the remaining data alone.",
+          "refs": [
+            "T4",
+            "D6"
+          ]
+        },
+        {
+          "heading": "Influence depends on the contrast",
+          "argument": "Cook’s distance measures the squared change across all original fitted values, scaled by p and the full-fit residual variance s².",
+          "equations": [
+            "Dᵢ = ‖X(β̂ − β̂_{−i})‖² / (p s²)"
+          ],
+          "implication": "For a specific contrast c, examine cᵀ(β̂ − β̂_{−i}) directly. Several observations can support one another and mask individual influence. Removing a whole subject or site may be the relevant sensitivity analysis when rows share a sampling unit.",
+          "refs": [
+            "T4",
+            "A14"
+          ]
+        }
+      ],
+      "caseTitle": "A small residual with high influence"
+    },
+    {
+      "id": 13,
+      "title": "Reference levels and estimable contrasts",
+      "lead": "Changing the reference category changes the coefficient basis. Predictions and the uncertainty of a fixed estimable contrast survive an invertible recoding if the model space and covariance transform with it.",
+      "sections": [
+        {
+          "heading": "A coefficient is a coordinate",
+          "argument": "With an intercept and K mutually exclusive categories, the K indicator columns sum to the intercept. Omitting one indicator imposes a reference convention. Sum coding uses a different basis. Let A be invertible and let the new design be Z = XA.",
+          "equations": [
+            "γ = A^{−1}β  Zγ = Xβ",
+            "Var(γ̂) = A^{−1} Var(β̂) (A^{−1})ᵀ"
+          ],
+          "implication": "Least squares projects onto the same column space in either basis. A test that the intercept equals zero usually changes meaning because it now concerns a different baseline. A joint test of the same group subspace is invariant.",
+          "refs": [
+            "A8",
+            "A16"
+          ]
+        },
+        {
+          "heading": "The estimable quantity",
+          "argument": "For two covariate profiles x_{a} and x_{b}, let c = x_{a} − x_{b}. The adjusted difference uses all columns that change, including interactions. Its uncertainty includes covariances between coefficients.",
+          "equations": [
+            "Δ̂ = cᵀβ̂  SE(Δ̂) = √(cᵀ V̂ c)",
+            "cᵀβ = (Aᵀc)ᵀγ"
+          ],
+          "implication": "In a rank-deficient design, cᵀβ is identifiable only if c is orthogonal to every vector in the null space of X. A software constraint can assign a number to an absent cell without providing information about that cell.",
+          "refs": [
+            "A8",
+            "A9"
+          ]
+        },
+        {
+          "heading": "When recoding changes predictions",
+          "argument": "A penalty supplies extra geometry. Preserving a penalty P on the old slopes requires applying it after transforming back to the old coefficients.",
+          "equations": [
+            "P(β) = P(Aγ)"
+          ],
+          "implication": "Applying a fresh Euclidean penalty to γ instead changes the objective unless the transformation preserves the penalized norm and intercept convention. Treatment coding can shrink each level toward a chosen baseline. A symmetric penalty on deviations from the group mean expresses a different assumption.",
+          "refs": [
+            "A27",
+            "A16"
+          ]
+        }
+      ],
+      "caseTitle": "Reference categories under ridge"
+    },
+    {
+      "id": 14,
+      "title": "Missingness, imputation and validation",
+      "lead": "A fold-specific imputer protects the evaluation boundary. Identifying a complete-data parameter requires a separate argument about why values are missing.",
+      "sections": [
+        {
+          "heading": "What the missingness pattern identifies",
+          "argument": "Let R record which entries of a data vector W were observed. Split W into observed and missing components under that pattern. Missing at random restricts the conditional distribution of R given the complete data.",
+          "equations": [
+            "P(R | W_{obs}, W_{mis}) = P(R | W_{obs})"
+          ],
+          "implication": "With distinct model parameters and appropriate regularity, this permits likelihood inference for the data model without modeling the response process. Missing completely at random is stronger. Dependence on unobserved values after conditioning requires additional assumptions and sensitivity analysis. Observed records alone generally cannot distinguish these mechanisms.",
+          "refs": [
+            "T5"
+          ]
+        },
+        {
+          "heading": "Prediction with a missing predictor",
+          "argument": "Under squared loss the optimal prediction averages over the unknown input given the available predictors and the pattern R. Write m for the conditional response mean with the missing covariate restored.",
+          "equations": [
+            "E[Y | W_{obs}, R] = E[m(W, R) | W_{obs}, R]"
+          ],
+          "implication": "For nonlinear m, substituting the conditional mean of W generally differs from averaging predictions. A constant replacement also suppresses variability. A missingness indicator allows an intercept shift but does not reconstruct the missing distribution. A change in testing policy can destroy the predictive association with R.",
+          "refs": [
+            "A17",
+            "A5"
+          ]
+        },
+        {
+          "heading": "Preprocessing belongs to the estimator",
+          "argument": "Let T_{−k} include imputation and scaling fitted without validation fold k. Fit f_{−k} on the transformed training observations and freeze both operations before scoring.",
+          "equations": [
+            "ŷᵢ = f_{−k}(T_{−k}(xᵢ)) for i in fold k"
+          ],
+          "implication": "If imputation rules are tuned, learn them again in every inner split. A training outcome may inform a joint inferential model. A prospective prediction procedure must still operate when the new outcome is unavailable. Evaluation should reproduce that information boundary.",
+          "refs": [
+            "A5",
+            "A16"
+          ]
+        }
+      ],
+      "caseTitle": "A sensor missing one reading"
+    },
+    {
+      "id": 15,
+      "title": "Interactions and conditional slopes",
+      "lead": "An interaction specifies how a contrast varies with another predictor on a chosen scale. Centering moves the reference point. A nonlinear inverse link can create variation in a response-scale contrast without a product term.",
+      "sections": [
+        {
+          "heading": "The contrast as a function",
+          "argument": "For a binary indicator G and a continuous x, specify a linear predictor η with a product term. The coefficient on G is its contrast only at x = 0. The product coefficient compares the two slopes.",
+          "equations": [
+            "η = β₀ + β₁x + β₂G + β₃xG",
+            "η(x, 1) − η(x, 0) = β₂ + β₃x"
+          ],
+          "implication": "With x centered at c, the coefficient on G becomes β₂ + cβ₃. Keeping both lower-order terms makes this change a reparameterization. Omitting one can turn centering into a change of model space.",
+          "refs": [
+            "A9",
+            "A15"
+          ]
+        },
+        {
+          "heading": "Uncertainty away from the origin",
+          "argument": "Let V̂ be the fitted coefficient covariance, indexed from zero. The variance of the estimated group contrast is a quadratic function of x.",
+          "equations": [
+            "Estimated Var(Δ̂(x)) = V̂₂₂ + 2xV̂₂₃ + x²V̂₃₃"
+          ],
+          "implication": "The covariance term can move the point of greatest precision away from zero. A pointwise interval at a prespecified x does not provide simultaneous coverage over a searched range. If the groups scarcely overlap there, a precise model-based difference may depend heavily on extrapolation.",
+          "refs": [
+            "A10",
+            "A8"
+          ]
+        },
+        {
+          "heading": "An interaction on the response scale",
+          "argument": "For inverse link g^{−1} = h, the difference in predicted means depends on both linear predictors. Define η₀ = β₀ + β₁x.",
+          "equations": [
+            "Δ_{mean}(x) = h(η₀ + β₂ + β₃x) − h(η₀)"
+          ],
+          "implication": "With a log link and β₃ = 0, the mean ratio is constant at exp(β₂) while the absolute difference scales with the baseline mean. A scientific claim of effect modification must specify the contrast and population being averaged over.",
+          "refs": [
+            "A18",
+            "A19"
+          ]
+        }
+      ],
+      "caseTitle": "Time for an extra color bundle"
+    },
+    {
+      "id": 16,
+      "title": "Links, variance functions and fitting",
+      "lead": "The link determines how predictors change the conditional mean. The variance function and the derivative of the inverse link jointly determine how much each row contributes to estimating a coefficient.",
+      "sections": [
+        {
+          "heading": "From the likelihood to the mean",
+          "argument": "For independent responses in an exponential dispersion family, write θ for the natural parameter, b for the cumulant function and φ for dispersion. Suppress observation weights. Differentiating the normalization identity once and twice yields the first two moments.",
+          "equations": [
+            "log f(y) = [yθ − b(θ)]/φ + c(y,φ)",
+            "μ = b′(θ)  Var(Y) = φ b″(θ) = φ V(μ)"
+          ],
+          "implication": "A generalized linear model sets g(μᵢ) = ηᵢ = xᵢᵀβ. The canonical link sets ηᵢ = θᵢ, simplifying the score. Other links can express a more useful contrast if their inverse respects the admissible mean range.",
+          "refs": [
+            "T6",
+            "A18"
+          ]
+        },
+        {
+          "heading": "Iteratively reweighted least squares",
+          "argument": "Let dᵢ = dμᵢ/dηᵢ. Applying the chain rule to the log likelihood gives the score U. A Fisher scoring step uses expected curvature to regress a local working response z on X.",
+          "equations": [
+            "U = Σᵢ xᵢ dᵢ(yᵢ − μᵢ)/[φ V(μᵢ)]",
+            "zᵢ = ηᵢ + (yᵢ − μᵢ)/dᵢ  wᵢ = dᵢ²/[φ V(μᵢ)]"
+          ],
+          "implication": "Solving XᵀWX β_{new} = XᵀWz and updating the means iterates the local approximation. For a Bernoulli logit, dᵢ = V(μᵢ) = μᵢ(1 − μᵢ). Near-certain predictions can contribute little curvature even with many observations.",
+          "refs": [
+            "T6",
+            "A18"
+          ]
+        },
+        {
+          "heading": "Robustness of the estimating equation",
+          "argument": "At a correct mean, each residual has conditional expectation zero. Replacing the variance function with a positive working variance can preserve that property. For row scores uᵢ, let A be the negative sum of their derivatives with respect to βᵀ.",
+          "equations": [
+            "V̂(β̂) = A^{−1} (Σᵢ uᵢuᵢᵀ) (A^{−1})ᵀ"
+          ],
+          "implication": "Under independence and regularity this sandwich covariance allows variance misspecification. A wrong link can shift the score root itself. With independent clusters the middle term uses outer products of cluster sums. A single dispersion multiplier cannot reproduce those cross-products.",
+          "refs": [
+            "T27",
+            "T19",
+            "A19"
+          ]
+        }
+      ],
+      "caseTitle": "An additive or multiplicative change"
+    },
+    {
+      "id": 17,
+      "title": "Conditional odds and marginal risks",
+      "lead": "A common odds ratio produces different risk differences at different baseline risks. Averaging over prognostic factors can also change the odds ratio, even if exposure and those factors are independent.",
+      "sections": [
+        {
+          "heading": "From log odds to absolute risk",
+          "argument": "In a logistic model with binary exposure a, write logit p(a,z) = η(z) + βa. Hold z fixed and let p₀ and p₁ be the two probabilities. Exponentiating the contrast gives the conditional odds ratio r = exp(β).",
+          "equations": [
+            "p₁ = r p₀ / [1 + (r − 1)p₀]",
+            "p₁ − p₀ = (r − 1)p₀(1 − p₀) / [1 + (r − 1)p₀]"
+          ],
+          "implication": "At either probability boundary the risk difference approaches zero for any fixed finite β. For a continuous predictor entering linearly with slope b, the local probability derivative is b p(1 − p). A finite change requires the inverse link at both endpoints.",
+          "refs": [
+            "A21",
+            "A18"
+          ]
+        },
+        {
+          "heading": "Standardization and noncollapsibility",
+          "argument": "To compare populations at a common covariate distribution, choose nonnegative weights wᵢ summing to one. Predict under each exposure value at every zᵢ, then average on the probability scale.",
+          "equations": [
+            "Pₐ = Σᵢ wᵢ p(a,zᵢ)",
+            "OR_{marginal} = [P₁/(1 − P₁)] / [P₀/(1 − P₀)]"
+          ],
+          "implication": "The logit of an average generally differs from an average logit. Even with identical covariate distributions across arms, the marginal odds ratio can differ from exp(β). A change after adjustment alone therefore cannot establish confounding.",
+          "refs": [
+            "T7",
+            "A3"
+          ]
+        },
+        {
+          "heading": "When the likelihood has no finite optimum",
+          "argument": "For binary yᵢ and design vector xᵢ, a direction v satisfying the strict inequalities below separates the two outcome classes. Scaling its coefficient increases every observed-class probability toward one.",
+          "equations": [
+            "(2yᵢ − 1) xᵢᵀv > 0 for all i"
+          ],
+          "implication": "With weak inequalities and some strict improvements, a separating direction can still prevent a finite optimum. Large estimates and vanishing information then undermine Wald intervals. A penalty can stabilize estimation, but extrapolated probabilities depend on that choice and support remains limited.",
+          "refs": [
+            "T8",
+            "A22"
+          ]
+        }
+      ],
+      "caseTitle": "Doubling the odds at five baselines"
+    },
+    {
+      "id": 18,
+      "title": "Binary links and interval hazards",
+      "lead": "Logit, probit and complementary log-log links can agree near a reference risk and diverge sharply in the tails. The complementary log-log link also follows directly from grouping continuous event times into intervals.",
+      "sections": [
+        {
+          "heading": "The same predictor on three scales",
+          "argument": "Let η = xᵀβ. Denote the standard normal distribution function by Φ. The three inverse links map the real line to a probability, with different symmetry and reference values.",
+          "equations": [
+            "Logit p = 1/(1 + exp(−η))",
+            "Probit p = Φ(η)",
+            "Complementary log-log p = 1 − exp[−exp(η)]"
+          ],
+          "implication": "Logit and probit obey p(−η) = 1 − p(η). The third link gives 1 − exp(−1) at η = 0 and approaches one much faster than it approaches zero at the opposite extreme. Reversing the event coding changes its functional form.",
+          "refs": [
+            "A18",
+            "A19",
+            "A23"
+          ]
+        },
+        {
+          "heading": "Local calibration of the slope",
+          "argument": "Compare local response derivatives at a common probability p. Write ϕ for the standard normal density and q = 1 − p. A predictor entering linearly with coefficient βⱼ has derivative βⱼ times the inverse-link derivative.",
+          "equations": [
+            "dp/dη = pq or ϕ(Φ^{−1}(p)) or −q log q"
+          ],
+          "implication": "The factors have the same order as the links above. Matching derivatives at one reference probability gives only a local coefficient conversion. Compare fitted risks over the relevant covariate range and inspect calibration at the extremes where decisions depend on them.",
+          "refs": [
+            "A18",
+            "A23"
+          ]
+        },
+        {
+          "heading": "Discrete intervals under proportional hazards",
+          "argument": "Suppose hazards equal h₀(t) exp(xᵀβ) with x constant within interval j. Let ΔH₀ⱼ be its integrated baseline hazard. Conditional on survival to the start, the interval event probability pⱼ follows from the survival ratio.",
+          "equations": [
+            "1 − pⱼ = exp[−ΔH₀ⱼ exp(xᵀβ)]",
+            "log[−log(1 − pⱼ)] = log ΔH₀ⱼ + xᵀβ"
+          ],
+          "implication": "An interval-specific intercept absorbs the baseline increment. A log-duration offset alone presumes a corresponding constant rate within the interval with its baseline rate modeled separately. This interpretation requires correctly formed at-risk records and appropriate handling of censoring.",
+          "refs": [
+            "T29",
+            "B54"
+          ]
+        }
+      ],
+      "caseTitle": "Three probabilities at the origin"
+    },
+    {
+      "id": 19,
+      "title": "Poisson rates and exposure offsets",
+      "lead": "A log-exposure offset fixes the elasticity of the expected count with respect to exposure at one. Estimating a free coefficient for log exposure poses a different model.",
+      "sections": [
+        {
+          "heading": "Units and the linear predictor",
+          "argument": "For unit i observed over positive exposure Tᵢ, let rᵢ be the expected event rate per exposure unit. Under proportional accrual and a log-linear rate, the conditional count mean μᵢ is",
+          "equations": [
+            "μᵢ = Tᵢ rᵢ  log μᵢ = log Tᵢ + xᵢᵀβ"
+          ],
+          "implication": "A unit increase in predictor j multiplies the rate by exp(βⱼ) with other predictors fixed and no interactions. Changing all exposure units by the same factor shifts the intercept. Zero exposure has no finite log offset and supplies no rate information under this model.",
+          "refs": [
+            "A24",
+            "A32"
+          ]
+        },
+        {
+          "heading": "Pooling exposure in the likelihood",
+          "argument": "For independent Poisson counts with common rate r, retain the likelihood terms that depend on r. Differentiating with respect to log r equates total observed and expected counts.",
+          "equations": [
+            "ℓ(r) = (Σᵢ yᵢ) log r − r Σᵢ Tᵢ + constant",
+            "r̂ = Σᵢ yᵢ / Σᵢ Tᵢ"
+          ],
+          "implication": "This is an exposure-weighted average of the observed rates. An unweighted average answers a different aggregation question when true rates vary. With all counts zero the maximum occurs at r = 0 and the fitted log rate has no finite maximum.",
+          "refs": [
+            "T6",
+            "A18",
+            "A32"
+          ]
+        },
+        {
+          "heading": "Checking the accrual model",
+          "argument": "Twice the log-likelihood gap from a saturated Poisson model gives the deviance. Take the first term as zero when yᵢ = 0.",
+          "equations": [
+            "D = 2 Σᵢ [yᵢ log(yᵢ/μ̂ᵢ) − (yᵢ − μ̂ᵢ)]"
+          ],
+          "implication": "Systematic deviations with exposure can reflect changing rates during observation or exposure that ends in response to an event. Split follow-up where the rate changes. Repeated intervals per unit can require clustered uncertainty. A dispersion correction alone cannot repair a biased exposure denominator.",
+          "refs": [
+            "A20",
+            "T27",
+            "T19"
+          ]
+        }
+      ],
+      "caseTitle": "Two estimates of a rate ratio"
+    },
+    {
+      "id": 20,
+      "title": "Dispersion and positive outcomes",
+      "lead": "The same mean model can accompany several variance laws. Extra-Poisson counts, positive continuous responses and a Gaussian model for log duration imply different likelihoods and different interpretations after transformation.",
+      "sections": [
+        {
+          "heading": "Random rates generate quadratic variance",
+          "argument": "Let Y conditional on a latent rate Λ be Poisson with mean Λ. Suppose E[Λ | x] = μ and Var(Λ | x) = αμ². The two parts of total variance are the average sampling variance and variation between rates.",
+          "equations": [
+            "Var(Y | x) = E[Λ | x] + Var(Λ | x)",
+            "Var(Y | x) = μ + αμ²"
+          ],
+          "implication": "A gamma mixing distribution gives the negative binomial NB2 model. A quasi-Poisson specification uses φμ instead. Estimating a common scale preserves the Poisson mean score root. Quadratic variance downweights large means differently and can change fitted slopes.",
+          "refs": [
+            "A18",
+            "A32"
+          ]
+        },
+        {
+          "heading": "Separating spread from structure",
+          "argument": "For independent rows and p fitted mean parameters, a Pearson estimate under a quasi-Poisson variance uses the residuals relative to the working standard deviation.",
+          "equations": [
+            "φ̂ = Σᵢ (yᵢ − μ̂ᵢ)²/μ̂ᵢ ÷ (n − p)"
+          ],
+          "implication": "A large value can reflect unmodeled heterogeneity, correlation or an incorrect mean. Excess zeros relative to one Poisson fit do not identify a separate zero-generating process. Compare conditional residual patterns and observed zero frequencies against predictions under the alternative model.",
+          "refs": [
+            "T27",
+            "A18",
+            "A19"
+          ]
+        },
+        {
+          "heading": "Log mean versus mean log duration",
+          "argument": "For strictly positive Y a gamma model can use log E[Y | x] = η with variance φμ². If instead log Y is Gaussian with mean η and variance σ²(x), the normal moment-generating function gives",
+          "equations": [
+            "median(Y | x) = exp(η)",
+            "E[Y | x] = exp[η + σ²(x)/2]"
+          ],
+          "implication": "Exponentiating a fitted log outcome then targets a median. When log variance changes with x, a single retransformation factor fails across groups. Genuine zeros require additional structure. A two-part mean multiplies the probability of a positive value by its conditional positive mean.",
+          "refs": [
+            "A25",
+            "A18"
+          ]
+        }
+      ],
+      "caseTitle": "A mean or a median duration"
+    },
+    {
+      "id": 21,
+      "title": "Prediction risk, bias and variance",
+      "lead": "A small training residual can coexist with high prediction risk. Repeating the entire fit separates systematic error from sensitivity to the training sample. Reusing outcomes to judge their own fitted values adds optimism.",
+      "sections": [
+        {
+          "heading": "A decomposition at fixed input",
+          "argument": "For an independent future response Y at x, let m = E[Y | x], σ² = Var(Y | x) and f be the prediction trained on random data D. Write a = E_{D}[f(x)]. Insert m and a into the prediction error.",
+          "equations": [
+            "Y − f(x) = (Y − m) + (m − a) + (a − f(x))",
+            "E[(Y − f(x))² | x] = σ² + (a − m)² + Var_{D}(f(x))"
+          ],
+          "implication": "The random deviations have zero mean and are independent here, so the cross terms vanish. The squared bias and variance refer to repetitions of all fitting steps, including feature selection. Holding a selected model fixed changes the experiment.",
+          "refs": [
+            "A26",
+            "D24"
+          ]
+        },
+        {
+          "heading": "When shrinkage reduces risk",
+          "argument": "Suppose an unbiased estimate Z of a scalar signal θ has variance v. Replacing Z with cZ, for fixed c between zero and one, makes the trade-off explicit.",
+          "equations": [
+            "E[(cZ − θ)²] = (1 − c)²θ² + c²v",
+            "c* = θ²/(θ² + v) if θ² + v > 0"
+          ],
+          "implication": "Small signal relative to sampling noise favors stronger shrinkage. The optimum depends on an unknown quantity and serves as a reference. Tuning c on the sample changes the bias and variance because c and Z then vary together.",
+          "refs": [
+            "T9",
+            "A26"
+          ]
+        },
+        {
+          "heading": "Training error and effective complexity",
+          "argument": "Hold the design fixed. Compare mean squared training error with error on independent replicate responses at those same inputs. Expanding both squares leaves a covariance term. For a fixed linear smoother ŷ = Sy and error covariance σ²I,",
+          "equations": [
+            "E[replicate error − training error] = 2 Σᵢ Cov(yᵢ,ŷᵢ)/n",
+            "2 Σᵢ Cov(yᵢ,ŷᵢ)/n = 2σ² tr(S)/n"
+          ],
+          "implication": "The trace measures sensitivity to training outcomes. Searching over smoothers using y can add sensitivity beyond the selected trace. Prediction at fresh random inputs also includes changes in the design.",
+          "refs": [
+            "T30",
+            "D25"
+          ]
+        }
+      ],
+      "caseTitle": "Repeated fits at one input"
+    },
+    {
+      "id": 22,
+      "title": "Ridge regression in singular directions",
+      "lead": "Ridge shrinks coefficients most strongly where the design supplies the least information. The penalty resolves nonuniqueness and lowers variance in those directions at the cost of bias.",
+      "sections": [
+        {
+          "heading": "Minimizing the penalized error",
+          "argument": "Minimize RSS/(2n) + λ‖b‖²/2 with λ > 0 and a free intercept. Its derivative gives â = ȳ − x̄ᵀb. Substitute that value and denote the centered predictors and response by X and y.",
+          "equations": [
+            "Q(b) = ‖y − Xb‖²/(2n) + λ bᵀb/2",
+            "∇Q = Xᵀ(Xb − y)/n + λb",
+            "β̂ = (XᵀX + nλI)^{−1}Xᵀy"
+          ],
+          "implication": "The Hessian XᵀX/n + λI is positive definite even with duplicate predictors. Multiplying Q by 2n gives the unscaled convention RSS + α‖b‖² with α = nλ. Rescaling individual columns changes the relative costs of their slopes.",
+          "refs": [
+            "T9",
+            "A27",
+            "D8"
+          ]
+        },
+        {
+          "heading": "A separate filter for each direction",
+          "argument": "Let X = UDVᵀ have positive singular values dⱼ. In direction vⱼ the least squares estimate is uⱼᵀy/dⱼ. The ridge solution scales that estimate by a factor sⱼ.",
+          "equations": [
+            "sⱼ = dⱼ²/(dⱼ² + nλ)",
+            "β̂ = Σⱼ sⱼ vⱼ (uⱼᵀy/dⱼ)"
+          ],
+          "implication": "Two similar columns can have a stable sum and an unstable difference. Ridge attenuates the difference more strongly. Directions with exactly zero information receive zero coefficient in this basis. The effective degrees of freedom for fitted values are 1 + Σⱼ sⱼ including the intercept.",
+          "refs": [
+            "T9",
+            "A33"
+          ]
+        },
+        {
+          "heading": "Risk depends on signal alignment",
+          "argument": "Assume a correct linear mean and error covariance σ²I before centering. For a true coefficient θⱼ = vⱼᵀβ along an observed direction, the conditional mean squared estimation error is",
+          "equations": [
+            "MSEⱼ = (1 − sⱼ)² θⱼ² + sⱼ² σ²/dⱼ²"
+          ],
+          "implication": "Large signal in a weak direction can make aggressive shrinkage costly. Prediction risk also weights these errors by the future inputs. Select λ on validation units that reflect this target and refit the scaling in every training fold.",
+          "refs": [
+            "T9",
+            "A6"
+          ]
+        }
+      ],
+      "caseTitle": "A penalty on one standardized slope"
+    },
+    {
+      "id": 23,
+      "title": "Lasso and zero coefficients",
+      "lead": "The corner of the absolute-value penalty gives an interval of admissible scores at zero. A predictor can remain excluded even with nonzero residual correlation. Exclusion need not persist under a new sample or a change of basis.",
+      "sections": [
+        {
+          "heading": "Optimality at the corner",
+          "argument": "Use centered X and y with an unpenalized intercept removed. Let r = y − Xβ̂. At a minimum, the residual score xⱼᵀr/n must lie in λ times the subgradient of the absolute value, the set of supporting slopes.",
+          "equations": [
+            "Q(b) = ‖y − Xb‖²/(2n) + λ Σⱼ |bⱼ|",
+            "xⱼᵀr/n = λ sign(β̂ⱼ) if β̂ⱼ ≠ 0",
+            "|xⱼᵀr/n| ≤ λ if β̂ⱼ = 0"
+          ],
+          "implication": "These conditions are sufficient by convexity. At the all-zero fit r = y. Thus λ_{max} = maxⱼ |xⱼᵀy|/n is the smallest nonnegative penalty admitting that fit. The threshold depends on column scales.",
+          "refs": [
+            "T10",
+            "A27"
+          ]
+        },
+        {
+          "heading": "Soft thresholding a partial residual",
+          "argument": "Restore column j to the residual, rⱼ = y − Σ_{k≠j} xₖbₖ. Set z = xⱼᵀrⱼ/n and a = xⱼᵀxⱼ/n > 0. Completing the square in bⱼ leaves a quadratic plus an absolute value.",
+          "equations": [
+            "q(t) = at²/2 − zt + λ|t| + constant",
+            "bⱼ ← sign(z) max(|z| − λ, 0) / a"
+          ],
+          "implication": "The two half-line minima meet at zero when |z| ≤ λ. For orthogonal columns the updates decouple. With correlated predictors every update can change another partial residual, so thresholding each marginal slope once generally fails.",
+          "refs": [
+            "A27",
+            "T10"
+          ]
+        },
+        {
+          "heading": "Unique predictions and uncertain support",
+          "argument": "Strict convexity in the fitted vector forces any two minimizers to have identical training predictions. For duplicate predictors and fixed positive slope sum c, every nonnegative split has the same cost.",
+          "equations": [
+            "|t| + |c − t| = c for 0 ≤ t ≤ c"
+          ],
+          "implication": "The selected variables can differ despite equal predictions. Conventional intervals after selecting and refitting variables ignore the selection event. Selective inference requires assumptions about the noise, design and selection rule, including how λ was chosen.",
+          "refs": [
+            "T10",
+            "T11",
+            "A28"
+          ]
+        }
+      ],
+      "caseTitle": "A slope at the threshold"
+    },
+    {
+      "id": 24,
+      "title": "Elastic net and penalty selection",
+      "lead": "The L1 component creates exact zeros. A positive quadratic component makes the coefficient solution unique and couples the estimates of similar predictors. The mixing fraction and the total penalty have distinct roles.",
+      "sections": [
+        {
+          "heading": "A threshold followed by shrinkage",
+          "argument": "Center X and y, leaving the intercept unpenalized. In this convention λ ≥ 0 controls penalty size and α in [0,1] controls the L1 share. For a column with mean square one, let z be its inner product with the partial residual divided by n.",
+          "equations": [
+            "P(b) = λ[α Σⱼ |bⱼ| + (1 − α)‖b‖²/2]",
+            "bⱼ ← sign(z) max(|z| − λα, 0) / [1 + λ(1 − α)]"
+          ],
+          "implication": "The update minimizes RSS/(2n) + P in that coordinate. Setting α = 0 recovers ridge and α = 1 recovers lasso. Matching numerical λ across mixtures does not match sparsity or effective complexity.",
+          "refs": [
+            "A27",
+            "T11",
+            "D9"
+          ]
+        },
+        {
+          "heading": "Why correlated predictors group",
+          "argument": "For λ > 0 and α < 1 the quadratic term makes the objective strongly convex. If two standardized slopes are active with the same sign, subtract their stationarity equations. Their absolute-value derivatives cancel, leaving the fitted residual r.",
+          "equations": [
+            "λ(1 − α)(β̂ⱼ − β̂ₖ) = (xⱼ − xₖ)ᵀr/n",
+            "|β̂ⱼ − β̂ₖ| ≤ √[2(1 − ρ)] ‖r‖ / [√n λ(1 − α)]"
+          ],
+          "implication": "Here ρ = xⱼᵀxₖ/n. Identical columns receive equal coefficients. The bound weakens near the lasso limit. Similarity of estimated slopes alone does not identify shared mechanism or interchangeable predictors outside the training distribution.",
+          "refs": [
+            "T11",
+            "A27"
+          ]
+        },
+        {
+          "heading": "Choosing a point on the path",
+          "argument": "Compare mixtures on the same inner folds with training-only preprocessing. For a fixed α, write L for mean validation loss and λ* for its minimizer. A common rule picks the largest λ satisfying",
+          "equations": [
+            "L(λ) ≤ L(λ*) + SE[L(λ*)]"
+          ],
+          "implication": "This favors stronger regularization when the loss curve is flat. Correlated fold errors make the reported standard error a heuristic tolerance. An outer evaluation must repeat the mixture search and the choice of rule to measure their combined performance.",
+          "refs": [
+            "A29",
+            "A6",
+            "A5"
+          ]
+        }
+      ],
+      "caseTitle": "Five-fold selection along a penalty path"
+    },
+    {
+      "id": 25,
+      "title": "Dimension reduction and prediction",
+      "lead": "A direction of high predictor variance can carry almost no information about the response. Principal component regression and partial least squares choose their directions using different optimization criteria.",
+      "sections": [
+        {
+          "heading": "Variance preserved by the projection",
+          "argument": "For a centered training matrix X, write X = UDVᵀ with singular values in descending order. The unit vector maximizing the sum of squares of projected inputs is a leading eigenvector of XᵀX. Subsequent directions are constrained to be orthogonal.",
+          "equations": [
+            "max_{‖w‖=1} ‖Xw‖² = d₁²",
+            "‖X − X VₖVₖᵀ‖²_{F} = Σ_{j>k} dⱼ²"
+          ],
+          "implication": "Vₖ contains the first k right singular vectors and the subscript F sums squared entries. This criterion minimizes reconstruction error among rank-k approximations. Changing measurement units can change the retained subspace, and no outcome enters the criterion.",
+          "refs": [
+            "T12",
+            "A30"
+          ]
+        },
+        {
+          "heading": "Hard truncation versus continuous shrinkage",
+          "argument": "Regress centered y on the retained scores XVₖ, restricting k to positive singular values. Orthogonality gives a sum of orthogonal projections.",
+          "equations": [
+            "β̂_{PCR} = Σ_{j≤k} vⱼ (uⱼᵀy)/dⱼ",
+            "ŷ_{PCR} = Uₖ Uₖᵀ y"
+          ],
+          "implication": "Principal component regression gives each retained direction full weight and the rest zero. Ridge weights direction j by dⱼ²/(dⱼ² + nλ). A discarded component with small dⱼ can have large uⱼᵀy. Explained predictor variance alone cannot select k for prediction.",
+          "refs": [
+            "T12",
+            "T9"
+          ]
+        },
+        {
+          "heading": "Using outcome covariance",
+          "argument": "With one centered outcome, a first partial least squares direction maximizes squared sample covariance between Xw and y over unit w. By Cauchy–Schwarz, when Xᵀy ≠ 0 a maximizing direction is",
+          "equations": [
+            "w = Xᵀy / ‖Xᵀy‖"
+          ],
+          "implication": "This direction can capture predictive variation early and can also align with noise. Fit centering, scaling and the rotation inside the training split. Select component count inside validation and evaluate the full pipeline on independent units. Refitting a supervised projection after seeing test responses invalidates the comparison.",
+          "refs": [
+            "A30",
+            "A5",
+            "A31"
+          ]
+        }
+      ],
+      "caseTitle": "A signal in the second component"
+    },
+    {
+      "id": 26,
+      "title": "Interpolation and out-of-sample risk",
+      "lead": "An interpolating fit determines the response at observed inputs. Between those inputs, two interpolants with zero training error can have very different curvature and sensitivity to noise.",
+      "sections": [
+        {
+          "heading": "A family of indistinguishable fits",
+          "argument": "Suppose f passes through all pairs (xᵢ,yᵢ) at distinct scalar inputs. Adding any function that vanishes on the design preserves the entire residual vector. A polynomial construction makes the freedom explicit.",
+          "equations": [
+            "fₐ(x) = f(x) + a ∏ᵢ (x − xᵢ)",
+            "fₐ(xᵢ) = yᵢ for every a"
+          ],
+          "implication": "Away from the observed values the size and sign of the perturbation are unrestricted. A basis, penalty, bandwidth or fitting algorithm implicitly selects one continuation. New observations near the gaps are informative precisely because the training errors cannot distinguish these choices.",
+          "refs": [
+            "B1",
+            "D25"
+          ]
+        },
+        {
+          "heading": "The cost of local instability",
+          "argument": "For weights wᵢ(x) depending on the design alone, write the prediction as w(x)ᵀy. Under independent errors of common variance σ², let m be the vector of true training means and m(x) the mean at the new input.",
+          "equations": [
+            "Bias(x) = w(x)ᵀm − m(x)",
+            "Var[f̂(x) | X] = σ² Σᵢ wᵢ(x)²"
+          ],
+          "implication": "Averaging drives variance down when the weights are diffuse. Even weights summing to one can have very large squared norm when positive and negative contributions cancel. A prediction far from support can be unstable despite excellent agreement at training inputs.",
+          "refs": [
+            "A26",
+            "T30"
+          ]
+        },
+        {
+          "heading": "Diagnosing overfitting by risk",
+          "argument": "Define risk at training size n by averaging the loss over new training samples D and independent deployment units Z. Use a split that respects the deployment boundary when units are dependent or time ordered.",
+          "equations": [
+            "Rₙ = E_{D,Z}[L(Z, f̂_{D})]"
+          ],
+          "implication": "Overfitting becomes visible when a reduction in training loss accompanies worse performance on relevant unseen data. Interpolation alone does not imply that ordering. Validation curves can have multiple minima. Selecting one by repeated inspection requires an additional assessment to estimate the selected procedure’s risk.",
+          "refs": [
+            "B1",
+            "A6",
+            "B39"
+          ]
+        }
+      ],
+      "caseTitle": "A curve between arrival times"
+    },
+    {
+      "id": 27,
+      "title": "Local regression and smoothing splines",
+      "lead": "Local regression controls which observations contribute to a fit. Smoothing splines penalize curvature across the entire domain. Both can be compared through the sensitivity of fitted values to the observed responses.",
+      "sections": [
+        {
+          "heading": "Local linear weights near a boundary",
+          "argument": "At target x let uᵢ = xᵢ − x and choose nonnegative proximity weights wᵢ. Minimize Σᵢ wᵢ(yᵢ − a − buᵢ)². With Sⱼ = Σᵢ wᵢuᵢʲ and a nonsingular local design, solving the two normal equations gives",
+          "equations": [
+            "â = Σᵢ ℓᵢ yᵢ",
+            "ℓᵢ = wᵢ(S₂ − uᵢ S₁)/(S₀ S₂ − S₁²)"
+          ],
+          "implication": "The equivalent weights sum to one and satisfy Σᵢ ℓᵢuᵢ = 0. They reproduce a line even at a one-sided boundary. Negative weights can be necessary there. A narrow span with few distinct inputs makes the denominator small and the estimate unstable.",
+          "refs": [
+            "T13",
+            "B2"
+          ]
+        },
+        {
+          "heading": "Curvature and the unpenalized subspace",
+          "argument": "A cubic smoothing spline minimizes squared error plus a penalty on the second derivative. With distinct inputs and positive λ, the minimizer is a natural cubic spline with knots at the observed inputs.",
+          "equations": [
+            "Q(f) = Σᵢ [yᵢ − f(xᵢ)]² + λ ∫ [f″(t)]² dt"
+          ],
+          "implication": "The penalty vanishes for affine functions. As λ increases the fit approaches least squares on that subspace. In an additive predictor, centering each smooth separates it from the intercept. An additive shift alone cannot move the location of a seasonal peak.",
+          "refs": [
+            "B3",
+            "B4"
+          ]
+        },
+        {
+          "heading": "Complexity without counting knots",
+          "argument": "For a fixed smoothing parameter let ŷ = Sy. In penalized least squares with the same basis and penalty after deletion, a rank-one update gives the left-out residual. Replacing individual leverages by their mean leads to generalized cross-validation.",
+          "equations": [
+            "e_{−i} = (yᵢ − ŷᵢ)/(1 − Sᵢᵢ)",
+            "GCV = (RSS/n)/[1 − tr(S)/n]²"
+          ],
+          "implication": "The trace measures effective degrees of freedom. An average leverage can hide isolated inputs. The deletion identity needs a nonzero denominator and a well-defined reduced fit. Retuning the smoother or rebuilding adaptive neighborhoods requires repeating those steps.",
+          "refs": [
+            "T32",
+            "B3"
+          ]
+        }
+      ],
+      "caseTitle": "Local fit and leave-one-out error"
+    },
+    {
+      "id": 28,
+      "title": "Tree partitions, forests and boosting",
+      "lead": "A split reduces within-node variation. Averaging randomized trees targets prediction variance. Boosting changes the fitted function iteratively in a direction set by the loss.",
+      "sections": [
+        {
+          "heading": "The gain from one split",
+          "argument": "Within a node, the constant minimizing squared error is the sample mean. Split its n observations into left and right children of sizes nₗ and nᵣ, with means mₗ and mᵣ. Subtracting the two within-child losses from the parent loss gives",
+          "equations": [
+            "Gain = (nₗ nᵣ/n)(mₗ − mᵣ)²"
+          ],
+          "implication": "A small child needs a large mean contrast to compete with a balanced split. Optimizing over many cut points can find large accidental gains. Minimum leaf size and pruning affect both variance and which local contrasts are representable.",
+          "refs": [
+            "B5",
+            "D25"
+          ]
+        },
+        {
+          "heading": "The variance floor of an average",
+          "argument": "For B exchangeable predictions at a fixed input with common variance v and pairwise correlation ρ across training samples and tree randomization, expand the variance of their average into diagonal and cross terms.",
+          "equations": [
+            "Var(F̄) = v/B + (B − 1)ρv/B"
+          ],
+          "implication": "Bootstrap aggregation averages refits on resampled units. A random forest also restricts candidate predictors at each split. This can reduce correlation while weakening individual trees. Increasing B averages away simulation noise but leaves variation shared through the original sample.",
+          "refs": [
+            "T31",
+            "T14",
+            "B6"
+          ]
+        },
+        {
+          "heading": "Fitting successive loss gradients",
+          "argument": "At iteration m compute the negative derivative of loss with respect to each current prediction. Fit a tree hₘ to these pseudo-residuals and scale its step by a learning rate ν and, where used, a line-search coefficient γₘ.",
+          "equations": [
+            "rᵢ = −∂L(yᵢ,F)/∂F at F = F_{m−1}(xᵢ)",
+            "Fₘ = F_{m−1} + ν γₘ hₘ"
+          ],
+          "implication": "For half squared error rᵢ equals the ordinary residual. Other losses change the correction and may require new leaf values. Tune depth, rate and stopping together. An ensemble of constant leaves still lacks a trend beyond the outermost split along one coordinate.",
+          "refs": [
+            "T15",
+            "B6"
+          ]
+        }
+      ],
+      "caseTitle": "One split and a subsequent correction"
+    },
+    {
+      "id": 29,
+      "title": "Quantiles and asymmetric loss",
+      "lead": "An imbalance between the costs of underprediction and overprediction selects a conditional quantile. Linear quantile regression estimates a separate relationship at each probability level, allowing slopes to vary across the outcome distribution.",
+      "sections": [
+        {
+          "heading": "Cost determines the target",
+          "argument": "Write u = y − a. Positive u incurs cost cᵤ per unit and negative u costs cₒ per unit in magnitude. Divide by cᵤ + cₒ to obtain the quantile loss at level τ.",
+          "equations": [
+            "τ = cᵤ/(cᵤ + cₒ)",
+            "ρ_{τ}(u) = u [τ − I(u < 0)]"
+          ],
+          "implication": "For continuous conditional distribution F, differentiating expected loss with respect to a gives F(a | x) − τ. At an atom, a minimizer satisfies F(a− | x) ≤ τ ≤ F(a | x). A whole interval can minimize loss when the distribution has a gap.",
+          "refs": [
+            "T1",
+            "T16"
+          ]
+        },
+        {
+          "heading": "Fitting a quantile surface",
+          "argument": "Restrict the prediction to xᵀb. Splitting each residual into nonnegative positive and negative parts uᵢ and vᵢ converts the convex, piecewise-linear problem into a linear program.",
+          "equations": [
+            "min Σᵢ [τuᵢ + (1 − τ)vᵢ]",
+            "yᵢ − xᵢᵀb = uᵢ − vᵢ  uᵢ, vᵢ ≥ 0"
+          ],
+          "implication": "An intercept-only solution is a sample quantile. With predictors, a misspecified linear surface minimizes average quantile loss within that class. It need not deliver the target fraction below the line at every input.",
+          "refs": [
+            "T16",
+            "B7"
+          ]
+        },
+        {
+          "heading": "Precision and crossing in the tails",
+          "argument": "For iid continuous observations with positive smooth density f at the population quantile q, a small probability error translates to a value error through the derivative 1/f(q) of the inverse distribution. The intercept-only large-sample approximation is",
+          "equations": [
+            "Var(q̂) ≈ τ(1 − τ)/[n f(q)²]"
+          ],
+          "implication": "Sparse tails can make this uncertainty substantial. Regression also depends on the design and conditional density. Separately fitted quantiles may cross. Inspect ordering across the deployment range and assess each level with its own loss before interpreting a pair as an interval.",
+          "refs": [
+            "T16",
+            "T1",
+            "B7"
+          ]
+        }
+      ],
+      "caseTitle": "Late deliveries and asymmetric loss"
+    },
+    {
+      "id": 30,
+      "title": "Split conformal prediction",
+      "lead": "Exchangeable calibration and future scores give a finite-sample coverage bound through ranks. The bound is marginal over future inputs and calibration samples. Individual routes or subgroups can have quite different coverage.",
+      "sections": [
+        {
+          "heading": "A finite-sample rank correction",
+          "argument": "Fit a predictor f without the m calibration observations. For two-sided intervals use scores Rᵢ = |Yᵢ − f(Xᵢ)|. Order them from smallest to largest and append infinity as rank m + 1. For miscoverage level α between zero and one, set",
+          "equations": [
+            "k = ceil[(m + 1)(1 − α)]  q = R_{(k)}",
+            "C(x) = [f(x) − q, f(x) + q]"
+          ],
+          "implication": "Conditional on the trained predictor, exchangeability and absence of ties give the next score a uniform rank among m + 1 scores. Coverage is k/(m + 1). Including ties at the cutoff can raise it. If k = m + 1 the guaranteed interval is unbounded.",
+          "refs": [
+            "T17",
+            "B8"
+          ]
+        },
+        {
+          "heading": "How marginal validity can conceal misses",
+          "argument": "For a partition into groups g, write π_{g} for their probabilities in deployment and c_{g} for the probability of coverage within each group. The marginal guarantee constrains their average.",
+          "equations": [
+            "P[Y ∈ C(X)] = Σ_{g} π_{g} c_{g}"
+          ],
+          "implication": "A rare group can have poor coverage while a common group compensates. Separate calibration within prespecified groups can give groupwise validity under within-group exchangeability. Small group counts can force uninformative widths even at modest nominal coverage.",
+          "refs": [
+            "B8",
+            "T17"
+          ]
+        },
+        {
+          "heading": "Adaptive width and calibration reuse",
+          "argument": "A positive scale estimate s(x) trained independently of calibration outcomes can adapt the interval to heterogeneity. Rank the normalized scores and invert the same rule at the new input.",
+          "equations": [
+            "Rᵢ = |Yᵢ − f(Xᵢ)|/s(Xᵢ)",
+            "C(x) = f(x) ± q s(x)"
+          ],
+          "implication": "A poor scale model can waste width while leaving the rank argument intact. Selecting the score on the same calibration errors can invalidate that argument. Serial dependence and population drift require an assessment of whether the scores remain exchangeable.",
+          "refs": [
+            "B8",
+            "T17"
+          ]
+        }
+      ],
+      "caseTitle": "Coverage on two routes"
+    },
+    {
+      "id": 31,
+      "title": "Repeated measures and precision",
+      "lead": "Additional observations within a person refine that person’s trajectory. Their contribution to the precision of a population mean depends on within-person covariance and on how people enter the sample.",
+      "sections": [
+        {
+          "heading": "The design effect for a mean",
+          "argument": "Suppose G independent people each contribute m measurements with common variance σ² and pairwise correlation ρ within person. There are m diagonal terms and m(m − 1) off-diagonal terms per person in the variance of the sum.",
+          "equations": [
+            "Var(ȳ) = σ²[1 + (m − 1)ρ]/(Gm)",
+            "n_{eff} = Gm / [1 + (m − 1)ρ]"
+          ],
+          "implication": "For fixed positive ρ the effective size approaches G/ρ as m grows. This equivalence concerns the equally weighted mean under balanced exchangeable correlation. A within-person difference has variance 2σ²(1 − ρ) and can become more precise as positive correlation increases.",
+          "refs": [
+            "B9",
+            "T18"
+          ]
+        },
+        {
+          "heading": "Covariance implied by shared effects",
+          "argument": "For person i write yᵢ = Xᵢβ + Zᵢbᵢ + εᵢ. Assume centered independent random effects and errors with respective covariance matrices G_{b} and Rᵢ, conditional on the design. Integrating out the random effects gives",
+          "equations": [
+            "Vᵢ = Zᵢ G_{b} Zᵢᵀ + Rᵢ",
+            "ρ = τ²/(τ² + σₑ²) for a random intercept"
+          ],
+          "implication": "The correlation formula assumes independent errors with common variance σₑ² and an intercept variance τ². A random slope or serial errors make a single correlation inadequate. More visits among unusually ill people can also change the weighting of the target population.",
+          "refs": [
+            "T18",
+            "B10"
+          ]
+        },
+        {
+          "heading": "Marginal mean estimation",
+          "argument": "Generalized estimating equations specify marginal means μᵢ and a working covariance Wᵢ. With Dᵢ = ∂μᵢ/∂βᵀ the estimating equation is",
+          "equations": [
+            "Σᵢ Dᵢᵀ Wᵢ^{−1}(yᵢ − μᵢ) = 0"
+          ],
+          "implication": "A correct conditional mean given the relevant covariate history can make the score unbiased despite a wrong working correlation. Cluster-robust precision relies on enough independent clusters. Informative follow-up or feedback between past outcomes and later covariates requires additional assumptions.",
+          "refs": [
+            "T19",
+            "B18",
+            "B19"
+          ]
+        }
+      ],
+      "caseTitle": "Four visits per person"
+    },
+    {
+      "id": 32,
+      "title": "Partial pooling and shrinkage",
+      "lead": "Partial pooling weights a cluster’s deviation by the information in that cluster relative to between-cluster variation. A precise estimate for a population mean can coexist with large uncertainty about individual rankings.",
+      "sections": [
+        {
+          "heading": "Completing the square for one cluster",
+          "argument": "Let yᵢⱼ = μ + bᵢ + εᵢⱼ, where bᵢ and the visit errors are independent centered normals with variances τ² and σ² respectively. Take μ and both positive variances as known. For nᵢ visits the conditional negative log density of b, up to constants, is",
+          "equations": [
+            "Q(b) = b²/(2τ²) + nᵢ(ȳᵢ − μ − b)²/(2σ²)",
+            "Vᵢ = [1/τ² + nᵢ/σ²]^{−1}"
+          ],
+          "implication": "The quadratic coefficient is half the posterior precision 1/Vᵢ. Completing the square gives a normal conditional distribution. Its mean and mode coincide. With few noisy visits the information supplied by the population distribution dominates.",
+          "refs": [
+            "T18",
+            "B11"
+          ]
+        },
+        {
+          "heading": "Reliability and the prediction target",
+          "argument": "Setting the derivative of Q to zero gives the conditional mean of the random intercept. Its weight wᵢ is the fraction of variance in an observed cluster mean attributable to between-cluster variation.",
+          "equations": [
+            "E[bᵢ | yᵢ] = wᵢ(ȳᵢ − μ)",
+            "wᵢ = τ²/(τ² + σ²/nᵢ)"
+          ],
+          "implication": "The best squared-error prediction of a future visit is μ plus this conditional mean. Under independent future noise its conditional variance is Vᵢ + σ². Predicting the latent mean instead omits σ². For a new person without history the corresponding variances start at τ² + σ² and τ².",
+          "refs": [
+            "B11",
+            "B10"
+          ]
+        },
+        {
+          "heading": "What estimated shrinkage leaves out",
+          "argument": "In a general linear mixed model with random-effect covariance G, design Zᵢ and marginal response covariance Cᵢ, Gaussian conditioning replaces the scalar weight with a matrix.",
+          "equations": [
+            "E[bᵢ | yᵢ] = G Zᵢᵀ Cᵢ^{−1}(yᵢ − Xᵢβ)"
+          ],
+          "implication": "Substituting fitted fixed effects and variance components produces an empirical predictor. Its conditional variance at fitted parameters omits estimation uncertainty. Comparing the spread of these shrunken predictions with the population variance of b confuses variation in predicted effects with variation in latent effects.",
+          "refs": [
+            "T18",
+            "B11",
+            "B13"
+          ]
+        }
+      ],
+      "caseTitle": "One measurement or sixteen"
+    },
+    {
+      "id": 33,
+      "title": "Random slopes and time origins",
+      "lead": "Random slopes make the covariance between visits depend on both measurement times. Moving the time origin can change the estimated intercept–slope correlation without changing any fitted trajectory.",
+      "sections": [
+        {
+          "heading": "A covariance surface across visits",
+          "argument": "Let the random contribution at time t be b₀ + b₁t with variances g₀₀ and g₁₁ and covariance g₀₁. For two distinct visits s and t on the same subject, with independent residual errors, expansion gives",
+          "equations": [
+            "Cov[Y(s), Y(t)] = g₀₀ + (s + t)g₀₁ + st g₁₁",
+            "Var(b₀ + b₁t) = g₀₀ + 2t g₀₁ + t²g₁₁"
+          ],
+          "implication": "For g₁₁ > 0 the between-person variance is smallest at −g₀₁/g₁₁. That time may lie outside observation. Limited spread in visit times can leave little information to distinguish slope variation from baseline variation and residual noise.",
+          "refs": [
+            "T18",
+            "B10"
+          ]
+        },
+        {
+          "heading": "Reparameterizing the intercept",
+          "argument": "Write time as u = t − c. Then b₀ + b₁t = (b₀ + cb₁) + b₁u. The fixed and random intercepts must both transform. The new random intercept has covariance with the slope",
+          "equations": [
+            "g′₀₁ = g₀₁ + c g₁₁",
+            "g′₀₀ = g₀₀ + 2c g₀₁ + c²g₁₁"
+          ],
+          "implication": "An unrestricted covariance can absorb the transformation. Requiring independent intercept and slope at both origins imposes different covariance restrictions when slope variance is positive. Centering under that constraint can change the fit and the likelihood.",
+          "refs": [
+            "B13",
+            "T18"
+          ]
+        },
+        {
+          "heading": "Within-person and between-person variation",
+          "argument": "A repeated covariate xᵢⱼ combines a person-specific average x̄ᵢ with a visit-specific deviation. Give each its own coefficient in the conditional mean, alongside time and any required random effects.",
+          "equations": [
+            "β_{within}(xᵢⱼ − x̄ᵢ) + β_{between} x̄ᵢ"
+          ],
+          "implication": "Using one coefficient for xᵢⱼ constrains the two contrasts to agree. A random intercept alone does not relax that constraint. Trends over time can contaminate person means. For forecasting, a mean computed from later visits also leaks future measurements.",
+          "refs": [
+            "B12"
+          ]
+        }
+      ],
+      "caseTitle": "Trajectories crossing at the midpoint"
+    },
+    {
+      "id": 34,
+      "title": "Variance boundaries and convergence",
+      "lead": "A singular random-effect covariance can maximize the likelihood. A convergence warning concerns numerical optimization. The two conditions can occur separately, and they call for different checks.",
+      "sections": [
+        {
+          "heading": "Likelihood after removing fixed effects",
+          "argument": "For a Gaussian response vector with marginal covariance V and full-rank fixed design X, set B = (XᵀV^{−1}X)^{−1}. Eliminating β leaves the generalized residual operator P. Up to constants for fixed X, the restricted log likelihood satisfies",
+          "equations": [
+            "P = V^{−1} − V^{−1}X B XᵀV^{−1}",
+            "−2ℓ_{REML} = log|V| + log|XᵀV^{−1}X| + yᵀPy"
+          ],
+          "implication": "The determinant adjustment accounts for estimating the fixed effects. A profiled ordinary likelihood omits that adjustment. When comparing different fixed-effect spaces, refit by maximum likelihood on the same observations because the residual contrasts used in restricted likelihood have changed.",
+          "refs": [
+            "B13",
+            "B14"
+          ]
+        },
+        {
+          "heading": "Loss of a random direction",
+          "argument": "A covariance G is positive semidefinite. For a random intercept and slope with positive standard deviations τ₀ and τ₁ and correlation ρ, the determinant factors as",
+          "equations": [
+            "|G| = τ₀² τ₁²(1 − ρ²)"
+          ],
+          "implication": "At |ρ| = 1 a linear combination has zero variance. Higher-dimensional singularity can be hidden in a rotated combination despite ordinary-looking marginal estimates. Inspect eigenvalues on meaningful scales, then separately examine gradients, curvature and stability across optimizers.",
+          "refs": [
+            "B15",
+            "B16"
+          ]
+        },
+        {
+          "heading": "Boundary inference",
+          "argument": "A variance cannot become negative. If the null puts it at zero, local alternatives occupy a restricted region. With one variance on the boundary and regular nuisance parameters, the likelihood-ratio limit can be a mixture with a point mass at zero.",
+          "equations": [
+            "2(ℓ_{full} − ℓ_{null}) → ½χ²₀ + ½χ²₁"
+          ],
+          "implication": "The equal mixture needs the single-boundary geometry and regular nuisance parameters. A correlation that is unidentified under the null invalidates that shortcut. Simulating under the fitted null and refitting both models can calibrate the comparison when the design and estimation procedure are reproduced.",
+          "refs": [
+            "T24",
+            "B15"
+          ]
+        }
+      ],
+      "caseTitle": "Singularity with positive variances"
+    },
+    {
+      "id": 35,
+      "title": "Conditional and marginal prediction",
+      "lead": "For a new cluster the latent effect must be averaged over its population distribution. For a returning cluster, its observed history changes the weights. A nonlinear inverse link makes setting the effect to zero a third prediction.",
+      "sections": [
+        {
+          "heading": "Integration over unobserved effects",
+          "argument": "Let h be an inverse link, b a random effect with distribution G, and x and z the fixed and random design vectors at the prediction point. Assume G applies to the new cluster given the available predictors.",
+          "equations": [
+            "μ_{new} = ∫ h(xᵀβ + zᵀb) dG(b)",
+            "μ_{b=0} = h(xᵀβ)"
+          ],
+          "implication": "For the identity link and mean-zero b these coincide. Under a log link with centered Gaussian b and covariance Σ, integration gives exp(xᵀβ + zᵀΣz/2). Under a logit link the direction of the difference depends on the region of the response curve.",
+          "refs": [
+            "B17",
+            "T18"
+          ]
+        },
+        {
+          "heading": "History changes the mixing distribution",
+          "argument": "Let H denote all previous information available for this cluster. With future outcomes conditionally independent of past observations given b and predictors, update the distribution using the history likelihood.",
+          "equations": [
+            "dG(b | H) = L(H | b) dG(b) / ∫ L(H | u) dG(u)",
+            "μ_{return} = ∫ h(xᵀβ + zᵀb) dG(b | H)"
+          ],
+          "implication": "Substituting a single conditional estimate of b ignores the remaining spread. The difference is largest where uncertainty and link curvature interact. Serial errors can carry information beyond b, in which case prediction needs their conditional distribution as well.",
+          "refs": [
+            "B17",
+            "B11"
+          ]
+        },
+        {
+          "heading": "Matching model and validation unit",
+          "argument": "A marginal model can target the population response directly. For a nonlinear link, applying g after averaging a mixed model generally produces a different predictor from the conditional linear term.",
+          "equations": [
+            "g(E_{b}[h(xᵀβ + zᵀb)]) ≠ xᵀβ in general"
+          ],
+          "implication": "Hold out whole clusters to evaluate transfer to new ones. For later observations on a known cluster, split in time and infer its effect from earlier observations only. A population-averaged coefficient answers a different contrast from a subject-specific coefficient even on the same nominal link scale.",
+          "refs": [
+            "T19",
+            "B18",
+            "B17"
+          ]
+        }
+      ],
+      "caseTitle": "A prediction after one success"
+    },
+    {
+      "id": 36,
+      "title": "Delayed entry and censoring",
+      "lead": "Delayed entry conditions observation on remaining event-free until entry. Right censoring ends observation of someone already under follow-up. Treating unobserved time before entry as event-free follow-up distorts the risk sets.",
+      "sections": [
+        {
+          "heading": "Likelihood conditional on entry",
+          "argument": "Let T be continuous event time from a common origin, L entry, C censoring, U = min(T,C) and δ the indicator of an observed event. Write S and h for survival and hazard given covariates x. Under independent truncation and censoring given x, the event-time likelihood contribution for an observed individual is",
+          "equations": [
+            "Lᵢ ∝ h(Uᵢ | xᵢ)^{δᵢ} S(Uᵢ | xᵢ)/S(Lᵢ | xᵢ)"
+          ],
+          "implication": "For an event the numerator is a density. For a censored record it is the probability of surviving through U. Dividing by survival to entry conditions on eligibility. This conditional argument requires positive survival to entry and a defensible observation mechanism.",
+          "refs": [
+            "B21",
+            "B33"
+          ]
+        },
+        {
+          "heading": "Who contributes at an event time",
+          "argument": "Represent observation by an interval open at entry and closed at exit. With complete event ordering at time t, the denominator counts everyone under observation just before the event. A person with multiple intervals must be counted at most once.",
+          "equations": [
+            "Yᵢ(t) = I(Lᵢ < t ≤ Uᵢ)",
+            "n(t) = Σᵢ Yᵢ(t)"
+          ],
+          "implication": "Someone entering at t first contributes after t under this convention. A tied censoring contributes to the risk set at t. Coarse recording of entry, events and censoring can obscure the true order. State the convention and examine sensitivity to plausible alternatives.",
+          "refs": [
+            "B20",
+            "B21",
+            "T20"
+          ]
+        },
+        {
+          "heading": "Where population recovery fails",
+          "argument": "For a fixed entry point a, observed survival after entry identifies a ratio. If nobody is observed before a, the earlier survival probability is generally unavailable without additional information.",
+          "equations": [
+            "P(T > t | T > a, x) = S(t | x)/S(a | x) for t ≥ a"
+          ],
+          "implication": "Adjusting risk sets alone cannot recover unobserved early failures. If independence holds only within covariate strata, pooling entrants can change their mixture over time. Marginal survival then requires appropriate adjustment and a target covariate distribution.",
+          "refs": [
+            "B21",
+            "B33"
+          ]
+        }
+      ],
+      "caseTitle": "Survival with and without delayed entry"
+    },
+    {
+      "id": 37,
+      "title": "Product limits and partial likelihood",
+      "lead": "The same risk set supplies the denominator for a survival increment and the candidates for a conditional event comparison. Kaplan–Meier multiplies survival increments. Cox regression conditions on which member experienced the event.",
+      "sections": [
+        {
+          "heading": "Conditional survival increments",
+          "argument": "At event time tⱼ let nⱼ be the number at risk immediately before failure and dⱼ the number of events. The conditional survival estimate is 1 − dⱼ/nⱼ. Multiplying the successive conditional probabilities gives the product limit. Greenwood’s variance estimate is shown for dⱼ < nⱼ.",
+          "equations": [
+            "Ŝ(t) = ∏_{tⱼ≤t} (1 − dⱼ/nⱼ)",
+            "V̂[Ŝ(t)] = Ŝ(t)² Σ_{tⱼ≤t} dⱼ/[nⱼ(nⱼ − dⱼ)]"
+          ],
+          "implication": "Censoring reduces later denominators without creating an event step. Sparse late risk sets increase uncertainty. A flat tail after the last observed event supplies limited evidence about longer survival.",
+          "refs": [
+            "T20",
+            "B22"
+          ]
+        },
+        {
+          "heading": "Conditioning out the baseline",
+          "argument": "Under hᵢ(t) = h₀(t) exp(xᵢᵀβ), define risk weights wᵢ = exp(xᵢᵀβ). With one event at tⱼ and risk set Rⱼ, the common baseline cancels from the conditional probability that i fails. Differentiating its log gives the event score.",
+          "equations": [
+            "Lⱼ = wᵢ / Σ_{k∈Rⱼ} wₖ",
+            "Uⱼ = xᵢ − Σ_{k∈Rⱼ} wₖxₖ / Σ_{k∈Rⱼ} wₖ"
+          ],
+          "implication": "Covariate variation within event risk sets identifies the comparison. A covariate shared by everyone still at risk at every event contributes no information even if it varies across calendar times.",
+          "refs": [
+            "B54",
+            "B24"
+          ]
+        },
+        {
+          "heading": "Approximating tied events",
+          "argument": "For a tie of d events in set D, let W be the total weight at risk and A the total event weight. Breslow uses Wᵈ in the denominator. Efron approximates progressive removal of the tied event weights.",
+          "equations": [
+            "L_{Efron} = ∏_{i∈D} wᵢ / ∏_{r=0}^{d−1} (W − rA/d)"
+          ],
+          "implication": "They agree for a single event. Large ties relative to the risk set can make the approximation consequential. For genuinely discrete event times a discrete hazard model or an exact conditional likelihood may better match the sampling process.",
+          "refs": [
+            "B22",
+            "B24"
+          ]
+        }
+      ],
+      "caseTitle": "When a tie correction leaves the score unchanged"
+    },
+    {
+      "id": 38,
+      "title": "Hazard ratios and survival contrasts",
+      "lead": "A hazard ratio compares instantaneous event rates among those still at risk. Absolute survival differences require a reference curve, a time horizon and a choice between conditional and population-standardized predictions.",
+      "sections": [
+        {
+          "heading": "A contrast on the log-hazard scale",
+          "argument": "Under proportional hazards with fixed covariates, let c = x₁ − x₀ compare two profiles in the same stratum. The common baseline cancels. Propagate the full coefficient covariance V̂ to the linear contrast before exponentiating.",
+          "equations": [
+            "log HR = cᵀβ  SE = √(cᵀV̂c)",
+            "Approximate 95% interval = exp(cᵀβ̂ ± 1.96 SE)"
+          ],
+          "implication": "The Wald approximation depends on information at the observed events. Sparse failures or little overlap within risk sets can give asymmetric likelihoods and unstable intervals. The rate comparison is conditional on having remained at risk up to each time.",
+          "refs": [
+            "B54",
+            "B26"
+          ]
+        },
+        {
+          "heading": "Recovering absolute survival",
+          "argument": "Integrating h₁(t) = HR × h₀(t) gives H₁ = HR × H₀ for a constant ratio. Since S(t) = exp[−H(t)], the reference survival S₀ determines the entire contrast. For a baseline at zero covariates the Breslow increment uses fitted risk weights.",
+          "equations": [
+            "S₁(t) = S₀(t)^{HR}",
+            "ΔĤ₀(tⱼ) = dⱼ / Σ_{i∈Rⱼ} exp(xᵢᵀβ̂)"
+          ],
+          "implication": "A baseline stored at a centered reference requires matching contrasts. The fitted cumulative hazard also has uncertainty and may use a tie correction. Exponentiating the coefficient limits alone does not give an interval for a survival difference.",
+          "refs": [
+            "B25",
+            "D15",
+            "B24"
+          ]
+        },
+        {
+          "heading": "Marginal survival and selection over time",
+          "argument": "For exposure a and common weighted target profiles zᵢ, first compute each conditional survival curve. With nonnegative weights summing to one, the marginal hazard follows by differentiating the log of the mixture.",
+          "equations": [
+            "Sₐ(t) = Σᵢ wᵢ S(t | a,zᵢ)",
+            "hₐ(t) = Σᵢ wᵢ S(t | a,zᵢ) h(t | a,zᵢ) / Sₐ(t)"
+          ],
+          "implication": "Survivor weights evolve differently across exposures. A common conditional ratio need not remain proportional after marginalization. Giving the standardized contrast a causal interpretation requires an identification argument for exposure assignment, censoring and the target population.",
+          "refs": [
+            "B25",
+            "A3"
+          ]
+        }
+      ],
+      "caseTitle": "A hazard ratio at two baseline risks"
+    },
+    {
+      "id": 39,
+      "title": "Time-varying hazards and effects",
+      "lead": "A changing risk factor and a changing coefficient solve different problems. A hazard ratio can reverse direction long before two survival curves cross because survival retains the entire preceding hazard history.",
+      "sections": [
+        {
+          "heading": "Time scale and available history",
+          "argument": "For covariate history x(t) known just before each event time, a constant β compares current values on the log-hazard scale. For a fixed binary group a, an interaction with a chosen function g(t) instead changes the group contrast over time.",
+          "equations": [
+            "h(t | x) = h₀(t) exp[x(t)ᵀβ]",
+            "HR(t) = exp[β + γ g(t)]"
+          ],
+          "implication": "Assigning a future exposure at baseline gives exposed individuals guaranteed survival until exposure. Split follow-up at the actual change and use only available history. Internal time-dependent covariates affected by earlier outcomes can still complicate causal interpretation and forward prediction.",
+          "refs": [
+            "B24",
+            "B25",
+            "B29"
+          ]
+        },
+        {
+          "heading": "What a proportionality test detects",
+          "argument": "For an untied failure of i at tⱼ, subtract the fitted risk-weighted covariate mean x̄_{w}(tⱼ) from the observed covariate. This Schoenfeld residual is the event contribution to the partial likelihood score. A time interaction weights those contributions.",
+          "equations": [
+            "rⱼ = xᵢ(tⱼ) − x̄_{w}(tⱼ)",
+            "U_{γ} = Σⱼ g(tⱼ) rⱼ at γ = 0"
+          ],
+          "implication": "A trend in scaled residuals can reveal a changing coefficient. Formal tests account for covariance and estimation of the other coefficients. Power depends on the time transformation and the event distribution. An omitted nonlinear effect can also produce apparent drift.",
+          "refs": [
+            "T21",
+            "T22",
+            "B27"
+          ]
+        },
+        {
+          "heading": "Crossing depends on cumulative differences",
+          "argument": "For two hazards h₀ and h₁ on a common time origin, the log survival ratio integrates their difference. A reversal in the instantaneous comparison changes the derivative of that ratio.",
+          "equations": [
+            "log[S₁(t)/S₀(t)] = −∫₀ᵗ [h₁(u) − h₀(u)] du"
+          ],
+          "implication": "Survival curves meet only when the accumulated difference returns to zero. A single fitted ratio under nonproportional hazards can depend on follow-up and censoring. Horizon-specific survival differences or the area between curves through a stated time retain the timing of the contrast.",
+          "refs": [
+            "B25",
+            "B54"
+          ]
+        }
+      ],
+      "caseTitle": "A reversal in the event rate"
+    },
+    {
+      "id": 40,
+      "title": "Competing events and absolute risk",
+      "lead": "A cause-specific hazard describes the rate among people still free of every event. Cumulative incidence also depends on how quickly competing causes remove people from that population.",
+      "sections": [
+        {
+          "heading": "From rates to first-event probability",
+          "argument": "For mutually exclusive first events let hₖ be the cause-specific hazard and S the probability of remaining free of every event. With continuous event times the total hazard is the sum across causes. Weight each cause-specific increment by the probability of reaching it.",
+          "equations": [
+            "S(t) = exp[−∫₀ᵗ Σⱼ hⱼ(u) du]",
+            "Fₖ(t) = ∫₀ᵗ S(u) hₖ(u) du"
+          ],
+          "implication": "Even at the same hₖ, higher competing mortality can reduce Fₖ. This identity requires no assumption of independence between hypothetical latent event times. It describes the probability of experiencing cause k first in the observed system.",
+          "refs": [
+            "B30",
+            "T23"
+          ]
+        },
+        {
+          "heading": "Aalen–Johansen increments",
+          "argument": "At event time tⱼ let dₖⱼ be the events of type k and dⱼ their total across causes. Use the same at-risk denominator nⱼ. Start with survival one and all cumulative incidences zero.",
+          "equations": [
+            "ΔF̂ₖ(tⱼ) = Ŝ(tⱼ−) dₖⱼ / nⱼ",
+            "Ŝ(tⱼ) = Ŝ(tⱼ−)(1 − dⱼ/nⱼ)"
+          ],
+          "implication": "The increments conserve probability, so Ŝ + Σₖ F̂ₖ = 1. Treating other causes as censored can estimate the cause-specific hazard, but taking one minus its isolated product limit omits competing depletion. It generally overstates observed cumulative incidence.",
+          "refs": [
+            "B30",
+            "B22",
+            "T20"
+          ]
+        },
+        {
+          "heading": "Which regression coefficient to report",
+          "argument": "Fine–Gray regression models the subdistribution hazard. Its denominator represents people who have yet to experience cause k, including those with a prior competing event. Censoring requires appropriate weighting.",
+          "equations": [
+            "h*ₖ(t) = F′ₖ(t)/[1 − Fₖ(t)]",
+            "Fₖ(t) = 1 − exp[−∫₀ᵗ h*ₖ(u) du]"
+          ],
+          "implication": "A subdistribution hazard ratio describes a transformed cumulative incidence contrast. Its risk set differs from the event-free population. Cause-specific models for all relevant events can also yield cumulative incidence by integration. Compare predicted probabilities at a specified horizon and assess censoring assumptions in either approach.",
+          "refs": [
+            "T23",
+            "B30"
+          ]
+        }
+      ],
+      "caseTitle": "The same failure rate in three fleets"
+    },
+    {
+      "id": 41,
+      "title": "Cross-validation and training size",
+      "lead": "Cross-validation averages losses from several overlapping fits. Its expectation can describe a procedure trained on fewer observations than the final model. Its variability depends on how the training samples and assessment units overlap.",
+      "sections": [
+        {
+          "heading": "The target of a K-fold average",
+          "argument": "Let A map a training set to a predictor, Fᵢ denote the fold containing independent unit i, and D_{−Fᵢ} the other folds. For balanced random folds independent of the observations, the training size is m = n(K − 1)/K.",
+          "equations": [
+            "CV = Σᵢ L(Zᵢ, A(D_{−Fᵢ}))/n",
+            "E[CV] = E_{Dₘ,Z}[L(Z, A(Dₘ))]"
+          ],
+          "implication": "Each held-out observation has the law of a fresh draw relative to its training set. Linearity of expectation suffices even though the losses are dependent. The result averages over training samples. The risk of the particular full-data fit can differ.",
+          "refs": [
+            "B34",
+            "B49"
+          ]
+        },
+        {
+          "heading": "Folds are correlated estimates",
+          "argument": "If fold means have common variance v and common pairwise covariance c, expanding the variance of their average gives",
+          "equations": [
+            "Var(CV) = v/K + (K − 1)c/K"
+          ],
+          "implication": "Dividing the observed standard deviation of fold means by √K treats fold means as independent. The shared training data can invalidate that calculation. There is no universally unbiased variance estimator for K-fold cross-validation based on the fold results alone. Leave-one-out makes training overlap especially large.",
+          "refs": [
+            "B35",
+            "B49"
+          ]
+        },
+        {
+          "heading": "What repetition reduces",
+          "argument": "Let P distinguish random partitions and D the observed dataset. Average R independent partition draws conditional on D with scores C(D,P). Total variance separates two sources of uncertainty.",
+          "equations": [
+            "Var(C̄) = Var_{D}(E_{P}[C | D]) + E_{D}[Var_{P}(C | D)]/R"
+          ],
+          "implication": "More repetitions reduce the random partition term. They cannot replace sampling new units. Averaging predictions across repeats before applying a nonlinear loss also changes the evaluation target to an ensemble, even with exactly the same partitions.",
+          "refs": [
+            "B34",
+            "B35"
+          ]
+        }
+      ],
+      "caseTitle": "Reused outcomes across three partitions"
+    },
+    {
+      "id": 42,
+      "title": "Validation for unseen groups",
+      "lead": "A row split can place the same person on both sides of an evaluation. Even without explicit identifiers a model can recognize stable person-specific structure. A group split changes both the generalization target and the training sample.",
+      "sections": [
+        {
+          "heading": "How often a held-out row has a relative",
+          "argument": "Assume independent random assignment of each row to one of K folds. For a group of m rows, condition on a focal row’s assessment fold. Each remaining row has probability 1/K of joining it. The chance that at least one other row enters training is",
+          "equations": [
+            "P(group represented in training) = 1 − (1/K)^{m−1}"
+          ],
+          "implication": "This probability approaches one quickly. Exact balancing changes the combinatorics. Shared biology, recording equipment and acquisition conditions can provide group information even when the group label has been removed. A split by person keeps the full history together.",
+          "refs": [
+            "B34",
+            "B36"
+          ]
+        },
+        {
+          "heading": "Whose loss receives equal weight",
+          "argument": "Let nᵢ be the number of recordings for person i, and Lᵢ the mean held-out loss over those recordings. For G people, the two averages correspond to different sampling schemes.",
+          "equations": [
+            "R_{person} = Σᵢ Lᵢ/G",
+            "R_{row} = Σᵢ nᵢ Lᵢ / Σᵢ nᵢ"
+          ],
+          "implication": "The difference is the empirical covariance of nᵢ and Lᵢ divided by mean group size, using divisor G. Grouped splitting prevents identity overlap. It does not ensure equal weighting. Pool predictions across folds according to the deployment target when group counts differ.",
+          "refs": [
+            "B36",
+            "B51"
+          ]
+        },
+        {
+          "heading": "Transfer across nested levels",
+          "argument": "Write A(D) for the trained predictor. A new-person risk within site s averages over previously unseen people sampled from that site. A new-site risk includes a further expectation over sites.",
+          "equations": [
+            "R_{target} = Σₛ πₛ E[L(Z, A(D)) | site = s]"
+          ],
+          "implication": "Holding out people within known sites cannot demonstrate transport to an unobserved acquisition system. When that is the target, separate sites in outer assessment. Preserve group boundaries inside tuning too. With few sites, report site-level results and the limits of the sampled range.",
+          "refs": [
+            "B34",
+            "B48",
+            "B53"
+          ]
+        }
+      ],
+      "caseTitle": "Predictions for unseen speakers"
+    },
+    {
+      "id": 43,
+      "title": "Rolling origins and label maturity",
+      "lead": "A time split must respect both the issue time of each feature and the time at which each training label becomes known. Choosing a rolling or expanding history changes which process the fitted model estimates.",
+      "sections": [
+        {
+          "heading": "Eligibility at a cutoff",
+          "argument": "Index training rows by their forecast origins u. Suppose the outcome window closes h periods after u and a further d periods elapse before the label is final. At a refit just after time t, eligibility requires",
+          "equations": [
+            "u + h + d ≤ t"
+          ],
+          "implication": "For a feature value xⱼ(u), its release must also have occurred by u, even in historical training rows. A fixed row gap implements these rules only for equally spaced origins with appropriate delays. Irregular observations and revised records require actual availability timestamps.",
+          "refs": [
+            "B38",
+            "B39",
+            "A5"
+          ]
+        },
+        {
+          "heading": "History length and regime changes",
+          "argument": "Let c(t) be the latest eligible training origin. An expanding design uses every eligible origin through c(t). A rolling design on a regular grid keeps the latest w. For an intercept-only process with mean μᵤ and independent errors of variance σ², the rolling forecast at target mean μ* has",
+          "equations": [
+            "Bias = Σ_{j=0}^{w−1} μ_{c(t)−j}/w − μ*",
+            "Variance = σ²/w"
+          ],
+          "implication": "Longer windows reduce sampling variation in this model but can retain obsolete levels after a shift. Serial covariance changes the variance calculation. Compare window lengths at the same origins and horizons, with the same opportunity to refit.",
+          "refs": [
+            "B38",
+            "B39",
+            "B37"
+          ]
+        },
+        {
+          "heading": "Forecast horizon and overlapping errors",
+          "argument": "Let e_{t,h} = Y_{t+h} − fₜ(h) for a forecast issued at time t. For a random walk with independent mean-zero increments ε of variance σ², the current value minimizes expected squared error at every horizon.",
+          "equations": [
+            "e_{t,h} = Σ_{j=1}^{h} ε_{t+j}",
+            "Cov(e_{t,h}, e_{t+1,h}) = (h − 1)σ²"
+          ],
+          "implication": "Even optimal forecasts share future shocks across adjacent origins. Longer-horizon evaluations can overstate precision if they treat these errors as independent. Updating lagged inputs daily and issuing a full sequence once at the cutoff also give different information sets.",
+          "refs": [
+            "B39",
+            "T26"
+          ]
+        }
+      ],
+      "caseTitle": "A fixed model and a moving forecast origin"
+    },
+    {
+      "id": 44,
+      "title": "Feature selection inside resampling",
+      "lead": "A feature selected on all outcomes carries information from every held-out observation. Refitting coefficients within each fold cannot erase that dependence. The validation unit is the complete procedure that produced the predictors.",
+      "sections": [
+        {
+          "heading": "Why screening creates an association",
+          "argument": "Under a null model, suppose p independent screening statistics Zⱼ each have a standard normal distribution. Even when every individual statistic is centered at zero, the largest absolute statistic follows a different law. For z ≥ 0,",
+          "equations": [
+            "P(maxⱼ |Zⱼ| ≤ z) = [2Φ(z) − 1]ᵖ"
+          ],
+          "implication": "This expression assumes independence and a known null scale. Correlated features change it. When the ranking uses all responses, held-out outcomes help determine which random correlations survive. A later split conditions on that earlier selection.",
+          "refs": [
+            "B42",
+            "B41"
+          ]
+        },
+        {
+          "heading": "Two levels of fitting",
+          "argument": "Let Sₖ(D) select k features using training data D, and Aₖ(D) include that selection, all preprocessing and the model fit. For outer training partition Dᵣ, use internal splits to choose k and all other settings. Refit the selected procedure on Dᵣ.",
+          "equations": [
+            "kᵣ = arg minₖ CV_{inner}(Aₖ, Dᵣ)",
+            "Prediction for i outside Dᵣ = A_{kᵣ}(Dᵣ)(xᵢ)"
+          ],
+          "implication": "Screening once on Dᵣ protects the outer holdout but contaminates the inner ranking. Repeat the screen on every inner training partition. The selected feature set may legitimately differ across refits. Its stability is a separate quantity from prediction risk.",
+          "refs": [
+            "B40",
+            "B55",
+            "B43"
+          ]
+        },
+        {
+          "heading": "A negative control for leakage",
+          "argument": "Under an exchangeable null, permute labels and replay the full analysis. For a fixed external evaluation and independent noise, the optimal constant under squared loss is the population mean. A predictor fitted to unrelated training outcomes has an additional error term.",
+          "equations": [
+            "E[(Y − f(X))²] = Var(Y) + E[(f(X) − E[Y])²]"
+          ],
+          "implication": "The identity assumes independence between the assessment outcome and the prediction. Persistent apparent gains under shuffled labels warrant a leakage audit. Preserve blocking when only groups are exchangeable. A null result cannot rule out leakage tied to real measurement timing.",
+          "refs": [
+            "B42",
+            "B41",
+            "A31"
+          ]
+        }
+      ],
+      "caseTitle": "Gene screening under shuffled labels"
+    },
+    {
+      "id": 45,
+      "title": "Selection optimism and nested evaluation",
+      "lead": "Even individually unbiased validation scores can yield an optimistic minimum. The size of the effect depends on score variability and dependence across candidates as well as the number of settings examined.",
+      "sections": [
+        {
+          "heading": "Selecting a favorable error",
+          "argument": "For fixed candidates j write R̂ⱼ = Rⱼ + εⱼ with E[εⱼ] = 0. Let J minimize the observed score. The minimum is concave, so averaging after minimization gives a different result from minimizing average risk.",
+          "equations": [
+            "E[R̂_{J}] = E[minⱼ R̂ⱼ] ≤ minⱼ Rⱼ ≤ E[R_{J}]"
+          ],
+          "implication": "The first gap concerns optimistic evaluation. The last concerns selection of a suboptimal candidate. With identical noise across all scores the ranking never changes and the selection effect vanishes. Adding near-duplicate candidates can matter less than adding independent noisy alternatives.",
+          "refs": [
+            "B43",
+            "B55"
+          ]
+        },
+        {
+          "heading": "The outer loop evaluates selection",
+          "argument": "Treat the search algorithm, candidate set, early stopping and tie-breaking as one map A. In each outer fold f, choose the settings using its training portion alone, refit there and evaluate the resulting model on F(f).",
+          "equations": [
+            "R̂_{outer} = Σ_{f} Σ_{i∈F(f)} L(Zᵢ, A(D_{−f}))/n"
+          ],
+          "implication": "The settings may vary across folds. The score evaluates the search procedure at the outer training size. Revising the candidate set after inspecting outer errors turns those errors into part of selection. A later full-data fit can use the locked procedure.",
+          "refs": [
+            "B55",
+            "B40",
+            "B49"
+          ]
+        },
+        {
+          "heading": "Bootstrap correction on a loss scale",
+          "argument": "Write L(D,A) for average loss on D of a fitted rule A. Resample training units into D* and run the full search to obtain A*. Estimate the average advantage of evaluating on the same data used to fit.",
+          "equations": [
+            "Ô = mean* [L(D,A*) − L(D*,A*)]",
+            "L_{corrected} = L(D,A(D)) + Ô"
+          ],
+          "implication": "For a lower-is-better loss, a positive optimism estimate raises the apparent loss. Higher-is-better performance measures use the opposite correction. Resample independent units and repeat selection. Severe overfitting, small samples or transport to another population can make this internal correction inadequate.",
+          "refs": [
+            "B44",
+            "B43"
+          ]
+        }
+      ],
+      "caseTitle": "Choosing among 500 candidates"
+    },
+    {
+      "id": 46,
+      "title": "Error metrics and decision scale",
+      "lead": "Changing the loss can change both the optimal forecast and the ranking of competing models. Transforming a count into a rate also changes the effective observation weights, even before the loss function changes.",
+      "sections": [
+        {
+          "heading": "Means, medians and aggregate loss",
+          "argument": "Write eᵢ = ŷᵢ − yᵢ. Squared loss targets a conditional mean and absolute loss a conditional median. Taking a square root after pooling restores the original units and preserves the ranking by pooled mean squared error.",
+          "equations": [
+            "MAE = Σᵢ |eᵢ|/n  RMSE = √(Σᵢ eᵢ²/n)",
+            "RMSE² = ē² + Σᵢ (eᵢ − ē)²/n"
+          ],
+          "implication": "Signed bias can be close to zero with large errors in both directions. Averaging separate fold RMSEs gives a different functional because the square root is nonlinear. For a pooled RMSE, combine squared errors with the desired unit weights before taking the root.",
+          "refs": [
+            "T1",
+            "B45"
+          ]
+        },
+        {
+          "heading": "A baseline defines the denominator",
+          "argument": "For held-out outcomes with nonzero empirical variance, the usual coefficient of determination compares squared error with deviations from their own mean. A forecast skill score can instead use the error of a prespecified feasible baseline bᵢ.",
+          "equations": [
+            "R² = 1 − Σᵢ eᵢ² / Σᵢ (yᵢ − ȳ)²",
+            "Skill = 1 − Σᵢ eᵢ² / Σᵢ (yᵢ − bᵢ)²"
+          ],
+          "implication": "Negative values are possible. A zero denominator leaves the ratio undefined. The held-out mean is a retrospective yardstick. A decision-time comparison requires baseline predictions available at each origin. Squared correlation alone ignores systematic level and scale errors.",
+          "refs": [
+            "B45",
+            "A4"
+          ]
+        },
+        {
+          "heading": "Exposure changes which misses dominate",
+          "argument": "For exposure Tᵢ > 0 and fitted count μᵢ > 0, absolute rate error divides absolute count error by Tᵢ. Poisson deviance instead compares log likelihood with the saturated count model.",
+          "equations": [
+            "|μᵢ/Tᵢ − yᵢ/Tᵢ| = |μᵢ − yᵢ|/Tᵢ",
+            "Dᵢ = 2[yᵢ log(yᵢ/μᵢ) + μᵢ − yᵢ]"
+          ],
+          "implication": "At an observed count of zero the log term is zero by continuity. Near the fitted mean, deviance is approximately (yᵢ − μᵢ)²/μᵢ. The three criteria answer different operational questions about total burden, rates and relative count variation.",
+          "refs": [
+            "A20",
+            "T1"
+          ]
+        }
+      ],
+      "caseTitle": "When exposure reverses the error ranking"
+    },
+    {
+      "id": 47,
+      "title": "Discrimination, calibration and utility",
+      "lead": "A monotone transformation can preserve every ordering while making probabilities less reliable and changing which decisions cross a fixed risk threshold. Ranking, calibration and expected utility require separate assessments.",
+      "sections": [
+        {
+          "heading": "What a rank statistic retains",
+          "argument": "Draw independent scores S₁ and S₀ for a randomly sampled event and nonevent respectively, with higher scores predicting the event. The area under the receiver operating characteristic curve can be written as",
+          "equations": [
+            "AUC = P(S₁ > S₀) + ½ P(S₁ = S₀)"
+          ],
+          "implication": "Strictly increasing transformations leave this probability unchanged. For probabilities between zero and one, doubling log odds preserves every rank but exaggerates departures from one half. A broader mix of easy and difficult cases can change the AUC even if the conditional prediction rule is unchanged.",
+          "refs": [
+            "B45",
+            "B46"
+          ]
+        },
+        {
+          "heading": "Reliability and resolution",
+          "argument": "For a binary outcome Y and forecast P, define q(P) = E[Y | P] and prevalence π = E[Y]. Condition the squared error on P and apply total variance. This separates the Brier score into reliability loss, resolution and outcome uncertainty.",
+          "equations": [
+            "E[(P − Y)²] = E[(P − q(P))²] + E[Var(Y | P)]",
+            "E[Var(Y | P)] = π(1 − π) − Var(q(P))"
+          ],
+          "implication": "A constant forecast π is calibrated in this population but has zero resolution. Empirical grouping is exact for distinct repeated forecast levels. Coarse bins for continuous predictions can hide local miscalibration and change the estimated components.",
+          "refs": [
+            "T25",
+            "B46"
+          ]
+        },
+        {
+          "heading": "Recalibration and decision thresholds",
+          "argument": "Fit logit P(Y = 1 | p) = a + b logit(p) for varying p in (0,1) on new observations. Perfect calibration implies a = 0 and b = 1. For calibrated risk p, false-positive cost C₀ and false-negative cost C₁, choose the positive action when",
+          "equations": [
+            "C₀(1 − p) < C₁ p or p > C₀/(C₀ + C₁)"
+          ],
+          "implication": "A slope below one suggests risks too extreme under this recalibration model. The two coefficients cannot exclude local deviations. Recalibration or threshold selection uses outcome information. Evaluate the updated decision rule separately under relevant prevalence and costs.",
+          "refs": [
+            "B48",
+            "B47"
+          ]
+        }
+      ],
+      "caseTitle": "Two scores with the same ordering"
+    },
+    {
+      "id": 48,
+      "title": "Uncertainty in paired prediction errors",
+      "lead": "Comparing models on the same units makes the loss difference the observation of interest. Its variance depends on the covariance between model errors and on any dependence across people, sites or dates.",
+      "sections": [
+        {
+          "heading": "Pair before estimating precision",
+          "argument": "For two fixed predictors A and B evaluated on n independent, identically distributed units, write dᵢ = Lᵢ(A) − Lᵢ(B). The estimated difference is d̄. With finite variance, the covariance identity and the estimated standard error are",
+          "equations": [
+            "Var(dᵢ) = Var(Lᵢ(A)) + Var(Lᵢ(B)) − 2 Cov(Lᵢ(A), Lᵢ(B))",
+            "SE(d̄) = √[Σᵢ(dᵢ − d̄)² / {n(n − 1)}]"
+          ],
+          "implication": "Shared difficult cases often make errors positively correlated. Separate model intervals discard that information. If one model fails to produce predictions on difficult units, restricting to complete pairs changes the target. Report coverage and the handling of failures.",
+          "refs": [
+            "B50",
+            "B51"
+          ]
+        },
+        {
+          "heading": "Repeated and cross-fitted errors",
+          "argument": "For person i with mᵢ visits, first compute the person-level mean difference d̄ᵢ when each person should count equally. Then resample people with both models’ predictions kept together.",
+          "equations": [
+            "Δ̂ = Σᵢ d̄ᵢ/G  d̄ᵢ = Σⱼ dᵢⱼ/mᵢ"
+          ],
+          "implication": "A bootstrap of stored predictions describes variability across the observed units conditional on those predictions. Out-of-fold predictions also share fitted models across units. Resampling the scores alone does not recreate training variation, model selection or dependence from overlapping training sets.",
+          "refs": [
+            "B51",
+            "B35",
+            "B49"
+          ]
+        },
+        {
+          "heading": "Ordered loss differences",
+          "argument": "For a covariance-stationary time series dₜ with lag-k autocovariance γₖ, the variance of the sample mean sums all pairs by their lag. Under summable dependence, its large-sample approximation uses the long-run variance.",
+          "equations": [
+            "Var(d̄) = [γ₀ + 2 Σ_{k=1}^{n−1} (1 − k/n)γₖ]/n"
+          ],
+          "implication": "Positive serial dependence can widen intervals relative to an independent-date analysis. Long-run variance estimation requires a lag choice. Block resampling requires a block length and enough blocks to represent dependence. Neither automatically accounts for a new regime.",
+          "refs": [
+            "T26",
+            "B56"
+          ]
+        }
+      ],
+      "caseTitle": "Matched errors for twelve people"
+    },
+    {
+      "id": 49,
+      "title": "Transport and population shift",
+      "lead": "Average performance can deteriorate with unchanged site-specific errors. Separating a change in population weights from a change in conditional performance determines which form of updating is defensible.",
+      "sections": [
+        {
+          "heading": "A decomposition of the risk difference",
+          "argument": "Let pₛ and qₛ be source and target site shares, and Lₛ and Mₛ the mean losses of the same frozen model in those populations at site s. Add and subtract target-weighted source loss.",
+          "equations": [
+            "R_{target} − R_{source} = Σₛ (qₛ − pₛ)Lₛ + Σₛ qₛ(Mₛ − Lₛ)"
+          ],
+          "implication": "The first term captures composition at fixed source losses. The second captures within-site change at target weights. A different reference allocates their interaction differently. Standardizing the original losses estimates the target risk only if the relevant within-site losses transport.",
+          "refs": [
+            "B48",
+            "B53"
+          ]
+        },
+        {
+          "heading": "Covariate shift and overlap",
+          "argument": "Suppose the outcome distribution conditional on inputs X is stable but the input density changes from p(x) to q(x). Provided the target distribution is supported in the source and w(x) = q(x)/p(x), a change of measure gives",
+          "equations": [
+            "R_{target}(f) = E_{source}[w(X)L(Y,f(X))]",
+            "n_{eff} = (Σᵢ wᵢ)² / Σᵢ wᵢ²"
+          ],
+          "implication": "The effective size summarizes weight concentration. It does not certify overlap or account for estimating the weights. Trimming extreme weights changes the target. A new measurement process that changes Y given X breaks the transport identity even with excellent balance on X.",
+          "refs": [
+            "T33",
+            "B48"
+          ]
+        },
+        {
+          "heading": "Prior shift and probability correction",
+          "argument": "Under a different assumption, suppose the distribution of X within each binary class remains stable and prevalence changes from πₛ to πₜ. Bayes’ rule preserves the likelihood ratio. For true source and target posterior probabilities pₛ(x) and pₜ(x),",
+          "equations": [
+            "logit pₜ(x) = logit pₛ(x) + logit πₜ − logit πₛ"
+          ],
+          "implication": "An intercept update preserves ranking under this assumption. It requires interior probabilities and credible target prevalence. A changed assay, endpoint definition or within-class spectrum can require more than a shift in log odds. Reassess calibration with target outcomes.",
+          "refs": [
+            "T34",
+            "B46"
+          ]
+        }
+      ],
+      "caseTitle": "A shift in the site mixture"
+    },
+    {
+      "id": 50,
+      "title": "Forecast skill under temporal drift",
+      "lead": "A later holdout measures a specified forecasting policy over a particular period. The comparator, the availability of updated information and the relative frequency of different regimes determine what the measured gain can support.",
+      "sections": [
+        {
+          "heading": "A policy with two clocks",
+          "argument": "Let o index daily forecast origins, c(o) the last refit cutoff, θ̂ the fitted parameters and Hₒ the information actually released by origin o. A fixed-parameter forecast can still respond to new observations.",
+          "equations": [
+            "ŷ_{o+h} = f(Hₒ, θ̂_{c(o)}, h)"
+          ],
+          "implication": "Holding c(o) constant freezes coefficients. Updating Hₒ as dates advance changes the information set. A batch forecast issued at one origin cannot use later observations just because the same code can access them retrospectively. The baseline must obey the same schedule.",
+          "refs": [
+            "B39",
+            "B37",
+            "B53"
+          ]
+        },
+        {
+          "heading": "Separating the comparator from the period",
+          "argument": "For loss difference dₜ (proposed forecast minus benchmark), divide the holdout into disjoint periods g with n_{g} dates and mean difference d̄_{g}. The pooled estimate gives equal weight to each date.",
+          "equations": [
+            "Δ̂ = Σ_{g} (n_{g}/n) d̄_{g}",
+            "Relative gain = −Δ̂ / mean benchmark loss"
+          ],
+          "implication": "The ratio requires positive benchmark loss. A large aggregate gain can come from a short interval of unusually poor baseline performance. Replacing the benchmark changes the question. Comparing models on different dates also introduces a case-mix difference.",
+          "refs": [
+            "T26",
+            "B39"
+          ]
+        },
+        {
+          "heading": "Scope of a block interval",
+          "argument": "Resample contiguous blocks of paired daily differences, keeping the same dates for both models. Recompute their mean in each resample. For a nominal 95% percentile interval use the empirical quantiles of those means.",
+          "equations": [
+            "Δ̂* = Σₜ dₜ*/n  interval = [Q_{0.025}(Δ̂*), Q_{0.975}(Δ̂*)]"
+          ],
+          "implication": "A fixed block length preserves some short-range dependence. It cannot reproduce an unobserved seasonal cycle or a new market. An interval from stored predictions conditions on the fitted rules. Changing the model after seeing these errors requires a new evaluation period.",
+          "refs": [
+            "B56",
+            "T26",
+            "B43"
+          ]
+        }
+      ],
+      "caseTitle": "Frozen forecasts on 184 later dates"
+    }
+  ]
+}

@@ -54,6 +54,108 @@ class Reader(unittest.TestCase):
             self.assertTrue(all(all(item.values()) for item in d[field]))
         self.assertEqual(len({m["key"] for m in d["methods"]}),len(d["methods"]))
 
+    def test_theory_and_cases_share_routes(self):
+        cases = {row["id"]: row for name in ("linear", "validation") for row in read(name)["lessons"]}
+        content = build.contents()
+        sources = {s["id"] for s in content["sources"]}
+        for method in content["lessons"]:
+            with self.subTest(method=method["title"]):
+                case = cases[method["id"]]
+                self.assertEqual(method["caseLead"], case["lead"])
+                self.assertNotEqual(method["lead"], method["caseLead"])
+                self.assertEqual(method["figure"], case["figure"])
+                self.assertTrue(method["theory"] and method["caseTitle"])
+                for section in method["theory"]:
+                    for field in ("heading", "argument", "equations", "implication", "refs"):
+                        self.assertTrue(section[field], field)
+                    self.assertLessEqual(set(section["refs"]), sources)
+
+    def test_residual_location_and_slope_uncertainty(self):
+        # Compute HC3 from six actual deletion refits, without the leverage shortcut in the text.
+        def fit(rows):
+            xbar = mean(x for x, y in rows)
+            ybar = mean(y for x, y in rows)
+            sxx = sum((x-xbar)**2 for x, y in rows)
+            slope = sum((x-xbar)*(y-ybar) for x, y in rows)/sxx
+            return ybar-slope*xbar, slope, sxx
+
+        figure = build.contents()["lessons"][10]["figure"]
+        x = [1, 1, 2, 2, 3, 3]
+        for series, y in zip(figure["series"], ([9,11,18,22,26,34], [9,11,16,24,28,32]), strict=True):
+            rows = list(zip(x,y))
+            a, b, sxx = fit(rows)
+            self.assertEqual((a,b), (0,10))
+            residuals = [v-a-b*u for u,v in rows]
+            rss = sum(v*v for v in residuals)
+            self.assertEqual(rss, 42)
+            conventional = rss/((len(rows)-2)*sxx)
+            hc3 = sum((fit(rows[:i]+rows[i+1:])[1]-b)**2 for i in range(len(rows)))
+            share = sum(v*v for u,v in zip(x,residuals) if u != mean(x))/rss
+            self.assertAlmostEqual(hc3/conventional, share/(7/12)**2)
+            self.assertEqual(series["values"], [round(math.sqrt(v),2) for v in (conventional,hc3)])
+
+    def test_comparisons_on_shared_inputs(self):
+        figures = {v["id"]:[s["values"] for s in v["figure"]["series"]] for v in build.contents()["lessons"]}
+        for key, x, y in [(6,[1,2,3],[2,2,5]), (12,[1,2,3,4,10],[1,2,3,4,15])]:
+            for i, (u, v) in enumerate(zip(x,y)):
+                for excluded in (False, True):
+                    pairs = [(a,b) for a,b in zip(x,y) if not excluded or a != u]
+                    mx, my = (mean(column) for column in zip(*pairs))
+                    slope = sum((a-mx)*(b-my) for a,b in pairs)/sum((a-mx)**2 for a,b in pairs)
+                    error = v-my-slope*(u-mx)
+                    self.assertAlmostEqual(figures[key][int(excluded)][i], abs(error) if key==12 else error, delta=.005)
+        self.assertEqual(figures[7][0], [1.5*(1/3+(x-2)**2/2) for x in (0,1,2,3)])
+        for i, (a,b) in enumerate(((4,11),(11,19))):
+            self.assertEqual(figures[19][0][i], (a+b)/30)
+            self.assertAlmostEqual(figures[19][1][i], mean([a/10,b/20]))
+        for j,w in enumerate((1,2,6)):
+            self.assertAlmostEqual(figures[27][0][j], (6+8*w+14)/(2+w)-8, delta=.005)
+            self.assertEqual(figures[27][1][j], mean([6,14])-8)
+        for j,rho in enumerate((0,.9,1)):
+            a,b = (values[j] for values in figures[34])
+            self.assertAlmostEqual(a+b,2)
+            self.assertAlmostEqual(a*b,1-rho*rho)
+        for j,errors in enumerate(((2,2,2),(3,0,-3))):
+            self.assertEqual(figures[41][0][j],mean(map(abs,errors)))
+            self.assertEqual(figures[41][1][j],abs(mean(errors)))
+        for series,errors in zip(figures[46],([1,0,3],[1,0,.75]),strict=True):
+            self.assertEqual(series,[round(v*100/sum(errors),2) for v in errors])
+
+    def test_delayed_entry_contrast(self):
+        # Exit and event histories are identical in both calculations.
+        history = [(0,3,1),(0,3,1),(0,3,0),(0,5,1),(0,6,0),
+                   (0,7,1),(0,9,1),(0,10,0),(4,8,1),(6,10,0)]
+        figure = build.contents()["lessons"][35]["figure"]
+        for series, backdate in zip(figure["series"],(False,True),strict=True):
+            survival = 1.
+            for label, value in zip(figure["labels"],series["values"],strict=True):
+                t = int(label)
+                events = sum(event for entry,exit_,event in history if t==exit_)
+                risk = sum((backdate or entry<t) and t<=exit_ for entry,exit_,_ in history)
+                survival *= 1-events/risk
+                self.assertAlmostEqual(100*survival,value,delta=.005)
+
+
+    def test_contrasts_under_recoding_and_ties(self):
+        figures = {v["id"]:[s["values"] for s in v["figure"]["series"]] for v in build.contents()["lessons"]}
+        # The three first-order conditions determine the unique penalized optimum.
+        for ref, fitted in enumerate(figures[13]):
+            errors = [f-y for f,y in zip(fitted,(2,4,7),strict=True)]
+            self.assertAlmostEqual(sum(errors),0)
+            for j,value in enumerate(fitted):
+                if j!=ref:
+                    self.assertAlmostEqual(errors[j]+value-fitted[ref],0)
+        for i,hr in enumerate((.5,1,2)):
+            weights = [1]*4+[hr]*4
+            for j,pair in enumerate(((1,hr),(hr,hr))):
+                breslow = math.prod(pair)/sum(weights)**2
+                efron = math.prod(pair)/(sum(weights)*(sum(weights)-sum(pair)/2))
+                self.assertEqual(figures[37][j][i],round(efron/breslow,3))
+        for i,retirements in enumerate((0,20,40)):
+            at_risk = 100-10-retirements
+            self.assertEqual(figures[40][0][i],10+at_risk/10)
+            self.assertAlmostEqual(figures[40][1][i],100*(1-(1-10/100)*(1-(at_risk/10)/at_risk)))
+
     def test_isolated_downloads(self):
         bundles = build.packages()
         full = (ROOT/"index.html").read_bytes()
@@ -74,7 +176,7 @@ class Reader(unittest.TestCase):
                 if "examples" in name:
                     self.assertTrue({"README.md","exercises.R","exercises.py","expected.csv"}<=set(z.namelist()))
                 else:
-                    self.assertTrue({"data/dictionary.md","analysis/forecast.py","methods/reproduce.md"}<=set(z.namelist()))
+                    self.assertTrue({"data/dictionary.md","data/theory.json","analysis/forecast.py","methods/reproduce.md"}<=set(z.namelist()))
 
     def test_cover_contract(self):
         chapter=build.record(ROOT/"chapter.json")
@@ -93,6 +195,37 @@ class Forecast(unittest.TestCase):
     def setUp(self):
         self.rows=records("predictions/bike.csv")
         self.selection=read("selection")
+
+    def test_illustrations_from_recorded_dates(self):
+        figures = {v["id"]:[s["values"] for s in v["figure"]["series"]] for v in build.contents()["lessons"]}
+        day = [int(r["cnt"]) for r in records("inputs/day.csv")]
+        week = day[:7]
+        self.assertAlmostEqual(sum(v*v for v in week)/sum(week) - mean(week),67.25,delta=.005)
+        for i,count in enumerate((min(week),max(week))):
+            self.assertEqual(figures[2][0][i],round(100/len(week),2))
+            self.assertEqual(figures[2][1][i],round(100*count/sum(week),2))
+        for i in range(7,10):
+            self.assertEqual(figures[3][0][i-7],abs(day[i]-day[i-7]))
+            self.assertEqual(figures[3][1][i-7],round(abs(day[i]-mean(day[i-7:i])),2))
+
+        def loss(row,model):
+            return abs(float(row[model])-float(row["actual"]))
+
+        final = [r for r in self.rows if r["split"]=="final"]
+        first = date.fromisoformat(final[0]["date"])
+        self.assertEqual(figures[1][0], [0]+[round(mean(loss(r,k) for r in final),2) for k in ("seasonal","ridge")])
+        self.assertEqual(figures[43][0], [len(final)]*2)
+        for i,lag in enumerate((1,7)):
+            self.assertEqual(figures[43][1][i],sum(date.fromisoformat(r["date"])-timedelta(days=lag)<first for r in final))
+        for key,rows,group,ref in [(5,[r for r in self.rows if r["split"]=="development"],"fold","ols"),
+                                    (50,final,"date","seasonal")]:
+            gaps = defaultdict(list)
+            for row in rows:
+                gaps[row[group][:7]].append(loss(row,"ridge")-loss(row,ref))
+            self.assertEqual(figures[key][0],[round(mean(v),2) for v in gaps.values()])
+            if key==50:
+                self.assertEqual(round(mean(map(mean,gaps.values())),2),-252.70)
+                self.assertEqual(round(100*sum(gaps["2012-11"])/sum(map(sum,gaps.values()))),59)
 
     def test_time_and_clock(self):
         source=records("inputs/day.csv")

@@ -54,7 +54,7 @@ function plot(opts) {
   const domain=(values,forceZero)=>{
     let lo=Math.min(...values), hi=Math.max(...values);
     if(forceZero){lo=Math.min(0,lo);hi=Math.max(0,hi);}
-    const extra=lo===hi?Math.max(.25,Math.abs(hi)*.05):(hi-lo)*.075;
+    const extra=lo===hi?Math.max(.25,Math.abs(hi)*.05):(hi-lo)*(opts.showValues ? .22 : .075);
     return [lo===0&&forceZero?0:lo-extra,hi===0&&forceZero&&lo!==hi?0:hi+extra];
   };
   const [xmin,xmax]=opts.xlim||(cats?[bar?-.5:-.17, labels.length-(bar?.5:.83)]:domain(allX,false));
@@ -71,7 +71,7 @@ function plot(opts) {
   let art='';
   for(const u of yTicks) {
     const y=Y(u);
-    const label=Math.abs(u)>=10000?(u/1000)+'k':labelNum(u);
+    const label=Math.abs(u)>=(opts.showValues ? 1000 : 10000)?(u/1000)+'k':labelNum(u);
     art+=`<path d="M${L} ${y}H${R}" stroke="${u===0?'#74938a':'#cddad4'}"/>
       <text x="${L-10}" y="${y+5}" text-anchor="end">${e(label)}</text>`;
   }
@@ -100,8 +100,13 @@ function plot(opts) {
     }
     pts.forEach(([a,b],j)=>{
       if (shape==='bar'){
-        const groupWidth=(R-L)/xs.length*.72, width=groupWidth/series.length;
+        const groupWidth=(R-L)/xs.length*(opts.showValues ? .82 : .72), width=groupWidth/series.length;
         art+=`<rect x="${a-groupWidth/2+i*width+1}" y="${Math.min(b,Y(0))}" width="${width-2}" height="${Math.abs(b-Y(0))}" rx="1.6" fill="${c}"/>`;
+        if(opts.showValues){
+          const value=s.values[j];
+          const mid=a-groupWidth/2+(i+.5)*width;
+          art+=`<text x="${mid}" y="${b+(value<0?22:-7)}" text-anchor="middle">${e(num(value,opts.precision??2))}</text>`;
+        }
       } else if(shape==='dot'||s.dots||(shape==='line'&&cats&&s.dots!==false)){
         art+=mark(a,b,s.symbol??i,c,s.r||4.7);
       }

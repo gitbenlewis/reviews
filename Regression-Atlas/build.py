@@ -53,7 +53,7 @@ def packages():
     exercise += [example/"inputs"/(k+".csv") for k in inputs]
     evidence = [DATA/"dictionary.md",DATA/"inputs/day.csv",DATA/"inputs/overview.json",ROOT/"methods/tasks.md",
                 ROOT/"methods/reproduce.md"] + [ROOT/"analysis"/s for s in SCRIPTS]
-    evidence += [DATA/(f+".json") for f in (*RECORDS,"linear","validation")]
+    evidence += [DATA/(f+".json") for f in (*RECORDS,"linear","validation","theory")]
     case = [DATA/"inputs/aml"/(s+".csv") for s in ("ADSL","ADRS","ADLB","ADTTE","models")]
     case += [ROOT/"analysis"/s for s in ("aml_python_rust.py","aml_rust/Cargo.toml","aml_rust/Cargo.lock",
                                        "aml_rust/src/lib.rs","aml_rust/src/main.rs")]
@@ -82,7 +82,20 @@ def contents():
         for kind in ("lessons","sources","terms"):
             data[kind].extend(part[kind])
     data["terms"].sort(key=lambda t:t["term"].casefold())
+    theory = record(DATA/"theory.json")
+    data["sources"].extend(theory["sources"])
     sources = {s["id"] for s in data["sources"]}
+    # Keep the numerical cases independent of the analytical review and join by stable route ID.
+    reviews = {item["id"]:item for item in theory["methods"]}
+    if len(reviews) != len(theory["methods"]) or reviews.keys() != {l["id"] for l in data["lessons"]}:
+        raise ValueError("Each method needs a unique theory entry with a matching case")
+    for lesson in data["lessons"]:
+        entry = reviews[lesson["id"]]
+        for block in entry["sections"]:
+            if not set(block["refs"]) <= sources:
+                raise ValueError(f"Unresolved theory citation in {entry['title']}")
+        lesson.update(caseLead=lesson["lead"], caseTitle=entry["caseTitle"], title=entry["title"],
+                      lead=entry["lead"], theory=entry["sections"])
     lesson_ids = {s["id"] for s in data["lessons"]}
     lab_ids = {s["id"] for s in data["labs"]}
     if len(sources)!=len(data["sources"]):

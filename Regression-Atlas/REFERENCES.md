@@ -4,14 +4,14 @@ Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) �
 
 Selected methods review · Evidence through 29 December 2026
 
-Reviewed 29 December 2026 UTC. This is a selective methods review. It combines papers, books, data dictionaries and software manuals with original examples. The calculations in this atlas are reproducible demonstrations. They are separate from results reported by the authors of the cited studies.
+This selective review covers methods and evidence through 29 December 2026. The theory and worked comparisons were revised on 2 January 2027. It combines papers, books, data dictionaries and software manuals with original examples. The calculations in this atlas are reproducible demonstrations. They are separate from results reported by the authors of the cited studies.
 
-[Search all 100 sources](index.html#library/sources) · [Printable references, pages 100–114](output/pdf/Regression-reference-guide.pdf#page=100) · [Data definitions](data/dictionary.md) · [Analysis instructions](methods/reproduce.md)
+[Search all 134 sources](index.html#library/sources) · [References 1–100](output/pdf/Regression-reference-guide.pdf#page=100) · [Methods papers 101–134](output/pdf/Regression-reference-guide.pdf#page=181) · [Data definitions](data/dictionary.md) · [Analysis instructions](methods/reproduce.md)
 
 ## Trace a claim
 
-1. Open a method or interactive analysis and expand its sources. Each item records the author, year or software version, destination and relevant passage or function. The guide uses the same numbering. In the source files, the 118 citation records are in [data and model references](data/sources.json), [linear models and related methods](data/linear.json) and [model evaluation and validation](data/validation.json). The reader groups records by URL, retaining each location.
-2. For a reported number, inspect the associated input, assignment, saved prediction or result identified in the [dictionary](data/dictionary.md). Use the [evidence download](output/data/Regression-evidence.zip) to rerun a fit. The [examples download](output/data/Regression-examples.zip) includes smaller, intentionally distinct teaching tables.
+1. Open a method or interactive analysis and expand its sources. Each item records the author, year or software version, destination and relevant passage or function. The guide uses the same numbering. The 155 citation records are in [data and model references](data/sources.json), [linear models and related methods](data/linear.json), [model evaluation and validation](data/validation.json) and [theory and methods papers](data/theory.json). The reader groups records by URL, retaining each location.
+2. For a reported number, inspect the associated input, assignment, saved prediction or result identified in the [dictionary](data/dictionary.md). Use the [evidence download](output/data/Regression-evidence.zip) to rerun a fit. The [examples download](output/data/Regression-examples.zip) includes smaller, distinct input tables.
 3. For the fictional trial, follow the [model walkthrough](methods/aml.md) from the original participant fields to the numeric design matrix. The two Rust routes share one implementation. The Python statistical models and R models provide separate checks.
 
 ## Observed and simulated data
@@ -25,6 +25,12 @@ Reviewed 29 December 2026 UTC. This is a selective methods review. It combines p
 | Fictional AML | [Clinical Trial Data Fundamentals](../clinical_trial_data/README.md) and [course endpoint rules](../clinical_trial_data/src/engine.js) | Preserve the course’s 30 June 2026 cutoff. Distinguish planned from first actual treatment. Cross-check ADaM joins, visits and time origins. |
 
 The two UCI datasets are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The atlas normalizes line endings in the daily rental table and derives features, partitions, summaries, fits and plots. The voice source and both R data tables can be reacquired with [prepare.py](analysis/prepare.py). Their raw records are excluded from the downloads. Controlled experiments and the cover use generated data. Seeds, transformations and validation targets appear in [the evaluation plan](methods/tasks.md) and the analysis programs.
+
+## Theory and calculations
+
+Each numbered link beside a derivation leads to the cited paper, preprint or technical reference. The matching source entry gives the relevant section or equation where available. The algebraic comparisons and constructed data are illustrations in this atlas. The cited authors did not report these numerical examples.
+
+For example, [White](https://doi.org/10.2307/1912934) develops heteroskedasticity-consistent covariance estimation. [MacKinnon and White](https://doi.org/10.1016/0304-4076%2885%2990158-7) examine finite-sample variants. The displayed HC3 estimator uses the [statsmodels definition](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLSResults.HC3_se.html). The [two residual allocations](index.html#lesson/11?section=case) are constructed here.
 
 ## Suggested reading by decision
 

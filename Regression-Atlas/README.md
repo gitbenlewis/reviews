@@ -4,16 +4,20 @@ Benjamin Lewis · [Scientific reviews](https://gitbenlewis.github.io/reviews/) �
 
 Selected methods review · Evidence through 29 December 2026
 
-Adding two same-day counts recovers every Capital Bikeshare rental total after closing. For 184 forecasts issued before opening, ridge regression missed by 879.34 rentals per day on average. The previous week’s count missed by 1,129.79 and least squares by 880.10. This original analysis assumes earlier counts were available each morning. The [UCI file](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) gives daily totals without reporting timestamps.
+A fitted mean, an individual prediction and an estimate of future loss have different sources of uncertainty. The [50 methods](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons) develop the target, assumptions and derivation for each comparison. A separate application follows each method.
+
+In [residual diagnostics](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lesson/11), moving the same six residuals to different positions in the design leaves the fitted line and total loss unchanged. The [HC3 calculation](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lesson/11?working=1) shows why the slope standard error can move above or below the conventional estimate.
 
 [Open the live reader](https://gitbenlewis.github.io/reviews/Regression-Atlas/) · [Printable field guide](output/pdf/Regression-reference-guide.pdf) · [Worked examples](output/data/Regression-examples.zip) · [Evidence and analysis](output/data/Regression-evidence.zip)
 
 Open `index.html` locally in a browser. The HTML contains the methods, interactive charts, exercises, search and both ZIPs. The guide is a separate PDF. A repository preview may show HTML source instead of running the reader.
 
+The printable guide links the [method reviews on pages 14–63](output/pdf/Regression-reference-guide.pdf#page=14) to their [applications on pages 130–179](output/pdf/Regression-reference-guide.pdf#page=130). Each application links back to its derivation.
+
 ## Analyses and resources
 
-1. **Forecast analysis.** [Find the leak](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/1), [fit the noise](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/9) and [review a model report](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/20). The analysis is available as a Markdown report. Once you inspect final results, further tuning needs fresh assessment data.
-2. **Methods.** The [method summaries](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons) include illustrated calculations, assumptions, worked comparisons and limitations. Use the [20 interactive analyses](https://gitbenlewis.github.io/reviews/Regression-Atlas/#labs), [21 model profiles](https://gitbenlewis.github.io/reviews/Regression-Atlas/#compare) and [glossary](https://gitbenlewis.github.io/reviews/Regression-Atlas/#library/glossary) to revisit a decision. Press `/` to search. Copy a URL fragment to keep the current settings.
+1. **Forecast analysis.** [Input availability](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/1), [fitting noise](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/9) and [model reporting](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lab/20). The analysis is available as a Markdown report. Once you inspect final results, further tuning needs fresh assessment data.
+2. **Methods.** Use the [20 interactive analyses](https://gitbenlewis.github.io/reviews/Regression-Atlas/#labs), [21 model profiles](https://gitbenlewis.github.io/reviews/Regression-Atlas/#compare) and [glossary](https://gitbenlewis.github.io/reviews/Regression-Atlas/#library/glossary) to revisit a decision. Press `/` to search. Copy a URL fragment to keep the current settings.
 3. **Follow an AML participant.** [Trace LUMEN-301-016](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/records?person=016) from the clinical data course to a regression. Switch between [remission](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/remission), [repeated labs](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/visits), [survival](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/survival) and [validation](https://gitbenlewis.github.io/reviews/Regression-Atlas/#aml/validation). The same case appears on pages 8–13 of the guide. Every trial record is fictional.
 4. **Run the code.** The [ten exercises](examples/README.md) each have Python, R, Rust and Python + Rust implementations. The [additional AML example](methods/aml.md) uses a small dependency-free Rust library and a direct Python call to it. All commands below run outside the browser.
 
@@ -31,16 +35,16 @@ The [three-way comparison](https://gitbenlewis.github.io/reviews/Regression-Atla
 
 | Method | Scope |
 | --- | --- |
-| [Prediction targets and timing](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/1) | A daily rental count becomes known after the staffing decision. |
-| [Ordinary least squares](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/2) | A fitted line summarizes average duration and uncertainty for a single job. |
-| [Diagnostics and feature engineering](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/3) | Residuals and influential observations reveal how feature choices shape a fit. |
-| [Generalized linear models](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/4) | Families describe variation. Links connect means, probabilities and rates to predictors. |
-| [Regularization and high dimensions](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/5) | Shrinkage and dimension reduction can stabilize predictions from many inputs. |
-| [Flexible regression](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/6) | Curves, trees and quantiles capture different features of the outcome distribution. |
-| [Mixed effects and repeated observations](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/7) | Related visits share information and uncertainty. |
-| [Survival and hazard ratios](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/8) | Changing risk sets connect event rates to survival probabilities. |
-| [Cross-validation and selection](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/9) | The split controls what is known during model selection and fitting. |
-| [Model evaluation and transfer](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/10) | Losses, calibration and uncertainty determine which claims the comparison supports. |
+| [Prediction targets and timing](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/1) | Loss determines which feature of the conditional distribution to predict. The information available at the decision and the unit sampled for assessment determine which risk can be estimated. |
+| [Ordinary least squares](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/2) | Projection determines fitted values. Rank determines which coefficients are identified. Error covariance and the prediction target determine which uncertainty belongs in an interval. |
+| [Diagnostics and feature engineering](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/3) | Under a correct linear mean, residuals project the errors off the fitted design. Leverage affects their variance. Deleting an observation reveals its influence. Recoding a design can preserve the fit while imputation, interactions and penalties change it. |
+| [Generalized linear models](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/4) | A link sets the scale of a contrast. A variance function sets the weight each observation receives in estimation. Misspecifying either has different consequences for coefficients and uncertainty. |
+| [Regularization and high dimensions](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/5) | A penalty trades bias against sampling variance. Its geometry governs which directions shrink, which coefficients can vanish and how a fit allocates weight among correlated predictors. |
+| [Flexible regression](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/6) | Local weighting, tree ensembles and quantile loss change different parts of the prediction problem. Flexibility, the target functional and the scope of a coverage guarantee are separate choices. |
+| [Mixed effects and repeated observations](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/7) | Within-cluster covariance governs precision and partial pooling. Prediction for a known cluster can use its history. A new cluster requires averaging over the distribution of unobserved effects. |
+| [Survival and hazard ratios](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/8) | Risk sets connect event rates to survival. Entry, censoring and competing events determine who contributes to a comparison and which absolute probabilities can be recovered. |
+| [Cross-validation and selection](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/9) | The split defines the population and training size represented by a validation score. Every operation learned from the data, including the choice of model, belongs inside that design. |
+| [Model evaluation and transfer](https://gitbenlewis.github.io/reviews/Regression-Atlas/#lessons/10) | Ranking, probability calibration and decision loss reward different properties. Paired comparisons and changes in population mix determine whether a measured advantage transfers. |
 
 ## Rust and Python + Rust
 
@@ -57,6 +61,8 @@ The first command runs [standalone Rust](analysis/aml_rust/src/main.rs). The sec
 The original ten exercises use a separate [Rust crate](examples/rust/src/lib.rs) and [PyO3 extension](examples/rust/bindings/src/lib.rs). Their [Python example](examples/python_rust.py) passes typed data directly to compiled functions. Follow the [setup instructions](examples/README.md#rust-and-python--rust) for the locked dependencies and offline use.
 
 ## Scope and provenance
+
+Adding two same-day counts recovers every Capital Bikeshare rental total after closing. For 184 forecasts issued before opening, ridge regression missed by 879.34 rentals per day on average. The previous week’s count missed by 1,129.79 and least squares by 880.10. This original analysis assumes earlier counts were available each morning. The [UCI file](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) gives daily totals without reporting timestamps.
 
 This review combines two UCI datasets, two R datasets, simulations and the fictional [clinical data course](../clinical_trial_data/README.md). Read the [data dictionary](data/dictionary.md), [evaluation plan](methods/tasks.md), [source notes](REFERENCES.md) and [validation report](VALIDATION_REPORT.md). The examples support method comparisons within their stated settings. Historical and synthetic examples cannot guide individual care.
 

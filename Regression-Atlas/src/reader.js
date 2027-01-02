@@ -1,14 +1,14 @@
 const parts=[
- ['Prediction targets and timing', 'A daily rental count becomes known after the staffing decision.'],
- ['Ordinary least squares', 'A fitted line summarizes average duration and uncertainty for a single job.'],
- ['Diagnostics and feature engineering', 'Residuals and influential observations reveal how feature choices shape a fit.'],
- ['Generalized linear models', 'Families describe variation. Links connect means, probabilities and rates to predictors.'],
- ['Regularization and high dimensions', 'Shrinkage and dimension reduction can stabilize predictions from many inputs.'],
- ['Flexible regression', 'Curves, trees and quantiles capture different features of the outcome distribution.'],
- ['Mixed effects and repeated observations', 'Related visits share information and uncertainty.'],
- ['Survival and hazard ratios', 'Changing risk sets connect event rates to survival probabilities.'],
- ['Cross-validation and selection', 'The split controls what is known during model selection and fitting.'],
- ['Model evaluation and transfer', 'Losses, calibration and uncertainty determine which claims the comparison supports.']
+ ['Prediction targets and timing','Loss determines which feature of the conditional distribution to predict. The information available at the decision and the unit sampled for assessment determine which risk can be estimated.'],
+ ['Ordinary least squares','Projection determines fitted values. Rank determines which coefficients are identified. Error covariance and the prediction target determine which uncertainty belongs in an interval.'],
+ ['Diagnostics and feature engineering','Under a correct linear mean, residuals project the errors off the fitted design. Leverage affects their variance. Deleting an observation reveals its influence. Recoding a design can preserve the fit while imputation, interactions and penalties change it.'],
+ ['Generalized linear models','A link sets the scale of a contrast. A variance function sets the weight each observation receives in estimation. Misspecifying either has different consequences for coefficients and uncertainty.'],
+ ['Regularization and high dimensions','A penalty trades bias against sampling variance. Its geometry governs which directions shrink, which coefficients can vanish and how a fit allocates weight among correlated predictors.'],
+ ['Flexible regression','Local weighting, tree ensembles and quantile loss change different parts of the prediction problem. Flexibility, the target functional and the scope of a coverage guarantee are separate choices.'],
+ ['Mixed effects and repeated observations','Within-cluster covariance governs precision and partial pooling. Prediction for a known cluster can use its history. A new cluster requires averaging over the distribution of unobserved effects.'],
+ ['Survival and hazard ratios','Risk sets connect event rates to survival. Entry, censoring and competing events determine who contributes to a comparison and which absolute probabilities can be recovered.'],
+ ['Cross-validation and selection','The split defines the population and training size represented by a validation score. Every operation learned from the data, including the choice of model, belongs inside that design.'],
+ ['Model evaluation and transfer','Ranking, probability calibration and decision loss reward different properties. Paired comparisons and changes in population mix determine whether a measured advantage transfers.']
 ];
 const exercises=['Forecast errors','Line and influence','Categories and interactions','Odds and exposure',
  'Bias and shrinkage','Components and screening','Repeated observations','Event times and Cox regression',
@@ -109,31 +109,38 @@ function forecastPanel(){
 }
 function home(){
   return `<section class="hero">
-  <div class="hero-text"><p class="eyebrow"><span class="ruler"></span>Regression and statistical learning</p>
-  <h1>A perfect forecast <em>after closing</em></h1>
-  <p class="lead">Two same-day counts recover all ${D.overview.days} rental totals. Before opening, the best model from development missed by 879 rentals per day on later dates.</p>
-  ${evidenceAt('D1','H. Fanaee-T · UCI · day.csv · casual + registered = cnt')}
-  <div class="actions">${link('lab/1','Inspect input timing →','primary')}${link('lab/2?held=1&family=ridge','Daily errors →','under')}</div>
-  </div>${forecastPanel()}</section>
+    <div class="hero-text"><p class="eyebrow"><span class="ruler"></span>Estimation and prediction</p>
+    <h1>Regression and <em>statistical learning</em></h1>
+    <p class="lead">A model can estimate a conditional mean precisely and still predict an individual outcome poorly. Loss, dependence and the population being predicted determine what a fit can support.</p>
+    <div class="actions">${link('lessons','Statistical methods →','primary')}${link('compare','Compare models →','under')}</div>
+    </div>
+    <div class="hero-demo"><h2>Bias, variance and noise</h2>
+      <p>Expected squared error separates into irreducible noise, squared bias and variance across training samples.</p>
+      ${heroChart()}<p class="caption">Simulated fits · ${link('lesson/21','Derive the decomposition')}</p>
+    </div></section>
+    <section class="browse"><div class="strip-heading"><h2>Statistical methods</h2>${link('lessons','All methods →')}</div>
+    <div class="parts">${parts.map(([title,desc],i)=>`<a href="#lessons/${i+1}"><div><strong>${e(title)}</strong><small>${e(desc)}</small></div><i>→</i></a>`).join('')}</div></section>
+    <section class="hero">
+    <div class="hero-text"><p class="eyebrow">Application · Daily forecasts</p>
+    <h2>A perfect forecast after closing</h2>
+    <p class="lead">Two same-day counts recover all ${D.overview.days} rental totals. Before opening, the best model from development missed by 879 rentals per day on later dates.</p>
+    ${evidenceAt('D1','H. Fanaee-T · UCI · day.csv · casual + registered = cnt')}
+    <div class="actions">${link('lab/1','Inspect input timing →','primary')}${link('lab/2?held=1&family=ridge','Daily errors →','under')}</div>
+    </div>${forecastPanel()}</section>
+
   <section class="route-map"><div class="strip-heading"><h2>Prediction in practice</h2>${link('lessons','Browse methods →')}</div>
   <div class="route-links">${[['14?sample=voice','A new speaker','Holding out whole people changes the error for repeated voice recordings.'],['16?panel=observed','Survival analysis','A hazard ratio and a survival probability describe different contrasts.'],[20,'Forecast evaluation','The same fitted models face 184 later dates in one rental system.']].map(([id,title,text])=>
     `<a class="route-step" href="#lab/${id}"><span><strong>${e(title)} <i>↗</i></strong><small>${e(text)}</small></span></a>`).join('')}</div></section>
-  <section class="hero"><div class="hero-text"><p class="eyebrow">Simulation · Polynomial regression</p>
-  <h2>Training error falls as prediction error rises</h2>
-  <p class="lead">The degree-12 curve can follow chance fluctuations in 20 noisy observations. A cubic fit leaves more error on the training points and predicts fresh observations more accurately on average.</p>
-  ${link('lab/9','Bias, variance and noise →','under')}</div>
-  <div class="hero-demo">${heroChart()}</div></section>
-  ${amlBanner()}
-  <section class="browse"><div class="strip-heading"><h2>Inside the atlas</h2>${link('lessons','All methods →')}</div>
-  <div class="parts">${parts.map(([title,desc],i)=>`<a href="#lessons/${i+1}"><div><strong>${e(title)}</strong><small>${e(desc)}</small></div><i>→</i></a>`).join('')}</div></section>`;
+  ${amlBanner()}`;
 }
 function lessonIndex(k) {
-  return section('Regression and statistical learning','Statistical methods','Worked examples connect the choice of outcome, assumptions about the data and evidence for predictions on new observations.')+
+  return section(k?'Statistical methods':'Regression and statistical learning',k?parts[k-1][0]:'Statistical methods',
+    k?parts[k-1][1]:'A regression coefficient, a conditional prediction and a validation score answer different questions. Their interpretation depends on the model, the loss and which observations are independent.')+
     `<div class="index-layout"><nav class="toc" aria-label="Method groups">${link('lessons','All methods',k?'':'active')}${parts.map(([t],i)=>link('lessons/'+(i+1),t,k===i+1?'active':'')).join('')}</nav>
     <div>${parts.map(([title,desc],i)=>!k||i===k-1?
-    `<section class="part"><h2>${e(title)}</h2><p>${e(desc)}</p>${i===4?penaltyLink():''}
+    `<section class="part">${k?'':`<h2>${e(title)}</h2><p>${e(desc)}</p>`}${i===4?penaltyLink():''}
     ${D.lessons.slice(i*5,i*5+5).map(l=>`<a class="index-entry" href="#lesson/${l.id}"><div><strong>${e(l.title)}</strong><small>${e(l.lead)}</small></div><i>↗</i></a>`).join('')}</section>`:'').join('')}
-    ${k?link(k<10?'lessons/'+(k+1):'labs',k<10?parts[k][0]+' →':'All analyses →','primary'):''}</div></div>`;
+    </div></div>`;
 }
 function workedSteps(steps){
   return steps.map(({label,lines,note})=>`<div class="algebra">
@@ -215,17 +222,73 @@ function moveRidge(minimize){
   $('#ridge-report').innerHTML=ridgeComparison(lambda,b);
 }
 
+function hc3Values(end){
+  const conventional=Math.sqrt(42/16), robust=Math.sqrt(end)/(4*(7/12));
+  return `<dl class="loss-values">
+    <div><dt>Endpoint RSS</dt><dd>${num(end)} min²</dd></div>
+    <div><dt>Center RSS</dt><dd>${num(42-end)} min²</dd></div>
+    <div><dt>HC3 slope SE</dt><dd>${num(robust)} min/step</dd></div>
+    </dl><p>${pct(end/42,2)} of RSS at the endpoints. The HC3 slope SE is ${num(robust/conventional,3)} times the conventional estimate.</p>`;
+}
+function hc3Explorer(){
+  return `<section class="ridge-compare"><div>
+    <h3>The crossover in slope uncertainty</h3>
+    <p>Hold the three pair means fixed. Keep total RSS at 42 min² while redistributing the paired deviations. Only the fraction q of RSS at the two endpoints enters the ratio of slope variances.</p>
+    <div class="equations">V(HC3) / V(conventional) = q / (7/12)²</div>
+    <p>At q = 49/144 the standard errors agree. With all residual variation at the center the HC3 estimate falls to zero. This extreme estimate gives no assurance that the true slope is known exactly.</p>
+    </div><div><label for="endpoint-rss">Endpoint sum of squares (min²)</label>
+    <input id="endpoint-rss" type="range" min="0" max="42" step="any" value="34">
+    <div id="hc3-estimates" aria-live="polite" aria-atomic="true">${hc3Values(34)}</div>
+    <div class="hc3-presets">${[[34,'±4 at endpoint'],[42*(7/12)**2,'Equal SEs'],[10,'±4 at center']].map(([n,label])=>
+      `<button type="button" class="reset-slope" data-endpoint="${n}">${label}</button>`).join('')}</div>
+    </div></section>`;
+}
+
 function lessonWorking(l){
+  if(l.id===11)return workedEquations(l.solution,hc3Explorer());
   const duplicate=l.id===22?ridgeExplorer(l.figure)+
     `<p>${e(l.duplicate)} ${link('lesson/8?working=1','Derive the split →')}</p>`:'';
   const compare=[22,23,24].includes(l.id)?lossComparison(l.id):'';
   return workedEquations(l.solution,duplicate+compare);
 }
 
+// Some fallback fonts give standalone Unicode indices a full character of spacing.
+function notation(text){
+  return e(text)
+    .replace(/([_^])\{([^{}]+)\}/g,(_,op,value)=>
+      op==='_'?'<sub>'+value+'</sub>':'<sup>'+value+'</sup>')
+    .replace(/[₀-₉₊₋ₐₑₖₗₘₙₒₛₜᵢᵣᵤⱼ]+/gu,v=>'<sub>'+v.normalize('NFKC')+'</sub>')
+    .replace(/[ᵀᵗᵈᵖʲ]+/gu,v=>'<sup>'+v.normalize('NFKC')+'</sup>');
+}
+
+function theoryBlock(block,print=false){
+  const {heading,argument,equations,implication,refs}=block;
+  const cites=print?pointers(refs):refs.map(id=>{
+    const r=sourceById[id];
+    const label=r.title+' · '+[...r.locators].join(' ');
+    return `<a href="${e(r.url)}" target="_blank" rel="noopener noreferrer" title="${e(label)}" aria-label="Source ${r.number}. ${e(label)}">[${r.number}]</a>`;
+  }).join(' ');
+  return `<section class="theorem">
+    <${print?'h3':'h2'}>${e(heading)} <span class="theory-cites">${cites}</span></${print?'h3':'h2'}>
+    <p>${notation(argument)}</p>
+    <div class="identity">${equations.map(v=>'<div>'+notation(v)+'</div>').join('')}</div>
+    <p>${notation(implication)}</p>
+  </section>`;
+}
+
 function lesson(l){
   const p=Math.floor((l.id-1)/5);
+  const sources=l.theory.flatMap(block=>block.refs);
   return `<nav class="crumb">${link('lessons','Methods')} <span>/</span> ${link('lessons/'+(p+1),parts[p][0])}</nav>
-    <article><div class="lesson-heading">${section(l.origin,l.title,l.lead)}${evidenceAt(l.primary)}${penalties.some(p=>p.id===l.id)?penaltyLink():''}</div>
+    <article><div class="lesson-heading">
+      <h1>${e(l.title)}</h1><p class="lead">${e(l.lead)}</p>
+      <div class="further"><a class="under" href="#lesson/${l.id}?section=case">${e(l.caseTitle)} ↓</a>${penalties.some(p=>p.id===l.id)?penaltyLink():''}</div>
+    </div>
+    <div class="method-theory">${l.theory.map(block=>theoryBlock(block)).join('')}</div>
+    ${citations(sources,'Theory sources and locations')}
+    <section class="method-case" aria-labelledby="case-${l.id}">
+    <div class="strip-heading"><p class="eyebrow">${e(l.origin)}</p>${link('lesson/'+l.id,'Back to theory ↑','under')}</div><h2 id="case-${l.id}" tabindex="-1">${e(l.caseTitle)}</h2>
+    <p class="lead">${e(l.caseLead)}</p>${evidenceAt(l.primary)}
     <div class="lesson-spread"><div class="prose">${l.explain.map(v=>'<p>'+e(v)+'</p>').join('')}
     <div class="formula">${formulaMarkup(l.formula)}</div>
     ${l.solution?`<p class="principle">${e(l.math)}</p>`:`<details><summary>How the equation works</summary><p>${e(l.math)}</p></details>`}</div>
@@ -234,9 +297,10 @@ function lesson(l){
     <div class="reading-end">${note('Interpretation and limits',l.caution,'warn')}
     <div class="lab-jump"><div><span class="eyebrow">Interactive analysis</span><h3>${e(D.labs[l.lab-1].title)}</h3></div>
     ${link('lab/'+l.lab,'View analysis →','primary')}</div>
-    ${amlLink(l.id)}${citations(l.refs)}</div>
+    ${amlLink(l.id)}${citations(l.refs,'Example sources and locations')}</div></section>
     ${chapterNav('lesson',l.id,D.lessons)}</article>`;
 }
+
 function labIndex(){
   return section('Models and data','Interactive analyses','Each analysis pairs a figure or table with reproducible calculations in Python, R, Rust and Python + Rust.')+
   `<div class="lab-directory">${exercises.map((name,i)=>`<section><h2>${e(name)}</h2>
@@ -438,12 +502,12 @@ function library(tab){
     const ref=Number(state.get('ref'));
     const chosen=[...sources.values()].find(z=>z.number===ref);
     body=`<div class="source-list">${chosen?sourceItem(chosen)+link('library/sources','All sources →','under'):
-      `<p>Methods review · 29 December 2026. These ${sources.size} linked resources are selected for teaching. Method and analysis notes identify the relevant sections. Software version labels describe the analyses or linked edition. Online manuals can change.</p>
+      `<p>Methods review · 29 December 2026. These ${sources.size} sources cover statistical theory, study design, software and underlying data. Method and analysis notes identify the relevant sections. Software version labels describe the analyses or linked edition. Online manuals can change.</p>
       <label class="filter">Find a source<input type="search" id="filter" placeholder="Author, title or section" autocomplete="off"></label>
       ${[...sources.values()].map(r=>'<div data-filter>'+sourceItem(r)+'</div>').join('')}<p id="empty" hidden>No sources match.</p>`}</div>`;
   }else{
     body=`<div class="resources">
-    <article><p class="eyebrow">Print</p><h2>Reference guide</h2><p>The illustrated guide pairs model comparisons and equations with worked case studies. The PDF is a separate companion to this reader.</p><a class="download" href="output/pdf/Regression-reference-guide.pdf" download>Get the guide · PDF ↓</a></article>
+    <article><p class="eyebrow">Print</p><h2>Reference guide</h2><p>The guide links each derivation to its assumptions, sources and numerical application. The PDF is a separate companion to this reader.</p><a class="download" href="output/pdf/Regression-reference-guide.pdf" download>Get the guide · PDF ↓</a></article>
     <article><p class="eyebrow">Reproduce</p><h2>Worked examples</h2><p>Ten exercises in Python, R, Rust and Python + Rust with fixed inputs, a worked guide, scripts and expected results. Extract the ZIP before opening its README.</p>${download('examples','Exercises · ZIP')}</article>
     <article><p class="eyebrow">Inspect</p><h2>Evidence and code</h2><p>Get the data dictionary, evaluation plan, model scripts, split assignments, saved predictions and method notes. Start with methods/reproduce.md.</p>${download('evidence','Evidence · ZIP')}</article>
     </div>
@@ -493,12 +557,26 @@ function navigate(){
   [route,item='']=(where||'home').split('/');
   state=new URLSearchParams(params);
   main.innerHTML=render();
+  const active=main.querySelector('.toc .active');
+  if(active){
+    active.setAttribute('aria-current','page');
+    const menu=active.parentElement;
+    menu.scrollLeft=active.offsetLeft-menu.offsetLeft-(menu.clientWidth-active.offsetWidth)/2;
+  }
   for(const a of document.querySelectorAll('#sections a')){
     if(a.getAttribute('href')==='#'+({lesson:'lessons',lab:'labs'}[route]||route))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
   setTitle();
   window.scrollTo(0,0);
+  if(route==='lesson'){
+    const target=state.get('section')==='case'?$('.method-case h2'):$('.solution[open] summary');
+    if(target){
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+      return;
+    }
+  }
   main.focus({preventScroll:true});
 }
 function replaceFragment(){
@@ -569,7 +647,12 @@ function saveFile(name,blob){
 main.addEventListener('click',event=>{
   const b=event.target.closest('button');
   if(!b)return;
-  if(b.id==='ridge-fit')moveRidge(true);
+  if(b.hasAttribute('data-endpoint')){
+    const input=$('#endpoint-rss');
+    input.value=b.dataset.endpoint;
+    $('#hc3-estimates').innerHTML=hc3Values(+input.value);
+  }
+  else if(b.id==='ridge-fit')moveRidge(true);
   else if(b.hasAttribute('data-reset'))refresh(null,null,b);
   else if(b.hasAttribute('data-set'))refresh(b.dataset.set,b.dataset.to,b);
   else if(b.hasAttribute('data-zip')){
@@ -586,7 +669,8 @@ main.addEventListener('change',event=>{
 const norm=t=>String(t).normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^a-z0-9α-ω]+/gu,' ').trim();
 main.addEventListener('input',event=>{
   const el=event.target;
-  if(el.id==='ridge-slope')moveRidge(false);
+  if(el.id==='endpoint-rss')$('#hc3-estimates').innerHTML=hc3Values(+el.value);
+  else if(el.id==='ridge-slope')moveRidge(false);
   else if(el.type==='range')refresh(el.dataset.key,el.value,el);
   if(el.id==='filter'){
     const words=norm(el.value).split(' ');
@@ -624,7 +708,8 @@ for(const key of ['pointerup','pointercancel','lostpointercapture'])main.addEven
 
 const directory=[
   ['Comparison',penaltyTitle,penaltyRoute,'Regularization L1 L2 shrinkage coefficients correlation sparsity cross-validation'],
-  ...D.lessons.map(l=>['Method',l.title,'lesson/'+l.id,[l.lead,...l.explain,l.math,l.worked].join(' ')]),
+  ...D.lessons.map(l=>['Method',l.title,'lesson/'+l.id,[l.lead,l.caseTitle,l.caseLead,...l.explain,l.math,l.worked,
+    ...l.theory.flatMap(b=>[b.heading,b.argument,...b.equations,b.implication])].join(' ')]),
   ...Object.entries(amlPanels).map(([key,title])=>['AML case',title,'aml/'+key,'LUMEN-301 ADaM AML acute myeloid leukemia CDISC '+amlKeywords[key]]),
   ...D.labs.map(l=>['Analysis',l.title,'lab/'+l.id,l.intro+' '+l.action+' Python R Rust PyO3 Cargo Python + Rust']),
   ...D.methods.map(m=>['Model',m.name,'compare?outcome=any&left='+m.key,m.target+' '+m.scale]),

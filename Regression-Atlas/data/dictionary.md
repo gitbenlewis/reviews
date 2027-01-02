@@ -1,6 +1,14 @@
 # Data and measurement guide
 
-Inputs retrieved or generated on 29 December 2026 UTC. All observations in the teaching cases come from the sources below or from the included generators. Keep units separate across tasks. No uploaded data or individual recommendations are supported.
+The original analysis inputs date to 29 December 2026 UTC. The linked methods and constructed comparisons were revised on 2 January 2027. Observed outcomes, simulated examples and illustrative calculations have separate provenance.
+
+## Methods and worked comparisons
+
+`theory.json` contains the analytical review, source records, citation keys and a method ID for each application. The ID matches one entry in `linear.json` or `validation.json`. Their figure arrays contain the displayed values. In the reader, a table below each plot gives the corresponding data. The underlying arrays and source records are included in the evidence ZIP.
+
+1. Methods 1–3 use the daily records and the later holdout. Method 5 subtracts the selected ordinary least squares validation errors from ridge errors in the three development windows. Method 43 compares how many observed lags are available under two issue schedules. Method 50 groups paired errors by calendar month in the holdout. Its overall MAE difference weights dates equally. An equal-month summary gives shorter months more weight per day.
+2. Methods 6, 7 and 12 use constructed job times. In method 11 the two arrangements use symmetric deviations of ±(1, 2, 4) or ±(1, 4, 2) minutes around means of 10, 20 and 30. The sensitivity calculation allows other allocations while holding the three pair means and total squared residuals fixed. These six jobs are distinct from the data for the interactive diagnostic plots.
+3. Method 13 applies the same ridge penalty under two reference codings. Methods 19, 27 and 34 compare exposure weights, deletion of a local observation and random-effect covariance. Methods 36, 37 and 40 vary entry conventions, composition of a tied event set and the competing event fraction. Methods 41 and 46 compare averaging of predictions and losses, and count versus rate errors. These are constructed contrasts. No alternative changes the saved model fits or the primary analysis of an observed dataset.
 
 ## Daily rentals
 

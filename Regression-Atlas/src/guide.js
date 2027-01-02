@@ -12,31 +12,29 @@ function add(id,group,body,px=17.5,extra=''){
 const topic=(label,title)=>`<p class="eyebrow">${e(label)}</p><h2>${e(title)}</h2>`;
 const callout=(title,body,cls='worked')=>`<div class="${cls}"><strong>${e(title)}</strong>　${e(body)}</div>`;
 function introduction(){
-  const {scores:{final},intervals:{ridge}}=D.forecast;
   add('cover','Field guide',`<div class="cover-credit"><strong>Benjamin Lewis</strong> · <a href="https://gitbenlewis.github.io/reviews/">Scientific reviews</a> · <a href="https://gitbenlewis.github.io/reviews/#methodology">Methods &amp; sources</a><br>Selected methods review · Evidence through 29 December 2026</div>
     <h1>Regression and<br><em>statistical learning</em></h1>
-    <p class="lead">A perfect forecast after closing. Across ${D.overview.days} days, casual and registered rentals add up to the exact total. Neither count is available at opening.</p>
-    <div class="cover-plot"><h3>Mean absolute error in daily rentals</h3>
-    ${grid(['Information available','Method','Rentals per day'],[
-      ['After closing · ineligible','Same-day sum','0.00'],
-      ['At opening','Same weekday last week',num(final.seasonal.mae)],
-      ['At opening','Ordinary least squares',num(final.ols.mae)],
-      ['At opening','Ridge regression',num(final.ridge.mae)]],'Capital Bikeshare · original analysis')}
-    <p class="caption">The models made 184 one-day forecasts from 1 July to 31 December 2012. Each used calendar terms or earlier counts. The analysis assumes that the previous day’s total was available at opening.</p></div>
-    <div class="cols"><div><h3>Against last week</h3><p>Ridge reduced error by ${num(-ridge.change)} rentals per day. Resampling paired errors in seven-day blocks gave a descriptive 95% interval of ${num(-ridge.bounds[1])} to ${num(-ridge.bounds[0])} for that reduction. ${pointers(['B56'])}</p></div>
-    <div><h3>Against least squares</h3><p>Ridge missed by just ${num(final.ols.mae-final.ridge.mae)} fewer rentals per day. The interval at left compares ridge with last week’s count. It cannot establish a stable ranking of the two fitted regressions.</p></div></div>
-    <p class="refs">${primaryLink('D1','Hadi Fanaee-T · UCI Bike Sharing')} · day.csv · casual + registered = cnt. Original analysis in forecast.py, select, assess and block_interval. ${pointers(['D1'])}</p>
-    <p>${gotoPage('contents','Contents · p.')}　 ${gotoPage('forecast','Forecast design · p.')}　 ${exampleRef(10)}</p>`,18,'cover');
+    <p class="lead">A precise estimate of the conditional mean can coexist with wide uncertainty for a single response. The difference matters when a fitted coefficient becomes a prediction or a decision.</p>
+    <div class="cover-plot"><h3>Three targets, three sources of uncertainty</h3>
+    ${grid(['Target','Variation that matters'],[
+      ['Mean response at x','Estimation of the regression function'],
+      ['New outcome at x','Estimation plus individual response noise'],
+      ['Prediction risk of a procedure','New training samples and new evaluation units']],'Estimation and prediction')}
+    <p class="caption">${gotoPage('lesson-10','Intervals · p.')}　${gotoPage('lesson-21','Bias and variance · p.')}　${gotoPage('lesson-41','Cross-validation · p.')}</p></div>
+    <div class="cols"><div><h3>Identifiability</h3><p>Two coefficient vectors can yield the same fitted values. The design matrix determines which contrasts are estimable. A penalty can select one solution while leaving the data unchanged. ${gotoPage('lesson-8','Rank · p.')}</p></div>
+    <div><h3>Generalization</h3><p>For repeated observations, a split across rows and a split across subjects estimate different risks. The distinction survives an arbitrarily large number of visits per person. ${gotoPage('lesson-42','Group validation · p.')}</p></div></div>
+    <p class="refs">${gotoPage('regularization','Ridge, lasso and elastic net · p.')}　${gotoPage('case-1','Worked applications · p.')}　${gotoPage('papers-1','Additional methods papers · p.')}</p>
+    <p>${gotoPage('contents','Contents · p.')}　 ${gotoPage('choice','Model choice · p.')}　 ${gotoPage('sources-1','Sources · p.')}</p>`,18,'cover');
   const columns=[0,5].map(offset=>`<div>${parts.slice(offset,offset+5).map(([title],i)=>{
     const k=i+offset;
     return `<div class="block"><h3>${e(title)}</h3>${D.lessons.slice(k*5,k*5+5).map(l=>gotoPage('lesson-'+l.id,l.title)).join('')}</div>`;
   }).join('')}</div>`).join('');
-  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust'],[equationKey(4),'Worked equations'],['regularization','Ridge, lasso and elastic net'],['regularization-folds','Correlated predictors']];
+  const extras=[['forecast','The forecast case'],['aml-1','Fictional AML trial'],['choice','Choose a model'],['splits','Choose a split'],['formulas','Equation reference'],['diagnosis','Diagnostic plots'],['pair-1','Worked analyses'],['models-1','Side-by-side methods'],['gloss-1','Glossary'],['sources-1','References and data'],['aml-6','Rust and Python + Rust'],[equationKey(4),'Worked equations'],['regularization','Ridge, lasso and elastic net'],['regularization-folds','Correlated predictors'],['case-1','Worked applications'],['papers-1','Methods papers']];
   add('contents','',`<h2>Contents</h2><div class="cols">${columns}</div><div class="extras">${extras.map(([id,t])=>gotoPage(id,t)).join('')}</div>`,16.5,'index');
   const first=D.bike[0];
-  add('forecast','Case study',topic('Forecast timing','A perfect prediction after closing')+
-    `<p class="lead">On 1 January 2011, Capital Bikeshare recorded 331 casual rentals and 654 registered rentals. Their sum is the target, 985.</p>
-    <p>This identity holds on all ${D.overview.days} dates. For a morning staffing decision, both counts come too late. Remove them along with the day’s realized weather. Keep calendar fields and finalized totals from earlier dates. ${pointers(['D1','D5'])}</p>
+  add('forecast','Case study',topic('Forecast timing','A holdout cannot repair leakage')+
+    `<p class="lead">Adding the two components of a daily rental count achieves zero error in every future holdout. The components become known after the decision.</p>
+    <p>Capital Bikeshare records casual and registered rentals on all ${D.overview.days} dates. At opening, only calendar fields and previously finalized counts enter these forecasts. The analysis assumes prior counts were available each morning. ${pointers(['D1','D5'])}</p>
     <div class="pair"><div>${plot({...D.lessons[0].figure,guide:true})}</div>
     <div><h3>A weekly baseline</h3><p>On ${first.date} the previous week’s count was ${first.seasonal}. The actual count was ${first.actual}. Using that earlier count predicts ${first.actual-first.seasonal} too few rentals. The residual is positive and the signed forecast error is negative.</p>
     <p>The relative cost of overstaffing and understaffing determines the appropriate loss.</p></div></div>
@@ -45,7 +43,7 @@ function introduction(){
     ${grid(scoreHead,modelKeys.map(k=>[familyNames[k],...measures(D.forecast.scores.development[k])]),'Development scores')}
     <p>Errors are in rentals. Signed error averages forecast minus observed. R² uses the mean in the evaluation sample. Ridge leads by only 1.55 rentals in mean absolute error over OLS. This gap alone says little about the next period.</p>
     ${callout('Assessment on future dates','Only calendar terms and earlier totals enter the 184 later forecasts. The fitted coefficients stay fixed. Revisions based on these outcomes need a fresh assessment period.')}
-    <div class="next">${exampleRef(1)}${exampleRef(5)}${exampleRef(10)}</div>`);
+    <div class="next">${exampleRef(1)}${exampleRef(5)}${gotoPage('forecast-results','Later dates · p.')}</div>`);
   const branches=[
     ['Continuous mean','Start with OLS','Check the residual shape and rank. If curvature remains, add a prespecified interaction or a smooth term. Use ridge when instability matters more than an unpenalized slope.',6],
     ['Binary outcome','Model a probability','A logit slope describes an odds contrast. Compare logit, probit and complementary log-log in the probability range where decisions occur. Inspect separation and calibration.',17],
@@ -84,8 +82,8 @@ function introduction(){
   add('formulas','Formula reference',topic('Quick reference','Read the scale before the number')+quick.map(([title,formula,t,l])=>`<div class="list-row"><div><h3>${title}</h3><p>${formula}</p><div class="refs">${lessonRef(l)}</div></div><p>${t}</p></div>`).join(''));
   const z=D.diagnostics.examples;
   add('diagnosis','Diagnostic plots',topic('Four deliberately constructed examples','Residual patterns and model assumptions')+
-    '<p class="lead">A residual is the observed value minus its fitted mean. Look for structure before attaching an interpretation to the slope.</p>'+
-    '<div class="plate-grid">'+[['ordinary','Original line','The slope is '+num(z.ordinary.coef[1])+'. Check residuals by order and by fitted value.'],['unusual','Distant point','The added point moves the slope to '+num(z.unusual.coef[1])+'. Verify its source before considering exclusion.'],['curve','Missing curvature','A bend in residuals suggests changing the mean specification. A more robust SE cannot supply the missing shape.'],['fan','Changing spread','Inspect residual spread and the variance assumption. Compare conventional and HC3 uncertainty on the same fit.']].map(([key,title,caption])=>{
+    '<p class="lead">Leverage can conceal a large deletion error. A changing residual center and changing variance call for different model revisions.</p>'+
+    '<div class="plate-grid">'+[['ordinary','Original line','The reference slope is '+num(z.ordinary.coef[1])+'. Compare the slope after extending the observed input range.'],['unusual','Distant point','The added point moves the slope to '+num(z.unusual.coef[1])+'. Verify its source before considering exclusion.'],['curve','Missing curvature','A bend in residuals suggests changing the mean specification. A more robust SE cannot supply the missing shape.'],['fan','Changing spread','The slope SE changes from '+num(z.fan.se[1])+' to '+num(z.fan.hc3[1])+' with HC3. Fitted means stay fixed.']].map(([key,title,caption])=>{
       const q=z[key],raw=['ordinary','unusual'].includes(key);
       return plot({title,unit:raw?'Minutes':'Residual minutes',axis:raw?'Job size':'Fitted minutes',x:raw?q.x:q.fit,
         series:raw?[series('Fit',q.fit),series('Observed',q.y,{kind:'dot'})]:[series('Residual',q.residual,{kind:'dot'})],zero:true,guide:true,caption});
@@ -137,18 +135,45 @@ function workedPages(){
 
 function lessonPages(){
   for(const l of D.lessons){
+    const group=parts[Math.floor((l.id-1)/5)][0];
+    add('lesson-'+l.id,'Statistical methods',
+      topic(group,l.title)+`<p class="lead">${e(l.lead)}</p>
+      ${l.theory.map(block=>theoryBlock(block,true)).join('')}
+      <div class="next">${gotoPage('case-'+l.id,l.caseTitle+' · p.')}
+        ${l.solution?gotoPage(equationKey(l.id),'Worked equations · p.'):''}
+        ${penalties.some(p=>p.id===l.id)?gotoPage('regularization','Three penalties · p.'):''}
+      </div>`,18,'theory-page');
+  }
+}
+
+function applicationPages(){
+  const {scores:{final},intervals:{ridge}}=D.forecast;
+  for(const l of D.lessons){
     const i=Math.floor((l.id-1)/5),pair=Math.ceil(l.lab/2);
-    add('lesson-'+l.id,parts[i][0],
-      topic(l.origin,l.title)+
-      `<p class="lead">${e(l.lead)}</p>
+    add('case-'+l.id,parts[i][0],
+      topic(l.origin,l.caseTitle)+
+      `<p class="lead">${e(l.caseLead)}</p>
       ${l.explain.map(t=>'<p>'+e(t)+'</p>').join('')}
       <div class="pair">${plot({...l.figure,guide:true})}<div>
       <div class="formula">${formulaMarkup(l.formula)}</div><p>${e(l.math)}</p></div></div>
       ${callout('Worked example',l.worked)}
       ${callout('Interpretation and limits',l.caution,'caution')}
       <div class="refs">${primaryLink(l.primary)}　${pointers(l.refs)}</div>
-      <div class="next">${l.solution?gotoPage(equationKey(l.id),'Worked equations · p.'):''}${penalties.some(p=>p.id===l.id)?gotoPage('regularization','Three penalties · p.'):''}${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
+      <div class="next">${gotoPage('lesson-'+l.id,'Theory · p.')}${l.solution?gotoPage(equationKey(l.id),'Worked equations · p.'):''}${gotoPage('pair-'+pair,D.labs[l.lab-1].title+' · p.')}</div>`,18,'lesson-page');
   }
+  add('forecast-results','Application',topic('Capital Bikeshare','Assessment on later dates')+`
+    <p class="lead">A perfect forecast after closing. Across ${D.overview.days} days, casual and registered rentals add up to the exact total. Neither count is available at opening.</p>
+    <div class="cover-plot"><h3>Mean absolute error in daily rentals</h3>
+    ${grid(['Information available','Method','Rentals per day'],[
+      ['After closing · ineligible','Same-day sum','0.00'],
+      ['At opening','Same weekday last week',num(final.seasonal.mae)],
+      ['At opening','Ordinary least squares',num(final.ols.mae)],
+      ['At opening','Ridge regression',num(final.ridge.mae)]],'Capital Bikeshare · original analysis')}
+    <p class="caption">The models made 184 one-day forecasts from 1 July to 31 December 2012. Each used calendar terms or earlier counts. The analysis assumes that the previous day’s total was available at opening.</p></div>
+    <div class="cols"><div><h3>Against last week</h3><p>Ridge reduced error by ${num(-ridge.change)} rentals per day. Resampling paired errors in seven-day blocks gave a descriptive 95% interval of ${num(-ridge.bounds[1])} to ${num(-ridge.bounds[0])} for that reduction. ${pointers(['B56'])}</p></div>
+    <div><h3>Against least squares</h3><p>Ridge missed by just ${num(final.ols.mae-final.ridge.mae)} fewer rentals per day. The interval at left compares ridge with last week’s count. It cannot establish a stable ranking of the two fitted regressions.</p></div></div>
+    <p class="refs">${primaryLink('D1','Hadi Fanaee-T · UCI Bike Sharing')} · day.csv · casual + registered = cnt. Original analysis in forecast.py, select, assess and block_interval. ${pointers(['D1'])}</p>
+    <div class="next">${gotoPage('forecast','Forecast design · p.')}${gotoPage('lesson-50','Prediction under drift · p.')}</div>`,18);
 }
 
 function workbooks(){
@@ -209,19 +234,23 @@ function methodPages(){
       `<div class="methods">${panel(left)}${panel(right)}</div>${i<2?gotoPage('regularization','Ridge, lasso and elastic net · p.'):''}`,17.5,'method-sheet');
   });
 }
+function referencePages(supplement){
+  const list=[...sources.values()].filter(r=>r.id.startsWith('T')===supplement);
+  for(let i=0;i<list.length;i+=7){
+    const items=list.slice(i,i+7);
+    add((supplement?'papers-':'sources-')+(i/7+1),'References and data',topic('Evidence through 29 December 2026','References '+items[0].number+'–'+items.at(-1).number)+
+      (i===0&&!supplement?'<p>Software labels refer to the version used or the cited edition. Live manuals can change.</p>':'')+
+      '<section class="references">'+items.map(r=>sourceItem(r).replace('<article class="source">','<article class="source" id="guide-ref-'+r.number+'">')).join('')+'</section>',16.5);
+  }
+}
+
 function backMatter(){
   for(let i=0;i<D.terms.length;i+=13){
     const terms=D.terms.slice(i,i+13);
     add('gloss-'+(i/13+1),'Glossary',topic('Key terms',terms[0].term+' to '+terms.at(-1).term)+
       '<section class="gloss">'+terms.map(t=>`<div><strong>${e(t.term)}</strong>　${e(t.definition)} ${lessonRef(t.lesson)}</div>`).join('')+'</section>',16.5);
   }
-  const list=[...sources.values()];
-  for(let i=0;i<list.length;i+=7){
-    const items=list.slice(i,i+7);
-    add('sources-'+(i/7+1),'References and data',topic('Evidence through 29 December 2026','References '+(i+1)+'–'+(i+items.length))+
-      (i===0?'<p>Software labels refer to the version used or the cited edition. Live manuals can change.</p>':'')+
-      '<section class="references">'+items.map(r=>sourceItem(r).replace('<article class="source">','<article class="source" id="guide-ref-'+r.number+'">')).join('')+'</section>',16.5);
-  }
+  referencePages(false);
   add('colophon','Data notes',topic('Provenance and limits','What the examples can support')+
     `<p class="lead">This review covers selected statistical methods. It offers no individual clinical guidance. Data sources and modeling choices constrain every interpretation.</p>
     <h3>Reused data</h3>
@@ -279,6 +308,8 @@ function makeGuide(){
   backMatter();
   workedPages();
   penaltyPages();
+  applicationPages();
+  referencePages(true);
   const numbering=new Map(pages.map(({id},i)=>[id,i+1]));
   document.title='Regression and statistical learning · Benjamin Lewis';
   document.body.innerHTML=pages.map(({id,group,px,body,extra},i)=>`<section id="guide-${id}" data-section="${e(extra||group)}" class="leaf ${extra}">

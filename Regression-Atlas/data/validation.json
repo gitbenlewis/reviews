@@ -501,7 +501,7 @@
     {
       "id": 27,
       "title": "Smoothing and local information",
-      "lead": "Three nearby observations give a local estimate of nine. The weights control which neighboring hours shape that estimate.",
+      "lead": "As the central weight increases, the fitted value moves closer to the noon observation. Its error with noon held out stays at two arrivals. The apparent improvement comes entirely from the observation’s own weight.",
       "explain": [
         "Consider an illustrative count of 6 arrivals at 11 am, 8 at noon and 14 at 1 pm. To estimate a typical noon, fit a small line centered there. Give close observations more weight. Repeat at each target time. LOESS fits such local polynomials, using a span to set the neighborhood.",
         "A spline joins polynomial pieces at points called knots. A cubic smoothing spline trades squared error against the integrated square of its second derivative. That penalty charges for bending. A generalized additive model (GAM) can combine a smooth hour effect with a smooth seasonal effect and a weekday indicator.",
@@ -509,41 +509,45 @@
       ],
       "formula": "g(μ) = β₀ + f(hour) + h(season) + β₁ × weekend",
       "math": "The link g puts the conditional mean μ on an additive scale. The intercept sets a reference level when both smooths are centered. For an identity link, a weekend shift of 3 adds three expected arrivals at every hour. A log link turns such shifts into multipliers.",
-      "worked": "Use illustrative weights 1, 2, 1. With hours centered at −1, 0, 1, the weighted average hour is zero. The fitted intercept is therefore (6 + 2 × 8 + 14)/4 = 9. Put six times as much weight on noon as either neighbor and the estimate falls to 8.5.",
+      "worked": "For arrivals 6, 8 and 14 at hours −1, 0 and 1, equal outer weights give a noon fit of (20 + 8w)/(2 + w). Increasing w from 1 to 6 reduces the absolute residual from 4/3 to 1/2. Omitting noon gives a line through the outer pair. It predicts 10 at noon for every w.",
       "caution": "A weekend rush that starts later needs an interaction, such as separate hour curves. Compare those curves on future days. Choose smoothness within training and inspect hours with thin support.",
       "figure": {
-        "title": "The effect of weighting noon more heavily",
+        "title": "A smaller residual with no deletion benefit",
         "labels": [
           "1×",
           "2×",
           "6×"
         ],
-        "unit": "arrivals",
+        "unit": "absolute error at noon · arrivals",
         "series": [
           {
-            "name": "Noon estimate",
+            "name": "In sample",
             "values": [
-              9.333,
-              9,
-              8.5
+              1.33,
+              1,
+              0.5
             ]
           },
           {
-            "name": "Observed noon",
+            "name": "Noon omitted",
             "values": [
-              8,
-              8,
-              8
+              2,
+              2,
+              2
             ]
           }
         ],
         "kind": "bar",
-        "caption": "The center weight changes while each neighbor keeps weight one. These hand weights illustrate a local fit without assuming software defaults."
+        "caption": "The outer observations have weight one. The fitted noon value uses its own observation with weight 1/3, 1/2 or 3/4. The outer pair alone always predicts 10.",
+        "axis": "Weight at noon",
+        "showValues": true
       },
       "refs": [
         "B2",
         "B3",
-        "B4"
+        "B4",
+        "T13",
+        "T32"
       ],
       "lab": 9,
       "primary": "B2",
@@ -1003,7 +1007,7 @@
     {
       "id": 34,
       "title": "Convergence and singular fits",
-      "lead": "A numerical optimizer can converge with a variance estimate on the boundary. A singular covariance fit needs a separate check.",
+      "lead": "A random intercept and slope can each have variance one while their joint covariance has rank one. The optimizer may have located the maximum exactly at this boundary.",
       "explain": [
         "Maximum likelihood (ML) fits the data under a probability model, integrating over random effects. Restricted maximum likelihood (REML) estimates variance components from information left after accounting for the fixed effects. Compare a linear and curved fixed trend by ML on identical observations with the same random structure. Changing the trend changes what REML removes.",
         "A model can converge at a boundary. A zero random slope variance or perfect intercept–slope correlation can leave fewer independent directions of variation than requested. Inspect the covariance matrix, number of independent subjects and spread of visit times. A small study may have little information about individual slopes.",
@@ -1011,36 +1015,38 @@
       ],
       "formula": "ML variance = RSS/n     REML variance = RSS/(n − 1)",
       "math": "These divisors apply only to the independent normal model with one unknown mean. Differentiating its log likelihood gives the first estimate. Removing the mean leaves n − 1 independent residual contrasts for REML, with the same residual sum of squares (RSS). Mixed models generally require numerical optimization.",
-      "worked": "For illustrative values 2, 4 and 6, the mean is 4 and RSS is 8. ML gives 2.67 square units and REML gives 4. The distinction shrinks as the cost of estimating one mean becomes small relative to n.",
+      "worked": "A covariance with both diagonals one has determinant 1 − ρ². At ρ = 1 the smallest eigenvalue is zero regardless of the marginal variances. A separate calculation shows the effect of estimating a fixed mean. For 2, 4 and 6, RSS = 8. ML gives 8/3 and REML gives 8/2. Changing the divisor cannot restore an absent direction.",
       "caution": "For a warning, check units, center time, inspect gradients and compare optimizers. For a boundary, report it and examine a scientifically defensible simpler model. Profile likelihood or a model-based bootstrap can reveal asymmetry that a symmetric interval misses.",
       "figure": {
-        "title": "One mean estimated",
+        "title": "One direction loses all its variance",
         "labels": [
-          "n = 3",
-          "n = 5",
-          "n = 9"
+          "0",
+          "0.9",
+          "1"
         ],
-        "unit": "units²",
+        "unit": "covariance eigenvalue · standardized units",
         "series": [
           {
-            "name": "ML",
+            "name": "Sum direction",
             "values": [
-              2.667,
-              3.2,
-              3.556
+              1,
+              1.9,
+              2
             ]
           },
           {
-            "name": "REML",
+            "name": "Difference direction",
             "values": [
-              4,
-              4,
-              4
+              1,
+              0.1,
+              0
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Illustrative datasets all have RSS = 4(n − 1). The remaining gap reflects the different divisors in this simple model."
+        "caption": "With unit variances and correlation ρ, the orthonormal sum and difference directions have variances 1 + ρ and 1 − ρ. At ρ = 1 the random slope equals the random intercept almost surely.",
+        "axis": "Correlation ρ",
+        "showValues": true
       },
       "refs": [
         "B13",
@@ -1127,55 +1133,58 @@
     {
       "id": 36,
       "title": "Entry, censoring and time at risk",
-      "lead": "Eight people are at risk on day three. After three exits and one new entry, six contribute to the day-five comparison.",
+      "lead": "Including two late entrants from time zero raises estimated day-nine survival from 25.0% to 27.4%. The risk sets match from day seven onward, but the earlier discrepancy persists in the product.",
       "explain": [
         "Start the clock at a common milestone, such as enrollment. Right censoring says follow-up ended while the event time remained unknown. Delayed entry means observation began after the clock started. Someone who enters on day four had to remain event-free until then. Counting those first four days as observed can distort survival.",
         "The survival example follows ten fictional people from a common origin. A through H enter on day zero. I enters on day four and J on day six. A and B have events on day three, D on five, F on seven, I on eight and G on nine. C is censored on three, E on six, H and J on ten."
       ],
       "formula": "At risk at t when entry < t ≤ exit",
       "math": "The interval is open at entry and closed at exit. C still contributes to the day-three risk set. Handle events before removing same-time censorings. I contributes on day five. J enters after the day-six censoring and contributes on day seven.",
-      "worked": "Start with eight. Remove A, B and C after day three and add I to give six on day five. After D’s event, E’s censoring and J’s entry, five remain on day seven. The full history contains six events and four censorings. C remains observed through day three and I and J have yet to enter. Moving C’s censoring to day two would reduce the day-three denominator by one with the same two events.",
+      "worked": "At the five event times the denominators are 8, 6, 5, 4 and 3. Backdating entry changes the first two to 10 and 7. With two events then one, the survival products through day five are (6/8)(5/6) and (8/10)(6/7). Both then multiply by (4/5)(3/4)(2/3) = 1/2.",
       "caution": "For this unadjusted curve, assume entry and censoring are each independent of the underlying event time. Investigate whether poor outcomes prompt earlier exit. Inspect event codes explicitly. The exercise uses 1 for an event. The R lung data use status 2 for death and 1 for censoring.",
       "figure": {
-        "title": "The denominator changes",
+        "title": "Early risk-set errors persist",
         "labels": [
-          "Day 3",
-          "Day 5",
-          "Day 7",
-          "Day 8",
-          "Day 9"
+          "3",
+          "5",
+          "7",
+          "8",
+          "9"
         ],
-        "unit": "people",
+        "unit": "survival after the event time · %",
         "series": [
           {
-            "name": "At risk",
+            "name": "Actual entry",
             "values": [
-              8,
-              6,
-              5,
-              4,
-              3
+              75,
+              62.5,
+              50,
+              37.5,
+              25
             ]
           },
           {
-            "name": "Events",
+            "name": "Entry set to zero",
             "values": [
-              2,
-              1,
-              1,
-              1,
-              1
+              80,
+              68.57,
+              54.86,
+              41.14,
+              27.43
             ]
           }
         ],
         "kind": "bar",
-        "caption": "The last event occurs with just three people at risk. Two remain under observation until day ten."
+        "caption": "On day three the estimates are 75% and 80%. On day five they reach 62.5% and 68.6%. Subsequent survival factors are identical.",
+        "axis": "Day",
+        "showValues": false
       },
       "refs": [
         "B20",
         "B21",
         "B23",
-        "B33"
+        "B33",
+        "T20"
       ],
       "lab": 15,
       "primary": "B20",
@@ -1184,39 +1193,46 @@
     {
       "id": 37,
       "title": "Kaplan–Meier and Cox risk sets",
-      "lead": "Two deaths among eight people lower survival to 75%. The Efron calculation also adjusts the Cox denominator for that tie.",
+      "lead": "The Efron and Breslow contributions at the tied failure time differ by a factor of 8/7 for every coefficient value. The two log likelihoods therefore have the same derivative in this example.",
       "explain": [
-        "At each distinct event time, let n count those at risk and d count events. The fraction making it through that step is 1 − d/n. Multiply by survival just before the step to obtain the Kaplan–Meier estimate. A censoring alone leaves the curve level and changes later denominators.",
-        "The Cox model writes the instantaneous event rate as h₀(t) exp(xβ). Its baseline h₀(t) can change freely. With one event, conditioning on an event in the risk set cancels the common baseline. The resulting partial likelihood compares the observed person’s relative hazard with the sum across the risk set."
+        "Eight people are at risk on day three, four in each group. A and B fail together, one from each group. C is censored that day and still contributes to the denominator. Kaplan–Meier survival falls to 1 − 2/8 = 0.75. One event among six on day five reduces it to 0.625.",
+        "Set r = exp(β). At the tie, total risk weight W = 4 + 4r and event weight A = 1 + r. The two partial likelihoods have the same numerator r. Breslow uses W² in the denominator. Efron uses W(W − A/2)."
       ],
-      "formula": "One event contributes exp(xβ) / Σ exp(xⱼβ)",
-      "math": "The sum includes everyone at risk at that event. For ties, the Efron approximation reduces the denominator successively by fractions of the tied event weights. With two tied events it subtracts half their combined weight for the second factor. A separate intercept would cancel with the baseline.",
-      "worked": "In the fictional cohort, survival on day three is 1 − 2/8 = 0.75. At β = 0 all weights equal one. The Efron contribution for A and B is 1/(8 × 7) = 1/56. On day five, survival becomes 0.75 × 5/6 = 0.625. At day seven one of five people has an event. The survival estimate changes from 62.5% to 62.5% × 4/5 = 50%.",
-      "caution": "The partial likelihood alone gives no absolute survival curve. Estimate the baseline from training data for prediction. List the tie convention, event counts and shrinking risk sets alongside the curve.",
+      "formula": "Efron / Breslow = W / (W − A/2)",
+      "math": "Since A/W = 1/4 for any r, the log contributions differ by the constant log(8/7). All later events are untied. The fitted coefficient and observed information therefore agree across the two methods. Baseline hazard estimates can still differ.",
+      "worked": "At β = 0 the Efron contribution is 1/(8 × 7) = 1/56 versus 1/64 for Breslow. Now change only the composition of this one tie to two events from group 1. Then A = 2r. The ratio becomes (4 + 4r)/(4 + 3r), which rises from 1.091 at r = 0.5 to 1.200 at r = 2.",
+      "caution": "The alternative isolates a single event term. It leaves the day-three survival decrement unchanged. A full analysis after changing who failed would also need new later risk sets. The partial likelihood comparison alone supplies no absolute survival probabilities.",
       "figure": {
-        "title": "Survival after each event time",
+        "title": "Composition determines the tie correction",
         "labels": [
-          "Day 3",
-          "Day 5",
-          "Day 7",
-          "Day 8",
-          "Day 9"
+          "0.5",
+          "1",
+          "2"
         ],
-        "unit": "% surviving",
+        "unit": "ratio of event-time likelihood contributions",
         "series": [
           {
-            "name": "Kaplan–Meier",
+            "name": "One per group",
             "values": [
-              75,
-              62.5,
-              50,
-              37.5,
-              25
+              1.143,
+              1.143,
+              1.143
+            ]
+          },
+          {
+            "name": "Both in group 1",
+            "values": [
+              1.091,
+              1.143,
+              1.2
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Step heights for the ten fictional participants. Survival stays constant between event times. No step occurs for E’s censoring on day six."
+        "caption": "Efron divided by Breslow at day three. A constant ratio drops out of the score. The second arrangement is a constructed alternative.",
+        "axis": "Hazard ratio r",
+        "showValues": true,
+        "precision": 3
       },
       "refs": [
         "B22",
@@ -1406,57 +1422,52 @@
     {
       "id": 40,
       "title": "Competing events and cumulative incidence",
-      "lead": "By year two, 17% have failed. Treating retirements as censoring gives 19% for a different quantity.",
+      "lead": "A 10% failure fraction among the machines still operating at each of two inspections can yield 15%, 17% or 19% cumulative failure. Only the first-year retirement fraction changes.",
       "explain": [
         "A cause-specific hazard describes failure among machines still operating. Cumulative incidence gives the probability of failure first by a chosen time. At each event time the Aalen–Johansen estimator adds the failure fraction multiplied by the probability of still operating just beforehand.",
         "For time to either exit, the time scale itself may matter. An accelerated failure time model shifts log event time. With a common error distribution, a coefficient of ln(1.2) multiplies time quantiles by 1.2. Restricted mean survival time integrates survival through a chosen horizon, giving expected time free of the defined event up to that point."
       ],
       "formula": "Added incidence = S(before) × failures / at risk",
       "math": "Here S means freedom from either exit. In a fictional fleet of 100 with no loss to follow-up, 10 fail and 20 retire at year one. At year two, 7 of 70 fail and 14 retire. The second increment is 0.70 × 7/70 = 0.07. Total failure probability is 17%.",
-      "worked": "Censoring retirements in a failure-only Kaplan–Meier calculation gives 1 − 0.90² = 19%. That misses the actual competition. At year two, 17% have failed, 34% retired and 49% still operate, accounting for every machine.",
+      "worked": "For a first-year retirement fraction r, year two begins with 0.90 − r of the fleet. Failure incidence through year two is 0.10 + (0.90 − r) × 0.10. With r = 0.20, 17% have failed, 34% have retired and 49% still operate after two years if 20% of the year-two risk set also retires.",
       "caution": "For ordinary survival prediction, estimate baseline survival inside training. Concordance ranks comparable pairs. Time-specific area under the ROC curve (AUC) compares cases by a horizon with survivors beyond it. Check calibration there and score squared probability errors with a censoring-adjusted Brier score. Training-based inverse censoring weights need independent censoring under the chosen model and positive follow-up support. Suppress unsupported horizons and report event counts.",
       "figure": {
-        "title": "Three possible states",
+        "title": "Retirement reduces the pool at risk",
         "labels": [
-          "Start",
-          "Year 1",
-          "Year 2"
+          "0%",
+          "20%",
+          "40%"
         ],
-        "unit": "% of fleet",
+        "unit": "failure by year two · %",
         "series": [
           {
-            "name": "Failed",
+            "name": "Cumulative incidence",
             "values": [
-              0,
-              10,
-              17
+              19,
+              17,
+              15
             ]
           },
           {
-            "name": "Retired",
+            "name": "Retirement censored",
             "values": [
-              0,
-              20,
-              34
-            ]
-          },
-          {
-            "name": "Operating",
-            "values": [
-              100,
-              70,
-              49
+              19,
+              19,
+              19
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Mutually exclusive states sum to 100% at every time. The second wave of seven failures adds seven percentage points to cumulative incidence."
+        "caption": "Treating retirement as censoring always gives 1 − 0.90² = 19%. The gap widens as more machines retire before the second inspection.",
+        "axis": "First-year retirement fraction",
+        "showValues": true
       },
       "refs": [
         "B22",
         "B30",
         "B31",
-        "B32"
+        "B32",
+        "T23"
       ],
       "lab": 16,
       "primary": "B30",
@@ -1465,47 +1476,42 @@
     {
       "id": 41,
       "title": "Fold size and repeated validation",
-      "lead": "Repeating five-fold validation three times gives 60 predictions for 20 people. Each person contributes three correlated errors.",
+      "lead": "Sixty predictions from three rounds of five-fold validation still describe twenty people. Averaging the three losses per person and averaging predictions before scoring can give different risks.",
       "explain": [
-        "Assume twenty people, one row each, sampled independently from the intended population. Set four aside and fit on sixteen. This holdout is cheap. A single unusual person in the four could dominate the score. With five-fold cross-validation, make five groups of four and rotate which group stays out.",
-        "Ten folds leave two people out each time. Leave-one-out uses nineteen for fitting and one for assessment. Its training size nearly matches the eventual full-data fit. Its training sets overlap heavily, and an individual assessment cannot support a metric that needs both outcome classes.",
-        "A ten-fold pass fits each candidate ten times. Repeating the partitions changes the training context while retaining the same people."
+        "With twenty independent people, one row each and five equal folds, each fit sees sixteen people. Three shuffles yield fifteen fits and three held-out predictions per person. Partitioning changes the training sample around each person, while the same observed outcome contributes to all three losses.",
+        "Ten folds leave two people out each time. Leave-one-out uses nineteen for fitting and one for assessment. Its training size nearly matches the eventual full-data fit. Its training sets overlap heavily, and an individual assessment cannot support a metric that needs both outcome classes."
       ],
       "formula": "training size = n(k − 1)/k     when k divides n",
       "math": "For equal folds, subtract the n/k held-out people from n. A complete pass produces one unseen prediction per person. Average their losses for a person-weighted score. The estimate reflects a procedure trained at this smaller size. The eventual model trained on everyone can behave differently.",
-      "worked": "Run five folds under three independently shuffled partitions. A fixed candidate requires 15 fits and yields 60 predictions, three per person. First average the three absolute errors for each person, then average across the twenty people. Averaging predictions first would score an ensemble.",
+      "worked": "For a given person and signed errors e₁, e₂, e₃, the absolute error of the averaged prediction is |Σeⱼ|/3 ≤ Σ|eⱼ|/3. The gap measures cancellation. Average the losses to evaluate individual refits. Average predictions first only if the intended procedure combines them that way.",
       "caution": "Save split assignments and show sensitivity to the partition. Repeated splits reuse people. Treating 60 errors as independent would understate the shared information. Use group or time restrictions whenever the sampling design requires them.",
       "figure": {
-        "title": "Training size per fit",
+        "title": "Averaging can change the model being scored",
         "labels": [
-          "Holdout",
-          "5 folds",
-          "10 folds",
-          "Leave 1 out"
+          "Aligned",
+          "Offsetting"
         ],
-        "unit": "people",
+        "unit": "absolute error · response units",
         "series": [
           {
-            "name": "Training",
+            "name": "Average loss",
             "values": [
-              16,
-              16,
-              18,
-              19
+              2,
+              2
             ]
           },
           {
-            "name": "Assessment",
+            "name": "Loss of average",
             "values": [
-              4,
-              4,
               2,
-              1
+              0
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Illustrative twenty-person sample. One holdout uses four people once. Five folds give every person a turn in assessment."
+        "caption": "For one person, predictions have signed errors (2, 2, 2) or (3, 0, −3) across fits. Both average absolute errors equal 2. Only the second set cancels on averaging.",
+        "axis": "Illustrative error pattern",
+        "showValues": true
       },
       "refs": [
         "B34",
@@ -1566,46 +1572,42 @@
     {
       "id": 43,
       "title": "Rolling and expanding windows",
-      "lead": "The first 270 eligible dates end on 4 October 2011. Each subsequent forecast uses only earlier observations for fitting.",
+      "lead": "A model frozen in June can use observed one-day lags on all 184 later dates if forecasts are issued daily. A batch issued on 30 June can use that observed lag on only one date.",
       "explain": [
         "Each forecast uses information available at the start of that day. In the bike example, yesterday’s total is assumed final by then. The calendar and earlier totals are available. Today’s realized weather and end-of-day counts are unavailable. The forecast advances one day at a time as each total arrives. Model parameters stay fixed within each assessment window.",
         "An expanding window retains all eligible history. A rolling window keeps a fixed recent span, trading older evidence for faster adaptation to change. A blocked split holds out contiguous dates. Check the direction too. Training on both sides of a block uses future outcomes when predicting that block."
       ],
       "formula": "ridge forecast at t uses totals at t − 1 and t − 7",
       "math": "Feature availability and label availability are separate checks. If a training label spans the next seven days, its last contributing date must precede the forecast origin. Leave a gap when needed. Compute moving averages from finalized past values and inspect the first row of each block.",
-      "worked": "The first seven UCI dates supply history. The first 270 eligible dates end on 4 October 2011. Three 90-day validation windows start on 5 October 2011, 3 January 2012 and 2 April 2012. The final development fit uses 540 eligible dates through 30 June 2012. After 360 eligible days, a rolling 90-day fit retains the latest 90. An expanding fit keeps all 360. Later revisions to provisional counts can leak future information.",
+      "worked": "After seven history dates, the training windows contain 270, 360, 450 and 540 eligible dates. The last fit ends on 30 June. At that cutoff the lag at horizon h is observed only if h ≤ k for a k-day lag. On 2 July a daily forecast can use 1 July. The June batch cannot.",
       "caution": "On 2 July, the one-day forecast can use the finalized 1 July total. A six-month forecast issued before 1 July could not. Never let a negative lag or centered rolling average import future observations.",
       "figure": {
-        "title": "History at each origin",
+        "title": "The issue date determines lag availability",
         "labels": [
-          "5 Oct 2011",
-          "3 Jan 2012",
-          "2 Apr 2012",
-          "1 Jul 2012"
+          "Yesterday",
+          "Last week"
         ],
-        "unit": "days",
+        "unit": "July–December forecasts with an observed lag",
         "series": [
           {
-            "name": "Earlier fit",
+            "name": "Daily issue",
             "values": [
-              270,
-              360,
-              450,
-              540
+              184,
+              184
             ]
           },
           {
-            "name": "Next block",
+            "name": "One June issue",
             "values": [
-              90,
-              90,
-              90,
-              184
+              1,
+              7
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Actual UCI partition sizes after lag construction. July starts the final block. Model fitting and daily updates to lagged inputs follow separate schedules."
+        "caption": "Assume the previous day’s count is final at each origin. For a batch just after June closes, the observed weekly lag runs out on 8 July. Later inputs would require a different forecasting strategy.",
+        "axis": "Lagged input",
+        "showValues": true
       },
       "refs": [
         "B37",
@@ -1728,7 +1730,7 @@
     {
       "id": 46,
       "title": "Errors on the decision scale",
-      "lead": "Three errors average −0.67 arrivals. Taking absolute values first reveals a typical miss of 1.33 arrivals.",
+      "lead": "The four-hour window accounts for 75% of the absolute error in counts. After conversion to rates, the one-hour window contributes the largest share. The same forecasts support different operational conclusions.",
       "explain": [
         "Three illustrative counters run for 1, 2 and 4 hours. Forecast one arrival per hour, giving expected counts of 1, 2 and 4. Observe 0, 2 and 7. For staffing, the four-hour prediction falls short by three arrivals. For rate calibration, that same miss is 0.75 arrival per hour.",
         "Take prediction minus observation to keep direction. Mean absolute error (MAE) measures the typical size of a miss. Root mean squared error (RMSE) gives extra influence to large misses. The signed mean can hide offsetting errors. Check each over time and across exposure levels."
@@ -1738,33 +1740,35 @@
       "worked": "Errors are 1, 0 and −3. MAE is 4/3, RMSE is √(10/3) ≈ 1.83 and mean error is −2/3 arrivals. The empty counter alone contributes 2 to deviance. Across all counters mean deviance is 1.28. With zero arrivals and a predicted count of three, the logarithmic term in Poisson deviance vanishes. The remaining contribution is 2 × 3 = 6.",
       "caution": "For held-out R², compare squared error with variation around the evaluation mean. Here 1 − 10/26 = 0.62. Worse predictions can give negative R². Leave it undefined for constant outcomes. The evaluation mean is a reference, unavailable for a real forecast.",
       "figure": {
-        "title": "How exposure changes the count",
+        "title": "The largest miss depends on the target",
         "labels": [
-          "1 hour",
-          "2 hours",
-          "4 hours"
+          "1 h",
+          "2 h",
+          "4 h"
         ],
-        "unit": "arrivals",
+        "unit": "share of total absolute error · %",
         "series": [
           {
-            "name": "Observed",
+            "name": "Counts",
             "values": [
+              25,
               0,
-              2,
-              7
+              75
             ]
           },
           {
-            "name": "Expected",
+            "name": "Rates",
             "values": [
-              1,
-              2,
-              4
+              57.14,
+              0,
+              42.86
             ]
           }
         ],
         "kind": "bar",
-        "caption": "The observed rates are 0, 1 and 1.75 arrivals per hour. Dividing by exposure changes which counter has the largest absolute miss."
+        "caption": "Absolute count errors are 1, 0 and 3. Dividing each by hours gives absolute rate errors of 1, 0 and 0.75. Each series is normalized by its own sum.",
+        "axis": "Exposure",
+        "showValues": true
       },
       "refs": [
         "B45"
@@ -1999,57 +2003,51 @@
       "title": "Daily rental errors on future dates",
       "lead": "Over 184 later days, ridge missed by 879.34 rentals per day on average. The weekly baseline missed by 1,129.79 and least squares by 880.10.",
       "explain": [
-        "A fictional memo adds same-day casual and registered counts, duplicates each day across depots, shuffles the rows and selects the best test score. Reporting only whether any rental occurred conceals four problems. Inputs arrive late, dates overlap, the test guides tuning and the score ignores the size of each error.",
-        "Rebuild the UCI comparison for one city at the start of each day. Use calendar terms and finalized one-day and seven-day lags. Fit scaling on earlier data. Compare against seven days ago on identical dates. Keep the three forward development windows separate from the final period.",
+        "The model chosen on 270 development dates was frozen before 1 July 2012. During the next 184 days ridge improved on the previous week’s same-day total by 250.45 rentals per day on average but improved on ordinary least squares by only 0.76.",
+        "Keep the date pairs intact. In August the weekly baseline outperformed ridge by 23.18 rentals per day. In November ridge improved on it by 912.18. The monthly pattern describes variation in this holdout. It cannot establish a recurring November advantage.",
         "Changing a predictor after observing the reserved scores makes those outcomes part of model development. The revised comparison is exploratory until new dates become available."
       ],
       "formula": "daily change = |ridge − actual| − |baseline − actual|",
       "math": "A negative change favors ridge. On 5 October 2011 the seasonal baseline gives 3,907 and ridge gives 3,828.60. The observed total is 4,826. The absolute errors are 919 and 997.40 rentals. Ridge loses by 78.40 on this date.",
-      "worked": "Across 270 development dates, MAE is 1,038.98 for the baseline, 971.50 for boosting, 778.10 for OLS and 776.55 for scikit-learn Ridge with alpha 1. Ridge reduces MAE by 262.43 rentals versus baseline. The 1.55 difference from OLS alone gives little reason to expect a lasting advantage.",
+      "worked": "The six monthly differences are −291.99, +23.18, −6.99, −61.40, −912.18 and −266.81. Weighting by days in each month gives −250.45. Equal month weights give −252.70. Both are summaries of one six-month period.",
       "caution": "For ridge minus the weekly baseline, the paired error change is −250.45 rentals per day (descriptive 95% interval −483.69 to −70.10). The 2,000 seven-day block resamples condition on the fitted models and this period. They say little about other cities or tiny differences from least squares.",
       "figure": {
-        "title": "Errors over time",
+        "title": "Nearly three fifths of the gain came in November",
         "labels": [
-          "Window 1",
-          "Window 2",
-          "Window 3"
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
         ],
-        "unit": "rentals",
+        "unit": "ridge MAE minus weekly MAE · rentals",
         "series": [
           {
-            "name": "Seasonal MAE",
+            "name": "2012 holdout",
             "values": [
-              935.28,
-              1026.24,
-              1155.42
-            ]
-          },
-          {
-            "name": "OLS MAE",
-            "values": [
-              727.19,
-              824.39,
-              782.74
-            ]
-          },
-          {
-            "name": "Ridge MAE",
-            "values": [
-              721.52,
-              825.37,
-              782.77
+              -291.99,
+              23.18,
+              -6.99,
+              -61.4,
+              -912.18,
+              -266.81
             ]
           }
         ],
         "kind": "bar",
-        "caption": "Computed from observed UCI totals and atlas forecasts. Each development window has 90 dates. The lowest overall MAE need not win every window."
+        "caption": "A negative value favors ridge. November accounts for 30 × 912.18 of the 184 × 250.45 cumulative reduction in absolute error, or 59%. Bars show whole rentals.",
+        "axis": "Month",
+        "showValues": true,
+        "precision": 0
       },
       "refs": [
         "B37",
         "B39",
         "B43",
         "B53",
-        "B56"
+        "B56",
+        "T26"
       ],
       "lab": 20,
       "primary": "B37",

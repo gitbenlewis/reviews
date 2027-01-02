@@ -47,6 +47,44 @@ async function smoke(page) {
 }
 module.exports = smoke;
 
+async function theoryChecks(page,url) {
+  const $ = selector=>page.locator(selector);
+  await page.goto(url+'#lessons/3');
+  assert.equal(await $('main h1').innerText(),'Diagnostics and feature engineering');
+  const entry = $('.index-entry[href="#lesson/11"]');
+  assert.match(await entry.innerText(),/leverage rises/);
+  await entry.press('Enter');
+  await $('.method-theory').waitFor();
+  assert.match(await $('.method-theory').innerText(),/residual projection/);
+  await $('.further [href="#lesson/11?section=case"]').press('Enter');
+  await $('#case-11:focus').waitFor();
+  assert.match(await $('.method-case figure').innerText(),/residual location/);
+  await $('.method-case .strip-heading a').press('Enter');
+  await $('#main:focus').waitFor();
+  assert.equal(await page.evaluate(()=>window.scrollY),0);
+
+  await page.goto(url+'#lesson/11?working=1');
+  assert.ok(await $('.solution[open] summary').evaluate(el=>el===document.activeElement));
+  for(const [label,expected] of [['±4 at endpoint','2.50'],['±4 at center','1.36'],['Equal SEs','1.62']]){
+    await page.getByRole('button',{name:label,exact:true}).press('Enter');
+    assert.equal(await $('#hc3-estimates dd').last().innerText(),expected+' min/step');
+    if(label==='Equal SEs')assert.match(await $('#hc3-estimates').innerText(),/1\.000 times/);
+  }
+  await $('#endpoint-rss').press('Home');
+  assert.equal(await $('#hc3-estimates dd').last().innerText(),'0.00 min/step');
+  await $('#endpoint-rss').press('End');
+  assert.equal(await $('#hc3-estimates dd').last().innerText(),'2.78 min/step');
+  await $('#find').press('Enter');
+  await $('#query').fill('Frisch Waugh Lovell');
+  await $('#matches a[href="#lesson/9"]').click();
+  await $('.method-theory').filter({hasText:'Frisch'}).waitFor();
+  await $('.method-theory + .sources summary').press('Enter');
+  await $('.sources[open] a[href*="10480682"]').first().waitFor();
+  await go(page,'library/sources');
+  await $('#filter').fill('MacKinnon');
+  assert.ok(await $('[data-filter]:visible').count());
+}
+
 async function evidenceChecks(page, url) {
   await page.goto(url+'#lab/1');
   const credit=page.locator('.imprint');
@@ -348,6 +386,7 @@ async function run() {
     await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
     const host = 'http://127.0.0.1:' + server.address().port + base;
     const web = observe(await browser.newPage({viewport:{width:1280,height:900}}));
+    await theoryChecks(web,host);
     await evidenceChecks(web,host);
     await smoke(web);
     await penaltyComparison(web);
@@ -361,6 +400,7 @@ async function run() {
     const url = pathToFileURL(standalone).href;
     const page = observe(await browser.newPage({offline:true,reducedMotion:'reduce',viewport:{width:1280,height:900}}));
     page.on('request', req=>{if(req.url().startsWith('http'))errors.push(req.url());});
+    await theoryChecks(page,url);
     await evidenceChecks(page,url);
     await checks(page);
     await workedEquations(page);
@@ -368,7 +408,7 @@ async function run() {
     console.log('Passed offline interactions, language views, direct source comparisons, ZIPs and report');
     const routes = await page.evaluate(() => {
       const d = JSON.parse(document.querySelector('#records').textContent);
-      return ['home','lessons','labs','compare','compare/regularization','library','library/sources','library/glossary',
+      return ['home','lessons',...Array.from({length:10},(_,i)=>'lessons/'+(i+1)),'labs','compare','compare/regularization','library','library/sources','library/glossary',
         ...['records','remission','survival','visits','validation','code'].map(t=>'aml/'+t),
         ...d.lessons.map(l=>'lesson/'+l.id),...d.labs.map(l=>'lab/'+l.id)];
     });
@@ -404,6 +444,25 @@ async function run() {
             const range=document.createRange();
             range.selectNodeContents(cell);
             if(range.getClientRects().length>1) problems.push(name+' split heading '+cell.textContent);
+          }
+          if(name.startsWith('lessons/')){
+            const current=main.querySelector('.toc [aria-current="page"]');
+            const box=current.getBoundingClientRect();
+            if(box.left<0||box.right>innerWidth+1||current.textContent!==main.querySelector('h1').textContent)
+              problems.push(name+' current method group');
+          }
+          if(name.startsWith('lesson/')){
+            const labels=Array.from(main.querySelectorAll('.method-case svg.plot g text'),el=>el.getBoundingClientRect());
+            if(labels.some((r,i)=>labels.slice(0,i).some(s=>r.left<s.right&&s.left<r.right&&r.top<s.bottom&&s.top<r.bottom)))
+              problems.push(name+' overlapping bar values');
+            const review=main.querySelector('.method-theory'), example=main.querySelector('.method-case');
+            if(!(review.compareDocumentPosition(example)&Node.DOCUMENT_POSITION_FOLLOWING))problems.push(name+' ordering');
+            for(const section of review.querySelectorAll('.theorem')){
+              if(!section.querySelector('h2 a[href^="https://"]'))problems.push(name+' source');
+              const formula=section.querySelector('.identity');
+              if(!formula.innerText.trim()||formula.scrollWidth>formula.clientWidth+2||/[_^]\{/.test(formula.innerText))
+                problems.push(name+' formula');
+            }
           }
           if(name.startsWith('lesson/') && (!main.querySelector('.callout') || !main.querySelector('.formula') || main.querySelector('.quiz'))) problems.push(name+' interpretation');
           if(name.startsWith('lab/') && !main.querySelector('.results')?.innerText.trim()) problems.push(name+' lab');

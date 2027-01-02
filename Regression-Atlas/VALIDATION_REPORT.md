@@ -1,12 +1,20 @@
 # Regression Atlas validation report
 
-**1 January 2027 UTC** · Local reproducibility checks on macOS arm64. The evidence horizon remains 29 December 2026. Local tests establish neither deployment nor clinical validity.
+**2 January 2027 UTC** · Local reproducibility checks on macOS arm64. The evidence horizon remains 29 December 2026. Local tests establish neither deployment nor clinical validity.
 
-## Ridge, lasso and elastic net
+## Methods and worked comparisons · 2 January edition
+
+1. The build joins each analytical review to its example by method ID and resolves its source keys. Browser checks cover 94 routes, including ten group indexes, 50 method views and their links to worked applications. Search includes the derivations.
+2. Six deletion refits for each residual allocation reproduced the HC3 slope standard errors of 2.50 and 1.36. Both arrangements give slope 10, RSS 42 and conventional standard error 1.62. The variance ratio equals the share of endpoint RSS divided by (7/12)² for this design.
+3. The forecast checks recompute the paired window differences and monthly errors from saved predictions. The July–December daily average of ridge minus weekly absolute error is −250.45 rentals. Giving each month equal weight gives −252.70. Neither comparison refits the models.
+4. Additional checks compare the reference-coded ridge solutions with their normal equations and test the Efron and Breslow tie contributions under two event compositions. The competing-event calculation separates the conditional failure fraction from cumulative incidence.
+5. The 185-page guide places analytical methods on pages 14–63, worked applications on pages 130–179 and additional references on pages 181–185. Case and method links run in both directions. The original comparison and worked-equation page numbers are unchanged.
+
+## Ridge, lasso and elastic net · 1 January edition
 
 1. The comparison uses the original four observations. Direct residual calculations checked slopes, predictions, RSS, both penalty terms and their sum at eight λ values. At all 183 plotted slopes, the objective agreed with independent scalar minimization to within 10⁻¹¹. At λ = 2, all three slopes equal 1 while the respective objectives are 3.5, 4.5 and 4.
 2. For each simulated design, an independent calculation solved the ridge normal equations and enumerated the possible coefficient signs and zeros for the L1 fits. Across 48 full fits and 240 training-fold fits, the largest absolute differences were below 7 × 10⁻⁸ for full-sample slopes and 8 × 10⁻⁹ for fold mean squared errors. All fold inclusion frequencies, minimum-error choices and one-standard-error choices agreed. The data and both ZIP archives are unchanged.
-3. Browser checks covered all 84 routes at eight widths from 320 to 1,920 CSS pixels. The comparison runs over HTTP and offline. The 129-page guide adds the comparison on pages 128–129. All 1,437 internal link annotations resolve, including links from the three methods. The guide retains all 100 bibliography destinations.
+3. Browser checks covered all 84 routes at eight widths from 320 to 1,920 CSS pixels. The comparison runs over HTTP and offline. That edition’s 129-page guide added the comparison on pages 128–129. All 1,437 internal link annotations resolve, including links from the three methods. That guide retained the original 100 bibliography destinations.
 
 ## Worked equations
 
